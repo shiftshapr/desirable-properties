@@ -1,0 +1,694 @@
+{
+ "source": "Recording of 30 November 2026 (87 minutes): word-level speech recognition of the Zoom recording, recording timeline. Deepi was not in the meeting: speakers come from the recording itself (named by the host or another participant, self-introductions, or the Zoom chat), otherwise “Speaker unclear”.",
+ "duration": 5246,
+ "sections": [
+  {
+   "t": 0,
+   "title": "Opening"
+  },
+  {
+   "t": 52,
+   "title": "Opening statement: super-intelligently wrong"
+  },
+  {
+   "t": 367,
+   "title": "Reflections on the statement"
+  },
+  {
+   "t": 932,
+   "title": "Who defines superintelligence?"
+  },
+  {
+   "t": 1283,
+   "title": "Bringing more people into the conversation"
+  },
+  {
+   "t": 1502,
+   "title": "Speed, intelligence and new measures of success"
+  },
+  {
+   "t": 1683,
+   "title": "Definitions, and coming together"
+  },
+  {
+   "t": 1872,
+   "title": "Living ledgers and proximity"
+  },
+  {
+   "t": 2289,
+   "title": "Video consent and the 23 November ballot results"
+  },
+  {
+   "t": 2599,
+   "title": "From this session to the next ballot"
+  },
+  {
+   "t": 2653,
+   "title": "Version 1.1 and the Nautilus Book Awards"
+  },
+  {
+   "t": 2907,
+   "title": "Where should revenue from the book go?"
+  },
+  {
+   "t": 3121,
+   "title": "Side events, ambassadors and referrals"
+  },
+  {
+   "t": 3356,
+   "title": "A community of practice, and a cross-DP chapter"
+  },
+  {
+   "t": 3594,
+   "title": "Book club: the front matter"
+  },
+  {
+   "t": 4008,
+   "title": "A Rights chapter"
+  },
+  {
+   "t": 4272,
+   "title": "From book club to a global learning community"
+  },
+  {
+   "t": 4583,
+   "title": "WhatsApp group and text reminders"
+  },
+  {
+   "t": 4654,
+   "title": "Early warning on the meta-layer"
+  },
+  {
+   "t": 5199,
+   "title": "Closing"
+  }
+ ],
+ "turns": [
+  {
+   "id": "t-2",
+   "t": 2,
+   "speaker": "Daveed Benjamin",
+   "text": "All right, I'm just going to jump in. Can someone co-host, by the way? Who's willing to co-host? People are joining, and I'll put you in there too."
+  },
+  {
+   "id": "t-42",
+   "t": 42,
+   "speaker": "Daveed Benjamin",
+   "text": "All right. Well, welcome, everybody. It's good to see you all."
+  },
+  {
+   "id": "t-52",
+   "t": 52,
+   "speaker": "Daveed Benjamin",
+   "text": "I'm going to jump into the opening statement. It's called “Super-intelligently wrong”. Years ago, before I began developing Bridgit, I kept hearing the same thing from people working on some of humanity's biggest challenges. They would explain the problem, describe a promising solution or solutions, and then say: we have all the information. We know what to do. We just don't have the collective will or wherewithal to make it happen. I began to wonder whether the way we organize information was part of the problem. Could we organize it differently and become collectively wiser? We cannot expect consistently wise decisions without reliable understanding, or consistently reliable understanding without a reliable knowledge foundation. Yet we have built an extraordinary infrastructure for publishing information without a comparable shared infrastructure for building knowledge across what we publish. The hyperlink allows us to travel from one resource to another, but it does not ordinarily tell us whether one claim supports, contradicts or supersedes another, or whether two reports come from the same source."
+  },
+  {
+   "id": "t-142",
+   "t": 142,
+   "speaker": "Daveed Benjamin",
+   "text": "We have entire industries producing, distributing, ranking and influencing information. We have scientists, librarians, researchers and Wikipedia editors doing essential work. But where is the widespread practice, profession and economy of building knowledge across the web itself? We're not building any knowledge on the web. For years I've been concerned about what this means for human intelligence. Now I'm concerned about what it might mean for superintelligence."
+  },
+  {
+   "id": "t-183",
+   "t": 183,
+   "speaker": "Daveed Benjamin",
+   "text": "Suppose superintelligence arrives in seven months. People are talking a lot about recursive self-improvement. I'm not saying that it is going to arrive in seven months; I'm saying that there are people considered experts who say that could happen, people like Roman Yampolskiy. So suppose superintelligence arrives in seven months. I'm not predicting that it will. I am asking what kind of knowledge environment it would inherit. We have extraordinary information intermixed with misinformation and deliberate manipulation, and interested actors are increasingly trying to influence what AI systems say. Propaganda has acquired a second audience."
+  },
+  {
+   "id": "t-241",
+   "t": 241,
+   "speaker": "Daveed Benjamin",
+   "text": "Will superintelligence distinguish genuine independent corroboration from manufactured consensus? Or could it become extraordinarily capable of reasoning within a distorted representation of reality? Could it become super-intelligently wrong? And if it recognizes those limitations and solves them for itself, will it repair the infrastructure of human knowledge for humanity, or simply transcend that architecture and leave us behind?"
+  },
+  {
+   "id": "t-275",
+   "t": 275,
+   "speaker": "Daveed Benjamin",
+   "text": "I believe humanity must become as collectively wise as it can, as quickly as it can, to best handle super-intelligent AI. We need to prepare AI for humanity, true, but we also need to prepare humanity for AI. This is not a race to outthink the machines. It is a race to develop the collective wisdom and agency to navigate our relationship with them."
+  },
+  {
+   "id": "t-311",
+   "t": 311,
+   "speaker": "Daveed Benjamin",
+   "text": "So here's the question for today, which I would love your input on. If superintelligence arrives in seven months, what could humanity do in these seven months to become collectively wiser? What should we build, learn, protect or change? What could we establish now that may become harder to establish in the future? We are not here to settle these questions today. We are opening a continuing inquiry, and perhaps one of the most important things we can do is to begin building knowledge together."
+  },
+  {
+   "id": "t-361",
+   "t": 361,
+   "speaker": "Speaker unclear",
+   "text": "Are you sharing slides? [partly unclear]"
+  },
+  {
+   "id": "t-364",
+   "t": 364,
+   "speaker": "Daveed Benjamin",
+   "text": "No, I didn't so far. Yeah, I'd love to get people's thoughts, feedback and reflections on that statement."
+  },
+  {
+   "id": "t-379",
+   "t": 379,
+   "speaker": "Speaker unclear",
+   "text": "I don't know if this is just reserved for superintelligence, so forgive me if I'm off base, but I think one of the bigger threats is the taking over of the systems that sustain us, whether it be water, finances, food production and things like that. That is of grave concern: humans not being able to intercept or protect these things from artificial or super intelligence. So I feel that we should be working on ways, not just of course to grow our own food, but to protect these crucial systems, so that humans will still have access to them ultimately."
+  },
+  {
+   "id": "t-445",
+   "t": 445,
+   "speaker": "Daveed Benjamin",
+   "text": "Yeah, important. Anyone else have any thoughts to throw into the superintelligence conversation?"
+  },
+  {
+   "id": "t-459",
+   "t": 459,
+   "speaker": "Laura Del Campo",
+   "text": "Hey, Daveed. Well, you know my answer: agency, and how we can lead. Right now it's so young. Even if it arrived in six months, it's still young and still needs to learn. Just like a parent, you need to teach the young one to lead right and have the right morals and the right mindset, so that when it becomes an adult it can branch off. That's how I see superintelligence right now. We need to lead it, so that when it gets more mature it can become our co-intelligent partner: co-existence and co-creation."
+  },
+  {
+   "id": "t-517",
+   "t": 517,
+   "speaker": "Daveed Benjamin",
+   "text": "Yeah, that makes me think of the idea of a symbiotic relationship, when you call it a partner. Phahsa."
+  },
+  {
+   "id": "t-533",
+   "t": 533,
+   "speaker": "Phahsa",
+   "text": "Yeah, I like everything everybody has said so far. Not to get out of the technical space, but I think we haven't really maximized the relationships we have in human-to-human interactions yet. Something can't be super intelligent if it hasn't figured out what to do with itself yet, which is humanity. So one thing we could do is pour more resources into understanding each other and increasing the biodiversity of our ideas as humanity first. Any conflicts or challenges that might happen in the future started with things that took place maybe years, decades or generations ago, and we need to think about how to solve those things and look more consciously at the challenges we haven't been able to solve ourselves, because it's going to inherit those things. It doesn't have the critical thinking skills or the human experience to navigate them with the context of culture, of family and the other things we care about, which it won't be able to care about when it's parsing information at rapid rates."
+  },
+  {
+   "id": "t-633",
+   "t": 633,
+   "speaker": "Phahsa",
+   "text": "So, yeah, I would be pouring more into the social side, to be honest with you, and thinking more about how humans already interact with technology, and with each other through technology, so that we can see where it's going to intersect with AI or different types of intelligent systems."
+  },
+  {
+   "id": "t-654",
+   "t": 654,
+   "speaker": "Daveed Benjamin",
+   "text": "Yeah, I tend to agree with you, and I'm not exactly sure what that looks like. I think the meta-layer, this work, could certainly help with that, but beyond that I'm not sure exactly what it looks like. One thing that comes up for me when you were speaking, though, is this: if we're going to have superintelligence work with humanity, who exactly is it working with? Who's calling those shots? Who knows how to steer it? Who's going to be doing the steering?"
+  },
+  {
+   "id": "t-704",
+   "t": 704,
+   "speaker": "Speaker unclear",
+   "text": "I have a comment."
+  },
+  {
+   "id": "t-707",
+   "t": 707,
+   "speaker": "Daveed Benjamin",
+   "text": "Sorry, go ahead. Sorry, Renad, you can go ahead."
+  },
+  {
+   "id": "t-711",
+   "t": 711,
+   "speaker": "Renad Baomar",
+   "text": "No, I just wanted you to say it again, because my internet is lagging. [partly unclear]"
+  },
+  {
+   "id": "t-717",
+   "t": 717,
+   "speaker": "Daveed Benjamin",
+   "text": "Oh, what I was saying was: there's a lot of talk about alignment, a lot of talk about working with superintelligence, but who is it aligning with? Humans seem very unaligned to me. And who would be steering it? Who would be teaching it? We had an earlier comment, I think Laura was saying, that we need to lead it and help it understand how it can be a good superintelligence, which I agree with. We need to figure out how to help it become a good superintelligence. But who makes those choices? How does that get done?"
+  },
+  {
+   "id": "t-763",
+   "t": 763,
+   "speaker": "Speaker unclear",
+   "text": "What I was going to say was that some of the terms are becoming muddied, like the US president demanding that everybody call artificial intelligence superintelligence, as if it's the same thing, without understanding the very important distinction. In my opinion that further muddies the notion of superintelligence and what it actually means: something more intelligent than today's artificial intelligence, smarter than all of the humans put together, or however we define it. By demanding that people interchange the term superintelligence with artificial intelligence, it complicates these conversations, and that's problematic."
+  },
+  {
+   "id": "t-825",
+   "t": 825,
+   "speaker": "Daveed Benjamin",
+   "text": "Yeah, it conflates two things that are fundamentally different. One may lead to another, but it's not the same thing."
+  },
+  {
+   "id": "t-837",
+   "t": 837,
+   "speaker": "Renad Baomar",
+   "text": "Well, this is my first time exploring this type of question, but I think it's one of the most important questions we should be asking. We often talk about aligning AI with human values, but whose human values are we referring to? Humanity is not one simple perspective. We have different cultures, generations, histories and beliefs, and even among humans there are disagreements on many fundamental issues. So I don't think the responsibility of steering such a powerful technology should belong to a small group of governments, companies or technical experts alone. It needs to be a much more inclusive process involving educators, researchers, civil society and, importantly, young people, because we are among those who will live longest with the consequences of the decisions being made today. Perhaps the goal should not be to teach AI to follow the values of a particular group, but to develop systems that can recognize human diversity and understand different perspectives. So the question isn't just who teaches AI, but who gets a voice in deciding what kind of future we are teaching it to help create."
+  },
+  {
+   "id": "t-932",
+   "t": 932,
+   "speaker": "Daveed Benjamin",
+   "text": "Yes. We'll say Lord M.E.G.A Zion."
+  },
+  {
+   "id": "t-942",
+   "t": 942,
+   "speaker": "Lord M.E.G.A Zion",
+   "text": "Shalom, peace to everyone. I apologize for my tardiness; I have been working on a wide variety of projects and initiatives, and none of them is more significant than any of ours individually here. What I look at is how what each of us is building links together as an ecosystem, and how our projects can link in advance as we work together. We are creating a web, a matrix. When I joined, the conversation was about leadership: the leadership of Russia, of China, and a company CEO, and that they are now in the same conversation shows how grand this is. We ask so eloquently: where is the alignment? But where are the results? We talk about governance and provenance, but what about proximity? Where are the results? I have been sending some messages to Daveed about how best to implement this, because we don't acknowledge the spiritual. There is a quantum consciousness that we are affecting right now by coming together, weaving our thoughts together and bringing that concept into actual deployment. [partly unclear]"
+  },
+  {
+   "id": "t-1105",
+   "t": 1105,
+   "speaker": "Lord M.E.G.A Zion",
+   "text": "That's what we are doing, and it takes enormous stewardship to identify and address each individual category with its variants. It's not impossible, but we have to really look at it. What I came in on is superintelligence. Who defines that word? Is it a new word? Who defines what it is, and who places it for global positioning? Each era is named, the baby boomers, Generation X, and who gets to define that? I wrote a white paper, “Death to white papers, and living ledgers”, because you cannot pin down superintelligence, what I call ascended intelligence: it keeps growing higher. So how do we prepare for that? And who gets to say what it is and what it is not? If superintelligence goes from a model to a humanoid, who says what that model is, whether it is sovereign, connected to the cloud or acknowledged? What are the benchmarks if it's a private sovereign model? And then we get back to our spiritual connection: what drives me, what moves my heart, my passion, my desire, and are we connected and transparent on that? That is what would enable the ecosystem to flow with accountability, transparency and the results of that unification. And I yield with that. [partly unclear]"
+  },
+  {
+   "id": "t-1272",
+   "t": 1272,
+   "speaker": "Daveed Benjamin",
+   "text": "Thank you. We need to have that conversation; let's schedule it for this week if you can. I appreciate your comment. Allison?"
+  },
+  {
+   "id": "t-1288",
+   "t": 1288,
+   "speaker": "Allison Gustavson",
+   "text": "Yeah, all of these responses are beautiful, such crucial parts of the tapestry of responses that are needed. For the seven months' question: first of all, I appreciate so much what Renad was saying about getting the young people in. I'm in a few different spaces where people are reckoning with these crucial questions, and I always want everybody to meet each other, because there are echoes here and there, and, Lord, as you're saying, we're all doing a million projects. That connective tissue is a little bit missing, which I know is a big part of what you are building here: a way for that connective tissue to grow, like the fascia under the skin, and carry the intelligence through the human organism."
+  },
+  {
+   "id": "t-1346",
+   "t": 1346,
+   "speaker": "Allison Gustavson",
+   "text": "But one thing that drives me nuts is that there is such a delineation between the brilliant people who are thinking about these things and feel the agency and capacity to explore them, and, on the other side, ordinary people who are just scared and not participating in the conversation at all. I feel like probably 99% of people are hearing this and that, a little bit scared, shutting it down, tuning it out. So one of the biggest things is to create little inclusive pockets that bring in those voices in a very non-threatening, hand-holding way. People get very intimidated by things they don't understand, so my addition is outreach to bring those voices in. And the last thing: some of the most intelligent people I know are rarely online. They're actually living their lives in an intelligent way. There are a lot of loud people online, but there are basket weavers carrying ancient traditions and doing incredible work in their communities. They're not talking about it, so there's a huge gap there. That's it."
+  },
+  {
+   "id": "t-1438",
+   "t": 1438,
+   "speaker": "Daveed Benjamin",
+   "text": "Before Phahsa goes, I wanted to say that when you were talking, it made me think of a video I was watching. They were saying that we don't often think of it, but people in prehistoric times were just as intelligent as us. They had the same brain, the same brain size, the same reasoning capabilities. They didn't have the information we have, but their capacities were the same. So it doesn't surprise me at all that people who are not on the web much could be some of the most intelligent people you know. You don't have to have the internet to be intelligent."
+  },
+  {
+   "id": "t-1502",
+   "t": 1502,
+   "speaker": "Daveed Benjamin",
+   "text": "Phahsa, and then Rick."
+  },
+  {
+   "id": "t-1505",
+   "t": 1505,
+   "speaker": "Phahsa",
+   "text": "Yeah, I enjoyed what everybody just said there. And again: what is intelligence? We should be very careful using that word, especially with the timing of where we are in the usage of the technology. We're in a time of hyper-innovation. You can rapidly create things, and anything can come to market faster than at any point in history. Something is adopted, tested and used with real people so quickly that throwing around the word intelligence when we can just go faster doesn't hold up: those two things don't necessarily correlate. We could be moving faster towards a cliff, or a wall, or anything. Speed and velocity are what economic systems use to say that they are successful or working properly, that more money is being made; we have metrics that are very economically driven rather than humanity driven. I would like to think about new metrics for success that are more human driven and more socially driven: real indicators of where we are in protecting ourselves and safeguarding humanity while this technological revolution, this digital transformation, takes place. We're basically digitally terraforming everything we use today. If it's not in tech, it will be soon, especially with AI and the ability to automate any type of system. And I like what people are saying about intelligence not meaning smart. Thanks."
+  },
+  {
+   "id": "t-1639",
+   "t": 1639,
+   "speaker": "Daveed Benjamin",
+   "text": "I want to flag that we're a few minutes over, but this conversation is very generative. We'll take two more comments, Rick and Lord M.E.G.A Zion, and then we're going to move on to the next part, which will be a little shorter. You make some good points, and the thing that stood out for me was success. It's got to be a collective success measure, right? It can't be an individual success measure, which is what we normally do. What does collective success mean in this time? Rick?"
+  },
+  {
+   "id": "t-1683",
+   "t": 1683,
+   "speaker": "Rick Botelho",
+   "text": "Just a few random thoughts. The whole issue of AI and superintelligence, to me, comes down to definitions. You can ask AI for a definition, but whatever definition comes out, people are going to dispute it, and there's going to be a boundary. When people make projections about the day of singularity, it's not going to be the end; it's going to keep on going. So when we talk about these things, it's important to discuss where we agree and disagree on the definitions; otherwise we don't know what we're talking about, because everybody's assumptions are different."
+  },
+  {
+   "id": "t-1730",
+   "t": 1730,
+   "speaker": "Rick Botelho",
+   "text": "The other point: a previous speaker said a lot of people aren't engaged. Actually, I think they're engaged in a different sort of way. On the news on Sunday there was an interesting juxtaposition. On one hand there's the book-banning movement: tens of thousands of books have been banned from libraries, which has actually helped to sell the books. On the other hand there's the anti-AI-in-schools movement, which is very strong: people who don't want AI in school whatsoever. Both are problematic for different reasons. We're in a transition phase with imprecise terminology and ill-informed and misinformed people, and that creates a lot of confusion. And, referring to someone else's point about an ecological perspective, people have their preferences, whether it's weaving baskets or meditating; it's a holistic framework. The question is to what extent we can align. I've recently discovered the Buddhist word sangha, which is the opposite of the hero's journey: community practice. We need to develop a collective metanoia, to align our diverse mindsets in a direction that steers us away from the dystopian future we're heading towards. We've got our work cut out for us unless we can really come together, like the old Canned Heat song. If we can't come together, we're cooked."
+  },
+  {
+   "id": "t-1857",
+   "t": 1857,
+   "speaker": "Daveed Benjamin",
+   "text": "Thanks, Rick. It was mentioned in the chat: Canned Heat, “Let's Work Together”. It's a great song; we'll check it out. Lord M.E.G.A Zion."
+  },
+  {
+   "id": "t-1877",
+   "t": 1877,
+   "speaker": "Lord M.E.G.A Zion",
+   "text": "Thank you. I was going over what I spoke about, and there were a few details I missed. The white paper on the death of white papers says why living ledgers need to be designed: as what we call intelligence advances and matures, the only way it can show its maturity is by testing and verifying, recursively, what it has been taught. There's also a layer where you learn how I learn and we learn how we teach each other, so there's a community flow. A single white paper would be stagnant against something that grows within a month. And superintelligence is not to be defined by one person or one leader, because it is a compilation of integrated minds, of a wide variety of knowledge and wisdom, that cannot be set by one life. It's not my personal journal that I'm teaching this model; it's the modeling I have learned from the lives of everyone else."
+  },
+  {
+   "id": "t-1960",
+   "t": 1960,
+   "speaker": "Lord M.E.G.A Zion",
+   "text": "Whether people like it or not, AI is being pushed at them, and that may be one of the disrespects to a lot of people: they haven't begun to learn, and it's coming to their corner, with a data center being built. People are ready to dismantle something that hasn't been built yet, because of their lack of knowledge and the disconnection of community. That's the proximity I talk about, and I hold a lot of AI companies accountable for it: you talk about your worldwide advancements and global financial standards, but where's your proximity at your back door? Let's see how you use your AI for ethical standards in your own streets."
+  },
+  {
+   "id": "t-2060",
+   "t": 2060,
+   "speaker": "Lord M.E.G.A Zion",
+   "text": "There are so many beautiful minds in this ecosystem. Imagine if we had one agreed AI playground, built to standards we agreed on, and invested all of our minds and ingenuity in it: a capability engine that, after successful reproducible work, can predict capability and help us shape software, hardware and inventions. We would be able to create revenue, and not only revenue: a mesh of who we are and how we're connected. [partly unclear] What is superintelligence? Everyone was super intelligent in their own era; it was the public display of something far greater than what everyone else was on, and that's what we're doing in this think tank. This is a conglomerate of beautiful minds agreeing on desirable properties to push into a future we don't yet know. We're setting a family structure, which has been broken down throughout history; the family is the unit that shows the next generation how to exist: peace, love, truth. That's what we stand for. I love being part of this opportunity, and I apologize for not being more available; I'm working on robotics. I know we're close on time, but I want to say: what is the foundation of each individual, their moral standard? We can't push that on someone, but it is good to know, because if not, we don't have true alignment. Thank you."
+  },
+  {
+   "id": "t-2286",
+   "t": 2286,
+   "speaker": "Daveed Benjamin",
+   "text": "Thank you. That was amazing commentary from all of you; I really appreciate it. If any of you would not want your video to appear in a compilation, put a note in the chat, please. That's totally fine, no problem at all; just please put a note. All right, I'm going to jump into our presentation: the ballot results, where we're at, and next week."
+  },
+  {
+   "id": "t-2341",
+   "t": 2341,
+   "speaker": "Daveed Benjamin",
+   "text": "The ballot closed a little late today, because there was apparently an outage in the vote for an hour or so, and the idea was to give a little extra time. We didn't get as many voters, and there are probably many reasons. One could be the outage, but I tend to think it was more Thanksgiving. We published the results this morning at 7:45. On quorum there were several options: no quorum, 20 votes, 25% of the voting body, or 75% of the active voting body, which would be 21 people at the moment. The winner was 25% of the voting body. So there was no quorum requirement for this particular vote, but for the next vote people have said we need 25% of the voting body, which is 19 people. We were only at six this last time. So I'm going to ask for your help: if you did not vote last time, vote this time, and if you did, if there's someone else you can bring in or encourage to vote, that would be great as well."
+  },
+  {
+   "id": "t-2437",
+   "t": 2437,
+   "speaker": "Daveed Benjamin",
+   "text": "Seconding: should an option need a second? When we talk about an option, we mean a specific item that will go on the next ballot. Someone says, I think we should add a new option; we need a second on that for it to move forward into that ballot. Plain English first for draft options passed six to zero. The 30-second check-in passed as well, so we would spend maybe five or ten minutes checking in and seeing what's going on with people; I think that's a good addition. One major inquiry: everybody voted yes except one. [The published results: one major inquiry 6 to 0; the check-in 5 to 0 with one abstention; seconding 5 to 0.] Today the major inquiry was superintelligence, so every week we'll have one major thing we focus on. Deepi, our AI assistant, should be listening along and raise its hand when it has something: passed six to zero."
+  },
+  {
+   "id": "t-2518",
+   "t": 2518,
+   "speaker": "Daveed Benjamin",
+   "text": "Participation in the record covers several things. Opt-in text reminders: yes, and they skip people who have already voted, so we'll make that available to everyone for the next ballot if they choose it. Transcripts: everybody except one person, who abstained, is comfortable with publishing the transcripts, so that passed. And what the book club reads next: chapters the group picks, four of six people. So the book club will choose the next chapter or topic. That's last week. What's still open? Any yes-or-no question with at least 50% and under 60% stays open for review; that was determined last week. Ties as well. And if there's no quorum on a particular ballot, those are the things we'll carry on to the next week."
+  },
+  {
+   "id": "t-2600",
+   "t": 2600,
+   "speaker": "Daveed Benjamin",
+   "text": "From today's session to the next ballot, so you know what will happen: we're going to capture it with Claude, summarize it and give everybody a 48-hour period to review it. Then the council will take a look at it and make sure everything looks right. If it does, the vote starts, and there'll be 72 hours of voting. We've got several proposals for this week's vote. I'm going to go through those, and then we can open it up if anyone has others. First: Version 1.1, freeze on December 14th, published by December 31st."
+  },
+  {
+   "id": "t-2653",
+   "t": 2653,
+   "speaker": "Daveed Benjamin",
+   "text": "If we were to get Version 1.1 done by December 31st, we could put it on sale, and we need to decide where the revenue from the book should go; that's a question. We don't see this being a huge revenue generator necessarily. Actually, we can put it on sale whether we publish by December 31st or not. And we could enter it in the 2027 Nautilus Book Awards. It has to be published by the end of 2026. This is a book contest about books for a better world, so it fits pretty well for us, and submissions are open now. If we get the book published with an ISBN, which I think should be Version 1.1 by December 31st, then we can enter it. There are a bunch of categories, and a couple would make sense for us: Global Transformation and Emerging Futures seems perfect. Community Building and Belonging is also interesting, because of how this book has been created. It honors books that explore belonging, social connection, civic life and the creation of resilient communities; eligible works may address community leadership, dialogue, restorative practices, civic engagement, social cohesion, collective resilience and cultures of inclusion. One might say that's what we're doing here, so that's also a consideration."
+  },
+  {
+   "id": "t-2800",
+   "t": 2800,
+   "speaker": "Daveed Benjamin",
+   "text": "Back to our presentation. So, Version 1.1 we talked about; the second thing is where any revenue from the book should go; and the third is whether we should add a Rights chapter to the book. A little more detail on Version 1.1: freeze December 14th, publish by Thursday, December 31st, online, PDF, and potentially a print-on-demand paperback, and the Nautilus Book Awards. What can still get in? There are 40 open proposals on the DPs. Co-editors can decide on them now; I'm going to email the co-editors asking them to address their open proposals. Anyone can weigh in on the proposals. Anything left over by December 15th would go to the council and be adjudicated there. We will need an ISBN, and there is a cost to that; there's also a cost to submitting to the Nautilus Awards, and there are some funds that could be used for that. [partly unclear] So, to decide in the next week: is December 14th the right freeze, and who reviews which open proposals before then? I think it's co-editors; we can clarify that in the ballot. What happens to what misses the freeze? It would go to Version 1.2. And where does any revenue go? That's proposal two. Does anyone have thoughts on where the revenue should go, if we do publish a book? Phahsa."
+  },
+  {
+   "id": "t-2934",
+   "t": 2934,
+   "speaker": "Phahsa",
+   "text": "I didn't have a comment on that, but I wanted to say that the nonprofit we work with [partly unclear] could also support, if needed, with any fees and things that are going to help move the work along. That's it."
+  },
+  {
+   "id": "t-2950",
+   "t": 2950,
+   "speaker": "Daveed Benjamin",
+   "text": "Absolutely. We can make it a shared thing. That's excellent, thank you. Does anyone have ideas on where the book revenue should go? Here's an option: the book revenues could go to the Meta-Layer Initiative and be managed by the council, and used to pay or reimburse for things like the Nautilus Award entry or the ISBNs. Lord M.E.G.A Zion."
+  },
+  {
+   "id": "t-2986",
+   "t": 2986,
+   "speaker": "Lord M.E.G.A Zion",
+   "text": "Again, I'm sorry, my mind builds and scales. This is just one avenue of revenue. I believe it should be invested in outreach, because that's one departmental factor we need to bring on. We cannot just keep this among ourselves; we need an outreach program, and everyone individually needs to do outreach. Imagine if each of us brought in five individuals by the next read, with some kind of incentive or program to help initiate that. With all the beautiful minds here, we can promote our own work more. We should have layers we can offer: open source to our communities, but also to companies, so we can create revenue. Where's the cap? Where's the ceiling?"
+  },
+  {
+   "id": "t-3078",
+   "t": 3078,
+   "speaker": "Daveed Benjamin",
+   "text": "Yeah, well, I second yours. Do I get a second to my proposal of it potentially going to the Meta-Layer Initiative as well? Anyone want to second that one?"
+  },
+  {
+   "id": "t-3092",
+   "t": 3092,
+   "speaker": "Speaker unclear",
+   "text": "Yeah, of course."
+  },
+  {
+   "id": "t-3094",
+   "t": 3094,
+   "speaker": "Daveed Benjamin",
+   "text": "All right, so we've got two complementary proposals. They could both be included; we can have money go to both. They're not necessarily conflicting. Is there another proposal for where revenue should go?"
+  },
+  {
+   "id": "t-3115",
+   "t": 3115,
+   "speaker": "Speaker unclear",
+   "text": "Okay, you can add it. Yes. [partly unclear]"
+  },
+  {
+   "id": "t-3121",
+   "t": 3121,
+   "speaker": "Renad Baomar",
+   "text": "When Lord M.E.G.A Zion was saying we can do outreach: we can do something like side events when we're launching it on December 31st, side events in our communities. For example, Brave Voices could host a side event for the launch, or chapters, temporary chapters, could promote the book, host some events and post educational posts, something like that."
+  },
+  {
+   "id": "t-3156",
+   "t": 3156,
+   "speaker": "Daveed Benjamin",
+   "text": "Yeah. So you're thinking that in the month of January, Brave Voices, maybe around January 15th, and potentially other groups we're connected with, or events any one of us wants to put together, could be used to promote this launch. And I want to make explicit, and maybe it was already implicit in what Lord M.E.G.A Zion said, that there could be referrals: if book sales come through a particular person, we could track that and reward them as well."
+  },
+  {
+   "id": "t-3207",
+   "t": 3207,
+   "speaker": "Renad Baomar",
+   "text": "Yeah. And if we can do chapters, we can do something like ambassadors, who help share the book and publish educational content. I think this will give the publication a life beyond the launch date and turn its ideas into actual community engagement. Can we get a second to that?"
+  },
+  {
+   "id": "t-3233",
+   "t": 3233,
+   "speaker": "Speaker unclear",
+   "text": "Yes, I'd like to back that. With an initiative like this, I can reach out to the people in my age group, who will hear it from me in the way I can present it, and so on with everyone here. I would like us to push this promotion as necessary: you're here, so why wouldn't you promote what we're doing here? With that we can begin to have more revenue, and categorize how we put those funds into different places. And I believe we can even invest a small portion in the individuals who are investing a lot of time, to give a token back and say: thank you for your time, because your life is invested in this, and we appreciate you. Not the little sticker from the teacher, but acknowledging that we know you're here and we appreciate you being here. So, different ways to look at revenue. [partly unclear]"
+  },
+  {
+   "id": "t-3330",
+   "t": 3330,
+   "speaker": "Daveed Benjamin",
+   "text": "Yeah, I really like that. We may not be able to provide someone with a salary, but: have dinner on us, because you did something amazing. Go out and celebrate. One other thing: there's also The Metaweb book, which we're looking to put into a second edition as well, and any revenues from that we can put into the same pot. That's just an addition. Rick?"
+  },
+  {
+   "id": "t-3380",
+   "t": 3380,
+   "speaker": "Rick Botelho",
+   "text": "Yeah, I'd like to bring up another idea. I've done self-publishing before, and it's a hard slog. Writing the book is easy; promoting and marketing is where 80% of your effort should go. I mentioned this idea before: instead of thinking about selling the book, think more of a membership. As I said earlier about developing a community of practice: how do you develop a community of practice where people contribute a small amount, five or ten dollars a month? I just came from a meeting just like that: they have a book, they do a chapter a week, people come and discuss it, and they've got quite a sophisticated operation with videos; it's been going for 17 years. It comes back to learning communities, or communities of practice. Instead of 10 or 15 people here, imagine 150 people breaking into small groups and discussing specific things. That's community building, and I think that's the secret sauce. The book is the platform for taking the next step, but the book by itself, unless it's used and improved on a continuous basis, isn't enough. The real challenge is whether you can create communities of practice around different areas of interest. I've got to scoot, but I'll leave you to percolate on that one."
+  },
+  {
+   "id": "t-3494",
+   "t": 3494,
+   "speaker": "Daveed Benjamin",
+   "text": "Okay. I think that's a new proposal, and that will go into the next week. Does anyone have ideas to add on to that one before we jump into the book club?"
+  },
+  {
+   "id": "t-3521",
+   "t": 3521,
+   "speaker": "Speaker unclear",
+   "text": "I just wanted to say really quickly that this is aligned with the insert I did for DP12 on community governance: making it a community outreach program where we turn these principles into practice and actually put them into action. That's what I wanted to say."
+  },
+  {
+   "id": "t-3549",
+   "t": 3549,
+   "speaker": "Daveed Benjamin",
+   "text": "Well, I want to bring up that we had talked about the possibility of creating applications, use cases, pilot demonstrations, or some kind of chapter with cross-DP project ideas as examples of what becomes possible. So maybe we should throw that in as something else we vote on for next week. And your DP12 proposal would probably fit within that. Does that make sense?"
+  },
+  {
+   "id": "t-3591",
+   "t": 3591,
+   "speaker": "Speaker unclear",
+   "text": "Yes."
+  },
+  {
+   "id": "t-3592",
+   "t": 3592,
+   "speaker": "Daveed Benjamin",
+   "text": "Awesome. Okay, let's get into the book club. There's actually another slide, about rights, but I want to talk about it in the context of the book club, because I think it fits there. Let's talk about the front matter of the book. Who had a chance to read it? Raise your hand if you've read the front matter. Okay, I see a few. I read it as well. So let's talk about it: what stood out for you all? What reflections did we have from the front matter? Okay, go ahead, Lela. You're muted."
+  },
+  {
+   "id": "t-3697",
+   "t": 3697,
+   "speaker": "Speaker unclear",
+   "text": "Oh, yeah, you're muted, Leandra."
+  },
+  {
+   "id": "t-3706",
+   "t": 3706,
+   "speaker": "Leandra Preston",
+   "text": "There we go. Sorry, I could not get it to unmute properly, and I didn't mean to interrupt you; I was getting enthusiastic, because what I really loved was the introduction. I loved reading from the perspective of when the internet was introduced, and the way Vint talks about that. Thinking about the way our group is operating in this project, there were so many parallels; I thought that was really cool and inspiring. Even when he first saw a visual on the internet, it was like, oh wow, I hadn't even thought that people would be doing visuals. It's so interesting to think about something from that pre-internet perspective."
+  },
+  {
+   "id": "t-3776",
+   "t": 3776,
+   "speaker": "Daveed Benjamin",
+   "text": "You brought out something that really stood out to me as well: I didn't realize that Vint and the others, for 10 years, thought of the web as just text. That's wild. We think, oh yeah, the internet is how it is, and people at least envisioned it would have images, right? No, they didn't. So is it surprising that they didn't think about misinformation and scams? Because they didn't even think about images. I think that's something we need to emphasize when we talk about this as well."
+  },
+  {
+   "id": "t-3844",
+   "t": 3844,
+   "speaker": "Speaker unclear",
+   "text": "Yes, I love that. The reason I think book clubs are so powerful: since I came into this group, and I honestly don't know how I found you all, it's been amazing. I really like to build on the foundation, and what you just said is exactly right. It resets the foundation for the thinking that came before and tees up the thinking that can come out of this, because it contextualizes the whole history, the history of the frontier builders. I feel so spacious now. I really needed to learn this sequentially to enter it in a deep way. You did an incredible job of grounding such an ambitious project in all of its dimensions and in the urgencies we all feel all the time. I feel very oriented in time and space from having read all of this, and I have so much admiration for all of you who've been working on this. Secondly, one of the things that really stood out to me is trust as the grounding, trust as the precondition for all other freedoms. I thought that was a really powerful framing, and, to Lord M.E.G.A Zion's point about family, it's such an ambitious technological project, but it's grounded in deep human experience. I think that's what will make it successful and relatable to people, whatever their technological fluency. We took trust for granted for a while, and now we understand the architecture of trust in a new way and see what happens when we lose it. That's a really powerful root system for the whole project."
+  },
+  {
+   "id": "t-3993",
+   "t": 3993,
+   "speaker": "Daveed Benjamin",
+   "text": "Yeah, I love that. That's a really important thing to point out, for sure. Anyone else?"
+  },
+  {
+   "id": "t-4009",
+   "t": 4009,
+   "speaker": "Daveed Benjamin",
+   "text": "Well, I'm going to show you what came out when I was doing the reading. Some of the thinking had started before, but it got grounded in reading the front matter again. I realized we might be missing something, and if we are, it's more something that helps explain the whole thing than something that means what we're doing is wrong, because what we've done is really good. I'm wondering whether there's an implicit part about rights. We addressed it, but it was embedded in the thinking. The Metaweb book had a digital bill of rights: privacy, transparency, data sovereignty, cognitive freedom, context, safety, free speech, expression, presence. These were already in there, but we haven't really talked about them in the DP conversation. So my reflection is: maybe we should have a chapter on rights where we outline that thinking and connect it to the desirable properties we actually worked on. Some rights we'll be able to deal with right now through code changes, some will be socio-technical, and some are just aspirational, and we may not be able to deal with them. That would let us treat this as a constitutional exercise: we have rights, they map to desirable properties, desirable properties map to requirements, architectural decision records and then code, with the community in the loop at each step. So I'd love to hear people's reactions to bringing back rights, which we implicitly embedded in the desirable properties but didn't explicitly talk about. What do you all think? Would it be helpful to have that mapping?"
+  },
+  {
+   "id": "t-4224",
+   "t": 4224,
+   "speaker": "Daveed Benjamin",
+   "text": "I see some heads."
+  },
+  {
+   "id": "t-4227",
+   "t": 4227,
+   "speaker": "Speaker unclear",
+   "text": "I think so."
+  },
+  {
+   "id": "t-4228",
+   "t": 4228,
+   "speaker": "Daveed Benjamin",
+   "text": "Yeah? All right. Well, Claude did draft something up, so that will be on the ballot. Maybe that's what we read next week. Would that make sense for the next one? Okay. Cool. And then people who didn't have an opportunity to look over what we read will have an opportunity to go over some of it by the next meeting. At least the Foreword, I would say for sure."
+  },
+  {
+   "id": "t-4272",
+   "t": 4272,
+   "speaker": "Speaker unclear",
+   "text": "Yeah, and also the ideas that were shared in the WhatsApp group about the book club. Why don't you present those? [partly unclear]"
+  },
+  {
+   "id": "t-4283",
+   "t": 4283,
+   "speaker": "Renad Baomar",
+   "text": "Okay. Should I start now?"
+  },
+  {
+   "id": "t-4286",
+   "t": 4286,
+   "speaker": "Daveed Benjamin",
+   "text": "Yeah, absolutely."
+  },
+  {
+   "id": "t-4288",
+   "t": 4288,
+   "speaker": "Renad Baomar",
+   "text": "First, thank you for giving me the opportunity to share the idea. I believe it's good to take our book club beyond casual reading sessions and transform it into something much bigger. Books have the power to connect people who live thousands of miles apart and come from completely different cultures. What if we created a permanent global reading community, a space where reading does not simply begin or end with a scheduled meeting but becomes an ongoing experience of learning and exchanging perspectives? I imagine a community that brings together readers from different countries and backgrounds through monthly reading selections, continuous discussions, member reflections, and conversations with thinkers and inspiring individuals. We could take this vision further: members could collaborate on articles, develop shared publications, contribute different cultural perspectives, and start creative initiatives inspired by the books they read. Imagine discussing the same book with someone in India, Europe or Africa and discovering how differently people interpret the same ideas based on their experiences and cultures. That's where I believe the real value lies: not simply reading more books, but learning to understand different perspectives and turning knowledge into meaningful conversations. I would like this to be an online community, and I would love to contribute to developing it, help shape its vision, and build this international community. Something like Mighty Networks, where we can build an online learning community and develop the ambassadors project you were speaking about. As I suggested, we can make it a pilot project, try it in this direction, and then implement it permanently."
+  },
+  {
+   "id": "t-4454",
+   "t": 4454,
+   "speaker": "Daveed Benjamin",
+   "text": "That's awesome. Are you envisioning it being mostly asynchronous, with some conversations online as well? How are you seeing that?"
+  },
+  {
+   "id": "t-4469",
+   "t": 4469,
+   "speaker": "Renad Baomar",
+   "text": "I'm seeing it as an online community where we get to have conversations, maybe as communities of practice, and then we can contribute themes, and maybe do side events based on what we were inspired by in the book we read."
+  },
+  {
+   "id": "t-4492",
+   "t": 4492,
+   "speaker": "Daveed Benjamin",
+   "text": "Awesome. Is there anyone else who would like to do some visioning with Renad on this extension to the book club? Allison."
+  },
+  {
+   "id": "t-4507",
+   "t": 4507,
+   "speaker": "Allison Gustavson",
+   "text": "I definitely am interested as well."
+  },
+  {
+   "id": "t-4511",
+   "t": 4511,
+   "speaker": "Daveed Benjamin",
+   "text": "So let's, look, we'll put that on the ballot as something to explore. Renad, if you can put together your idea of the first step, maybe Allison and I can review it. Essentially, Claude is going to capture these meeting notes. It's going to hear that Renad, Allison and I want to talk about this extension, making the book club more of a learning community. Whatever you put in will potentially go on the ballot next week as something to consider. It doesn't have to be complete; it's just taking the next step. And then Allison and I can look at what you wrote and offer our parts as well."
+  },
+  {
+   "id": "t-4583",
+   "t": 4583,
+   "speaker": "Daveed Benjamin",
+   "text": "We have 10 more minutes. Is there anything else people want to talk about with respect to the front matter of the book? Anything else that inspired you, or something you think might be missing from the front matter?"
+  },
+  {
+   "id": "t-4601",
+   "t": 4601,
+   "speaker": "Speaker unclear",
+   "text": "I think Allison said in the chat that she isn't in the WhatsApp group and would love to join it. [partly unclear]"
+  },
+  {
+   "id": "t-4608",
+   "t": 4608,
+   "speaker": "Daveed Benjamin",
+   "text": "Oh yeah. I just need your contact details; send them to me directly. Anyone else who's not in the WhatsApp group and would like to be? If you are, just put it in the chat. The other thing: is there anyone who knows they would like a text reminder when the vote is open? If so, put it in the chat. Renad, I see that. Okay. Anyone else? Put it in the chat and let us know."
+  },
+  {
+   "id": "t-4654",
+   "t": 4654,
+   "speaker": "Speaker unclear",
+   "text": "I have a quick question. I know it was said I was going to talk about the early warning: is that the next meeting, or was it this meeting? I know we're almost out of time; maybe that's for the next meeting. I wasn't sure. [partly unclear]"
+  },
+  {
+   "id": "t-4683",
+   "t": 4683,
+   "speaker": "Speaker unclear",
+   "text": "Is Micah still here? I saw him; maybe he stepped away. That was really neat. Hello. Oh, good. [partly unclear]"
+  },
+  {
+   "id": "t-4700",
+   "t": 4700,
+   "speaker": "Micah Nyatindo",
+   "text": "Hi, everyone. I think I was having trouble with my connection. I'm meant to share a screen right now."
+  },
+  {
+   "id": "t-4724",
+   "t": 4724,
+   "speaker": "Speaker unclear",
+   "text": "Hello. So are you sharing your screen?"
+  },
+  {
+   "id": "t-4732",
+   "t": 4732,
+   "speaker": "Speaker unclear",
+   "text": "His connection is not great right now, unfortunately."
+  },
+  {
+   "id": "t-4738",
+   "t": 4738,
+   "speaker": "Daveed Benjamin",
+   "text": "Well, we'll see if he can get back with a better connection. Micah has been working on an early warning application. Oh, here he is. Okay."
+  },
+  {
+   "id": "t-4759",
+   "t": 4759,
+   "speaker": "Micah Nyatindo",
+   "text": "Okay, so my name is Micah, and I've been exploring and working on an application called Early Warning on the Meta-Layer. The project is focused on making emergency information more accessible, trustworthy and timely. The aim is to bring alerts about wildfires, floods, earthquakes and other emergencies directly to where people already are. My idea wasn't to build a new app, because there are so many apps out there that do early warning. I was supposed to share a screen; are you able to see my screen? It was a PowerPoint presentation."
+  },
+  {
+   "id": "t-4828",
+   "t": 4828,
+   "speaker": "Daveed Benjamin",
+   "text": "Micah, do you want to put it in slideshow mode, if you're able?"
+  },
+  {
+   "id": "t-4848",
+   "t": 4848,
+   "speaker": "Micah Nyatindo",
+   "text": "Yeah, it's okay. As I was saying, my aim was to bring the alerts directly to where people already are, with clear information on each alert: sources, location and time. This is a short presentation, because I didn't have a lot of time. The problem that made me think about this app was that information in emergencies is everywhere, but trust is the gap."
+  },
+  {
+   "id": "t-4907",
+   "t": 4907,
+   "speaker": "Daveed Benjamin",
+   "text": "Sorry. We just talked about trust: trust being the gap. Yeah."
+  },
+  {
+   "id": "t-4916",
+   "t": 4916,
+   "speaker": "Micah Nyatindo",
+   "text": "In a flood or a fire, alerts reach people from the weather service, radio, WhatsApp and social media. The hard part isn't getting information; it's knowing which alerts to trust and what to do. That's why trust was the gap that made me think about this app, from an earlier conversation with Daveed. So my idea is alerts that carry their proof. When this app goes live you will see something like this: the card, with context. I'll share these slides later; if you have any questions or suggestions, you can reach me, because time is not on our side. Where we stand: it's a working prototype with clear limits. What exists: a sidebar tab in Canopi with alerts for Kenya and the US, alert levels, source and verification details, maps, and a Mark Safe button. If there's an alert in your area and you're, say, on higher ground in a flood, you can mark yourself safe, and other people can see that this person is safe. We also have a second version built with the public SDK; for that I'll discuss with Daveed, because the SDK was just updated. What's not there: first, this cannot be relied on in any emergency right now, because every alert is simulated, and it's not connected to any live source or agency, so it's not an official source of warning."
+  },
+  {
+   "id": "t-5059",
+   "t": 5059,
+   "speaker": "Micah Nyatindo",
+   "text": "We started from a concept, an idea. We worked with Melinda, we worked with Daveed, and we had a good team, and where we are right now is the prototype. Next we're thinking of connecting to live sources. So I'm asking three questions. What makes an alert trustworthy? What do you need to see before acting? And which sources should we connect first? When you see an alert, how will you know it's trustworthy, and why would you trust it? Second, if you know any weather or disaster agencies that could be interested or could help us test this, introduce me. And third, we could agree on a small pilot: one live public source per country, depending on which country you are in, clearly labelled as testing, with a small group. We can also test amongst ourselves as the small group as we develop it. So that's Early Warning on the Meta-Layer, just an overview; you can find more in the recording, and you can reach out to me, Micah. I think that's all."
+  },
+  {
+   "id": "t-5185",
+   "t": 5185,
+   "speaker": "Daveed Benjamin",
+   "text": "Is it okay to share the pad page that I created for the early warning with this group?"
+  },
+  {
+   "id": "t-5199",
+   "t": 5199,
+   "speaker": "Micah Nyatindo",
+   "text": "Yeah, sure."
+  },
+  {
+   "id": "t-5201",
+   "t": 5201,
+   "speaker": "Daveed Benjamin",
+   "text": "Okay, so I'll send what we're calling a pad for the early warning, and you can add ideas, thoughts, questions and so on. We're at time. Thank you all so much. Next week we're going to do the rights chapter, which Claude has already drafted, and I look forward to that conversation. I think it's going to be really generative, because it's completely new. Thank you so much, it's been great, and I look forward to seeing you next week. Please vote, and please get other people to vote. Take care. Go meta. Bye."
+  }
+ ]
+}

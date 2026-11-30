@@ -8,6 +8,9 @@ import type { OptionProvenance } from '@/lib/sessions/option-provenance-core';
  * by hand. This file is now the source of truth: edit it directly. Each new session's draft adds its options here
  * (see "Option provenance" in ~/handoff/session-drafts/brief.md); scripts/option-provenance.test.mjs checks it.
  *
+ * 30 Nov: the 23 Nov options carry their published outcomes (2026-11-23-results.json); the 30 Nov session added its
+ * draft ballot, the decision in the room and the raised ideas by hand.
+ *
  * Real names only. Seconders need evidence; "support" means someone spoke for the option without seconding it.
  */
 export const OPTION_PROVENANCE: readonly OptionProvenance[] = [
@@ -1175,9 +1178,14 @@ export const OPTION_PROVENANCE: readonly OptionProvenance[] = [
       "quote": "Would people be willing to consent to no quorum for the next four weeks?"
     },
     "notes": "No one objected to the consent call (00:35:28), but the host kept the question open after Joel Okomoli spoke for 25% (00:37:04). Question 5 of the 16 Nov ballot tied on quorum.",
-    "status": "on_draft_ballot",
+    "status": "not_approved",
     "seconders": [],
-    "outcome": null
+    "outcome": {
+      "votes": 1,
+      "ballots": 6,
+      "abstain": 0,
+      "result": "winner"
+    }
   },
   {
     "id": "listening-2026-11-23/q1/b",
@@ -1198,9 +1206,14 @@ export const OPTION_PROVENANCE: readonly OptionProvenance[] = [
       "quote": "we need 20 votes"
     },
     "notes": "Carried from the 16 Nov ballot, where it tied 6 to 6 with 25% of the voting body.",
-    "status": "on_draft_ballot",
+    "status": "not_approved",
     "seconders": [],
-    "outcome": null
+    "outcome": {
+      "votes": 1,
+      "ballots": 6,
+      "abstain": 0,
+      "result": "winner"
+    }
   },
   {
     "id": "listening-2026-11-23/q1/c",
@@ -1233,8 +1246,13 @@ export const OPTION_PROVENANCE: readonly OptionProvenance[] = [
       }
     ],
     "notes": "Carried from the 16 Nov ballot, where it tied 6 to 6 with a minimum of 20 votes.",
-    "status": "on_draft_ballot",
-    "outcome": null
+    "status": "approved",
+    "outcome": {
+      "votes": 4,
+      "ballots": 6,
+      "abstain": 0,
+      "result": "winner"
+    }
   },
   {
     "id": "listening-2026-11-23/q1/d",
@@ -1255,9 +1273,14 @@ export const OPTION_PROVENANCE: readonly OptionProvenance[] = [
       "quote": "Maybe we could think about it as 25% of the active voting body"
     },
     "notes": "Defined by the host on 25 November: the people who have voted in a ballot or taken part in a session during the pilot (about 28 people as of 25 November). Changed by the host on 26 November, during council screening, from 25% to 75% of the active voting body (21 votes), since 25% would be only 7 votes.",
-    "status": "on_draft_ballot",
+    "status": "not_approved",
     "seconders": [],
-    "outcome": null
+    "outcome": {
+      "votes": 0,
+      "ballots": 6,
+      "abstain": 0,
+      "result": "winner"
+    }
   },
   {
     "id": "listening-2026-11-23/q2/yes",
@@ -1322,8 +1345,13 @@ export const OPTION_PROVENANCE: readonly OptionProvenance[] = [
       }
     ],
     "notes": "Joel Okomoli’s +1 is in the Zoom chat (Deepi’s clock 36:14, about 00:55:35 on the recording), not in the spoken transcript.",
-    "status": "on_draft_ballot",
-    "outcome": null
+    "status": "approved",
+    "outcome": {
+      "votes": 5,
+      "ballots": 5,
+      "abstain": 0,
+      "result": "passed"
+    }
   },
   {
     "id": "listening-2026-11-23/q2/no",
@@ -1339,9 +1367,14 @@ export const OPTION_PROVENANCE: readonly OptionProvenance[] = [
     "proposer": null,
     "proposerEvidence": null,
     "notes": "The standard \"No\" of a Yes/No question; nobody proposes it.",
-    "status": "on_draft_ballot",
+    "status": "not_approved",
     "seconders": [],
-    "outcome": null
+    "outcome": {
+      "votes": 0,
+      "ballots": 5,
+      "abstain": 0,
+      "result": "passed"
+    }
   },
   {
     "id": "listening-2026-11-23/q3/yes",
@@ -1372,9 +1405,14 @@ export const OPTION_PROVENANCE: readonly OptionProvenance[] = [
         "quote": "plain English before formal wording"
       }
     },
-    "status": "on_draft_ballot",
+    "status": "approved",
     "seconders": [],
-    "outcome": null
+    "outcome": {
+      "votes": 6,
+      "ballots": 6,
+      "abstain": 0,
+      "result": "passed"
+    }
   },
   {
     "id": "listening-2026-11-23/q3/no",
@@ -1390,9 +1428,14 @@ export const OPTION_PROVENANCE: readonly OptionProvenance[] = [
     "proposer": null,
     "proposerEvidence": null,
     "notes": "The standard \"No\" of a Yes/No question; nobody proposes it.",
-    "status": "on_draft_ballot",
+    "status": "not_approved",
     "seconders": [],
-    "outcome": null
+    "outcome": {
+      "votes": 0,
+      "ballots": 6,
+      "abstain": 0,
+      "result": "passed"
+    }
   },
   {
     "id": "listening-2026-11-23/q4/yes",
@@ -1423,9 +1466,14 @@ export const OPTION_PROVENANCE: readonly OptionProvenance[] = [
         "quote": "He’d like to see a check-in"
       }
     },
-    "status": "on_draft_ballot",
+    "status": "approved",
     "seconders": [],
-    "outcome": null
+    "outcome": {
+      "votes": 5,
+      "ballots": 6,
+      "abstain": 1,
+      "result": "passed"
+    }
   },
   {
     "id": "listening-2026-11-23/q4/no",
@@ -1441,9 +1489,14 @@ export const OPTION_PROVENANCE: readonly OptionProvenance[] = [
     "proposer": null,
     "proposerEvidence": null,
     "notes": "The standard \"No\" of a Yes/No question; nobody proposes it.",
-    "status": "on_draft_ballot",
+    "status": "not_approved",
     "seconders": [],
-    "outcome": null
+    "outcome": {
+      "votes": 0,
+      "ballots": 6,
+      "abstain": 1,
+      "result": "passed"
+    }
   },
   {
     "id": "listening-2026-11-23/q5/yes",
@@ -1475,9 +1528,14 @@ export const OPTION_PROVENANCE: readonly OptionProvenance[] = [
       }
     },
     "notes": "The host said this needs clarification from Markabadi (00:55:58).",
-    "status": "on_draft_ballot",
+    "status": "approved",
     "seconders": [],
-    "outcome": null
+    "outcome": {
+      "votes": 6,
+      "ballots": 6,
+      "abstain": 0,
+      "result": "passed"
+    }
   },
   {
     "id": "listening-2026-11-23/q5/no",
@@ -1493,9 +1551,14 @@ export const OPTION_PROVENANCE: readonly OptionProvenance[] = [
     "proposer": null,
     "proposerEvidence": null,
     "notes": "The standard \"No\" of a Yes/No question; nobody proposes it.",
-    "status": "on_draft_ballot",
+    "status": "not_approved",
     "seconders": [],
-    "outcome": null
+    "outcome": {
+      "votes": 0,
+      "ballots": 6,
+      "abstain": 0,
+      "result": "passed"
+    }
   },
   {
     "id": "listening-2026-11-23/q6/yes",
@@ -1526,9 +1589,14 @@ export const OPTION_PROVENANCE: readonly OptionProvenance[] = [
         "quote": "it would be great if the AI could raise its hand"
       }
     },
-    "status": "on_draft_ballot",
+    "status": "approved",
     "seconders": [],
-    "outcome": null
+    "outcome": {
+      "votes": 6,
+      "ballots": 6,
+      "abstain": 0,
+      "result": "passed"
+    }
   },
   {
     "id": "listening-2026-11-23/q6/no",
@@ -1544,9 +1612,14 @@ export const OPTION_PROVENANCE: readonly OptionProvenance[] = [
     "proposer": null,
     "proposerEvidence": null,
     "notes": "The standard \"No\" of a Yes/No question; nobody proposes it.",
-    "status": "on_draft_ballot",
+    "status": "not_approved",
     "seconders": [],
-    "outcome": null
+    "outcome": {
+      "votes": 0,
+      "ballots": 6,
+      "abstain": 0,
+      "result": "passed"
+    }
   },
   {
     "id": "listening-2026-11-23/q7/yes",
@@ -1577,9 +1650,14 @@ export const OPTION_PROVENANCE: readonly OptionProvenance[] = [
         "quote": "Text reminders: opt-in texts that skip people who have already voted."
       }
     },
-    "status": "on_draft_ballot",
+    "status": "approved",
     "seconders": [],
-    "outcome": null
+    "outcome": {
+      "votes": 6,
+      "ballots": 6,
+      "abstain": 0,
+      "result": "passed"
+    }
   },
   {
     "id": "listening-2026-11-23/q7/no",
@@ -1595,9 +1673,14 @@ export const OPTION_PROVENANCE: readonly OptionProvenance[] = [
     "proposer": null,
     "proposerEvidence": null,
     "notes": "The standard \"No\" of a Yes/No question; nobody proposes it.",
-    "status": "on_draft_ballot",
+    "status": "not_approved",
     "seconders": [],
-    "outcome": null
+    "outcome": {
+      "votes": 0,
+      "ballots": 6,
+      "abstain": 0,
+      "result": "passed"
+    }
   },
   {
     "id": "listening-2026-11-23/q8/yes",
@@ -1629,8 +1712,13 @@ export const OPTION_PROVENANCE: readonly OptionProvenance[] = [
         }
       }
     ],
-    "status": "on_draft_ballot",
-    "outcome": null
+    "status": "approved",
+    "outcome": {
+      "votes": 5,
+      "ballots": 6,
+      "abstain": 1,
+      "result": "passed"
+    }
   },
   {
     "id": "listening-2026-11-23/q8/no",
@@ -1646,9 +1734,14 @@ export const OPTION_PROVENANCE: readonly OptionProvenance[] = [
     "proposer": null,
     "proposerEvidence": null,
     "notes": "The standard \"No\" of a Yes/No question; nobody proposes it.",
-    "status": "on_draft_ballot",
+    "status": "not_approved",
     "seconders": [],
-    "outcome": null
+    "outcome": {
+      "votes": 0,
+      "ballots": 6,
+      "abstain": 1,
+      "result": "passed"
+    }
   },
   {
     "id": "listening-2026-11-23/q9/a",
@@ -1664,9 +1757,14 @@ export const OPTION_PROVENANCE: readonly OptionProvenance[] = [
     "proposer": null,
     "proposerEvidence": null,
     "notes": "Not recorded: nobody proposed reading in book order after the front matter. The draft wrote it as the alternative to Joel Okomoli’s option.",
-    "status": "on_draft_ballot",
+    "status": "not_approved",
     "seconders": [],
-    "outcome": null
+    "outcome": {
+      "votes": 2,
+      "ballots": 6,
+      "abstain": 0,
+      "result": "winner"
+    }
   },
   {
     "id": "listening-2026-11-23/q9/b",
@@ -1687,9 +1785,14 @@ export const OPTION_PROVENANCE: readonly OptionProvenance[] = [
       "quote": "we have to look at chapters that are of interest to us"
     },
     "notes": "Joel Okomoli’s \"I second that\" (01:14:45) seconds putting the cadence on next week’s agenda, not this option.",
-    "status": "on_draft_ballot",
+    "status": "approved",
     "seconders": [],
-    "outcome": null
+    "outcome": {
+      "votes": 4,
+      "ballots": 6,
+      "abstain": 0,
+      "result": "winner"
+    }
   },
   {
     "id": "listening-2026-11-23/decided/book-club-front-matter",
@@ -1808,31 +1911,32 @@ export const OPTION_PROVENANCE: readonly OptionProvenance[] = [
   {
     "id": "listening-2026-11-30/agenda/v11-december-nautilus",
     "session": "listening-2026-11-30",
-    "sessionLabel": "30 Nov 2026: Co-editors and the council",
-    "sessionHref": "/roundups/2026-11-30",
+    "sessionLabel": "30 Nov 2026: Superintelligence, Version 1.1 and the book club",
+    "sessionHref": "/events/listening-2026-11-30",
     "question": "agenda",
     "questionN": null,
     "questionText": "Proposals on the agenda",
     "option": "v11-december-nautilus",
-    "optionLabel": "Publish Version 1.1 by the end of December, put it on sale, and enter it for the Nautilus Book Awards",
+    "optionLabel": "Freeze Version 1.1 on 14 December, publish it by the end of December, put it on sale, and enter it for the Nautilus Book Awards",
     "origin": "host",
     "proposer": "Daveed Benjamin",
     "proposerEvidence": {
       "kind": "source",
       "label": "30 Nov agenda",
       "file": "src/lib/dp-roundups.ts",
-      "quote": "Publish Version 1.1 by the end of December, put it on sale, and enter it for the Nautilus Book Awards",
+      "quote": "Freeze Version 1.1 on 14 December, publish it by the end of December",
       "href": "/roundups/2026-11-30"
     },
     "status": "on_agenda",
     "seconders": [],
-    "outcome": null
+    "outcome": null,
+    "notes": "Discussed on 30 November (00:43:20 to 00:48:54); on the draft ballot as question 1."
   },
   {
     "id": "listening-2026-11-30/agenda/book-revenue",
     "session": "listening-2026-11-30",
-    "sessionLabel": "30 Nov 2026: Co-editors and the council",
-    "sessionHref": "/roundups/2026-11-30",
+    "sessionLabel": "30 Nov 2026: Superintelligence, Version 1.1 and the book club",
+    "sessionHref": "/events/listening-2026-11-30",
     "question": "agenda",
     "questionN": null,
     "questionText": "Proposals on the agenda",
@@ -1848,8 +1952,577 @@ export const OPTION_PROVENANCE: readonly OptionProvenance[] = [
       "href": "/roundups/2026-11-30"
     },
     "status": "on_agenda",
-    "notes": "Options to be gathered in the session for the ballot.",
     "seconders": [],
+    "outcome": null,
+    "notes": "Options gathered in the session (00:49:10 to 00:55:30); on the draft ballot as questions 2 to 4."
+  },
+  {
+    "id": "listening-2026-11-30/agenda/rights-chapter",
+    "session": "listening-2026-11-30",
+    "sessionLabel": "30 Nov 2026: Superintelligence, Version 1.1 and the book club",
+    "sessionHref": "/events/listening-2026-11-30",
+    "question": "agenda",
+    "questionN": null,
+    "questionText": "Proposals on the agenda",
+    "option": "rights-chapter",
+    "optionLabel": "Add a Rights chapter to the book",
+    "origin": "host",
+    "proposer": "Daveed Benjamin",
+    "proposerEvidence": {
+      "kind": "source",
+      "label": "30 Nov agenda",
+      "file": "src/lib/dp-roundups.ts",
+      "quote": "Add a Rights chapter to the book",
+      "href": "/roundups/2026-11-30"
+    },
+    "status": "on_agenda",
+    "seconders": [],
+    "outcome": null,
+    "notes": "Discussed in the book club on 30 November (01:06:49); on the draft ballot as question 8."
+  },
+  {
+    "id": "listening-2026-11-30/q1/yes",
+    "session": "listening-2026-11-30",
+    "sessionLabel": "30 Nov 2026: Superintelligence, Version 1.1 and the book club",
+    "sessionHref": "/events/listening-2026-11-30",
+    "question": "q1",
+    "questionN": 1,
+    "questionText": "Should Version 1.1 be frozen on 14 December, published by 31 December 2026 and entered for the 2027 Nautilus Book Awards?",
+    "option": "yes",
+    "optionLabel": "Yes",
+    "origin": "host",
+    "proposer": "Daveed Benjamin",
+    "proposerEvidence": {
+      "kind": "transcript",
+      "session": "listening-2026-11-30",
+      "at": "00:43:20",
+      "quote": "First: Version 1.1, freeze on December 14th"
+    },
+    "seconders": [
+      {
+        "name": "Phahsa",
+        "kind": "support",
+        "evidence": {
+          "kind": "transcript",
+          "session": "listening-2026-11-30",
+          "at": "00:48:54",
+          "quote": "the nonprofit we work with"
+        }
+      }
+    ],
+    "notes": "Also on the agenda (src/lib/dp-roundups.ts). The only support on the record is Phahsa’s offer of help with fees (00:48:54; in the Zoom chat: “Our non-Profit would like to support the effort as well.”). No one said they seconded it.",
+    "status": "on_draft_ballot",
+    "outcome": null
+  },
+  {
+    "id": "listening-2026-11-30/q1/no",
+    "session": "listening-2026-11-30",
+    "sessionLabel": "30 Nov 2026: Superintelligence, Version 1.1 and the book club",
+    "sessionHref": "/events/listening-2026-11-30",
+    "question": "q1",
+    "questionN": 1,
+    "questionText": "Should Version 1.1 be frozen on 14 December, published by 31 December 2026 and entered for the 2027 Nautilus Book Awards?",
+    "option": "no",
+    "optionLabel": "No",
+    "origin": "standard",
+    "proposer": null,
+    "proposerEvidence": null,
+    "seconders": [],
+    "notes": "The standard \"No\" of a Yes/No question; nobody proposes it.",
+    "status": "on_draft_ballot",
+    "outcome": null
+  },
+  {
+    "id": "listening-2026-11-30/q2/yes",
+    "session": "listening-2026-11-30",
+    "sessionLabel": "30 Nov 2026: Superintelligence, Version 1.1 and the book club",
+    "sessionHref": "/events/listening-2026-11-30",
+    "question": "q2",
+    "questionN": 2,
+    "questionText": "Should revenue from the book go to the Meta-Layer Initiative, managed by the council, to pay or reimburse costs such as ISBNs and award entries?",
+    "option": "yes",
+    "optionLabel": "Yes",
+    "origin": "host",
+    "proposer": "Daveed Benjamin",
+    "proposerEvidence": {
+      "kind": "transcript",
+      "session": "listening-2026-11-30",
+      "at": "00:49:10",
+      "quote": "Here's an option: the book revenues could go to the Meta-Layer Initiative"
+    },
+    "seconders": [],
+    "notes": "Seconded (“Yeah, of course”, 00:51:32) by a participant the recording does not identify, so no seconder is named. Deepi was not in the meeting.",
+    "status": "on_draft_ballot",
+    "outcome": null
+  },
+  {
+    "id": "listening-2026-11-30/q2/no",
+    "session": "listening-2026-11-30",
+    "sessionLabel": "30 Nov 2026: Superintelligence, Version 1.1 and the book club",
+    "sessionHref": "/events/listening-2026-11-30",
+    "question": "q2",
+    "questionN": 2,
+    "questionText": "Should revenue from the book go to the Meta-Layer Initiative, managed by the council, to pay or reimburse costs such as ISBNs and award entries?",
+    "option": "no",
+    "optionLabel": "No",
+    "origin": "standard",
+    "proposer": null,
+    "proposerEvidence": null,
+    "seconders": [],
+    "notes": "The standard \"No\" of a Yes/No question; nobody proposes it.",
+    "status": "on_draft_ballot",
+    "outcome": null
+  },
+  {
+    "id": "listening-2026-11-30/q3/yes",
+    "session": "listening-2026-11-30",
+    "sessionLabel": "30 Nov 2026: Superintelligence, Version 1.1 and the book club",
+    "sessionHref": "/events/listening-2026-11-30",
+    "question": "q3",
+    "questionN": 3,
+    "questionText": "Should part of any revenue from the book fund outreach, including incentives for people who bring others in?",
+    "option": "yes",
+    "optionLabel": "Yes",
+    "origin": "participant",
+    "proposer": "Lord M.E.G.A Zion",
+    "proposerEvidence": {
+      "kind": "transcript",
+      "session": "listening-2026-11-30",
+      "at": "00:49:46",
+      "quote": "I believe it should be invested in outreach"
+    },
+    "seconders": [
+      {
+        "name": "Daveed Benjamin",
+        "kind": "second",
+        "evidence": {
+          "kind": "transcript",
+          "session": "listening-2026-11-30",
+          "at": "00:51:18",
+          "quote": "Yeah, well, I second yours."
+        }
+      }
+    ],
+    "status": "on_draft_ballot",
+    "outcome": null
+  },
+  {
+    "id": "listening-2026-11-30/q3/no",
+    "session": "listening-2026-11-30",
+    "sessionLabel": "30 Nov 2026: Superintelligence, Version 1.1 and the book club",
+    "sessionHref": "/events/listening-2026-11-30",
+    "question": "q3",
+    "questionN": 3,
+    "questionText": "Should part of any revenue from the book fund outreach, including incentives for people who bring others in?",
+    "option": "no",
+    "optionLabel": "No",
+    "origin": "standard",
+    "proposer": null,
+    "proposerEvidence": null,
+    "seconders": [],
+    "notes": "The standard \"No\" of a Yes/No question; nobody proposes it.",
+    "status": "on_draft_ballot",
+    "outcome": null
+  },
+  {
+    "id": "listening-2026-11-30/q4/yes",
+    "session": "listening-2026-11-30",
+    "sessionLabel": "30 Nov 2026: Superintelligence, Version 1.1 and the book club",
+    "sessionHref": "/events/listening-2026-11-30",
+    "question": "q4",
+    "questionN": 4,
+    "questionText": "Should a small part of any revenue go to thanking people who give a lot of time, as a token rather than a salary?",
+    "option": "yes",
+    "optionLabel": "Yes",
+    "origin": "drafted",
+    "proposer": null,
+    "proposerEvidence": null,
+    "seconders": [
+      {
+        "name": "Daveed Benjamin",
+        "kind": "support",
+        "evidence": {
+          "kind": "transcript",
+          "session": "listening-2026-11-30",
+          "at": "00:55:30",
+          "quote": "Yeah, I really like that."
+        }
+      }
+    ],
+    "notes": "Not recorded: proposed by a participant the recording does not identify (00:53:53), in the same turn that backed the ambassadors idea. Ask those present who it was.",
+    "status": "on_draft_ballot",
+    "outcome": null
+  },
+  {
+    "id": "listening-2026-11-30/q4/no",
+    "session": "listening-2026-11-30",
+    "sessionLabel": "30 Nov 2026: Superintelligence, Version 1.1 and the book club",
+    "sessionHref": "/events/listening-2026-11-30",
+    "question": "q4",
+    "questionN": 4,
+    "questionText": "Should a small part of any revenue go to thanking people who give a lot of time, as a token rather than a salary?",
+    "option": "no",
+    "optionLabel": "No",
+    "origin": "standard",
+    "proposer": null,
+    "proposerEvidence": null,
+    "seconders": [],
+    "notes": "The standard \"No\" of a Yes/No question; nobody proposes it.",
+    "status": "on_draft_ballot",
+    "outcome": null
+  },
+  {
+    "id": "listening-2026-11-30/q5/yes",
+    "session": "listening-2026-11-30",
+    "sessionLabel": "30 Nov 2026: Superintelligence, Version 1.1 and the book club",
+    "sessionHref": "/events/listening-2026-11-30",
+    "question": "q5",
+    "questionN": 5,
+    "questionText": "Should the book have ambassadors who host side events in their communities and share educational content around its launch?",
+    "option": "yes",
+    "optionLabel": "Yes",
+    "origin": "participant",
+    "proposer": "Renad Baomar",
+    "proposerEvidence": {
+      "kind": "transcript",
+      "session": "listening-2026-11-30",
+      "at": "00:52:01",
+      "quote": "we can do something like side events"
+    },
+    "contributors": [
+      {
+        "name": "Daveed Benjamin",
+        "what": "added tracked and rewarded referrals",
+        "evidence": {
+          "kind": "transcript",
+          "session": "listening-2026-11-30",
+          "at": "00:52:36",
+          "quote": "I want to make explicit"
+        }
+      }
+    ],
+    "seconders": [
+      {
+        "name": "Micah Nyatindo",
+        "kind": "support",
+        "evidence": {
+          "kind": "source",
+          "label": "Zoom chat, 30 Nov",
+          "file": "~/handoff/sessions/2026-11-30/zoom/chat.txt",
+          "at": "10:58:29",
+          "quote": "I can also help in what Renad is saying"
+        }
+      }
+    ],
+    "notes": "Renad Baomar added ambassadors and asked for a second (00:53:27). It was backed (“Yes, I’d like to back that”, 00:53:53) by a participant the recording does not identify, so no seconder is named. The Zoom chat names Renad Baomar as the source of the idea (Micah Nyatindo, 10:58 PT, about 00:54:01 on the recording).",
+    "status": "on_draft_ballot",
+    "outcome": null
+  },
+  {
+    "id": "listening-2026-11-30/q5/no",
+    "session": "listening-2026-11-30",
+    "sessionLabel": "30 Nov 2026: Superintelligence, Version 1.1 and the book club",
+    "sessionHref": "/events/listening-2026-11-30",
+    "question": "q5",
+    "questionN": 5,
+    "questionText": "Should the book have ambassadors who host side events in their communities and share educational content around its launch?",
+    "option": "no",
+    "optionLabel": "No",
+    "origin": "standard",
+    "proposer": null,
+    "proposerEvidence": null,
+    "seconders": [],
+    "notes": "The standard \"No\" of a Yes/No question; nobody proposes it.",
+    "status": "on_draft_ballot",
+    "outcome": null
+  },
+  {
+    "id": "listening-2026-11-30/q6/yes",
+    "session": "listening-2026-11-30",
+    "sessionLabel": "30 Nov 2026: Superintelligence, Version 1.1 and the book club",
+    "sessionHref": "/events/listening-2026-11-30",
+    "question": "q6",
+    "questionN": 6,
+    "questionText": "Should we explore a membership community of practice around the book, with a small monthly contribution and small-group discussion of a chapter a week?",
+    "option": "yes",
+    "optionLabel": "Yes",
+    "origin": "participant",
+    "proposer": "Rick Botelho",
+    "proposerEvidence": {
+      "kind": "transcript",
+      "session": "listening-2026-11-30",
+      "at": "00:56:20",
+      "quote": "instead of thinking about selling the book, think more of a membership"
+    },
+    "seconders": [
+      {
+        "name": "Allison Gustavson",
+        "kind": "support",
+        "evidence": {
+          "kind": "source",
+          "label": "Zoom chat, 30 Nov",
+          "file": "~/handoff/sessions/2026-11-30/zoom/chat.txt",
+          "at": "11:02:35",
+          "quote": "I agree wholeheartedly"
+        }
+      }
+    ],
+    "notes": "Allison Gustavson’s chat message (11:02 PT, about 00:58:07 on the recording) came as Rick Botelho finished; the timing suggests it was about this idea, but the message does not say so. The host said it goes to next week as a new proposal (00:58:14).",
+    "status": "on_draft_ballot",
+    "outcome": null
+  },
+  {
+    "id": "listening-2026-11-30/q6/no",
+    "session": "listening-2026-11-30",
+    "sessionLabel": "30 Nov 2026: Superintelligence, Version 1.1 and the book club",
+    "sessionHref": "/events/listening-2026-11-30",
+    "question": "q6",
+    "questionN": 6,
+    "questionText": "Should we explore a membership community of practice around the book, with a small monthly contribution and small-group discussion of a chapter a week?",
+    "option": "no",
+    "optionLabel": "No",
+    "origin": "standard",
+    "proposer": null,
+    "proposerEvidence": null,
+    "seconders": [],
+    "notes": "The standard \"No\" of a Yes/No question; nobody proposes it.",
+    "status": "on_draft_ballot",
+    "outcome": null
+  },
+  {
+    "id": "listening-2026-11-30/q7/yes",
+    "session": "listening-2026-11-30",
+    "sessionLabel": "30 Nov 2026: Superintelligence, Version 1.1 and the book club",
+    "sessionHref": "/events/listening-2026-11-30",
+    "question": "q7",
+    "questionN": 7,
+    "questionText": "Should we explore turning the book club into an ongoing global learning community online, starting with a pilot?",
+    "option": "yes",
+    "optionLabel": "Yes",
+    "origin": "participant",
+    "proposer": "Renad Baomar",
+    "proposerEvidence": {
+      "kind": "transcript",
+      "session": "listening-2026-11-30",
+      "at": "01:11:28",
+      "quote": "take our book club beyond casual reading sessions"
+    },
+    "seconders": [
+      {
+        "name": "Allison Gustavson",
+        "kind": "support",
+        "evidence": {
+          "kind": "transcript",
+          "session": "listening-2026-11-30",
+          "at": "01:15:07",
+          "quote": "I definitely am interested as well."
+        }
+      },
+      {
+        "name": "Daveed Benjamin",
+        "kind": "support",
+        "evidence": {
+          "kind": "transcript",
+          "session": "listening-2026-11-30",
+          "at": "01:15:11",
+          "quote": "we'll put that on the ballot as something to explore"
+        }
+      }
+    ],
+    "notes": "Michelle Thuo reacted with a plus to Allison Gustavson’s chat message of support (“Renad I would love to help you”). Renad Baomar writes a first step for review by Allison Gustavson and Daveed Benjamin.",
+    "status": "on_draft_ballot",
+    "outcome": null
+  },
+  {
+    "id": "listening-2026-11-30/q7/no",
+    "session": "listening-2026-11-30",
+    "sessionLabel": "30 Nov 2026: Superintelligence, Version 1.1 and the book club",
+    "sessionHref": "/events/listening-2026-11-30",
+    "question": "q7",
+    "questionN": 7,
+    "questionText": "Should we explore turning the book club into an ongoing global learning community online, starting with a pilot?",
+    "option": "no",
+    "optionLabel": "No",
+    "origin": "standard",
+    "proposer": null,
+    "proposerEvidence": null,
+    "seconders": [],
+    "notes": "The standard \"No\" of a Yes/No question; nobody proposes it.",
+    "status": "on_draft_ballot",
+    "outcome": null
+  },
+  {
+    "id": "listening-2026-11-30/q8/yes",
+    "session": "listening-2026-11-30",
+    "sessionLabel": "30 Nov 2026: Superintelligence, Version 1.1 and the book club",
+    "sessionHref": "/events/listening-2026-11-30",
+    "question": "q8",
+    "questionN": 8,
+    "questionText": "Should Version 1.1 add a Rights chapter, after the Introduction and before DP1, that maps rights to the desirable properties?",
+    "option": "yes",
+    "optionLabel": "Yes",
+    "origin": "host",
+    "proposer": "Daveed Benjamin",
+    "proposerEvidence": {
+      "kind": "transcript",
+      "session": "listening-2026-11-30",
+      "at": "01:06:49",
+      "quote": "maybe we should have a chapter on rights"
+    },
+    "seconders": [],
+    "notes": "Also on the agenda (src/lib/dp-roundups.ts). One participant the recording does not identify answered “I think so” (01:10:27) when asked whether the mapping would help; no one said they seconded it.",
+    "status": "on_draft_ballot",
+    "outcome": null
+  },
+  {
+    "id": "listening-2026-11-30/q8/no",
+    "session": "listening-2026-11-30",
+    "sessionLabel": "30 Nov 2026: Superintelligence, Version 1.1 and the book club",
+    "sessionHref": "/events/listening-2026-11-30",
+    "question": "q8",
+    "questionN": 8,
+    "questionText": "Should Version 1.1 add a Rights chapter, after the Introduction and before DP1, that maps rights to the desirable properties?",
+    "option": "no",
+    "optionLabel": "No",
+    "origin": "standard",
+    "proposer": null,
+    "proposerEvidence": null,
+    "seconders": [],
+    "notes": "The standard \"No\" of a Yes/No question; nobody proposes it.",
+    "status": "on_draft_ballot",
+    "outcome": null
+  },
+  {
+    "id": "listening-2026-11-30/q9/yes",
+    "session": "listening-2026-11-30",
+    "sessionLabel": "30 Nov 2026: Superintelligence, Version 1.1 and the book club",
+    "sessionHref": "/events/listening-2026-11-30",
+    "question": "q9",
+    "questionN": 9,
+    "questionText": "Should the book add a chapter of cross-DP use cases and pilot demonstrations, as examples of what becomes possible?",
+    "option": "yes",
+    "optionLabel": "Yes",
+    "origin": "host",
+    "proposer": "Daveed Benjamin",
+    "proposerEvidence": {
+      "kind": "transcript",
+      "session": "listening-2026-11-30",
+      "at": "00:59:09",
+      "quote": "maybe we should throw that in as something else we vote on"
+    },
+    "seconders": [],
+    "notes": "A participant the recording does not identify, who mentioned their DP12 insertion on community governance (00:58:41), answered “Yes” (00:59:51). No one said they seconded it.",
+    "status": "on_draft_ballot",
+    "outcome": null
+  },
+  {
+    "id": "listening-2026-11-30/q9/no",
+    "session": "listening-2026-11-30",
+    "sessionLabel": "30 Nov 2026: Superintelligence, Version 1.1 and the book club",
+    "sessionHref": "/events/listening-2026-11-30",
+    "question": "q9",
+    "questionN": 9,
+    "questionText": "Should the book add a chapter of cross-DP use cases and pilot demonstrations, as examples of what becomes possible?",
+    "option": "no",
+    "optionLabel": "No",
+    "origin": "standard",
+    "proposer": null,
+    "proposerEvidence": null,
+    "seconders": [],
+    "notes": "The standard \"No\" of a Yes/No question; nobody proposes it.",
+    "status": "on_draft_ballot",
+    "outcome": null
+  },
+  {
+    "id": "listening-2026-11-30/decided/book-club-rights-chapter",
+    "session": "listening-2026-11-30",
+    "sessionLabel": "30 Nov 2026: Superintelligence, Version 1.1 and the book club",
+    "sessionHref": "/events/listening-2026-11-30",
+    "question": "decided",
+    "questionN": null,
+    "questionText": "Decided in the meeting",
+    "option": "book-club-rights-chapter",
+    "optionLabel": "Next week’s book club reads the draft Rights chapter",
+    "origin": "host",
+    "proposer": "Daveed Benjamin",
+    "proposerEvidence": {
+      "kind": "transcript",
+      "session": "listening-2026-11-30",
+      "at": "01:10:28",
+      "quote": "Maybe that's what we read next week"
+    },
+    "seconders": [],
+    "notes": "Confirmed by the host at the close (01:26:41). One participant the recording does not identify answered “I think so” (01:10:27); no one objected and no second is recorded.",
+    "status": "decided_in_meeting",
+    "outcome": null
+  },
+  {
+    "id": "listening-2026-11-30/raised/agreed-ai-playground",
+    "session": "listening-2026-11-30",
+    "sessionLabel": "30 Nov 2026: Superintelligence, Version 1.1 and the book club",
+    "sessionHref": "/events/listening-2026-11-30",
+    "question": "raised",
+    "questionN": null,
+    "questionText": "Raised, not on the draft ballot",
+    "option": "agreed-ai-playground",
+    "optionLabel": "One agreed AI playground and capability engine for the community",
+    "origin": "participant",
+    "proposer": "Lord M.E.G.A Zion",
+    "proposerEvidence": {
+      "kind": "transcript",
+      "session": "listening-2026-11-30",
+      "at": "00:34:20",
+      "quote": "Imagine if we had one agreed AI playground"
+    },
+    "seconders": [],
+    "notes": "Raised in the reflections on the opening statement; not put forward as a ballot option.",
+    "status": "proposed",
+    "outcome": null
+  },
+  {
+    "id": "listening-2026-11-30/raised/human-success-metrics",
+    "session": "listening-2026-11-30",
+    "sessionLabel": "30 Nov 2026: Superintelligence, Version 1.1 and the book club",
+    "sessionHref": "/events/listening-2026-11-30",
+    "question": "raised",
+    "questionN": null,
+    "questionText": "Raised, not on the draft ballot",
+    "option": "human-success-metrics",
+    "optionLabel": "New, human-driven measures of success",
+    "origin": "participant",
+    "proposer": "Phahsa",
+    "proposerEvidence": {
+      "kind": "transcript",
+      "session": "listening-2026-11-30",
+      "at": "00:25:05",
+      "quote": "I would like to think about new metrics"
+    },
+    "seconders": [],
+    "notes": "Raised in the reflections on the opening statement; the host added that success must be collective (00:27:19). Not put forward as a ballot option.",
+    "status": "proposed",
+    "outcome": null
+  },
+  {
+    "id": "listening-2026-11-30/raised/early-warning-pilot",
+    "session": "listening-2026-11-30",
+    "sessionLabel": "30 Nov 2026: Superintelligence, Version 1.1 and the book club",
+    "sessionHref": "/events/listening-2026-11-30",
+    "question": "raised",
+    "questionN": null,
+    "questionText": "Raised, not on the draft ballot",
+    "option": "early-warning-pilot",
+    "optionLabel": "A small early warning pilot: one live public source per country, clearly labelled as testing",
+    "origin": "participant",
+    "proposer": "Micah Nyatindo",
+    "proposerEvidence": {
+      "kind": "transcript",
+      "session": "listening-2026-11-30",
+      "at": "01:24:19",
+      "quote": "We started from a concept"
+    },
+    "seconders": [],
+    "notes": "Asked of the group at the end of the early warning presentation; not a question for the book’s ballot. The host will share the early warning pad (01:26:41).",
+    "status": "proposed",
     "outcome": null
   }
 ];

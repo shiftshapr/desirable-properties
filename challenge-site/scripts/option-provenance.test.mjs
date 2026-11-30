@@ -12,9 +12,12 @@ import { draftOptionKey, namesOn, outcomeText, seconds, withScreening } from '..
 const read = (rel) => readFileSync(new URL(`../${rel}`, import.meta.url), 'utf8');
 const results = JSON.parse(read('src/data/sessions/2026-11-16-results.json')).results;
 const draft23 = JSON.parse(read('src/data/sessions/2026-11-23-draft.json'));
+const draft30 = JSON.parse(read('src/data/sessions/2026-11-30-draft.json'));
+const results23 = JSON.parse(read('src/data/sessions/2026-11-23-results.json')).results;
 const TX = {
   'meta-governance-2026-11-16': JSON.parse(read('src/data/meta-governance-2026-11-16-transcript.json')),
   'listening-2026-11-23': JSON.parse(read('src/data/listening-2026-11-23-transcript.json')),
+  'listening-2026-11-30': JSON.parse(read('src/data/listening-2026-11-30-transcript.json')),
 };
 const speakers = new Set(Object.values(TX).flatMap((t) => t.turns.map((x) => x.speaker)));
 /** Named without speaking in a transcript: Markabadi (20 Nov walk-through, consented), Mike McGuire (by email). */
@@ -54,16 +57,43 @@ test('every 16 Nov ballot option has a record with the published outcome', () =>
   assert.equal(outcomeText(R.find((r) => r.id === 'meta-governance-2026-11-16/q4/d')), 'Approved · 11 of 24 votes');
 });
 
-test('every 23 Nov draft ballot option has a record on the draft ballot', () => {
+/** Status of an option from a published result: approved / not_approved / tie. */
+function publishedStatus(q, o, res) {
+  const out = res.outcome;
+  return q.kind === 'yes_no'
+    ? (out.result === 'passed') === (o.key === 'yes') ? 'approved' : 'not_approved'
+    : out.result === 'winner'
+      ? out.option === o.key ? 'approved' : 'not_approved'
+      : out.options.includes(o.key) ? 'tie' : 'not_approved';
+}
+
+test('every 23 Nov draft ballot option has a record', () => {
   for (const q of draft23.ballot.questions)
     q.options.forEach((label, i) => {
       const key = draftOptionKey(label, i);
       if (!key) return;
       const r = R.find((x) => x.id === `listening-2026-11-23/q${q.n}/${key}`);
       assert.ok(r, `q${q.n}/${key}`);
-      assert.equal(r.status, 'on_draft_ballot');
       assert.equal(r.optionLabel, label);
     });
+});
+
+test('every 30 Nov draft ballot option has a record on the draft ballot (pending host approval)', () => {
+  for (const q of draft30.ballot.questions)
+    q.options.forEach((label, i) => {
+      const key = draftOptionKey(label, i);
+      if (!key) return;
+      const r = R.find((x) => x.id === `listening-2026-11-30/q${q.n}/${key}`);
+      assert.ok(r, `q${q.n}/${key}`);
+      assert.equal(r.status, 'on_draft_ballot', r.id);
+      assert.equal(r.optionLabel, label);
+      assert.equal(r.questionText, q.question, r.id);
+      assert.equal(r.outcome, null, r.id);
+    });
+  // Seconders seen in the record: Daveed Benjamin seconded the outreach option; unidentified seconds name nobody.
+  assert.deepEqual(R.find((r) => r.id === 'listening-2026-11-30/q3/yes').seconders.map((s) => [s.name, s.kind]), [['Daveed Benjamin', 'second']]);
+  assert.deepEqual(R.find((r) => r.id === 'listening-2026-11-30/q2/yes').seconders, []);
+  assert.equal(R.find((r) => r.id === 'listening-2026-11-30/q4/yes').proposer, null);
 });
 
 test('names are real names: speakers in the transcripts (or the known exceptions), no emails, handles or "Laura Sanchez"', () => {
@@ -119,7 +149,7 @@ test('no seconder or supporter without evidence; "seconded" status needs a secon
 
 test('ids are unique, and council screening moves a draft option on or off the ballot', () => {
   assert.equal(new Set(R.map((r) => r.id)).size, R.length);
-  const r = R.find((x) => x.id === 'listening-2026-11-23/q2/yes');
+  const r = R.find((x) => x.id === 'listening-2026-11-30/q3/yes');
   assert.equal(withScreening(r, 'pending').status, 'on_draft_ballot');
   assert.equal(withScreening(r, 'goes_to_ballot').status, 'on_ballot');
   assert.equal(withScreening(r, 'held_back').status, 'screened_out');
@@ -127,13 +157,19 @@ test('ids are unique, and council screening moves a draft option on or off the b
   assert.equal(withScreening(approved, 'held_back').status, 'approved');
 });
 
-test('every 23 Nov ballot option has its record: same key, same label, same question (the page shows it beside the option)', () => {
-  for (const q of BALLOT_2026_11_23.questions)
+test('every 23 Nov ballot option has its record with the published outcome (results published 30 Nov)', () => {
+  for (const q of BALLOT_2026_11_23.questions) {
+    const res = results23.questions.find((x) => x.key === q.key);
     for (const o of q.options.filter((x) => x.key !== 'abstain')) {
       const r = R.find((x) => x.id === `${BALLOT_2026_11_23.slug}/${q.key}/${o.key}`);
       assert.ok(r, `${q.key}/${o.key} missing`);
       assert.equal(r.optionLabel, o.label, r.id);
       assert.equal(r.questionN, q.n, r.id);
-      assert.equal(r.status, 'on_draft_ballot', `${r.id}: until the screening outcome moves it on or off the ballot`);
+      assert.equal(r.status, publishedStatus(q, o, res), r.id);
+      assert.equal(r.outcome.votes, res.options.find((x) => x.key === o.key).votes, r.id);
+      assert.equal(r.outcome.ballots, res.ballots, r.id);
+      assert.equal(r.outcome.abstain, res.abstain, r.id);
     }
+  }
+  assert.equal(outcomeText(R.find((r) => r.id === 'listening-2026-11-23/q1/c')), 'Approved · 4 of 6 votes');
 });
