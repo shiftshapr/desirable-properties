@@ -122,6 +122,19 @@ export function withScreening(rec: OptionProvenance, outcome: ScreeningOutcome |
   return { ...rec, status: outcome === 'held_back' ? 'screened_out' : 'on_ballot' };
 }
 
+/**
+ * Records that may be shown on public lists (/pads/ballot-options): a session's draft ballot questions (q1, q2…) stay
+ * hidden while its draft is pending host approval, as on the session page. `draftHidden(session)` says whether the
+ * session's draft is not yet visible; decisions in the room, agenda items and raised ideas are part of the public
+ * record and always shown.
+ */
+export function publicProvenance(
+  records: readonly OptionProvenance[],
+  draftHidden: (session: string) => boolean,
+): OptionProvenance[] {
+  return records.filter((r) => !(/^q\d+$/.test(r.question) && draftHidden(r.session)));
+}
+
 /** "Approved · 11 of 24 votes" and the like. */
 export function outcomeText(rec: Pick<OptionProvenance, 'status' | 'outcome'>): string {
   const label = PROVENANCE_STATUS_LABEL[rec.status];
