@@ -6,7 +6,8 @@
  * their time has passed): the opening and closing of community verification, the start of council screening
  * (the voted rule: the interim council screens for SCREENING_HOURS from the review closing), and, for a ballot that
  * follows screening (screenedBy), "Ready for voting" and "Voting open" at the screening close, when the questions
- * with no standing objection go to the vote. Every other phase ("Decision recorded" and after) advances only when
+ * with no standing objection go to the vote. "Decision recorded" follows the vote store: once it reports the results
+ * published, the page shows the phase without a release (withPublishedDecision). Every later phase advances only when
  * someone adds an entry to the occurrence's data file. Expiry of a clock does not mean approval.
  */
 export const SESSION_PHASES = [
@@ -96,6 +97,32 @@ export function phaseRows(occurrence: SessionOccurrence, now: Date): { rows: Pha
     pending: pending.get(phase),
   }));
   return { rows, current: currentIndex >= 0 ? SESSION_PHASES[currentIndex] : null };
+}
+
+/** The vote store's view of a ballot, as far as the phases need it (BallotOverride in ballot-core). */
+export type BallotRecord = { status: string; publishedAt: string | null; closesAt?: string } | null | undefined;
+
+/** The vote's actual close: the vote store's when it has one (an outage can extend the vote), else the definition's. */
+export function votingCloseAt(definitionClosesAt: string, record: BallotRecord): string {
+  const t = record?.closesAt ? new Date(record.closesAt).getTime() : NaN;
+  return Number.isNaN(t) ? definitionClosesAt : new Date(t).toISOString();
+}
+
+/**
+ * "Decision recorded" from the vote store: once the results are published (ballot-closeout job), the occurrence gains
+ * the phase at the publication time, so the page moves on without a data-file entry or a release. An entry already in
+ * the data file wins (it can carry a fuller note).
+ */
+export function withPublishedDecision(occurrence: SessionOccurrence, record: BallotRecord, closesAt: string): SessionOccurrence {
+  if (!record || record.status !== 'published' || !record.publishedAt) return occurrence;
+  if (occurrence.phaseHistory.some((e) => e.phase === 'Decision recorded')) return occurrence;
+  const entry: PhaseEntry = {
+    phase: 'Decision recorded',
+    by: 'Clock (results published)',
+    at: record.publishedAt,
+    note: `Voting closed ${pacificAndUtc(closesAt)}. The results are published on this page.`,
+  };
+  return { ...occurrence, phaseHistory: [...occurrence.phaseHistory, entry] };
 }
 
 /**
