@@ -10,7 +10,7 @@ import type { SessionOccurrence } from '@/lib/sessions/session-phases';
  * Council screening starts on the clock at review close (the voted rule: the interim council screens for 24 hours);
  * the page shows its close from the screening definition. Ready for voting and voting open follow the clock at the
  * screening close (the ballot, src/data/sessions/2026-11-23-ballot.ts, opens then with the questions that had no
- * standing objection). "Decision recorded" needs an explicit entry once the results are published.
+ * standing objection). "Decision recorded" needs an explicit entry once the results are published (added 30 Nov).
  */
 export const SESSION_2026_11_23: SessionOccurrence = {
   slug: 'listening-2026-11-23',
@@ -60,7 +60,13 @@ export const SESSION_2026_11_23: SessionOccurrence = {
       by: 'Clock (72 hours from the screening close)',
       at: '2026-11-27T04:00:00Z',
       scheduled: true,
-      note: 'Voting runs 72 hours, until Sunday 29 November, 8:00 PM PT (Monday 04:00 UTC). Anyone signed in can vote, one vote per account.',
+      note: 'Voting runs 72 hours, until Sunday 29 November, 8:00 PM PT (Monday 04:00 UTC). Anyone signed in can vote, one vote per account. The close was moved to Monday 30 November, 3:00 AM PT (11:00 UTC), after the vote store was unreachable for over an hour.',
+    },
+    {
+      phase: 'Decision recorded',
+      by: 'Daveed Benjamin',
+      at: '2026-11-30T15:45:19Z',
+      note: 'Voting closed Monday 30 November, 3:00 AM PT. Results published: 6 voters, down from 24 on the 16 November ballot. Questions 2 to 8 passed; question 1 chose 25% of the voting body as the quorum for pilot ballots, and question 9 chose chapters the group picks by interest or background. No quorum applied to this ballot (the 16 November quorum question was a tie).',
     },
   ],
   related: [
