@@ -9,7 +9,7 @@ export type ProvenanceEvidence =
   | {
       kind: 'transcript';
       /** Session whose transcript holds the turn. */
-      session: 'meta-governance-2026-11-16' | 'listening-2026-11-23';
+      session: 'meta-governance-2026-11-16' | 'listening-2026-11-23' | 'listening-2026-11-30';
       /** Start time of the speaker turn, hh:mm:ss on the recording. */
       at: string;
       quote?: string;
@@ -148,6 +148,7 @@ export function seconds(at: string): number {
 const SESSION_PAGE: Record<string, string> = {
   'meta-governance-2026-11-16': '/events/meta-governance-2026-11-16',
   'listening-2026-11-23': '/events/listening-2026-11-23',
+  'listening-2026-11-30': '/events/listening-2026-11-30',
 };
 
 /** Link to the evidence: the transcript turn on its session page, or the source's public page. */
@@ -158,6 +159,6 @@ export function evidenceHref(e: ProvenanceEvidence): string | null {
 
 /** Short label for the evidence: "16 Nov 00:53:35", "20 Nov walk-through 06:54". */
 export function evidenceLabel(e: ProvenanceEvidence): string {
-  if (e.kind === 'transcript') return `${e.session.endsWith('11-16') ? '16 Nov' : '23 Nov'} ${e.at}`;
+  if (e.kind === 'transcript') return `${Number(e.session.slice(-2))} Nov ${e.at}`;
   return e.at ? `${e.label} ${e.at}` : e.label;
 }
