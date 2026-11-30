@@ -6,7 +6,7 @@ Companion to `RIGHTS-CHAPTER-DRAFT.md`. This is draft r00, for owner review. Not
 
 - **No earlier draft exists.** The "Desirable Properties #1" session received the instruction "Create a proposed Rights chapter placed after the Introduction and before DP1". Its transcript shows only that instruction (it came from the pasted brief) and later references to "a line in the Rights chapter draft" as a future destination. No branch, PR, file or Gov Hub document holds a Rights draft. This draft therefore starts fresh.
 - **The Introduction is ML-Draft-026, not ML-Draft-037.** The task named ML-Draft-037 for voice and placement. On Gov Hub, ML-Draft-037 is the Introduction to *The Metaweb* (the ant on the page, the web cake). The Layered Web's Introduction is ML-Draft-026, "The Desirable Properties of a Meta-Layer". `desirableproperties-book/json/sources-sat.json` confirms this: rail `ml-draft-026` (label "Introduction") sits directly before `dp01`. The draft follows 026's voice: a "Purpose of This Chapter" opening, numbered bold sections, and text that is non-normative but precise. It goes in the new rail between `ml-draft-026` and `dp01`.
-- **The Metaweb Charter (ML-Draft-029) could not be read.** Gov Hub returned 503 SOURCE_UNAVAILABLE: "ordinals.com did not return it and Gov Hub has no copy yet". The draft does not quote or rely on the Charter. **Action:** cache its text (`scripts/cache_ordinal_text.py`), then check the chapter against it before r01.
+- **The Metaweb Charter (ML-Draft-029) is now cached and checked.** It first returned 503 on Gov Hub because ordinals.com refuses server-side fetches and there was no kept copy. On 30 Nov, the inscription text (`000d2995…3df1i0`, text/plain) was fetched from the UniSat content mirror and run through `scripts/cache_ordinal_text.py`. The `content_hash` check matched, so the copy was kept with `--apply` on both dev (this box) and production (box1, `gov-hub-prod`). `govhub_read_document` now returns it on production. The chapter has been checked against it (section 2a).
 - **DP1–DP24 were read in full on production Gov Hub** (approved text). Two read-only subagents extracted section headings and relevant passages. I checked every § reference in the draft against the actual headings.
 
 ## 2. Sources used, per right
@@ -25,6 +25,27 @@ Companion to `RIGHTS-CHAPTER-DRAFT.md`. This is draft r00, for owner review. Not
 | Presence | "Presence" | DP2 §7, §7.1, §7.2; DP5 §6.2, §24; DP22 §16.2; DP18 §14; DP19 §10.2; DP23 §4.1.8, §11.3; DP24 §7.2 | |
 
 Sections 4 to 6 draw on DP1 §9.2, DP3 §5.11, DP14 §12, DP4 §6.2, DP2 §7 and DP22 §16.2 (where rights meet). The process in section 6 comes from the 15 Nov owner rulings (`docs/LAYERED-WEB-BRIEF.md`, Tension 1), the 16 Nov ballot (the 60% / 50–60% two-tier rule) and the 23 Nov ballot (quorum: 25% of the voting body for pilot ballots), all recorded in `changelog.json`.
+
+## 2a. Check against the Metaweb Charter (ML-Draft-029)
+
+The Charter is the Meta-Layer Guild's stewardship charter: a preamble, Articles I–XIII, a closing declaration and a glossary. It has no list of rights and no amendment rule for book chapters. **Nothing in the chapter conflicts with it.** It does name, approve or define several things the chapter now relies on:
+
+| Charter | What it says | Change made in the chapter |
+|---|---|---|
+| Glossary, "Cognitive Freedom" | "The right and capacity of individuals and communities to perceive, interpret, deliberate, and form beliefs without covert manipulation, coercive behavioral engineering, or opaque informational control." This is the only place in approved text that defines one of the ten rights *as a right*. | Quoted in §3.4's statement. Added an open question about communities, since the definition covers them. |
+| Art. X, Art. XII | Rejects "invisible synthetic influence", "covert persuasion", "surveillance capitalism" and "exploitative engagement architectures". | Cited under §3.4 Carried by. |
+| Glossary, "Contextual Integrity" | Information, identity, trust and interactions "should remain appropriate to their social, cultural, and situational context". | Quoted in §3.5 and cited under Carried by. |
+| Art. II | "No single institution, corporation, or state should possess unilateral authority over humanity's shared cognitive infrastructure." | Used in §1.2 and §3.8 (Free Speech). |
+| Art. VI | DPs are "constitutional guidance"; "no implementation will perfectly satisfy all DPs simultaneously"; the Guild should "identify tensions and tradeoffs among DPs". | Used in §1.2. Supports the honest markers and §4 (where rights meet). |
+| Art. V | "No governance framework, desirable property set, or standards architecture shall be treated as permanently complete"; "historical preservation of decisions and debates". | Quoted in §6 (how the chapter changes). |
+| Glossary, "Presence" | "The visible or contextual manifestation of participants, communities, or agents". | §3.10 open question: the chapter treats presence as a right of people, and the presence of agents as a transparency matter. |
+| Closing Declaration | Aligned with "dignity, freedom, wisdom, and the flourishing of life". | Closing line of §7. The draft never said "dignity" before. The Charter uses it five times. |
+| Art. XI | "Planetary coordination requires planetary participation"; multilingual participation. | No change. Strengthens the case for *Participation regardless of language* as a candidate right (section 4). |
+| Art. VII | Governance that is forkable, with subsidiarity and local autonomy. | No change. Strengthens the case for *Exit* as a candidate right (section 4). |
+
+Two points for the owner (added to section 5 as decisions 9 and 10):
+- **"Foundation" wording.** The Charter calls the DPs "foundational guidance"; the 15 Nov ruling calls rights "the foundation of what we collectively want". The two fit together (rights are the foundation of the *why*, the DPs are the foundational *how*), but a reader may notice both uses of "foundation".
+- **Who stewards.** The Charter names the Meta-Layer Guild as the steward of the DPs (Art. VI). The chapter's §6 names the DP Council, with steering acting for it until the council is seated, as the screening body. The Charter allows councils (Art. VIII), so there is no conflict. Should §6 mention the Guild?
 
 ## 3. What changed from Chapter 12, and why
 
@@ -72,6 +93,8 @@ Candidate rights that the DPs carry strongly but Chapter 12 did not name: **Exit
 6. **Quorum wording.** Section 6 says the community chose 25% of the voting body for pilot ballots (23 Nov ballot, 6 voters, no quorum applied to that ballot). Is a pilot setting right for a book chapter's amendment rule, or should the text only say "the quorum the community sets"?
 7. **Legal references.** §1.3 names GDPR, California privacy law, the DSA, UDHR Art. 12/18/19 and ICCPR Art. 19 without citations. Add notes, or keep the chapter free of legal citations?
 8. **Chapter 12 quotes.** Short phrases are quoted. Should the full Chapter 12 Bill of Rights text appear as an appendix to this chapter (ruling 4: "Chapter 12, verbatim, as history")? Alternatively it can be linked to its inscription or to Gov Hub ML-Draft-049, which holds *The Metaweb* Chapter 12. I did not compare ML-Draft-049's text with `ch12.htm`.
+9. **"Foundation" used twice.** Rights are "the foundation" (ruling 5); the Charter calls the DPs "foundational guidance". Keep both, or reword one (section 2a)?
+10. **Mention the Meta-Layer Guild in §6?** The Charter names it as the DPs' steward (section 2a).
 
 ## 6. Timing to the 14 Dec freeze
 
@@ -80,7 +103,7 @@ The weekly cycle (from the 23 Nov session) is: a Monday meeting, then community 
 | Date | Step |
 |---|---|
 | By Thu 3 Dec | Owner review of this draft; decisions in section 5 |
-| Fri 4 to Sun 6 Dec | r01 created on Gov Hub as a new ML-Draft (next free number, marked proposed, on no rail); Charter check (section 1) |
+| Fri 4 to Sun 6 Dec | r01 created on Gov Hub as a new ML-Draft (next free number, marked proposed, on no rail) |
 | Mon 7 Dec | Presented at the listening session; community review opens |
 | Thu 10 Dec, 8:00 PM PT | Council (steering, acting for it) screening closes |
 | Sun 13 Dec, 8:00 PM PT | 72-hour vote closes; 60% to pass, quorum as set |
