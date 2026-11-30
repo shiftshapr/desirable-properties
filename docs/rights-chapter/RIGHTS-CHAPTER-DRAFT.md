@@ -1,6 +1,6 @@
 # **Rights: The Why Beneath the Properties**
 
-*Proposed ML-Draft for Version 1.1 of The Layered Web. Placed after the Introduction and before DP1. Draft r00 for owner review; not yet on Gov Hub.*
+*Proposed chapter for Version 1.1 of The Layered Web, placed after the Introduction and before DP1. Draft r00, open for community review.*
 
 ## **Purpose of This Chapter**
 

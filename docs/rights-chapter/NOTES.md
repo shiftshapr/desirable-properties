@@ -1,6 +1,6 @@
 # Rights chapter: drafting notes
 
-Companion to `RIGHTS-CHAPTER-DRAFT.md`. This is draft r00, for owner review. Nothing has been posted to Gov Hub, no pad has been opened and nothing has been published (GATE).
+Companion to `RIGHTS-CHAPTER-DRAFT.md`. Draft r00 went on Gov Hub on 30 Nov at the owner's request, as **ML-Draft-058** (https://interfacehub.net/doc/draft/ML-Draft-058/read/; same number on dev :8001). It is filed like the Introduction: Meta-Layer layer, no workgroup, category policy, authors "MetaLayer Community", submitter the account that filed DP24. It is on no book rail yet, and no pad or proposal has been opened. Edits from here are proposals against ML-Draft-058.
 
 ## 1. What was checked before drafting
 
@@ -103,7 +103,7 @@ The weekly cycle (from the 23 Nov session) is: a Monday meeting, then community 
 | Date | Step |
 |---|---|
 | By Thu 3 Dec | Owner review of this draft; decisions in section 5 |
-| Fri 4 to Sun 6 Dec | r01 created on Gov Hub as a new ML-Draft (next free number, marked proposed, on no rail) |
+| Fri 4 to Sun 6 Dec | r01 edits filed as proposals against ML-Draft-058 (r00 went on Gov Hub on 30 Nov; on no rail) |
 | Mon 7 Dec | Presented at the listening session; community review opens |
 | Thu 10 Dec, 8:00 PM PT | Council (steering, acting for it) screening closes |
 | Sun 13 Dec, 8:00 PM PT | 72-hour vote closes; 60% to pass, quorum as set |
