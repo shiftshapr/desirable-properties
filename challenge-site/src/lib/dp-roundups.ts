@@ -125,14 +125,19 @@ const sessions: readonly SessionInput[] = [
     reviewDocUrl: 'https://docs.google.com/document/d/1uHRcjIFJsGIlzrNrJDRtFL6IoTV4-m1droApj2jHF1Q/edit',
     proposals: [
       {
-        title: 'Publish Version 1.1 by the end of December, put it on sale, and enter it for the Nautilus Book Awards',
+        title: 'Freeze Version 1.1 on 14 December, publish it by the end of December, put it on sale, and enter it for the Nautilus Book Awards',
         by: 'Daveed Benjamin',
-        body: 'Target: Version 1.1 of The Layered Web published by 31 December 2026, available for purchase (a print-on-demand paperback alongside the free online edition and PDF), and entered for the 2027 Nautilus Book Awards by the 8 February deadline in category 31, Global Transformation & Emerging Futures, and category 26, Science, Consciousness, Technology & Cosmology. Bridgit covers the entry fees and the ISBNs. The steering committee adds the ISBN and a short "How this book was made" section to the Edition page. Nautilus requires a 2025 or 2026 publication date, so the end-of-December date matters.',
+        body: 'Target: Version 1.1 of The Layered Web frozen on 14 December 2026 (no new changes after that date), published by 31 December 2026, available for purchase (a print-on-demand paperback alongside the free online edition and PDF), and entered for the 2027 Nautilus Book Awards by the 8 February deadline in category 31, Global Transformation & Emerging Futures, and category 26, Science, Consciousness, Technology & Cosmology. Bridgit covers the entry fees and the ISBNs. The steering committee adds the ISBN and a short "How this book was made" section to the Edition page. Nautilus requires a 2025 or 2026 publication date, so the end-of-December date matters.',
       },
       {
         title: 'Where should any revenue from the book go?',
         by: 'Daveed Benjamin',
         body: 'Separate from the proposal above: if the book earns money (sales, and any prize money), who decides how it is used, and for what? Options to be gathered in the session for the ballot.',
+      },
+      {
+        title: 'Add a Rights chapter to the book',
+        by: 'Daveed Benjamin',
+        body: 'A Rights chapter placed after the Introduction and before DP1: rights as the foundation of what we collectively want for our digital life (the rights are the why; the Desirable Properties are the how). It starts from the ten rights in The Metaweb, Chapter 12, cited as history, and marks each right as secured by interface design, by community governance, or as an aspiration. It goes on Gov Hub as a new draft for Version 1.1; the council screens it and the community votes on it.',
       },
     ],
     ...listeningExperiment(2, '2026-11-30', 'https://luma.com/gra1xda9',
