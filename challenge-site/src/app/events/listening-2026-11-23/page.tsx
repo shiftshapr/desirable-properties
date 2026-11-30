@@ -57,6 +57,8 @@ import {
   phaseCallToAction,
   phasePillLabel,
   phaseRows,
+  votingCloseAt,
+  withPublishedDecision,
   phaseTone,
   previewAllowed,
   type PhaseClock,
@@ -118,18 +120,21 @@ export default async function Listening20261123Page({ searchParams }: Props) {
   const preview = !visible && params.previewDraft === '1' && previewAllowed(host);
 
   const { sections, turns } = transcript as { sections: ListeningSection[]; turns: ListeningTurn[] };
-  const { rows, current } = phaseRows(SESSION, now);
+  // The vote store's view: an outage can extend the close, and publishing the results records the decision.
+  const ballotOverride = asOf ? null : await getBallotOverride(BALLOT.slug).catch(() => null);
+  const votingClosesAt = votingCloseAt(BALLOT.closesAt, ballotOverride);
+  const session = withPublishedDecision(SESSION, ballotOverride, votingClosesAt);
+  const { rows, current } = phaseRows(session, now);
   const closes = SESSION.phaseHistory.find((e) => e.phase === 'Community verification closed');
   // "Open until …" in the call to action: the review's close, then the vote's once voting is open.
   const closesLabel =
-    current === 'Voting open' ? pacificAndUtc(BALLOT.closesAt) : closes ? pacificAndUtc(closes.at) : '48 hours after opening';
+    current === 'Voting open' ? pacificAndUtc(votingClosesAt) : closes ? pacificAndUtc(closes.at) : '48 hours after opening';
   const reviewClosesLabel = closes ? pacificAndUtc(closes.at) : '48 hours after opening';
   // Time-driven labels: the screening window's close comes from the screening definition (voted SCREENING_HOURS),
   // the vote's from the ballot (opens at the screening close, VOTING_PERIOD_HOURS).
-  const clock: PhaseClock = { now, screeningClosesAt: SCREENING_2026_11_23.closesAt, votingClosesAt: BALLOT.closesAt };
+  const clock: PhaseClock = { now, screeningClosesAt: SCREENING_2026_11_23.closesAt, votingClosesAt };
   const cta = phaseCallToAction(current, { closesLabel, ...clock });
   // The Vote section shows from the ballot's opening (staging: always, as a review copy).
-  const ballotOverride = asOf ? null : await getBallotOverride(BALLOT.slug).catch(() => null);
   const showBallot = staging || effectiveStatus(BALLOT, ballotOverride, now) !== 'not_open';
   const votingNow = showBallot && current === 'Voting open' && effectiveStatus(BALLOT, ballotOverride, now) === 'open';
   const reviewClosed = closes ? now >= new Date(closes.at) : false;
