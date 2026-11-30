@@ -66,7 +66,7 @@ export const SESSION_2026_11_23: SessionOccurrence = {
       phase: 'Decision recorded',
       by: 'Daveed Benjamin',
       at: '2026-11-30T15:45:19Z',
-      note: 'Voting closed Monday 30 November, 3:00 AM PT. Results published: 6 voters, down from 24 on the 16 November ballot. Questions 2 to 8 passed; question 1 chose 25% of the voting body as the quorum for pilot ballots, and question 9 chose chapters the group picks by interest or background. No quorum applied to this ballot (the 16 November quorum question was a tie), but 6 voters is below the quorum it chose, about 19 votes; the 30 November session discusses whether these results stand.',
+      note: 'Voting closed Monday 30 November, 3:00 AM PT. Results published: 6 voters, down from 24 on the 16 November ballot. Questions 2 to 8 passed; question 1 chose 25% of the voting body as the quorum for pilot ballots, and question 9 chose chapters the group picks by interest or background. No quorum applied to this ballot (the 16 November quorum question was a tie).',
     },
   ],
   related: [
