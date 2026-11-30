@@ -7,7 +7,7 @@ import { test } from 'node:test';
 import { BALLOT_2026_11_16 } from '../src/data/sessions/2026-11-16-ballot.ts';
 import { BALLOT_2026_11_23 } from '../src/data/sessions/2026-11-23-ballot.ts';
 import { OPTION_PROVENANCE as R } from '../src/data/sessions/option-provenance.ts';
-import { draftOptionKey, namesOn, outcomeText, seconds, withScreening } from '../src/lib/sessions/option-provenance-core.ts';
+import { draftOptionKey, namesOn, outcomeText, publicProvenance, seconds, withScreening } from '../src/lib/sessions/option-provenance-core.ts';
 
 const read = (rel) => readFileSync(new URL(`../${rel}`, import.meta.url), 'utf8');
 const results = JSON.parse(read('src/data/sessions/2026-11-16-results.json')).results;
@@ -172,4 +172,13 @@ test('every 23 Nov ballot option has its record with the published outcome (resu
     }
   }
   assert.equal(outcomeText(R.find((r) => r.id === 'listening-2026-11-23/q1/c')), 'Approved · 4 of 6 votes');
+});
+
+test('public lists hide a session\'s draft ballot options while its draft is pending host approval', () => {
+  const hidden = publicProvenance(R, (session) => session === 'listening-2026-11-30');
+  assert.ok(!hidden.some((r) => r.session === 'listening-2026-11-30' && /^q\d+$/.test(r.question)));
+  assert.ok(hidden.some((r) => r.id === 'listening-2026-11-30/decided/book-club-rights-chapter'));
+  assert.ok(hidden.some((r) => r.id === 'listening-2026-11-30/agenda/rights-chapter'));
+  assert.ok(hidden.some((r) => r.id === 'listening-2026-11-23/q2/yes'));
+  assert.equal(publicProvenance(R, () => false).length, R.length);
 });
