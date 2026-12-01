@@ -11,6 +11,7 @@ const linkClass = 'text-cyan-300 hover:text-cyan-200';
  * `on` is the page it is shown on: the wording that points at "this meeting" and "the next session" differs.
  */
 const RIGHTS_CHAPTER_DRAFT_URL = 'https://interfacehub.net/doc/draft/ML-Draft-058/read/';
+const RIGHTS_CHAPTER_COMMENT_DOC_URL = 'https://docs.google.com/document/d/1DMfFh9QvCyKza9bJXLJDvvnYexOhaiH2UkeMdl1c6SA/edit';
 
 export default function BookClubStartsBlock({ on, className = 'mt-8' }: { on: 'decided' | 'session'; className?: string }) {
   if (on === 'session') return <BookClubNextBlock className={className} />;
@@ -30,6 +31,9 @@ export default function BookClubStartsBlock({ on, className = 'mt-8' }: { on: 'd
       <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
         <a href={RIGHTS_CHAPTER_DRAFT_URL} target="_blank" rel="noopener noreferrer" className="inline-flex rounded-lg bg-cyan-300 px-5 py-2.5 font-semibold text-slate-950 no-underline hover:bg-cyan-200">
           Read the proposed Rights chapter →
+        </a>
+        <a href={RIGHTS_CHAPTER_COMMENT_DOC_URL} target="_blank" rel="noopener noreferrer" className={linkClass}>
+          Comment on it in Google Docs
         </a>
         <Link href={bookClubHref()} className="inline-flex rounded-lg border border-cyan-300 px-5 py-2.5 font-semibold text-cyan-200 no-underline hover:bg-cyan-300/10">
           Book Club pad →
@@ -58,6 +62,9 @@ function BookClubNextBlock({ className }: { className: string }) {
       <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
         <a href={RIGHTS_CHAPTER_DRAFT_URL} target="_blank" rel="noopener noreferrer" className="inline-flex rounded-lg bg-cyan-300 px-5 py-2.5 font-semibold text-slate-950 no-underline hover:bg-cyan-200">
           Read the proposed Rights chapter →
+        </a>
+        <a href={RIGHTS_CHAPTER_COMMENT_DOC_URL} target="_blank" rel="noopener noreferrer" className={linkClass}>
+          Comment on it in Google Docs
         </a>
         <Link href={bookClubHref()} className="inline-flex rounded-lg border border-cyan-300 px-5 py-2.5 font-semibold text-cyan-200 no-underline hover:bg-cyan-300/10">
           Book Club pad →
