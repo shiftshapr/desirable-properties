@@ -27,19 +27,19 @@ test('auth: DKIM pass for another domain rejected', () => {
 });
 
 test('splitReply: Gmail style "On ... wrote:"', () => {
-  const t = 'Post #2, hold #3.\r\n\r\nOn Tue, Dec 1, 2026 at 12:31 PM Claude <substack@reply.bridgit.io> wrote:\r\n> HELD FOR YOU\r\n> 1. Marco';
+  const t = 'Post #2, hold #3.\r\n\r\nOn Tue, Dec 1, 2026 at 12:31 PM Claude <substack@reply.shiftshapr.com> wrote:\r\n> HELD FOR YOU\r\n> 1. Marco';
   const { reply, quoted } = splitReply(t);
   assert.equal(reply, 'Post #2, hold #3.');
   assert.match(quoted, /HELD FOR YOU/);
 });
 
 test('splitReply: wrapped "On ..." line', () => {
-  const t = 'Go ahead with all of them\n\nOn Tue, Dec 1, 2026 at 12:31 PM Claude (Substack)\n<substack@reply.bridgit.io> wrote:\n> body';
+  const t = 'Go ahead with all of them\n\nOn Tue, Dec 1, 2026 at 12:31 PM Claude (Substack)\n<substack@reply.shiftshapr.com> wrote:\n> body';
   assert.equal(splitReply(t).reply, 'Go ahead with all of them');
 });
 
 test('splitReply: Zoho style "---- On ... wrote ----"', () => {
-  const t = 'Reword #1 to be shorter.\n\n---- On Tue, 01 Dec 2026 12:31:07 -0800 Claude (Substack) <substack@reply.bridgit.io> wrote ---\n\nMidday check';
+  const t = 'Reword #1 to be shorter.\n\n---- On Tue, 01 Dec 2026 12:31:07 -0800 Claude (Substack) <substack@reply.shiftshapr.com> wrote ---\n\nMidday check';
   const { reply, quoted } = splitReply(t);
   assert.equal(reply, 'Reword #1 to be shorter.');
   assert.match(quoted, /Midday check/);
@@ -58,12 +58,12 @@ test('buildFireText stays under the API limit', () => {
 
 test('buildMime: headers, threading and UTF-8 body', () => {
   const raw = buildMime({
-    fromName: 'Claude (Substack)', from: 'substack@reply.bridgit.io', to: 'daveed@bridgit.io',
-    replyTo: 'substack@reply.bridgit.io', subject: 'Substack replies: 2026-12-01 – midday',
-    text: 'Héllo', messageId: '<a@reply.bridgit.io>', inReplyTo: '<b@bridgit.io>', date: new Date(0),
+    fromName: 'Claude (Substack)', from: 'substack@reply.shiftshapr.com', to: 'daveed@bridgit.io',
+    replyTo: 'substack@reply.shiftshapr.com', subject: 'Substack replies: 2026-12-01 – midday',
+    text: 'Héllo', messageId: '<a@reply.shiftshapr.com>', inReplyTo: '<b@bridgit.io>', date: new Date(0),
   });
-  assert.match(raw, /^From: Claude \(Substack\) <substack@reply\.bridgit\.io>\r\n/);
-  assert.match(raw, /\r\nReply-To: <substack@reply\.bridgit\.io>\r\n/);
+  assert.match(raw, /^From: Claude \(Substack\) <substack@reply\.shiftshapr\.com>\r\n/);
+  assert.match(raw, /\r\nReply-To: <substack@reply\.shiftshapr\.com>\r\n/);
   assert.match(raw, /\r\nSubject: =\?UTF-8\?B\?/);
   assert.match(raw, /\r\nIn-Reply-To: <b@bridgit\.io>\r\nReferences: <b@bridgit\.io>\r\n/);
   const body = raw.split('\r\n\r\n')[1].replace(/\r\n/g, '');

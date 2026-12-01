@@ -3,18 +3,18 @@ import assert from 'node:assert/strict';
 import worker from '../src/index.js';
 
 const env = {
-  OWNER_ADDRESS: 'daveed@bridgit.io', OWNER_DOMAIN: 'bridgit.io', RELAY_ADDRESS: 'substack@reply.bridgit.io',
+  OWNER_ADDRESS: 'daveed@bridgit.io', OWNER_DOMAIN: 'bridgit.io', RELAY_ADDRESS: 'substack@reply.shiftshapr.com',
   RELAY_NAME: 'Claude (Substack)', ROUTINE_ID: 'trig_TEST', ROUTINE_TOKEN: 'sk-ant-oat01-test', SEND_TOKEN: 'send-secret',
 };
 
 function inbound({ from = 'daveed@bridgit.io', auth = 'mx.cloudflare.net; dkim=pass header.d=bridgit.io header.s=zmail; spf=pass' } = {}) {
   const raw = [
-    `From: Daveed <${from}>`, 'To: substack@reply.bridgit.io', 'Subject: Re: Substack replies (midday): 2026-12-01',
-    'Message-ID: <r1@bridgit.io>', 'In-Reply-To: <s1@reply.bridgit.io>', 'Content-Type: text/plain; charset=UTF-8', '',
-    'Post #2 now.', '', '---- On Tue, 01 Dec 2026 Claude (Substack) <substack@reply.bridgit.io> wrote ---', 'HELD FOR YOU', '',
+    `From: Daveed <${from}>`, 'To: substack@reply.shiftshapr.com', 'Subject: Re: Substack replies (midday): 2026-12-01',
+    'Message-ID: <r1@bridgit.io>', 'In-Reply-To: <s1@reply.shiftshapr.com>', 'Content-Type: text/plain; charset=UTF-8', '',
+    'Post #2 now.', '', '---- On Tue, 01 Dec 2026 Claude (Substack) <substack@reply.shiftshapr.com> wrote ---', 'HELD FOR YOU', '',
   ].join('\r\n');
   const msg = {
-    from, to: 'substack@reply.bridgit.io', rejected: null,
+    from, to: 'substack@reply.shiftshapr.com', rejected: null,
     headers: new Headers({ 'authentication-results': auth }),
     raw: new Response(raw).body,
     setReject(r) { this.rejected = r; },
@@ -77,6 +77,6 @@ test('/send requires the token and sends only to the owner with Reply-To set', a
   assert.equal(ok.status, 200);
   assert.equal(sent.length, 1);
   assert.equal(sent[0].to, 'daveed@bridgit.io');
-  assert.match(sent[0].raw, /\r\nReply-To: <substack@reply\.bridgit\.io>\r\n/);
-  assert.match((await ok.json()).message_id, /^<.+@reply\.bridgit\.io>$/);
+  assert.match(sent[0].raw, /\r\nReply-To: <substack@reply\.shiftshapr\.com>\r\n/);
+  assert.match((await ok.json()).message_id, /^<.+@reply\.shiftshapr\.com>$/);
 });

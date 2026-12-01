@@ -10,11 +10,11 @@ send_email = [
 [vars]
 OWNER_ADDRESS = "daveed@bridgit.io"
 OWNER_DOMAIN = "bridgit.io"
-RELAY_ADDRESS = "substack@reply.bridgit.io"
+RELAY_ADDRESS = "substack@reply.shiftshapr.com"
 RELAY_NAME = "Claude (Substack)"
 # The "Substack reply (email)" scheduled task (created 2026-12-01).
 ROUTINE_ID = "trig_01Vohwi2d3Wx7zMNmuQFH2m3"
 
 # Secrets (wrangler secret put): SEND_TOKEN, ROUTINE_TOKEN
-# Route: Email Routing rule "substack@reply.bridgit.io -> Worker substack-mail-relay" (dashboard).
-# HTTP: Custom domain relay.bridgit.io (or the workers.dev URL) for POST /send.
+# Route: Email Routing rule "substack@reply.shiftshapr.com -> Worker substack-mail-relay" (dashboard).
+# HTTP: Custom domain relay.shiftshapr.com (or the workers.dev URL) for POST /send.

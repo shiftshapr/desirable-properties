@@ -18,7 +18,7 @@ API trigger only (no schedule), a fresh session on each fire, same connectors as
 >    Never message anyone, restack, follow, or send any email other than the confirmation. Never enter a password; stop on any sign-in page, captcha or warning and report it.
 > 4. Update the tracker rows you touched and add a Run log line: "Email reply <Message-ID>: <what was done>".
 > 5. Confirm to me by email through the relay, threaded under my reply (`in_reply_to` = my email's Message-ID from the payload): subject "Re: <my subject>", plain text, one line per instruction with what you did and the link. Send it with
->    `curl -sS -X POST https://relay.bridgit.io/send -H 'content-type: application/json' --data @confirm.json`
+>    `curl -sS -X POST https://relay.shiftshapr.com/send -H 'content-type: application/json' --data @confirm.json`
 >    where confirm.json is `{"subject": "...", "text": "...", "in_reply_to": "<...>"}`. If the relay fails, send the same text to daveed@bridgit.io through the Gmail connector.
 >
 > Never use em-dashes. Do not create, change or delete scheduled tasks.
@@ -27,6 +27,6 @@ API trigger only (no schedule), a fresh session on each fire, same connectors as
 
 In "Substack reply check (midday)" step 7, "Substack weekly review" step 6, and the morning run's summary step, replace "via the Gmail connector" with:
 
-> through my mail relay, so that my reply reaches Claude: write `{"subject": "<subject>", "text": "<plain text>"}` to summary.json and run `curl -sS -X POST https://relay.bridgit.io/send -H 'content-type: application/json' --data @summary.json`. It always delivers to daveed@bridgit.io only. Number every item in "Needs you" / "Held for you" (1, 2, 3...) so I can answer by number. If the relay returns an error, send the same email through the Gmail connector and say so at the top.
+> through my mail relay, so that my reply reaches Claude: write `{"subject": "<subject>", "text": "<plain text>"}` to summary.json and run `curl -sS -X POST https://relay.shiftshapr.com/send -H 'content-type: application/json' --data @summary.json`. It always delivers to daveed@bridgit.io only. Number every item in "Needs you" / "Held for you" (1, 2, 3...) so I can answer by number. If the relay returns an error, send the same email through the Gmail connector and say so at the top.
 
 The same change goes into the skill's "Summary email" section (proposed separately as a skill update).
