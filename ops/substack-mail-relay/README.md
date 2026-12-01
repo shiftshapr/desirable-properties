@@ -28,7 +28,7 @@ scheduled task ──POST /send──▶ Worker ──email──▶ daveed@brid
 3. **Deploy the Worker** (from this folder): `npm ci && npx wrangler deploy`.
 4. **Secrets.** `npx wrangler secret put SEND_TOKEN` (a long random string; the tasks send it on `/send`) and, after step 6, `npx wrangler secret put ROUTINE_TOKEN`.
 5. **Routing rule.** Email Routing → Routing rules → Custom address `substack@reply.bridgit.io` → action *Send to a Worker* → `substack-mail-relay`.
-6. **Reply task.** Create the "Substack reply (email)" scheduled task (prompt in [TASKS.md](TASKS.md)), open it at claude.ai/code/routines → Edit → Trigger **+** → **API** → **Generate token**. Put its `trig_…` id in `wrangler.toml` `ROUTINE_ID`, the token in `ROUTINE_TOKEN`, and redeploy.
+6. **Reply task.** The "Substack reply (email)" scheduled task exists (`trig_01Vohwi2d3Wx7zMNmuQFH2m3`, prompt in [TASKS.md](TASKS.md)). Open it at claude.ai/code/routines → Edit → Trigger **+** → **API** → **Generate token**. Put the token in `ROUTINE_TOKEN`.
 7. **HTTP endpoint for /send.** Workers → substack-mail-relay → Settings → Domains & Routes → add custom domain `relay.bridgit.io` (or use the workers.dev URL).
 8. **Cloud environment for the Substack tasks.** Allow host `relay.bridgit.io`, and add a Network secret for it that sends `Authorization: Bearer <SEND_TOKEN>`.
 9. **Point the summaries at the relay.** Update the Substack task prompts and the skill as in [TASKS.md](TASKS.md).
