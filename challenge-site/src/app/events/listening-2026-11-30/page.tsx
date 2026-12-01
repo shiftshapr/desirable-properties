@@ -311,9 +311,8 @@ export default async function Listening20261130Page({ searchParams }: Props) {
           <SessionCollapsible id="transcript" defaultOpen title={LABELS.transcript}>
             <p className="text-sm text-slate-300">
               From the meeting recording (87 minutes; the recording starts at about 10:04 a.m. PT): speech recognition,
-              lightly cleaned. Deepi was not in this meeting, so speakers come from the recording itself: a turn is
-              attributed when someone names the speaker, the speaker introduces themselves, or the Zoom chat shows the
-              same point under their name. Otherwise it says “Speaker unclear”. One entry per speaker turn; personal
+              lightly cleaned. Speakers come from Zoom’s own meeting transcript, which names each speaker; a few short
+              interjections Zoom did not record say “Speaker unclear”. One entry per speaker turn; personal
               check-ins and a few asides left out; section titles added; “[partly unclear]” marks passages the speech
               recognition did not catch well.
             </p>

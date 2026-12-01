@@ -2134,9 +2134,14 @@ export const OPTION_PROVENANCE: readonly OptionProvenance[] = [
     "questionText": "Should a small part of any revenue go to thanking people who give a lot of time, as a token rather than a salary?",
     "option": "yes",
     "optionLabel": "Yes",
-    "origin": "drafted",
-    "proposer": null,
-    "proposerEvidence": null,
+    "origin": "participant",
+    "proposer": "Lord M.E.G.A Zion",
+    "proposerEvidence": {
+      "kind": "transcript",
+      "session": "listening-2026-11-30",
+      "at": "00:53:53",
+      "quote": "Yes, I'd like to back that"
+    },
     "seconders": [
       {
         "name": "Daveed Benjamin",
@@ -2149,7 +2154,7 @@ export const OPTION_PROVENANCE: readonly OptionProvenance[] = [
         }
       }
     ],
-    "notes": "Not recorded: proposed by a participant the recording does not identify (00:53:53), in the same turn that backed the ambassadors idea. Ask those present who it was.",
+    "notes": "Proposed by Lord M.E.G.A Zion (00:53:53, named in Zoom’s transcript), in the same turn that backed the ambassadors idea.",
     "status": "on_draft_ballot",
     "outcome": null
   },
@@ -2203,6 +2208,16 @@ export const OPTION_PROVENANCE: readonly OptionProvenance[] = [
     ],
     "seconders": [
       {
+        "name": "Lord M.E.G.A Zion",
+        "kind": "second",
+        "evidence": {
+          "kind": "transcript",
+          "session": "listening-2026-11-30",
+          "at": "00:53:53",
+          "quote": "Yes, I'd like to back that"
+        }
+      },
+      {
         "name": "Micah Nyatindo",
         "kind": "support",
         "evidence": {
@@ -2214,7 +2229,7 @@ export const OPTION_PROVENANCE: readonly OptionProvenance[] = [
         }
       }
     ],
-    "notes": "Renad Baomar added ambassadors and asked for a second (00:53:27). It was backed (“Yes, I’d like to back that”, 00:53:53) by a participant the recording does not identify, so no seconder is named. The Zoom chat names Renad Baomar as the source of the idea (Micah Nyatindo, 10:58 PT, about 00:54:01 on the recording).",
+    "notes": "Renad Baomar added ambassadors and asked for a second (00:53:27). It was backed (“Yes, I’d like to back that”, 00:53:53) by Lord M.E.G.A Zion (named in Zoom’s transcript). The Zoom chat names Renad Baomar as the source of the idea (Micah Nyatindo, 10:58 PT, about 00:54:01 on the recording).",
     "status": "on_draft_ballot",
     "outcome": null
   },
@@ -2410,8 +2425,19 @@ export const OPTION_PROVENANCE: readonly OptionProvenance[] = [
       "at": "00:59:09",
       "quote": "maybe we should throw that in as something else we vote on"
     },
-    "seconders": [],
-    "notes": "A participant the recording does not identify, who mentioned their DP12 insertion on community governance (00:58:41), answered “Yes” (00:59:51). No one said they seconded it.",
+    "seconders": [
+      {
+        "name": "Laura Del Campo",
+        "kind": "support",
+        "evidence": {
+          "kind": "transcript",
+          "session": "listening-2026-11-30",
+          "at": "00:58:41",
+          "quote": "this is aligned with the insert I did for DP12"
+        }
+      }
+    ],
+    "notes": "Laura Del Campo, who mentioned her DP12 insertion on community governance (00:58:41, named in Zoom’s transcript), answered “Yes” (00:59:51). No one said they seconded it.",
     "status": "on_draft_ballot",
     "outcome": null
   },
