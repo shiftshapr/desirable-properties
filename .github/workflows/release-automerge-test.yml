@@ -1,0 +1,16 @@
+name: Release auto-merge tests
+
+on:
+  pull_request:
+    paths:
+      - scripts/release_automerge.py
+      - scripts/test_release_automerge.py
+      - .github/release-automerge.json
+      - .github/workflows/release-automerge*.yml
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/test_release_automerge.py
