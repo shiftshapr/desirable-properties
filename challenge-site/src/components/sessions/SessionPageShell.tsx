@@ -1,4 +1,5 @@
-import type { ReactNode } from 'react';
+import { Suspense, type ReactNode } from 'react';
+import CanopiWebEmbed from '@/components/canopi/CanopiWebEmbed';
 import { sessionWeekLabel, type MeetingRef } from '@/lib/sessions/session-labels';
 import type { PhaseTone } from '@/lib/sessions/session-phases';
 import SessionAnchors from './SessionAnchors';
@@ -29,7 +30,8 @@ type Props = {
 /**
  * Frame for every session page (the occurrence page and /roundups/<date> for community sessions): breadcrumbs,
  * a header with the specific meeting title and its series, a compact sticky header on scroll, readable type
- * (`.session-page` in globals.css) and deep links that open collapsed sections.
+ * (`.session-page` in globals.css) and deep links that open collapsed sections. Every session page carries the
+ * Canopi Discuss embed (owner, 1 Dec 2026), so a new session page gets it without extra work.
  */
 export default function SessionPageShell({
   meeting,
@@ -52,6 +54,9 @@ export default function SessionPageShell({
   const longLabel = sessionWeekLabel(meeting.date, { year: true });
   return (
     <main id="top" className={`session-page mx-auto w-full min-w-0 px-4 py-8 text-slate-200 sm:px-6 sm:py-12 ${className}`}>
+      <Suspense fallback={null}>
+        <CanopiWebEmbed />
+      </Suspense>
       <SessionAnchors />
       <SessionStickyHeader
         watchId="session-page-header"
