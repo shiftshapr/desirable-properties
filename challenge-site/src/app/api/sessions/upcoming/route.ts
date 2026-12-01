@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
-import { SESSION_BALLOTS } from '@/data/sessions/ballots';
+import { sessionBallots } from '@/data/sessions/registry';
+import { primeSessionState } from '@/lib/sessions/session-state-store.server';
 import { effectiveStatus, type BallotOverride } from '@/lib/ballots/ballot-core';
 import { getBallotOverride } from '@/lib/ballots/ballot-store.server';
 import { siteOrigin, upcomingFeed } from '@/lib/sessions/upcoming-feed';
@@ -12,10 +13,11 @@ import { siteOrigin, upcomingFeed } from '@/lib/sessions/upcoming-feed';
 export const dynamic = 'force-dynamic';
 
 export async function GET() {
+  await primeSessionState();
   const now = new Date();
   const overrides: Record<string, BallotOverride> = {};
   await Promise.all(
-    Object.values(SESSION_BALLOTS)
+    Object.values(sessionBallots())
       .filter((b) => effectiveStatus(b, null, now) === 'open')
       .map(async (b) => {
         overrides[b.slug] = await getBallotOverride(b.slug).catch(() => null);

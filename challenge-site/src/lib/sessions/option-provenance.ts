@@ -1,5 +1,5 @@
 import { OPTION_PROVENANCE } from '@/data/sessions/option-provenance';
-import { SESSION_OCCURRENCES } from '@/data/sessions/occurrences';
+import { sessionOccurrences } from '@/data/sessions/registry';
 import { provenanceId, publicProvenance, type OptionProvenance } from '@/lib/sessions/option-provenance-core';
 import { isDraftVisible } from '@/lib/sessions/session-phases';
 
@@ -16,7 +16,7 @@ export function provenanceFor(session: string, question: string, option: string)
  */
 export function allProvenance(now: Date = new Date()): readonly OptionProvenance[] {
   return publicProvenance(OPTION_PROVENANCE, (session) => {
-    const occurrence = SESSION_OCCURRENCES.find((o) => o.slug === session);
+    const occurrence = sessionOccurrences().find((o) => o.slug === session);
     return Boolean(occurrence && !isDraftVisible(occurrence, now));
   });
 }

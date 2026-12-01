@@ -1,6 +1,7 @@
 import 'server-only';
 import type pg from 'pg';
-import { SESSION_BALLOTS } from '@/data/sessions/ballots';
+import { sessionBallots } from '@/data/sessions/registry';
+import { primeSessionState } from '@/lib/sessions/session-state-store.server';
 import {
   participation,
   publicParticipation,
@@ -27,7 +28,7 @@ CREATE TABLE IF NOT EXISTS dp_voter_setting (
 );
 `;
 
-const BALLOTS: ParticipationBallot[] = Object.values(SESSION_BALLOTS).map((b) => ({ slug: b.slug, closesAt: b.closesAt }));
+const ballots = (): ParticipationBallot[] => Object.values(sessionBallots()).map((b) => ({ slug: b.slug, closesAt: b.closesAt }));
 const CACHE_MS = 60_000;
 let cache: { at: number; voters: VoterParticipation[]; hidden: Set<string> } | null = null;
 
@@ -37,6 +38,7 @@ async function tableExists(pool: pg.Pool, table: string): Promise<boolean> {
 }
 
 async function load(): Promise<{ voters: VoterParticipation[]; hidden: Set<string> }> {
+  await primeSessionState();
   if (cache && Date.now() - cache.at < CACHE_MS) return cache;
   const pool = getDpPool();
   if (!pool || !(await tableExists(pool, 'dp_ballot_vote'))) return { voters: [], hidden: new Set() };
@@ -49,7 +51,7 @@ async function load(): Promise<{ voters: VoterParticipation[]; hidden: Set<strin
     const h = await pool.query('SELECT user_id FROM dp_voter_setting WHERE show_name = false');
     for (const x of h.rows) hidden.add(VOTER_MERGE[String(x.user_id)] ?? String(x.user_id));
   }
-  cache = { at: Date.now(), voters: participation(BALLOTS, rows, new Date(), VOTER_MERGE), hidden };
+  cache = { at: Date.now(), voters: participation(ballots(), rows, new Date(), VOTER_MERGE), hidden };
   return cache;
 }
 

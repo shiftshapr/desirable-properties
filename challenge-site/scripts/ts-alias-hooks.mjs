@@ -17,7 +17,11 @@ registerHooks({
   resolve(specifier, context, nextResolve) {
     if (specifier.startsWith('@/')) {
       const file = withExtension(SRC + specifier.slice(2));
-      if (file) return { url: pathToFileURL(file).href, shortCircuit: true };
+      if (file) {
+        // The app (bundler) imports JSON without an attribute; Node needs `type: json`.
+        const importAttributes = file.endsWith('.json') ? { ...context.importAttributes, type: 'json' } : context.importAttributes;
+        return { url: pathToFileURL(file).href, importAttributes, shortCircuit: true };
+      }
     }
     return nextResolve(specifier, context);
   },

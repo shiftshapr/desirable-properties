@@ -1,6 +1,6 @@
 import { DP_ROUNDUP_EVENTS, roundupDateLabel, type RoundupEvent } from '@/lib/dp-roundups';
 import { REVIEW_WINDOW_HOURS } from '@/lib/sessions/session-rules';
-import { SESSION_BALLOTS } from '@/data/sessions/ballots';
+import { sessionBallots } from '@/data/sessions/registry';
 
 /**
  * The current community session:
@@ -10,7 +10,7 @@ import { SESSION_BALLOTS } from '@/data/sessions/ballots';
  * 2. otherwise the earliest session that has not ended, or ended less than SESSION_GRACE_MS ago (48 hours: the
  *    correction window decided in the 16 Nov ballot), so on a session's own day the menu still points at that session's page;
  * 3. otherwise the most recent one.
- * Ballots come from SESSION_BALLOTS, matched to a session by pagePath === pageHref. An early stop recorded in the
+ * Ballots come from sessionBallots(), matched to a session by pagePath === pageHref. An early stop recorded in the
  * dp_ballot table is not consulted here; the switch happens at the definition's closesAt.
  *
  * Source: the `gathering` entries in DP_ROUNDUP_EVENTS (src/lib/dp-roundups.ts). To announce the next
@@ -61,7 +61,7 @@ type BallotWindow = { pagePath: string; opensAt?: string; closesAt: string };
 export function sessionWithOpenBallot(
   sessions: readonly RoundupEvent[],
   now: Date,
-  ballots: readonly BallotWindow[] = Object.values(SESSION_BALLOTS),
+  ballots: readonly BallotWindow[] = Object.values(sessionBallots()),
 ): RoundupEvent | undefined {
   const t = now.getTime();
   return [...sessions].reverse().find((event) =>

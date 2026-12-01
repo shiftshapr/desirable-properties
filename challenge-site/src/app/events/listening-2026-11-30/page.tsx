@@ -23,7 +23,7 @@ import V1Promo from '@/components/v1/V1Promo';
 import { bookClubHref } from '@/data/book-club';
 import { SESSION_2026_11_30 as SESSION } from '@/data/sessions/2026-11-30';
 import draftData from '@/data/sessions/2026-11-30-draft.json';
-import { SESSION_SCREENINGS } from '@/data/sessions/2026-11-23-screening';
+import { resolvedSession } from '@/data/sessions/registry';
 import transcript from '@/data/listening-2026-11-30-transcript.json';
 import { BALLOT_2026_11_30 as BALLOT } from '@/data/sessions/2026-11-30-ballot';
 import { DP_ROUNDUP_EVENTS } from '@/lib/dp-roundups';
@@ -44,6 +44,7 @@ import {
   type ListeningTurn,
 } from '@/lib/listening-2026-11-30-event';
 import { readScreeningView } from '@/lib/screening/screening-store.server';
+import { primeSessionState } from '@/lib/sessions/session-state-store.server';
 import { REVIEW_WINDOW_HOURS, VOTING_PERIOD_HOURS } from '@/lib/sessions/session-rules';
 import { sessionDeepiContext } from '@/lib/sessions/session-deepi-context';
 import { meetingShortDate, sessionSectionLabels, sessionWeekLabel, type MeetingRef } from '@/lib/sessions/session-labels';
@@ -119,7 +120,11 @@ export default async function Listening20261130Page({ searchParams }: Props) {
   const staging = previewAllowed(host);
   const asOf = previewTime(host, params.asOf);
   const now = asOf ?? new Date();
-  const visible = isDraftVisible(SESSION, now);
+  // Phase state from the session store applied over the code (opening the review from /admin; code values win).
+  await primeSessionState();
+  const live = resolvedSession(SESSION.slug);
+  const occurrence = live?.occurrence ?? SESSION;
+  const visible = isDraftVisible(occurrence, now);
   // Staging-only preview of the draft while it is pending host approval (?previewDraft=1). Ignored on production.
   const preview = !visible && params.previewDraft === '1' && previewAllowed(host);
 
@@ -127,15 +132,15 @@ export default async function Listening20261130Page({ searchParams }: Props) {
   // The vote store's view: an outage can extend the close, and publishing the results records the decision.
   const ballotOverride = asOf ? null : await getBallotOverride(BALLOT.slug).catch(() => null);
   const votingClosesAt = votingCloseAt(BALLOT.closesAt, ballotOverride);
-  const session = withPublishedDecision(SESSION, ballotOverride, votingClosesAt);
+  const session = withPublishedDecision(occurrence, ballotOverride, votingClosesAt);
   const { rows, current } = phaseRows(session, now);
-  const closes = SESSION.phaseHistory.find((e) => e.phase === 'Community verification closed');
+  const closes = occurrence.phaseHistory.find((e) => e.phase === 'Community verification closed');
   const reviewClosesLabel = closes ? pacificAndUtc(closes.at) : `${REVIEW_WINDOW_HOURS} hours after opening`;
   // "Open until …" in the call to action: the review's close, then the vote's once voting is open.
   const closesLabel = current === 'Voting open' ? pacificAndUtc(votingClosesAt) : reviewClosesLabel;
   // The council's window comes from this session's screening definition (src/data/sessions/2026-11-30-screening.ts);
   // the vote's from the ballot (opens at the screening close, VOTING_PERIOD_HOURS).
-  const clock: PhaseClock = { now, screeningClosesAt: SESSION_SCREENINGS[SESSION.slug]?.closesAt, votingClosesAt };
+  const clock: PhaseClock = { now, screeningClosesAt: live?.screening?.closesAt, votingClosesAt };
   const cta = phaseCallToAction(current, { closesLabel, ...clock });
   // The Vote section shows from the ballot's opening (staging: always, as a review copy).
   const showBallot = staging || effectiveStatus(BALLOT, ballotOverride, now) !== 'not_open';

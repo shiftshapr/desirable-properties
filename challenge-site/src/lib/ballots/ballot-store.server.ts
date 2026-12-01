@@ -3,10 +3,10 @@ import type pg from 'pg';
 import { cookies } from 'next/headers';
 import { readSession } from '@/lib/auth-session';
 import { ARRIVAL_COOKIE, decodeArrival, voteAttribution } from '@/lib/attribution/attribution-core';
-import { SESSION_BALLOTS } from '@/data/sessions/ballots';
+import { sessionBallots, sessionScreenings } from '@/data/sessions/registry';
+import { primeSessionState } from '@/lib/sessions/session-state-store.server';
 import type { BallotDefinition, BallotDeps, BallotOverride, ResolvedBallot, SaveResult, VoteRow } from '@/lib/ballots/ballot-core';
 import { applyScreening } from '@/lib/ballots/ballot-screening-core';
-import { SESSION_SCREENINGS } from '@/data/sessions/2026-11-23-screening';
 import { activeScreeningDeps } from '@/lib/screening/screening-store.server';
 import { screenQuestions } from '@/lib/screening/screening-core';
 import { BALLOT_SCHEMA_SQL } from '@/lib/ballots/ballot-schema';
@@ -50,9 +50,10 @@ const resolvedCache = new Map<string, ResolvedBallot>();
 export async function resolveBallot(def: BallotDefinition, now = new Date()): Promise<ResolvedBallot> {
   if (!def.screenedBy) return { state: 'ready', votable: def, heldBack: [] };
   if (now.getTime() < new Date(def.opensAt).getTime()) return { state: 'pending' };
+  await primeSessionState();
   const hit = resolvedCache.get(def.slug);
   if (hit && Date.now() >= new Date(def.opensAt).getTime()) return hit;
-  const sdef = SESSION_SCREENINGS[def.screenedBy];
+  const sdef = sessionScreenings()[def.screenedBy];
   if (!sdef) throw new Error(`${def.slug}: unknown screening ${def.screenedBy}`);
   if (sdef.closesAt !== new Date(def.opensAt).toISOString()) throw new Error(`${def.slug}: opensAt must be the screening close`);
   const deps = await activeScreeningDeps();
@@ -64,6 +65,7 @@ export async function resolveBallot(def: BallotDefinition, now = new Date()): Pr
 }
 
 export async function getBallotOverride(slug: string): Promise<BallotOverride> {
+  await primeSessionState();
   if (padVotesBackend() === 'govhub') return govhubOverride(slug);
   const pool = getDpPool();
   if (!pool || !(await tableExists(pool, 'dp_ballot'))) return null;
@@ -161,7 +163,7 @@ export const ballotDeps: BallotDeps = {
     const s = await readSession();
     return s ? { userId: s.userId, username: s.username, displayName: s.displayName } : null;
   },
-  getDefinition: (slug) => SESSION_BALLOTS[slug] ?? null,
+  getDefinition: (slug) => sessionBallots()[slug] ?? null,
   getOverride: (slug) => getBallotOverride(slug).catch(() => null),
   resolve: (def, now) => resolveBallot(def, now),
   myVotes,
@@ -194,7 +196,8 @@ const REGISTER_MS = 10 * 60_000;
  * screened ballot could not be registered (not yet, or the screening record could not be read).
  */
 async function ensureRegistered(slug: string): Promise<boolean> {
-  const def = SESSION_BALLOTS[slug];
+  await primeSessionState();
+  const def = sessionBallots()[slug];
   if (!def) return true;
   const at = registered.get(slug);
   if (at && Date.now() - at < REGISTER_MS) return true;
@@ -236,7 +239,7 @@ async function govhubOverride(slug: string): Promise<BallotOverride> {
   if (b === 'unavailable') return { status: 'unavailable', publishedAt: null };
   if (!b) {
     // A screened ballot past its opening that Gov Hub does not hold yet: voting cannot be recorded, so say so.
-    const def = SESSION_BALLOTS[slug];
+    const def = sessionBallots()[slug];
     if (def?.screenedBy && Date.now() >= new Date(def.opensAt).getTime()) return { status: 'unavailable', publishedAt: null };
     return null;
   }
@@ -284,6 +287,7 @@ const govhubBallotDeps: BallotDeps = {
 };
 
 /** The deps the ballot route uses: Gov Hub when PAD_VOTES_BACKEND=govhub, else the DP site's Postgres. */
+/** Call primeSessionState() first: getDefinition reads the loaded session state (ballots opened from the admin). */
 export function activeBallotDeps(): BallotDeps {
   return padVotesBackend() === 'govhub' ? govhubBallotDeps : ballotDeps;
 }

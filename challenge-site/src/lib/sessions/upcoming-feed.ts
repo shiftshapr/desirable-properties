@@ -2,13 +2,12 @@
  * Public feed of what is coming up, read by Gov Hub's session_reminders and vote_reminders text jobs
  * (~/handoff/specs/sms-sending-and-go-live.md). GET /api/sessions/upcoming.
  *
- * Sessions: every listening-session occurrence (SESSION_OCCURRENCES) and every scheduled session on the site
+ * Sessions: every listening-session occurrence (sessionOccurrences()) and every scheduled session on the site
  * (DP_ROUNDUP_EVENTS: listening sessions, roundups, the launch) starting within the next 14 days. One entry per page:
  * a scheduled session whose page is an occurrence page is listed once. Ballots: every session ballot open now.
  * Public data only; no account data.
  */
-import { SESSION_BALLOTS } from '@/data/sessions/ballots';
-import { SESSION_OCCURRENCES } from '@/data/sessions/occurrences';
+import { sessionBallots, sessionOccurrences } from '@/data/sessions/registry';
 import { effectiveStatus, type BallotDefinition, type BallotOverride } from '@/lib/ballots/ballot-core';
 import { DP_ROUNDUP_EVENTS } from '@/lib/dp-roundups';
 import type { SessionOccurrence } from '@/lib/sessions/session-phases';
@@ -61,9 +60,9 @@ export function siteOrigin(raw: string | undefined): string {
 }
 
 export function upcomingFeed(now: Date, origin: string, sources: FeedSources = {}): UpcomingFeed {
-  const occurrences = sources.occurrences ?? SESSION_OCCURRENCES;
+  const occurrences = sources.occurrences ?? sessionOccurrences();
   const schedule = sources.schedule ?? DP_ROUNDUP_EVENTS;
-  const ballots = sources.ballots ?? SESSION_BALLOTS;
+  const ballots = sources.ballots ?? sessionBallots();
   const overrides = sources.overrides ?? {};
   const t = now.getTime();
   const until = t + UPCOMING_WINDOW_DAYS * 24 * 60 * 60 * 1000;
