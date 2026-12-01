@@ -6,6 +6,7 @@ import { homedir } from 'node:os';
 import { test } from 'node:test';
 import { BALLOT_2026_11_16 } from '../src/data/sessions/2026-11-16-ballot.ts';
 import { BALLOT_2026_11_23 } from '../src/data/sessions/2026-11-23-ballot.ts';
+import { BALLOT_2026_11_30 } from '../src/data/sessions/2026-11-30-ballot.ts';
 import { OPTION_PROVENANCE as R } from '../src/data/sessions/option-provenance.ts';
 import { draftOptionKey, namesOn, outcomeText, publicProvenance, seconds, withScreening } from '../src/lib/sessions/option-provenance-core.ts';
 
@@ -183,4 +184,15 @@ test('public lists hide a session\'s draft ballot options while its draft is pen
   assert.ok(hidden.some((r) => r.id === 'listening-2026-11-30/agenda/rights-chapter'));
   assert.ok(hidden.some((r) => r.id === 'listening-2026-11-23/q2/yes'));
   assert.equal(publicProvenance(R, () => false).length, R.length);
+});
+
+test('every 30 Nov ballot option has its record: same key, same label, same question', () => {
+  for (const q of BALLOT_2026_11_30.questions)
+    for (const o of q.options.filter((x) => x.key !== 'abstain')) {
+      const r = R.find((x) => x.id === `${BALLOT_2026_11_30.slug}/${q.key}/${o.key}`);
+      assert.ok(r, `${q.key}/${o.key} missing`);
+      assert.equal(r.optionLabel, o.label, r.id);
+      assert.equal(r.questionN, q.n, r.id);
+      assert.equal(r.status, 'on_draft_ballot', `${r.id}: until the screening outcome moves it on or off the ballot`);
+    }
 });
