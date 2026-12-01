@@ -16,6 +16,7 @@ import {
   handleBallotGet,
   handleBallotPost,
   outcomeText,
+  quorumText,
   tallyBallot,
   twoTierResult,
 } from '../src/lib/ballots/ballot-core.ts';
@@ -249,9 +250,9 @@ test('a store that counts by plurality (Gov Hub) is re-read with the two-tier ru
     { question_key: 'q2', option_key: 'yes', user_id: 'a' },
     { question_key: 'q2', option_key: 'no', user_id: 'b' },
   ]);
-  assert.equal(r.questions.find((q) => q.key === 'q2').outcome.result, 'open_for_review');
+  assert.equal(r.questions.find((q) => q.key === 'q2').outcome.counted.result, 'open_for_review', '2 voters: below quorum, counted under two-tier');
   const plurality = { slug: DEF.slug, voters: 2, questions: [{ ...r.questions[1], outcome: { result: 'passed', yes: 1, no: 1 } }] };
-  assert.equal(applyApproval(DEF, plurality).questions[0].outcome.result, 'open_for_review');
+  assert.equal(applyApproval(DEF, plurality).questions[0].outcome.counted.result, 'open_for_review');
   assert.equal(applyApproval(BALLOT_2026_11_16, plurality).questions[0].outcome.result, 'passed');
 });
 
@@ -297,4 +298,46 @@ test('the menu points at the 30 Nov page while its vote is open, not before it o
   assert.equal(currentSession(new Date('2026-12-04T04:40:00Z')).href, DEF.pagePath);
   assert.equal(currentSession(new Date('2026-12-07T04:39:59Z')).href, DEF.pagePath);
   assert.notEqual(currentSession(new Date('2026-12-07T04:40:00Z')).href, DEF.pagePath);
+});
+
+/* ---------------- quorum (23 Nov ballot, question 1) ---------------- */
+
+const votesFrom = (n, q = 'q1', opt = 'yes') => Array.from({ length: n }, (_, i) => ({ user_id: `u${i}`, question_key: q, option_key: opt }));
+
+test('quorum: 18 voters is below the 19-vote quorum: every question carries on, counts and counted outcome kept', () => {
+  assert.deepEqual(DEF.quorum, { votes: 19, votingBody: 76 });
+  const r = tallyBallot(DEF, [...votesFrom(18), ...votesFrom(3, 'q2', 'no')]);
+  assert.equal(r.voters, 18);
+  assert.deepEqual(r.quorum, { required: 19, votingBody: 76, met: false });
+  const q1 = r.questions.find((q) => q.key === 'q1');
+  assert.deepEqual(q1.outcome, { result: 'below_quorum', counted: { result: 'passed', yes: 18, no: 0 } });
+  assert.equal(q1.options.find((o) => o.key === 'yes').votes, 18);
+  assert.equal(outcomeText(q1), 'Carried on to next week, below quorum (count: Passed (18 Yes, 0 No))');
+  assert.equal(r.questions.find((q) => q.key === 'q2').outcome.counted.result, 'not_passed');
+  assert.deepEqual(r.questions.find((q) => q.key === 'q9').outcome, { result: 'no_votes' });
+  assert.match(quorumText(r), /^Below quorum: 18 voted, 19 needed \(25% of the voting body of 76\)\. Every question carries on to the next week\.$/);
+});
+
+test('quorum: 19 voters meets it; the two-tier rule decides as usual', () => {
+  const r = tallyBallot(DEF, [...votesFrom(11), ...votesFrom(8, 'q1', 'no').map((v) => ({ ...v, user_id: `n${v.user_id}` }))]);
+  assert.equal(r.voters, 19);
+  assert.equal(r.quorum.met, true);
+  assert.deepEqual(r.questions[0].outcome, { result: 'open_for_review', yes: 11, no: 8 });
+  assert.match(quorumText(r), /^Quorum met: 19 voted, 19 needed/);
+});
+
+test('quorum: applying the rules again (the store path) gives the same results; earlier ballots have none', () => {
+  const r = tallyBallot(DEF, votesFrom(6));
+  assert.deepEqual(applyApproval(DEF, applyApproval(DEF, r)), r);
+  const old = tallyBallot(BALLOT_2026_11_16, []);
+  assert.equal(old.quorum, undefined);
+  assert.equal(quorumText(old), null);
+});
+
+test('quorum: published results through the API say below quorum', async () => {
+  const d = deps({ now: new Date('2026-12-08T00:00:00Z'), override: { status: 'published', publishedAt: '2026-12-07T18:00:00Z' } });
+  for (let i = 0; i < 6; i++) d.votes.set(`v${i}|q1`, 'yes');
+  const body = await (await handleBallotGet(DEF.slug, d.deps)).json();
+  assert.deepEqual(body.results.quorum, { required: 19, votingBody: 76, met: false });
+  assert.equal(body.results.questions[0].outcome.result, 'below_quorum');
 });

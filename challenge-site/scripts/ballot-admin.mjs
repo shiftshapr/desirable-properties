@@ -35,7 +35,7 @@
 import { writeFileSync } from 'fs';
 import pg from 'pg';
 import { SESSION_BALLOTS } from '../src/data/sessions/ballots.ts';
-import { applyApproval, checkDefinition, effectiveStatus, outcomeText, tallyBallot, withDraftNumbers } from '../src/lib/ballots/ballot-core.ts';
+import { applyApproval, checkDefinition, effectiveStatus, outcomeText, quorumText, tallyBallot, withDraftNumbers } from '../src/lib/ballots/ballot-core.ts';
 import { BALLOT_SCHEMA_SQL } from '../src/lib/ballots/ballot-schema.ts';
 
 const PRODUCTION_DB_NAME = 'desirable_properties';
@@ -152,7 +152,7 @@ async function main() {
             `# ${def.title}: results`,
             '',
             `Counted ${report.counted_at} from ${report.database} (status ${status}; close ${def.closesAt}).`,
-            `${results.voters} accounts voted. Plurality; Yes/No passes with more Yes than No; Abstain counted, does not decide; no quorum.`,
+            `${results.voters} accounts voted. ${def.approval === 'two_tier' ? 'Yes/No: 60% or more Yes passes, 50% to under 60% stays open for review' : 'Plurality; Yes/No passes with more Yes than No'}; Abstain counted, does not decide; ${quorumText(results) ?? 'no quorum.'}`,
             '',
           ];
           for (const r of results.questions) {

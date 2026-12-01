@@ -60,6 +60,12 @@ export type BallotDefinition = {
    * standing objection then (ballot-screening-core.ts); held-back questions are shown and never votable.
    */
   screenedBy?: string;
+  /**
+   * Quorum (23 Nov ballot, question 1: 25% of the voting body). When fewer accounts vote than `votes`, every
+   * question's outcome is 'below_quorum' (counts and the counted outcome kept) and carries on to the next week
+   * (host, 30 Nov meeting, 00:41:58). Unset: no quorum (ballots before 30 Nov).
+   */
+  quorum?: { votes: number; votingBody: number };
 };
 
 export type BallotStatus = 'not_open' | 'open' | 'closed' | 'published';
@@ -87,18 +93,23 @@ export type QuestionResult = {
   ballots: number;
   abstain: number;
   options: OptionCount[];
-  outcome:
-    | { result: 'passed' | 'not_passed' | 'open_for_review'; yes: number; no: number }
-    | { result: 'winner'; option: string; label: string }
-    | { result: 'tie'; options: string[]; labels: string[] }
-    | { result: 'no_votes' };
+  outcome: CountedOutcome | { result: 'below_quorum'; counted: CountedOutcome };
 };
+
+/** The outcome by the count alone, before the quorum is applied. */
+export type CountedOutcome =
+  | { result: 'passed' | 'not_passed' | 'open_for_review'; yes: number; no: number }
+  | { result: 'winner'; option: string; label: string }
+  | { result: 'tie'; options: string[]; labels: string[] }
+  | { result: 'no_votes' };
 
 export type BallotResults = {
   slug: string;
   /** Distinct accounts that voted on at least one question. */
   voters: number;
   questions: QuestionResult[];
+  /** Set when the ballot has a quorum: whether `voters` reached it. */
+  quorum?: { required: number; votingBody: number; met: boolean };
 };
 
 /** Status at `now`: the window in the definition, narrowed by an early stop, or published. */
@@ -163,20 +174,37 @@ export function twoTierResult(yes: number, no: number): 'passed' | 'open_for_rev
 }
 
 /**
- * The ballot's approval rule applied to counted results. Counts are never changed; only the outcome of a Yes/No
- * question is re-read under 'two_tier'. A store that counts with the plurality rule (Gov Hub) is re-read here.
+ * The ballot's rules applied to counted results. Counts are never changed. Under 'two_tier' the outcome of a Yes/No
+ * question is re-read (a store that counts with the plurality rule, Gov Hub, is re-read here). With a quorum, every
+ * outcome but 'no_votes' becomes 'below_quorum' when too few accounts voted. Safe to apply more than once.
  */
-export function applyApproval(def: Pick<BallotDefinition, 'approval'>, results: BallotResults): BallotResults {
-  if (def.approval !== 'two_tier') return results;
+export function applyApproval(def: Pick<BallotDefinition, 'approval' | 'quorum'>, results: BallotResults): BallotResults {
+  const questions = results.questions.map((q) => {
+    const counted = q.outcome.result === 'below_quorum' ? q.outcome.counted : q.outcome;
+    if (def.approval !== 'two_tier' || q.kind !== 'yes_no' || counted.result === 'no_votes') return { ...q, outcome: counted };
+    const yes = q.options.find((o) => o.key === 'yes')?.votes ?? 0;
+    const no = q.options.find((o) => o.key === 'no')?.votes ?? 0;
+    return { ...q, outcome: { result: twoTierResult(yes, no), yes, no } as CountedOutcome };
+  });
+  if (!def.quorum) return { ...results, questions };
+  const met = results.voters >= def.quorum.votes;
   return {
     ...results,
-    questions: results.questions.map((q) => {
-      if (q.kind !== 'yes_no' || q.outcome.result === 'no_votes') return q;
-      const yes = q.options.find((o) => o.key === 'yes')?.votes ?? 0;
-      const no = q.options.find((o) => o.key === 'no')?.votes ?? 0;
-      return { ...q, outcome: { result: twoTierResult(yes, no), yes, no } };
-    }),
+    quorum: { required: def.quorum.votes, votingBody: def.quorum.votingBody, met },
+    questions: met
+      ? questions
+      : questions.map((q) => (q.outcome.result === 'no_votes' ? q : { ...q, outcome: { result: 'below_quorum' as const, counted: q.outcome } })),
   };
+}
+
+/** "19 votes needed (25% of 76); 6 voted: below quorum, every question carries on to next week." */
+export function quorumText(results: BallotResults): string | null {
+  const q = results.quorum;
+  if (!q) return null;
+  const share = Math.round((100 * q.required) / q.votingBody);
+  return q.met
+    ? `Quorum met: ${results.voters} voted, ${q.required} needed (${share}% of the voting body of ${q.votingBody}).`
+    : `Below quorum: ${results.voters} voted, ${q.required} needed (${share}% of the voting body of ${q.votingBody}). Every question carries on to the next week.`;
 }
 
 /** Count of the votes: plurality, then the ballot's approval rule. Abstain is counted but does not decide. */
@@ -217,6 +245,8 @@ export function tallyBallot(def: BallotDefinition, rows: readonly VoteRow[]): Ba
 export function outcomeText(r: QuestionResult): string {
   const o = r.outcome;
   switch (o.result) {
+    case 'below_quorum':
+      return `Carried on to next week, below quorum (count: ${outcomeText({ ...r, outcome: o.counted })})`;
     case 'passed':
       return `Passed (${o.yes} Yes, ${o.no} No)`;
     case 'not_passed':
