@@ -35,7 +35,16 @@ function highlight(text: string, query: string) {
   return out;
 }
 
-export default function SessionTranscript({ sections, turns }: { sections: Section[]; turns: Turn[] }) {
+export default function SessionTranscript({
+  sections,
+  turns,
+  expanded = false,
+}: {
+  sections: Section[];
+  turns: Turn[];
+  /** Start with every section open, so the transcript reads without clicking. */
+  expanded?: boolean;
+}) {
   const groups = useMemo(
     () =>
       sections.map((section, i) => {
@@ -44,7 +53,7 @@ export default function SessionTranscript({ sections, turns }: { sections: Secti
       }),
     [sections, turns],
   );
-  const [open, setOpen] = useState<Set<number>>(() => new Set());
+  const [open, setOpen] = useState<Set<number>>(() => (expanded ? new Set(sections.map((s) => s.t)) : new Set()));
   const [query, setQuery] = useState('');
   const q = query.trim();
 
