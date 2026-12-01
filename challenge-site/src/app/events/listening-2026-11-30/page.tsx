@@ -57,6 +57,9 @@ import {
 } from '@/lib/sessions/session-phases';
 import { SITE_NAME } from '@/lib/site-metadata';
 
+/** The draft Rights chapter on Gov Hub (ML-Draft-058), read at the 7 December book club. */
+const RIGHTS_CHAPTER_DRAFT_URL = 'https://interfacehub.net/doc/draft/ML-Draft-058/read/';
+
 /** Rendered per request: the draft for review is gated on the server clock (SESSION.draftVisibleAt, unset for now). */
 export const dynamic = 'force-dynamic';
 
@@ -191,6 +194,14 @@ export default async function Listening20261130Page({ searchParams }: Props) {
           chapter, which maps rights to the desirable properties. If you have not read the Foreword yet, read it too.
         </p>
         <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
+          <a
+            href={RIGHTS_CHAPTER_DRAFT_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex rounded-lg bg-cyan-300 px-5 py-2.5 font-semibold text-slate-950 no-underline hover:bg-cyan-200"
+          >
+            Read the draft Rights chapter (Gov Hub) →
+          </a>
           <Link href={bookClubHref()} className="inline-flex rounded-lg border border-cyan-300 px-5 py-2.5 font-semibold text-cyan-200 no-underline hover:bg-cyan-300/10">
             Book Club pad →
           </Link>
