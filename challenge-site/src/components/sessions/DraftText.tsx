@@ -11,7 +11,8 @@ const linkClass = 'text-cyan-300 hover:text-cyan-200';
 
 const INLINE = /(\*\*\[\+ [\s\S]+?\]\*\*|~~[\s\S]+?~~|\*\*[\s\S]+?\*\*|\*[^*\s][^*]*?\*|\b\d{2}:\d{2}:\d{2}\b|https?:\/\/[^\s)]+[^\s).,;])/;
 
-export function Inline({ text, turns }: { text: string; turns: MetaGovTurn[] }): ReactNode {
+/** `base`: a page path to put before transcript anchors, for text shown away from its session page. */
+export function Inline({ text, turns, base = '' }: { text: string; turns: MetaGovTurn[]; base?: string }): ReactNode {
   const parts = text.split(INLINE);
   return parts.map((part, i) => {
     if (i % 2 === 0) return part ? <Fragment key={i}>{part}</Fragment> : null;
@@ -19,7 +20,7 @@ export function Inline({ text, turns }: { text: string; turns: MetaGovTurn[] }):
       return (
         <ins key={i} className="rounded bg-emerald-500/15 px-0.5 text-emerald-200 no-underline" title="Suggested insertion">
           <span className="sr-only">[inserted: </span>
-          <Inline text={part.slice(5, -3)} turns={turns} />
+          <Inline text={part.slice(5, -3)} turns={turns} base={base} />
           <span className="sr-only">]</span>
         </ins>
       );
@@ -28,17 +29,17 @@ export function Inline({ text, turns }: { text: string; turns: MetaGovTurn[] }):
       return (
         <del key={i} className="rounded bg-rose-500/10 px-0.5 text-rose-300/90" title="Suggested deletion">
           <span className="sr-only">[deleted: </span>
-          <Inline text={part.slice(2, -2)} turns={turns} />
+          <Inline text={part.slice(2, -2)} turns={turns} base={base} />
           <span className="sr-only">]</span>
         </del>
       );
     }
-    if (part.startsWith('**')) return <strong key={i} className="text-white"><Inline text={part.slice(2, -2)} turns={turns} /></strong>;
-    if (part.startsWith('*')) return <em key={i}><Inline text={part.slice(1, -1)} turns={turns} /></em>;
+    if (part.startsWith('**')) return <strong key={i} className="text-white"><Inline text={part.slice(2, -2)} turns={turns} base={base} /></strong>;
+    if (part.startsWith('*')) return <em key={i}><Inline text={part.slice(1, -1)} turns={turns} base={base} /></em>;
     if (/^\d{2}:/.test(part)) {
       const turn = turnAt(turns, parseClock(part));
       return turn ? (
-        <a key={i} href={`#${turn.id}`} className={`font-mono text-[0.9em] tabular-nums ${linkClass}`}>
+        <a key={i} href={`${base}#${turn.id}`} className={`font-mono text-[0.9em] tabular-nums ${linkClass}`}>
           {part}
         </a>
       ) : (
