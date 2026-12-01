@@ -23,10 +23,10 @@ import SessionTranscript from '@/components/sessions/SessionTranscript';
 import StillToDecide from '@/components/sessions/StillToDecide';
 import { Inline } from '@/components/sessions/DraftText';
 import V1Promo from '@/components/v1/V1Promo';
-import { SESSION_BALLOTS } from '@/data/sessions/ballots';
 import { SESSION_OCCURRENCES } from '@/data/sessions/occurrences';
 import { SESSION_RECORDS, type SessionRecordEntry } from '@/data/sessions/records';
-import { SESSION_SCREENINGS } from '@/data/sessions/2026-11-23-screening';
+import { resolvedSession } from '@/data/sessions/registry';
+import { primeSessionState } from '@/lib/sessions/session-state-store.server';
 import { DP_ROUNDUP_EVENTS } from '@/lib/dp-roundups';
 import { effectiveStatus } from '@/lib/ballots/ballot-core';
 import { getBallotOverride } from '@/lib/ballots/ballot-store.server';
@@ -55,7 +55,7 @@ import { SITE_NAME } from '@/lib/site-metadata';
 /**
  * One page for every listening session: /events/<slug>. What it shows comes from the session's record
  * (src/data/sessions/<date>-record.json, written by scripts/generate-session-record.mjs), its lifecycle
- * (SESSION_OCCURRENCES), ballot (SESSION_BALLOTS), screening (SESSION_SCREENINGS) and schedule entry
+ * (SESSION_OCCURRENCES), and its phase state, ballot and screening from the session registry (resolvedSession) and schedule entry
  * (DP_ROUNDUP_EVENTS: review doc, previous ballot's results). A slug with no record is a 404.
  */
 
@@ -175,8 +175,13 @@ function leadBlock(lead: SessionRecordLead, turns: MetaGovTurn[]): { id: string;
 export default async function SessionPage({ params, searchParams }: Props) {
   const s = load((await params).slug);
   if (!s) notFound();
-  const { record, session: SESSION, meeting: MEETING, path: PATH, transcript } = s;
-  const BALLOT = SESSION_BALLOTS[SESSION.slug] ?? null;
+  const { record, meeting: MEETING, path: PATH, transcript } = s;
+  // Phase state from the session store (opening the review from /admin) applied over the code; code values win.
+  // Screening and ballot are null until the review has an opening time.
+  await primeSessionState();
+  const live = resolvedSession(s.session.slug);
+  const SESSION = live?.occurrence ?? s.session;
+  const BALLOT = live?.ballot ?? null;
   const LABELS = sessionSectionLabels(MEETING);
   const schedule = DP_ROUNDUP_EVENTS.find((e) => e.date === SESSION.date);
   /** This session's own review Google Doc, from its schedule entry (src/lib/dp-roundups.ts); never another session's. */
@@ -206,7 +211,7 @@ export default async function SessionPage({ params, searchParams }: Props) {
   // "Open until …" in the call to action: the review's close, then the vote's once voting is open.
   const closesLabel = current === 'Voting open' && votingClosesAt ? pacificAndUtc(votingClosesAt) : reviewClosesLabel;
   // The council's window comes from this session's screening definition; the vote's from the ballot.
-  const clock: PhaseClock = { now, screeningClosesAt: SESSION_SCREENINGS[SESSION.slug]?.closesAt, votingClosesAt };
+  const clock: PhaseClock = { now, screeningClosesAt: live?.screening?.closesAt, votingClosesAt };
   const cta = phaseCallToAction(current, { closesLabel, ...clock });
   // The Vote section shows from the ballot's opening (staging: always, as a review copy).
   const ballotStatus = BALLOT ? effectiveStatus(BALLOT, ballotOverride, now) : 'not_open';

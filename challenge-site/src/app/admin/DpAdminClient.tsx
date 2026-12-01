@@ -11,6 +11,7 @@ import InviteContentAdminPanel from '@/app/admin/InviteContentAdminPanel';
 import AdminInviteAiPanel from '@/app/admin/AdminInviteAiPanel';
 import AdminLongGapSendPanel from '@/components/admin/AdminLongGapSendPanel';
 import EventSeriesAdminPanel from '@/app/admin/EventSeriesAdminPanel';
+import SessionPhasesPanel from '@/app/admin/SessionPhasesPanel';
 import SiteAdminPanel from '@/app/admin/SiteAdminPanel';
 import LoopBookPanel from '@/app/admin/LoopBookPanel';
 import LoopReqsPanel from '@/app/admin/LoopReqsPanel';
@@ -165,6 +166,7 @@ export default function DpAdminClient({ landingPads = false }: { landingPads?: b
           {tab === 'invite-content' ? <InviteContentAdminPanel /> : null}
           {tab === 'email-invites' ? <AdminInviteAiPanel /> : null}
           {tab === 'long-gap-send' ? <AdminLongGapSendPanel /> : null}
+          {tab === 'sessions' ? <SessionPhasesPanel /> : null}
           {tab === 'event-series' ? <EventSeriesAdminPanel /> : null}
           {tab === 'site' ? <SiteAdminPanel landingPads={landingPads} /> : null}
           {tab === 'loop-book' ? <LoopBookPanel /> : null}

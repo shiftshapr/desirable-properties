@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import OptionProvenanceLine from '@/components/sessions/OptionProvenanceLine';
-import { SESSION_SCREENINGS } from '@/data/sessions/2026-11-23-screening';
+import { sessionScreenings } from '@/data/sessions/registry';
+import { primeSessionState } from '@/lib/sessions/session-state-store.server';
 import { readPublicParticipation } from '@/lib/ballots/participation.server';
 import { participationLine } from '@/lib/ballots/participation-core';
 import { readScreeningView } from '@/lib/screening/screening-store.server';
@@ -37,9 +38,10 @@ const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) 
 const linkClass = 'text-cyan-300 hover:text-cyan-200';
 
 async function screenedRecords(): Promise<OptionProvenance[]> {
+  await primeSessionState();
   const views = new Map(
     await Promise.all(
-      Object.keys(SESSION_SCREENINGS).map(async (slug) => [slug, await readScreeningView(slug).catch(() => null)] as const),
+      Object.keys(sessionScreenings()).map(async (slug) => [slug, await readScreeningView(slug).catch(() => null)] as const),
     ),
   );
   return allProvenance().map((rec) => {

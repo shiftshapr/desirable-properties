@@ -17,7 +17,8 @@ import type pg from 'pg';
 import { readSession } from '@/lib/auth-session';
 import { effectiveStatus } from '@/lib/ballots/ballot-core';
 import { getBallotOverride } from '@/lib/ballots/ballot-store.server';
-import { SESSION_BALLOTS } from '@/data/sessions/ballots';
+import { sessionBallots } from '@/data/sessions/registry';
+import { primeSessionState } from '@/lib/sessions/session-state-store.server';
 import { isEmailOptedOut } from '@/lib/dp-broadcast-preferences-store';
 import { getDpPool } from '@/lib/dp-db';
 import { DP_ROUNDUP_EVENTS } from '@/lib/dp-roundups';
@@ -119,7 +120,8 @@ export async function sessionInviteFor(path: string, now = new Date()): Promise<
   const event = DP_ROUNDUP_EVENTS.find((e) => e.pageHref === path || e.href === path);
   if (!event || event.kind === 'roundup') return null;
   const slug = path.startsWith('/events/') ? path.slice('/events/'.length) : null;
-  const def = slug ? SESSION_BALLOTS[slug] : undefined;
+  await primeSessionState();
+  const def = slug ? sessionBallots()[slug] : undefined;
   let ballot: { status: 'not_open' | 'open' | 'closed' | 'published'; closesLabel: string } | null = null;
   if (def) {
     const override = await getBallotOverride(def.slug).catch(() => null);
