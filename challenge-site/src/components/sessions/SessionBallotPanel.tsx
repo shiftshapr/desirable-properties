@@ -9,6 +9,7 @@ import { withScreening } from '@/lib/sessions/option-provenance-core';
 import { pacificAndUtc } from '@/lib/sessions/session-phases';
 import {
   outcomeText,
+  quorumText,
   type BallotDefinition,
   type BallotResults,
   type BallotStatus,
@@ -203,7 +204,7 @@ export default function SessionBallotPanel({ ballot, status, signedIn, signInHre
 
       {results ? (
         <p className="mt-4 text-sm text-slate-400">
-          {results.voters} accounts voted.
+          {results.voters} accounts voted.{quorumText(results) ? ` ${quorumText(results)}` : ''}
         </p>
       ) : null}
 

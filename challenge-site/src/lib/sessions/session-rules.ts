@@ -20,7 +20,8 @@ export const SCREENING_HOURS = 24;
  * Rules decided in the 23 November 2026 ballot (6 voters; results published 30 November, 7:45 AM PT; no quorum
  * applied to that ballot). Sessions from 30 November on use these.
  * - Question 1: the quorum for pilot ballots is 25% of the voting body (4 of 6). The voting body is the people the
- *   session emails go to (76 on 25 November, so 19 votes). Not enforced in code yet: the results say whether it was met.
+ *   session emails go to (76 on 25 November, so 19 votes). Applied from the 30 Nov ballot
+ *   (BallotDefinition.quorum): below it, every question's outcome is 'below_quorum' and carries on to the next week.
  * - Question 2: an option needs a second from another participant before it goes into the draft ballot (5 to 0).
  * - Question 3: draft ballot options are written in plain English first, before formal wording (6 to 0).
  * - Questions 4 to 8: an optional 30-second check-in; one major inquiry per session; Deepi raises its hand when it

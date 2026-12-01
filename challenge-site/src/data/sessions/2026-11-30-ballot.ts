@@ -122,6 +122,7 @@ export const BALLOT_2026_11_30: BallotDefinition = {
   voterBody: 'Anyone signed in to desirableproperties.org can vote, one vote per account.',
   approval: 'two_tier',
   screenedBy: 'listening-2026-11-30',
+  quorum: { votes: QUORUM_2026_11_30, votingBody: VOTING_BODY_2026_11_30 },
   rules: [
     'Who votes: anyone with a signed-in account on desirableproperties.org, one vote per account.',
     'What is on the ballot: every draft question that had no standing objection from the interim council when screening closed (24 hours after the review). A question held back by the council is shown with the objections and reasons, and is not voted on.',
