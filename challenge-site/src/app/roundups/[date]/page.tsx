@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import NextSessionProposals from '@/components/sessions/NextSessionProposals';
 import { sessionDayLabel } from '@/components/sessions/ProposeForNextSession';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { DP_ROUNDUP_EVENTS, gatheringKindLabel, gatheringTimeLabel, roundupDateLabel } from '@/lib/dp-roundups';
 import { tasksForWeek } from '@/data/dp-process';
 import { getMeetingPad } from '@/data/meeting-pads';
@@ -39,6 +39,8 @@ export default async function RoundupEventPage({ params }: Props) {
   const isSession = !isRoundup && !event.launch;
   const ended = new Date(event.endsAt) <= new Date();
   const live = !ended && new Date(event.startsAt) <= new Date();
+  // Once the meeting is over its session page holds the record, review and vote: send the old agenda address there.
+  if (isSession && ended && event.pageHref) redirect(event.pageHref);
   if (isSession) return <CommunitySessionPage event={event} ended={ended} live={live} />;
   return <main className="mx-auto max-w-3xl px-4 py-12 text-slate-300 sm:px-6">
     {isRoundup || event.launch ? <Link href="/roundups" className="text-cyan-300 underline">All DP Roundups</Link> : <Link href="/events" className="text-cyan-300 underline">All events</Link>}
