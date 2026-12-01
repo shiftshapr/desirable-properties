@@ -286,8 +286,8 @@ test('phases: screening until the close, then voting open until Sun 29 Nov 8:00 
 });
 
 test('the menu points at the 23 Nov page while its vote is open, not before it opens', () => {
-  assert.equal(currentSession(new Date('2026-11-26T12:00:00Z')).href, '/roundups/2026-11-30');
+  assert.equal(currentSession(new Date('2026-11-26T12:00:00Z')).href, '/events/listening-2026-11-30');
   assert.equal(currentSession(new Date('2026-11-27T04:00:00Z')).href, DEF.pagePath);
   assert.equal(currentSession(new Date('2026-11-30T03:59:59Z')).href, DEF.pagePath);
-  assert.equal(currentSession(new Date('2026-11-30T04:00:00Z')).href, '/roundups/2026-11-30');
+  assert.equal(currentSession(new Date('2026-11-30T04:00:00Z')).href, '/events/listening-2026-11-30');
 });

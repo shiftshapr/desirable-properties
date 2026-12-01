@@ -41,7 +41,7 @@ test('16 Nov stays current while its ballot is open, then 23 Nov takes over', ()
   assert.equal(sameDay.href, NOV23);
   assert.equal(sameDay.upcoming, false);
   assert.equal(currentSession(new Date('2026-11-25T19:29:59Z')).href, NOV23);
-  assert.equal(currentSession(new Date('2026-11-25T19:30:00Z')).href, '/roundups/2026-11-30');
+  assert.equal(currentSession(new Date('2026-11-25T19:30:00Z')).href, '/events/listening-2026-11-30');
   const end = currentSession(new Date('2027-01-01T00:00:00Z'));
   assert.equal(end.href, '/roundups/2026-12-14');
   assert.equal(end.upcoming, false);
@@ -183,4 +183,41 @@ test('every listening session from 23 Nov on has its own review Google Doc (neve
   for (const e of le) assert.match(e.reviewDocUrl ?? '', /^https:\/\/docs\.google\.com\/document\/d\/[\w-]+\/edit$/, e.date);
   assert.equal(new Set(le.map((e) => e.reviewDocUrl)).size, le.length);
   assert.ok(!le.some((e) => e.reviewDocUrl.includes('1iqZQpaBt')), 'the 16 Nov doc belongs to 16 Nov only');
+});
+
+test('30 Nov has its own page, pending host approval: no draftVisibleAt, one phase entry, its own chat', async () => {
+  const { SESSION_2026_11_30 } = await import('../src/data/sessions/2026-11-30.ts');
+  const { isDraftVisible, phaseRows } = await import('../src/lib/sessions/session-phases.ts');
+  const { SESSION_CHAT_SLUGS } = await import('../src/lib/sessions/session-chat-core.ts');
+  const { SESSION_OCCURRENCES } = await import('../src/data/sessions/occurrences.ts');
+  const nov30 = DP_ROUNDUP_EVENTS.find((e) => e.date === '2026-11-30');
+  assert.equal(nov30.pageHref, `/events/${SESSION_2026_11_30.slug}`);
+  assert.equal(nov30.chatAnchor, 'session-chat');
+  assert.equal(nov30.meetingTitle, SESSION_2026_11_30.meetingTitle);
+  assert.equal(nov30.seriesTitle, SESSION_2026_11_30.title);
+  assert.deepEqual(nov30.ballotResults, { slug: 'listening-2026-11-23', pageHref: '/events/listening-2026-11-23', heading: 'Results of the 23 November ballot' });
+  assert.equal(SESSION_2026_11_30.draftVisibleAt, undefined);
+  assert.deepEqual(SESSION_2026_11_30.phaseHistory.map((e) => [e.phase, e.by]), [['Preparing the draft', 'Claude']]);
+  assert.equal(isDraftVisible(SESSION_2026_11_30, new Date('2027-01-01T00:00:00Z')), false);
+  assert.equal(phaseRows(SESSION_2026_11_30, new Date('2026-12-01T00:00:00Z')).current, 'Preparing the draft');
+  assert.ok(SESSION_CHAT_SLUGS.includes(SESSION_2026_11_30.slug));
+  assert.ok(SESSION_OCCURRENCES.includes(SESSION_2026_11_30));
+});
+
+test('30 Nov transcript and draft: real names only, no Zoom links, emails, phone numbers or Zoom display names', async () => {
+  const { readFileSync } = await import('node:fs');
+  const files = ['src/data/listening-2026-11-30-transcript.json', 'src/data/sessions/2026-11-30-draft.json', 'src/lib/listening-2026-11-30-event.ts', 'src/app/events/listening-2026-11-30/page.tsx'];
+  for (const f of files) {
+    const text = readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
+    assert.doesNotMatch(text, /zoom\.us/i, f);
+    assert.doesNotMatch(text, /[\w.+-]+@[\w-]+\.[\w.]+/, f);
+    assert.doesNotMatch(text, /Laura Sanchez|iPhone|\+\d{6,}|\d{3}\.\d{3}\.\d{4}/, f);
+  }
+  const { turns, sections } = JSON.parse(readFileSync(new URL('../src/data/listening-2026-11-30-transcript.json', import.meta.url), 'utf8'));
+  assert.equal(new Set(turns.map((t) => t.id)).size, turns.length);
+  for (const t of turns) assert.match(t.id, /^t-\d+[a-h]?$/);
+  assert.ok(sections.length > 5);
+  const draft = JSON.parse(readFileSync(new URL('../src/data/sessions/2026-11-30-draft.json', import.meta.url), 'utf8'));
+  assert.equal(draft.ballot.questions.length, draft.decisions.length);
+  for (const q of draft.ballot.questions) assert.ok(q.options.includes('Abstain'), q.question);
 });

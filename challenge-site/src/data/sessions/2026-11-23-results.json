@@ -1,0 +1,294 @@
+{
+ "source": {
+  "url": "https://desirableproperties.org/api/ballots/listening-2026-11-23",
+  "fetchedAt": "2026-11-30",
+  "publishedAt": "2026-11-30T15:45:19.363Z",
+  "note": "Snapshot of the published results of the 23 Nov ballot (read through the public ballot API). Used to set the outcomes in src/data/sessions/option-provenance.ts and to test them."
+ },
+ "results": {
+  "slug": "listening-2026-11-23",
+  "voters": 6,
+  "questions": [
+   {
+    "key": "q1",
+    "n": 1,
+    "question": "What quorum should apply to ballots during the four-session pilot?",
+    "kind": "choice",
+    "ballots": 6,
+    "abstain": 0,
+    "options": [
+     {
+      "key": "a",
+      "label": "No quorum",
+      "votes": 1
+     },
+     {
+      "key": "b",
+      "label": "A minimum of 20 votes",
+      "votes": 1
+     },
+     {
+      "key": "c",
+      "label": "25% of the voting body",
+      "votes": 4
+     },
+     {
+      "key": "d",
+      "label": "75% of the active voting body",
+      "votes": 0
+     },
+     {
+      "key": "abstain",
+      "label": "Abstain",
+      "votes": 0
+     }
+    ],
+    "outcome": {
+     "label": "25% of the voting body",
+     "option": "c",
+     "result": "winner"
+    }
+   },
+   {
+    "key": "q2",
+    "n": 2,
+    "question": "Should an option need a second from another participant before it goes into the draft ballot?",
+    "kind": "yes_no",
+    "ballots": 5,
+    "abstain": 0,
+    "options": [
+     {
+      "key": "yes",
+      "label": "Yes",
+      "votes": 5
+     },
+     {
+      "key": "no",
+      "label": "No",
+      "votes": 0
+     },
+     {
+      "key": "abstain",
+      "label": "Abstain",
+      "votes": 0
+     }
+    ],
+    "outcome": {
+     "result": "passed",
+     "yes": 5,
+     "no": 0
+    }
+   },
+   {
+    "key": "q3",
+    "n": 3,
+    "question": "Should draft ballot options be written in plain English first, before formal wording?",
+    "kind": "yes_no",
+    "ballots": 6,
+    "abstain": 0,
+    "options": [
+     {
+      "key": "yes",
+      "label": "Yes",
+      "votes": 6
+     },
+     {
+      "key": "no",
+      "label": "No",
+      "votes": 0
+     },
+     {
+      "key": "abstain",
+      "label": "Abstain",
+      "votes": 0
+     }
+    ],
+    "outcome": {
+     "result": "passed",
+     "yes": 6,
+     "no": 0
+    }
+   },
+   {
+    "key": "q4",
+    "n": 4,
+    "question": "Should each session open with an optional 30-second check-in?",
+    "kind": "yes_no",
+    "ballots": 6,
+    "abstain": 1,
+    "options": [
+     {
+      "key": "yes",
+      "label": "Yes",
+      "votes": 5
+     },
+     {
+      "key": "no",
+      "label": "No",
+      "votes": 0
+     },
+     {
+      "key": "abstain",
+      "label": "Abstain",
+      "votes": 1
+     }
+    ],
+    "outcome": {
+     "result": "passed",
+     "yes": 5,
+     "no": 0
+    }
+   },
+   {
+    "key": "q5",
+    "n": 5,
+    "question": "Should each session focus on one major inquiry?",
+    "kind": "yes_no",
+    "ballots": 6,
+    "abstain": 0,
+    "options": [
+     {
+      "key": "yes",
+      "label": "Yes",
+      "votes": 6
+     },
+     {
+      "key": "no",
+      "label": "No",
+      "votes": 0
+     },
+     {
+      "key": "abstain",
+      "label": "Abstain",
+      "votes": 0
+     }
+    ],
+    "outcome": {
+     "result": "passed",
+     "yes": 6,
+     "no": 0
+    }
+   },
+   {
+    "key": "q6",
+    "n": 6,
+    "question": "Should Deepi, the meeting assistant, raise its hand when it notices something to add?",
+    "kind": "yes_no",
+    "ballots": 6,
+    "abstain": 0,
+    "options": [
+     {
+      "key": "yes",
+      "label": "Yes",
+      "votes": 6
+     },
+     {
+      "key": "no",
+      "label": "No",
+      "votes": 0
+     },
+     {
+      "key": "abstain",
+      "label": "Abstain",
+      "votes": 0
+     }
+    ],
+    "outcome": {
+     "result": "passed",
+     "yes": 6,
+     "no": 0
+    }
+   },
+   {
+    "key": "q7",
+    "n": 7,
+    "question": "Should the Desirable Properties offer opt-in text reminders?",
+    "kind": "yes_no",
+    "ballots": 6,
+    "abstain": 0,
+    "options": [
+     {
+      "key": "yes",
+      "label": "Yes",
+      "votes": 6
+     },
+     {
+      "key": "no",
+      "label": "No",
+      "votes": 0
+     },
+     {
+      "key": "abstain",
+      "label": "Abstain",
+      "votes": 0
+     }
+    ],
+    "outcome": {
+     "result": "passed",
+     "yes": 6,
+     "no": 0
+    }
+   },
+   {
+    "key": "q8",
+    "n": 8,
+    "question": "Should session transcripts be published on the session page and kept?",
+    "kind": "yes_no",
+    "ballots": 6,
+    "abstain": 1,
+    "options": [
+     {
+      "key": "yes",
+      "label": "Yes",
+      "votes": 5
+     },
+     {
+      "key": "no",
+      "label": "No",
+      "votes": 0
+     },
+     {
+      "key": "abstain",
+      "label": "Abstain",
+      "votes": 1
+     }
+    ],
+    "outcome": {
+     "result": "passed",
+     "yes": 5,
+     "no": 0
+    }
+   },
+   {
+    "key": "q9",
+    "n": 9,
+    "question": "After the front matter, how should the book club choose what to read?",
+    "kind": "choice",
+    "ballots": 6,
+    "abstain": 0,
+    "options": [
+     {
+      "key": "a",
+      "label": "In book order, from DP1 onward",
+      "votes": 2
+     },
+     {
+      "key": "b",
+      "label": "Chapters the group picks by interest or background",
+      "votes": 4
+     },
+     {
+      "key": "abstain",
+      "label": "Abstain",
+      "votes": 0
+     }
+    ],
+    "outcome": {
+     "label": "Chapters the group picks by interest or background",
+     "option": "b",
+     "result": "winner"
+    }
+   }
+  ]
+ }
+}

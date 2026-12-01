@@ -63,7 +63,7 @@ export const BOOK_CLUB = {
       chapter: 'Front matter',
       startsAt: '2026-11-30T10:00:00-08:00',
       durationMin: 30,
-      sessionHref: '/roundups/2026-11-30',
+      sessionHref: '/events/listening-2026-11-30',
       sessionLabel: 'the 30 November session',
       lumaUrl: 'https://luma.com/gra1xda9',
       featured: [

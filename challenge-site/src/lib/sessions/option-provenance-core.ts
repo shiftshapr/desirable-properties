@@ -9,7 +9,7 @@ export type ProvenanceEvidence =
   | {
       kind: 'transcript';
       /** Session whose transcript holds the turn. */
-      session: 'meta-governance-2026-11-16' | 'listening-2026-11-23';
+      session: 'meta-governance-2026-11-16' | 'listening-2026-11-23' | 'listening-2026-11-30';
       /** Start time of the speaker turn, hh:mm:ss on the recording. */
       at: string;
       quote?: string;
@@ -122,6 +122,19 @@ export function withScreening(rec: OptionProvenance, outcome: ScreeningOutcome |
   return { ...rec, status: outcome === 'held_back' ? 'screened_out' : 'on_ballot' };
 }
 
+/**
+ * Records that may be shown on public lists (/pads/ballot-options): a session's draft ballot questions (q1, q2…) stay
+ * hidden while its draft is pending host approval, as on the session page. `draftHidden(session)` says whether the
+ * session's draft is not yet visible; decisions in the room, agenda items and raised ideas are part of the public
+ * record and always shown.
+ */
+export function publicProvenance(
+  records: readonly OptionProvenance[],
+  draftHidden: (session: string) => boolean,
+): OptionProvenance[] {
+  return records.filter((r) => !(/^q\d+$/.test(r.question) && draftHidden(r.session)));
+}
+
 /** "Approved · 11 of 24 votes" and the like. */
 export function outcomeText(rec: Pick<OptionProvenance, 'status' | 'outcome'>): string {
   const label = PROVENANCE_STATUS_LABEL[rec.status];
@@ -148,6 +161,7 @@ export function seconds(at: string): number {
 const SESSION_PAGE: Record<string, string> = {
   'meta-governance-2026-11-16': '/events/meta-governance-2026-11-16',
   'listening-2026-11-23': '/events/listening-2026-11-23',
+  'listening-2026-11-30': '/events/listening-2026-11-30',
 };
 
 /** Link to the evidence: the transcript turn on its session page, or the source's public page. */
@@ -158,6 +172,6 @@ export function evidenceHref(e: ProvenanceEvidence): string | null {
 
 /** Short label for the evidence: "16 Nov 00:53:35", "20 Nov walk-through 06:54". */
 export function evidenceLabel(e: ProvenanceEvidence): string {
-  if (e.kind === 'transcript') return `${e.session.endsWith('11-16') ? '16 Nov' : '23 Nov'} ${e.at}`;
+  if (e.kind === 'transcript') return `${Number(e.session.slice(-2))} Nov ${e.at}`;
   return e.at ? `${e.label} ${e.at}` : e.label;
 }
