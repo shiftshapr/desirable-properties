@@ -69,7 +69,7 @@ class Globs(unittest.TestCase):
 
 
 class Decision(unittest.TestCase):
-    def test_data_only_release_merges(self):
+    def test_clean_release_merges(self):
         self.assertEqual(decide(), [])
 
     def test_staging_as_head_never_merges(self):
@@ -82,28 +82,37 @@ class Decision(unittest.TestCase):
         pr["head"]["repo"] = {"full_name": "someone/desirable-properties"}
         self.assertTrue(any("not in this repository" in r for r in decide(pr)))
 
-    def test_code_file_waits(self):
-        files = DATA_FILES + [f("challenge-site/src/app/events/listening-2026-11-30/page.tsx")]
-        pr = dict(GOOD_PR, changed_files=len(files))
-        self.assertTrue(any("not data-only" in r and "page.tsx" in r for r in decide(pr, files)))
+    def test_page_component_and_data_changes_merge(self):
+        files = DATA_FILES + [
+            f("challenge-site/src/app/events/[slug]/page.tsx", "added"),
+            f("challenge-site/src/app/events/listening-2026-11-30/page.tsx", "removed"),
+            f("challenge-site/src/components/sessions/SessionPageShell.tsx"),
+            f("challenge-site/src/lib/sessions/session-phases.ts"),
+            f("challenge-site/src/data/sessions/2026-12-07-record.json", "added"),
+            f("challenge-site/public/images/x.png", "added"),
+        ]
+        self.assertEqual(decide(dict(GOOD_PR, changed_files=len(files)), files), [])
 
-    def test_package_json_and_env_and_workflows_wait(self):
-        for name in ["challenge-site/package.json", "challenge-site/.env.production",
-                     ".github/workflows/x.yml", "challenge-site/src/data/migrations/001.json"]:
+    def test_held_files_wait(self):
+        for name in ["challenge-site/package.json", "challenge-site/package-lock.json", "challenge-site/.env.production",
+                     "challenge-site/next.config.ts", "challenge-site/src/middleware.ts",
+                     "challenge-site/src/instrumentation-node.ts", "challenge-site/src/app/api/ballots/[slug]/route.ts",
+                     "challenge-site/src/lib/auth-session.ts", "challenge-site/src/lib/listening/auth.server.ts",
+                     "challenge-site/src/app/auth/callback/page.tsx", ".github/workflows/x.yml",
+                     "challenge-site/src/data/migrations/001.json", "challenge-site/ecosystem.config.js",
+                     "challenge-site/nginx/site.conf", "challenge-site/deploy.sh", "scripts/govhub_dp_common.py",
+                     "desirableproperties-book/viewer.htm"]:
             files = DATA_FILES + [f(name)]
             pr = dict(GOOD_PR, changed_files=len(files))
-            self.assertTrue(decide(pr, files), name)
+            self.assertTrue(any("need the owner" in r for r in decide(pr, files)), name)
 
-    def test_session_ts_outside_sessions_dir_waits(self):
-        files = [f("challenge-site/src/data/book-club.ts")]
-        pr = dict(GOOD_PR, changed_files=1)
-        self.assertTrue(decide(pr, files))
+    def test_rename_out_of_a_held_path_waits(self):
+        files = [f("challenge-site/src/lib/x.ts", "renamed", previous_filename="challenge-site/src/app/api/x/route.ts")]
+        self.assertTrue(decide(dict(GOOD_PR, changed_files=1), files))
 
-    def test_removed_or_renamed_data_waits(self):
-        for st in ["removed", "renamed"]:
-            files = [f("challenge-site/src/data/sessions/2026-11-30-draft.json", st)]
-            pr = dict(GOOD_PR, changed_files=1)
-            self.assertTrue(decide(pr, files), st)
+    def test_unknown_file_status_waits(self):
+        files = [f("challenge-site/src/data/sessions/2026-11-30-draft.json", "copied")]
+        self.assertTrue(decide(dict(GOOD_PR, changed_files=1), files))
 
     def test_incomplete_file_list_waits(self):
         pr = dict(GOOD_PR, changed_files=len(DATA_FILES) + 1)

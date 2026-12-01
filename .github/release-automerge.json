@@ -1,5 +1,5 @@
 {
-  "_doc": "Which release PRs (release/<stamp> -> main) may merge without the owner. Read by scripts/release_automerge.py; see docs/RELEASE-AUTOMERGE.md. Every changed file must match one of allow_paths and none of deny_paths. Change this file only through a PR that the owner merges.",
+  "_doc": "Which release PRs (release/<stamp> -> main) may merge without the owner (owner decision 2026-12-01: everything except risky files). Read by scripts/release_automerge.py; see docs/RELEASE-AUTOMERGE.md. Every changed file must match one of allow_paths and none of deny_paths. Change this file only through a PR that the owner merges.",
   "base": "main",
   "head_pattern": "^release/[0-9]{8}-[0-9]{4}(-[0-9]+)?$",
   "required_statuses": [
@@ -7,18 +7,25 @@
     "staging/desirableproperties-book-staging"
   ],
   "hold_labels": ["hold", "no-automerge"],
-  "allowed_file_statuses": ["added", "modified"],
+  "allowed_file_statuses": ["added", "modified", "removed", "renamed"],
   "allow_paths": [
     "changelog.json",
-    "challenge-site/src/data/**/*.json",
-    "challenge-site/src/data/**/*.md",
-    "challenge-site/src/data/sessions/*.ts",
-    "challenge-site/scripts/*.test.mjs"
+    "challenge-site/src/**",
+    "challenge-site/public/**",
+    "challenge-site/scripts/*.test.mjs",
+    "docs/**",
+    "desirableproperties-book/content/**/*.md"
   ],
   "deny_paths": [
     "**/.env*",
     "**/package.json",
     "**/package-lock.json",
+    "**/next.config.*",
+    "challenge-site/src/middleware.ts",
+    "challenge-site/src/instrumentation*.ts",
+    "challenge-site/src/app/api/**",
+    "challenge-site/src/**/*auth*",
+    "challenge-site/src/**/*auth*/**",
     ".github/**",
     "**/migrations/**",
     "**/*.sql"

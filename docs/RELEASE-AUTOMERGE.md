@@ -1,7 +1,8 @@
-# Release auto-merge (data-only releases)
+# Release auto-merge
 
-Release PRs (`release/<stamp>` → `main`) that change **only data** merge themselves once CI and the staging deploy
-are green. Everything else still waits for the owner, exactly as before. Workflow:
+Release PRs (`release/<stamp>` → `main`) merge themselves once CI and the staging deploy are green, unless they touch a
+**held file**: dependencies, config, API routes, auth, middleware, workflows, migrations or env (owner decision,
+2026-12-01). Those releases still wait for the owner, exactly as before. Workflow:
 `.github/workflows/release-automerge.yml`; policy: `.github/release-automerge.json`; logic and its tests:
 `scripts/release_automerge.py`, `scripts/test_release_automerge.py`.
 
@@ -12,18 +13,20 @@ All of these, checked on the release PR's head commit:
 | Check | Why |
 |---|---|
 | Head is `release/<stamp>` in this repo, base is `main`, not a draft, no `hold` / `no-automerge` label | Never `staging` as a head (estate rule), never a fork |
-| Every file is added or modified, matches `allow_paths` and no `deny_paths` | Data only: `changelog.json`, `challenge-site/src/data/**/*.json` and `*.md`, `challenge-site/src/data/sessions/*.ts`, `challenge-site/scripts/*.test.mjs` |
+| Every file matches `allow_paths` and no `deny_paths` | Allowed: `changelog.json`, `challenge-site/src/**` (pages, components, lib, data), `challenge-site/public/**`, `challenge-site/scripts/*.test.mjs`, `docs/**`, book `content/**/*.md`. Held: `package.json` / lock, `next.config.*`, `src/app/api/**`, anything named `*auth*`, `middleware.ts`, `instrumentation*.ts`, `.github/**`, migrations, `*.sql`, `.env*`, and everything outside the allow-list (deploy scripts, nginx, ecosystem configs, root `scripts/`, book viewer code) |
 | Every check run finished success, neutral or skipped, and at least one ran | "Never merge while CI is red" |
 | `staging/desirableproperties-staging` and `staging/desirableproperties-book-staging` are success, no other status pending or failed | Staging built and served this exact commit (CI here does not build the site; the staging deploy does) |
 | `main` has no commit the release lacks | The merge commit then has the same files staging deployed, so box #1's staging gate passes |
 | GitHub says mergeable | |
 
 It merges with "Create a merge commit", pinned to the head sha it checked, and comments on the PR. Production then
-follows through box #1 pull-deploy as usual. Removals, renames, deps, `.env*`, `.github/**`, migrations and any code
-outside the allow-list keep the owner's merge.
+follows through box #1 pull-deploy as usual.
 
-A release is the whole `staging` tip. If code is waiting in `staging`, the release is not data-only and waits for the
-owner, data and all.
+A release is the whole `staging` tip. If a held file is waiting in `staging`, the whole release waits for the owner.
+Adding an npm test script edits `package.json`, so it holds the release too: put test wiring in its own release.
+
+Replayed over the 98 releases merged 1 Nov to 1 Dec 2026, this rule would have merged 39 by itself, and 11 of the 13
+from 27 Nov to 1 Dec (the other two added a test script to `package.json`).
 
 ## Triggers
 
@@ -45,7 +48,7 @@ schedule as a fallback, and a manual run (Actions → Release auto-merge → Run
 
 Add the `hold` label to the release PR. Remove it to let the next run merge.
 
-## Changing what counts as data
+## Changing what is held
 
 Edit `allow_paths` / `deny_paths` in `.github/release-automerge.json` in a PR the owner merges. The workflow always runs
 the policy and script from `main`, so a release PR cannot loosen its own check.
