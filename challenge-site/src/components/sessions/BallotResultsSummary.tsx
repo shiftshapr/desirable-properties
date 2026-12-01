@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { outcomeText, type BallotResults } from '@/lib/ballots/ballot-core';
+import { outcomeText, quorumText, type BallotResults } from '@/lib/ballots/ballot-core';
 
 /**
  * A short read-out of a published session ballot, for the next session's page, so last week's results open this
@@ -32,12 +32,13 @@ export default function BallotResultsSummary({ slug, pageHref, heading, cta }: {
         {results.voters} people voted. Full counts for every option are on the{' '}
         <Link href={`${pageHref}#vote`} className={link}>session page</Link>.
       </p>
+      {quorumText(results) ? <p className={`mt-2 ${results.quorum?.met ? 'text-slate-300' : 'text-amber-200'}`}>{quorumText(results)}</p> : null}
       <ol className="mt-3 space-y-2">
         {results.questions.map((q) => (
           <li key={q.key} className="text-base">
             <span className="text-slate-400">{q.n}. </span>
             <span className="text-slate-100">{q.question}</span>
-            <span className={`ml-2 rounded border px-1.5 text-xs ${q.outcome.result === 'tie' || q.outcome.result === 'open_for_review' ? 'border-amber-600/80 text-amber-200' : 'border-emerald-600/80 text-emerald-200'}`}>
+            <span className={`ml-2 rounded border px-1.5 text-xs ${q.outcome.result === 'tie' || q.outcome.result === 'open_for_review' || q.outcome.result === 'below_quorum' ? 'border-amber-600/80 text-amber-200' : 'border-emerald-600/80 text-emerald-200'}`}>
               {outcomeText(q)}
             </span>
           </li>
