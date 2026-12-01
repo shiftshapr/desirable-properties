@@ -122,7 +122,7 @@ const sessions: readonly SessionInput[] = [
     ballotResults: { slug: 'meta-governance-2026-11-16', pageHref: '/events/meta-governance-2026-11-16', heading: 'Results of the 16 November ballot' },
   },
   {
-    reviewDocUrl: 'https://docs.google.com/document/d/1uHRcjIFJsGIlzrNrJDRtFL6IoTV4-m1droApj2jHF1Q/edit',
+    reviewDocUrl: 'https://docs.google.com/document/d/1Fj3ZMwHEtMPkrZaEMLsronk1EXS-QIOxxWtHB521bpw/edit',
     proposals: [
       {
         title: 'Freeze Version 1.1 on 14 December, publish it by the end of December, put it on sale, and enter it for the Nautilus Book Awards',
