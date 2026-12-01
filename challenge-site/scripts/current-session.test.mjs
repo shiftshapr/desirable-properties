@@ -96,7 +96,7 @@ test('23 Nov review opens 24 Nov 04:00 UTC for 48 hours, as voted on 16 Nov', as
 
 test('23 Nov transcript and draft: real names only, no Zoom links, emails or Zoom display names', async () => {
   const { readFileSync } = await import('node:fs');
-  const files = ['src/data/listening-2026-11-23-transcript.json', 'src/data/sessions/2026-11-23-draft.json', 'src/lib/listening-2026-11-23-event.ts'];
+  const files = ['src/data/listening-2026-11-23-transcript.json', 'src/data/sessions/2026-11-23-draft.json', 'src/data/sessions/2026-11-23-record.json'];
   for (const f of files) {
     const text = readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
     assert.doesNotMatch(text, /zoom\.us/i, f);
@@ -209,7 +209,7 @@ test('30 Nov has its own page: review opened Mon 30 Nov 8:40 PM PT, its schedule
 
 test('30 Nov transcript and draft: real names only, no Zoom links, emails, phone numbers or Zoom display names', async () => {
   const { readFileSync } = await import('node:fs');
-  const files = ['src/data/listening-2026-11-30-transcript.json', 'src/data/sessions/2026-11-30-draft.json', 'src/lib/listening-2026-11-30-event.ts', 'src/app/events/listening-2026-11-30/page.tsx'];
+  const files = ['src/data/listening-2026-11-30-transcript.json', 'src/data/sessions/2026-11-30-draft.json', 'src/data/sessions/2026-11-30-record.json', 'src/app/events/[slug]/page.tsx'];
   for (const f of files) {
     const text = readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
     assert.doesNotMatch(text, /zoom\.us/i, f);
