@@ -1,3 +1,4 @@
+import type { DraftLabel } from '@/lib/sessions/session-draft';
 /**
  * Session ballots: one options ballot per listening-session occurrence, on that session's own page.
  *
@@ -30,7 +31,7 @@ export type BallotQuestion = {
   /** A dated correction of the context note, shown under it (as on the draft ballot). */
   correction?: string;
   /** Provenance label shown beside the context (owner spec §5), when one applies. */
-  label?: 'Proposal added after the meeting';
+  label?: Exclude<DraftLabel, null>;
   /** yes_no: passes with more Yes than No. choice: the option with the most votes wins. Abstain never decides. */
   kind: 'yes_no' | 'choice';
   options: BallotOption[];
