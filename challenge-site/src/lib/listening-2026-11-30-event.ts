@@ -50,7 +50,7 @@ export const LISTENING_1130_FOLLOW_UPS: readonly string[] = [
   'Anyone who does not want their video in a compilation of this discussion: say so in the chat or the session chat (00:38:06). No one did in the Zoom chat.',
   'Anyone who wants text reminders when the vote opens, or to join the WhatsApp group: tell the host (01:16:48).',
   'Phahsa: the nonprofit Phahsa works with offered to help with fees such as the ISBN and award entry (00:48:54).',
-  'Everyone: read the draft Rights chapter, and the Foreword if you have not yet, before next week (01:10:28).',
+  'Everyone: read the draft Rights chapter (on Gov Hub as ML-Draft-058, linked in the Book club section below), and the Foreword if you have not yet, before next week (01:10:28).',
 ];
 
 /** Who spoke, in order of first contribution. */
