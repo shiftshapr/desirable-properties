@@ -9,6 +9,8 @@ type Props = {
   /** Shown next to the title, e.g. a provenance label. */
   badge?: ReactNode;
   className?: string;
+  /** Start open (the record of a session in review: summary, decisions, transcript). */
+  defaultOpen?: boolean;
   children: ReactNode;
 };
 
@@ -16,11 +18,12 @@ type Props = {
  * A section that starts closed and shows only its title: a native <details>/<summary>, so it works without
  * JavaScript, with the keyboard and with screen readers. Used for the static or long parts of a session page.
  */
-export default function SessionCollapsible({ id, title, level = 2, badge, className = '', children }: Props) {
+export default function SessionCollapsible({ id, title, level = 2, badge, className = '', defaultOpen = false, children }: Props) {
   const Heading = level === 2 ? 'h2' : 'h3';
   return (
     <details
       id={id}
+      open={defaultOpen || undefined}
       className={`session-collapsible group scroll-mt-24 rounded-xl border border-slate-700/80 bg-slate-900/40 open:bg-slate-900/25 ${className}`}
     >
       <summary className="flex cursor-pointer list-none items-start gap-3 rounded-xl px-4 py-3 hover:bg-slate-800/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300 sm:px-5 [&::-webkit-details-marker]:hidden">

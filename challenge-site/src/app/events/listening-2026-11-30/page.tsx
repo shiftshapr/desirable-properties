@@ -279,9 +279,10 @@ export default async function Listening20261130Page({ searchParams }: Props) {
             openQuestions={LISTENING_1130_OPEN_QUESTIONS}
             speakers={LISTENING_1130_SPEAKERS}
             labels={LABELS}
+            defaultOpen
           />
 
-          <SessionCollapsible id="decided-in-meeting" title="Decided in the meeting, and follow-ups" badge={<SessionLabel kind="Claude synthesis" />}>
+          <SessionCollapsible id="decided-in-meeting" defaultOpen title="Decided in the meeting, and follow-ups" badge={<SessionLabel kind="Claude synthesis" />}>
             <p className="text-sm text-slate-400">
               Agreed in the room, not by ballot. Participants can correct this record.
             </p>
@@ -302,7 +303,7 @@ export default async function Listening20261130Page({ searchParams }: Props) {
             </ul>
           </SessionCollapsible>
 
-          <SessionCollapsible id="transcript" title={LABELS.transcript}>
+          <SessionCollapsible id="transcript" defaultOpen title={LABELS.transcript}>
             <p className="text-sm text-slate-300">
               From the meeting recording (87 minutes; the recording starts at about 10:04 a.m. PT): speech recognition,
               lightly cleaned. Deepi was not in this meeting, so speakers come from the recording itself: a turn is
@@ -311,7 +312,7 @@ export default async function Listening20261130Page({ searchParams }: Props) {
               check-ins and a few asides left out; section titles added; “[partly unclear]” marks passages the speech
               recognition did not catch well.
             </p>
-            <SessionTranscript sections={sections} turns={turns} />
+            <SessionTranscript sections={sections} turns={turns} expanded />
           </SessionCollapsible>
         </section>
 
