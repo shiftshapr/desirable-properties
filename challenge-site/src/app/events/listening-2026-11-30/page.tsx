@@ -59,6 +59,8 @@ import { SITE_NAME } from '@/lib/site-metadata';
 
 /** The draft Rights chapter on Gov Hub (ML-Draft-058), read at the 7 December book club. */
 const RIGHTS_CHAPTER_DRAFT_URL = 'https://interfacehub.net/doc/draft/ML-Draft-058/read/';
+/** A Google Doc copy of the draft Rights chapter that anyone with the link can comment on (owner, 1 Dec 2026). */
+const RIGHTS_CHAPTER_COMMENT_DOC_URL = 'https://docs.google.com/document/d/1DMfFh9QvCyKza9bJXLJDvvnYexOhaiH2UkeMdl1c6SA/edit';
 
 /** Rendered per request: the draft for review is gated on the server clock (SESSION.draftVisibleAt, unset for now). */
 export const dynamic = 'force-dynamic';
@@ -201,6 +203,9 @@ export default async function Listening20261130Page({ searchParams }: Props) {
             className="inline-flex rounded-lg bg-cyan-300 px-5 py-2.5 font-semibold text-slate-950 no-underline hover:bg-cyan-200"
           >
             Read the draft Rights chapter (Gov Hub) →
+          </a>
+          <a href={RIGHTS_CHAPTER_COMMENT_DOC_URL} target="_blank" rel="noopener noreferrer" className={linkClass}>
+            Comment on it in Google Docs
           </a>
           <Link href={bookClubHref()} className="inline-flex rounded-lg border border-cyan-300 px-5 py-2.5 font-semibold text-cyan-200 no-underline hover:bg-cyan-300/10">
             Book Club pad →
