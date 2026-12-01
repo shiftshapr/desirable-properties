@@ -13,7 +13,7 @@ OWNER_DOMAIN = "bridgit.io"
 RELAY_ADDRESS = "substack@reply.shiftshapr.com"
 RELAY_NAME = "Claude (Substack)"
 # The "Substack reply (email)" scheduled task (created 2026-12-01).
-ROUTINE_ID = "trig_01Vohwi2d3Wx7zMNmuQFH2m3"
+ROUTINE_ID = "trig_018ZGLqekFLtwfMcGAc2PfDN"
 
 # Secrets (wrangler secret put): SEND_TOKEN, ROUTINE_TOKEN
 # Route: Email Routing rule "substack@reply.shiftshapr.com -> Worker substack-mail-relay" (dashboard).
