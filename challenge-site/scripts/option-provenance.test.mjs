@@ -90,10 +90,12 @@ test('every 30 Nov draft ballot option has a record on the draft ballot (pending
       assert.equal(r.questionText, q.question, r.id);
       assert.equal(r.outcome, null, r.id);
     });
-  // Seconders seen in the record: Daveed Benjamin seconded the outreach option; unidentified seconds name nobody.
+  // Seconders seen in the record: Daveed Benjamin seconded the outreach option; a second Zoom's transcript did not
+  // record names nobody. Lord M.E.G.A Zion (named by Zoom's transcript, 00:53:53) proposed q4 and seconded q5.
   assert.deepEqual(R.find((r) => r.id === 'listening-2026-11-30/q3/yes').seconders.map((s) => [s.name, s.kind]), [['Daveed Benjamin', 'second']]);
   assert.deepEqual(R.find((r) => r.id === 'listening-2026-11-30/q2/yes').seconders, []);
-  assert.equal(R.find((r) => r.id === 'listening-2026-11-30/q4/yes').proposer, null);
+  assert.equal(R.find((r) => r.id === 'listening-2026-11-30/q4/yes').proposer, 'Lord M.E.G.A Zion');
+  assert.ok(R.find((r) => r.id === 'listening-2026-11-30/q5/yes').seconders.some((s) => s.name === 'Lord M.E.G.A Zion' && s.kind === 'second'));
 });
 
 test('names are real names: speakers in the transcripts (or the known exceptions), no emails, handles or "Laura Sanchez"', () => {
