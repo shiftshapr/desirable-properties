@@ -11,16 +11,18 @@ type Props = {
   speakers: readonly string[];
   /** Meeting-specific titles, from sessionSectionLabels(meeting). */
   labels?: { summary: string; decisions: string; openQuestions: string };
+  /** Start open instead of closed. */
+  defaultOpen?: boolean;
 };
 
 /**
  * The meeting record in one collapsed section: summary, the decisions coming up and the open questions.
  * The old anchors (#summary, #decisions, #open-questions) still work and open it. Timestamps link to the transcript.
  */
-export default function SessionSummary({ turns, summary, decisions, openQuestions, speakers, labels }: Props) {
+export default function SessionSummary({ turns, summary, decisions, openQuestions, speakers, labels, defaultOpen }: Props) {
   const l = labels ?? { summary: 'Meeting summary', decisions: 'Decisions coming up', openQuestions: 'Open questions' };
   return (
-    <SessionCollapsible id="summary" title={l.summary} badge={<SessionLabel kind="Claude synthesis" />}>
+    <SessionCollapsible id="summary" defaultOpen={defaultOpen} title={l.summary} badge={<SessionLabel kind="Claude synthesis" />}>
       <div className="space-y-4 text-base leading-relaxed text-slate-200">
         <p className="text-sm text-slate-400">Drafted by Claude from the transcript; participants can correct it.</p>
         <ul className="list-disc space-y-3 pl-5">

@@ -57,6 +57,9 @@ import {
 } from '@/lib/sessions/session-phases';
 import { SITE_NAME } from '@/lib/site-metadata';
 
+/** The draft Rights chapter on Gov Hub (ML-Draft-058), read at the 7 December book club. */
+const RIGHTS_CHAPTER_DRAFT_URL = 'https://interfacehub.net/doc/draft/ML-Draft-058/read/';
+
 /** Rendered per request: the draft for review is gated on the server clock (SESSION.draftVisibleAt, unset for now). */
 export const dynamic = 'force-dynamic';
 
@@ -191,6 +194,14 @@ export default async function Listening20261130Page({ searchParams }: Props) {
           chapter, which maps rights to the desirable properties. If you have not read the Foreword yet, read it too.
         </p>
         <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
+          <a
+            href={RIGHTS_CHAPTER_DRAFT_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex rounded-lg bg-cyan-300 px-5 py-2.5 font-semibold text-slate-950 no-underline hover:bg-cyan-200"
+          >
+            Read the draft Rights chapter (Gov Hub) →
+          </a>
           <Link href={bookClubHref()} className="inline-flex rounded-lg border border-cyan-300 px-5 py-2.5 font-semibold text-cyan-200 no-underline hover:bg-cyan-300/10">
             Book Club pad →
           </Link>
@@ -268,9 +279,10 @@ export default async function Listening20261130Page({ searchParams }: Props) {
             openQuestions={LISTENING_1130_OPEN_QUESTIONS}
             speakers={LISTENING_1130_SPEAKERS}
             labels={LABELS}
+            defaultOpen
           />
 
-          <SessionCollapsible id="decided-in-meeting" title="Decided in the meeting, and follow-ups" badge={<SessionLabel kind="Claude synthesis" />}>
+          <SessionCollapsible id="decided-in-meeting" defaultOpen title="Decided in the meeting, and follow-ups" badge={<SessionLabel kind="Claude synthesis" />}>
             <p className="text-sm text-slate-400">
               Agreed in the room, not by ballot. Participants can correct this record.
             </p>
@@ -291,7 +303,7 @@ export default async function Listening20261130Page({ searchParams }: Props) {
             </ul>
           </SessionCollapsible>
 
-          <SessionCollapsible id="transcript" title={LABELS.transcript}>
+          <SessionCollapsible id="transcript" defaultOpen title={LABELS.transcript}>
             <p className="text-sm text-slate-300">
               From the meeting recording (87 minutes; the recording starts at about 10:04 a.m. PT): speech recognition,
               lightly cleaned. Deepi was not in this meeting, so speakers come from the recording itself: a turn is
@@ -300,7 +312,7 @@ export default async function Listening20261130Page({ searchParams }: Props) {
               check-ins and a few asides left out; section titles added; “[partly unclear]” marks passages the speech
               recognition did not catch well.
             </p>
-            <SessionTranscript sections={sections} turns={turns} />
+            <SessionTranscript sections={sections} turns={turns} expanded />
           </SessionCollapsible>
         </section>
 
