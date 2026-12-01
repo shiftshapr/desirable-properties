@@ -58,7 +58,8 @@
     "test:participant-edits": "node --experimental-strip-types --test scripts/participant-edits.test.mjs",
     "verify:astra": "node scripts/verify-astra-release.mjs",
     "import:astra": "node scripts/import-astra-release.mjs",
-    "generate:astra-pdf": "python3 ../scripts/generate-astra-book-pdf.py"
+    "generate:astra-pdf": "python3 ../scripts/generate-astra-book-pdf.py",
+    "test:review-feed": "node --experimental-strip-types --import ./scripts/ts-alias-hooks.mjs --test scripts/review-feed.test.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.3.0",
