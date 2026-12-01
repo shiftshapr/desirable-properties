@@ -185,7 +185,7 @@ test('every listening session from 23 Nov on has its own review Google Doc (neve
   assert.ok(!le.some((e) => e.reviewDocUrl.includes('1iqZQpaBt')), 'the 16 Nov doc belongs to 16 Nov only');
 });
 
-test('30 Nov has its own page, pending host approval: no draftVisibleAt, one phase entry, its own chat', async () => {
+test('30 Nov has its own page: review opened Mon 30 Nov 8:40 PM PT, its schedule from reviewSchedule, its own chat', async () => {
   const { SESSION_2026_11_30 } = await import('../src/data/sessions/2026-11-30.ts');
   const { isDraftVisible, phaseRows } = await import('../src/lib/sessions/session-phases.ts');
   const { SESSION_CHAT_SLUGS } = await import('../src/lib/sessions/session-chat-core.ts');
@@ -196,10 +196,13 @@ test('30 Nov has its own page, pending host approval: no draftVisibleAt, one pha
   assert.equal(nov30.meetingTitle, SESSION_2026_11_30.meetingTitle);
   assert.equal(nov30.seriesTitle, SESSION_2026_11_30.title);
   assert.deepEqual(nov30.ballotResults, { slug: 'listening-2026-11-23', pageHref: '/events/listening-2026-11-23', heading: 'Results of the 23 November ballot' });
-  assert.equal(SESSION_2026_11_30.draftVisibleAt, undefined);
-  assert.deepEqual(SESSION_2026_11_30.phaseHistory.map((e) => [e.phase, e.by]), [['Preparing the draft', 'Claude']]);
-  assert.equal(isDraftVisible(SESSION_2026_11_30, new Date('2027-01-01T00:00:00Z')), false);
+  const { reviewSchedule } = await import('../src/lib/sessions/review-schedule.ts');
+  assert.equal(SESSION_2026_11_30.draftVisibleAt, '2026-12-01T04:40:00Z');
+  assert.deepEqual(SESSION_2026_11_30.phaseHistory.slice(1), reviewSchedule(SESSION_2026_11_30.draftVisibleAt));
+  assert.equal(isDraftVisible(SESSION_2026_11_30, new Date('2026-12-01T04:39:59Z')), false);
+  assert.equal(isDraftVisible(SESSION_2026_11_30, new Date('2026-12-01T04:40:00Z')), true);
   assert.equal(phaseRows(SESSION_2026_11_30, new Date('2026-12-01T00:00:00Z')).current, 'Preparing the draft');
+  assert.equal(phaseRows(SESSION_2026_11_30, new Date('2026-12-02T00:00:00Z')).current, 'Community verification open');
   assert.ok(SESSION_CHAT_SLUGS.includes(SESSION_2026_11_30.slug));
   assert.ok(SESSION_OCCURRENCES.includes(SESSION_2026_11_30));
 });

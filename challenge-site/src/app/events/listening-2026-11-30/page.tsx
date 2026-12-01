@@ -8,6 +8,7 @@ import { reviewDocChannels } from '@/components/sessions/ReviewActions';
 import HowThisWorks from '@/components/sessions/HowThisWorks';
 import PhaseTracker from '@/components/sessions/PhaseTracker';
 import ProposeForNextSession from '@/components/sessions/ProposeForNextSession';
+import SessionBallot from '@/components/sessions/SessionBallot';
 import SessionAskDeepi from '@/components/sessions/SessionAskDeepi';
 import SessionChat from '@/components/sessions/SessionChat';
 import SessionCollapsible from '@/components/sessions/SessionCollapsible';
@@ -24,7 +25,10 @@ import { SESSION_2026_11_30 as SESSION } from '@/data/sessions/2026-11-30';
 import draftData from '@/data/sessions/2026-11-30-draft.json';
 import { SESSION_SCREENINGS } from '@/data/sessions/2026-11-23-screening';
 import transcript from '@/data/listening-2026-11-30-transcript.json';
+import { BALLOT_2026_11_30 as BALLOT } from '@/data/sessions/2026-11-30-ballot';
 import { DP_ROUNDUP_EVENTS } from '@/lib/dp-roundups';
+import { effectiveStatus } from '@/lib/ballots/ballot-core';
+import { getBallotOverride } from '@/lib/ballots/ballot-store.server';
 import {
   LISTENING_1130_DATE_LABEL,
   LISTENING_1130_DECIDED,
@@ -53,6 +57,8 @@ import {
   phaseRows,
   phaseTone,
   previewAllowed,
+  votingCloseAt,
+  withPublishedDecision,
   type PhaseClock,
 } from '@/lib/sessions/session-phases';
 import { SITE_NAME } from '@/lib/site-metadata';
@@ -97,8 +103,9 @@ const linkClass = 'text-cyan-300 hover:text-cyan-200';
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 
 /**
- * Staging only: ?asOf=<ISO time> renders the page as of a later time (phase, banner). Display only. Ignored on
- * production (previewAllowed).
+ * Staging only: ?asOf=<ISO time> renders the page as of a later time (phase, banner, ballot), to check the opening
+ * and closing without waiting. Display only: no vote can be cast and nothing is registered with the vote store
+ * (both use the real clock). Ignored on production (previewAllowed).
  */
 function previewTime(host: string, raw: string | string[] | undefined): Date | null {
   if (!previewAllowed(host) || typeof raw !== 'string') return null;
@@ -109,6 +116,7 @@ function previewTime(host: string, raw: string | string[] | undefined): Date | n
 export default async function Listening20261130Page({ searchParams }: Props) {
   const host = (await headers()).get('host') || '';
   const params = await searchParams;
+  const staging = previewAllowed(host);
   const asOf = previewTime(host, params.asOf);
   const now = asOf ?? new Date();
   const visible = isDraftVisible(SESSION, now);
@@ -116,13 +124,22 @@ export default async function Listening20261130Page({ searchParams }: Props) {
   const preview = !visible && params.previewDraft === '1' && previewAllowed(host);
 
   const { sections, turns } = transcript as { sections: ListeningSection[]; turns: ListeningTurn[] };
-  const { rows, current } = phaseRows(SESSION, now);
+  // The vote store's view: an outage can extend the close, and publishing the results records the decision.
+  const ballotOverride = asOf ? null : await getBallotOverride(BALLOT.slug).catch(() => null);
+  const votingClosesAt = votingCloseAt(BALLOT.closesAt, ballotOverride);
+  const session = withPublishedDecision(SESSION, ballotOverride, votingClosesAt);
+  const { rows, current } = phaseRows(session, now);
   const closes = SESSION.phaseHistory.find((e) => e.phase === 'Community verification closed');
   const reviewClosesLabel = closes ? pacificAndUtc(closes.at) : `${REVIEW_WINDOW_HOURS} hours after opening`;
-  // The council's window comes from this session's screening definition, once the host has approved the draft and
-  // it is added to SESSION_SCREENINGS (src/data/sessions/2026-11-30-screening.ts). No ballot exists yet.
-  const clock: PhaseClock = { now, screeningClosesAt: SESSION_SCREENINGS[SESSION.slug]?.closesAt };
-  const cta = phaseCallToAction(current, { closesLabel: reviewClosesLabel, ...clock });
+  // "Open until …" in the call to action: the review's close, then the vote's once voting is open.
+  const closesLabel = current === 'Voting open' ? pacificAndUtc(votingClosesAt) : reviewClosesLabel;
+  // The council's window comes from this session's screening definition (src/data/sessions/2026-11-30-screening.ts);
+  // the vote's from the ballot (opens at the screening close, VOTING_PERIOD_HOURS).
+  const clock: PhaseClock = { now, screeningClosesAt: SESSION_SCREENINGS[SESSION.slug]?.closesAt, votingClosesAt };
+  const cta = phaseCallToAction(current, { closesLabel, ...clock });
+  // The Vote section shows from the ballot's opening (staging: always, as a review copy).
+  const showBallot = staging || effectiveStatus(BALLOT, ballotOverride, now) !== 'not_open';
+  const votingNow = showBallot && current === 'Voting open' && effectiveStatus(BALLOT, ballotOverride, now) === 'open';
   const reviewClosed = closes ? now >= new Date(closes.at) : false;
   const draft = draftData as SessionDraft;
   const ballotBanner = preview
@@ -159,7 +176,7 @@ export default async function Listening20261130Page({ searchParams }: Props) {
       intro="The record, the meeting draft, the review and the vote for this meeting, on one page."
       phaseLabel={phasePillLabel(current, clock)}
       tone={phaseTone(current)}
-      stickyCta={cta ? { label: cta.label, href: `#${cta.anchor}` } : null}
+      stickyCta={votingNow ? { label: 'Vote', href: '#vote' } : cta ? { label: cta.label, href: `#${cta.anchor}` } : null}
       banner={
         preview ? (
           <p className="mb-6 rounded-lg border border-amber-600/60 bg-amber-950/40 px-4 py-2 text-sm text-amber-100">
@@ -167,7 +184,7 @@ export default async function Listening20261130Page({ searchParams }: Props) {
           </p>
         ) : asOf ? (
           <p className="mb-6 rounded-lg border border-amber-600/60 bg-amber-950/40 px-4 py-2 text-sm text-amber-100">
-            Staging preview: this page as of {pacificAndUtc(asOf.toISOString())}. Read-only.
+            Staging preview: this page as of {pacificAndUtc(asOf.toISOString())}. Read-only; no vote can be cast from this view.
           </p>
         ) : null
       }
@@ -224,6 +241,7 @@ export default async function Listening20261130Page({ searchParams }: Props) {
         <a href="#book-club" className={linkClass}>Book club</a>
         <a href="#propose-next" className={linkClass}>Propose for next session</a>
         <a href="#phase" className={linkClass}>Where this session is</a>
+        {showBallot ? <a href="#vote" className={linkClass}>Vote</a> : null}
         <a href="#ballot-results" className={linkClass}>{PREVIOUS_WEEK} results</a>
         <a href="#invite" className={linkClass}>Invite others</a>
         <a href="#draft" className={linkClass}>Meeting draft</a>
@@ -237,7 +255,10 @@ export default async function Listening20261130Page({ searchParams }: Props) {
       </nav>
 
       <div className="mt-10 space-y-12">
-        <PhaseTracker rows={rows} heldFrom={SESSION.heldFrom} heldTo={SESSION.heldTo} closesLabel={reviewClosesLabel} clock={clock} />
+        <PhaseTracker rows={rows} heldFrom={SESSION.heldFrom} heldTo={SESSION.heldTo} closesLabel={closesLabel} clock={clock} />
+
+        {/* Opens on the clock at the screening close, with the questions the council did not hold back. */}
+        <SessionBallot ballot={BALLOT} staging={staging} heading={LABELS.vote} previewAt={asOf} />
 
         {/* The previous session's results, read out at the start of the ballot part of this meeting. */}
         <BallotResultsSummary
