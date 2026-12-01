@@ -1,0 +1,57 @@
+name: Release auto-merge
+
+# Merges a release PR (release/<stamp> -> main) without the owner when it changes only data and CI plus the
+# staging deploy are green. Policy: .github/release-automerge.json. Doc: docs/RELEASE-AUTOMERGE.md.
+# The script and policy always come from main, never from the PR, so a PR cannot loosen its own check.
+#
+# Repo variable RELEASE_AUTOMERGE: "on" merges; unset or "dry-run" only writes the job summary; "off" stops it.
+# Optional secret RELEASE_AUTOMERGE_TOKEN (GitHub App or fine-grained token with contents + pull requests write):
+# a merge made with the default GITHUB_TOKEN does not start the push workflows on main.
+
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, reopened, synchronize, ready_for_review, labeled, unlabeled]
+  status:
+  workflow_run:
+    workflows: ["Editions agreement", "Estate changelog", "Check rail source protection"]
+    types: [completed]
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: Only this PR number (blank = every open release PR)
+        required: false
+        default: ''
+      dry_run:
+        description: Report only, never merge
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  pull-requests: write
+  checks: read
+  statuses: read
+
+concurrency:
+  group: release-automerge
+  cancel-in-progress: false
+
+jobs:
+  release-automerge:
+    if: github.event_name != 'status' || (startsWith(github.event.context, 'staging/') && github.event.state == 'success')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+
+      - name: Merge data-only release PRs
+        env:
+          GITHUB_TOKEN: ${{ secrets.RELEASE_AUTOMERGE_TOKEN || github.token }}
+          RELEASE_AUTOMERGE: ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && 'dry-run' || vars.RELEASE_AUTOMERGE || 'dry-run' }}
+          PR_NUMBER: ${{ github.event.pull_request.number || inputs.pr }}
+        run: python3 scripts/release_automerge.py
