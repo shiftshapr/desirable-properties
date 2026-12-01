@@ -59,6 +59,7 @@
     "verify:astra": "node scripts/verify-astra-release.mjs",
     "import:astra": "node scripts/import-astra-release.mjs",
     "generate:astra-pdf": "python3 ../scripts/generate-astra-book-pdf.py",
+    "test:ballot-history": "node --experimental-strip-types --test scripts/ballot-history.test.mjs",
     "test:review-feed": "node --experimental-strip-types --import ./scripts/ts-alias-hooks.mjs --test scripts/review-feed.test.mjs"
   },
   "dependencies": {
