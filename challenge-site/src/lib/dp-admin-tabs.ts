@@ -8,6 +8,7 @@ export const DP_ADMIN_TAB_LABELS = {
   'email-invites': 'Email invites',
   'long-gap-send': 'Long-gap send',
   'event-series': 'Event series',
+  sessions: 'Session phases',
   site: 'Site admin',
   'loop-book': 'DP → BRC333 → Book',
   'loop-reqs': 'DP → REQ → ADR → Code',
@@ -31,7 +32,7 @@ export const DP_ADMIN_GROUPS = [
   {
     key: 'events',
     label: 'Events',
-    tabs: ['event-series'] as const satisfies readonly DpAdminTabKey[],
+    tabs: ['sessions', 'event-series'] as const satisfies readonly DpAdminTabKey[],
   },
   {
     key: 'loop',

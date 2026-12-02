@@ -30,7 +30,8 @@ export default function BallotResultsSummary({ slug, pageHref, heading, cta }: {
       <h2 className="border-b border-slate-700 pb-2 text-2xl font-semibold text-white">{heading}</h2>
       <p className="mt-3">
         {results.voters} people voted. Full counts for every option are on the{' '}
-        <Link href={`${pageHref}#vote`} className={link}>session page</Link>.
+        <Link href={`${pageHref}#vote`} className={link}>session page</Link>. Every ballot to date is on{' '}
+        <Link href="/ballots" className={link}>Ballots and results</Link>.
       </p>
       {quorumText(results) ? <p className={`mt-2 ${results.quorum?.met ? 'text-slate-300' : 'text-amber-200'}`}>{quorumText(results)}</p> : null}
       <ol className="mt-3 space-y-2">

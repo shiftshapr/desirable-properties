@@ -1,11 +1,10 @@
 /**
  * Session pads on /pads: every session page (listening sessions, the V1 launch, the community review, the DP
  * Roundups), newest first, with a one-line status. Derived from the session schedule (DP_ROUNDUP_EVENTS), the
- * occurrence phase histories (SESSION_OCCURRENCES) and the session ballots, so a new session appears on its own.
+ * occurrence phase histories (sessionOccurrences()) and the session ballots, so a new session appears on its own.
  * Of the sessions still to come, only the next one is listed.
  */
-import { SESSION_BALLOTS } from '@/data/sessions/ballots';
-import { SESSION_OCCURRENCES } from '@/data/sessions/occurrences';
+import { sessionBallots, sessionOccurrences } from '@/data/sessions/registry';
 import { effectiveStatus, type BallotOverride } from '@/lib/ballots/ballot-core';
 import { COMMUNITY_REVIEW_EVENT } from '@/lib/community-review-event';
 import { DP_ROUNDUP_EVENTS, roundupDateLabel } from '@/lib/dp-roundups';
@@ -30,10 +29,10 @@ export type SessionPad = {
 export type BallotOverrides = Readonly<Record<string, BallotOverride>>;
 
 function occurrenceStatus(href: string, overrides: BallotOverrides, now: Date): { status: string; tone: SessionPad['tone'] } | null {
-  const occurrence = SESSION_OCCURRENCES.find((o) => `/events/${o.slug}` === href);
+  const occurrence = sessionOccurrences().find((o) => `/events/${o.slug}` === href);
   if (!occurrence) return null;
   const { current } = phaseRows(occurrence, now);
-  const ballot = Object.values(SESSION_BALLOTS).find((b) => b.pagePath === href);
+  const ballot = Object.values(sessionBallots()).find((b) => b.pagePath === href);
   if (ballot) {
     const status = effectiveStatus(ballot, overrides[ballot.slug] ?? null, now);
     if (status === 'open') return { status: `Voting open until ${pacificAndUtc(ballot.closesAt)}`, tone: 'vote' };

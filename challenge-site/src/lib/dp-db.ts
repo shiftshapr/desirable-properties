@@ -786,6 +786,21 @@ CREATE TABLE IF NOT EXISTS mli_participant_edit (
 );
 
 CREATE INDEX IF NOT EXISTS mli_participant_edit_recent ON mli_participant_edit (created_at DESC);
+
+-- Session phase state set by the host from /admin -> Sessions (src/lib/sessions/session-state-core.ts): opening the
+-- review, recording the decision, implementation. Append-only; the latest row of each kind counts.
+CREATE TABLE IF NOT EXISTS dp_session_state_event (
+  id TEXT PRIMARY KEY,
+  session_slug TEXT NOT NULL,
+  action TEXT NOT NULL,
+  at TIMESTAMPTZ NOT NULL,
+  by_name TEXT NOT NULL,
+  note TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT clock_timestamp(),
+  created_by TEXT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS dp_session_state_event_slug ON dp_session_state_event (session_slug, created_at);
 `;
 
 let pool: pg.Pool | null = null;

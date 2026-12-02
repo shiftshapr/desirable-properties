@@ -2,7 +2,8 @@ import 'server-only';
 import { randomUUID } from 'crypto';
 import type pg from 'pg';
 import { readSession } from '@/lib/auth-session';
-import { SESSION_SCREENINGS } from '@/data/sessions/2026-11-23-screening';
+import { sessionScreenings } from '@/data/sessions/registry';
+import { primeSessionState } from '@/lib/sessions/session-state-store.server';
 import { interimCouncil } from '@/lib/screening/council-members.server';
 import { councilSeats, padVotesBackend, primeCouncilSeats, signalRows, writeSignal } from '@/lib/pad-votes/govhub.server';
 import {
@@ -107,7 +108,7 @@ export const screeningDeps: ScreeningDeps = {
     const s = await readSession();
     return s && s.userId ? { userId: s.userId, name: s.displayName || s.username || null } : null;
   },
-  getDefinition: (slug) => SESSION_SCREENINGS[slug] ?? null,
+  getDefinition: (slug) => sessionScreenings()[slug] ?? null,
   members: interimCouncil,
   rows,
   addObjection,
@@ -117,7 +118,8 @@ export const screeningDeps: ScreeningDeps = {
 
 /** For the session page (server): the same payload as GET, or null when the session has no screening. */
 export async function readScreeningView(slug: string): Promise<ScreeningView | null> {
-  const def = SESSION_SCREENINGS[slug];
+  await primeSessionState();
+  const def = sessionScreenings()[slug];
   if (!def) return null;
   const deps = await activeScreeningDeps();
   const viewer = await deps.readSession().catch(() => null);
@@ -178,6 +180,7 @@ const govhubScreeningDeps: ScreeningDeps = {
 
 /** The deps for this request: Gov Hub (council seats loaded first) when PAD_VOTES_BACKEND=govhub. */
 export async function activeScreeningDeps(): Promise<ScreeningDeps> {
+  await primeSessionState();
   if (padVotesBackend() !== 'govhub') return screeningDeps;
   await primeCouncilSeats();
   return govhubScreeningDeps;
