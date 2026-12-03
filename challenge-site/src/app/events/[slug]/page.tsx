@@ -364,6 +364,7 @@ export default async function SessionPage({ params, searchParams }: Props) {
             speakers={record.speakers}
             labels={LABELS}
             defaultOpen={record.open.summary}
+            visuals={record.visuals}
           />
 
           <SessionCollapsible

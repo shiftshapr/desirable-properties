@@ -17,6 +17,9 @@
  * (see parseRecordNotes in src/lib/sessions/session-record.ts for the Markdown format), else kept from the existing
  * record. Re-running with the same inputs writes the same file.
  *
+ * Concept visuals ("## Visuals" in the notes): add one wherever a picture helps people grasp an important idea from
+ * the meeting, in the food-1 visual lexicon. When and how: docs/SESSION-PAD-VISUALS.md (repo root).
+ *
  * --check writes nothing and exits 1 when the record or records.ts on disk differ from what would be written.
  *
  * Still by hand for a new session: its occurrence (src/data/sessions/<date>.ts, added to occurrences.ts), and once

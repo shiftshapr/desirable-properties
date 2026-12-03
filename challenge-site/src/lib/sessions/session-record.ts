@@ -22,6 +22,42 @@ export type SessionRecordLead =
   | { kind: 'component'; name: 'book-club-starts-decided' }
   | { kind: 'callout'; id: string; navLabel?: string; eyebrow: string; heading: string; body: string; links: SessionRecordLink[] };
 
+/**
+ * Concept figures: small diagrams that make one important idea from the meeting easier to grasp, drawn in the
+ * visual lexicon of the RegenWorld Catalysis 1 (food-1) page: a pale field card, leaf / seed / soil / tomato / sky
+ * colours, heavy rounded labels, and one simple form per idea. See docs/SESSION-PAD-VISUALS.md for when to add one
+ * and which form fits.
+ * - growth: how one thing multiplies (1 → ~100 → ~10,000), optionally set against something that does not (contrast).
+ * - rings: concentric circles from the centre outward (you → family → community → city). Innermost first.
+ * - ladder: rungs from hardest (top) to easiest (bottom), 1–3 difficulty bars, one rung marked "Start here".
+ * - flow: a chain of steps joined by arrows; the first and last are highlighted.
+ * - timeline: dated steps along a line; state colours the dot (done, now, next, later).
+ * - contrast: two panels side by side, e.g. today versus what is proposed.
+ */
+export type ConceptFigure =
+  | { form: 'growth'; stages: { count: number; label: string }[]; contrast?: { count: number; label: string } }
+  | { form: 'rings'; rings: { label: string; note?: string }[] }
+  | { form: 'ladder'; rungs: { level: string; bars: 1 | 2 | 3; items: string[]; note?: string; start?: boolean }[] }
+  | { form: 'flow'; steps: string[] }
+  | { form: 'timeline'; steps: { when: string; title: string; text?: string; state: 'done' | 'now' | 'next' | 'later' }[] }
+  | { form: 'contrast'; left: { title: string; items: string[] }; right: { title: string; items: string[] } };
+
+/**
+ * A concept visual on the session pad. It sits in the meeting summary right after summary item `afterSummary`
+ * (1-based), so it illustrates the idea that item describes. `alt` is the figure's text alternative (one or two
+ * sentences that carry the idea without the picture); `caption` is shown under it and may use the draft's inline
+ * markup (hh:mm:ss timestamps link into the transcript).
+ */
+export type SessionRecordVisual = {
+  id: string;
+  afterSummary: number;
+  eyebrow: string;
+  heading: string;
+  caption: string;
+  alt: string;
+  figure: ConceptFigure;
+};
+
 export type SessionRecord = {
   /** Page slug, the same as the occurrence's (src/data/sessions/<date>.ts): the page lives at /events/<slug>. */
   slug: string;
@@ -43,6 +79,8 @@ export type SessionRecord = {
   /** Which record sections start open. The transcript also shows every turn when open. */
   open: { summary: boolean; decided: boolean; transcript: boolean };
   lead: SessionRecordLead[];
+  /** Concept visuals placed inside the meeting summary (may be empty). */
+  visuals: SessionRecordVisual[];
   /** Summary drafted from the transcript; hh:mm:ss timestamps link into it. */
   summary: string[];
   /** Decisions taken in the room (not by ballot). */
@@ -71,6 +109,7 @@ export const AUTHORED_FIELDS = [
   'speakers',
   'openQuestions',
   'lead',
+  'visuals',
   'open',
 ] as const;
 
@@ -158,21 +197,48 @@ const SCALAR_FIELDS: Record<string, keyof SessionRecord> = {
  *   ## Follow-ups
  *   ## Speakers            (optional: derived from the transcript when left out)
  *   ## Open questions
+ *   ## Visuals             (optional: concept figures, one ```json fenced array of SessionRecordVisual)
  *
  * A bullet continues onto following indented lines. Lead blocks (callouts) are JSON only: pass a .json notes file,
- * or keep them in the existing record.
+ * or keep them in the existing record. Visuals follow docs/SESSION-PAD-VISUALS.md.
  */
 export function parseRecordNotes(md: string): RecordNotes {
   const notes: RecordNotes = {};
   let list: string[] | null = null;
+  /** Inside "## Visuals": null before the fence opens, then the JSON lines until it closes. */
+  let visuals: { json: string[] | null; done: boolean } | null = null;
   for (const raw of md.split('\n')) {
     const line = raw.replace(/\s+$/, '');
+    if (visuals && !visuals.done) {
+      if (visuals.json === null) {
+        if (/^```(json)?$/.test(line.trim())) visuals.json = [];
+        else if (line.trim()) throw new Error('notes: "## Visuals" takes one ```json fenced array');
+        continue;
+      }
+      if (line.trim() === '```') {
+        const parsed = JSON.parse(visuals.json.join('\n'));
+        if (!Array.isArray(parsed)) throw new Error('notes: "## Visuals" must be a JSON array');
+        notes.visuals = parsed as SessionRecordVisual[];
+        visuals.done = true;
+      } else visuals.json.push(raw);
+      continue;
+    }
     const heading = /^#{1,3}\s+(.+)$/.exec(line);
+    if (heading && heading[1].trim().toLowerCase() === 'visuals') {
+      list = null;
+      visuals = { json: null, done: false };
+      continue;
+    }
     if (heading) {
+      visuals = null;
       const field = SECTION_FIELDS[heading[1].trim().toLowerCase()];
       if (!field) throw new Error(`notes: unknown section "${heading[1].trim()}"`);
       list = [];
       (notes as Record<string, unknown>)[field] = list;
+      continue;
+    }
+    if (visuals?.done) {
+      if (line.trim()) throw new Error('notes: nothing may follow the Visuals JSON in its section');
       continue;
     }
     if (list) {
@@ -238,6 +304,7 @@ export function buildSessionRecord(inputs: BuildInputs): SessionRecord {
     reviewDocTitle: pick('reviewDocTitle', `DP listening session, ${dayMonthLabel(date)}`),
     open: pick('open', { summary: true, decided: true, transcript: true }),
     lead: pick('lead', []),
+    visuals: pick('visuals', []),
     summary: pick('summary', []),
     decided: pick('decided', []),
     followUps: pick('followUps', []),
@@ -251,7 +318,59 @@ export function buildSessionRecord(inputs: BuildInputs): SessionRecord {
   for (const l of record.lead) {
     if (l.kind === 'callout' && !/^[a-z][a-z0-9-]*$/.test(l.id)) throw new Error(`lead callout id must be a slug: ${l.id}`);
   }
+  const visualProblems = record.visuals.flatMap((v) => conceptVisualProblems(v, record.summary.length));
+  if (visualProblems.length) throw new Error(`visuals: ${visualProblems.join('; ')}`);
+  const captions = record.visuals.flatMap((v) => danglingTimestamps(v.caption, transcript.turns));
+  if (captions.length) throw new Error(`visual captions: timestamps before the first transcript turn: ${captions.join(', ')}`);
   return record;
+}
+
+const CONCEPT_FORMS = ['growth', 'rings', 'ladder', 'flow', 'timeline', 'contrast'] as const;
+
+/** What is wrong with one visual (empty when it is fine). Kept small on purpose: a figure carries one idea. */
+export function conceptVisualProblems(v: SessionRecordVisual, summaryLength: number): string[] {
+  const out: string[] = [];
+  const at = v?.id ?? '(no id)';
+  const bad = (msg: string) => out.push(`${at}: ${msg}`);
+  if (!v || typeof v !== 'object') return ['a visual must be an object'];
+  if (!/^[a-z][a-z0-9-]*$/.test(v.id ?? '')) bad('id must be a slug');
+  if (!Number.isInteger(v.afterSummary) || v.afterSummary < 1 || v.afterSummary > summaryLength)
+    bad(`afterSummary must be a summary item number from 1 to ${summaryLength}`);
+  for (const k of ['eyebrow', 'heading', 'caption', 'alt'] as const) if (!String(v[k] ?? '').trim()) bad(`${k} is required`);
+  for (const k of ['eyebrow', 'heading', 'caption', 'alt'] as const) if (String(v[k] ?? '').includes('\u2014')) bad(`${k} has an em dash`);
+  const f = v.figure as ConceptFigure | undefined;
+  if (!f || !CONCEPT_FORMS.includes(f.form as (typeof CONCEPT_FORMS)[number])) {
+    bad(`figure.form must be one of ${CONCEPT_FORMS.join(', ')}`);
+    return out;
+  }
+  const between = (n: number, lo: number, hi: number, what: string) => {
+    if (!(n >= lo && n <= hi)) bad(`${f.form} needs ${lo} to ${hi} ${what} (has ${n})`);
+  };
+  switch (f.form) {
+    case 'growth':
+      between(f.stages?.length ?? 0, 2, 4, 'stages');
+      if (f.stages?.some((s, i) => !(s.count > 0) || (i > 0 && s.count <= f.stages[i - 1].count))) bad('growth counts must be positive and rising');
+      break;
+    case 'rings':
+      between(f.rings?.length ?? 0, 2, 5, 'rings');
+      break;
+    case 'ladder':
+      between(f.rungs?.length ?? 0, 2, 5, 'rungs');
+      if (f.rungs?.some((r) => ![1, 2, 3].includes(r.bars) || !r.items?.length)) bad('each rung needs bars 1, 2 or 3 and at least one item');
+      if ((f.rungs ?? []).filter((r) => r.start).length > 1) bad('at most one rung is "Start here"');
+      break;
+    case 'flow':
+      between(f.steps?.length ?? 0, 2, 9, 'steps');
+      break;
+    case 'timeline':
+      between(f.steps?.length ?? 0, 2, 6, 'steps');
+      if (f.steps?.some((s) => !['done', 'now', 'next', 'later'].includes(s.state))) bad('timeline state must be done, now, next or later');
+      break;
+    case 'contrast':
+      for (const side of [f.left, f.right]) if (!side?.title || !side.items?.length || side.items.length > 5) bad('each side needs a title and 1 to 5 items');
+      break;
+  }
+  return out;
 }
 
 /** Stable JSON for the record file (field order as in SessionRecord, two-space indent, trailing newline). */
