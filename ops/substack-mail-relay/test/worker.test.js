@@ -80,3 +80,30 @@ test('/send requires the token and sends only to the owner with Reply-To set', a
   assert.match(sent[0].raw, /\r\nReply-To: <substack@reply\.shiftshapr\.com>\r\n/);
   assert.match((await ok.json()).message_id, /^<.+@reply\.shiftshapr\.com>$/);
 });
+
+test('no task token: reply is forwarded to the fallback mailbox, nothing fires', async () => {
+  const calls = mockFetch();
+  const msg = inbound();
+  msg.forwarded = null;
+  msg.forward = async (to, headers) => { msg.forwarded = { to, relay: headers.get('x-substack-relay') }; };
+  await worker.email(msg, { ...env, ROUTINE_TOKEN: '', FALLBACK_FORWARD: 'daveroom@gmail.com' });
+  assert.equal(calls.length, 0);
+  assert.equal(msg.rejected, null);
+  assert.deepEqual(msg.forwarded, { to: 'daveroom@gmail.com', relay: 'reply' });
+});
+
+test('fire failure with a fallback forwards instead of bouncing', async () => {
+  mockFetch(500);
+  const msg = inbound();
+  msg.forward = async (to) => { msg.forwardedTo = to; };
+  await worker.email(msg, { ...env, FALLBACK_FORWARD: 'daveroom@gmail.com' });
+  assert.equal(msg.rejected, null);
+  assert.equal(msg.forwardedTo, 'daveroom@gmail.com');
+});
+
+test('spoofed sender is rejected before any fallback forward', async () => {
+  const msg = inbound({ from: 'stranger@example.com' });
+  msg.forward = async () => { throw new Error('must not forward'); };
+  await worker.email(msg, { ...env, ROUTINE_TOKEN: '', FALLBACK_FORWARD: 'daveroom@gmail.com' });
+  assert.ok(msg.rejected);
+});

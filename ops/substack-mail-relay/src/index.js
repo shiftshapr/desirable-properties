@@ -6,7 +6,8 @@
 //                     starts the "Substack reply" scheduled task through its API, with the reply text.
 //
 // Secrets: SEND_TOKEN (callers of /send), ROUTINE_TOKEN (the task's API token).
-// Vars: OWNER_ADDRESS, RELAY_ADDRESS, RELAY_NAME, ROUTINE_ID, OWNER_DOMAIN.
+// Vars: OWNER_ADDRESS, RELAY_ADDRESS, RELAY_NAME, ROUTINE_ID, OWNER_DOMAIN,
+//       FALLBACK_FORWARD (verified Email Routing destination used when the task can't be fired).
 
 import { EmailMessage } from 'cloudflare:email';
 import PostalMime from 'postal-mime';
@@ -74,6 +75,17 @@ async function handleInbound(message, env) {
     quoted,
   });
 
+  // Without a task token, hand the reply to the mailbox the hourly task reads.
+  if (!env.ROUTINE_TOKEN) {
+    if (env.FALLBACK_FORWARD) {
+      await message.forward(env.FALLBACK_FORWARD, new Headers({ 'X-Substack-Relay': 'reply' }));
+      console.log('forwarded to fallback mailbox');
+    } else {
+      message.setReject('Claude is not connected to this address yet.');
+    }
+    return;
+  }
+
   const res = await fetch(FIRE_URL(env.ROUTINE_ID), {
     method: 'POST',
     headers: {
@@ -87,6 +99,11 @@ async function handleInbound(message, env) {
   if (!res.ok) {
     const detail = (await res.text()).slice(0, 300);
     console.log('fire failed', res.status, detail);
+    if (env.FALLBACK_FORWARD) {
+      await message.forward(env.FALLBACK_FORWARD, new Headers({ 'X-Substack-Relay': 'reply' }));
+      console.log('forwarded to fallback mailbox');
+      return;
+    }
     // A bounce tells Daveed the reply did not reach Claude, instead of silence.
     message.setReject(`Could not start Claude (HTTP ${res.status}). Please try again later.`);
     return;
