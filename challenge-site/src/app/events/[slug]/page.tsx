@@ -4,6 +4,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { ReactNode } from 'react';
 import CommunityGroups from '@/components/community/CommunityGroups';
+import { CouncilScreeningProvider } from '@/components/sessions/CouncilScreeningContext';
+import CouncilScreeningTop from '@/components/sessions/CouncilScreeningTop';
 import BallotResultsSummary from '@/components/sessions/BallotResultsSummary';
 import BookClubStartsBlock from '@/components/sessions/BookClubStartsBlock';
 import DraftForReview from '@/components/sessions/DraftForReview';
@@ -237,6 +239,8 @@ export default async function SessionPage({ params, searchParams }: Props) {
         signInHref: `/login?next=${encodeURIComponent(`${PATH}#council-screening`)}`,
       }
     : null;
+  // While the council's window is open, screening sits at the top of the page, open (owner, 3 Dec 2026).
+  const screeningAtTop = Boolean(screening && draft && screening.view.screening.status === 'screening');
   const leads = record.lead.map((l) => leadBlock(l, turns));
 
   return (
@@ -259,7 +263,15 @@ export default async function SessionPage({ params, searchParams }: Props) {
       intro="The record, the meeting draft, the review and the vote for this meeting, on one page."
       phaseLabel={phasePillLabel(current, clock)}
       tone={phaseTone(current)}
-      stickyCta={votingNow ? { label: 'Vote', href: '#vote' } : cta ? { label: cta.label, href: `#${cta.anchor}` } : null}
+      stickyCta={
+        votingNow
+          ? { label: 'Vote', href: '#vote' }
+          : screeningAtTop
+            ? { label: cta?.label ?? 'Council screening', href: '#council-screening' }
+            : cta
+              ? { label: cta.label, href: `#${cta.anchor}` }
+              : null
+      }
       banner={
         preview ? (
           <p className="mb-6 rounded-lg border border-amber-600/60 bg-amber-950/40 px-4 py-2 text-sm text-amber-100">
@@ -287,6 +299,12 @@ export default async function SessionPage({ params, searchParams }: Props) {
         </>
       }
     >
+      <MaybeScreeningProvider slug={SESSION.slug} view={screening?.view ?? null}>
+      {screeningAtTop && screening && draft ? (
+        <div className="mb-10 mt-6">
+          <CouncilScreeningTop slug={screening.slug} view={screening.view} signInHref={screening.signInHref} questions={draft.ballot.questions} />
+        </div>
+      ) : null}
       {leads.map((l) => l.node)}
 
       <ProposeForNextSession pagePath={PATH} />
@@ -340,6 +358,7 @@ export default async function SessionPage({ params, searchParams }: Props) {
             reviewClosed={reviewClosed}
             pendingApproval={!visible}
             screening={screening}
+            screeningAtTop={screeningAtTop}
             ballotBanner={ballotBanner}
             reviewChannels={REVIEW_DOC ? reviewDocChannels(REVIEW_DOC, record.reviewDocTitle) : undefined}
           />
@@ -418,6 +437,18 @@ export default async function SessionPage({ params, searchParams }: Props) {
 
         <CommunityGroups returnTo={`${PATH}#community-groups`} />
       </div>
+      </MaybeScreeningProvider>
     </SessionPageShell>
+  );
+}
+
+/** The live council screening view for the whole page, when this session has one. */
+function MaybeScreeningProvider({ slug, view, children }: { slug: string; view: import('@/lib/screening/screening-core').ScreeningView | null; children: ReactNode }) {
+  return view ? (
+    <CouncilScreeningProvider slug={slug} initial={view}>
+      {children}
+    </CouncilScreeningProvider>
+  ) : (
+    <>{children}</>
   );
 }
