@@ -6,7 +6,7 @@ import OptionProvenanceLine from '@/components/sessions/OptionProvenanceLine';
 import SessionLabel from '@/components/sessions/SessionLabel';
 import { provenanceFor } from '@/lib/sessions/option-provenance';
 import { withScreening } from '@/lib/sessions/option-provenance-core';
-import { pacificAndUtc } from '@/lib/sessions/session-phases';
+
 import {
   outcomeText,
   quorumText,
@@ -15,6 +15,7 @@ import {
   type BallotStatus,
   type HeldBackQuestion,
 } from '@/lib/ballots/ballot-core';
+import { LocalTime } from '@/components/time/LocalTime';
 
 type Props = {
   ballot: BallotDefinition;
@@ -153,7 +154,7 @@ export default function SessionBallotPanel({ ballot, status, signedIn, signInHre
                   {hb.objections.map((o) => (
                     <li key={`${o.name}-${o.createdAt}`} className="rounded-lg border border-amber-800/50 bg-amber-950/20 px-3 py-2 text-slate-200">
                       <strong className="text-white">{o.name}</strong> objected: {o.reason}
-                      <span className="mt-0.5 block text-xs text-slate-400">{pacificAndUtc(o.createdAt)}</span>
+                      <span className="mt-0.5 block text-xs text-slate-400"><LocalTime iso={o.createdAt} /></span>
                     </li>
                   ))}
                 </ul>

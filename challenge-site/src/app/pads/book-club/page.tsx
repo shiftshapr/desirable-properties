@@ -25,6 +25,7 @@ import { fetchBookClubWaitlist } from '@/lib/pads/book-club-waitlist.server';
 import { bookClubInviteFor } from '@/lib/pads/pad-invite.server';
 import { readProposalsView } from '@/lib/next-proposals/store.server';
 import { SITE_NAME } from '@/lib/site-metadata';
+import { LocalText } from '@/components/time/LocalTime';
 
 /** Per request: what sits at the top depends on the clock (before, during, after the meeting). */
 export const dynamic = 'force-dynamic';
@@ -434,7 +435,7 @@ export default async function BookClubPadPage({ searchParams }: Props) {
           >
             {PHASE_LABEL[phase]}
           </span>
-          <span className="text-slate-200">{whenLabel(meeting)}</span>
+          <span className="text-slate-200"><LocalText text={whenLabel(meeting)} /></span>
         </p>
       </div>
 

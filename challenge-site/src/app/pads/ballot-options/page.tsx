@@ -8,7 +8,6 @@ import { participationLine } from '@/lib/ballots/participation-core';
 import { readScreeningView } from '@/lib/screening/screening-store.server';
 import { readAllProposals } from '@/lib/next-proposals/store.server';
 import { sessionDayLabel } from '@/components/sessions/ProposeForNextSession';
-import { pacificAndUtc } from '@/lib/sessions/session-phases';
 import { allProvenance } from '@/lib/sessions/option-provenance';
 import {
   namesOn,
@@ -19,6 +18,7 @@ import {
 } from '@/lib/sessions/option-provenance-core';
 import { pageOpenGraph } from '@/lib/site-metadata';
 import { BALLOT_OPTIONS_HREF, PADS_INDEX_HREF } from '@/lib/siteNav';
+import { LocalTime } from '@/components/time/LocalTime';
 
 // Per request: council screening outcomes and voter participation are read live.
 export const dynamic = 'force-dynamic';
@@ -188,7 +188,7 @@ export default async function BallotOptionsPage({ searchParams }: Props) {
                       <>
                         <strong className="text-white">{p.title}</strong>
                         <span className="text-slate-400">
-                          {' '}· Proposed by {p.name} ({pacificAndUtc(p.createdAt)})
+                          {' '}· Proposed by {p.name} (<LocalTime iso={p.createdAt} />)
                           {p.supporters.length ? ` · Supported by ${p.supporters.map((x) => x.name).join(', ')}` : ''}
                           {p.status === 'withdrawn' ? ' · Withdrawn' : ''}
                         </span>

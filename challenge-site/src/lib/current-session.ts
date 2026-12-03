@@ -27,6 +27,8 @@ export type CurrentSession = {
   dateLabel: string;
   /** "10:00 a.m. Pacific" */
   startLabel: string;
+  /** ISO 8601 start, for showing it in the reader's own zone. */
+  startsAt: string;
   /** The session page, or its /roundups/<date> page until it has one. */
   href: string;
   /** Session chat on the session page, when the page has one. */
@@ -91,6 +93,7 @@ export function currentSession(
     date: event.date,
     dateLabel: roundupDateLabel(event.startsAt),
     startLabel: pacificStartLabel(event.startsAt),
+    startsAt: event.startsAt,
     href,
     chatHref: event.pageHref && event.chatAnchor ? `${event.pageHref}#${event.chatAnchor}` : null,
     pageContents: event.pageContents,

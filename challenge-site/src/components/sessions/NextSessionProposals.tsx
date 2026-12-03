@@ -4,7 +4,8 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import SessionLabel from '@/components/sessions/SessionLabel';
 import { LIMITS, type ProposalsView, type PublicProposal } from '@/lib/next-proposals/core';
-import { pacificAndUtc } from '@/lib/sessions/session-phases';
+
+import { LocalTime } from '@/components/time/LocalTime';
 
 type Props = {
   /** The target session's date (YYYY-MM-DD). The list is fetched on mount, so cached pages still show it live. */
@@ -100,7 +101,7 @@ export default function NextSessionProposals({ date, initial, signInHref, varian
           {p.title} <SessionLabel kind="Participant proposal" />
         </p>
         <p className="mt-1 text-sm text-slate-400">
-          Proposed by {p.name} ({pacificAndUtc(p.createdAt)})
+          Proposed by {p.name} (<LocalTime iso={p.createdAt} />)
           {p.supporters.length ? <> · Supported by {p.supporters.map((s) => s.name).join(', ')}</> : null}
         </p>
         <p className="mt-2 whitespace-pre-line">{p.body}</p>
@@ -181,8 +182,8 @@ export default function NextSessionProposals({ date, initial, signInHref, varian
           {off.map((p) => (
             <li key={p.id}>
               {p.status === 'hidden' && p.hidden
-                ? `A proposal by ${p.name} was hidden by ${p.hidden.by} on ${pacificAndUtc(p.hidden.at)}: ${p.hidden.reason}`
-                : `Withdrawn by ${p.name}: “${p.title}”${p.withdrawnAt ? ` (${pacificAndUtc(p.withdrawnAt)})` : ''}.`}
+                ? <>A proposal by {p.name} was hidden by {p.hidden.by} on <LocalTime iso={p.hidden.at} />: {p.hidden.reason}</>
+                : <>Withdrawn by {p.name}: “{p.title}”{p.withdrawnAt ? <> (<LocalTime iso={p.withdrawnAt} />)</> : null}.</>}
             </li>
           ))}
         </ul>

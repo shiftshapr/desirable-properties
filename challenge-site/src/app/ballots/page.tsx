@@ -8,6 +8,7 @@ import { historyTotals, optionPercent, outcomeTone, type HistoryEntry, type Outc
 import type { MetaGovTurn } from '@/lib/meta-governance-2026-11-16-event';
 import { pacificLong } from '@/lib/sessions/session-phases';
 import { SITE_NAME } from '@/lib/site-metadata';
+import { LocalText } from '@/components/time/LocalTime';
 
 /**
  * /ballots: every session ballot to date, with vote totals, outcomes, the council's screening judgements (questions
@@ -71,7 +72,7 @@ function BallotSection({ e }: { e: HistoryEntry }) {
       </h2>
       <p className="mt-1 text-sm text-slate-400">{e.title}</p>
       <div className={`mt-4 rounded-lg border px-4 py-3 text-sm ${status.tone}`}>
-        <span className="font-semibold">{status.label}.</span> {status.text}
+        <span className="font-semibold">{status.label}.</span> <LocalText text={status.text} />
         {e.results ? <> {e.results.voters} {e.results.voters === 1 ? 'person' : 'people'} voted.</> : null}
         {e.source === 'snapshot' ? <> Shown from the published record, as the live vote store could not be read.</> : null}
       </div>

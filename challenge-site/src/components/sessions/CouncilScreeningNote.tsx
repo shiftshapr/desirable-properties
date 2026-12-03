@@ -3,8 +3,9 @@
 import Link from 'next/link';
 import { useCouncilScreening } from './CouncilScreeningContext';
 import type { ScreeningView } from '@/lib/screening/screening-core';
-import { pacificAndUtc } from '@/lib/sessions/session-phases';
+
 import { SCREENING_HOURS } from '@/lib/sessions/session-rules';
+import { LocalTime } from '@/components/time/LocalTime';
 
 /** "Council screening": the rule and the window, above the draft ballot. */
 export default function CouncilScreeningNote({
@@ -26,8 +27,8 @@ export default function CouncilScreeningNote({
       <p>
         <strong className="text-white">Council screening.</strong> Each draft question goes to the ballot unless a member of
         the interim council objects to it here, with a reason. Objections are public, next to the question. The window
-        runs {SCREENING_HOURS} hours from the review closing: <strong className="text-white">{pacificAndUtc(s.windowStartsAt)}</strong> to{' '}
-        <strong className="text-white">{pacificAndUtc(s.closesAt)}</strong>. Members can object only once the review
+        runs {SCREENING_HOURS} hours from the review closing: <strong className="text-white"><LocalTime iso={s.windowStartsAt} /></strong> to{' '}
+        <strong className="text-white"><LocalTime iso={s.closesAt} /></strong>. Members can object only once the review
         has closed, and can withdraw their own objection until the window closes.
       </p>
       <p className="mt-1.5">
