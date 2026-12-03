@@ -1,14 +1,28 @@
+'use client';
+
 import Link from 'next/link';
+import { useCouncilScreening } from './CouncilScreeningContext';
 import type { ScreeningView } from '@/lib/screening/screening-core';
 import { pacificAndUtc } from '@/lib/sessions/session-phases';
 import { SCREENING_HOURS } from '@/lib/sessions/session-rules';
 
 /** "Council screening": the rule and the window, above the draft ballot. */
-export default function CouncilScreeningNote({ view, signInHref }: { view: ScreeningView; signInHref: string }) {
+export default function CouncilScreeningNote({
+  view: given,
+  signInHref,
+  anchor = true,
+}: {
+  view: ScreeningView;
+  signInHref: string;
+  /** False inside the top block, which carries the #council-screening anchor itself. */
+  anchor?: boolean;
+}) {
+  // The live view (re-read in the browser with the visitor's own sign-in) wins over the server's copy.
+  const view = useCouncilScreening()?.view ?? given;
   const s = view.screening;
   const held = view.questions.filter((q) => q.outcome === 'held_back').length;
   return (
-    <div id="council-screening" className="scroll-mt-24 rounded-xl border border-slate-700 bg-slate-900/50 px-4 py-3 text-sm text-slate-300">
+    <div id={anchor ? 'council-screening' : undefined} className="scroll-mt-24 rounded-xl border border-slate-700 bg-slate-900/50 px-4 py-3 text-sm text-slate-300">
       <p>
         <strong className="text-white">Council screening.</strong> Each draft question goes to the ballot unless a member of
         the interim council objects to it here, with a reason. Objections are public, next to the question. The window
@@ -22,7 +36,7 @@ export default function CouncilScreeningNote({ view, signInHref }: { view: Scree
             ? `Screening closed. ${held} ${held === 1 ? 'question is' : 'questions are'} held back, with the reasons below; the rest go to the ballot.`
             : 'Screening closed. No objections: every question goes to the ballot as drafted.'
           : view.viewer.member
-            ? `You are signed in as a council member (${view.viewer.name}). Open the draft ballot questions to object to a question.`
+            ? `You are signed in as a council member (${view.viewer.name}). Use \u201cObject to this question\u201d under any question below, with a reason.`
             : view.viewer.signedIn
               ? `${view.viewer.signedInAs ? `Signed in as ${view.viewer.signedInAs}. ` : ''}Only interim council members can object: Daveed Benjamin, Leandra Preston, Michelle Thuo, Phahsa and Renad Baomar.`
               : (
