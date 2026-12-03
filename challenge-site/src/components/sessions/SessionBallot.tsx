@@ -2,7 +2,7 @@ import SessionBallotPanel from '@/components/sessions/SessionBallotPanel';
 import { readSession } from '@/lib/auth-session';
 import { effectiveStatus, type BallotDefinition, type HeldBackQuestion } from '@/lib/ballots/ballot-core';
 import { getBallotOverride, resolveBallot } from '@/lib/ballots/ballot-store.server';
-
+import { pacificAndUtc } from '@/lib/sessions/session-phases';
 import SessionCollapsible from './SessionCollapsible';
 import { LocalTime } from '@/components/time/LocalTime';
 
@@ -82,7 +82,7 @@ export default async function SessionBallot({ ballot, staging, id = 'vote', head
             : status === 'closed'
               ? 'Voting has closed. Results will be published here.'
               : 'Voting has closed. The results are below.'}{' '}
-        {status === 'published' ? null : <>Closes <LocalTime iso={closesAt} />.</>}
+        {status === 'published' ? null : <>Closes <LocalTime iso={closesAt} fallback={pacificAndUtc(closesAt)} />.</>}
         {extended && status !== 'published' ? (
           <> The close moved later because the vote store was unreachable for more than an hour while voting was open.</>
         ) : null}
