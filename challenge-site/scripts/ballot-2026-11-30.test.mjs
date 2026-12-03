@@ -341,3 +341,6 @@ test('quorum: published results through the API say below quorum', async () => {
   assert.deepEqual(body.results.quorum, { required: 19, votingBody: 76, met: false });
   assert.equal(body.results.questions[0].outcome.result, 'below_quorum');
 });
+
+// Countdown and quorum line above the vote (kept in its own file; run with this ballot's tests).
+import './ballot-countdown.test.mjs';
