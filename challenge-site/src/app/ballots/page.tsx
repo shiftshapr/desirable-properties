@@ -2,23 +2,11 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Inline } from '@/components/sessions/DraftText';
 import { SESSION_RECORDS } from '@/data/sessions/records';
-import { resolvedSessions } from '@/data/sessions/registry';
-import snapshot16 from '@/data/sessions/2026-11-16-results.json';
-import snapshot23 from '@/data/sessions/2026-11-23-results.json';
-import { handleBallotGet, outcomeText, quorumText, type BallotResults, type BallotStatus, type HeldBackQuestion } from '@/lib/ballots/ballot-core';
-import { activeBallotDeps } from '@/lib/ballots/ballot-store.server';
-import {
-  historyEntry,
-  historyTotals,
-  optionPercent,
-  outcomeTone,
-  sortHistory,
-  type HistoryEntry,
-  type OutcomeTone,
-} from '@/lib/ballots/ballot-history-core';
+import { outcomeText, quorumText } from '@/lib/ballots/ballot-core';
+import { loadBallotHistory } from '@/lib/ballots/ballot-history.server';
+import { historyTotals, optionPercent, outcomeTone, type HistoryEntry, type OutcomeTone } from '@/lib/ballots/ballot-history-core';
 import type { MetaGovTurn } from '@/lib/meta-governance-2026-11-16-event';
 import { pacificLong } from '@/lib/sessions/session-phases';
-import { primeSessionState } from '@/lib/sessions/session-state-store.server';
 import { SITE_NAME } from '@/lib/site-metadata';
 
 /**
@@ -31,59 +19,6 @@ export const metadata: Metadata = {
   title: `Ballots and results | ${SITE_NAME}`,
   description: 'Every Desirable Properties session ballot to date: vote totals, outcomes, questions held back by the council, and decisions taken in the meeting.',
 };
-
-/** Published results checked into the repo, shown only when the live vote store cannot be read. */
-type Snapshot = { source: { publishedAt?: string }; results: unknown };
-const SNAPSHOTS: Record<string, Snapshot> = {
-  [(snapshot16 as Snapshot & { results: { slug: string } }).results.slug]: snapshot16 as Snapshot,
-  [(snapshot23 as Snapshot & { results: { slug: string } }).results.slug]: snapshot23 as Snapshot,
-};
-
-type BallotJson = {
-  ok: boolean;
-  ballot?: {
-    status: BallotStatus;
-    closesAt: string;
-    publishedAt: string | null;
-    unavailable?: boolean;
-    heldBack?: HeldBackQuestion[];
-  };
-  results?: BallotResults | null;
-};
-
-async function loadHistory(): Promise<HistoryEntry[]> {
-  await primeSessionState();
-  // The ballot route's own handler with no viewer: the public view, counts only once published.
-  const deps = { ...activeBallotDeps(), readSession: async () => null, allowHit: () => true };
-  const sessions = resolvedSessions().filter((s) => s.ballot);
-  const entries = await Promise.all(
-    sessions.map(async (s) => {
-      const def = s.ballot!;
-      const body = (await handleBallotGet(def.slug, deps)
-        .then((r) => r.json())
-        .catch(() => ({ ok: false }))) as BallotJson;
-      const b = body.ok ? body.ballot : undefined;
-      const snap = SNAPSHOTS[def.slug];
-      return historyEntry({
-        slug: def.slug,
-        title: def.title,
-        meetingTitle: s.occurrence.meetingTitle,
-        date: s.occurrence.date,
-        pagePath: def.pagePath,
-        status: b?.status ?? 'closed',
-        opensAt: def.opensAt,
-        closesAt: b?.closesAt ?? def.closesAt,
-        publishedAt: b?.publishedAt ?? null,
-        unavailable: !b || Boolean(b.unavailable),
-        results: body.results ?? null,
-        snapshot: snap ? { results: snap.results as BallotResults, publishedAt: snap.source.publishedAt ?? null } : null,
-        heldBack: b?.heldBack ?? [],
-        decided: SESSION_RECORDS[s.occurrence.slug]?.record.decided ?? [],
-      });
-    }),
-  );
-  return sortHistory(entries);
-}
 
 const TONE: Record<OutcomeTone, { pill: string; bar: string }> = {
   passed: { pill: 'border-emerald-600/80 text-emerald-200', bar: 'bg-emerald-400/70' },
@@ -223,7 +158,7 @@ function BallotSection({ e }: { e: HistoryEntry }) {
 }
 
 export default async function BallotsPage() {
-  const entries = await loadHistory();
+  const entries = await loadBallotHistory();
   const t = historyTotals(entries);
   return (
     <main className="mx-auto max-w-4xl px-4 py-12 text-slate-300 sm:px-6">
@@ -232,7 +167,8 @@ export default async function BallotsPage() {
       <p className="mt-5 max-w-3xl text-lg">
         Every ballot from the weekly sessions, newest first: how many people voted, the count for every option, what passed,
         the questions the council held back, and what the meeting decided in the room. Totals appear once a ballot&apos;s
-        results are published; nobody&apos;s individual choices are ever shown.
+        results are published; nobody&apos;s individual choices are ever shown. The rules these votes set are on{' '}
+        <Link href="/rules" className="text-cyan-300 underline hover:text-cyan-200">the current rules of the series</Link>.
       </p>
       <dl className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
         <Stat label="Ballots" value={t.ballots} />
