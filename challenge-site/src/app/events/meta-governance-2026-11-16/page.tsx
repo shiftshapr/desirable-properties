@@ -47,6 +47,7 @@ import { listeningWorkspaceEnabled } from '@/lib/listening/flag';
 import { isMeetingPadPublic, meetingPadHref } from '@/lib/meeting-pads/types';
 import { isDraftVisible, pacificAndUtc, phaseCallToAction, phaseRows, phaseTone, previewAllowed } from '@/lib/sessions/session-phases';
 import { SITE_NAME } from '@/lib/site-metadata';
+import { LocalTime } from '@/components/time/LocalTime';
 
 /** Rendered per request: the draft for review is gated on the server clock (SESSION.draftVisibleAt). */
 export const dynamic = 'force-dynamic';
@@ -128,7 +129,7 @@ export default async function MetaGovernanceSessionPage({ searchParams }: Props)
       banner={
         preview ? (
           <p className="mb-6 rounded-lg border border-amber-600/60 bg-amber-950/40 px-4 py-2 text-sm text-amber-100">
-            Staging preview: this page as it will look once the review opens ({SESSION.draftVisibleAt ? pacificAndUtc(SESSION.draftVisibleAt) : 'not scheduled'}).
+            Staging preview: this page as it will look once the review opens ({SESSION.draftVisibleAt ? <LocalTime iso={SESSION.draftVisibleAt} /> : 'not scheduled'}).
           </p>
         ) : null
       }

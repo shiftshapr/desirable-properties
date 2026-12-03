@@ -6,6 +6,7 @@ import SessionAnchors from './SessionAnchors';
 import SessionBreadcrumbs from './SessionBreadcrumbs';
 import SessionStickyHeader from './SessionStickyHeader';
 import { PHASE_TONE } from './phase-tone';
+import { LocalText } from '@/components/time/LocalTime';
 
 type Props = {
   meeting: MeetingRef;
@@ -73,7 +74,7 @@ export default function SessionPageShell({
           <span className="uppercase tracking-[0.12em]">{longLabel}</span>
           {phaseLabel ? (
             <span className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold normal-case tracking-normal ${t.pill}`}>
-              {phaseLabel}
+              <LocalText text={phaseLabel} />
             </span>
           ) : null}
         </p>

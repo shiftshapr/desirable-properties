@@ -9,6 +9,7 @@ import {
   type SessionPhase,
 } from '@/lib/sessions/session-phases';
 import { PHASE_TONE } from './phase-tone';
+import { LocalRange, LocalText, LocalTime } from '@/components/time/LocalTime';
 
 type Props = {
   rows: PhaseRow[];
@@ -39,16 +40,21 @@ export default function PhaseTracker({ rows, heldFrom, heldTo, anchors, closesLa
         Where this session is
       </h2>
       <p className="mt-3 text-sm text-slate-300">
-        Held {pacificAndUtc(heldFrom)} to{' '}
-        {end.toLocaleString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/Los_Angeles' })} PT (
-        {end.toLocaleString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'UTC' })} UTC) on Zoom.
+        Held{' '}
+        <LocalRange
+          from={heldFrom}
+          to={heldTo}
+          style="short"
+          fallback={`${pacificAndUtc(heldFrom)} to ${end.toLocaleString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/Los_Angeles' })} PT (${end.toLocaleString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'UTC' })} UTC)`}
+        />{' '}
+        on Zoom.
       </p>
 
       {cta ? (
         <div className={`mt-4 flex flex-col gap-3 rounded-xl border px-4 py-4 sm:flex-row sm:items-center ${tone.panel}`}>
           <p className="flex-1 text-lg font-semibold text-white">
             <span className={`mr-2 text-sm font-semibold uppercase tracking-wider ${tone.text}`}>Now: {phaseNowLabel(current, clock)}.</span>
-            <span className="block sm:inline">{cta.text}</span>
+            <span className="block sm:inline"><LocalText text={cta.text} /></span>
           </p>
           <a
             href={`#${cta.anchor}`}
@@ -90,14 +96,14 @@ export default function PhaseTracker({ rows, heldFrom, heldTo, anchors, closesLa
                   </span>
                   {row.entry ? (
                     <span className="mt-0.5 block text-sm text-slate-300">
-                      {row.entry.by} · {pacificAndUtc(row.entry.at)}
+                      {row.entry.by} · <LocalTime iso={row.entry.at} />
                       {row.entry.note && (isCurrent || row.entry.note.startsWith('Skipped')) ? (
-                        <span className="block">{row.entry.note}</span>
+                        <span className="block"><LocalText text={row.entry.note} /></span>
                       ) : null}
                     </span>
                   ) : row.pending ? (
                     <span className="mt-0.5 block text-sm text-slate-300">
-                      Scheduled: {pacificAndUtc(row.pending.at)} · {row.pending.by}
+                      Scheduled: <LocalTime iso={row.pending.at} /> · {row.pending.by}
                     </span>
                   ) : (
                     <span className="mt-0.5 block text-sm text-slate-400">Not reached yet.</span>

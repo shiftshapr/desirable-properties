@@ -1,9 +1,11 @@
+import BallotCountdown from '@/components/sessions/BallotCountdown';
 import SessionBallotPanel from '@/components/sessions/SessionBallotPanel';
 import { readSession } from '@/lib/auth-session';
 import { effectiveStatus, type BallotDefinition, type HeldBackQuestion } from '@/lib/ballots/ballot-core';
-import { getBallotOverride, resolveBallot } from '@/lib/ballots/ballot-store.server';
+import { ballotVoterCount, getBallotOverride, resolveBallot } from '@/lib/ballots/ballot-store.server';
 import { pacificAndUtc } from '@/lib/sessions/session-phases';
 import SessionCollapsible from './SessionCollapsible';
+import { LocalTime } from '@/components/time/LocalTime';
 
 type Props = {
   ballot: BallotDefinition;
@@ -56,24 +58,37 @@ export default async function SessionBallot({ ballot, staging, id = 'vote', head
   }
   const nothingToVote = Boolean(ballot.screenedBy) && !screeningUnavailable && votable !== null && votable.length === 0;
   const unavailable = (!previewAt && override?.status === 'unavailable') || screeningUnavailable;
+  // Countdown and quorum, at the top of the vote, while it is open (owner, 3 Dec 2026).
+  const showCountdown = status === 'open' && !nothingToVote;
+  const voters = showCountdown && !previewAt ? await ballotVoterCount(ballot.slug) : null;
 
   return (
     <section id={id} aria-labelledby={`${id}-heading`} className="scroll-mt-24">
       <h2 id={`${id}-heading`} className="border-b border-slate-800 pb-2 text-2xl font-bold text-white">
         {heading}
       </h2>
+      {showCountdown ? (
+        <BallotCountdown
+          slug={ballot.slug}
+          closesAt={closesAt}
+          closesLabel={`Closes ${pacificAndUtc(closesAt)}`}
+          quorum={ballot.quorum}
+          initialVoters={voters}
+          frozenAt={previewAt ? now.toISOString() : null}
+        />
+      ) : null}
       {staging ? (
         <p className="mt-4 rounded-lg border border-amber-600/60 bg-amber-950/40 px-4 py-2 text-sm text-amber-100">
           Staging review copy. Votes cast on staging are tests and are never counted. Production is unchanged until
           this ballot is released there.
-          {previewAt ? <> Shown as of {pacificAndUtc(now.toISOString())} (preview, read-only).</> : null}
+          {previewAt ? <> Shown as of <LocalTime iso={now.toISOString()} /> (preview, read-only).</> : null}
         </p>
       ) : null}
       <p className="mt-4 text-base text-slate-300">
         {status === 'not_open'
           ? ballot.screenedBy
-            ? `Opens ${pacificAndUtc(ballot.opensAt)}, when council screening closes, with the questions the council did not hold back.`
-            : `Opens ${pacificAndUtc(ballot.opensAt)}.`
+            ? <>Opens <LocalTime iso={ballot.opensAt} />, when council screening closes, with the questions the council did not hold back.</>
+            : <>Opens <LocalTime iso={ballot.opensAt} />.</>
           : status === 'open'
             ? nothingToVote
               ? 'The interim council held back every question, so there is nothing to vote on this week.'
@@ -81,7 +96,7 @@ export default async function SessionBallot({ ballot, staging, id = 'vote', head
             : status === 'closed'
               ? 'Voting has closed. Results will be published here.'
               : 'Voting has closed. The results are below.'}{' '}
-        {status === 'published' ? null : <>Closes {pacificAndUtc(closesAt)}.</>}
+        {status === 'published' ? null : <>Closes <LocalTime iso={closesAt} fallback={pacificAndUtc(closesAt)} />.</>}
         {extended && status !== 'published' ? (
           <> The close moved later because the vote store was unreachable for more than an hour while voting was open.</>
         ) : null}

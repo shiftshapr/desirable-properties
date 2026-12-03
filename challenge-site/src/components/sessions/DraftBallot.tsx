@@ -9,6 +9,7 @@ import OptionProvenanceLine from "./OptionProvenanceLine";
 import ScreeningQuestionPanel from "./ScreeningQuestionPanel";
 import SessionCollapsible from "./SessionCollapsible";
 import SessionLabel from "./SessionLabel";
+import { LocalText } from '@/components/time/LocalTime';
 
 /** Draft ballot questions as sent for review; the corrected ballot is in SessionBallot. */
 export default function DraftBallot({
@@ -36,7 +37,7 @@ export default function DraftBallot({
       badge={<SessionLabel kind="Claude synthesis" />}
     >
       <p className="rounded-lg border border-amber-700/50 bg-amber-950/30 px-3 py-2 text-sm font-semibold uppercase tracking-wide text-amber-200">
-        {header || ballot.header}
+        <LocalText text={header || ballot.header} />
       </p>
       <ol className="mt-4 space-y-4">
         {ballot.questions.map((q) => {

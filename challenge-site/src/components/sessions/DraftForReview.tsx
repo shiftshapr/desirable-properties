@@ -10,6 +10,7 @@ import InterimProposal from './InterimProposal';
 import ProcessTextDraft from './ProcessTextDraft';
 import ReviewActions, { type ReviewChannels } from './ReviewActions';
 import SessionCollapsible from './SessionCollapsible';
+import { LocalText } from '@/components/time/LocalTime';
 
 /** Meeting-specific headings, from sessionSectionLabels(meeting). */
 export type DraftLabels = { draft: string; origins: string; draftBallot: string; processText: string };
@@ -70,7 +71,7 @@ export default function DraftForReview(
           ) : (
             <p>
               {props.reviewClosed ? 'Review closed ' : 'Review open until '}
-              <strong className="text-white">{props.closesLabel}</strong>. Closing does not mean approval.
+              <strong className="text-white"><LocalText text={props.closesLabel} /></strong>. Closing does not mean approval.
             </p>
           )}
           {props.pendingApproval && props.draft.hostNotes?.length ? (

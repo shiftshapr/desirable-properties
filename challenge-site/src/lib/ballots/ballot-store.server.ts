@@ -172,6 +172,12 @@ export const ballotDeps: BallotDeps = {
     const pool = getDpPool();
     return pool ? ballotVoteRows(pool, slug) : [];
   },
+  voterCount: async (slug) => {
+    const pool = getDpPool();
+    if (!pool || !(await tableExists(pool, 'dp_ballot_vote'))) return 0;
+    const r = await pool.query('SELECT count(DISTINCT user_id)::int AS n FROM dp_ballot_vote WHERE ballot_slug = $1', [slug]);
+    return Number(r.rows[0]?.n ?? 0);
+  },
   allowHit: (key, max, windowMs) => allowHit(key, max, windowMs),
 };
 
@@ -184,6 +190,8 @@ type GhBallot = {
   published_at: string | null;
   definition_sha256: string;
   results: BallotResults | null;
+  /** Accounts that have voted so far (Gov Hub: a count of people while voting runs; never a tally). */
+  voters?: number;
 };
 
 const registered = new Map<string, number>();
@@ -284,7 +292,17 @@ const govhubBallotDeps: BallotDeps = {
   saveVotes: govhubSaveVotes,
   resultRows: async () => [],
   results: govhubResults,
+  voterCount: async (slug) => {
+    const b = await ghBallot(slug);
+    return b && b !== 'unavailable' && typeof b.voters === 'number' ? b.voters : null;
+  },
 };
+
+/** Turnout so far for the countdown above the vote (activeBallotDeps; null when the store can't be read). */
+export async function ballotVoterCount(slug: string): Promise<number | null> {
+  const deps = activeBallotDeps();
+  return deps.voterCount ? deps.voterCount(slug).catch(() => null) : null;
+}
 
 /** The deps the ballot route uses: Gov Hub when PAD_VOTES_BACKEND=govhub, else the DP site's Postgres. */
 /** Call primeSessionState() first: getDefinition reads the loaded session state (ballots opened from the admin). */
