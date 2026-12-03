@@ -70,14 +70,27 @@ function Growth({ f, alt }: { f: Extract<ConceptFigure, { form: 'growth' }>; alt
   );
 }
 
+/** Greedy word wrap for SVG labels: lines of at most `max` characters (a longer single word keeps its own line). */
+function wrapWords(text: string, max: number): string[] {
+  const lines: string[] = [];
+  for (const word of text.split(/\s+/)) {
+    const last = lines[lines.length - 1];
+    if (last && `${last} ${word}`.length <= max) lines[lines.length - 1] = `${last} ${word}`;
+    else lines.push(word);
+  }
+  return lines;
+}
+
 /** Concentric rings, innermost first: the centre is filled leaf, each ring outward paler. */
 function Rings({ f, alt }: { f: Extract<ConceptFigure, { form: 'rings' }>; alt: string }) {
   const n = f.rings.length;
   const outer = 190;
-  const inner = 46;
+  const centre = wrapWords(f.rings[0].label, 13);
+  // The centre disc grows to hold its label (up to two or three short lines).
+  const inner = Math.max(46, Math.min(78, Math.max(Math.max(...centre.map((l) => l.length)) * 4.5 + 14, 22 + centre.length * 14)));
   const radius = (i: number) => (n === 1 ? outer : inner + ((outer - inner) * i) / (n - 1));
   return (
-    <svg viewBox="0 0 400 400" role="img" aria-label={alt} className={s.svg}>
+    <svg viewBox="0 0 400 400" role="img" aria-label={alt} className={`${s.svg} ${s.svgRings}`}>
       {[...f.rings.keys()].reverse().map((i) => (
         <circle
           key={`c${i}`}
@@ -93,13 +106,23 @@ function Rings({ f, alt }: { f: Extract<ConceptFigure, { form: 'rings' }>; alt: 
       ))}
       {f.rings.map((ring, i) => {
         const band = i === 0 ? 0 : (radius(i) + radius(i - 1)) / 2;
-        const top = i === 0 ? 206 : 200 - band + 5;
+        const top = 200 - band + 5;
         const bottom = i === 0 ? 0 : 200 + band + 4;
         return (
           <g key={`t${i}`} textAnchor="middle" style={SVG_TEXT}>
-            <text x={200} y={top} fontSize={i === 0 ? 16 : 14} fill={i === 0 ? '#1f2a1c' : 'var(--cv-ink)'}>
-              {ring.label}
-            </text>
+            {i === 0 ? (
+              <text x={200} y={206 - ((centre.length - 1) * 17) / 2} fontSize={15} fill="#1f2a1c">
+                {centre.map((line, k) => (
+                  <tspan key={line} x={200} dy={k === 0 ? 0 : 17}>
+                    {line}
+                  </tspan>
+                ))}
+              </text>
+            ) : (
+              <text x={200} y={top} fontSize={14} fill="var(--cv-ink)">
+                {ring.label}
+              </text>
+            )}
             {ring.note && i > 0 ? (
               <text x={200} y={bottom} fontSize={11.5} fontWeight={500} fill="var(--cv-muted)">
                 {ring.note}

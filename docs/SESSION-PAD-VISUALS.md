@@ -31,7 +31,7 @@ six visuals; never more than one per summary item.
 | `figure.form` | Use for | Food-1 original |
 |---|---|---|
 | `growth` | something that multiplies; optional `contrast` that does not | 1 fava bean → ~100 → ~10,000, next to one USB drive |
-| `rings` | concentric circles, innermost first (2–5 rings, each with an optional `note`) | "Find your ring, then let it ripple" |
+| `rings` | concentric circles, innermost first (2–5 rings, each with an optional short `note`; keep labels and notes under about 30 characters so they stay inside their ring) | "Find your ring, then let it ripple" |
 | `ladder` | rungs from hardest (top) to easiest (bottom), `bars` 1–3, one rung `start: true` | The grower's ladder |
 | `flow` | 2–9 steps joined by arrows; first and last highlighted | The gateway tomato |
 | `timeline` | 2–6 dated steps; `state` done / now / next / later | The series timeline |
