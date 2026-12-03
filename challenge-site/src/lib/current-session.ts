@@ -1,15 +1,19 @@
 import { DP_ROUNDUP_EVENTS, roundupDateLabel, type RoundupEvent } from '@/lib/dp-roundups';
 import { REVIEW_WINDOW_HOURS } from '@/lib/sessions/session-rules';
-import { sessionBallots } from '@/data/sessions/registry';
+import { SESSION_ENTRIES, sessionBallots } from '@/data/sessions/registry';
 
 /**
- * The current community session:
- * 1. a session that has started and whose ballot is open (from its opensAt, when set, until its closesAt) stays
- *    current, so the menu and front page keep sending people to vote; the latest such session wins. A ballot that
- *    has not opened yet (one waiting on council screening) does not hold the menu back from the next session;
- * 2. otherwise the earliest session that has not ended, or ended less than SESSION_GRACE_MS ago (48 hours: the
- *    correction window decided in the 16 Nov ballot), so on a session's own day the menu still points at that session's page;
+ * The current community session is the session whose weekly cycle (meeting, review, council screening, voting) is
+ * still running. It only hands over to the next session once that cycle is over:
+ * 1. the latest session that has started and whose cycle has not ended. A cycle ends when the session's ballot closes
+ *    (its closesAt). While the ballot is registered but has no times yet (the review has not been opened), the
+ *    session stays current until the next session starts. A session with no ballot at all ends its cycle
+ *    SESSION_GRACE_MS (48 hours: the correction window decided in the 16 Nov ballot) after its meeting ends;
+ * 2. otherwise the earliest session that has not started yet (the next meeting);
  * 3. otherwise the most recent one.
+ * Until 3 Dec 2026 a ballot that had not opened yet (one waiting on council screening) did not hold the session, so
+ * from 48 hours after the meeting until the screening closed the menu pointed at the next week's session (25-27 Nov
+ * and 2-3 Dec). Do not bring that back: screening is part of the session's cycle.
  * Ballots come from sessionBallots(), matched to a session by pagePath === pageHref. An early stop recorded in the
  * dp_ballot table is not consulted here; the switch happens at the definition's closesAt.
  *
@@ -59,33 +63,56 @@ export function pacificStartLabel(iso: string): string {
 
 type BallotWindow = { pagePath: string; opensAt?: string; closesAt: string };
 
-/** The latest started session whose ballot has not closed yet, if any. */
+/** Session pages that have a ballot registered (in SESSION_ENTRIES), with or without times yet. */
+function registeredBallotPaths(): string[] {
+  return SESSION_ENTRIES.flatMap((e) => (e.ballot?.pagePath ? [e.ballot.pagePath] : []));
+}
+
+/** How long a session stays current after it ends when it has no ballot: the correction window (REVIEW_WINDOW_HOURS). */
+export const SESSION_GRACE_MS = REVIEW_WINDOW_HOURS * 60 * 60 * 1000;
+
+/**
+ * When a session's cycle ends (ms): its ballot's close when known; the next session's start while a registered ballot
+ * has no times yet; otherwise its meeting end plus SESSION_GRACE_MS.
+ */
+export function sessionCycleEndsAt(
+  event: RoundupEvent,
+  sessions: readonly RoundupEvent[],
+  ballots: readonly BallotWindow[],
+  pendingBallotPaths: readonly string[],
+): number {
+  const ballot = event.pageHref ? ballots.find((b) => b.pagePath === event.pageHref) : undefined;
+  if (ballot) return Date.parse(ballot.closesAt);
+  const graceEnd = Date.parse(event.endsAt) + SESSION_GRACE_MS;
+  if (event.pageHref && pendingBallotPaths.includes(event.pageHref)) {
+    const start = Date.parse(event.startsAt);
+    const next = sessions.find((s) => Date.parse(s.startsAt) > start);
+    return Math.max(graceEnd, next ? Date.parse(next.startsAt) : Number.POSITIVE_INFINITY);
+  }
+  return graceEnd;
+}
+
+/** The latest started session whose cycle (review, screening, voting) has not ended yet, if any. */
 export function sessionWithOpenBallot(
   sessions: readonly RoundupEvent[],
   now: Date,
   ballots: readonly BallotWindow[] = Object.values(sessionBallots()),
+  pendingBallotPaths: readonly string[] = registeredBallotPaths(),
 ): RoundupEvent | undefined {
   const t = now.getTime();
   return [...sessions].reverse().find((event) =>
-    event.pageHref
-    && Date.parse(event.startsAt) <= t
-    && ballots.some(
-      (b) => b.pagePath === event.pageHref && (!b.opensAt || Date.parse(b.opensAt) <= t) && t < Date.parse(b.closesAt),
-    ));
+    Date.parse(event.startsAt) <= t && t < sessionCycleEndsAt(event, sessions, ballots, pendingBallotPaths));
 }
-
-/** How long a session stays current after it ends: the correction window (REVIEW_WINDOW_HOURS). */
-export const SESSION_GRACE_MS = REVIEW_WINDOW_HOURS * 60 * 60 * 1000;
 
 export function currentSession(
   now = new Date(),
-  options: { sessions?: readonly RoundupEvent[]; ballots?: readonly BallotWindow[] } = {},
+  options: { sessions?: readonly RoundupEvent[]; ballots?: readonly BallotWindow[]; pendingBallotPaths?: readonly string[] } = {},
 ): CurrentSession {
   const sessions = options.sessions ?? communitySessions();
   if (!sessions.length) throw new Error('current-session: no community session in DP_ROUNDUP_EVENTS');
-  const voting = sessionWithOpenBallot(sessions, now, options.ballots);
-  const next = sessions.find((event) => Date.parse(event.endsAt) + SESSION_GRACE_MS > now.getTime());
-  const event = voting ?? next ?? sessions[sessions.length - 1];
+  const active = sessionWithOpenBallot(sessions, now, options.ballots, options.pendingBallotPaths);
+  const next = sessions.find((event) => Date.parse(event.startsAt) > now.getTime());
+  const event = active ?? next ?? sessions[sessions.length - 1];
   const href = event.pageHref ?? event.href;
   return {
     title: event.title,

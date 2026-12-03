@@ -36,19 +36,59 @@ test('16 Nov stays current while its ballot is open, then 23 Nov takes over', ()
   assert.equal(after.chatHref, `${NOV23}#session-chat`);
   assert.equal(after.title, 'DP Listening Experiment 1/4: Creating a Living Book Together');
   assert.equal(after.upcoming, true);
-  // A session stays current for 48 hours after it ends (the correction window voted on 16 Nov), then the next one takes over.
   const sameDay = currentSession(new Date('2026-11-23T22:00:00Z'));
   assert.equal(sameDay.href, NOV23);
   assert.equal(sameDay.upcoming, false);
-  assert.equal(currentSession(new Date('2026-11-25T19:29:59Z')).href, NOV23);
-  assert.equal(currentSession(new Date('2026-11-25T19:30:00Z')).href, '/events/listening-2026-11-30');
   const end = currentSession(new Date('2027-01-01T00:00:00Z'));
   assert.equal(end.href, '/roundups/2026-12-14');
   assert.equal(end.upcoming, false);
 });
 
 test('with no ballots, the next unended session is current', () => {
-  assert.equal(currentSession(new Date('2026-11-19T21:00:00Z'), { ballots: [] }).href, NOV23);
+  assert.equal(currentSession(new Date('2026-11-19T21:00:00Z'), { ballots: [], pendingBallotPaths: [] }).href, NOV23);
+});
+
+// Every phase boundary of a session week: meeting, review (48 h), council screening, voting (72 h). The session stays
+// current through all of them and hands over only when its voting closes. Regression: on 25-27 Nov and 2-3 Dec the
+// menu pointed at the next week's session while council screening was still running.
+const NOV30 = '/events/listening-2026-11-30';
+for (const [label, iso, href] of [
+  ['23 Nov: meeting starts', '2026-11-23T18:00:00Z', NOV23],
+  ['23 Nov: meeting ends', '2026-11-23T19:30:00Z', NOV23],
+  ['23 Nov: review open', '2026-11-25T00:00:00Z', NOV23],
+  ['23 Nov: 48 h after the meeting, still in review', '2026-11-25T19:30:00Z', NOV23],
+  ['23 Nov: review closes, screening starts', '2026-11-26T04:00:00Z', NOV23],
+  ['23 Nov: during council screening', '2026-11-26T20:00:00Z', NOV23],
+  ['23 Nov: voting opens', '2026-11-27T04:00:00Z', NOV23],
+  ['23 Nov: last second of voting', '2026-11-30T03:59:59Z', NOV23],
+  ['23 Nov: voting closed, 30 Nov is next', '2026-11-30T04:00:00Z', NOV30],
+  ['30 Nov: meeting', '2026-11-30T18:30:00Z', NOV30],
+  ['30 Nov: review open', '2026-12-01T20:00:00Z', NOV30],
+  ['30 Nov: 48 h after the meeting (the bug)', '2026-12-02T19:30:00Z', NOV30],
+  ['30 Nov: council screening, 3 Dec 3:36 PM PT (the report)', '2026-12-03T23:36:51Z', NOV30],
+  ['30 Nov: last second of screening', '2026-12-04T04:39:59Z', NOV30],
+  ['30 Nov: voting opens', '2026-12-04T04:40:00Z', NOV30],
+  ['30 Nov: last second of voting', '2026-12-07T04:39:59Z', NOV30],
+  ['30 Nov: voting closed, 7 Dec is next', '2026-12-07T04:40:00Z', '/roundups/2026-12-07'],
+]) {
+  test(`current session at phase boundary: ${label}`, () => {
+    assert.equal(currentSession(new Date(iso)).href, href);
+  });
+}
+
+test('a registered ballot with no times yet holds its session until the next session starts', () => {
+  const sessions = DP_ROUNDUP_EVENTS.filter((e) => e.kind === 'gathering');
+  const at = (iso) => currentSession(new Date(iso), { ballots: [], pendingBallotPaths: [NOV23] }).href;
+  assert.equal(at('2026-11-27T00:00:00Z'), NOV23);
+  assert.equal(at('2026-11-30T17:59:59Z'), NOV23);
+  assert.equal(at('2026-11-30T18:00:00Z'), NOV30);
+  assert.ok(sessions.length >= 4);
+});
+
+test('a session with no ballot stays current for 48 hours after its meeting', () => {
+  const at = (iso) => currentSession(new Date(iso), { ballots: [], pendingBallotPaths: [] }).href;
+  assert.equal(at('2026-11-25T19:29:59Z'), NOV23);
+  assert.equal(at('2026-11-25T19:30:00Z'), NOV30);
 });
 
 test('a ballot only holds a session that has started; the latest such session wins', () => {
