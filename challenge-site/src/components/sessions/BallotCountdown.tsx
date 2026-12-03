@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { quorumProgress, timeLeft, type BallotDefinition } from '@/lib/ballots/ballot-core';
+import { LocalTime } from '@/components/time/LocalTime';
 
 type Props = {
   slug: string;
@@ -81,7 +82,7 @@ export default function BallotCountdown({ slug, closesAt, closesLabel, quorum, i
             {left === undefined ? '…' : left === null ? 'Closed' : left.text}
           </span>
           <br />
-          <span className="text-sm text-slate-400">{closesLabel}</span>
+          <span className="text-sm text-slate-400"><LocalTime iso={close} fallback={close === closesAt ? closesLabel : undefined} /></span>
         </p>
         {q ? (
           <div className="min-w-[14rem] flex-1 sm:max-w-sm">
