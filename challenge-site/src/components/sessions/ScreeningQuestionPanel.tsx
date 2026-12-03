@@ -10,8 +10,9 @@ import {
   type ScreeningStatus,
   type ScreeningView,
 } from '@/lib/screening/screening-core';
-import { pacificAndUtc } from '@/lib/sessions/session-phases';
+
 import { useCouncilScreening } from './CouncilScreeningContext';
+import { LocalTime } from '@/components/time/LocalTime';
 
 type Props = {
   slug: string;
@@ -88,7 +89,7 @@ export default function ScreeningQuestionPanel({ slug, initial, status: givenSta
                 <strong className="text-white">{o.name}</strong> objected: {o.reason}
               </p>
               <p className="mt-0.5 text-xs text-slate-400">
-                {pacificAndUtc(o.createdAt)}
+                <LocalTime iso={o.createdAt} />
                 {o.mine && canAct ? (
                   <button
                     type="button"
@@ -108,8 +109,8 @@ export default function ScreeningQuestionPanel({ slug, initial, status: givenSta
         <ul className="mt-2 space-y-1 text-xs text-slate-400">
           {q.withdrawn.map((o) => (
             <li key={o.id}>
-              Withdrawn: {o.name} objected on {pacificAndUtc(o.createdAt)} (&ldquo;{o.reason}&rdquo;) and withdrew it on{' '}
-              {o.withdrawnAt ? pacificAndUtc(o.withdrawnAt) : ''}.
+              Withdrawn: {o.name} objected on <LocalTime iso={o.createdAt} /> (&ldquo;{o.reason}&rdquo;) and withdrew it on{' '}
+              {o.withdrawnAt ? <LocalTime iso={o.withdrawnAt} /> : ''}.
             </li>
           ))}
         </ul>

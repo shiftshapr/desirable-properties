@@ -53,6 +53,7 @@ import {
   type SessionOccurrence,
 } from '@/lib/sessions/session-phases';
 import { SITE_NAME } from '@/lib/site-metadata';
+import { LocalRange, LocalTime } from '@/components/time/LocalTime';
 
 /**
  * One page for every listening session: /events/<slug>. What it shows comes from the session's record
@@ -249,7 +250,8 @@ export default async function SessionPage({ params, searchParams }: Props) {
       dateHref={`/roundups/${SESSION.date}`}
       whenLine={
         <>
-          Meeting held {record.dateLabel}, {record.timeLabel} · Zoom
+          Meeting held{' '}
+          <LocalRange from={SESSION.heldFrom} to={SESSION.heldTo} fallback={`${record.dateLabel}, ${record.timeLabel}`} /> · Zoom
           {record.lumaUrl ? (
             <>
               {' · '}
@@ -279,7 +281,7 @@ export default async function SessionPage({ params, searchParams }: Props) {
           </p>
         ) : asOf ? (
           <p className="mb-6 rounded-lg border border-amber-600/60 bg-amber-950/40 px-4 py-2 text-sm text-amber-100">
-            Staging preview: this page as of {pacificAndUtc(asOf.toISOString())}. Read-only; no vote can be cast from this view.
+            Staging preview: this page as of <LocalTime iso={asOf.toISOString()} />. Read-only; no vote can be cast from this view.
           </p>
         ) : null
       }

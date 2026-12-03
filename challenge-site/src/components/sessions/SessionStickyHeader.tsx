@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import type { PhaseTone } from '@/lib/sessions/session-phases';
 import { PHASE_TONE } from './phase-tone';
+import { LocalText } from '@/components/time/LocalTime';
 
 type Props = {
   /** id of the full page header; the compact bar shows once it has scrolled out of view. */
@@ -58,7 +59,7 @@ export default function SessionStickyHeader({ watchId, dateLabel, meetingTitle, 
         </a>
         {phaseLabel ? (
           <span className={`hidden shrink-0 rounded-full border px-2.5 py-0.5 text-xs font-semibold sm:inline-block ${t.pill}`}>
-            {phaseLabel}
+            <LocalText text={phaseLabel} />
           </span>
         ) : null}
         {cta ? (
@@ -67,7 +68,7 @@ export default function SessionStickyHeader({ watchId, dateLabel, meetingTitle, 
           </a>
         ) : phaseLabel ? (
           <span className={`shrink-0 rounded-full border px-2.5 py-0.5 text-xs font-semibold sm:hidden ${t.pill}`}>
-            {phaseLabel}
+            <LocalText text={phaseLabel} />
           </span>
         ) : null}
       </div>

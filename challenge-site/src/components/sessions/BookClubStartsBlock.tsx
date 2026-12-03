@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { bookClubHref } from '@/data/book-club';
+import { LocalTime } from '@/components/time/LocalTime';
 
 const linkClass = 'text-cyan-300 hover:text-cyan-200';
 
@@ -25,8 +26,7 @@ export default function BookClubStartsBlock({ on, className = 'mt-8' }: { on: 'd
         whether or not you contributed to the book.
       </p>
       <p className="mt-2 text-sm text-slate-300">
-        Salwa El Mais moved it and Leandra Preston seconded. Next meeting: Monday 7 December, 10:00 a.m. Pacific
-        (6:00 p.m. UTC), reading the proposed Rights chapter.
+        Salwa El Mais moved it and Leandra Preston seconded. Next meeting: <LocalTime iso="2026-12-07T18:00:00Z" style="long" fallback="Monday 7 December, 10:00 a.m. Pacific (6:00 p.m. UTC)" />, reading the proposed Rights chapter.
       </p>
       <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
         <a href={RIGHTS_CHAPTER_DRAFT_URL} target="_blank" rel="noopener noreferrer" className="inline-flex rounded-lg bg-cyan-300 px-5 py-2.5 font-semibold text-slate-950 no-underline hover:bg-cyan-200">
@@ -56,7 +56,7 @@ function BookClubNextBlock({ className }: { className: string }) {
         you contributed to the book.
       </p>
       <p className="mt-2 text-sm text-slate-300">
-        Next meeting: Monday 7 December, 10:00 a.m. Pacific (6:00 p.m. UTC). We decided to read the proposed Rights
+        Next meeting: <LocalTime iso="2026-12-07T18:00:00Z" style="long" fallback="Monday 7 December, 10:00 a.m. Pacific (6:00 p.m. UTC)" />. We decided to read the proposed Rights
         chapter. Read it before the session if you can, and bring a question or insight.
       </p>
       <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
