@@ -207,6 +207,38 @@ export function quorumText(results: BallotResults): string | null {
     : `Below quorum: ${results.voters} voted, ${q.required} needed (${share}% of the voting body of ${q.votingBody}). Every question carries on to the next week.`;
 }
 
+/**
+ * The countdown and quorum line shown above the vote while it is open. Pure, so the page and tests share it.
+ * `voters` null: the count could not be read (the line says so rather than showing 0).
+ */
+export type QuorumProgress = { required: number; votingBody: number; voters: number | null; needed: number | null; met: boolean | null };
+
+export function quorumProgress(quorum: BallotDefinition['quorum'], voters: number | null): QuorumProgress | null {
+  if (!quorum) return null;
+  if (voters == null) return { required: quorum.votes, votingBody: quorum.votingBody, voters: null, needed: null, met: null };
+  const needed = Math.max(0, quorum.votes - voters);
+  return { required: quorum.votes, votingBody: quorum.votingBody, voters, needed, met: needed === 0 };
+}
+
+/** "2 days 4 hours 3 min" (seconds under an hour), or null once the time has passed. */
+export function timeLeft(closesAt: string, now: Date): { text: string; ms: number } | null {
+  const ms = new Date(closesAt).getTime() - now.getTime();
+  if (!(ms > 0)) return null;
+  const s = Math.floor(ms / 1000);
+  const d = Math.floor(s / 86400);
+  const h = Math.floor((s % 86400) / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const sec = s % 60;
+  const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  const parts =
+    d > 0
+      ? [plural(d, 'day'), plural(h, 'hour'), `${m} min`]
+      : h > 0
+        ? [plural(h, 'hour'), `${m} min`, `${sec} sec`]
+        : [`${m} min`, `${sec} sec`];
+  return { text: parts.join(' '), ms };
+}
+
 /** Count of the votes: plurality, then the ballot's approval rule. Abstain is counted but does not decide. */
 export function tallyBallot(def: BallotDefinition, rows: readonly VoteRow[]): BallotResults {
   const voters = new Set<string>();
@@ -303,6 +335,11 @@ export type BallotDeps = {
   /** Re-checks the window and any early stop inside the write transaction, on the database clock. */
   saveVotes: (def: BallotDefinition, userId: string, votes: Record<string, string>) => Promise<SaveResult>;
   resultRows: (slug: string) => Promise<VoteRow[]>;
+  /**
+   * How many accounts have voted so far (a turnout count, never a choice), for the countdown and quorum line while
+   * voting runs. null: unknown (store unreachable). Absent: not shown.
+   */
+  voterCount?: (slug: string) => Promise<number | null>;
   /** Published totals counted by the store itself (Gov Hub); when set, resultRows is not used. */
   results?: (def: BallotDefinition) => Promise<BallotResults | null>;
   /**
@@ -345,6 +382,9 @@ export async function handleBallotGet(slug: string, deps: BallotDeps): Promise<R
         : tallyBallot(ready.votable, await deps.resultRows(slug))
       : null;
   const results = counted ? withDraftNumbers(def, applyApproval(def, counted)) : null;
+  // Turnout while voting runs (and until published): a count of accounts, never how anyone voted.
+  const voters =
+    (status === 'open' || status === 'closed') && deps.voterCount ? await deps.voterCount(slug).catch(() => null) : undefined;
   return json({
     ok: true,
     ballot: {
@@ -352,6 +392,8 @@ export async function handleBallotGet(slug: string, deps: BallotDeps): Promise<R
       opensAt: def.opensAt,
       closesAt: override?.closesAt || def.closesAt,
       publishedAt: override?.publishedAt ?? null,
+      ...(voters !== undefined ? { voters } : {}),
+      ...(def.quorum ? { quorum: def.quorum } : {}),
       ...(override?.status === 'unavailable' || resolved === 'unavailable' ? { unavailable: true } : {}),
       ...(def.screenedBy
         ? { questions: ready ? ready.votable.questions.map((q) => q.key) : [], heldBack: ready ? ready.heldBack : [] }

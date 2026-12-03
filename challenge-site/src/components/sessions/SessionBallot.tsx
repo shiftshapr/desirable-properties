@@ -1,7 +1,8 @@
+import BallotCountdown from '@/components/sessions/BallotCountdown';
 import SessionBallotPanel from '@/components/sessions/SessionBallotPanel';
 import { readSession } from '@/lib/auth-session';
 import { effectiveStatus, type BallotDefinition, type HeldBackQuestion } from '@/lib/ballots/ballot-core';
-import { getBallotOverride, resolveBallot } from '@/lib/ballots/ballot-store.server';
+import { ballotVoterCount, getBallotOverride, resolveBallot } from '@/lib/ballots/ballot-store.server';
 import { pacificAndUtc } from '@/lib/sessions/session-phases';
 import SessionCollapsible from './SessionCollapsible';
 
@@ -56,12 +57,25 @@ export default async function SessionBallot({ ballot, staging, id = 'vote', head
   }
   const nothingToVote = Boolean(ballot.screenedBy) && !screeningUnavailable && votable !== null && votable.length === 0;
   const unavailable = (!previewAt && override?.status === 'unavailable') || screeningUnavailable;
+  // Countdown and quorum, at the top of the vote, while it is open (owner, 3 Dec 2026).
+  const showCountdown = status === 'open' && !nothingToVote;
+  const voters = showCountdown && !previewAt ? await ballotVoterCount(ballot.slug) : null;
 
   return (
     <section id={id} aria-labelledby={`${id}-heading`} className="scroll-mt-24">
       <h2 id={`${id}-heading`} className="border-b border-slate-800 pb-2 text-2xl font-bold text-white">
         {heading}
       </h2>
+      {showCountdown ? (
+        <BallotCountdown
+          slug={ballot.slug}
+          closesAt={closesAt}
+          closesLabel={`Closes ${pacificAndUtc(closesAt)}`}
+          quorum={ballot.quorum}
+          initialVoters={voters}
+          frozenAt={previewAt ? now.toISOString() : null}
+        />
+      ) : null}
       {staging ? (
         <p className="mt-4 rounded-lg border border-amber-600/60 bg-amber-950/40 px-4 py-2 text-sm text-amber-100">
           Staging review copy. Votes cast on staging are tests and are never counted. Production is unchanged until

@@ -12,6 +12,7 @@ import HowThisWorks from '@/components/sessions/HowThisWorks';
 import PhaseTracker from '@/components/sessions/PhaseTracker';
 import ProposeForNextSession from '@/components/sessions/ProposeForNextSession';
 import SessionBallot from '@/components/sessions/SessionBallot';
+import BallotCountdown from '@/components/sessions/BallotCountdown';
 import SessionAskDeepi from '@/components/sessions/SessionAskDeepi';
 import SessionChat from '@/components/sessions/SessionChat';
 import SessionCollapsible from '@/components/sessions/SessionCollapsible';
@@ -29,7 +30,7 @@ import { resolvedSession } from '@/data/sessions/registry';
 import { primeSessionState } from '@/lib/sessions/session-state-store.server';
 import { DP_ROUNDUP_EVENTS } from '@/lib/dp-roundups';
 import { effectiveStatus } from '@/lib/ballots/ballot-core';
-import { getBallotOverride } from '@/lib/ballots/ballot-store.server';
+import { ballotVoterCount, getBallotOverride } from '@/lib/ballots/ballot-store.server';
 import type { MetaGovSection, MetaGovTurn } from '@/lib/meta-governance-2026-11-16-event';
 import { readScreeningView } from '@/lib/screening/screening-store.server';
 import { REVIEW_WINDOW_HOURS, VOTING_PERIOD_HOURS } from '@/lib/sessions/session-rules';
@@ -217,6 +218,7 @@ export default async function SessionPage({ params, searchParams }: Props) {
   const ballotStatus = BALLOT ? effectiveStatus(BALLOT, ballotOverride, now) : 'not_open';
   const showBallot = Boolean(BALLOT) && (staging || ballotStatus !== 'not_open');
   const votingNow = showBallot && current === 'Voting open' && ballotStatus === 'open';
+  const topVoters = votingNow && BALLOT && !asOf ? await ballotVoterCount(BALLOT.slug) : null;
   const reviewClosed = closes ? now >= new Date(closes.at) : false;
   const draft = s.draft;
   const ballotBanner = preview
@@ -269,6 +271,18 @@ export default async function SessionPage({ params, searchParams }: Props) {
           <p className="mb-6 rounded-lg border border-amber-600/60 bg-amber-950/40 px-4 py-2 text-sm text-amber-100">
             Staging preview: this page as of {pacificAndUtc(asOf.toISOString())}. Read-only; no vote can be cast from this view.
           </p>
+        ) : votingNow && BALLOT && votingClosesAt ? (
+          // While voting is open: countdown and quorum at the top of the page, linking to the vote (owner, 3 Dec 2026).
+          <div className="mb-6">
+            <BallotCountdown
+              slug={BALLOT.slug}
+              closesAt={votingClosesAt}
+              closesLabel={`Closes ${pacificAndUtc(votingClosesAt)}`}
+              quorum={BALLOT.quorum}
+              initialVoters={topVoters}
+              voteHref="#vote"
+            />
+          </div>
         ) : null
       }
       headerExtra={

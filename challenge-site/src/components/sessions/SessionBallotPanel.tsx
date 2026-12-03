@@ -97,6 +97,7 @@ export default function SessionBallotPanel({ ballot, status, signedIn, signInHre
         setData((d) => (d ? { ...d, viewer: { signedIn: true, votes: json.votes || {} } } : d));
         setChoices(json.votes || {});
         setMessage({ kind: 'ok', text: 'Your votes are saved. You can change them until the ballot closes.' });
+        window.dispatchEvent(new Event('dp-ballot-saved'));
       }
     } catch {
       setMessage({ kind: 'error', text: 'Your votes were not saved. Check your connection and try again.' });
