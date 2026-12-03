@@ -11,6 +11,7 @@ import {
   type ScreeningView,
 } from '@/lib/screening/screening-core';
 import { pacificAndUtc } from '@/lib/sessions/session-phases';
+import { useCouncilScreening } from './CouncilScreeningContext';
 
 type Props = {
   slug: string;
@@ -29,8 +30,14 @@ const OUTCOME_STYLE: Record<QuestionScreening['outcome'], string> = {
 };
 
 /** Council screening for one draft question: public objections, and Object / Withdraw for a council member. */
-export default function ScreeningQuestionPanel({ slug, initial, status, member }: Props) {
-  const [q, setQ] = useState(initial);
+export default function ScreeningQuestionPanel({ slug, initial, status: givenStatus, member: givenMember }: Props) {
+  // The live view (re-read in the browser with the visitor's own sign-in) wins over the server's copy.
+  const live = useCouncilScreening();
+  const liveQ = live?.view.questions.find((x) => x.key === initial.key) ?? null;
+  const status = live?.view.screening.status ?? givenStatus;
+  const member = live ? live.view.viewer.member : givenMember;
+  const [localQ, setQ] = useState(initial);
+  const q = liveQ ?? localQ;
   const [open, setOpen] = useState(false);
   const [reason, setReason] = useState('');
   const [busy, setBusy] = useState(false);
@@ -56,6 +63,8 @@ export default function ScreeningQuestionPanel({ slug, initial, status, member }
       }
       const next = json.questions.find((x) => x.key === q.key);
       if (next) setQ(next);
+      // Every panel and the note see the new state (e.g. a held-back count).
+      live?.setView(json);
       setReason('');
       setOpen(false);
     } catch {

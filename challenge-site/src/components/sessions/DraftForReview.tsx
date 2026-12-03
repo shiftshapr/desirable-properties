@@ -41,6 +41,8 @@ export default function DraftForReview(
         pendingApproval?: boolean;
         /** Council screening, per question (sessions from 23 Nov on). */
         screening?: { slug: string; view: ScreeningView; signInHref: string } | null;
+        /** The screening block is at the top of the page (window open): point there instead of repeating it. */
+        screeningAtTop?: boolean;
         /** Session slug for the per-option "Proposed by · Seconded by" lines on the draft ballot. */
         provenanceSession?: string;
         /** The draft ballot's banner for the current phase (draftBallotBanner); else the draft file's header. */
@@ -91,11 +93,18 @@ export default function DraftForReview(
             <ReviewActions channels={props.reviewChannels} />
           )}
           <DraftDecisions decisions={props.draft.decisions} turns={props.turns} title={labels.origins} />
-          {props.screening ? <CouncilScreeningNote view={props.screening.view} signInHref={props.screening.signInHref} /> : null}
+          {props.screening && props.screeningAtTop ? (
+            <p id="council-screening-pointer" className="scroll-mt-24 rounded-xl border border-slate-700 bg-slate-900/50 px-4 py-3 text-sm text-slate-300">
+              <strong className="text-white">Council screening</strong> is open:{' '}
+              <a href="#council-screening" className="text-cyan-300 hover:text-cyan-200">see it at the top of this page</a>.
+            </p>
+          ) : props.screening ? (
+            <CouncilScreeningNote view={props.screening.view} signInHref={props.screening.signInHref} />
+          ) : null}
           <DraftBallot
             ballot={props.draft.ballot}
             title={labels.draftBallot}
-            screening={props.screening ? { slug: props.screening.slug, view: props.screening.view } : undefined}
+            screening={props.screening && !props.screeningAtTop ? { slug: props.screening.slug, view: props.screening.view } : undefined}
             session={props.provenanceSession}
             header={props.ballotBanner}
           />
