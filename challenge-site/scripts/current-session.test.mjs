@@ -48,8 +48,9 @@ test('with no ballots, the next unended session is current', () => {
   assert.equal(currentSession(new Date('2026-11-19T21:00:00Z'), { ballots: [], pendingBallotPaths: [] }).href, NOV23);
 });
 
-// Every phase boundary of a session week: meeting, review (48 h), council screening, voting (72 h). The session stays
-// current through all of them and hands over only when its voting closes. Regression: on 25-27 Nov and 2-3 Dec the
+// Every phase boundary of a session week: meeting, review (48 h), council screening, voting (72 h), results. The session
+// stays current through all of them and hands over only once its voting has closed and its results are on the next
+// meeting's session (`ballotResults`). Regression: on 25-27 Nov and 2-3 Dec the
 // menu pointed at the next week's session while council screening was still running.
 const NOV30 = '/events/listening-2026-11-30';
 for (const [label, iso, href] of [
@@ -69,12 +70,25 @@ for (const [label, iso, href] of [
   ['30 Nov: last second of screening', '2026-12-04T04:39:59Z', NOV30],
   ['30 Nov: voting opens', '2026-12-04T04:40:00Z', NOV30],
   ['30 Nov: last second of voting', '2026-12-07T04:39:59Z', NOV30],
-  ['30 Nov: voting closed, 7 Dec is next', '2026-12-07T04:40:00Z', '/roundups/2026-12-07'],
+  // 7 Dec does not carry the 30 Nov results yet, so 30 Nov stays current until the 7 Dec meeting starts.
+  ['30 Nov: voting closed, results not on 7 Dec yet', '2026-12-07T04:40:00Z', NOV30],
+  ['30 Nov: one second before the 7 Dec meeting', '2026-12-07T17:59:59Z', NOV30],
+  ['7 Dec meeting starts', '2026-12-07T18:00:00Z', '/roundups/2026-12-07'],
 ]) {
   test(`current session at phase boundary: ${label}`, () => {
     assert.equal(currentSession(new Date(iso)).href, href);
   });
 }
+
+test('after its vote closes, a session hands over only once the next session carries its results', () => {
+  const base = DP_ROUNDUP_EVENTS.filter((e) => e.kind === 'gathering');
+  const withResults = base.map((e) => (e.date === '2026-12-07'
+    ? { ...e, ballotResults: { slug: 'listening-2026-11-30', pageHref: NOV30, heading: 'Results of the 30 November ballot' } }
+    : e));
+  assert.equal(currentSession(new Date('2026-12-07T04:39:59Z'), { sessions: withResults }).href, NOV30); // still voting
+  assert.equal(currentSession(new Date('2026-12-07T04:40:00Z'), { sessions: withResults }).href, '/roundups/2026-12-07');
+  assert.equal(currentSession(new Date('2026-12-07T04:40:00Z'), { sessions: base }).href, NOV30);
+});
 
 test('a registered ballot with no times yet holds its session until the next session starts', () => {
   const sessions = DP_ROUNDUP_EVENTS.filter((e) => e.kind === 'gathering');
