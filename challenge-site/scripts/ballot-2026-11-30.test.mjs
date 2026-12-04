@@ -294,10 +294,13 @@ test('phases: screening until the close, then voting open until Sun 6 Dec 8:40 P
   ]);
 });
 
-test('the menu points at the 30 Nov page while its vote is open, not before it opens', () => {
+test('the menu points at the 30 Nov page through screening, voting and until its results are on the next session', () => {
+  assert.equal(currentSession(new Date('2026-12-03T23:36:00Z')).href, DEF.pagePath); // council screening
   assert.equal(currentSession(new Date('2026-12-04T04:40:00Z')).href, DEF.pagePath);
   assert.equal(currentSession(new Date('2026-12-07T04:39:59Z')).href, DEF.pagePath);
-  assert.notEqual(currentSession(new Date('2026-12-07T04:40:00Z')).href, DEF.pagePath);
+  // Vote closed, 7 Dec does not carry the results yet: 30 Nov stays current until the 7 Dec meeting starts.
+  assert.equal(currentSession(new Date('2026-12-07T04:40:00Z')).href, DEF.pagePath);
+  assert.notEqual(currentSession(new Date('2026-12-07T18:00:00Z')).href, DEF.pagePath);
 });
 
 /* ---------------- quorum (23 Nov ballot, question 1) ---------------- */
