@@ -4,6 +4,8 @@ import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import OptionProvenanceLine from '@/components/sessions/OptionProvenanceLine';
 import SessionLabel from '@/components/sessions/SessionLabel';
+import VoteStreakModal from '@/components/sessions/VoteStreakModal';
+import type { BallotStreak } from '@/lib/ballots/participation-core';
 import { provenanceFor } from '@/lib/sessions/option-provenance';
 import { withScreening } from '@/lib/sessions/option-provenance-core';
 
@@ -48,6 +50,22 @@ export default function SessionBallotPanel({ ballot, status, signedIn, signInHre
   const [choices, setChoices] = useState<Record<string, string>>({});
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState<{ kind: 'ok' | 'error'; text: string } | null>(null);
+  const [streak, setStreak] = useState<BallotStreak | null>(null);
+  const closeStreak = useCallback(() => setStreak(null), []);
+
+  /** After a save: the voter's streak through this ballot, for the modal. No modal if it can't be read. */
+  async function showStreak() {
+    try {
+      const res = await fetch(`/api/me/participation?ballot=${encodeURIComponent(ballot.slug)}`, {
+        cache: 'no-store',
+        credentials: 'same-origin',
+      });
+      const json = (await res.json().catch(() => ({}))) as { ok?: boolean; ballotStreak?: BallotStreak | null };
+      if (res.ok && json.ok && json.ballotStreak && json.ballotStreak.streak > 0) setStreak(json.ballotStreak);
+    } catch {
+      // The saved message is already showing; the modal is extra.
+    }
+  }
 
   const load = useCallback(async () => {
     try {
@@ -99,6 +117,7 @@ export default function SessionBallotPanel({ ballot, status, signedIn, signInHre
         setChoices(json.votes || {});
         setMessage({ kind: 'ok', text: 'Your votes are saved. You can change them until the ballot closes.' });
         window.dispatchEvent(new Event('dp-ballot-saved'));
+        void showStreak();
       }
     } catch {
       setMessage({ kind: 'error', text: 'Your votes were not saved. Check your connection and try again.' });
@@ -224,6 +243,7 @@ export default function SessionBallotPanel({ ballot, status, signedIn, signInHre
           ) : null}
         </div>
       ) : null}
+      {streak ? <VoteStreakModal streak={streak} onClose={closeStreak} /> : null}
     </div>
   );
 }

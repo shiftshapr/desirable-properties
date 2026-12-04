@@ -5,6 +5,8 @@ import { primeSessionState } from '@/lib/sessions/session-state-store.server';
 import {
   participation,
   publicParticipation,
+  streakThrough,
+  type BallotStreak,
   type ParticipationBallot,
   type ParticipationRow,
   type PublicParticipation,
@@ -104,6 +106,18 @@ export async function readMyParticipation(userId: string): Promise<{ stats: Vote
     if (r.rows[0]) showName = Boolean(r.rows[0].show_name);
   }
   return { stats: voters.find((v) => v.userId === id) ?? null, showName, nameOnRecord: Boolean(voterName(id)) };
+}
+
+/**
+ * The streak through a ballot the account just voted on (the save modal). Read fresh, not from the minute cache, so
+ * the vote just saved is in it. Null when the account has no participation record or the ballot is unknown.
+ */
+export async function readMyBallotStreak(userId: string, slug: string): Promise<BallotStreak | null> {
+  if (padVotesBackend() !== 'govhub') cache = null;
+  const me = await readMyParticipation(userId);
+  if (!me.stats) return null;
+  await primeSessionState();
+  return streakThrough(ballots(), new Set(me.stats.ballots.map((b) => b.slug)), slug);
 }
 
 export async function saveShowName(userId: string, showName: boolean): Promise<void> {
