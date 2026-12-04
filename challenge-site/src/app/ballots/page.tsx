@@ -4,6 +4,8 @@ import { Inline } from '@/components/sessions/DraftText';
 import { SESSION_RECORDS } from '@/data/sessions/records';
 import { outcomeText, quorumText } from '@/lib/ballots/ballot-core';
 import { loadBallotHistory } from '@/lib/ballots/ballot-history.server';
+import { readPublicParticipation } from '@/lib/ballots/participation.server';
+import VoterStreakList from '@/components/sessions/VoterStreakList';
 import { historyTotals, optionPercent, outcomeTone, type HistoryEntry, type OutcomeTone } from '@/lib/ballots/ballot-history-core';
 import type { MetaGovTurn } from '@/lib/meta-governance-2026-11-16-event';
 import { pacificLong } from '@/lib/sessions/session-phases';
@@ -159,7 +161,7 @@ function BallotSection({ e }: { e: HistoryEntry }) {
 }
 
 export default async function BallotsPage() {
-  const entries = await loadBallotHistory();
+  const [entries, voters] = await Promise.all([loadBallotHistory(), readPublicParticipation()]);
   const t = historyTotals(entries);
   return (
     <main className="mx-auto max-w-4xl px-4 py-12 text-slate-300 sm:px-6">
@@ -187,11 +189,13 @@ export default async function BallotsPage() {
               {new Date(`${e.date}T12:00:00Z`).toLocaleDateString('en-US', { day: 'numeric', month: 'short', timeZone: 'UTC' })}
             </a>
           ))}
+          <a href="#voters" className="rounded-lg border border-slate-700 px-3 py-1.5 text-sm text-cyan-200 hover:bg-slate-800">Voter streaks</a>
         </nav>
       ) : null}
       <div className="mt-8 space-y-8">
         {entries.length ? entries.map((e) => <BallotSection key={e.slug} e={e} />) : <p>No ballots yet.</p>}
       </div>
+      <VoterStreakList voters={voters} />
     </main>
   );
 }

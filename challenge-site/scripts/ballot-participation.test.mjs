@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { participation, participationLine, publicParticipation, streaks } from '../src/lib/ballots/participation-core.ts';
+import { participation, participationLine, publicParticipation, streakMessage, streakThrough, streaks } from '../src/lib/ballots/participation-core.ts';
 
 const B = [
   { slug: 'w1', closesAt: '2026-11-23T04:00:00.000Z' },
@@ -57,4 +57,41 @@ test('no vote choice or account id in the public list, and the SQL never reads a
   assert.ok(!/myVotes|option_key|ballotVoteRows|non-abstain/i.test(page));
   const api = readFileSync(new URL('../src/app/api/me/participation/route.ts', import.meta.url), 'utf8');
   assert.ok(!/option_key|myVotes/.test(api));
+});
+
+// The modal after "Save my votes" (owner, 4 Dec 2026): the streak counts the ballot just saved while it is open.
+test('streakThrough: the open ballot just voted on extends the run of closed ballots before it', () => {
+  // Voted w1, w2, w4 (closed) and now w5 (open): 4 in a row; the gap week with no ballot does not break it.
+  const s = streakThrough(B, new Set(['w1', 'w2', 'w4', 'w5']), 'w5');
+  assert.deepEqual(s, { slug: 'w5', streak: 4, longest: 4, ballots: 4, first: false });
+  assert.equal(streakMessage(s).title, '4 ballots in a row');
+  assert.match(streakMessage(s).text, /longest yet/);
+});
+
+test('streakThrough: a missed ballot restarts the run; first ballot ever; unknown ballot', () => {
+  const back = streakThrough(B, new Set(['w1', 'w2', 'w5']), 'w5'); // missed w4
+  assert.equal(back.streak, 1);
+  assert.equal(back.longest, 2);
+  assert.equal(back.first, false);
+  assert.equal(streakMessage(back).title, 'Welcome back');
+  const first = streakThrough(B, new Set(['w5']), 'w5');
+  assert.deepEqual(first, { slug: 'w5', streak: 1, longest: 1, ballots: 1, first: true });
+  assert.equal(streakMessage(first).title, 'Your first ballot is in');
+  assert.equal(streakThrough(B, new Set(['w5']), 'nope'), null);
+});
+
+test('streakThrough: ballots closing after the one saved are left out', () => {
+  // Saving w2 again later (e.g. re-reading): w4 and w5 do not count against or toward it.
+  assert.equal(streakThrough(B, new Set(['w1', 'w2']), 'w2').streak, 2);
+  // Not voted on it (nothing saved yet): 0, and the panel shows no modal.
+  assert.equal(streakThrough(B, new Set(['w1', 'w2', 'w4']), 'w5').streak, 0);
+});
+
+test('the save modal and both voter lists use the shared pieces', () => {
+  const panel = readFileSync(new URL('../src/components/sessions/SessionBallotPanel.tsx', import.meta.url), 'utf8');
+  assert.match(panel, /\/api\/me\/participation\?ballot=/);
+  assert.match(panel, /<VoteStreakModal/);
+  for (const page of ['../src/app/ballots/page.tsx', '../src/app/pads/ballot-options/page.tsx']) {
+    assert.match(readFileSync(new URL(page, import.meta.url), 'utf8'), /<VoterStreakList voters=\{voters\} \/>/);
+  }
 });
