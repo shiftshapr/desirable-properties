@@ -1,0 +1,312 @@
+/*
+ * Concept figures on the session pad, in the visual lexicon of the RegenWorld Catalysis 1 (food-1) page:
+ * a field-green card, leaf / seed / soil / tomato / sky, heavy rounded display labels, one simple form per idea.
+ * The session pages are dark, so this uses that page's dark tokens.
+ */
+.figure {
+  --cv-surface: #1c241a;
+  --cv-band: #1a2218;
+  --cv-ink: #e7ecdf;
+  --cv-muted: #a3ad9b;
+  --cv-line: #334030;
+  --cv-leaf: #8cc47f;
+  --cv-leaf-soft: #25371f;
+  --cv-seed: #ddb25e;
+  --cv-seed-soft: #3a2f17;
+  --cv-soil: #c79a6f;
+  --cv-tomato: #e57a62;
+  --cv-sky: #86b6d4;
+  margin: 1.25rem 0 0.5rem;
+  border: 1px solid var(--cv-line);
+  border-radius: 14px;
+  background: var(--cv-surface);
+  color: var(--cv-ink);
+  padding: 18px 18px 16px;
+  list-style: none;
+}
+.display {
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+.eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cv-leaf);
+}
+.heading {
+  margin-top: 4px;
+  font-size: 1.2rem;
+}
+.caption {
+  margin-top: 12px;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--cv-muted);
+}
+.body {
+  margin-top: 14px;
+}
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 440px;
+  margin-inline: auto;
+}
+.svgRings {
+  max-width: 360px;
+}
+
+/* flow: chips joined by arrows */
+.flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.flow li {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+.flow li + li::before {
+  content: '→';
+  color: var(--cv-muted);
+  padding-inline: 4px;
+}
+.flow span {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--cv-leaf-soft);
+}
+.flow li:first-child span {
+  background: var(--cv-tomato);
+  color: #1f2a1c;
+}
+.flow li:last-child span {
+  background: var(--cv-seed);
+  color: #1f2a1c;
+}
+
+/* ladder */
+.ladder {
+  display: grid;
+  gap: 10px;
+}
+.rung {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 8px 16px;
+  align-items: center;
+  border: 1px solid var(--cv-line);
+  border-radius: 12px;
+  padding: 12px 16px;
+  background: var(--cv-band);
+}
+.rung > * {
+  min-width: 0;
+}
+.level {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1rem;
+}
+.bars {
+  display: inline-flex;
+  gap: 3px;
+}
+.bars i {
+  width: 7px;
+  height: 18px;
+  border-radius: 2px;
+  background: var(--cv-line);
+}
+.on1 {
+  background: var(--cv-leaf) !important;
+}
+.on2 {
+  background: var(--cv-seed) !important;
+}
+.on3 {
+  background: var(--cv-tomato) !important;
+}
+.items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.item {
+  font-size: 0.85rem;
+  border: 1px solid var(--cv-line);
+  border-radius: 999px;
+  padding: 2px 10px;
+  background: var(--cv-surface);
+}
+.note {
+  grid-column: 2;
+  font-size: 0.85rem;
+  color: var(--cv-muted);
+}
+.start {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--cv-leaf);
+  color: #1f2a1c;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-right: 6px;
+}
+
+/* timeline */
+.timeline {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--cv-n), 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 15px;
+  height: 3px;
+  background: var(--cv-line);
+}
+.timeline li {
+  position: relative;
+  padding-right: 14px;
+}
+.dot {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 3px solid var(--cv-line);
+  background: var(--cv-surface);
+  font-weight: 800;
+  font-size: 0.8rem;
+  color: var(--cv-muted);
+}
+.done .dot {
+  background: var(--cv-leaf);
+  border-color: var(--cv-leaf);
+  color: #1f2a1c;
+}
+.now .dot {
+  border-color: var(--cv-leaf);
+  color: var(--cv-leaf);
+}
+.next .dot {
+  background: var(--cv-seed);
+  border-color: var(--cv-seed);
+  color: #1f2a1c;
+}
+.when {
+  margin-top: 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cv-muted);
+}
+.stepTitle {
+  margin-top: 2px;
+  font-size: 1rem;
+}
+.stepText {
+  margin-top: 4px;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--cv-muted);
+}
+
+/* contrast */
+.contrast {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.side {
+  border-radius: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--cv-line);
+  background: var(--cv-band);
+}
+.sideRight {
+  border-color: var(--cv-leaf);
+  background: var(--cv-leaf-soft);
+}
+.side h4 {
+  font-size: 1rem;
+}
+.side ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 4px;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  list-style: disc;
+}
+.sideLeft h4 {
+  color: var(--cv-soil);
+}
+.sideRight h4 {
+  color: var(--cv-leaf);
+}
+
+@media (max-width: 640px) {
+  .timeline {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .timeline::before {
+    left: 15px;
+    right: auto;
+    top: 12px;
+    bottom: 12px;
+    width: 3px;
+    height: auto;
+  }
+  .timeline li {
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    column-gap: 14px;
+    padding-right: 0;
+  }
+  .timeline li > :not(.dot) {
+    grid-column: 2;
+  }
+  .timeline .dot {
+    grid-row: 1 / span 3;
+  }
+  .when {
+    margin-top: 4px;
+  }
+  .rung {
+    grid-template-columns: 1fr;
+  }
+  .note {
+    grid-column: 1;
+  }
+  .contrast {
+    grid-template-columns: 1fr;
+  }
+}

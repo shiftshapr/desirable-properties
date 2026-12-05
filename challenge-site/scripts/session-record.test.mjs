@@ -7,6 +7,7 @@ import path from 'node:path';
 import { test } from 'node:test';
 import {
   buildSessionRecord,
+  conceptVisualProblems,
   danglingTimestamps,
   longDateLabel,
   parseRecordNotes,
@@ -145,4 +146,58 @@ test('a timestamp before the first transcript turn is refused', () => {
     () => buildSessionRecord({ slug: 's', date: '2026-12-07', transcript, draft: null, notes: { summary: ['Early (00:00:10).'] } }),
     /00:00:10/,
   );
+});
+
+// Concept visuals: figures in the food-1 visual lexicon that sit inside the meeting summary.
+const T = { duration: 600, sections: [], turns: [{ id: 't1', t: 10, speaker: 'A', text: 'hi' }] };
+const visual = (over = {}) => ({
+  id: 'rights-chain',
+  afterSummary: 1,
+  eyebrow: 'A Rights chapter',
+  heading: 'From a right to running code',
+  caption: 'Proposed at 00:00:30.',
+  alt: 'A chain: a right, the properties, requirements, decision records, code.',
+  figure: { form: 'flow', steps: ['A right', 'Desirable Properties', 'Code'] },
+  ...over,
+});
+
+test('visuals: every record carries a list, and the 30 November pad has concept figures in every summary position it names', () => {
+  for (const date of DATES) {
+    const r = readJson(`src/data/sessions/${date}-record.json`);
+    assert.ok(Array.isArray(r.visuals), `${date}: visuals is a list`);
+    for (const v of r.visuals) assert.deepEqual(conceptVisualProblems(v, r.summary.length), [], `${date} ${v.id}`);
+  }
+  const nov30 = readJson('src/data/sessions/2026-11-30-record.json');
+  assert.ok(nov30.visuals.length >= 4, 'the sample pad has visuals');
+  assert.equal(new Set(nov30.visuals.map((v) => v.id)).size, nov30.visuals.length, 'ids are unique');
+});
+
+test('visuals: a valid figure builds; a bad position, form, size or em dash is refused', () => {
+  const base = { slug: 'listening-2026-12-07', date: '2026-12-07', transcript: T, draft: null };
+  const ok = buildSessionRecord({ ...base, notes: { summary: ['One (00:00:20).'], visuals: [visual()] } });
+  assert.equal(ok.visuals[0].id, 'rights-chain');
+  const refuse = (v, re) =>
+    assert.throws(() => buildSessionRecord({ ...base, notes: { summary: ['One.'], visuals: [v] } }), re);
+  refuse(visual({ afterSummary: 2 }), /afterSummary/);
+  refuse(visual({ id: 'Not A Slug' }), /slug/);
+  refuse(visual({ figure: { form: 'pie' } }), /form must be one of/);
+  refuse(visual({ figure: { form: 'flow', steps: ['only one'] } }), /2 to 9 steps/);
+  refuse(visual({ figure: { form: 'growth', stages: [{ count: 100, label: 'a' }, { count: 1, label: 'b' }] } }), /rising/);
+  refuse(visual({ figure: { form: 'rings', rings: [{ label: 'You' }] } }), /2 to 5 rings/);
+  refuse(visual({ figure: { form: 'ladder', rungs: [{ level: 'Easy', bars: 1, items: ['x'], start: true }, { level: 'Hard', bars: 4, items: ['y'] }] } }), /bars 1, 2 or 3/);
+  refuse(visual({ figure: { form: 'timeline', steps: [{ when: 'a', title: 'a', state: 'soon' }, { when: 'b', title: 'b', state: 'done' }] } }), /state/);
+  refuse(visual({ figure: { form: 'contrast', left: { title: 'A', items: [] }, right: { title: 'B', items: ['x'] } } }), /each side/);
+  refuse(visual({ heading: 'A \u2014 B' }), /em dash/);
+  refuse(visual({ alt: '' }), /alt is required/);
+  refuse(visual({ caption: 'Said at 00:00:01.' }), /visual captions/);
+});
+
+test('visuals in Markdown notes: one fenced JSON array under "## Visuals"', () => {
+  const md = ['description: d', '', '## Summary', '- One.', '', '## Visuals', '```json', JSON.stringify([visual()], null, 2), '```', '', '## Open questions', '- Q?'].join('\n');
+  const notes = parseRecordNotes(md);
+  assert.equal(notes.visuals.length, 1);
+  assert.equal(notes.visuals[0].figure.form, 'flow');
+  assert.deepEqual(notes.openQuestions, ['Q?']);
+  assert.throws(() => parseRecordNotes('## Visuals\n- not json'), /fenced array/);
+  assert.throws(() => parseRecordNotes('## Visuals\n```json\n{"a":1}\n```'), /JSON array/);
 });
