@@ -47,6 +47,161 @@
       ]
     }
   ],
+  "visuals": [
+    {
+      "id": "inquiry-links",
+      "afterSummary": 1,
+      "eyebrow": "The major inquiry",
+      "heading": "A link says where, not why",
+      "caption": "The host’s opening (00:00:52): the web publishes information but builds little shared knowledge across it, because a hyperlink does not say how one claim relates to another. The inquiry asks what a wiser knowledge environment would need.",
+      "alt": "Two panels. Today’s web: a link points from one page to another but does not say whether the claim it points to supports, contradicts or supersedes this one, so information piles up while shared knowledge does not. The question this session opened: what if links carried how claims relate, so knowledge could build across sites?",
+      "figure": {
+        "form": "contrast",
+        "left": {
+          "title": "Today’s web",
+          "items": [
+            "A link points from one page to another",
+            "It does not say whether a claim supports, contradicts or supersedes another",
+            "Information piles up; shared knowledge does not"
+          ]
+        },
+        "right": {
+          "title": "The question we opened",
+          "items": [
+            "What if links said how claims relate?",
+            "Could knowledge then build across sites, not only inside them?",
+            "What would a superintelligence inherit from each?"
+          ]
+        }
+      }
+    },
+    {
+      "id": "who-steers",
+      "afterSummary": 2,
+      "eyebrow": "Who steers AI?",
+      "heading": "Widen the circle of who steers",
+      "caption": "Renad Baomar (00:13:57) asked whose values AI aligns with, and said steering should include educators, civil society and young people, not only governments and companies. Allison Gustavson (00:22:26) added the people who are scared of AI or rarely online.",
+      "alt": "Four rings. At the centre, governments and companies, who steer AI today. Around them, educators; then civil society; and on the outside, young people and people who are scared of AI or rarely online.",
+      "figure": {
+        "form": "rings",
+        "rings": [
+          {
+            "label": "Governments & companies"
+          },
+          {
+            "label": "Educators",
+            "note": "teachers, schools"
+          },
+          {
+            "label": "Civil society",
+            "note": "communities, nonprofits"
+          },
+          {
+            "label": "Young people & the offline",
+            "note": "including people scared of AI"
+          }
+        ]
+      }
+    },
+    {
+      "id": "session-process",
+      "afterSummary": 5,
+      "eyebrow": "How this session decides",
+      "heading": "From the meeting to a decision",
+      "caption": "The process for this session, as the host described it (00:43:20). A yes-or-no question with at least 50% and under 60% stays open for review, as do ties and questions on a ballot without quorum (00:41:58).",
+      "alt": "A chain of six steps: the meeting; Claude drafts the summary and ballot; a 48-hour review; the interim council screens it; a 72-hour community vote; results.",
+      "figure": {
+        "form": "flow",
+        "steps": [
+          "Meeting",
+          "Claude drafts summary & ballot",
+          "48-hour review",
+          "Council screens",
+          "72-hour vote",
+          "Results"
+        ]
+      }
+    },
+    {
+      "id": "v11-timeline",
+      "afterSummary": 6,
+      "eyebrow": "Proposed, on the ballot",
+      "heading": "Version 1.1: freeze, publish, enter",
+      "caption": "The host’s proposal (00:43:20 to 00:48:54). Question 1 on the draft ballot asks whether to do it. Proposals that miss the freeze go to Version 1.2.",
+      "alt": "A proposed timeline in four steps: co-editors decide open proposals now; anything left by 15 December goes to the council; Version 1.1 freezes on 14 December; it is published by 31 December online, as a PDF and in paperback with an ISBN, and entered for the 2027 Nautilus Book Awards.",
+      "figure": {
+        "form": "timeline",
+        "steps": [
+          {
+            "when": "Now",
+            "title": "Co-editors decide",
+            "text": "Act on the 40 open proposals.",
+            "state": "now"
+          },
+          {
+            "when": "14 Dec",
+            "title": "Freeze",
+            "text": "Version 1.1 content is fixed.",
+            "state": "next"
+          },
+          {
+            "when": "15 Dec",
+            "title": "Council",
+            "text": "Takes any proposals still open.",
+            "state": "later"
+          },
+          {
+            "when": "By 31 Dec",
+            "title": "Publish & enter",
+            "text": "Online, PDF and paperback with an ISBN; entered for the 2027 Nautilus awards.",
+            "state": "later"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rights-chain",
+      "afterSummary": 11,
+      "eyebrow": "A Rights chapter",
+      "heading": "From a right to running code",
+      "caption": "The host’s proposal (01:06:49 to 01:11:12): map rights such as privacy, transparency, data sovereignty and cognitive freedom to the Desirable Properties, then on to requirements, architectural decision records and code, with the community in the loop at each step.",
+      "alt": "A chain of five steps: a right, such as privacy or cognitive freedom; the Desirable Properties that serve it; requirements; architectural decision records; code.",
+      "figure": {
+        "form": "flow",
+        "steps": [
+          "A right",
+          "Desirable Properties",
+          "Requirements",
+          "Decision records (ADRs)",
+          "Code"
+        ]
+      }
+    },
+    {
+      "id": "learning-community",
+      "afterSummary": 12,
+      "eyebrow": "To explore",
+      "heading": "From book club to a global learning community",
+      "caption": "Renad Baomar’s proposal (01:11:28): grow the book club into a permanent online reading and learning community across countries, starting as a pilot. Renad Baomar writes a first step; Allison Gustavson and the host review it (01:15:11).",
+      "alt": "Three rings growing outward: this weekly book club at the centre; a pilot across a few countries; a permanent global learning community with reflections, shared publications and side events.",
+      "figure": {
+        "form": "rings",
+        "rings": [
+          {
+            "label": "Book club"
+          },
+          {
+            "label": "A pilot",
+            "note": "a few countries, a first step"
+          },
+          {
+            "label": "Global learning community",
+            "note": "reflections · publications · side events"
+          }
+        ]
+      }
+    }
+  ],
   "summary": [
     "Opening statement, “Super-intelligently wrong” (00:00:52 to 00:05:11): the host said the web publishes information but builds little shared knowledge across it; a hyperlink does not say whether one claim supports, contradicts or supersedes another. If superintelligence arrived in seven months, what kind of knowledge environment would it inherit, and what could humanity build, learn, protect or change in those months to become collectively wiser? The host called it one major inquiry, opened, not settled.",
     "Reflections (00:06:19 to 00:15:32): protect the systems that sustain us, such as water, finance and food (Leandra Preston, 00:06:19); lead it like a parent towards a co-intelligent partnership (Laura Del Campo, 00:07:39); invest first in human-to-human understanding and the social side (Phahsa, 00:08:53); who is AI aligning with, and who steers it? (the host, 00:10:54 and 00:11:57); calling artificial intelligence “superintelligence” muddies the conversation (Leandra Preston, 00:12:43); whose values? Steering should include educators, civil society and young people, not only governments and companies (Renad Baomar, 00:13:57).",

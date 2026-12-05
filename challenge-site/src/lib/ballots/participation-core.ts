@@ -102,3 +102,52 @@ export function publicParticipation(
 export function participationLine(v: Pick<PublicVoter, 'ballots' | 'currentStreak' | 'longestStreak'>): string {
   return `Voted on ${v.ballots} ${v.ballots === 1 ? 'ballot' : 'ballots'} · weekly streak ${v.currentStreak} (longest ${v.longestStreak})`;
 }
+
+export type BallotStreak = {
+  /** The ballot just voted on. */
+  slug: string;
+  /** Ballots in a row up to and including this one (0 if the voter has not voted on it). */
+  streak: number;
+  /** The longest run so far, this ballot included. */
+  longest: number;
+  /** Ballots voted on in all, this one included. */
+  ballots: number;
+  /** This is the first ballot the voter has voted on. */
+  first: boolean;
+};
+
+/**
+ * The streak to show right after someone saves their vote (owner, 4 Dec 2026: "tell them their streak in a modal").
+ * Unlike `streaks`, the ballot just voted on counts while it is still open: the run is the ballots that close before it
+ * plus this one. Ballots that close after it are left out. Weeks with no ballot never break a streak.
+ */
+export function streakThrough(ballots: readonly ParticipationBallot[], voted: ReadonlySet<string>, slug: string): BallotStreak | null {
+  const order = [...ballots].sort((a, b) => new Date(a.closesAt).getTime() - new Date(b.closesAt).getTime());
+  const target = order.find((b) => b.slug === slug);
+  if (!target) return null;
+  const end = new Date(target.closesAt).getTime();
+  const upTo = order.filter((b) => b.slug === slug || new Date(b.closesAt).getTime() < end).map((b) => b.slug);
+  const s = streaks(upTo, voted);
+  const known = new Set(order.map((b) => b.slug));
+  const count = [...voted].filter((x) => known.has(x)).length;
+  return { slug, streak: s.current, longest: s.longest, ballots: count, first: voted.has(slug) && count === 1 };
+}
+
+/** The modal's headline and line for a BallotStreak. */
+export function streakMessage(s: Pick<BallotStreak, 'streak' | 'longest' | 'ballots' | 'first'>): { title: string; text: string } {
+  if (s.streak <= 0) return { title: 'Your votes are saved', text: 'You can change them until the ballot closes.' };
+  if (s.first) {
+    return {
+      title: 'Your first ballot is in',
+      text: 'Thanks for voting. Vote on next week’s ballot to start a streak.',
+    };
+  }
+  if (s.streak === 1) {
+    return {
+      title: 'Welcome back',
+      text: `That’s ${s.ballots} ballots you’ve voted on. Vote next week to start a new streak (your longest is ${s.longest}).`,
+    };
+  }
+  const best = s.streak >= s.longest ? ' That’s your longest yet.' : ` Your longest is ${s.longest}.`;
+  return { title: `${s.streak} ballots in a row`, text: `You’ve voted on ${s.streak} weekly ballots in a row.${best}` };
+}
