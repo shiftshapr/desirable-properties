@@ -32,6 +32,18 @@
     {"id": "q1-75-active-voting-body-2026-11-26", "date": "2026-11-26", "status": "open", "title": "Quorum option on the 23 November ballot: 75% of the active voting body", "summary": "The host changed the last option of question 1 on the 23 November ballot during council screening, before voting opened: it was 25% of the active voting body and is now 75% of the active voting body. The active voting body is about 28 people (the 24 who voted on the 16 November ballot and 4 more who spoke in the 23 November session), so 25% would be 7 votes, too few to stand for the group; 75% is 21 votes. A dated line under the question says what changed and why. The other options are unchanged."},
     {"id": "book-club-pad-email-signup-2026-11-26", "date": "2026-11-26", "status": "open", "title": "Book club pad: sign up by email", "summary": "The book club pad now has an email sign-up in its Join section, and a short popup offers the same sign-up when you are about to leave the page."},
     {
+      "id": "homepage-stats-spacing-status-case-2026-11-26",
+      "date": "2026-11-26",
+      "status": "open",
+      "title": "Homepage stats and DP status labels read correctly in page text",
+      "summary": "The homepage stats now read \"24 canonical DPs\" and \"25 active workgroups\" in the page text, and the workgroup formation counter has the same missing space added. Every DP card's status now reads the same way (\"Active\"); DP22 to DP24 had come through from Gov Hub in lowercase. Nothing changes on screen; screen readers, copied text and link previews now get the right words.",
+      "changes": [
+        "challenge-site/src/app/page.tsx",
+        "challenge-site/src/components/DPCardGrid.tsx",
+        "challenge-site/src/components/WorkgroupFormationStatus.tsx"
+      ]
+    },
+    {
       "id": "ballot-2026-11-23-ready-2026-11-26",
       "date": "2026-11-26",
       "status": "open",
