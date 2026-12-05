@@ -7,7 +7,7 @@
 //
 // Secrets: SEND_TOKEN (callers of /send), ROUTINE_TOKEN (the task's API token).
 // Vars: OWNER_ADDRESS, RELAY_ADDRESS, RELAY_NAME, ROUTINE_ID, OWNER_DOMAIN,
-//       FALLBACK_FORWARD (verified Email Routing destination used when the task can't be fired).
+// KV INBOX: replies waiting for the hourly task when the task can't be fired.
 
 import { EmailMessage } from 'cloudflare:email';
 import PostalMime from 'postal-mime';
@@ -46,6 +46,38 @@ async function handleSend(request, env) {
   return json({ ok: true, message_id: messageId });
 }
 
+async function queueReply(env, messageId, text) {
+  const key = `reply:${Date.now()}:${crypto.randomUUID()}`;
+  await env.INBOX.put(key, JSON.stringify({ message_id: messageId || '', text, received_at: new Date().toISOString() }),
+    { expirationTtl: 60 * 60 * 24 * 14 });
+  console.log('queued', key);
+}
+
+function authorized(request, env) {
+  const auth = request.headers.get('authorization') || '';
+  return safeEqual(auth.replace(/^Bearer\s+/i, ''), env.SEND_TOKEN);
+}
+
+async function handleInbox(request, env, url) {
+  if (!authorized(request, env)) return json({ error: 'unauthorized' }, 401);
+  if (request.method === 'GET') {
+    const { keys } = await env.INBOX.list({ prefix: 'reply:' });
+    const items = [];
+    for (const k of keys) {
+      const v = await env.INBOX.get(k.name);
+      if (v) items.push({ id: k.name, ...JSON.parse(v) });
+    }
+    return json({ items });
+  }
+  if (request.method === 'DELETE') {
+    const id = url.searchParams.get('id') || '';
+    if (!id.startsWith('reply:')) return json({ error: 'id required' }, 400);
+    await env.INBOX.delete(id);
+    return json({ ok: true });
+  }
+  return json({ error: 'method not allowed' }, 405);
+}
+
 async function handleInbound(message, env) {
   const from = bareAddress(message.from);
   if (from !== env.OWNER_ADDRESS.toLowerCase()) {
@@ -75,14 +107,10 @@ async function handleInbound(message, env) {
     quoted,
   });
 
-  // Without a task token, hand the reply to the mailbox the hourly task reads.
+  // Without a task token, queue the reply for the hourly task (GET /inbox).
   if (!env.ROUTINE_TOKEN) {
-    if (env.FALLBACK_FORWARD) {
-      await message.forward(env.FALLBACK_FORWARD, new Headers({ 'X-Substack-Relay': 'reply' }));
-      console.log('forwarded to fallback mailbox');
-    } else {
-      message.setReject('Claude is not connected to this address yet.');
-    }
+    if (!env.INBOX) { message.setReject("Claude is not connected to this address yet."); return; }
+    await queueReply(env, parsed.messageId, text);
     return;
   }
 
@@ -99,11 +127,7 @@ async function handleInbound(message, env) {
   if (!res.ok) {
     const detail = (await res.text()).slice(0, 300);
     console.log('fire failed', res.status, detail);
-    if (env.FALLBACK_FORWARD) {
-      await message.forward(env.FALLBACK_FORWARD, new Headers({ 'X-Substack-Relay': 'reply' }));
-      console.log('forwarded to fallback mailbox');
-      return;
-    }
+    if (env.INBOX) { await queueReply(env, parsed.messageId, text); return; }
     // A bounce tells Daveed the reply did not reach Claude, instead of silence.
     message.setReject(`Could not start Claude (HTTP ${res.status}). Please try again later.`);
     return;
@@ -116,6 +140,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (request.method === 'POST' && url.pathname === '/send') return handleSend(request, env);
+    if (url.pathname === '/inbox') return handleInbox(request, env, url);
     if (request.method === 'GET' && url.pathname === '/health') return json({ ok: true });
     return json({ error: 'not found' }, 404);
   },

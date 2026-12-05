@@ -81,29 +81,52 @@ test('/send requires the token and sends only to the owner with Reply-To set', a
   assert.match((await ok.json()).message_id, /^<.+@reply\.shiftshapr\.com>$/);
 });
 
-test('no task token: reply is forwarded to the fallback mailbox, nothing fires', async () => {
+function kv() {
+  const m = new Map();
+  return { m, put: async (k, v) => m.set(k, v), get: async (k) => m.get(k) ?? null,
+    delete: async (k) => m.delete(k), list: async ({ prefix }) => ({ keys: [...m.keys()].filter((k) => k.startsWith(prefix)).map((name) => ({ name })) }) };
+}
+
+test('no task token: reply is queued in KV, nothing fires, nothing forwarded', async () => {
   const calls = mockFetch();
+  const INBOX = kv();
   const msg = inbound();
-  msg.forwarded = null;
-  msg.forward = async (to, headers) => { msg.forwarded = { to, relay: headers.get('x-substack-relay') }; };
-  await worker.email(msg, { ...env, ROUTINE_TOKEN: '', FALLBACK_FORWARD: 'daveroom@gmail.com' });
+  msg.forward = async () => { throw new Error('must not forward'); };
+  await worker.email(msg, { ...env, ROUTINE_TOKEN: '', INBOX });
   assert.equal(calls.length, 0);
   assert.equal(msg.rejected, null);
-  assert.deepEqual(msg.forwarded, { to: 'daveroom@gmail.com', relay: 'reply' });
+  assert.equal(INBOX.m.size, 1);
+  const item = JSON.parse([...INBOX.m.values()][0]);
+  assert.equal(item.message_id, '<r1@bridgit.io>');
+  assert.match(item.text, /Post #2 now\./);
 });
 
-test('fire failure with a fallback forwards instead of bouncing', async () => {
+test('fire failure queues instead of bouncing', async () => {
   mockFetch(500);
+  const INBOX = kv();
   const msg = inbound();
-  msg.forward = async (to) => { msg.forwardedTo = to; };
-  await worker.email(msg, { ...env, FALLBACK_FORWARD: 'daveroom@gmail.com' });
+  await worker.email(msg, { ...env, INBOX });
   assert.equal(msg.rejected, null);
-  assert.equal(msg.forwardedTo, 'daveroom@gmail.com');
+  assert.equal(INBOX.m.size, 1);
 });
 
-test('spoofed sender is rejected before any fallback forward', async () => {
+test('spoofed sender is rejected and not queued', async () => {
+  const INBOX = kv();
   const msg = inbound({ from: 'stranger@example.com' });
-  msg.forward = async () => { throw new Error('must not forward'); };
-  await worker.email(msg, { ...env, ROUTINE_TOKEN: '', FALLBACK_FORWARD: 'daveroom@gmail.com' });
+  await worker.email(msg, { ...env, ROUTINE_TOKEN: '', INBOX });
   assert.ok(msg.rejected);
+  assert.equal(INBOX.m.size, 0);
+});
+
+test('/inbox needs the token, lists and deletes', async () => {
+  const INBOX = kv();
+  await INBOX.put('reply:1:a', JSON.stringify({ message_id: '<x@y>', text: 't' }));
+  const e = { ...env, INBOX };
+  assert.equal((await worker.fetch(new Request('https://relay/inbox'), e)).status, 401);
+  const h = { authorization: 'Bearer send-secret' };
+  const list = await (await worker.fetch(new Request('https://relay/inbox', { headers: h }), e)).json();
+  assert.deepEqual(list.items.map((i) => i.id), ['reply:1:a']);
+  const del = await worker.fetch(new Request('https://relay/inbox?id=reply:1:a', { method: 'DELETE', headers: h }), e);
+  assert.equal(del.status, 200);
+  assert.equal(INBOX.m.size, 0);
 });
