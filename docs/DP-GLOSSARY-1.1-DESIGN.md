@@ -1,6 +1,6 @@
 # DP Glossaries for Version 1.1: Design Note
 
-**Status:** agreed direction (owner, 2026-11-09), prototype built. Nothing here touches Version 1.0 content, Gov Hub production or the published book.
+**Status:** agreed direction (owner, 2026-11-09; Glossary tab approval revised 2026-12-05), prototype built. Drafts for all 24 chapters regenerated 2026-12-05. Nothing here touches Version 1.0 content, Gov Hub production or the published book.
 **Scope:** a glossary at the end of each chapter (DP1–DP24), plus a composite DP glossary at the end of the book.
 **Prototype:** `scripts/dp_glossary_draft.py` → sample output in `docs/glossary-1.1-draft/`.
 
@@ -59,7 +59,14 @@ The Glossary tab is a new tab next to MTP, Review and Co-editing on `desirablepr
 | Edit a term | Members | A proposal that replaces that term's passage |
 | Delete a term | Members | A proposal that removes that term's passage (soft: the history keeps it) |
 | Approve / decline | Co-editors (steering only during the freeze) | The same approval as any chapter proposal, with a note |
-| Seed from draft | Coordinator | Imports the generator's candidates as pending proposals, one per term |
+| Seed from draft | Coordinator | Imports the generator's candidates as pending proposals, one per term, grouped in the chapter's glossary bundle |
+| Approve all | Co-editors | Approves every pending term in the bundle at once (see below) |
+
+### One proposal per term, approved as a bundle (owner, 2026-12-05)
+
+Every glossary item is its own proposal on the chapter, so each term keeps its own author, discussion and history. The pending items for a chapter are grouped into **one glossary bundle** shown on that chapter's Glossary tab. Co-editors can approve the whole bundle in one action, or approve, edit or decline single items first and then approve the rest together. Approving the bundle inserts each accepted term at its alphabetical place in the `## Glossary` section.
+
+Gov Hub already approves grouped edits this way: the style-pass and dedup bundles (`patch_mode` `editorial_bundle` / `dedup_bundle`, one `dp_proposal_edit` per change, approved once on the Review tab). A `glossary_bundle` mode can reuse that, with one edit per term. The difference is that a single term can be declined without blocking the rest.
 
 The tab also shows **pending glossary proposals** (as the MTP tab shows its history) and a **"Defined elsewhere"** hint. When a term the workgroup adds already exists in another chapter's glossary, the tab shows that wording, so the two chapters can agree on it or clearly mark how their meanings differ.
 
@@ -102,6 +109,8 @@ Co-editors rewrite each lifted sentence into a plain-language definition: one or
 The composite is merge-only: nothing it does writes back to a chapter. If two chapters should agree on wording, that's a glossary proposal in one or both chapters, approved by their co-editors. A disagreement that isn't resolved in time is published as is, with both meanings shown. Quietly picking one is the "glossary capture" failure mode DP23 warns about.
 
 ## 5. What the prototype found (run of 2026-11-09, all 24 chapters, drafts only)
+
+*Rerun 2026-12-05 on the text synced 21 Nov: 542 terms, 447 ready-to-propose definitions across the 24 blocks, 5 divergent, 104 used but never defined (23 in 3+ chapters). See `docs/glossary-1.1-draft/README.md`.*
 
 - **533 candidate terms** across the book (154 used in 2+ chapters, 102 in 3+). A reviewed composite should land around 150–250 terms.
 - **Defined differently in two chapters:** *Extraction loops* (DP17, DP20), *Interoperability* (DP7, DP8), *Policy–execution gap* (DP13, DP15), *Semantic drift* (DP1, DP5), *Steward capture* (DP8, DP23), *Provenance* (DP10, DP11). The *Provenance* one is a false positive from DP10's list of term-object fields.

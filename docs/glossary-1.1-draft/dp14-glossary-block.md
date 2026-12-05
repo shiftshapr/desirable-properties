@@ -50,6 +50,6 @@
 
 **Transparent environments**: Visible context for rules, actors, and system state.
 
-**Trust signal integrity**: Provenance-backed indicators; anti‑Sybil protections.
+**Trust signal integrity**: Provenance-backed indicators; anti-Sybil protections.
 
 **Uncertainty accuracy**: Stated confidence tracks observed correctness.

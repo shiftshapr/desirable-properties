@@ -1,6 +1,6 @@
 ## Glossary
 
-**Agent**: An agent refers to any accountable actor operating in the meta-layer, whether human or AI.
+**Agent**: An agent refers to any actor capable of taking actions that affect shared environments, visibility, reputation, or outcomes within the Meta-Layer.
 
 **Context collapse**: Behavior in one space rarely follows a participant into another.
 
