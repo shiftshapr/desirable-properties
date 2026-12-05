@@ -22,11 +22,15 @@ test('an all-Abstain ballot counts toward the streak like any other', () => {
   assert.equal(v[0].longestStreak, 2);
 });
 
-test('streaks: weeks without a ballot never break a streak; open ballots do not count yet', () => {
+test('streaks: weeks without a ballot never break a streak; an open ballot counts once voted on (owner, 4 Dec)', () => {
   assert.deepEqual(streaks(['w1', 'w2', 'w4'], new Set(['w1', 'w2', 'w4'])), { current: 3, longest: 3 });
   const [ada] = participation(B, [row('w1', 'ada'), row('w2', 'ada'), row('w4', 'ada'), row('w5', 'ada'), row('nope', 'ada')], NOW);
   assert.deepEqual(ada.ballots.map((b) => b.slug), ['w1', 'w2', 'w4', 'w5']);
-  assert.equal(ada.currentStreak, 3);
+  assert.equal(ada.currentStreak, 4); // w5 is still open but already voted on
+  assert.equal(ada.longestStreak, 4);
+  // Not voted on the open w5 yet: the streak through w4 still stands until w5 closes.
+  const [bea] = participation(B, [row('w1', 'bea'), row('w2', 'bea'), row('w4', 'bea')], NOW);
+  assert.equal(bea.currentStreak, 3);
 });
 
 test('a merged second account counts once', () => {
