@@ -1,0 +1,25 @@
+name = "substack-mail-relay"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+# Outbound: the Worker can only send to this one verified address.
+send_email = [
+  { name = "OUTBOX", destination_address = "daveed@bridgit.io" },
+]
+
+[vars]
+OWNER_ADDRESS = "daveed@bridgit.io"
+OWNER_DOMAIN = "bridgit.io"
+RELAY_ADDRESS = "substack@reply.shiftshapr.com"
+RELAY_NAME = "Claude (Substack)"
+# The "Substack reply (email)" scheduled task (created 2026-12-01).
+ROUTINE_ID = "trig_018ZGLqekFLtwfMcGAc2PfDN"
+
+# Secrets (wrangler secret put): SEND_TOKEN, ROUTINE_TOKEN
+# Route: Email Routing rule "substack@reply.shiftshapr.com -> Worker substack-mail-relay" (dashboard).
+# HTTP: Custom domain relay.shiftshapr.com (or the workers.dev URL) for POST /send.
+
+# Replies queued for the hourly task when the reply task can't be fired (no ROUTINE_TOKEN).
+[[kv_namespaces]]
+binding = "INBOX"
+id = "6043ba9817fe44d3a01015a077505bcf"
