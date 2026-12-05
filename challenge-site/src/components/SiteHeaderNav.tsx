@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useId, useRef, useState } from 'react';
+import NavDropdownMenu from '@/components/NavDropdownMenu';
 import {
   DiscussPatchDesktopNav,
   DiscussPatchMobileNav,
@@ -73,6 +74,7 @@ function DesktopNavDropdown({
   const [open, setOpen] = useState(false);
   const menuId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
+  const menuRef = useRef<HTMLUListElement>(null);
   const pathname = usePathname();
   const childHrefs = (item.children ?? []).map((child) => child.href).filter(Boolean) as string[];
   const isActive =
@@ -90,7 +92,8 @@ function DesktopNavDropdown({
     if (!open) return;
 
     const onPointerDown = (event: MouseEvent) => {
-      if (!rootRef.current?.contains(event.target as Node)) {
+      const target = event.target as Node;
+      if (!rootRef.current?.contains(target) && !menuRef.current?.contains(target)) {
         setOpen(false);
       }
     };
@@ -148,11 +151,7 @@ function DesktopNavDropdown({
         </svg>
       </button>
       {open ? (
-        <ul
-          id={menuId}
-          role="menu"
-          className="absolute left-0 top-full z-50 mt-2 min-w-[280px] overflow-hidden rounded-xl border border-slate-700 bg-slate-900 py-1 shadow-xl shadow-black/40"
-        >
+        <NavDropdownMenu id={menuId} anchorRef={rootRef} menuRef={menuRef} minWidth={280}>
           {(item.children ?? []).map((child) => (
             <li key={child.href ?? child.label} role="none">
               <NavLink
@@ -164,7 +163,7 @@ function DesktopNavDropdown({
               />
             </li>
           ))}
-        </ul>
+        </NavDropdownMenu>
       ) : null}
     </div>
   );

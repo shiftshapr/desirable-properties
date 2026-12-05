@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useId, useRef, useState } from 'react';
+import NavDropdownMenu from '@/components/NavDropdownMenu';
 import DiscussPatchHelpModal from '@/components/DiscussPatchHelpModal';
 import { isDiscussPatchHelpDismissed } from '@/lib/discuss-patch-help';
 import { NAMED_TAB_TARGETS, openNamedTab } from '@/lib/named-tab';
@@ -52,12 +53,14 @@ export function DiscussPatchDesktopNav({ item }: { item: SiteNavLink }) {
   );
   const menuId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
+  const menuRef = useRef<HTMLUListElement>(null);
 
   useEffect(() => {
     if (!open) return;
 
     const onPointerDown = (event: MouseEvent) => {
-      if (!rootRef.current?.contains(event.target as Node)) {
+      const target = event.target as Node;
+      if (!rootRef.current?.contains(target) && !menuRef.current?.contains(target)) {
         setOpen(false);
       }
     };
@@ -120,11 +123,7 @@ export function DiscussPatchDesktopNav({ item }: { item: SiteNavLink }) {
         </svg>
       </button>
       {open ? (
-        <ul
-          id={menuId}
-          role="menu"
-          className="absolute left-0 top-full z-50 mt-2 min-w-[190px] overflow-hidden rounded-xl border border-slate-700 bg-slate-900 py-1 shadow-xl shadow-black/40"
-        >
+        <NavDropdownMenu id={menuId} anchorRef={rootRef} menuRef={menuRef} minWidth={190}>
           {(item.children ?? []).map((child) => (
             <li key={child.href ?? child.label} role="none">
               <ChildNavLink
@@ -136,7 +135,7 @@ export function DiscussPatchDesktopNav({ item }: { item: SiteNavLink }) {
               />
             </li>
           ))}
-        </ul>
+        </NavDropdownMenu>
       ) : null}
       <DiscussPatchHelpModal
         open={modalOpen}
