@@ -14,8 +14,8 @@ export default function VoterStreakList({ voters }: { voters: PublicParticipatio
       </h2>
       <p className="mt-3 max-w-3xl text-sm text-slate-400">
         Who has been voting on the weekly session ballots: participation only, never how anyone voted. The weekly
-        streak counts the session ballots in a row that someone voted on, up to the most recent closed one; a week
-        without a ballot does not break it. Hide your name on your{' '}
+        streak counts the session ballots in a row that someone voted on, this week&apos;s open ballot included once they
+        have voted on it; a week without a ballot does not break it. Hide your name on your{' '}
         <Link href="/account#participation" className="text-cyan-300 hover:text-cyan-200">account page</Link>.
         {voters.stale ? ' (The vote store is not answering right now; this is the last list we had.)' : null}
       </p>

@@ -20,9 +20,9 @@ export type VoterParticipation = {
 };
 
 /**
- * Streaks over the closed ballots in order. A ballot counts toward a streak when the voter answered it at all.
- * Weeks with no ballot are not in the list, so they never break a streak. The current streak ends with the most
- * recent closed ballot (0 if they did not vote on it).
+ * Streaks over the ballots in order (closed ones, plus any open one the voter has already voted on). A ballot counts
+ * toward a streak when the voter answered it at all. Weeks with no ballot are not in the list, so they never break a
+ * streak. The current streak ends with the last ballot in the list (0 if they did not vote on it).
  */
 export function streaks(closedInOrder: readonly string[], counted: ReadonlySet<string>): { current: number; longest: number } {
   let run = 0;
@@ -52,8 +52,11 @@ export function participation(
     set.add(r.ballot_slug);
     byVoter.set(id, set);
   }
+  const closedSet = new Set(closed);
   return [...byVoter.entries()].map(([userId, voted]) => {
-    const s = streaks(closed, voted);
+    // Owner, 4 Dec 2026: an open ballot already voted on counts (3 in a row with the last still open is 3); one not
+    // voted on yet does not break the streak until it closes.
+    const s = streaks(order.map((b) => b.slug).filter((x) => closedSet.has(x) || voted.has(x)), voted);
     return {
       userId,
       ballots: order.filter((b) => voted.has(b.slug)).map((b) => ({ slug: b.slug })),
