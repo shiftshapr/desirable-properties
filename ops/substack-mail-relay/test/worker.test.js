@@ -130,3 +130,24 @@ test('/inbox needs the token, lists and deletes', async () => {
   assert.equal(del.status, 200);
   assert.equal(INBOX.m.size, 0);
 });
+
+test('summary sent from Zoho to the relay is re-sent to the owner with Reply-To the relay', async () => {
+  const calls = mockFetch();
+  const sent = [];
+  const raw = ['From: Daveed <daveed@bridgit.io>', 'To: substack@reply.shiftshapr.com', 'Subject: Substack replies (midday): 2026-12-05',
+    'Message-ID: <z1@bridgit.io>', 'Content-Type: text/plain; charset=UTF-8', '', 'NEEDS YOU', '1. Marco', ''].join('\r\n');
+  const msg = { from: 'daveed@bridgit.io', rejected: null, headers: new Headers({ 'authentication-results': 'mx; dkim=pass header.d=bridgit.io' }),
+    raw: new Response(raw).body, setReject(r) { this.rejected = r; } };
+  await worker.email(msg, { ...env, OUTBOX: { send: async (m) => sent.push(m) } });
+  assert.equal(calls.length, 0);
+  assert.equal(sent.length, 1);
+  assert.equal(sent[0].to, 'daveed@bridgit.io');
+  assert.match(sent[0].raw, /\r\nReply-To: <substack@reply\.shiftshapr\.com>\r\n/);
+  assert.match(sent[0].raw, /Subject: Substack replies \(midday\): 2026-12-05/);
+});
+
+test('a reply ("Re: Substack ...") is not treated as a summary', async () => {
+  const { isSummary } = await import('../src/index.js');
+  assert.equal(isSummary('Re: Substack replies: 2026-12-05'), false);
+  assert.equal(isSummary('Substack weekly review: week of 2026-11-28'), true);
+});

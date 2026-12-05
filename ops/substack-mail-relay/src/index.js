@@ -78,6 +78,12 @@ async function handleInbox(request, env, url) {
   return json({ error: 'method not allowed' }, 405);
 }
 
+/** A new summary (not a reply): "Substack replies: ...", "Substack weekly review: ...", etc. */
+export function isSummary(subject) {
+  const s = String(subject || '').trim();
+  return /^Substack\b/i.test(s) && !/^(re|aw|fwd?|fw)\s*:/i.test(s);
+}
+
 async function handleInbound(message, env) {
   const from = bareAddress(message.from);
   if (from !== env.OWNER_ADDRESS.toLowerCase()) {
@@ -96,6 +102,21 @@ async function handleInbound(message, env) {
 
   const parsed = await PostalMime.parse(message.raw);
   const plain = parsed.text || (parsed.html || '').replace(/<[^>]+>/g, ' ');
+
+  // A summary the routine sent from Zoho to this address: re-send it to the owner
+  // from the relay, so the owner's reply comes back here.
+  if (isSummary(parsed.subject)) {
+    const domain = env.RELAY_ADDRESS.split('@')[1];
+    const raw = buildMime({
+      fromName: env.RELAY_NAME || 'Claude (Substack)', from: env.RELAY_ADDRESS, to: env.OWNER_ADDRESS,
+      replyTo: env.RELAY_ADDRESS, subject: String(parsed.subject).slice(0, 300), text: plain,
+      messageId: `<${crypto.randomUUID()}@${domain}>`,
+    });
+    await env.OUTBOX.send(new EmailMessage(env.RELAY_ADDRESS, env.OWNER_ADDRESS, raw));
+    console.log('summary relayed');
+    return;
+  }
+
   const { reply, quoted } = splitReply(plain);
   const text = buildFireText({
     from,
