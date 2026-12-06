@@ -4,9 +4,9 @@
 > **Source:** ML-Draft-002 (draft `j64tnris`), text fetched Gov Hub text as synced to desirable-properties 91e7f028 (2026-11-21T13:55:05+00:00).  
 > **Method:** definitions are lifted from the chapter itself, with section references. Co-editors rewrite each into a plain-language definition, then mark it accept, edit or drop.
 
-The chapter has no `## Glossary` section yet. `dp11-glossary-block.md` holds the 26 explicitly defined terms below as a ready-to-propose section, in alphabetical order. Entries marked *usage in context* need a definition written first.
+The chapter has no `## Glossary` section yet. `dp11-glossary-block.md` holds the 25 explicitly defined terms below as a ready-to-propose section, in alphabetical order. Entries marked *usage in context* need a definition written first.
 
-30 candidate terms.
+29 candidate terms.
 
 ### Agent
 
@@ -149,14 +149,6 @@ The chapter has no `## Glossary` section yet. `dp11-glossary-block.md` holds the
 **Draft definition** (§5.13.1): Outputs that breach defined governance rules.
 
 - Source: bold label definition · used 1× in DP11
-- Plain-language definition: _to be written by co-editors_
-- Review: [ ] accept  [ ] edit  [ ] drop
-
-### Provenance
-
-**Draft definition** (§5.7): Sources, citations, and dependency chains.
-
-- Source: bold label definition · used 4× in DP11 · also appears in DP1, DP2, DP3, DP4, DP5, DP6, DP7, DP8, DP9, DP10, DP12, DP13, DP14, DP15, DP16, DP17, DP18, DP19, DP20, DP21, DP22, DP23, DP24
 - Plain-language definition: _to be written by co-editors_
 - Review: [ ] accept  [ ] edit  [ ] drop
 

@@ -134,9 +134,9 @@ The script is read-only against Gov Hub: it uses only the public `workgroups` an
 
 ## 7. Still open
 
-1. **Book-wide terms with no home chapter** (meta-layer, ML-Draft, ML-RFC, Overweb…). Either the front matter gets its own `## Glossary` section, which the composite would also read, or the steward assigns each term to a DP.
+1. ~~Book-wide terms with no home chapter.~~ **Decided 6 Dec:** the front matter gets its own glossary (`frontmatter-glossary-block.md`) for Meta-Layer, Metaweb, Overweb, ML-Draft, ML-RFC and Rough consensus. Other widely used terms get a home DP (for example Sybil in DP1).
 2. **Who handles "defined differently" cases:** the steering group, or an appointed glossary steward.
 3. **The 1.1 schedule** for seeding and reviewing glossaries. No dates are proposed here.
-4. **Whether to allow an assisted pass** for plain-language drafts.
+4. ~~Whether to allow an assisted pass.~~ **Decided 6 Dec:** yes, for terms the chapters use but never define, and for conflicts the chapters' own wording can't settle. Such definitions are kept in `glossary-1.1-draft/glossary-rulings.json`, list the passages they draw on, and are labelled *machine-drafted* in the composite until co-editors approve their own wording.
 
 Not covered here: Version 1.2 images (a separate effort); translating glossary entries (DP23; the JSON has a `translations` field ready).

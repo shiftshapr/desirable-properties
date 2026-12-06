@@ -22,8 +22,6 @@
 
 **Prepare**: Orient, understand context, identify goals.
 
-**Provenance**: Authors, sources, discussion threads.
-
 **Reflect**: Demonstrate learning, insight, or changed understanding.
 
 **Severity**: Low, medium, high.

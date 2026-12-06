@@ -32,8 +32,6 @@
 
 **Policy violations**: Outputs that breach defined governance rules.
 
-**Provenance**: Sources, citations, and dependency chains.
-
 **Rate limits**: Frequency and volume constraints.
 
 **Repeated feedback signals**: Multiple negative or high-severity feedback events (DP18).

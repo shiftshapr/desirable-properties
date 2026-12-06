@@ -80,7 +80,7 @@ The chapter has no `## Glossary` section yet. `dp20-glossary-block.md` holds the
 - Plain-language definition: _to be written by co-editors_
 - Review: [ ] accept  [ ] edit  [ ] drop
 
-### Extraction loops
+### Extraction loops (community value)
 
 **Draft definition** (§7): Value flows outward despite community contribution.
 

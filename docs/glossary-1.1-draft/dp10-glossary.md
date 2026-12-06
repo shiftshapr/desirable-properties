@@ -4,9 +4,9 @@
 > **Source:** ML-Draft-017 (draft `q8q132sr`), text fetched Gov Hub text as synced to desirable-properties 91e7f028 (2026-11-21T13:55:05+00:00).  
 > **Method:** definitions are lifted from the chapter itself, with section references. Co-editors rewrite each into a plain-language definition, then mark it accept, edit or drop.
 
-The chapter has no `## Glossary` section yet. `dp10-glossary-block.md` holds the 19 explicitly defined terms below as a ready-to-propose section, in alphabetical order. Entries marked *usage in context* need a definition written first.
+The chapter has no `## Glossary` section yet. `dp10-glossary-block.md` holds the 18 explicitly defined terms below as a ready-to-propose section, in alphabetical order. Entries marked *usage in context* need a definition written first.
 
-30 candidate terms.
+29 candidate terms.
 
 ### Agent
 
@@ -157,14 +157,6 @@ The chapter has no `## Glossary` section yet. `dp10-glossary-block.md` holds the
 **Usage in context (no explicit definition found)** (§9.1): Introduce concepts in stages: presence, overlays, trust signals, annotations, zones, governance, credentials, and AI agents.
 
 - Source: book-wide term (DP10 §5.5 list) · used 4× in DP10 · also appears in DP1, DP2, DP4, DP5, DP6, DP8, DP9, DP11, DP14, DP19, DP20, DP21, DP22
-- Plain-language definition: _to be written by co-editors_
-- Review: [ ] accept  [ ] edit  [ ] drop
-
-### Provenance
-
-**Draft definition** (§5.5.1): Authors, sources, discussion threads.
-
-- Source: bold label definition · used 11× in DP10 · also appears in DP1, DP2, DP3, DP4, DP5, DP6, DP7, DP8, DP9, DP11, DP12, DP13, DP14, DP15, DP16, DP17, DP18, DP19, DP20, DP21, DP22, DP23, DP24
 - Plain-language definition: _to be written by co-editors_
 - Review: [ ] accept  [ ] edit  [ ] drop
 

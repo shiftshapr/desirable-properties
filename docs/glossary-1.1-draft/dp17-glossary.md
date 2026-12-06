@@ -80,7 +80,7 @@ The chapter has no `## Glossary` section yet. `dp17-glossary-block.md` holds the
 - Plain-language definition: _to be written by co-editors_
 - Review: [ ] accept  [ ] edit  [ ] drop
 
-### Extraction loops
+### Extraction loops (revenue)
 
 **Draft definition** (§9): Revenue tied to attention, data, or speculation drives behaviors that degrade user welfare.
 

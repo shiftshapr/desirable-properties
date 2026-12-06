@@ -18,7 +18,7 @@
 
 **Direct payment (subscriptions, usage fees)**: Clearest alignment between payer and beneficiary; risks exclusion and paywalled participation.
 
-**Extraction loops**: Revenue tied to attention, data, or speculation drives behaviors that degrade user welfare.
+**Extraction loops (revenue)**: Revenue tied to attention, data, or speculation drives behaviors that degrade user welfare.
 
 **Funding illusion**: Commitments exceed available resources.
 
