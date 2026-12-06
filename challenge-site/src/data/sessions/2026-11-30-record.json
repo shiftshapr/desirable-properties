@@ -19,8 +19,8 @@
       "id": "book-club",
       "navLabel": "Book club",
       "eyebrow": "Book club",
-      "heading": "Next week: the draft Rights chapter",
-      "body": "This meeting’s book club read the front matter of *The Layered Web*. Next week’s reads the draft Rights chapter, which maps rights to the desirable properties. If you have not read the Foreword yet, read it too.",
+      "heading": "Next week: the draft Rights chapter and the Metaweb Charter",
+      "body": "This meeting’s book club read the front matter of *The Layered Web*. Next week’s reads the draft Rights chapter, which maps rights to the desirable properties, and the Metaweb Charter, the Meta-Layer Guild’s draft charter for stewarding the meta-layer, which comes up in almost every session. If you have not read the Foreword yet, read it too.",
       "links": [
         {
           "label": "Read the draft Rights chapter (Gov Hub) →",
@@ -31,6 +31,12 @@
         {
           "label": "Comment on it in Google Docs",
           "href": "https://docs.google.com/document/d/1DMfFh9QvCyKza9bJXLJDvvnYexOhaiH2UkeMdl1c6SA/edit",
+          "style": "text",
+          "external": true
+        },
+        {
+          "label": "Read the Metaweb Charter (Gov Hub) →",
+          "href": "https://interfacehub.net/doc/draft/ML-Draft-029/read/",
           "style": "text",
           "external": true
         },

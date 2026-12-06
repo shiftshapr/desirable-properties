@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { bookClubHref } from '@/data/book-club';
+import { METAWEB_CHARTER_URL, RIGHTS_CHAPTER_DRAFT_URL, bookClubHref } from '@/data/book-club';
 import { LocalTime } from '@/components/time/LocalTime';
 
 const linkClass = 'text-cyan-300 hover:text-cyan-200';
@@ -11,7 +11,6 @@ const linkClass = 'text-cyan-300 hover:text-cyan-200';
  *
  * `on` is the page it is shown on: the wording that points at "this meeting" and "the next session" differs.
  */
-const RIGHTS_CHAPTER_DRAFT_URL = 'https://interfacehub.net/doc/draft/ML-Draft-058/read/';
 const RIGHTS_CHAPTER_COMMENT_DOC_URL = 'https://docs.google.com/document/d/1DMfFh9QvCyKza9bJXLJDvvnYexOhaiH2UkeMdl1c6SA/edit';
 
 export default function BookClubStartsBlock({ on, className = 'mt-8' }: { on: 'decided' | 'session'; className?: string }) {
@@ -26,7 +25,7 @@ export default function BookClubStartsBlock({ on, className = 'mt-8' }: { on: 'd
         whether or not you contributed to the book.
       </p>
       <p className="mt-2 text-sm text-slate-300">
-        Salwa El Mais moved it and Leandra Preston seconded. Next meeting: <LocalTime iso="2026-12-07T18:00:00Z" style="long" fallback="Monday 7 December, 10:00 a.m. Pacific (6:00 p.m. UTC)" />, reading the proposed Rights chapter.
+        Salwa El Mais moved it and Leandra Preston seconded. Next meeting: <LocalTime iso="2026-12-07T18:00:00Z" style="long" fallback="Monday 7 December, 10:00 a.m. Pacific (6:00 p.m. UTC)" />, reading the proposed Rights chapter and the Metaweb Charter.
       </p>
       <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
         <a href={RIGHTS_CHAPTER_DRAFT_URL} target="_blank" rel="noopener noreferrer" className="inline-flex rounded-lg bg-cyan-300 px-5 py-2.5 font-semibold text-slate-950 no-underline hover:bg-cyan-200">
@@ -34,6 +33,9 @@ export default function BookClubStartsBlock({ on, className = 'mt-8' }: { on: 'd
         </a>
         <a href={RIGHTS_CHAPTER_COMMENT_DOC_URL} target="_blank" rel="noopener noreferrer" className={linkClass}>
           Comment on it in Google Docs
+        </a>
+        <a href={METAWEB_CHARTER_URL} target="_blank" rel="noopener noreferrer" className={linkClass}>
+          Read the Metaweb Charter →
         </a>
         <Link href={bookClubHref()} className="inline-flex rounded-lg border border-cyan-300 px-5 py-2.5 font-semibold text-cyan-200 no-underline hover:bg-cyan-300/10">
           Book Club pad →
@@ -44,7 +46,7 @@ export default function BookClubStartsBlock({ on, className = 'mt-8' }: { on: 'd
   );
 }
 
-/** On the 30 November session pad: the club has started; the next meeting reads the proposed Rights chapter (decided 30 Nov). */
+/** On the 30 November session pad: the club has started; the next meeting reads the proposed Rights chapter (decided 30 Nov) and the Metaweb Charter (owner, 6 Dec). */
 function BookClubNextBlock({ className }: { className: string }) {
   return (
     <section id="book-club" aria-labelledby="book-club-heading" className={`${className} scroll-mt-24 rounded-2xl border border-cyan-500/60 bg-cyan-950/30 px-5 py-5 sm:px-6`}>
@@ -57,7 +59,8 @@ function BookClubNextBlock({ className }: { className: string }) {
       </p>
       <p className="mt-2 text-sm text-slate-300">
         Next meeting: <LocalTime iso="2026-12-07T18:00:00Z" style="long" fallback="Monday 7 December, 10:00 a.m. Pacific (6:00 p.m. UTC)" />. We decided to read the proposed Rights
-        chapter. Read it before the session if you can, and bring a question or insight.
+        chapter, and we are adding the Metaweb Charter, which comes up in almost every session. Read them before the
+        session if you can, and bring a question or insight.
       </p>
       <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
         <a href={RIGHTS_CHAPTER_DRAFT_URL} target="_blank" rel="noopener noreferrer" className="inline-flex rounded-lg bg-cyan-300 px-5 py-2.5 font-semibold text-slate-950 no-underline hover:bg-cyan-200">
@@ -65,6 +68,9 @@ function BookClubNextBlock({ className }: { className: string }) {
         </a>
         <a href={RIGHTS_CHAPTER_COMMENT_DOC_URL} target="_blank" rel="noopener noreferrer" className={linkClass}>
           Comment on it in Google Docs
+        </a>
+        <a href={METAWEB_CHARTER_URL} target="_blank" rel="noopener noreferrer" className={linkClass}>
+          Read the Metaweb Charter →
         </a>
         <Link href={bookClubHref()} className="inline-flex rounded-lg border border-cyan-300 px-5 py-2.5 font-semibold text-cyan-200 no-underline hover:bg-cyan-300/10">
           Book Club pad →

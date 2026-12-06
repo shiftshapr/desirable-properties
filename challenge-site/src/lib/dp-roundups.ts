@@ -155,7 +155,7 @@ const sessions: readonly SessionInput[] = [
     ...listeningExperiment(3, '2026-12-07', 'https://luma.com/ihn1dfw9',
     'Growing the book',
     'Growing the book: chapter titles, a case studies appendix, a book club and bookathons.',
-    'This week: growing the book. How a chapter can change its title, and how the book grows. We\'ll cover a case studies appendix, a book club, and university "bookathons". We open with the record and outcomes from 30 November.'),
+    'This week: growing the book. How a chapter can change its title, and how the book grows. We\'ll cover a case studies appendix, a book club, and university "bookathons". We open with the record and outcomes from 30 November. The book club reads the draft Rights chapter and the Metaweb Charter; read them first if you can.'),
   },
   {
     reviewDocUrl: 'https://docs.google.com/document/d/1Zv8WjINlQ1UxgU1HZIOBMeS0OiJ80bRKQxVcpaO0ajo/edit',
