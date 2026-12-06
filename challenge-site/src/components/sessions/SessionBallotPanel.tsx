@@ -10,9 +10,13 @@ import { provenanceFor } from '@/lib/sessions/option-provenance';
 import { withScreening } from '@/lib/sessions/option-provenance-core';
 
 import {
+  ABSTAIN,
+  APPROVAL_SEP,
+  approvalPicks,
   outcomeText,
   quorumText,
   type BallotDefinition,
+  type BallotQuestion,
   type BallotResults,
   type BallotStatus,
   type HeldBackQuestion,
@@ -92,7 +96,7 @@ export default function SessionBallotPanel({ ballot, status, signedIn, signInHre
   // After screening: options on the ballot read "On the ballot"; held-back ones "Screened out".
   const screened = Boolean(ballot.screenedBy) && votable !== null;
   const dirty = useMemo(
-    () => Object.entries(choices).some(([k, v]) => saved[k] !== v),
+    () => Object.entries(choices).some(([k, v]) => v !== '' && saved[k] !== v),
     [choices, saved],
   );
   const answered = Object.keys(saved).length;
@@ -102,7 +106,7 @@ export default function SessionBallotPanel({ ballot, status, signedIn, signInHre
     setSaving(true);
     setMessage(null);
     try {
-      const votes = Object.fromEntries(Object.entries(choices).filter(([k, v]) => saved[k] !== v));
+      const votes = Object.fromEntries(Object.entries(choices).filter(([k, v]) => v !== '' && saved[k] !== v));
       const res = await fetch(api, {
         method: 'POST',
         credentials: 'same-origin',
@@ -124,6 +128,18 @@ export default function SessionBallotPanel({ ballot, status, signedIn, signInHre
     } finally {
       setSaving(false);
     }
+  }
+
+  /** Approval question: tick or untick one option. Abstain is ticked alone and clears the others. */
+  function toggleApproval(q: BallotQuestion, key: string) {
+    setChoices((c) => {
+      const now = approvalPicks(c[q.key]);
+      let next: string[];
+      if (key === ABSTAIN) next = now.includes(ABSTAIN) ? [] : [ABSTAIN];
+      else next = now.includes(key) ? now.filter((k) => k !== key) : [...now.filter((k) => k !== ABSTAIN), key];
+      const ordered = q.options.map((o) => o.key).filter((k) => next.includes(k));
+      return { ...c, [q.key]: ordered.join(APPROVAL_SEP) };
+    });
   }
 
   return (
@@ -189,6 +205,9 @@ export default function SessionBallotPanel({ ballot, status, signedIn, signInHre
                 <legend className="font-semibold text-white">
                   {q.n}. {q.question}
                 </legend>
+                {q.kind === 'approval' ? (
+                  <p className="mt-1 text-sm text-slate-400">Tick every option you support, or Abstain on its own.</p>
+                ) : null}
                 <div className="mt-2 space-y-1.5">
                   {q.options.map((o) => {
                     const count = result?.options.find((x) => x.key === o.key)?.votes;
@@ -199,14 +218,25 @@ export default function SessionBallotPanel({ ballot, status, signedIn, signInHre
                         key={o.key}
                         className={`flex items-start gap-2 rounded-md px-2 py-1 text-sm text-slate-200 ${canVote ? 'cursor-pointer hover:bg-slate-800/60' : ''}`}
                       >
-                        <input
-                          type="radio"
-                          name={`${ballot.slug}-${q.key}`}
-                          value={o.key}
-                          checked={choices[q.key] === o.key}
-                          onChange={() => setChoices((c) => ({ ...c, [q.key]: o.key }))}
-                          className="mt-0.5 accent-cyan-400"
-                        />
+                        {q.kind === 'approval' ? (
+                          <input
+                            type="checkbox"
+                            name={`${ballot.slug}-${q.key}`}
+                            value={o.key}
+                            checked={approvalPicks(choices[q.key]).includes(o.key)}
+                            onChange={() => toggleApproval(q, o.key)}
+                            className="mt-0.5 accent-cyan-400"
+                          />
+                        ) : (
+                          <input
+                            type="radio"
+                            name={`${ballot.slug}-${q.key}`}
+                            value={o.key}
+                            checked={choices[q.key] === o.key}
+                            onChange={() => setChoices((c) => ({ ...c, [q.key]: o.key }))}
+                            className="mt-0.5 accent-cyan-400"
+                          />
+                        )}
                         <span>
                           {o.label}
                           {count !== undefined ? <span className="ml-2 text-slate-400">({count})</span> : null}

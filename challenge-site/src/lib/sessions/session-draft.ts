@@ -17,6 +17,8 @@ export type SessionDraft = {
       question: string;
       options: string[];
       label: DraftLabel;
+      /** Approval (multi-select): voters tick any of the options. The ballot question uses kind 'approval'. */
+      multi?: boolean;
       /** A dated note, shown under the context, when the host corrected the context after the review. Optional. */
       correction?: string;
     }>;

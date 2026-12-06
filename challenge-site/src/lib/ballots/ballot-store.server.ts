@@ -14,6 +14,7 @@ import { getDpPool } from '@/lib/dp-db';
 import { allowHit } from '@/lib/listening/rate-limit.server';
 import { forgetPublic, PAD_VOTES_SCOPE, padVotesBackend, padVotesFetch, padVotesPublic } from '@/lib/pad-votes/govhub.server';
 import type { BallotResults } from '@/lib/ballots/ballot-core';
+import { storeVotes } from '@/lib/ballots/ballot-core';
 
 /** Real dependencies for the ballot handlers (ballot-core.ts). Reads never create tables. */
 
@@ -268,7 +269,7 @@ async function govhubSaveVotes(def: BallotDefinition, _userId: string, votes: Re
   const r = await padVotesFetch<{ cast_at: string }>(`/ballots/${PAD_VOTES_SCOPE}/${encodeURIComponent(def.slug)}/vote`, {
     as: 'user',
     method: 'POST',
-    body: { votes },
+    body: { votes: storeVotes(def, votes) },
   });
   if (r.ok) {
     forgetPublic(`/ballots/${PAD_VOTES_SCOPE}/${def.slug}`);
