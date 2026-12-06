@@ -4,6 +4,7 @@ import { usePathname } from 'next/navigation';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import SiteModalsBanner from '@/components/SiteModalsBanner';
+import SignInHelp from '@/components/SignInHelp';
 import type { AuthUser } from '@/lib/auth-types';
 import { AuthProvider } from '@/lib/auth-context';
 import type { SiteNavLink } from '@/lib/siteNav';
@@ -37,6 +38,7 @@ export default function SiteShell({
         </main>
         {isAgentPage ? null : <SiteFooter />}
         {isAgentPage ? null : <SiteModalsBanner />}
+        <SignInHelp />
       </div>
     </AuthProvider>
   );

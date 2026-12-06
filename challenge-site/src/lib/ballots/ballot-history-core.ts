@@ -69,6 +69,10 @@ export function outcomeTone(q: QuestionResult): OutcomeTone {
       return 'passed';
     case 'not_passed':
       return 'not_passed';
+    case 'approval':
+      // Passed when at least one option passed; open when none passed but one is kept open for review.
+      if (q.outcome.options.some((o) => o.result === 'passed')) return 'passed';
+      return q.outcome.options.some((o) => o.result === 'open_for_review') ? 'open' : 'not_passed';
     case 'tie':
     case 'open_for_review':
     case 'below_quorum':

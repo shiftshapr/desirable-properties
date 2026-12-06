@@ -19,6 +19,12 @@ import type { DraftLabel } from '@/lib/sessions/session-draft';
  */
 
 export const ABSTAIN = 'abstain';
+/**
+ * Approval (multi-select) questions: a voter ticks any of the options. The answer is stored as one string, the
+ * ticked option keys in the ballot's order joined by APPROVAL_SEP ("learning+steward"), so a voter still has one
+ * row per question in either store (Gov Hub's pad_ballot_choice uses the same separator). Abstain is ticked alone.
+ */
+export const APPROVAL_SEP = '+';
 
 export type BallotOption = { key: string; label: string };
 
@@ -32,8 +38,11 @@ export type BallotQuestion = {
   correction?: string;
   /** Provenance label shown beside the context (owner spec §5), when one applies. */
   label?: Exclude<DraftLabel, null>;
-  /** yes_no: passes with more Yes than No. choice: the option with the most votes wins. Abstain never decides. */
-  kind: 'yes_no' | 'choice';
+  /**
+   * yes_no: passes with more Yes than No. choice: the option with the most votes wins. approval: tick any of the
+   * options; each option is decided on its own (see approvalOptionResult). Abstain never decides.
+   */
+  kind: 'yes_no' | 'choice' | 'approval';
   options: BallotOption[];
 };
 
@@ -97,8 +106,17 @@ export type QuestionResult = {
 };
 
 /** The outcome by the count alone, before the quorum is applied. */
+export type ApprovalOptionOutcome = {
+  key: string;
+  label: string;
+  votes: number;
+  result: 'passed' | 'not_passed' | 'open_for_review';
+};
+
 export type CountedOutcome =
   | { result: 'passed' | 'not_passed' | 'open_for_review'; yes: number; no: number }
+  /** An approval question: every option decided on its own, out of `answered` (the voters who did not abstain). */
+  | { result: 'approval'; answered: number; options: ApprovalOptionOutcome[] }
   | { result: 'winner'; option: string; label: string }
   | { result: 'tie'; options: string[]; labels: string[] }
   | { result: 'no_votes' };
@@ -135,6 +153,10 @@ export function checkDefinition(def: BallotDefinition): string[] {
     if (q.kind === 'yes_no' && !(opts.has('yes') && opts.has('no') && opts.size === 3)) {
       errors.push(`${q.key}: yes_no must have exactly yes, no, abstain`);
     }
+    if (q.kind === 'approval') {
+      if (q.options.length < 3) errors.push(`${q.key}: approval needs at least two options besides Abstain`);
+      if (q.options.some((o) => o.key.includes(APPROVAL_SEP))) errors.push(`${q.key}: option keys cannot contain ${APPROVAL_SEP}`);
+    }
   });
   const o = new Date(def.opensAt).getTime();
   const c = new Date(def.closesAt).getTime();
@@ -142,7 +164,33 @@ export function checkDefinition(def: BallotDefinition): string[] {
   return errors;
 }
 
-/** Votes from a request body: { votes: { q1: "yes", ... } }. Unknown questions or options are refused, not dropped. */
+/**
+ * An approval answer as the stored string: the ticked keys in the ballot's order, or null when it is not a valid
+ * answer (nothing ticked, an unknown or repeated option, or Abstain together with an option). Takes a list or a
+ * string already joined with APPROVAL_SEP.
+ */
+export function approvalAnswer(q: BallotQuestion, value: unknown): string | null {
+  const picked = Array.isArray(value) ? value : typeof value === 'string' ? value.split(APPROVAL_SEP) : null;
+  if (!picked || picked.length === 0 || picked.some((p) => typeof p !== 'string')) return null;
+  const keys = q.options.map((o) => o.key);
+  if (new Set(picked).size !== picked.length || picked.some((p) => !keys.includes(p as string))) return null;
+  if (picked.includes(ABSTAIN) && picked.length > 1) return null;
+  return keys.filter((k) => picked.includes(k)).join(APPROVAL_SEP);
+}
+
+/** Votes as Gov Hub's vote endpoint takes them: an approval answer as a list of option keys, the rest unchanged. */
+export function storeVotes(def: Pick<BallotDefinition, 'questions'>, votes: Record<string, string>): Record<string, string | string[]> {
+  return Object.fromEntries(
+    Object.entries(votes).map(([k, v]) => [k, def.questions.find((q) => q.key === k)?.kind === 'approval' ? approvalPicks(v) : v]),
+  );
+}
+
+/** The ticked option keys of a stored approval answer. */
+export function approvalPicks(answer: string | undefined): string[] {
+  return answer ? answer.split(APPROVAL_SEP).filter(Boolean) : [];
+}
+
+/** Votes from a request body: { votes: { q1: "yes", q2: ["a", "c"], ... } }. Unknown questions or options are refused, not dropped. */
 export function parseVotes(
   def: BallotDefinition,
   body: unknown,
@@ -153,6 +201,12 @@ export function parseVotes(
   for (const [qKey, value] of Object.entries(raw as Record<string, unknown>)) {
     const q = def.questions.find((x) => x.key === qKey);
     if (!q) return { ok: false, error: `Unknown question: ${qKey.slice(0, 40)}` };
+    if (q.kind === 'approval') {
+      const answer = approvalAnswer(q, value);
+      if (!answer) return { ok: false, error: `Tick one or more options for question ${q.n}, or Abstain on its own.` };
+      votes[q.key] = answer;
+      continue;
+    }
     const opt = typeof value === 'string' ? q.options.find((o) => o.key === value) : undefined;
     if (!opt) return { ok: false, error: `Unknown option for question ${q.n}.` };
     votes[q.key] = opt.key;
@@ -174,6 +228,30 @@ export function twoTierResult(yes: number, no: number): 'passed' | 'open_for_rev
 }
 
 /**
+ * One option of an approval question: its share of the voters who answered without abstaining. Under 'two_tier'
+ * the 16 Nov rule applies to each option (60% or more passes, 50% to under 60% stays open for review); under
+ * 'plurality' an option passes when more than half of them ticked it.
+ */
+export function approvalOptionResult(
+  approval: BallotDefinition['approval'],
+  votes: number,
+  answered: number,
+): ApprovalOptionOutcome['result'] {
+  if (answered <= 0) return 'not_passed';
+  if (approval === 'two_tier') return twoTierResult(votes, answered - votes);
+  return 2 * votes > answered ? 'passed' : 'not_passed';
+}
+
+function approvalOutcome(def: Pick<BallotDefinition, 'approval'>, q: Pick<QuestionResult, 'ballots' | 'abstain' | 'options'>): CountedOutcome {
+  const answered = q.ballots - q.abstain;
+  const options = q.options
+    .filter((o) => o.key !== ABSTAIN)
+    .map((o) => ({ key: o.key, label: o.label, votes: o.votes, result: approvalOptionResult(def.approval, o.votes, answered) }));
+  if (answered <= 0) return { result: 'no_votes' };
+  return { result: 'approval', answered, options };
+}
+
+/**
  * The ballot's rules applied to counted results. Counts are never changed. Under 'two_tier' the outcome of a Yes/No
  * question is re-read (a store that counts with the plurality rule, Gov Hub, is re-read here). With a quorum, every
  * outcome but 'no_votes' becomes 'below_quorum' when too few accounts voted. Safe to apply more than once.
@@ -181,6 +259,8 @@ export function twoTierResult(yes: number, no: number): 'passed' | 'open_for_rev
 export function applyApproval(def: Pick<BallotDefinition, 'approval' | 'quorum'>, results: BallotResults): BallotResults {
   const questions = results.questions.map((q) => {
     const counted = q.outcome.result === 'below_quorum' ? q.outcome.counted : q.outcome;
+    // An approval question is always re-read from its counts (Gov Hub reports a plurality winner for it).
+    if (q.kind === 'approval') return { ...q, outcome: approvalOutcome(def, q) };
     if (def.approval !== 'two_tier' || q.kind !== 'yes_no' || counted.result === 'no_votes') return { ...q, outcome: counted };
     const yes = q.options.find((o) => o.key === 'yes')?.votes ?? 0;
     const no = q.options.find((o) => o.key === 'no')?.votes ?? 0;
@@ -246,10 +326,12 @@ export function tallyBallot(def: BallotDefinition, rows: readonly VoteRow[]): Ba
     const counts = new Map<string, number>(q.options.map((o) => [o.key, 0]));
     const seen = new Set<string>();
     for (const r of rows) {
-      if (r.question_key !== q.key || seen.has(r.user_id) || !counts.has(r.option_key)) continue;
+      if (r.question_key !== q.key || seen.has(r.user_id)) continue;
+      const picks = (q.kind === 'approval' ? approvalPicks(r.option_key) : [r.option_key]).filter((p) => counts.has(p));
+      if (picks.length === 0) continue;
       seen.add(r.user_id);
       voters.add(r.user_id);
-      counts.set(r.option_key, (counts.get(r.option_key) || 0) + 1);
+      for (const p of picks) counts.set(p, (counts.get(p) || 0) + 1);
     }
     const options = q.options.map((o) => ({ key: o.key, label: o.label, votes: counts.get(o.key) || 0 }));
     const abstain = counts.get(ABSTAIN) || 0;
@@ -257,6 +339,8 @@ export function tallyBallot(def: BallotDefinition, rows: readonly VoteRow[]): Ba
     let outcome: QuestionResult['outcome'];
     if (deciding.every((o) => o.votes === 0)) {
       outcome = { result: 'no_votes' };
+    } else if (q.kind === 'approval') {
+      outcome = approvalOutcome(def, { ballots: seen.size, abstain, options });
     } else if (q.kind === 'yes_no') {
       const yes = counts.get('yes') || 0;
       const no = counts.get('no') || 0;
@@ -289,6 +373,15 @@ export function outcomeText(r: QuestionResult): string {
       return `Most votes: ${o.label}`;
     case 'tie':
       return `Tie: ${o.labels.join(' / ')}`;
+    case 'approval': {
+      const part = (res: ApprovalOptionOutcome['result'], head: string) => {
+        const hit = o.options.filter((x) => x.result === res);
+        return hit.length ? `${head}: ${hit.map((x) => `${x.label} (${x.votes} of ${o.answered})`).join(', ')}.` : '';
+      };
+      return [part('passed', 'Passed'), part('open_for_review', 'Kept open for review'), part('not_passed', 'Not passed')]
+        .filter(Boolean)
+        .join(' ');
+    }
     default:
       return 'No votes';
   }
