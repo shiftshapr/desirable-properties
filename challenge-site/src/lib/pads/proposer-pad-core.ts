@@ -1,0 +1,168 @@
+/**
+ * Proposer pads (/pads/propose/<slug>): one private page per outside proposer, where they decide the DP proposals we
+ * drafted from what they sent. The pad is configured and stored in Gov Hub (routes/proposer_pads_api.py); this site
+ * shows it and forwards the signed-in member's actions with their own session. Pure: scripts/proposer-pad.test.mjs.
+ *
+ * Owner decisions, 6 Dec 2026: the pad lives on desirableproperties.org and is configured via Gov Hub; a card question
+ * goes only to the preparer until the proposer shares it with the workgroup; one email per change; co-editors or
+ * steering can mark an open question settled. Approval files a proposal; it does not put it in the book.
+ */
+import { diffWords, type DiffOp } from '@/lib/textDiff';
+
+export type PadNote = {
+  id: string;
+  kind: 'comment' | 'question' | 'reply';
+  author: string;
+  role: string;
+  body: string;
+  private: boolean;
+  sharedAt: string | null;
+  parentId: string | null;
+  createdAt: string | null;
+};
+
+export type PadCard = {
+  n: number;
+  id: string;
+  dp: string;
+  draftRef: string;
+  group: string | null;
+  section: string | null;
+  title: string;
+  patchMode: 'replace' | 'insert' | 'insert_after';
+  originalText: string;
+  proposedText: string;
+  rationale: string;
+  version: number;
+  seedText: string;
+  editedBy: string | null;
+  status: 'open' | 'approved' | 'declined' | 'filed';
+  declineReason: string | null;
+  filed: { proposalId: string; status: string; label: string; reviewNote?: string | null } | null;
+  notes: PadNote[];
+  can: { edit: boolean; decide: boolean; ask: boolean; reply: boolean };
+};
+
+export type PadQuestion = {
+  n: number;
+  id: string;
+  text: string;
+  affects: number[];
+  answer: string | null;
+  answeredAt: string | null;
+  status: 'open' | 'answered' | 'settled';
+  settledBy: string | null;
+  settledAt: string | null;
+  comments: PadNote[];
+  can: { answer: boolean; comment: boolean; settle: boolean };
+};
+
+export type ProposerPad = {
+  slug: string;
+  title: string;
+  proposerName: string;
+  intro: string | null;
+  source: { title: string | null; text: string | null; url: string | null };
+  evaluation: { summary: string | null; url: string | null };
+  window: { label: string | null; closesAt: string | null; closed: boolean };
+  preparedBy: string;
+  viewer: { roles: string[]; label: string };
+  questions: PadQuestion[];
+  cards: PadCard[];
+  counts: { open: number; approved: number; declined: number; filed: number };
+  copy: { approve: string; file: string };
+  can: { file: boolean };
+};
+
+const SLUG_RE = /^[a-z0-9][a-z0-9-]{2,79}$/;
+const NOTE_ID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+export function isPadSlug(slug: string): boolean {
+  return SLUG_RE.test(String(slug || ''));
+}
+
+/**
+ * The Gov Hub path for one pad action, or null when the request is not one of the pad's own actions. The proxy only
+ * ever forwards these, so a crafted path cannot reach any other Gov Hub endpoint with the member's session.
+ */
+export function proposerPadApiPath(slug: string, parts: string[], method: 'GET' | 'POST'): string | null {
+  if (!isPadSlug(slug)) return null;
+  const base = `/api/proposer-pads/${slug}/`;
+  const p = (parts || []).map((s) => String(s || ''));
+  if (method === 'GET') return p.length === 0 ? base : null;
+  if (p.length === 1 && p[0] === 'file') return `${base}file/`;
+  if (p.length === 3 && p[0] === 'questions' && /^\d{1,2}$/.test(p[1]) && ['answer', 'comments', 'settle'].includes(p[2])) {
+    return `${base}questions/${Number(p[1])}/${p[2]}/`;
+  }
+  if (p.length === 3 && p[0] === 'cards' && /^\d{1,2}$/.test(p[1]) && ['edit', 'decide', 'questions'].includes(p[2])) {
+    return `${base}cards/${Number(p[1])}/${p[2]}/`;
+  }
+  if (
+    p.length === 5 && p[0] === 'cards' && /^\d{1,2}$/.test(p[1]) && p[2] === 'questions' && NOTE_ID_RE.test(p[3]) &&
+    ['replies', 'share'].includes(p[4])
+  ) {
+    return `${base}cards/${Number(p[1])}/questions/${p[3].toLowerCase()}/${p[4]}/`;
+  }
+  return null;
+}
+
+export const STATUS_LABEL: Record<PadCard['status'], string> = {
+  open: 'Not decided',
+  approved: 'Approved for filing',
+  declined: 'Declined',
+  filed: 'Filed',
+};
+
+/** How a card's change reads in one line. */
+export function changeKind(card: Pick<PadCard, 'patchMode'>): string {
+  if (card.patchMode === 'insert') return 'Adds new text above the passage';
+  if (card.patchMode === 'insert_after') return 'Adds new text below the passage';
+  return 'Replaces the passage';
+}
+
+/** The diff a card shows: for a replacement, the passage against the new text; for an insert, all new text. */
+export function cardDiff(card: Pick<PadCard, 'patchMode' | 'originalText' | 'proposedText'>): DiffOp[] {
+  if (card.patchMode === 'replace') return diffWords(card.originalText, card.proposedText);
+  return [{ type: 'ins', text: card.proposedText }];
+}
+
+/** The Step 4 list: what filing will do now. */
+export function reviewSummary(pad: Pick<ProposerPad, 'cards' | 'questions'>): {
+  approved: number[];
+  declined: number[];
+  open: number[];
+  filed: number[];
+  openQuestions: number;
+  waitingCardQuestions: number;
+} {
+  const by = (s: PadCard['status']) => pad.cards.filter((c) => c.status === s).map((c) => c.n);
+  const waiting = pad.cards.reduce((acc, c) => {
+    const roots = c.notes.filter((x) => x.kind === 'question');
+    return acc + roots.filter((r) => !c.notes.some((x) => x.parentId === r.id && x.role !== 'Proposer')).length;
+  }, 0);
+  return {
+    approved: by('approved'),
+    declined: by('declined'),
+    open: by('open'),
+    filed: by('filed'),
+    openQuestions: pad.questions.filter((q) => q.status === 'open').length,
+    waitingCardQuestions: waiting,
+  };
+}
+
+/** Cards in their groups, keeping card order (a group is one proposal that spans several passages). */
+export function groupCards(cards: PadCard[]): Array<{ label: string | null; cards: PadCard[] }> {
+  const out: Array<{ label: string | null; cards: PadCard[] }> = [];
+  for (const c of cards) {
+    const last = out[out.length - 1];
+    if (last && c.group && last.label === c.group) last.cards.push(c);
+    else out.push({ label: c.group, cards: [c] });
+  }
+  return out;
+}
+
+/** Book viewer link for a card's chapter (dp22 → /viewer/dp22 on the book site). */
+export function chapterHref(dp: string, bookBase = 'https://book.desirableproperties.org'): string {
+  const n = Number(String(dp || '').replace(/\D/g, ''));
+  return n >= 1 && n <= 24 ? `${bookBase}/viewer/dp${n}` : bookBase;
+}

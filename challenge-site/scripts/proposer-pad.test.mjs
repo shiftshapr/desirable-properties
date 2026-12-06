@@ -1,0 +1,60 @@
+// Proposer pads: the proxy forwards only the pad's own actions, diffs, the review list, groups and chapter links.
+// Run: node --experimental-strip-types --import ./scripts/ts-alias-hooks.mjs --test scripts/proposer-pad.test.mjs
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import {
+  cardDiff,
+  changeKind,
+  chapterHref,
+  groupCards,
+  isPadSlug,
+  proposerPadApiPath,
+  reviewSummary,
+} from '../src/lib/pads/proposer-pad-core.ts';
+
+const NOTE = '0f0e0d0c-0b0a-4909-8807-060504030201';
+
+test('the proxy forwards only the pad actions', () => {
+  assert.equal(proposerPadApiPath('witmore-dp22', [], 'GET'), '/api/proposer-pads/witmore-dp22/');
+  assert.equal(proposerPadApiPath('witmore-dp22', ['file'], 'POST'), '/api/proposer-pads/witmore-dp22/file/');
+  assert.equal(proposerPadApiPath('witmore-dp22', ['questions', '2', 'answer'], 'POST'), '/api/proposer-pads/witmore-dp22/questions/2/answer/');
+  assert.equal(proposerPadApiPath('witmore-dp22', ['cards', '03', 'decide'], 'POST'), '/api/proposer-pads/witmore-dp22/cards/3/decide/');
+  assert.equal(proposerPadApiPath('witmore-dp22', ['cards', '1', 'questions', NOTE, 'share'], 'POST'), `/api/proposer-pads/witmore-dp22/cards/1/questions/${NOTE}/share/`);
+  for (const [slug, parts, m] of [
+    ['witmore-dp22', ['config'], 'POST'],
+    ['witmore-dp22', ['config'], 'GET'],
+    ['witmore-dp22', ['file'], 'GET'],
+    ['witmore-dp22', ['cards', '1', 'delete'], 'POST'],
+    ['witmore-dp22', ['cards', '..', 'decide'], 'POST'],
+    ['witmore-dp22', ['cards', '1', 'questions', '../../x', 'share'], 'POST'],
+    ['../admin', [], 'GET'],
+    ['Witmore', [], 'GET'],
+  ]) assert.equal(proposerPadApiPath(slug, parts, m), null, `${slug} ${parts.join('/')} ${m}`);
+  assert.equal(isPadSlug('jones-consented-memory'), true);
+  assert.equal(isPadSlug('a'), false);
+});
+
+test('diffs, kinds and chapter links', () => {
+  const ops = cardDiff({ patchMode: 'replace', originalText: 'Zones MUST publish rules.', proposedText: 'Zones MUST publish their rules.' });
+  assert.ok(ops.some((o) => o.type === 'ins' && o.text.includes('their')));
+  assert.deepEqual(cardDiff({ patchMode: 'insert_after', originalText: 'A.', proposedText: 'B.' }), [{ type: 'ins', text: 'B.' }]);
+  assert.equal(changeKind({ patchMode: 'insert' }), 'Adds new text above the passage');
+  assert.equal(changeKind({ patchMode: 'insert_after' }), 'Adds new text below the passage');
+  assert.equal(chapterHref('DP22'), 'https://book.desirableproperties.org/viewer/dp22');
+  assert.equal(chapterHref('DP4'), 'https://book.desirableproperties.org/viewer/dp4');
+});
+
+test('review list and groups', () => {
+  const card = (n, status, group, notes = []) => ({ n, status, group, notes });
+  const cards = [
+    card(1, 'approved', 'A'),
+    card(2, 'open', 'A', [{ id: 'q', kind: 'question', role: 'Proposer', parentId: null }]),
+    card(3, 'declined', null, [{ id: 'q2', kind: 'question', role: 'Proposer', parentId: null }, { id: 'r', kind: 'reply', role: 'Preparer', parentId: 'q2' }]),
+    card(4, 'filed', 'B'),
+  ];
+  const s = reviewSummary({ cards, questions: [{ status: 'open' }, { status: 'settled' }] });
+  assert.deepEqual([s.approved, s.open, s.declined, s.filed], [[1], [2], [3], [4]]);
+  assert.equal(s.openQuestions, 1);
+  assert.equal(s.waitingCardQuestions, 1);
+  assert.deepEqual(groupCards(cards).map((g) => [g.label, g.cards.map((c) => c.n)]), [['A', [1, 2]], [null, [3]], ['B', [4]]]);
+});
