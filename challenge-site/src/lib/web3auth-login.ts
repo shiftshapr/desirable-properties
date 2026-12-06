@@ -42,6 +42,50 @@ let web3auth: Web3AuthInstance | null = null;
 let web3authInitPromise: Promise<Web3AuthInstance> | null = null;
 let loginInProgress = false;
 
+/**
+ * Web3Auth's email sign-in opens a separate popup window (passwordless.web3auth.io) where the code is typed.
+ * People who leave to read the email often come back to the main window and cannot find where to enter it
+ * (reported 4 Dec 2026). We keep a handle on Web3Auth popups this page opens so the page can bring it back.
+ */
+let authPopup: Window | null = null;
+let windowOpenWrapped = false;
+
+export function isWeb3AuthPopupUrl(url: unknown): boolean {
+  const href = typeof url === 'string' ? url : url instanceof URL ? url.href : '';
+  return /^https:\/\/([a-z0-9-]+\.)*(web3auth\.io|openlogin\.com)(\/|$|[?#])/i.test(href);
+}
+
+function trackWeb3AuthPopups() {
+  if (typeof window === 'undefined' || windowOpenWrapped) return;
+  const original = window.open.bind(window);
+  window.open = ((url?: string | URL, target?: string, features?: string) => {
+    const opened = original(url, target, features);
+    if (opened && isWeb3AuthPopupUrl(url)) authPopup = opened;
+    return opened;
+  }) as typeof window.open;
+  windowOpenWrapped = true;
+}
+
+/** True while a Web3Auth popup this page opened is still open. */
+export function web3AuthPopupOpen(): boolean {
+  try {
+    return Boolean(authPopup && !authPopup.closed);
+  } catch {
+    return false;
+  }
+}
+
+/** Bring the Web3Auth code window to the front. Returns false when there is none to show. */
+export function focusWeb3AuthPopup(): boolean {
+  if (!web3AuthPopupOpen()) return false;
+  try {
+    authPopup!.focus();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 function clearWeb3AuthStorage() {
   if (typeof window === 'undefined') return;
   try {
@@ -243,6 +287,7 @@ async function createWeb3AuthInstance(cfg: Web3AuthPublicConfig) {
 
 async function initWeb3Auth() {
   ensureApexDomain();
+  trackWeb3AuthPopups();
   if (web3auth) return web3auth;
   if (web3authInitPromise) return web3authInitPromise;
 
