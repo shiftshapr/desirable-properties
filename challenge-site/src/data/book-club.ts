@@ -43,6 +43,9 @@ export type BookClubMeeting = {
 };
 
 const BOOK = 'https://book.desirableproperties.org/viewer';
+/** Gov Hub drafts read by the club. */
+export const RIGHTS_CHAPTER_DRAFT_URL = 'https://interfacehub.net/doc/draft/ML-Draft-058/read/';
+export const METAWEB_CHARTER_URL = 'https://interfacehub.net/doc/draft/ML-Draft-029/read/';
 
 export const BOOK_CLUB = {
   title: 'Overweb Book Club',
@@ -91,6 +94,54 @@ export const BOOK_CLUB = {
         'What is this book trying to be, and who is it for?',
         'The book was written in the open by 70+ people. What does that change about how you read it?',
         'What question or insight would you bring to the group?',
+      ],
+    },
+    {
+      // Decided on 30 November (record, 01:10:28 and 01:26:41).
+      id: '2026-12-07',
+      chapter: 'The draft Rights chapter',
+      startsAt: '2026-12-07T10:00:00-08:00',
+      durationMin: 30,
+      sessionHref: '/roundups/2026-12-07',
+      sessionLabel: 'the 7 December session',
+      lumaUrl: 'https://luma.com/ihn1dfw9',
+      featured: [
+        { label: 'The draft Rights chapter (ML-Draft-058)', href: RIGHTS_CHAPTER_DRAFT_URL, note: 'Proposed for Version 1.1: rights mapped to the desirable properties.' },
+        { label: 'Foreword, if you have not read it yet', href: `${BOOK}/foreword` },
+      ],
+      badgeActivities: [
+        { label: 'Read the draft Rights chapter', href: RIGHTS_CHAPTER_DRAFT_URL, prompt: 'One right you would add, drop or reword' },
+        {
+          label: 'The 30 November session, where this reading was decided',
+          href: '/events/listening-2026-11-30#book-club',
+          prompt: 'What did you take from it?',
+        },
+        { label: 'Your question or insight for the group', prompt: 'What would you bring to the meeting?' },
+      ],
+      prompts: [
+        'The Rights chapter calls rights the why and the desirable properties the how. Does that hold for you?',
+        'Which right is hardest to secure by interface design alone?',
+      ],
+    },
+    {
+      // Proposed by the owner on 6 Dec 2026 ("it comes up so much"); announced at the end of the 7 December book club.
+      id: '2026-12-14',
+      chapter: 'The Metaweb Charter',
+      startsAt: '2026-12-14T10:00:00-08:00',
+      durationMin: 30,
+      sessionHref: '/roundups/2026-12-14',
+      sessionLabel: 'the 14 December session',
+      lumaUrl: 'https://luma.com/pt5uhcqz',
+      featured: [
+        { label: 'The Metaweb Charter (ML-Draft-029)', href: METAWEB_CHARTER_URL, note: 'The Meta-Layer Guild’s draft charter for stewarding the meta-layer. It comes up often in sessions.' },
+      ],
+      badgeActivities: [
+        { label: 'Read the Metaweb Charter', href: METAWEB_CHARTER_URL, prompt: 'One article of the charter that matters most to you, and why' },
+        { label: 'Your question or insight for the group', prompt: 'What would you bring to the meeting?' },
+      ],
+      prompts: [
+        'The charter asks the Guild to steward the desirable properties. What should that stewardship look like in practice?',
+        'Where do the charter and the draft Rights chapter agree, and where do they pull apart?',
       ],
     },
   ] satisfies BookClubMeeting[] as BookClubMeeting[],

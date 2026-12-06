@@ -144,6 +144,16 @@ export default async function BookClubPadPage({ searchParams }: Props) {
           </ul>
         </>
       ) : null}
+      {next && phase !== 'after' ? (
+        // Reminder for the close of the book club part of the meeting: announce the next reading (owner, 6 Dec 2026).
+        <div id="next-reading" className="mt-5 rounded-lg border border-cyan-500/50 bg-cyan-950/30 px-4 py-3">
+          <p className="text-sm font-semibold uppercase tracking-[0.15em] text-cyan-300">Before we close: next week&apos;s reading</p>
+          <p className="mt-1 text-base text-slate-100">
+            {next.chapter}, for {shortDate(next)}.
+          </p>
+          <Links items={next.featured} />
+        </div>
+      ) : null}
     </Section>
   );
 

@@ -514,6 +514,18 @@
       margin-top: 1.6em;
       margin-bottom: 0.5em;
     }
+    /* Contents page (a page of the reader, built from the rails; owner ask 6 Dec 2026). */
+    .book-content.dp-contents ol { list-style: none; padding-left: 0; margin: 0 0 1.4em; }
+    .book-content.dp-contents li { margin: 0; border-bottom: 1px solid var(--book-rule); }
+    .book-content.dp-contents li:last-child { border-bottom: none; }
+    .book-content.dp-contents a.dp-contents-link { display: flex; gap: 12px; align-items: baseline; padding: 9px 2px; text-decoration: none; color: var(--book-text); }
+    .book-content.dp-contents a.dp-contents-link:hover .dp-contents-title { text-decoration: underline; color: var(--book-link-hover); }
+    .book-content.dp-contents .dp-contents-id { flex: 0 0 3.2em; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+    .book-content.dp-contents .dp-contents-text { flex: 1 1 auto; min-width: 0; }
+    .book-content.dp-contents .dp-contents-title { display: block; font-weight: 600; }
+    .book-content.dp-contents .dp-contents-tag { display: block; font-size: 0.9rem; opacity: 0.75; }
+    .book-content.dp-contents .dp-contents-status { font-size: 0.78rem; font-weight: 600; opacity: 0.7; margin-left: 6px; }
+    .book-content.dp-contents h2 { font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.8; }
     .book-content h1 {
       font-size: 1.65rem;
       border-bottom: 2px solid var(--accent);
@@ -1087,6 +1099,7 @@
     const SITE_SUBTITLE = 'The Desirable Properties of a Meta-Layer';
     const SITE_TITLE_FULL = SITE_TITLE + ': ' + SITE_SUBTITLE;
     const MANIFEST_URL = '/json/sources-sat.json';
+    const CONTENTS_RAIL = 'contents';
     /** Frozen earlier revisions of chapters, served at /viewer/<key>/<rev>. */
     const ARCHIVE_MANIFEST_URL = '/json/chapter-archives.json';
     /* Edition record (json/editions.json, generated from Gov Hub; docs/EDITIONS.md). Optional: without it
@@ -1230,8 +1243,78 @@
           reinscribable: !!s.reinscribable,
           localOverride: s.localOverride || null,
         }));
+      // The Contents page is part of the reader, not a source: it goes after the edition notice (after the cover
+      // when there is none), like a printed book, and lists whatever rails the manifest holds.
+      const contentsAfter = RAILS.findIndex(r => r.railKey === 'edition');
+      RAILS.splice((contentsAfter >= 0 ? contentsAfter : 0) + 1, 0, {
+        railKey: CONTENTS_RAIL, label: 'Contents', dp: null, mlNumber: null, inscriptionId: null,
+        inscriptionEdition: null, block: null, timestamp: null, status: null, reinscribable: false,
+        localOverride: null, synthetic: true,
+      });
       RAIL_INDEX = Object.fromEntries(RAILS.map((r, i) => [r.railKey, i]));
       return true;
+    }
+
+    /* ---------- Contents page ---------- */
+
+    const DP_DATA_URL = '/assets/data/desirable-properties.json';
+    /** DP id → one-line tagline (landing_title), loaded once; empty when the file is missing. */
+    let DP_TAGLINES = {};
+
+    async function loadDpTaglines() {
+      try {
+        const r = await fetch(DP_DATA_URL, { cache: 'no-cache' });
+        if (!r.ok) return;
+        const d = await r.json();
+        (d && Array.isArray(d.desirable_properties) ? d.desirable_properties : []).forEach(function (x) {
+          if (x && x.id && x.landing_title) DP_TAGLINES[String(x.id).toUpperCase()] = String(x.landing_title);
+        });
+      } catch (e) { /* no taglines */ }
+    }
+
+    function contentsTitle(r) {
+      if (r.railKey === 'book_cover') return 'Cover';
+      if (r.railKey === 'foreword') return 'Foreword by Vint Cerf';
+      if (r.railKey === 'about') return 'About This Digital Monument';
+      if (r.railKey === 'ml-draft-026') return 'Introduction';
+      return (r.label || r.railKey).replace(/^DP\d+\s*[–\-:]\s*/i, '');
+    }
+
+    /**
+     * Front matter (everything before the first DP chapter), the Desirable Properties, then anything after them
+     * (appendices, glossary). New rails in sources-sat.json show up here with no change to this page.
+     */
+    function contentsGroups() {
+      const list = RAILS.filter(function (r) { return !r.synthetic && r.railKey !== 'book_cover'; });
+      const firstDp = list.findIndex(function (r) { return !!r.dp; });
+      let lastDp = -1;
+      list.forEach(function (r, i) { if (r.dp) lastDp = i; });
+      if (firstDp < 0) return [{ heading: '', rails: list }];
+      return [
+        { heading: 'Front matter', rails: list.slice(0, firstDp) },
+        { heading: 'The Desirable Properties', rails: list.slice(firstDp, lastDp + 1) },
+        { heading: 'Back matter', rails: list.slice(lastDp + 1) },
+      ].filter(function (g) { return g.rails.length; });
+    }
+
+    function buildContentsHtml() {
+      const groups = contentsGroups();
+      const dpCount = RAILS.filter(function (r) { return !!r.dp; }).length;
+      const body = groups.map(function (g) {
+        const items = g.rails.map(function (r) {
+          const tag = r.dp ? DP_TAGLINES[String(r.dp).toUpperCase()] : '';
+          const draft = r.dp && !r.inscriptionId ? '<span class="dp-contents-status">draft</span>' : '';
+          return '<li><a class="dp-contents-link" href="/viewer/' + escapeHtml(r.railKey) + '" data-rail="' + escapeHtml(r.railKey) + '">' +
+            (r.dp ? '<span class="dp-contents-id">' + escapeHtml(r.dp) + '</span>' : '') +
+            '<span class="dp-contents-text"><span class="dp-contents-title">' + escapeHtml(contentsTitle(r)) + draft + '</span>' +
+            (tag ? '<span class="dp-contents-tag">' + escapeHtml(tag) + '</span>' : '') +
+            '</span></a></li>';
+        }).join('');
+        return (g.heading ? '<h2>' + escapeHtml(g.heading) + '</h2>' : '') + '<ol>' + items + '</ol>';
+      }).join('');
+      return '<h1>Contents</h1>' +
+        '<p>' + dpCount + ' Desirable Properties, with the front matter that introduces them. Pick any chapter; each one stands on its own.</p>' +
+        body;
     }
 
     function currentModeIsLive() {
@@ -1254,6 +1337,7 @@
       if (!railKey || !(railKey in RAIL_INDEX)) return '';
       const r = RAILS[RAIL_INDEX[railKey]];
       if (railKey === 'book_cover') return 'Cover';
+      if (railKey === CONTENTS_RAIL) return 'Contents';
       if (railKey === 'foreword') return 'Foreword';
       if (railKey === 'about') return 'About';
       if (railKey === 'acknowledgements') return 'Acknowledgements';
@@ -1297,6 +1381,7 @@
       if (!seg) return null;
       if (seg === 'cover') return 'book_cover';
       if (seg === 'intro') return 'ml-draft-026';
+      if (seg === 'toc' || seg === 'table-of-contents') return CONTENTS_RAIL;
       let m2 = seg.match(/^dp-?(\d{1,2})$/);
       if (m2) {
         const n = parseInt(m2[1], 10);
@@ -1719,6 +1804,8 @@
       const idx = RAIL_INDEX[rail];
       if (idx == null) throw new Error('Unknown rail: ' + rail);
       const r = RAILS[idx];
+
+      if (r.synthetic) return { html: buildContentsHtml(), source: 'contents' };
 
       if (currentModeIsLive() && r.localOverride) {
         const md = await fetchLocalOverride(r.localOverride);
@@ -2163,14 +2250,18 @@
         const result = await loadChapterBody(rail);
         if (result.source === 'not-onchain') {
           bodyHtml = result.html;
+        } else if (result.source === 'contents') {
+          // No discussion anchor, PDF, edition label or inscription for the Contents page.
+          bodyHtml = '<div class="book-content dp-contents">' + result.html + '</div>';
         } else {
           const wrapClass = result.wrapClass || '';
           bodyHtml = '<div class="book-content' + wrapClass + '" data-dp-content-root="1" data-canopi-content-root="1" data-canopi-content="1">' + result.html + '</div>' +
             buildArchiveLinksHtml(rail) + buildAckRequestLinkHtml(rail);
         }
         const navHtml = buildNavBarHtml(rail);
-        const downloadHtml = result.source === 'not-onchain' ? '' : buildChapterDownloadHtml(rail);
-        const metaHtml = buildEditionLabelHtml(rail, result.source) + buildInscriptionRailHtml(rail);
+        const isContents = result.source === 'contents';
+        const downloadHtml = result.source === 'not-onchain' || isContents ? '' : buildChapterDownloadHtml(rail);
+        const metaHtml = isContents ? '' : buildEditionLabelHtml(rail, result.source) + buildInscriptionRailHtml(rail);
 
         contentEl.innerHTML = bodyHtml + downloadHtml + navHtml + metaHtml;
 
@@ -2187,6 +2278,16 @@
           nextBtn.addEventListener('click', function () {
             const r = nextBtn.getAttribute('data-rail');
             if (r) navigateToRail(r);
+          });
+        }
+        if (isContents) {
+          contentEl.querySelectorAll('a.dp-contents-link[data-rail]').forEach(function (a) {
+            a.addEventListener('click', function (e) {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+              e.preventDefault();
+              navigateToRail(a.getAttribute('data-rail'));
+              window.scrollTo(0, 0);
+            });
           });
         }
         const switchLiveBtn = document.getElementById('btnSwitchLive');
@@ -2352,11 +2453,7 @@
       // Update sidebar meta.
       const meta = document.getElementById('sidebarTitleMeta');
       if (meta) {
-        const frontCount = RAILS.filter(function (r) {
-          return r.railKey === 'book_cover' || r.railKey === 'ml-draft-026';
-        }).length;
-        const dpCount = RAILS.length - frontCount;
-        meta.textContent = '– ' + (frontCount + dpCount) + ' chapters';
+        meta.textContent = '– ' + RAILS.filter(function (r) { return !r.synthetic; }).length + ' chapters';
       }
 
       // Mode from storage (applied after rail is known — see below).
@@ -2373,7 +2470,7 @@
       setSidebarOpen(readTocOpenPreference());
 
       // Archived revision: /viewer/<key>/<rev> keeps its URL and never falls back to the live chapter.
-      await Promise.all([loadArchiveManifest(), loadEditionsManifest(), loadEditionPdfs()]);
+      await Promise.all([loadArchiveManifest(), loadEditionsManifest(), loadEditionPdfs(), loadDpTaglines()]);
       const archiveRoute = getArchiveRouteFromLocation();
       if (archiveRoute) {
         setMode(savedMode);
