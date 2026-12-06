@@ -66,11 +66,11 @@ The Glossary tab is a new tab next to MTP, Review and Co-editing on `desirablepr
 
 Every glossary item is its own proposal on the chapter, so each term keeps its own author, discussion and history. The pending items for a chapter are grouped into **one glossary bundle** shown on that chapter's Glossary tab. Co-editors can approve the whole bundle in one action, or approve, edit or decline single items first and then approve the rest together. Approving the bundle inserts each accepted term at its alphabetical place in the `## Glossary` section.
 
-Gov Hub already approves grouped edits this way: the style-pass and dedup bundles (`patch_mode` `editorial_bundle` / `dedup_bundle`, one `dp_proposal_edit` per change, approved once on the Review tab). A `glossary_bundle` mode can reuse that, with one edit per term. The difference is that a single term can be declined without blocking the rest.
+**As built (6 Dec):** Gov Hub has a patch mode `glossary_term` (`services/dp_glossary.py`). An add has `## Glossary` as its original text, an edit the term's current passage, a removal an empty proposed text. Applying one re-sorts the section, so the order of approvals doesn't matter. The bundle is simply the chapter's pending `glossary_term` proposals (no new table); "Approve all" on the tab sends the normal approval for each one, so the usual gate applies to every term (both co-editors, or two agreeing steering votes after the freeze). Glossary proposals are left out of the Review tab, which links to the Glossary tab instead. Seeding: Gov Hub `scripts/create_glossary_bundles.py <this folder>` (dry run by default; `--create --author bridgitdao`) files one proposal per term from the `dpN-glossary-block.md` files, skipping terms already in the chapter or already proposed.
 
 The tab also shows **pending glossary proposals** (as the MTP tab shows its history) and a **"Defined elsewhere"** hint. When a term the workgroup adds already exists in another chapter's glossary, the tab shows that wording, so the two chapters can agree on it or clearly mark how their meanings differ.
 
-Building the tab is a separate change in `challenge-site`, plus whatever proposal endpoint it needs in Gov Hub. It isn't built yet; scope it once this note is accepted.
+The tab is `challenge-site/src/components/workgroup/WorkgroupGlossaryPanel.tsx`. Not built yet: the "Defined elsewhere" hint, and the front-matter glossary (it needs a Gov Hub document to live in).
 
 ## 3. How terms are chosen and defined
 

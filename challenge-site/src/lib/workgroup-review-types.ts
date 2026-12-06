@@ -50,8 +50,9 @@ export type ReviewQueueItem = {
   govhubProposalId: string | null;
   canopiMessageId: string | null;
   /** bundle = a mechanical style pass; dedup = duplicate-text deletions and merges. Both are many
-   *  edits approved together; a dedup bundle applies all or nothing. */
-  patchMode: 'replace' | 'insert' | 'bundle' | 'dedup';
+   *  edits approved together; a dedup bundle applies all or nothing. glossary = one term of the
+   *  chapter's Glossary section (src/lib/dp-glossary.ts), listed on the Glossary tab. */
+  patchMode: 'replace' | 'insert' | 'bundle' | 'dedup' | 'glossary';
   edits: ReviewBundleEdit[];
   /** INSERT: where proposedText goes relative to originalText (the anchored passage). */
   insertPosition: 'above' | 'below' | null;

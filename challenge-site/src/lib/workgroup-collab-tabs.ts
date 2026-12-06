@@ -1,5 +1,5 @@
 /**
- * Six tabs (owner, 2026-10-22: orient the page to co-editors; MTP added 2026-11-04, DP chapters only). Co-editing replaced Astra in the tab bar
+ * Six tabs (owner, 2026-10-22: orient the page to co-editors; MTP added 2026-11-04 and Glossary 2026-12-05, DP chapters only). Co-editing replaced Astra in the tab bar
  * (owner, 2026-10-30); Astra stays reachable from old links (?tab=astra, change and proposal links).
  * Retired keys map in RETIRED_TABS.
  */
@@ -7,6 +7,7 @@ export const WORKGROUP_COLLAB_TABS = [
   { key: 'next-steps', label: 'Next steps' },
   { key: 'review', label: 'Review' },
   { key: 'mtp', label: 'MTP' },
+  { key: 'glossary', label: 'Glossary' },
   { key: 'co-editing', label: 'Co-editing' },
   { key: 'chat', label: 'Chat' },
   { key: 'members', label: 'Members' },
@@ -54,8 +55,9 @@ export function visibleWorkgroupCollabTabs(opts?: {
   dpId: string | null;
   workgroup: { name?: string | null; slug?: string | null };
 }): Array<(typeof WORKGROUP_COLLAB_TABS)[number]> {
-  // The tab bar; normalizeWorkgroupCollabTab also accepts hidden tabs. MTP is a DP chapter's only.
+  // The tab bar; normalizeWorkgroupCollabTab also accepts hidden tabs. MTP and Glossary are a DP chapter's only.
+  const dpOnly = new Set<string>(['mtp', 'glossary']);
   return WORKGROUP_COLLAB_TABS.filter(
-    (item) => !('hidden' in item && item.hidden) && (item.key !== 'mtp' || Boolean(opts?.dpId)),
+    (item) => !('hidden' in item && item.hidden) && (!dpOnly.has(item.key) || Boolean(opts?.dpId)),
   );
 }
