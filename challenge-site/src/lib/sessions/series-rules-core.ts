@@ -213,6 +213,17 @@ export function adoptedText(q: QuestionResult, src?: RuleSource): { text: string
       return { text: src?.ifPassed ?? `Yes: ${q.question}`, outcome: `passed, ${o.yes} Yes to ${o.no} No` };
     case 'not_passed':
       return { text: src?.ifNotPassed ?? `No: ${q.question}`, outcome: `not passed, ${o.yes} Yes to ${o.no} No` };
+    case 'approval': {
+      // Decides something once no option is kept open for review: the options that passed (possibly none).
+      if (o.options.some((x) => x.result === 'open_for_review')) return null;
+      const passed = o.options.filter((x) => x.result === 'passed');
+      return {
+        text: passed.length ? passed.map((x) => x.label).join('; ') : `None of the options: ${q.question}`,
+        outcome: passed.length
+          ? `passed, ${passed.map((x) => `${x.label} ${x.votes} of ${o.answered}`).join(', ')}`
+          : `no option passed (${o.answered} voted)`,
+      };
+    }
     default:
       return null;
   }

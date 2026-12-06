@@ -73,6 +73,11 @@ export default function DraftBallot({
               <p className="mt-1 font-semibold text-white">
                 {q.n}. {q.question}
               </p>
+              {q.multi ? (
+                <p className="mt-1 text-sm text-slate-400">
+                  Tick any that apply: each option is decided on its own.
+                </p>
+              ) : null}
               <ul
                 className="mt-2 flex flex-wrap gap-2"
                 aria-label="Draft options"
