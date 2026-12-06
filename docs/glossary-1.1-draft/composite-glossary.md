@@ -1,46 +1,55 @@
 # Desirable Properties — Composite Glossary (Version 1.1 draft)
 
 > **Status:** generated from the chapters' `## Glossary` sections, falling back to machine drafts for chapters that have none yet. Not part of Version 1.0. Never edited by hand: fix a term in its chapter.  
-> **Built:** 2026-12-05T17:25:41+00:00 from 24 chapters (DP1–DP24).  
+> **Built:** 2026-12-06T23:03:46+00:00 from 24 chapters (DP1–DP24).  
 > **From chapter Glossary sections:** none yet.  
 > **From machine drafts:** DP1, DP2, DP3, DP4, DP5, DP6, DP7, DP8, DP9, DP10, DP11, DP12, DP13, DP14, DP15, DP16, DP17, DP18, DP19, DP20, DP21, DP22, DP23, DP24.  
 > **How to read:** alphabetical. Each term's main wording comes from its home chapter (the chapter whose title names it, else the one that defines it most explicitly). Where other chapters define it too, their wording is listed under it, labelled by DP. *Divergent* terms are defined differently in different chapters; both meanings stay visible until the chapters agree (DP23 §5.3).
 
-542 terms · 4 consistent across chapters · 5 divergent (need a ruling) · 429 defined in one chapter · 104 used but never explicitly defined (23 of them in 3+ chapters).
+543 terms · 4 consistent across chapters · 0 divergent (need a ruling) · 432 defined in one chapter · 26 with a machine-drafted definition awaiting co-editor review · 81 used but never explicitly defined (0 of them in 3+ chapters).
 
-## Needs a ruling (defined differently in more than one chapter)
+## Rulings applied (owner, 6 Dec 2026)
 
-- **Extraction loops** — defined in DP17, DP20
-- **Interoperability** — defined in DP7, DP8
-- **Policy–execution gap** — defined in DP13, DP15
-- **Provenance** — defined in DP10, DP11
-- **Semantic drift** — defined in DP1, DP5
+From `glossary-rulings.json`. Terms that two chapters defined differently were settled this way:
 
-## Needs a definition (used in 3+ chapters, never explicitly defined)
+- **Interoperability** in DP8: dropped. DP8's line is a requirement ("Communities MUST persist across platforms..."), not a definition. DP7's definition stands.
+- **Provenance** in DP10: dropped. A list of fields (authors, sources, threads), not a definition.
+- **Provenance** in DP11: dropped. A list of fields (sources, citations, dependency chains), not a definition.
+- **Extraction loops** in DP17: renamed **Extraction loops (revenue)**. Different meaning from DP20: revenue models that reward behaviour harmful to users.
+- **Extraction loops** in DP20: renamed **Extraction loops (community value)**. Different meaning from DP17: value created by a community flowing out of it.
+- **Policy–execution gap**: one book-wide definition (machine-drafted), with each chapter's wording kept under it as that chapter's sense.
+- **Semantic drift**: one book-wide definition (machine-drafted), with each chapter's wording kept under it as that chapter's sense.
 
-- **Action-bound accountability** — used in 3 chapters; proposed home DP1
-- **Bridge** — used in 12 chapters; proposed home DP7
-- **Consent stack** — used in 3 chapters; proposed home DP4
-- **Credential** — used in 16 chapters; proposed home DP10
-- **Enforcement hooks** — used in 3 chapters; proposed home DP3
-- **Entry condition** — used in 3 chapters; proposed home DP1
-- **Feedback loops** — used in 10 chapters; proposed home DP8
-- **Feedback objects** — used in 4 chapters; proposed home DP18
-- **Governance loops** — used in 4 chapters; proposed home DP12
-- **Identity continuity** — used in 4 chapters; proposed home DP7
-- **Meta-layer** — used in 24 chapters; proposed home DP24
-- **Metaweb** — used in 4 chapters; proposed home DP19
-- **ML-Draft** — used in 24 chapters; proposed home DP1
-- **ML-RFC** — used in 24 chapters; proposed home DP1
-- **Overweb** — used in 4 chapters; proposed home DP19
-- **Policy objects** — used in 6 chapters; proposed home DP12
-- **Presence** — used in 14 chapters; proposed home DP19
-- **Reputation** — used in 21 chapters; proposed home DP18
-- **Rough consensus** — used in 7 chapters; proposed home DP1
-- **Runtime enforcement** — used in 3 chapters; proposed home DP13
-- **Smart tag** — used in 4 chapters; proposed home DP5
-- **Steward** — used in 14 chapters; proposed home DP23
-- **Sybil** — used in 8 chapters; proposed home DP1
+## Machine-drafted definitions (need co-editor review)
+
+These terms are used across the book but no chapter defined them, or the chapters' wording could not serve as a definition. Each was drafted from how the chapters use the term; the passages it draws on are listed with it. Co-editors edit the wording and propose it in the home chapter's Glossary bundle (or the front-matter glossary for book-wide terms).
+
+- **Action-bound accountability** — home: DP1
+- **Bridge** — home: DP7
+- **Consent stack** — home: DP4
+- **Credential** — home: DP10
+- **Enforcement hooks** — home: DP3
+- **Entry condition** — home: DP1
+- **Feedback loops** — home: DP18
+- **Feedback objects** — home: DP18
+- **Governance loops** — home: DP12
+- **Identity continuity** — home: DP7
+- **Meta-Layer** — home: Front matter
+- **Metaweb** — home: Front matter
+- **ML-Draft** — home: Front matter
+- **ML-RFC** — home: Front matter
+- **Overweb** — home: Front matter
+- **Policy objects** — home: DP3
+- **Policy–execution gap** — home: DP13
+- **Presence** — home: DP19
+- **Provenance** — home: DP15
+- **Reputation** — home: DP18
+- **Rough consensus** — home: Front matter
+- **Runtime enforcement** — home: DP13
+- **Semantic drift** — home: DP1
+- **Smart tag** — home: DP5
+- **Steward** — home: DP23
+- **Sybil** — home: DP1
 
 ## Terms
 
@@ -50,9 +59,10 @@
 
 - Home chapter: DP21 · used in DP21
 
-**Action-bound accountability** — In the Meta-Layer, accountability attaches to actions, not merely to identities. *(DP1 §9.1)*
+**Action-bound accountability** — Every action can be traced to an accountable party, so responsibility follows the action even when it is taken under a persona or by an AI agent. *(machine-drafted)*
 
-- Home chapter: DP1 · **needs definition** (usage shown) · used in DP1, DP4, DP11
+- Home: DP1 · **machine-drafted**, needs co-editor review · used in DP1, DP4, DP11
+- Drafted from: DP1 (core invariant); DP4 (accountability persists beneath personas); DP11 §5.2 ("All AI actions must be attributable to a responsible entity")
 
 **Active** — Name is resolvable and usable. *(DP5 §9)*
 
@@ -293,9 +303,10 @@
 
 - Home chapter: DP19 · used in DP19
 
-**Bridge** — Cross-system bridges become vectors for fraud, duplication, or corruption of assets and identity. *(DP7 §3.7)*
+**Bridge** — A link that connects one page, claim, system or community to another and carries context about the connection, so meaning and trust can travel across it. *(machine-drafted)*
 
-- Home chapter: DP7 · **needs definition** (usage shown) · used in DP1, DP3, DP4, DP5, DP7, DP8, DP10, DP11, DP18, DP19, DP22, DP23
+- Home: DP7 · **machine-drafted**, needs co-editor review · used in DP1, DP3, DP4, DP5, DP7, DP8, DP10, DP11, DP18, DP19, DP22, DP23
+- Drafted from: DP10 (a bridge "links one page or claim to another with context"); DP7; DP8 (bridges with explicit downgrade rules)
 - See also: Bridge and translation attack surfaces, Bridge tolls
 
 **Bridge and translation attack surfaces** — Cross-system connectors introduce risk. *(DP7 §3.7)*
@@ -506,9 +517,10 @@
 - Home chapter: DP4 · **needs definition** (usage shown) · used in DP4, DP8
 - See also: Propagation
 
-**Consent stack** — Permission must be layered, granular, and revocable, with separate scopes for distinct categories of data use. *(DP4 §5.3)*
+**Consent stack** — Layered, revocable permissions that govern which data and interactions a participant has agreed to, each bound to a scope and context. *(machine-drafted)*
 
-- Home chapter: DP4 · **needs definition** (usage shown) · used in DP2, DP4, DP11
+- Home: DP4 · **machine-drafted**, needs co-editor review · used in DP2, DP4, DP11
+- Drafted from: DP4 §5.3 (consent stack and scope binding); DP11 §5.3 ("layered, revocable consent"); DP2
 
 **Consent theater** — Interfaces bundle unrelated processing into a single act of acceptance. *(DP4 §3.1)*
 
@@ -605,9 +617,10 @@
 
 - Home chapter: DP17 · used in DP17
 
-**Credential** — It includes onboarding, tool literacy, shared vocabulary, AI-assisted guidance, peer learning, formal and informal curricula, community knowledge-sharing, and portable recognition of learning through credentials such as PEARL digital badges. *(DP10 §1)*
+**Credential** — A verifiable record of something about a participant, such as a skill, role, membership or achievement, that others can check. It carries meaning only within the context that issued it. *(machine-drafted)*
 
-- Home chapter: DP10 · **needs definition** (usage shown) · used in DP1, DP2, DP4, DP5, DP7, DP8, DP9, DP10, DP11, DP12, DP13, DP15, DP18, DP19, DP20, DP24
+- Home: DP10 · **machine-drafted**, needs co-editor review · used in DP1, DP2, DP4, DP5, DP7, DP8, DP9, DP10, DP11, DP12, DP13, DP15, DP18, DP19, DP20, DP24
+- Drafted from: DP7 §5.4 ("only meaningful within their context"); DP10 (PEARL digital badges); DP1; DP19
 - See also: Credential and session extraction
 
 **Credential and session extraction** — A lower-trust execution context – the host page, a shared script, a compromised embed – reads tokens, keys, or session state that belong to the Meta-Layer. *(DP24 §3.3)*
@@ -815,9 +828,10 @@
 
 - Home chapter: DP15 · used in DP15
 
-**Enforcement hooks** — Governance must bind to systems that can enforce it. *(DP3 §5.1.5)*
+**Enforcement hooks** — The points where governance rules connect to systems that can actually enforce them. *(machine-drafted)*
 
-- Home chapter: DP3 · **needs definition** (usage shown) · used in DP3, DP12, DP13
+- Home: DP3 · **machine-drafted**, needs co-editor review · used in DP3, DP12, DP13
+- Drafted from: DP3 §5.1.5 ("Governance must bind to systems that can enforce it"); DP13
 
 **Enforcement receipts** — Every material action produces a receipt containing. *(DP12 §5.1.4)*
 
@@ -831,9 +845,10 @@
 
 - Home chapter: DP19 · **needs definition** (usage shown) · used in DP19
 
-**Entry condition** — DP1 treats authentication as an entry condition, not as a guarantee of trustworthiness or good behavior. *(DP1 §6)*
+**Entry condition** — What a participant must meet to enter a zone or activity, such as strong authentication. Meeting it grants access but does not guarantee trustworthiness or good behaviour. *(machine-drafted)*
 
-- Home chapter: DP1 · **needs definition** (usage shown) · used in DP1, DP8, DP23
+- Home: DP1 · **machine-drafted**, needs co-editor review · used in DP1, DP8, DP23
+- Drafted from: DP1 (authentication as an entry condition); DP8 §5.3; DP23 ("an entry condition, not a sufficiency condition")
 
 **Epistemic drift** — Beliefs diverge from underlying reality without detection. *(DP14 §2)*
 
@@ -909,10 +924,13 @@
 
 - Home chapter: DP19 · used in DP19
 
-**Extraction loops** — Revenue tied to attention, data, or speculation drives behaviors that degrade user welfare. *(DP17 §9)*
+**Extraction loops (community value)** — Value flows outward despite community contribution. *(DP20 §7)*
 
-- Home chapter: DP17 · **divergent** · used in DP17, DP20
-- DP20 sense (§7): Value flows outward despite community contribution.
+- Home chapter: DP20 · used in DP17, DP20
+
+**Extraction loops (revenue)** — Revenue tied to attention, data, or speculation drives behaviors that degrade user welfare. *(DP17 §9)*
+
+- Home chapter: DP17 · used in DP17, DP20
 
 ### F
 
@@ -938,14 +956,16 @@
 - Home chapter: DP18 · used in DP18
 - See also: Capture
 
-**Feedback loops** — Cycles MUST be bounded to prevent feedback loops (e.g., reputation → visibility → reputation). *(DP8 §13.2)*
+**Feedback loops** — The ways reports, ratings and outcomes flow back into governance, incentives, safety systems and design, so the Meta-Layer can sense what is working and change course. *(machine-drafted)*
 
-- Home chapter: DP8 · **needs definition** (usage shown) · used in DP1, DP3, DP8, DP10, DP11, DP18, DP19, DP20, DP21, DP23
+- Home: DP18 · **machine-drafted**, needs co-editor review · used in DP1, DP3, DP8, DP10, DP11, DP18, DP19, DP20, DP21, DP23
+- Drafted from: DP18 ("how the Meta-Layer senses whether its governance, incentives, safety systems, interfaces, and community norms are working"); DP10 §5.13; DP11 §5.7
 - See also: Runaway feedback loops
 
-**Feedback objects** — Feedback must be represented as structured objects, not only comments or reactions. *(DP18 §5.2)*
+**Feedback objects** — Structured records of feedback, such as a report, rating or review, kept with their context so they can be weighed, audited and acted on. *(machine-drafted)*
 
-- Home chapter: DP18 · **needs definition** (usage shown) · used in DP10, DP11, DP18, DP21
+- Home: DP18 · **machine-drafted**, needs co-editor review · used in DP10, DP11, DP18, DP21
+- Drafted from: DP18 (zones implement feedback objects, rubrics and weighting); DP10; DP21; "Reports are feedback objects with safety consequences"
 
 **Feedback theater** — Communities are asked for input, but feedback has no visible path into decisions or operations. *(DP18 §3.1)*
 
@@ -1053,9 +1073,10 @@
 - Home chapter: DP22 · used in DP22
 - See also: Governance lineage
 
-**Governance loops** — A continuous cycle of propose → implement → observe → contest → revise, with time bounds and clear state transitions. *(DP12 §5.4)*
+**Governance loops** — A continuing cycle of propose, implement, observe, contest and revise, with time limits and a clear state at each step. *(machine-drafted)*
 
-- Home chapter: DP12 · **needs definition** (usage shown) · used in DP3, DP6, DP7, DP12
+- Home: DP12 · **machine-drafted**, needs co-editor review · used in DP3, DP6, DP7, DP12
+- Drafted from: DP12 §5.4; DP3
 
 **Governance memory** — The record of how definitions changed and why (DP22). *(DP20 §10.1)*
 
@@ -1150,9 +1171,10 @@
 - Home chapter: DP11 · used in DP1, DP2, DP3, DP4, DP5, DP6, DP7, DP8, DP9, DP10, DP11, DP12, DP13, DP15, DP18, DP19, DP20, DP21, DP22, DP23, DP24
 - See also: Identity continuity, Platform-rented identity
 
-**Identity continuity** — Identity is the anchor for all other portable objects. *(DP7 §5.7)*
+**Identity continuity** — An identity staying recognisably the same across systems and over time, without depending on any one platform's permission. It is not the same as trust or authorisation. *(machine-drafted)*
 
-- Home chapter: DP7 · **needs definition** (usage shown) · used in DP1, DP2, DP5, DP7
+- Home: DP7 · **machine-drafted**, needs co-editor review · used in DP1, DP2, DP5, DP7
+- Drafted from: DP7 ("Identity continuity is not trust, and trust is not authorization"); DP1; DP5
 - See also: Identity
 
 **Illegible membership and shadow elites** — Informal power structures make decisions without published accountability. *(DP20 §3.7)*
@@ -1232,8 +1254,7 @@
 
 **Interoperability** — Interoperability in the Meta-Layer means that identity, data, value, governance, and participation can move across systems without losing integrity, meaning, enforceability, or legitimacy. *(DP7 §4)*
 
-- Home chapter: DP7 · **divergent** · used in DP1, DP2, DP3, DP4, DP5, DP6, DP7, DP8, DP9, DP10, DP11, DP12, DP13, DP15, DP16, DP18, DP19, DP20, DP21, DP22, DP23, DP24
-- DP8 sense (§9.5): Communities MUST persist across platforms with honest signaling of what is preserved or degraded.
+- Home chapter: DP7 · used in DP1, DP2, DP3, DP4, DP5, DP6, DP7, DP8, DP9, DP10, DP11, DP12, DP13, DP15, DP16, DP18, DP19, DP20, DP21, DP22, DP23, DP24
 - See also: Asymmetric interoperability, Governance degradation under interoperability, Interoperability receipts, Interoperability theater
 
 **Interoperability receipts** — All cross-system transfers generate verifiable records. *(DP7 §12.5)*
@@ -1400,13 +1421,15 @@
 - Home chapter: DP5 · **needs definition** (usage shown) · used in DP5
 - See also: Domain
 
-**Meta-layer** — This draft articulates Desirable Property 24 (DP24) as the Meta-Layer's requirement that identity, authority, interactions, and governance keep their integrity when the websites, browsers, devices, networks, services, overlays, or AI systems the Meta-Layer depends on are compromised. *(DP24 §1)*
+**Meta-Layer** — A shared coordination layer above today's web, where trust, context, presence, memory and governance can persist across websites and platforms instead of resetting in each one. *(machine-drafted)*
 
-- Home chapter: DP24 · **needs definition** (usage shown) · used in DP1, DP2, DP3, DP4, DP5, DP6, DP7, DP8, DP9, DP10, DP11, DP12, DP13, DP14, DP15, DP16, DP17, DP18, DP19, DP20, DP21, DP22, DP23, DP24
+- Home: Front matter · **machine-drafted**, needs co-editor review · used in DP1, DP2, DP3, DP4, DP5, DP6, DP7, DP8, DP9, DP10, DP11, DP12, DP13, DP14, DP15, DP16, DP17, DP18, DP19, DP20, DP21, DP22, DP23, DP24
+- Drafted from: Introduction; DP9 §1 ("a shared layer across existing websites"); DP22
 
-**Metaweb** — DP19 defines how the Metaweb, Overweb, and broader Meta-Layer ecosystem cultivate awareness, shared identity, community-led promotion, and durable participation. *(DP19 §1)*
+**Metaweb** — The web as it becomes with a Meta-Layer above it: existing websites plus the shared overlay of spaces, names, communities and tools that connects them. *(machine-drafted)*
 
-- Home chapter: DP19 · **needs definition** (usage shown) · used in DP5, DP10, DP19, DP21
+- Home: Front matter · **machine-drafted**, needs co-editor review · used in DP5, DP10, DP19, DP21
+- Drafted from: DP5 (meta-domains address virtual spaces within the Metaweb overlay framework); DP19; DP21
 
 **Metric capture** — Teams optimize what is measured, often engagement, at the expense of safety, truth, and inclusion. *(DP9 §3.1)*
 
@@ -1425,13 +1448,15 @@
 
 - Home chapter: DP17 · used in DP1, DP9, DP11, DP13, DP15, DP17
 
-**ML-Draft** — These questions are not gaps in DP1, but signals of where future ML-Drafts and ML-RFCs may be required as the Meta-Layer matures. *(DP1 §20)*
+**ML-Draft** — An exploratory Meta-Layer document that sets out a property or proposal for discussion and refinement. It is not yet a finalised specification. Each DP chapter is currently an ML-Draft. *(machine-drafted)*
 
-- Home chapter: DP1 · **needs definition** (usage shown) · used in DP1, DP2, DP3, DP4, DP5, DP6, DP7, DP8, DP9, DP10, DP11, DP12, DP13, DP14, DP15, DP16, DP17, DP18, DP19, DP20, DP21, DP22, DP23, DP24
+- Home: Front matter · **machine-drafted**, needs co-editor review · used in DP1, DP2, DP3, DP4, DP5, DP6, DP7, DP8, DP9, DP10, DP11, DP12, DP13, DP14, DP15, DP16, DP17, DP18, DP19, DP20, DP21, DP22, DP23, DP24
+- Drafted from: "Path Toward ML-RFC" section of every chapter; DP1 ("exploratory scaffolding rather than a finalized specification")
 
-**ML-RFC** — This draft is intended to guide implementation, governance design, and future ML-RFC development. *(DP1 §1)*
+**ML-RFC** — A more formal Meta-Layer consensus document. An ML-Draft is promoted to an ML-RFC once rough consensus, iterative refinement and practical validation support it. *(machine-drafted)*
 
-- Home chapter: DP1 · **needs definition** (usage shown) · used in DP1, DP2, DP3, DP4, DP5, DP6, DP7, DP8, DP9, DP10, DP11, DP12, DP13, DP14, DP15, DP16, DP17, DP18, DP19, DP20, DP21, DP22, DP23, DP24
+- Home: Front matter · **machine-drafted**, needs co-editor review · used in DP1, DP2, DP3, DP4, DP5, DP6, DP7, DP8, DP9, DP10, DP11, DP12, DP13, DP14, DP15, DP16, DP17, DP18, DP19, DP20, DP21, DP22, DP23, DP24
+- Drafted from: DP1 and DP5 "Path Toward ML-RFC"; Introduction
 
 **Modality adapters** — Create adapters for visual, voice, haptic, spatial, and assistive interfaces that consume the same underlying semantic objects. *(DP21 §10.2)*
 
@@ -1521,9 +1546,11 @@
 
 - Home chapter: DP14 · used in DP14
 
-**Overweb** — DP19 defines how the Metaweb, Overweb, and broader Meta-Layer ecosystem cultivate awareness, shared identity, community-led promotion, and durable participation. *(DP19 §1)*
+**Overweb** — The coordination layer that this book's requirements and architecture decisions describe: a working Meta-Layer where trust, context, presence and governance persist across platforms. *(machine-drafted)*
 
-- Home chapter: DP19 · **needs definition** (usage shown) · used in DP1, DP4, DP10, DP19
+- Home: Front matter · **machine-drafted**, needs co-editor review · used in DP1, DP4, DP10, DP19
+- Drafted from: Introduction (properties → requirements → ADRs → the Overweb); DP4 (Overweb ADR decisions); DP19
+- Note: DP19 asks whether Metaweb, Overweb and related terms are clearly distinguished; check these three entries together.
 
 **Ownership laundering** — A name is transferred repeatedly to obscure harmful history, evade sanctions, or reset trust. *(DP5 §10.4)*
 
@@ -1620,17 +1647,20 @@
 
 - Home chapter: DP5 · **needs definition** (usage shown) · used in DP5
 
-**Policy objects** — Governance is expressed as structured, machine-readable policy objects that include. *(DP12 §5.1.1)*
+**Policy objects** — Governance rules written as structured, versioned objects that systems can read and enforce, so each rule can be traced to the outcomes it produced. *(machine-drafted)*
 
-- Home chapter: DP12 · **needs definition** (usage shown) · used in DP3, DP6, DP7, DP8, DP12, DP13
+- Home: DP3 · **machine-drafted**, needs co-editor review · used in DP3, DP6, DP7, DP8, DP12, DP13
+- Drafted from: DP3 §5.1.1; DP12 (policy-bound verification); DP13; DP6; DP7
 
 **Policy violations** — Outputs that breach defined governance rules. *(DP11 §5.13.1)*
 
 - Home chapter: DP11 · used in DP11
 
-**Policy–execution gap** — Rules exist but are not enforced. *(DP13 §3.4)*
+**Policy–execution gap** — A mismatch between what a system's stated rules or claims say and what the system actually does. *(machine-drafted)*
 
-- Home chapter: DP13 · **divergent** · used in DP13, DP15
+- Home: DP13 · **machine-drafted**, needs co-editor review · used in DP13, DP15
+- Drafted from: Book-wide wording over the DP13 and DP15 senses
+- DP13 sense (§3.4): Rules exist but are not enforced.
 - DP15 sense (§3.4): Security claims do not match actual system behavior.
 
 **Portability envelopes** — Memory objects, transformation records, interpretation layers, and governance lineage must be exportable together. *(DP22 §7.7)*
@@ -1653,9 +1683,10 @@
 
 - Home chapter: DP10 · used in DP1, DP8, DP10
 
-**Presence** — Presence must be amplified through symbols, narratives, tools, communities, public relations, education, and lived experiences that make the Meta-Layer legible. *(DP19 §1)*
+**Presence** — A participant's or community's visible, ongoing existence in the Meta-Layer: being there, discoverable and recognisable, in a way that persists across websites. *(machine-drafted)*
 
-- Home chapter: DP19 · **needs definition** (usage shown) · used in DP1, DP2, DP4, DP5, DP6, DP8, DP9, DP10, DP11, DP14, DP19, DP20, DP21, DP22
+- Home: DP19 · **machine-drafted**, needs co-editor review · used in DP1, DP2, DP4, DP5, DP6, DP8, DP9, DP10, DP11, DP14, DP19, DP20, DP21, DP22
+- Drafted from: DP19 ("make presence discoverable and meaningful"); Introduction; DP5; DP22
 
 **Preventative friction** — Appropriate safeguards may include. *(DP23 §21.2)*
 
@@ -1706,11 +1737,10 @@
 
 - Home chapter: DP16 · used in DP5, DP9, DP16, DP19
 
-**Provenance** — This draft articulates Desirable Property 15 (DP15) as the condition under which security is structural and provenance is inspectable, so participants and communities can verify what happened, who did it, under which policy, and whether artifact integrity holds. *(DP15 §1)*
+**Provenance** — The record of where something came from and what happened to it: who created or changed it, when, from which sources, and under which policy. *(machine-drafted)*
 
-- Home chapter: DP15 · **divergent** · used in DP1, DP2, DP3, DP4, DP5, DP6, DP7, DP8, DP9, DP10, DP11, DP12, DP13, DP14, DP15, DP16, DP17, DP18, DP19, DP20, DP21, DP22, DP23, DP24
-- DP10 sense (§5.5.1): Authors, sources, discussion threads.
-- DP11 sense (§5.7): Sources, citations, and dependency chains.
+- Home: DP15 · **machine-drafted**, needs co-editor review · used in DP1, DP2, DP3, DP4, DP5, DP6, DP7, DP8, DP9, DP10, DP11, DP12, DP13, DP14, DP15, DP16, DP17, DP18, DP19, DP20, DP21, DP22, DP23, DP24
+- Drafted from: DP15 §1 (verify what happened, who did it, under which policy); DP20 §10.1 ("Who asserted what, when, and on what basis"); DP14
 - See also: Attach provenance, Provenance envelopes, Provenance records
 
 **Provenance envelopes** — Artifacts carry structured metadata describing origin, transformations, and policy context across systems. *(DP15 §5.8)*
@@ -1824,9 +1854,10 @@
 
 - Home chapter: DP21 · used in DP21
 
-**Reputation** — This draft articulates Desirable Property 18 (DP18) as the condition under which the Meta-Layer can learn from participation without collapsing into surveillance, popularity contests, social credit, or reputation systems that permanently trap people in old contexts. *(DP18 §1)*
+**Reputation** — A record of how an actor has behaved and contributed, used as a signal of trust. It carries meaning only within the context where it was earned. *(machine-drafted)*
 
-- Home chapter: DP18 · **needs definition** (usage shown) · used in DP1, DP2, DP3, DP4, DP5, DP6, DP7, DP8, DP9, DP10, DP11, DP12, DP14, DP16, DP17, DP18, DP19, DP20, DP21, DP22, DP23
+- Home: DP18 · **machine-drafted**, needs co-editor review · used in DP1, DP2, DP3, DP4, DP5, DP6, DP7, DP8, DP9, DP10, DP11, DP12, DP14, DP16, DP17, DP18, DP19, DP20, DP21, DP22, DP23
+- Drafted from: DP7 §5.4; DP18; DP9 (reputation lock-in); DP1
 - See also: Privacy erosion through reputation telemetry, Reputation as popularity, Reputation laundering, Reputation signals, Reputation systems
 
 **Reputation as popularity** — Reputation collapses into follower counts, visibility, or applause. *(DP18 §3.2)*
@@ -1926,9 +1957,10 @@
 - Home chapter: DP18 · used in DP18
 - See also: Rollback
 
-**Rough consensus** — Progression toward an ML-RFC should be guided by rough consensus, iterative refinement, and practical validation. *(DP1 §21)*
+**Rough consensus** — Broad agreement among participants, short of unanimity, that is enough to move a document or decision forward. The book uses it as the bar for promoting an ML-Draft toward an ML-RFC. *(machine-drafted)*
 
-- Home chapter: DP1 · **needs definition** (usage shown) · used in DP1, DP10, DP18, DP19, DP21, DP22, DP23
+- Home: Front matter · **machine-drafted**, needs co-editor review · used in DP1, DP10, DP18, DP19, DP21, DP22, DP23
+- Drafted from: DP1 ("guided by rough consensus, iterative refinement, and practical validation"); Introduction; DP10 §5.5
 
 **Runaway feedback loops** — A signal increases visibility, visibility increases signal volume, and the system treats the resulting amplification as legitimacy. *(DP18 §3.3)*
 
@@ -1943,9 +1975,10 @@
 
 - Home chapter: DP12 · **needs definition** (usage shown) · used in DP9, DP12
 
-**Runtime enforcement** — Constraints are enforced in secure execution environments (such as Trusted Execution Environments) or equivalent mechanisms that prevent silent bypass. *(DP13 §6.7)*
+**Runtime enforcement** — Applying rules and constraints at the moment software runs, in environments that prevent silent bypass, rather than only stating them in policy documents. *(machine-drafted)*
 
-- Home chapter: DP13 · **needs definition** (usage shown) · used in DP11, DP12, DP13
+- Home: DP13 · **machine-drafted**, needs co-editor review · used in DP11, DP12, DP13
+- Drafted from: DP13 §6.7; DP12 ("policy documents do not map to runtime enforcement"); DP11
 
 ### S
 
@@ -1989,9 +2022,11 @@
 
 - Home chapter: DP21 · **needs definition** (usage shown) · used in DP21, DP22
 
-**Semantic drift** — Identity signals are assumed to carry the same meaning across contexts where they do not. *(DP1 §3.5)*
+**Semantic drift** — A word, signal or name keeps its form but changes meaning as it moves between systems or contexts, without the change being signalled. *(machine-drafted)*
 
-- Home chapter: DP1 · **divergent** · used in DP1, DP2, DP4, DP5, DP8, DP10, DP15, DP22, DP23
+- Home: DP1 · **machine-drafted**, needs co-editor review · used in DP1, DP2, DP4, DP5, DP8, DP10, DP15, DP22, DP23
+- Drafted from: Book-wide wording over the DP1 and DP5 senses; DP2 §3.8; DP4 §5.11.6; DP15
+- DP1 sense (§3.5): Identity signals are assumed to carry the same meaning across contexts where they do not.
 - DP5 sense (§3.5): A name carries one meaning in one system and a different meaning elsewhere without signaling.
 
 **Semantic loss** — Reputation or credentials export without the trust graph or scoring model that gives them meaning. *(DP7 §7)*
@@ -2078,9 +2113,11 @@
 
 - Home chapter: DP9 · used in DP9
 
-**Smart tag** — Names become portable anchors for people, ideas, artifacts, communities, overlays, smart tags, and virtual spaces across the open web. *(DP5 §1)*
+**Smart tag** — A tag attached to content on existing websites through the Meta-Layer that people, overlay apps and agents can read and act on. *(machine-drafted)*
 
-- Home chapter: DP5 · **needs definition** (usage shown) · used in DP5, DP7, DP9, DP10
+- Home: DP5 · **machine-drafted**, needs co-editor review · used in DP5, DP7, DP9, DP10
+- Drafted from: DP9 §1 (overlay apps, smart tags, agents and communities on shared interfaces); DP5 (names as anchors for smart tags)
+- Note: Low confidence: no chapter describes smart tags beyond listing them.
 
 **Sociotechnical zones** — Zones combine technical requirements and social norms to define the conditions under which participation is permitted. *(DP1 §7.1)*
 
@@ -2130,9 +2167,10 @@
 
 - Home chapter: DP12 · **needs definition** (usage shown) · used in DP12
 
-**Steward** — This draft is intended to guide implementation, governance design, evaluation, community stewardship, and future ML-RFC development. *(DP23 §1)*
+**Steward** — A person or group entrusted to look after a shared resource, such as a glossary, archive, community or module, on behalf of others, and accountable for how they use that role. *(machine-drafted)*
 
-- Home chapter: DP23 · **needs definition** (usage shown) · used in DP2, DP3, DP5, DP8, DP9, DP10, DP11, DP14, DP17, DP18, DP19, DP20, DP22, DP23
+- Home: DP23 · **machine-drafted**, needs co-editor review · used in DP2, DP3, DP5, DP8, DP9, DP10, DP11, DP14, DP17, DP18, DP19, DP20, DP22, DP23
+- Drafted from: DP23 (steward capture); DP10 §5.5 (stewardship roles); DP8; DP22
 - See also: Steward capture
 
 **Steward capture** — Small groups accumulate adjudication authority because turnover is unrewarded and continuity is required for competence. *(DP8 §7)*
@@ -2156,9 +2194,10 @@
 
 - Home chapter: DP6 · **needs definition** (usage shown) · used in DP6
 
-**Sybil** — The identity system layer carries continuity, integrity, non-transferability, sybil resistance, cross-context semantics, and lineage across environments and time, so that identity remains interpretable as it moves. *(DP1 §5)*
+**Sybil** — One actor operating many fake or duplicated identities to gain outsized votes, rewards or visibility. Sybil resistance means the protections that stop this. *(machine-drafted)*
 
-- Home chapter: DP1 · **needs definition** (usage shown) · used in DP1, DP3, DP6, DP7, DP8, DP9, DP14, DP18
+- Home: DP1 · **machine-drafted**, needs co-editor review · used in DP1, DP3, DP6, DP7, DP8, DP9, DP14, DP18
+- Drafted from: DP1 (sybil saturation; anti-replay and sybil resistance); DP6; DP8; DP18
 - See also: Sybil Attacks, Sybil saturation
 
 **Sybil Attacks** — Many identities controlled by few actors. *(DP8 §3.2)*

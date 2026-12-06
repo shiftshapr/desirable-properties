@@ -14,7 +14,7 @@
 
 **Dependency capture**: Infrastructure or distribution creates hidden control.
 
-**Extraction loops**: Value flows outward despite community contribution.
+**Extraction loops (community value)**: Value flows outward despite community contribution.
 
 **Governance memory**: The record of how definitions changed and why (DP22).
 

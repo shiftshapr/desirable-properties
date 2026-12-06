@@ -20,8 +20,6 @@
 
 **Incentive Alignment**: Failure mode: perverse incentives that fund attacks.
 
-**Interoperability**: Communities MUST persist across platforms with honest signaling of what is preserved or degraded.
-
 **Phantom governance**: Rules exist but do not change visibility, amplification, or access.
 
 **Rollback**: Revert affected rankings or decisions where feasible.

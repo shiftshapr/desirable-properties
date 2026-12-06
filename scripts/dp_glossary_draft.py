@@ -130,6 +130,8 @@ class Entry:
 
     spread: int = 0  # how many other chapters use the term
     see_also: list[str] = field(default_factory=list)
+    note: str = ""  # reviewer note on a machine-drafted definition
+    senses: bool = False  # drafted book-wide wording over chapter senses
 
     @property
     def score(self) -> float:
@@ -521,6 +523,7 @@ SOURCE_LABEL = {
     "inline": "emphasised term in context",
     "shared": "book-wide term (DP10 §5.5 list)",
     "approved": "chapter Glossary section",
+    "machine": "machine-drafted from how the chapters use the term",
 }
 
 
@@ -589,7 +592,9 @@ def render_chapter(dp: str, meta: dict, ents: list[Entry], texts: dict[str, str]
     return "\n".join(lines)
 
 
-def render_composite(merged: list[dict], dps: list[str], stamp: str, modes: dict[str, str] | None = None) -> str:
+def render_composite(merged: list[dict], dps: list[str], stamp: str, modes: dict[str, str] | None = None,
+                     rulings: dict | None = None) -> str:
+    rulings = rulings or {"drop": [], "rename": [], "definitions": []}
     counts = Counter(m["status"] for m in merged)
     modes = modes or {}
     from_chapter = [dp for dp in dps if modes.get(dp) == "chapter"]
@@ -610,17 +615,38 @@ def render_composite(merged: list[dict], dps: list[str], stamp: str, modes: dict
         "",
         f"{len(merged)} terms · {counts['consistent']} consistent across chapters · "
         f"{counts['divergent']} divergent (need a ruling) · {counts['single-source']} defined in one chapter · "
+        f"{counts['drafted']} with a machine-drafted definition awaiting co-editor review · "
         f"{counts['needs-definition']} used but never explicitly defined "
         f"({sum(1 for m in merged if m['status'] == 'needs-definition' and len(m['used_in']) >= 3)} of them in 3+ chapters).",
         "",
     ]
+    if rulings["drop"] or rulings["rename"] or counts["drafted"]:
+        lines += ["## Rulings applied (owner, 6 Dec 2026)", "",
+                  "From `glossary-rulings.json`. Terms that two chapters defined differently were settled this way:", ""]
+        for r in rulings["drop"]:
+            lines.append(f"- **{r['term']}** in {r['dp']}: dropped. {r['why']}")
+        for r in rulings["rename"]:
+            lines.append(f"- **{r['term']}** in {r['dp']}: renamed **{r['to']}**. {r['why']}")
+        for m in merged:
+            if m["status"] == "drafted" and getattr(m["entries"][0], "senses", False):
+                lines.append(f"- **{m['term']}**: one book-wide definition (machine-drafted), with each chapter's "
+                             f"wording kept under it as that chapter's sense.")
+        lines += ["", "## Machine-drafted definitions (need co-editor review)", "",
+                  "These terms are used across the book but no chapter defined them, or the chapters' wording "
+                  "could not serve as a definition. Each was drafted from how the chapters use the term; the "
+                  "passages it draws on are listed with it. Co-editors edit the wording and propose it in the "
+                  "home chapter's Glossary bundle (or the front-matter glossary for book-wide terms).", ""]
+        for m in merged:
+            if m["status"] == "drafted":
+                lines.append(f"- **{m['term']}** — home: {m['home']}")
+        lines.append("")
     if counts["divergent"]:
         lines += ["## Needs a ruling (defined differently in more than one chapter)", ""]
         for m in merged:
             if m["status"] == "divergent":
                 lines.append(f"- **{m['term']}** — defined in {', '.join(e.dp for e in m['entries'] if e.best.strength >= 3)}")
         lines.append("")
-    if counts["needs-definition"]:
+    if any(m["status"] == "needs-definition" and len(m["used_in"]) >= 3 for m in merged):
         lines += ["## Needs a definition (used in 3+ chapters, never explicitly defined)", ""]
         for m in merged:
             if m["status"] == "needs-definition" and len(m["used_in"]) >= 3:
@@ -635,12 +661,23 @@ def render_composite(merged: list[dict], dps: list[str], stamp: str, modes: dict
             lines += [f"### {letter}", ""]
         home = m["entries"][0]
         tag = {"single-source": "", "consistent": " · consistent", "divergent": " · **divergent**",
-               "needs-definition": " · **needs definition** (usage shown)"}[m["status"]]
-        lines += [
-            f"**{m['term']}** — {home.best.definition} *({home.dp} {home.best.section})*",
-            "",
-            f"- Home chapter: {m['home']}{tag} · used in {', '.join(m['used_in']) or m['home']}",
-        ]
+               "needs-definition": " · **needs definition** (usage shown)",
+               "drafted": " · **machine-drafted**, needs co-editor review"}[m["status"]]
+        if m["status"] == "drafted":
+            lines += [
+                f"**{m['term']}** — {home.best.definition} *(machine-drafted)*",
+                "",
+                f"- Home: {m['home']}{tag} · used in {', '.join(m['used_in']) or '—'}",
+                f"- Drafted from: {home.best.section[len('basis: '):]}",
+            ]
+            if getattr(home, "note", ""):
+                lines.append(f"- Note: {home.note}")
+        else:
+            lines += [
+                f"**{m['term']}** — {home.best.definition} *({home.dp} {home.best.section})*",
+                "",
+                f"- Home chapter: {m['home']}{tag} · used in {', '.join(m['used_in']) or m['home']}",
+            ]
         for e in m["entries"][1:]:
             if e.best.strength >= 3:  # usage-only chapters are already in "used in"
                 lines.append(f"- {e.dp} sense ({e.best.section}): {e.best.definition}")
@@ -668,9 +705,12 @@ def to_json(merged: list[dict], stamp: str) -> list[dict]:
             "zone_overrides": {e.dp: e.best.definition for e in m["entries"][1:] if e.best.strength >= 3},
             "version": "0.1.0",
             "status": "active" if home.best.source == "approved" else "draft",
+            "machine_drafted": home.best.source == "machine",
             "provenance": {
                 "home_chapter": m["home"],
-                "sources": [{"dp": e.dp, "section": e.best.section, "method": e.best.source} for e in m["entries"]],
+                "sources": [{"dp": e.dp, "section": e.best.section,
+                             "method": "machine-drafted" if e.best.source == "machine" else e.best.source}
+                            for e in m["entries"]],
                 "generated_by": "scripts/dp_glossary_draft.py",
             },
             "dispute_status": "under review" if m["status"] == "divergent" else "undisputed",
@@ -682,6 +722,74 @@ def to_json(merged: list[dict], stamp: str) -> list[dict]:
 
 
 # --------------------------------------------------------------------------
+# Rulings (glossary-rulings.json): owner decisions applied on top of the drafts
+
+FRONT = "Front matter"
+
+
+def load_rulings(path: str) -> dict:
+    p = Path(path) if path else None
+    if not p or not p.exists():
+        return {"drop": [], "rename": [], "definitions": []}
+    r = json.loads(p.read_text())
+    for k in ("drop", "rename", "definitions"):
+        r.setdefault(k, [])
+    return r
+
+
+def apply_rulings(per_dp: dict[str, list[Entry]], rulings: dict) -> None:
+    """Drop or rename chapter entries in place (affects blocks, sheets and composite)."""
+    drops = {(d["dp"], norm_key(d["term"])) for d in rulings["drop"]}
+    renames = {(r["dp"], norm_key(r["term"])): r["to"] for r in rulings["rename"]}
+    for dp, ents in per_dp.items():
+        keep = []
+        for e in ents:
+            if (dp, e.key) in drops:
+                continue
+            new = renames.get((dp, e.key))
+            if new:
+                e.term = new
+                # keep the qualifier in the key so the two senses stay separate entries
+                e.key = norm_key(new.replace("(", "").replace(")", ""))
+                for h in e.hits:
+                    h.term = new
+            keep.append(e)
+        per_dp[dp] = keep
+
+
+def drafted_entries(rulings: dict) -> list[Entry]:
+    out = []
+    for d in rulings["definitions"]:
+        e = Entry(key=norm_key(d["term"]), term=d["term"], dp=d["home"])
+        e.hits.append(Hit(d["term"], d["definition"], "basis: " + d["basis"], "machine", 3))
+        e.acronym = ""
+        e.see_also = []
+        e.note = d.get("note", "")
+        e.senses = bool(d.get("senses"))
+        out.append(e)
+    return out
+
+
+def apply_drafted(merged: list[dict], drafted: list[Entry], texts: dict[str, str]) -> None:
+    """Put machine-drafted definitions into the composite. Chapter wording stays
+    listed under the term as that chapter's sense."""
+    by_key = {m["key"]: m for m in merged}
+    for d in drafted:
+        pat = re.compile(r"\b" + re.escape(d.term.lower()))
+        used_in = sorted((dp for dp, t in texts.items() if pat.search(t)), key=dp_num)
+        m = by_key.get(d.key)
+        if m is None:
+            m = {"key": d.key, "term": d.term, "related": [], "entries": [], "used_in": used_in}
+            merged.append(m)
+            by_key[d.key] = m
+        # chapter senses are kept only where a chapter explicitly defines the term
+        senses = [e for e in m["entries"] if e.best.strength >= 3 and e.best.source != "machine"]
+        m.update({"term": d.term, "home": d.dp, "entries": [d] + senses, "status": "drafted",
+                  "used_in": sorted(set(m["used_in"]) | set(used_in), key=dp_num)})
+    merged.sort(key=lambda m: alpha_key(m["term"]))
+
+
+# --------------------------------------------------------------------------
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -690,6 +798,8 @@ def main() -> None:
     ap.add_argument("--limit", type=int, default=30, help="max terms per chapter")
     ap.add_argument("--cache", default="", help="folder to cache fetched chapter JSON")
     ap.add_argument("--offline", action="store_true", help="use only cached chapter text")
+    ap.add_argument("--rulings", default="docs/glossary-1.1-draft/glossary-rulings.json",
+                    help="owner rulings and machine-drafted definitions to apply (skipped if missing)")
     ap.add_argument("--if-changed", action="store_true",
                     help="skip the composite rebuild when no chapter's glossary input changed (cached by hash)")
     args = ap.parse_args()
@@ -710,6 +820,9 @@ def main() -> None:
         approved[dp] = approved_entries(dp, gl, texts[dp]) if gl is not None else None
     for dp in all_dps:
         per_dp[dp] = select(extract(dp, passages[dp]), args.limit, dp, texts)
+    rulings = load_rulings(args.rulings)
+    apply_rulings(per_dp, rulings)
+    drafted = drafted_entries(rulings)
 
     for dp in want:
         path = out / f"{dp.lower()}-glossary.md"
@@ -719,6 +832,11 @@ def main() -> None:
             block = out / f"{dp.lower()}-glossary-block.md"
             block.write_text(render_block(per_dp[dp]))
             print(f"wrote {block}")
+    front = [e for e in drafted if e.dp == FRONT]
+    if front:
+        block = out / "frontmatter-glossary-block.md"
+        block.write_text(render_block(front))
+        print(f"wrote {block} ({len(front)} book-wide terms, machine-drafted)")
 
     # Composite: a chapter's own Glossary section wins; otherwise its draft.
     comp_in = {}
@@ -730,6 +848,7 @@ def main() -> None:
         src = json.dumps([(e.term, e.best.definition) for e in comp_in[dp]], ensure_ascii=False)
         prints[dp] = {"mode": modes[dp], "hash": hashlib.sha256(src.encode()).hexdigest()[:16],
                       "draft_id": metas[dp].get("draft_id")}
+    prints["rulings"] = {"hash": hashlib.sha256(json.dumps(rulings, sort_keys=True).encode()).hexdigest()[:16]}
 
     cache_file = out / "composite-glossary.json"
     if args.if_changed and cache_file.exists():
@@ -741,7 +860,8 @@ def main() -> None:
             pass
 
     merged = merge(comp_in, texts, {dp: m.get("name", "") for dp, m in metas.items()})
-    (out / "composite-glossary.md").write_text(render_composite(merged, all_dps, stamp, modes))
+    apply_drafted(merged, drafted, texts)
+    (out / "composite-glossary.md").write_text(render_composite(merged, all_dps, stamp, modes, rulings))
     cache_file.write_text(json.dumps(
         {"built_at": stamp, "sources": prints, "terms": to_json(merged, stamp)},
         indent=1, ensure_ascii=False))

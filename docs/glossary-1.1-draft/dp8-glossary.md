@@ -4,9 +4,9 @@
 > **Source:** ML-Draft-015 (draft `blzqopyd`), text fetched Gov Hub text as synced to desirable-properties 91e7f028 (2026-11-21T13:55:05+00:00).  
 > **Method:** definitions are lifted from the chapter itself, with section references. Co-editors rewrite each into a plain-language definition, then mark it accept, edit or drop.
 
-The chapter has no `## Glossary` section yet. `dp8-glossary-block.md` holds the 20 explicitly defined terms below as a ready-to-propose section, in alphabetical order. Entries marked *usage in context* need a definition written first.
+The chapter has no `## Glossary` section yet. `dp8-glossary-block.md` holds the 19 explicitly defined terms below as a ready-to-propose section, in alphabetical order. Entries marked *usage in context* need a definition written first.
 
-30 candidate terms.
+29 candidate terms.
 
 ### Agent
 
@@ -101,14 +101,6 @@ The chapter has no `## Glossary` section yet. `dp8-glossary-block.md` holds the 
 **Draft definition** (§3.8): Failure mode: perverse incentives that fund attacks.
 
 - Source: section heading + first sentence · used 3× in DP8 · also appears in DP6, DP12, DP17, DP19
-- Plain-language definition: _to be written by co-editors_
-- Review: [ ] accept  [ ] edit  [ ] drop
-
-### Interoperability
-
-**Draft definition** (§9.5): Communities MUST persist across platforms with honest signaling of what is preserved or degraded.
-
-- Source: section heading + gloss line · used 6× in DP8 · also appears in DP1, DP2, DP3, DP4, DP5, DP6, DP7, DP9, DP10, DP11, DP12, DP13, DP15, DP16, DP18, DP19, DP20, DP21, DP22, DP23, DP24
 - Plain-language definition: _to be written by co-editors_
 - Review: [ ] accept  [ ] edit  [ ] drop
 
