@@ -105,8 +105,23 @@ The weekly cycle (from the 23 Nov session) is: a Monday meeting, then community 
 | By Thu 3 Dec | Owner review of this draft; decisions in section 5 |
 | Fri 4 to Sun 6 Dec | r01 edits filed as proposals against ML-Draft-058 (r00 went on Gov Hub on 30 Nov; on no rail) |
 | Mon 7 Dec | Presented at the listening session; community review opens |
-| Thu 10 Dec, 8:00 PM PT | Council (steering, acting for it) screening closes |
+| Thu 10 Dec, 8:00 PM PT | Council screening closes |
 | Sun 13 Dec, 8:00 PM PT | 72-hour vote closes; 60% to pass, quorum as set |
 | Mon 14 Dec | Freeze. If adopted, add the rail between `ml-draft-026` and `dp01` in `sources-sat.json` / `viewer.htm`, and the edition record for 1.1 |
 
 There is no slack. If owner review slips past about 4 Dec, the chapter misses 1.1 unless the freeze moves. A result between 50% and 60% ("stays open for review") also misses the freeze.
+
+## 7. Edits filed on 6 Dec (proposals against ML-Draft-058)
+
+Owner rule (6 Dec): book text never references Canopi's, or any product's, build state; when something is unfinished, describe the state of the field. The Safety line "Proof of unique humanity is still being built" came from the brief's Tension 6 (our own vote-counting roadmap) and broke that rule.
+
+| Proposal id | Where | Change |
+|---|---|---|
+| c1af5c59 | §3.6 Safety | "still being built" replaced with the state of the field: no widely trusted method yet |
+| 935a4986 | §3.10 Presence | dropped "and is still being built" |
+| fc87531d | §2.2 | overclaims attributed to Chapter 12 of the first edition of *The Metaweb* |
+| 87117201 | §2.1 | source named as the first edition of *The Metaweb* |
+| 4ef4e1d4 | Note 1 | "first edition" added |
+| 0bb51c1a | §6 | "The DP Council screens each proposal" (interim council is seated; filed from another thread) |
+
+This file and the draft already show the text as it will read if these are accepted.

@@ -48,7 +48,7 @@ The Introduction ends by explaining why the properties begin with trust. That re
 
 ### **2.1 The Overweb Bill of Rights**
 
-The rights in this chapter begin with *The Metaweb*, Chapter 12, "The Overweb Pattern", which set out an Overweb Bill of Rights. It opened with a direct claim: "You have rights on the Overweb. You don't have rights on Today's Web. Depending on where you are, you may have rights on the Metaweb." It described the Overweb as a space "with protections and rights unavailable on Today's Web", and offered what it called "the minimum viable rights for digital existence and a thriving digital democracy."
+The rights in this chapter begin with the first edition of *The Metaweb*, Chapter 12, "The Overweb Pattern", which set out an Overweb Bill of Rights. It opened with a direct claim: "You have rights on the Overweb. You don't have rights on Today's Web. Depending on where you are, you may have rights on the Metaweb." It described the Overweb as a space "with protections and rights unavailable on Today's Web", and offered what it called "the minimum viable rights for digital existence and a thriving digital democracy."
 
 It named ten rights: Privacy, Security, Data Sovereignty, Cognitive Freedom, Context, Safety, Transparency, Free Speech, Expression, and Presence. For each it contrasted Today's Web with the Overweb. It called Presence, the last of them, "perhaps the most important", and described it as "the right to be present. And the right to be."
 
@@ -58,7 +58,7 @@ That text is history, and it is kept as history. It stays as it was written in *
 
 Three things have changed, and this chapter reflects all three.
 
-First, the claims. Chapter 12 was written as a manifesto, and some of its contrasts overreach. "On Today's Web, you have no privacy" does not account for data protection law that many people do rely on. Statements such as "the Overweb cannot doxx you", "everyone you encounter is a real person in good standing" or "you fully understand the algorithms acting upon your data" describe goals, not guarantees any system can yet give. This chapter keeps the ten rights and drops the overclaims, by marking each right honestly.
+First, the claims. Chapter 12 of the first edition of *The Metaweb* was written as a manifesto, and some of its contrasts overreach. "On Today's Web, you have no privacy" does not account for data protection law that many people do rely on. Statements such as "the Overweb cannot doxx you", "everyone you encounter is a real person in good standing" or "you fully understand the algorithms acting upon your data" describe goals, not guarantees any system can yet give. This chapter keeps the ten rights and drops the overclaims, by marking each right honestly.
 
 Second, the scope. Chapter 12 described one community-governed space, the Overweb, and its first overlay. The Desirable Properties describe the Meta-Layer as a whole: many communities, many overlays, many implementations. The rights here are written for that wider layer, and any community may adopt them.
 
@@ -142,7 +142,7 @@ Each right below follows the same shape:
 
 **Above the page.** Chapter 12 promised "the comfort of knowing that everyone you encounter is a real person in good standing." No system can promise that, and the Desirable Properties do not. What they offer instead is a set of structures that make safety achievable: zones that set their own trust thresholds, proof of humanity where a zone requires it, accountability that travels with actors so that a person banned in one place cannot simply reappear, agents that are contained and interruptible, protective defaults for minors, safer modes under attack, and an exit that is always available.
 
-**How it is honored today.** *Secured by community governance*, with *interface design* supports. Safety depends on communities setting and applying rules; the interface makes those rules visible and enforceable at the point of interaction. Proof of unique humanity is still being built, so the strongest forms of this right remain an aspiration.
+**How it is honored today.** *Secured by community governance*, with *interface design* supports. Safety depends on communities setting and applying rules; the interface makes those rules visible and enforceable at the point of interaction. Across the field, proof of unique humanity is still an open problem: no method is yet widely trusted for showing that each participant is one distinct person without costs to privacy or inclusion. Until one is, the strongest forms of this right remain an aspiration.
 
 **Carried by.** DP1 §3 (scammers, serial predators, impersonators), §7 (sociotechnical zones and proof of humanity), §9.4 (trust lifecycle), §16.4 (exit as a safety feature); DP8 §9.9 (safe degradation), §11.5 (rate, scope and safety guards), §12.4 (interruptible AI actions); DP3 §5.4 (emergency pathways with sunset); DP13 §6.1 and §14 (protective defaults for minors; accessible kill switch); DP18 §5.10 (anonymous reporting, protection from retaliation); DP21 §5.15 and §13.10 (safety modes; always-available exit); DP24 §4 and §5.6 (visiting hostile pages safely; showing when protections are reduced).
 
@@ -190,7 +190,7 @@ Each right below follows the same shape:
 
 **Above the page.** Chapter 12 called Presence "perhaps the most important" right and one "you've likely never heard of before": "the right to be present. And the right to be." On today's Web we exist only as our posts; we cannot see who else is on the same page. Above the page, people can meet where they already are. Presence is something you shape, not a profile imposed on you: DP2 says participants "sculpt" it, choosing who may see them, where, and who may amplify them. Presence includes the right to be invisible, to toggle between seen and unseen. It includes being present in the record: "a participant in the record, not merely a subject of it" (DP22). And it includes a path back: accountability without a path to repair, as DP18 puts it, "is exile."
 
-**How it is honored today.** *Secured by interface design* for shaping your visibility, and partly an *aspiration*. The properties carry control over visibility, a portable identity to be present with, and presence in shared memory. Live co-presence on any page, Chapter 12's vision of meeting others on "our favorite sites", is not yet carried by a property and is still being built.
+**How it is honored today.** *Secured by interface design* for shaping your visibility, and partly an *aspiration*. The properties carry control over visibility, a portable identity to be present with, and presence in shared memory. Live co-presence on any page, Chapter 12's vision of meeting others on "our favorite sites", is not yet carried by a property.
 
 **Carried by.** DP2 §7 ("Presence, Identity Plurality, and the Right to Shape Visibility"), §7.1 (plural identities, singular accountability), §7.2 (reach and amplification as explicit objects); DP5 §6.2 and §24 (portable personal identifiers that anchor presence); DP22 §16.2 (participant in the record; attenuation and sealing); DP18 §14 (a path to repair); DP19 §10.2 (opting in and out of promotional visibility; withdrawing use of your name and likeness); DP23 §4.1.8 and §11.3 (absence remains visible; participation is not representation by default); DP24 §7.2 (the launcher belongs to the participant).
 
@@ -218,7 +218,7 @@ A community, builder or proposer may ask of any change: which of these rights do
 This chapter is a living document, like the Desirable Properties it introduces. The Metaweb Charter commits that "no governance framework, desirable property set, or standards architecture shall be treated as permanently complete", and to the "historical preservation of decisions and debates." This chapter changes the same way every chapter of The Layered Web changes, and the record of each change is kept.
 
 - **Anyone can propose a change.** A change can be a new right, a reworded right, a different marker (for example, moving a right from aspiration to secured as the work matures), a new link to a Desirable Property, or the removal of a link that no longer holds. Proposals are made on Gov Hub against the current text.
-- **The council screens.** The DP Council (and, until it is seated, the steering group acting in its place) screens each proposal before it goes to a vote. It checks that the proposal is complete, that it belongs in this chapter, and that it does not duplicate another. Screening passes or holds back a proposal; it does not adopt it. A proposal held back is shown with the reasons.
+- **The council screens.** The DP Council screens each proposal before it goes to a vote. It checks that the proposal is complete, that it belongs in this chapter, and that it does not duplicate another. Screening passes or holds back a proposal; it does not adopt it. A proposal held back is shown with the reasons.
 - **The community votes.** Anyone with an account for the Desirable Properties can vote, one vote per account. A proposal passes with 60% or more Yes. Between 50% and 60% it stays open for review. Below that it does not pass. A vote counts only if it meets the quorum the community has set; for pilot ballots the community chose 25% of the voting body. The threshold and quorum are settings the community can change, not fixed rules.
 - **Adopted changes enter an edition.** A change takes effect in the next edition of the book, and the earlier wording stays in the record. The first edition of this chapter is the one adopted into Version 1.1.
 
@@ -230,7 +230,7 @@ The Introduction ends by saying the Desirable Properties are "less a blueprint t
 
 ## **Notes**
 
-1. *The Metaweb*, Chapter 12, "The Overweb Pattern", section "The Overweb Bill of Rights". Quoted as history; the original text is unchanged.
+1. *The Metaweb*, first edition, Chapter 12, "The Overweb Pattern", section "The Overweb Bill of Rights". Quoted as history; the original text is unchanged.
 2. The Metaweb Charter (ML-Draft-029), quoted from its approved text on the Interface Governance Hub.
 3. Section references (§) follow each Desirable Property's own heading numbers in the approved Version 1.0 text on the Interface Governance Hub.
 4. The threshold and quorum in Section 6 are those the community chose in the 16 November and 23 November 2026 listening-session ballots.
