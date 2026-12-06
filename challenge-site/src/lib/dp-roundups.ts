@@ -155,14 +155,14 @@ const sessions: readonly SessionInput[] = [
     ...listeningExperiment(3, '2026-12-07', 'https://luma.com/ihn1dfw9',
     'Growing the book',
     'Growing the book: chapter titles, a case studies appendix, a book club and bookathons.',
-    'This week: growing the book. How a chapter can change its title, and how the book grows. We\'ll cover a case studies appendix, a book club, and university "bookathons". We open with the record and outcomes from 30 November. The book club reads the draft Rights chapter and the Metaweb Charter; read them first if you can.'),
+    'This week: growing the book. How a chapter can change its title, and how the book grows. We\'ll cover a case studies appendix, a book club, and university "bookathons". We open with the record and outcomes from 30 November. The book club reads the draft Rights chapter and closes by announcing next week\'s reading, the Metaweb Charter.'),
   },
   {
     reviewDocUrl: 'https://docs.google.com/document/d/1Zv8WjINlQ1UxgU1HZIOBMeS0OiJ80bRKQxVcpaO0ajo/edit',
     ...listeningExperiment(4, '2026-12-14', 'https://luma.com/pt5uhcqz',
     'Did the experiment work?',
     'Did the experiment work? Keep, change or stop the weekly cycle.',
-    'This week: did the experiment work? We look back at the four-session pilot: what worked, what didn\'t, and whether to keep the weekly cycle, change it or stop. We open with the record and outcomes from 7 December.'),
+    'This week: did the experiment work? We look back at the four-session pilot: what worked, what didn\'t, and whether to keep the weekly cycle, change it or stop. We open with the record and outcomes from 7 December. The book club reads the Metaweb Charter; read it first if you can.'),
   },
 ];
 

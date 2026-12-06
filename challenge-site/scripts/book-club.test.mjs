@@ -51,13 +51,13 @@ test('invite: bookclub kind parses and reads well', () => {
   assert.equal(c.action, 'Get the reading and join');
 });
 
-test('7 December reads the draft Rights chapter and the Metaweb Charter (owner, 6 Dec 2026)', () => {
+test('7 December reads the Rights chapter; the Metaweb Charter is 14 December (owner, 6 Dec 2026)', () => {
   const dec7 = findBookClubMeeting(BOOK_CLUB.meetings, '2026-12-07');
-  assert.ok(dec7, 'the 7 December meeting is on the pad');
-  const hrefs = dec7.featured.map((f) => f.href);
-  assert.ok(hrefs.includes('https://interfacehub.net/doc/draft/ML-Draft-058/read/'), 'Rights chapter');
-  assert.ok(hrefs.includes('https://interfacehub.net/doc/draft/ML-Draft-029/read/'), 'Metaweb Charter');
-  assert.match(dec7.chapter, /Metaweb Charter/);
-  // Before 7 Dec the pad defaults to it.
+  const dec14 = findBookClubMeeting(BOOK_CLUB.meetings, '2026-12-14');
+  assert.ok(dec7 && dec14);
+  assert.ok(dec7.featured.some((f) => f.href === 'https://interfacehub.net/doc/draft/ML-Draft-058/read/'), 'Rights chapter on 7 Dec');
+  assert.ok(!dec7.featured.some((f) => /ML-Draft-029/.test(f.href)), 'charter is not 7 Dec');
+  assert.ok(dec14.featured.some((f) => f.href === 'https://interfacehub.net/doc/draft/ML-Draft-029/read/'), 'charter on 14 Dec');
   assert.equal(currentBookClubMeeting(BOOK_CLUB.meetings, at('2026-12-06T12:00:00Z')).id, '2026-12-07');
+  assert.equal(currentBookClubMeeting(BOOK_CLUB.meetings, at('2026-12-08T12:00:00Z')).id, '2026-12-14');
 });
