@@ -30,8 +30,14 @@ from 27 Nov to 1 Dec (the other two added a test script to `package.json`).
 
 ## Triggers
 
-A PR into `main` being opened or updated, a `staging/*` status turning success, a CI workflow finishing, a quarter-hourly
-schedule as a fallback, and a manual run (Actions → Release auto-merge → Run workflow; dry run by default).
+A `staging/*` status turning success, a CI workflow finishing (Editions agreement, Estate changelog, Check rail source
+protection), a quarter-hourly schedule as a fallback, and a manual run (Actions → Release auto-merge → Run workflow;
+dry run by default). Adding or removing the `hold` label takes effect on the next scheduled run.
+
+There is no `pull_request_target` trigger. Until 6 Dec 2026 there was one, and every run it started ended in
+`startup_failure` without running. Box #2 pull-deploy treats any failed run on a commit as failed CI, so the staging
+commit behind release #488 was never deployed or given its `staging/*` statuses, and production waited until a later
+commit replaced it. Don't add a PR-event trigger back without checking that it starts.
 
 ## Switching it on
 
