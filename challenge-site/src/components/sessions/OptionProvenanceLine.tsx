@@ -11,6 +11,7 @@ const STATUS_CLASS: Partial<Record<OptionProvenance['status'], string>> = {
   approved: 'text-emerald-300',
   not_approved: 'text-slate-400',
   tie: 'text-amber-200',
+  open_for_review: 'text-amber-200',
   screened_out: 'text-rose-300',
   decided_in_meeting: 'text-sky-200',
 };

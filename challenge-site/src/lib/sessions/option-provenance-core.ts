@@ -9,7 +9,7 @@ export type ProvenanceEvidence =
   | {
       kind: 'transcript';
       /** Session whose transcript holds the turn. */
-      session: 'meta-governance-2026-11-16' | 'listening-2026-11-23' | 'listening-2026-11-30';
+      session: 'meta-governance-2026-11-16' | 'listening-2026-11-23' | 'listening-2026-11-30' | 'listening-2026-12-07';
       /** Start time of the speaker turn, hh:mm:ss on the recording. */
       at: string;
       quote?: string;
@@ -43,6 +43,8 @@ export type ProvenanceStatus =
   | 'approved'
   | 'not_approved'
   | 'tie'
+  /** A Yes/No question with at least 50% and under 60% Yes (two-tier rule): neither passed nor declined. */
+  | 'open_for_review'
   | 'decided_in_meeting'
   | 'on_agenda';
 
@@ -55,6 +57,7 @@ export const PROVENANCE_STATUS_LABEL: Record<ProvenanceStatus, string> = {
   approved: 'Approved',
   not_approved: 'Not approved',
   tie: 'Tie',
+  open_for_review: 'Kept open for review',
   decided_in_meeting: 'Decided in the meeting',
   on_agenda: 'On the agenda',
 };
@@ -67,7 +70,7 @@ export type ProvenanceOutcome = {
   /** Abstentions on the question. */
   abstain: number;
   /** The question's result, as published. */
-  result: 'passed' | 'failed' | 'winner' | 'tie' | 'none';
+  result: 'passed' | 'failed' | 'winner' | 'tie' | 'open_for_review' | 'none';
 };
 
 export type OptionProvenance = {
@@ -162,6 +165,7 @@ const SESSION_PAGE: Record<string, string> = {
   'meta-governance-2026-11-16': '/events/meta-governance-2026-11-16',
   'listening-2026-11-23': '/events/listening-2026-11-23',
   'listening-2026-11-30': '/events/listening-2026-11-30',
+  'listening-2026-12-07': '/events/listening-2026-12-07',
 };
 
 /** Link to the evidence: the transcript turn on its session page, or the source's public page. */
@@ -170,8 +174,13 @@ export function evidenceHref(e: ProvenanceEvidence): string | null {
   return e.href ?? null;
 }
 
-/** Short label for the evidence: "16 Nov 00:53:35", "20 Nov walk-through 06:54". */
+const MONTH_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/** Short label for the evidence: "16 Nov 00:53:35", "7 Dec 01:16:21", "20 Nov walk-through 06:54". */
 export function evidenceLabel(e: ProvenanceEvidence): string {
-  if (e.kind === 'transcript') return `${Number(e.session.slice(-2))} Nov ${e.at}`;
+  if (e.kind === 'transcript') {
+    const month = MONTH_SHORT[Number(e.session.slice(-5, -3)) - 1];
+    return `${Number(e.session.slice(-2))} ${month} ${e.at}`;
+  }
   return e.at ? `${e.label} ${e.at}` : e.label;
 }

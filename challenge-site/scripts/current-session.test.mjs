@@ -70,10 +70,10 @@ for (const [label, iso, href] of [
   ['30 Nov: last second of screening', '2026-12-04T04:39:59Z', NOV30],
   ['30 Nov: voting opens', '2026-12-04T04:40:00Z', NOV30],
   ['30 Nov: last second of voting', '2026-12-07T04:39:59Z', NOV30],
-  // 7 Dec carries the 30 Nov results (added 7 Dec), so 7 Dec takes over once the 30 Nov vote has closed.
-  ['30 Nov: voting closed, results on 7 Dec', '2026-12-07T04:40:00Z', '/roundups/2026-12-07'],
-  ['30 Nov: one second before the 7 Dec meeting', '2026-12-07T17:59:59Z', '/roundups/2026-12-07'],
-  ['7 Dec meeting starts', '2026-12-07T18:00:00Z', '/roundups/2026-12-07'],
+  // 7 Dec carries the 30 Nov results (added 7 Dec), so 7 Dec (its own page since the meeting) takes over once the 30 Nov vote has closed.
+  ['30 Nov: voting closed, results on 7 Dec', '2026-12-07T04:40:00Z', '/events/listening-2026-12-07'],
+  ['30 Nov: one second before the 7 Dec meeting', '2026-12-07T17:59:59Z', '/events/listening-2026-12-07'],
+  ['7 Dec meeting starts', '2026-12-07T18:00:00Z', '/events/listening-2026-12-07'],
 ]) {
   test(`current session at phase boundary: ${label}`, () => {
     assert.equal(currentSession(new Date(iso)).href, href);
@@ -87,7 +87,7 @@ test('after its vote closes, a session hands over only once the next session car
     ? { ...e, ballotResults: { slug: 'listening-2026-11-30', pageHref: NOV30, heading: 'Results of the 30 November ballot' } }
     : e));
   assert.equal(currentSession(new Date('2026-12-07T04:39:59Z'), { sessions: withResults }).href, NOV30); // still voting
-  assert.equal(currentSession(new Date('2026-12-07T04:40:00Z'), { sessions: withResults }).href, '/roundups/2026-12-07');
+  assert.equal(currentSession(new Date('2026-12-07T04:40:00Z'), { sessions: withResults }).href, '/events/listening-2026-12-07');
   assert.equal(currentSession(new Date('2026-12-07T04:40:00Z'), { sessions: base }).href, NOV30);
 });
 

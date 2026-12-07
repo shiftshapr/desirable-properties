@@ -1,0 +1,42 @@
+{
+  "$comment": "The process settings of the DP listening series: the only place each one is stored (owner, 7 Dec 2026). A ballot question that governs a setting names it (BallotQuestion.governs); after the ballot's results publish, scripts/apply-process-settings.mjs adds a history entry here. Each entry's value applies to sessions and ballots that start at or after its `from` time; earlier ones keep the value they started with. Read it through src/lib/process-settings.ts, never directly.",
+  "settings": {
+    "reviewWindowHours": {
+      "label": "Correction (review) window",
+      "unit": "hours",
+      "history": [
+        { "value": 24, "from": "2026-11-01T00:00:00Z", "source": "host", "note": "The 16 November session ran a 24-hour review." },
+        { "value": 48, "from": "2026-11-23T00:00:00Z", "ballot": "meta-governance-2026-11-16", "question": "q2" }
+      ]
+    },
+    "votingPeriodHours": {
+      "label": "Voting period",
+      "unit": "hours",
+      "history": [{ "value": 72, "from": "2026-11-23T00:00:00Z", "ballot": "meta-governance-2026-11-16", "question": "q3" }]
+    },
+    "screeningHours": {
+      "label": "Council screening window",
+      "unit": "hours",
+      "history": [{ "value": 24, "from": "2026-11-24T00:00:00Z", "source": "host", "note": "Host's rule for the pilot, inside the 16 Nov ballot's published screening criteria (q13)." }]
+    },
+    "approvalRule": {
+      "label": "Approval rule",
+      "history": [
+        { "value": { "rule": "plurality" }, "from": "2026-11-01T00:00:00Z", "source": "host", "note": "Bootstrap rule of the 16 Nov ballot." },
+        { "value": { "rule": "two_tier", "passPercent": 60, "openPercent": 50 }, "from": "2026-11-23T00:00:00Z", "ballot": "meta-governance-2026-11-16", "question": "q4" }
+      ]
+    },
+    "quorum": {
+      "label": "Quorum",
+      "history": [
+        { "value": { "kind": "none" }, "from": "2026-11-01T00:00:00Z", "source": "host", "note": "No quorum before the 30 Nov ballot; the 16 Nov ballot's quorum question (q5) tied." },
+        { "value": { "kind": "share", "share": 0.25 }, "from": "2026-11-30T15:45:00Z", "ballot": "listening-2026-11-23", "question": "q1" }
+      ]
+    },
+    "councilSeats": {
+      "label": "Seats on an elected council",
+      "appliesTo": "govhub",
+      "history": [{ "value": 7, "from": "2026-11-23T00:00:00Z", "ballot": "meta-governance-2026-11-16", "question": "q11" }]
+    }
+  }
+}

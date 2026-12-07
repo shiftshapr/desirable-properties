@@ -34,6 +34,7 @@ const QUESTIONS: BallotQuestion[] = [
     context: 'participants are asked to check draft ballots before screening.',
     question: 'How long should the correction window be?',
     options: choice(['24 hours, with a notice email about 12 hours before it opens', '48 hours']),
+    governs: { setting: 'reviewWindowHours', options: { a: 24, b: 48 } },
   },
   {
     key: 'q3',
@@ -42,6 +43,7 @@ const QUESTIONS: BallotQuestion[] = [
     context: 'the host suggested 48 or 72 hours for voting.',
     question: 'How long should a voting period last?',
     options: choice(['48 hours', '72 hours']),
+    governs: { setting: 'votingPeriodHours', options: { a: 48, b: 72 } },
   },
   {
     key: 'q4',
@@ -56,6 +58,16 @@ const QUESTIONS: BallotQuestion[] = [
       'Two tiers: 50% keeps the item open for review, 60% or more passes it',
       'Consent: an item passes unless someone raises a reasoned objection; if an objection cannot be resolved, seek full agreement; any decision can be reopened later',
     ]),
+    governs: {
+      setting: 'approvalRule',
+      options: {
+        a: { rule: 'plurality' },
+        b: { rule: 'two_tier', passPercent: 60, openPercent: 60 },
+        c: { rule: 'two_tier', passPercent: 67, openPercent: 67 },
+        d: { rule: 'two_tier', passPercent: 60, openPercent: 50 },
+        e: { rule: 'consent' },
+      },
+    },
   },
   {
     key: 'q5',
@@ -64,6 +76,10 @@ const QUESTIONS: BallotQuestion[] = [
     context: 'no one knows yet how many people will vote.',
     question: 'What quorum should apply during the pilot?',
     options: choice(['No quorum', 'A fixed minimum of 20 votes', '10% of the voting body', '25% of the voting body']),
+    governs: {
+      setting: 'quorum',
+      options: { a: { kind: 'none' }, b: { kind: 'votes', votes: 20 }, c: { kind: 'share', share: 0.1 }, d: { kind: 'share', share: 0.25 } },
+    },
   },
   {
     key: 'q6',
@@ -125,6 +141,7 @@ const QUESTIONS: BallotQuestion[] = [
     context: 'five, seven and nine members were mentioned.',
     question: 'If a council is elected, how many members should it have?',
     options: choice(['5', '7', '9']),
+    governs: { setting: 'councilSeats', options: { a: 5, b: 7, c: 9 } },
   },
   {
     key: 'q12',

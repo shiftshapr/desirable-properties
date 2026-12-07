@@ -1,4 +1,5 @@
 import type { DraftLabel } from '@/lib/sessions/session-draft';
+import type { Governs } from '@/lib/process-settings-core';
 /**
  * Session ballots: one options ballot per listening-session occurrence, on that session's own page.
  *
@@ -44,6 +45,14 @@ export type BallotQuestion = {
    */
   kind: 'yes_no' | 'choice' | 'approval';
   options: BallotOption[];
+  /**
+   * The process setting this question decides (owner, 7 Dec 2026), and the value each option (choice) or a pass
+   * (yes/no) sets. Once the results publish, scripts/apply-process-settings.mjs writes the decided value into
+   * src/data/process-settings.json. The ballot shows "If chosen, ..." from it.
+   */
+  governs?: Governs;
+  /** Set (with a reason) on a question that mentions a setting but does not decide it, to pass the draft check. */
+  governsNone?: string;
 };
 
 export type BallotDefinition = {
@@ -63,6 +72,8 @@ export type BallotDefinition = {
    * option with the most votes. Abstain never decides.
    */
   approval?: 'plurality' | 'two_tier';
+  /** The two-tier percentages this ballot runs under (process-settings approvalRule when it opened). Unset: TWO_TIER. */
+  twoTier?: { passPercent: number; openPercent: number };
   /**
    * The council screening (by session slug, SESSION_SCREENINGS) that decides which questions reach this ballot.
    * Set: the ballot opens at the screening close (opensAt must equal it) with only the questions that had no
@@ -218,12 +229,16 @@ export function parseVotes(
 /** Two-tier rule (16 Nov ballot, question 4): Yes share of the Yes and No votes; 60% passes, 50% keeps it open. */
 export const TWO_TIER = { passPercent: 60, openPercent: 50 } as const;
 
-export function twoTierResult(yes: number, no: number): 'passed' | 'open_for_review' | 'not_passed' {
+export function twoTierResult(
+  yes: number,
+  no: number,
+  tier: { passPercent: number; openPercent: number } = TWO_TIER,
+): 'passed' | 'open_for_review' | 'not_passed' {
   const deciding = yes + no;
   if (deciding === 0) return 'not_passed';
   // Integer arithmetic: 100 * yes >= 60 * (yes + no), so 3 of 5 is exactly 60% and passes.
-  if (100 * yes >= TWO_TIER.passPercent * deciding) return 'passed';
-  if (100 * yes >= TWO_TIER.openPercent * deciding) return 'open_for_review';
+  if (100 * yes >= tier.passPercent * deciding) return 'passed';
+  if (100 * yes >= tier.openPercent * deciding) return 'open_for_review';
   return 'not_passed';
 }
 
@@ -236,17 +251,18 @@ export function approvalOptionResult(
   approval: BallotDefinition['approval'],
   votes: number,
   answered: number,
+  tier?: BallotDefinition['twoTier'],
 ): ApprovalOptionOutcome['result'] {
   if (answered <= 0) return 'not_passed';
-  if (approval === 'two_tier') return twoTierResult(votes, answered - votes);
+  if (approval === 'two_tier') return twoTierResult(votes, answered - votes, tier);
   return 2 * votes > answered ? 'passed' : 'not_passed';
 }
 
-function approvalOutcome(def: Pick<BallotDefinition, 'approval'>, q: Pick<QuestionResult, 'ballots' | 'abstain' | 'options'>): CountedOutcome {
+function approvalOutcome(def: Pick<BallotDefinition, 'approval' | 'twoTier'>, q: Pick<QuestionResult, 'ballots' | 'abstain' | 'options'>): CountedOutcome {
   const answered = q.ballots - q.abstain;
   const options = q.options
     .filter((o) => o.key !== ABSTAIN)
-    .map((o) => ({ key: o.key, label: o.label, votes: o.votes, result: approvalOptionResult(def.approval, o.votes, answered) }));
+    .map((o) => ({ key: o.key, label: o.label, votes: o.votes, result: approvalOptionResult(def.approval, o.votes, answered, def.twoTier) }));
   if (answered <= 0) return { result: 'no_votes' };
   return { result: 'approval', answered, options };
 }
@@ -256,7 +272,7 @@ function approvalOutcome(def: Pick<BallotDefinition, 'approval'>, q: Pick<Questi
  * question is re-read (a store that counts with the plurality rule, Gov Hub, is re-read here). With a quorum, every
  * outcome but 'no_votes' becomes 'below_quorum' when too few accounts voted. Safe to apply more than once.
  */
-export function applyApproval(def: Pick<BallotDefinition, 'approval' | 'quorum'>, results: BallotResults): BallotResults {
+export function applyApproval(def: Pick<BallotDefinition, 'approval' | 'twoTier' | 'quorum'>, results: BallotResults): BallotResults {
   const questions = results.questions.map((q) => {
     const counted = q.outcome.result === 'below_quorum' ? q.outcome.counted : q.outcome;
     // An approval question is always re-read from its counts (Gov Hub reports a plurality winner for it).
@@ -264,7 +280,7 @@ export function applyApproval(def: Pick<BallotDefinition, 'approval' | 'quorum'>
     if (def.approval !== 'two_tier' || q.kind !== 'yes_no' || counted.result === 'no_votes') return { ...q, outcome: counted };
     const yes = q.options.find((o) => o.key === 'yes')?.votes ?? 0;
     const no = q.options.find((o) => o.key === 'no')?.votes ?? 0;
-    return { ...q, outcome: { result: twoTierResult(yes, no), yes, no } as CountedOutcome };
+    return { ...q, outcome: { result: twoTierResult(yes, no, def.twoTier), yes, no } as CountedOutcome };
   });
   if (!def.quorum) return { ...results, questions };
   const met = results.voters >= def.quorum.votes;
