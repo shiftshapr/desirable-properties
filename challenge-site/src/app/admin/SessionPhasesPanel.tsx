@@ -10,7 +10,7 @@ type SessionRow = {
   date: string;
   pageHref: string;
   phase: string | null;
-  openedFrom: 'code' | 'store' | null;
+  openedFrom: 'code' | 'store' | 'auto' | null;
   draftVisibleAt: string | null;
   schedule: { opens: string; reviewCloses: string; screeningCloses: string; votingCloses: string } | null;
   ballot: { opensAt: string; closesAt: string } | null;
@@ -107,7 +107,7 @@ export default function SessionPhasesPanel() {
     <section>
       <h2 className="text-lg font-semibold text-white">Session phases</h2>
       <p className="mt-1 mb-4 text-sm text-slate-400">
-        Open a session&apos;s review here instead of a code change. The review close, council screening and the vote
+        A new session&apos;s review opens by itself at 8:40 PM PT on the meeting day. Move or cancel it here before then. The review close, council screening and the vote
         follow the opening on the clock. Sessions opened in code keep their times and cannot be changed here.
       </p>
       {error ? <p className="mb-3 rounded border border-red-700 bg-red-950/40 px-3 py-2 text-sm text-red-200">{error}</p> : null}
@@ -123,7 +123,7 @@ export default function SessionPhasesPanel() {
               <span className="rounded bg-slate-800 px-2 py-0.5 text-xs text-slate-200">{s.phase ?? 'No phase yet'}</span>
             </div>
             <dl className="mt-2 grid grid-cols-1 gap-x-6 gap-y-1 text-sm text-slate-300 sm:grid-cols-2">
-              <div>Review opens: {s.schedule ? pt(s.schedule.opens) : 'not set'}{s.openedFrom ? ` (${s.openedFrom === 'code' ? 'set in code' : 'admin'})` : ''}</div>
+              <div>Review opens: {s.schedule ? pt(s.schedule.opens) : 'not set'}{s.openedFrom ? ` (${s.openedFrom === 'code' ? 'set in code' : s.openedFrom === 'auto' ? 'automatic, cancel to hold it' : 'admin'})` : ''}</div>
               <div>Review closes: {s.schedule ? pt(s.schedule.reviewCloses) : '—'}</div>
               <div>Screening closes: {s.schedule ? pt(s.schedule.screeningCloses) : '—'}</div>
               <div>Vote: {s.ballot ? `${pt(s.ballot.opensAt)} to ${pt(s.ballot.closesAt)}` : s.hasBallot ? 'after the review opens' : 'no ballot'}</div>
