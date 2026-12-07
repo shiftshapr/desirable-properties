@@ -70,7 +70,7 @@ Every glossary item is its own proposal on the chapter, so each term keeps its o
 
 The tab also shows **pending glossary proposals** (as the MTP tab shows its history) and a **"Defined elsewhere"** hint. When a term the workgroup adds already exists in another chapter's glossary, the tab shows that wording, so the two chapters can agree on it or clearly mark how their meanings differ.
 
-The tab is `challenge-site/src/components/workgroup/WorkgroupGlossaryPanel.tsx`. Not built yet: the "Defined elsewhere" hint, and the front-matter glossary (it needs a Gov Hub document to live in).
+The tab is `challenge-site/src/components/workgroup/WorkgroupGlossaryPanel.tsx`. Not built yet: the "Defined elsewhere" hint, and the Glossary tab for the front-matter terms. **Decided 7 Dec:** the front-matter glossary is a Glossary section at the end of the Introduction (seeded with `--front-matter <Introduction ref>`).
 
 ## 3. How terms are chosen and defined
 
