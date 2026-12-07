@@ -9,7 +9,9 @@ import {
   groupCards,
   isPadSlug,
   proposerPadApiPath,
+  redraftPending,
   reviewSummary,
+  suggestionSource,
 } from '../src/lib/pads/proposer-pad-core.ts';
 
 const NOTE = '0f0e0d0c-0b0a-4909-8807-060504030201';
@@ -20,6 +22,11 @@ test('the proxy forwards only the pad actions', () => {
   assert.equal(proposerPadApiPath('witmore-dp22', ['questions', '2', 'answer'], 'POST'), '/api/proposer-pads/witmore-dp22/questions/2/answer/');
   assert.equal(proposerPadApiPath('witmore-dp22', ['cards', '03', 'decide'], 'POST'), '/api/proposer-pads/witmore-dp22/cards/3/decide/');
   assert.equal(proposerPadApiPath('witmore-dp22', ['cards', '1', 'questions', NOTE, 'share'], 'POST'), `/api/proposer-pads/witmore-dp22/cards/1/questions/${NOTE}/share/`);
+  assert.equal(proposerPadApiPath('witmore-dp22', ['cards', '2', 'redraft'], 'POST'), '/api/proposer-pads/witmore-dp22/cards/2/redraft/');
+  assert.equal(proposerPadApiPath('witmore-dp22', ['cards', '2', 'suggestions'], 'POST'), '/api/proposer-pads/witmore-dp22/cards/2/suggestions/');
+  assert.equal(proposerPadApiPath('witmore-dp22', ['cards', '2', 'suggestions', NOTE, 'use'], 'POST'), `/api/proposer-pads/witmore-dp22/cards/2/suggestions/${NOTE}/use/`);
+  assert.equal(proposerPadApiPath('witmore-dp22', ['cards', '2', 'suggestions', NOTE, 'delete'], 'POST'), null);
+  assert.equal(proposerPadApiPath('witmore-dp22', ['cards', '2', 'suggestions', NOTE, 'use'], 'GET'), null);
   for (const [slug, parts, m] of [
     ['witmore-dp22', ['config'], 'POST'],
     ['witmore-dp22', ['config'], 'GET'],
@@ -70,4 +77,13 @@ test('passage links open the chapter at the passage', async () => {
     'https://book.desirableproperties.org/viewer/dp13#:~:text=Bold%20and%20code%20with%20a%20link');
   assert.equal(passageHref('dp99', 'x'), 'https://book.desirableproperties.org');
   assert.equal(passageHref('dp4', ''), 'https://book.desirableproperties.org/viewer/dp4');
+});
+
+test('suggestions: pending while being written, and where each came from', () => {
+  const card = (status) => ({ suggestion: status ? { status } : null });
+  assert.equal(redraftPending({ cards: [card('ready'), card(null)] }), false);
+  assert.equal(redraftPending({ cards: [card('ready'), card('queued')] }), true);
+  assert.equal(suggestionSource({ trigger: 'answer', questionN: 2, byRole: 'assistant', byName: null }), 'Suggested from your answer to question 2');
+  assert.equal(suggestionSource({ trigger: 'preparer', questionN: null, byRole: 'preparer', byName: 'Daveed' }), 'Suggested by Daveed');
+  assert.equal(suggestionSource({ trigger: 'redraft', questionN: null, byRole: 'assistant', byName: null }), 'Suggested from your answers and the discussion');
 });

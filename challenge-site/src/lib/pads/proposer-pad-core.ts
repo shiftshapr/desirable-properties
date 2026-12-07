@@ -40,7 +40,27 @@ export type PadCard = {
   declineReason: string | null;
   filed: { proposalId: string; status: string; label: string; reviewNote?: string | null } | null;
   notes: PadNote[];
-  can: { edit: boolean; decide: boolean; ask: boolean; reply: boolean };
+  can: { edit: boolean; decide: boolean; ask: boolean; reply: boolean; useSuggestion?: boolean; redraft?: boolean; suggest?: boolean };
+  suggestion?: PadSuggestion | null;
+};
+
+/**
+ * A new wording offered for a card after the proposer answered a question (or on request, or written by the
+ * preparer). Never applied until the proposer uses it. Gov Hub: services/proposer_pad_redraft.py.
+ */
+export type PadSuggestion = {
+  id: string;
+  status: 'queued' | 'running' | 'ready' | 'no_change' | 'failed';
+  trigger: 'answer' | 'comment' | 'redraft' | 'preparer';
+  questionN: number | null;
+  proposedText: string | null;
+  rationale: string | null;
+  explanation: string | null;
+  byRole: 'assistant' | 'preparer';
+  byName: string | null;
+  automatic: boolean;
+  stale: boolean;
+  createdAt: string | null;
 };
 
 export type PadQuestion = {
@@ -94,7 +114,7 @@ export function proposerPadApiPath(slug: string, parts: string[], method: 'GET' 
   if (p.length === 3 && p[0] === 'questions' && /^\d{1,2}$/.test(p[1]) && ['answer', 'comments', 'settle'].includes(p[2])) {
     return `${base}questions/${Number(p[1])}/${p[2]}/`;
   }
-  if (p.length === 3 && p[0] === 'cards' && /^\d{1,2}$/.test(p[1]) && ['edit', 'decide', 'questions'].includes(p[2])) {
+  if (p.length === 3 && p[0] === 'cards' && /^\d{1,2}$/.test(p[1]) && ['edit', 'decide', 'questions', 'redraft', 'suggestions'].includes(p[2])) {
     return `${base}cards/${Number(p[1])}/${p[2]}/`;
   }
   if (
@@ -102,6 +122,12 @@ export function proposerPadApiPath(slug: string, parts: string[], method: 'GET' 
     ['replies', 'share'].includes(p[4])
   ) {
     return `${base}cards/${Number(p[1])}/questions/${p[3].toLowerCase()}/${p[4]}/`;
+  }
+  if (
+    p.length === 5 && p[0] === 'cards' && /^\d{1,2}$/.test(p[1]) && p[2] === 'suggestions' && NOTE_ID_RE.test(p[3]) &&
+    ['use', 'dismiss'].includes(p[4])
+  ) {
+    return `${base}cards/${Number(p[1])}/suggestions/${p[3].toLowerCase()}/${p[4]}/`;
   }
   return null;
 }
@@ -190,4 +216,17 @@ export function passageHref(dp: string, passage: string, bookBase?: string): str
   const words = plain.split(' ');
   if (words.length <= 10) return `${chapter}#:~:text=${fragmentTerm(plain)}`;
   return `${chapter}#:~:text=${fragmentTerm(words.slice(0, 5).join(' '))},${fragmentTerm(words.slice(-5).join(' '))}`;
+}
+
+/** True while any card's redraft is still being written (the page polls until none is). */
+export function redraftPending(pad: Pick<ProposerPad, 'cards'>): boolean {
+  return pad.cards.some((c) => c.suggestion && (c.suggestion.status === 'queued' || c.suggestion.status === 'running'));
+}
+
+/** Where a suggestion came from, in one line for the card. */
+export function suggestionSource(s: Pick<PadSuggestion, 'trigger' | 'questionN' | 'byRole' | 'byName'>): string {
+  if (s.byRole === 'preparer') return `Suggested by ${s.byName || 'the preparer'}`;
+  if (s.trigger === 'answer' && s.questionN) return `Suggested from your answer to question ${s.questionN}`;
+  if (s.trigger === 'comment' && s.questionN) return `Suggested from the discussion of question ${s.questionN}`;
+  return 'Suggested from your answers and the discussion';
 }
