@@ -1,0 +1,184 @@
+#!/usr/bin/env python3
+"""Build the deck spec for one DP session from the site's public data, for render_deck.py.
+
+Sources (all public, read only):
+  - /api/session-plan               the session's subject and whether Daveed confirmed it
+  - /api/ballots/<previous slug>    the previous session's published results
+  - --topic FILE (optional)         the subject's own slides: an opening statement and concept visuals, in the same
+                                    figure forms as the session pads (written by `claude -p` on box2 from the inquiry
+                                    page and the session plan notes; render_deck.py validates every figure).
+
+Nothing is invented here: slides come only from those sources and from the series' fixed process (review 48 h,
+council screening 24 h, vote 72 h). The deck waits for a confirmed subject (Daveed, 7 Dec 2026): without one this
+exits 3 unless --allow-unconfirmed, and then the title slide says the subject is not yet confirmed.
+
+Usage: build_spec.py --date 2026-12-14 --previous-ballot listening-2026-12-07 [--topic topic.json]
+                     [--site https://desirableproperties.org] [--plan-file F] [--ballot-file F] > spec.json
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import sys
+import urllib.request
+
+SITE = 'https://desirableproperties.org'
+OUTCOME = {'passed': 'adopted', 'not_passed': 'not adopted', 'open_for_review': 'open for review',
+           'tie': 'tie', 'winner': 'adopted'}
+
+
+def fetch(url):
+    req = urllib.request.Request(url, headers={'User-Agent': 'dp-session-deck/1'})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.load(r)
+
+
+def day_label(date):
+    d = dt.date.fromisoformat(date)
+    return f"{d.strftime('%A')} {d.day} {d.strftime('%B %Y')}"
+
+
+def short_label(date):
+    d = dt.date.fromisoformat(date)
+    return f"{d.strftime('%b')} {d.day}"
+
+
+def plan_row(plan, date):
+    for r in plan.get('rows') or plan.get('sessions') or []:
+        if r.get('date') == date:
+            return r
+    return None
+
+
+def result_rows(results):
+    """One row per decided item. Approval questions give one row per option. Questions with no votes are left out."""
+    rows = []
+    for q in results.get('questions', []):
+        out = q['outcome']
+        below = out.get('result') == 'below_quorum'
+        counted = out.get('counted', out) if below else out
+        kind = counted.get('result')
+        if kind == 'no_votes':
+            continue
+        label = f"Q{q.get('n', '')}. {q['question']}".strip()
+        if kind == 'approval':
+            for o in counted.get('options', []):
+                rows.append({'label': f"{label}: {o['label']}", 'yes': o['votes'],
+                             'no': max(0, counted.get('answered', 0) - o['votes']), 'abstain': q.get('abstain', 0),
+                             'outcome': 'below quorum' if below else OUTCOME[o['result']]})
+            continue
+        if kind in ('passed', 'not_passed', 'open_for_review'):
+            yes, no = counted['yes'], counted['no']
+        else:  # winner / tie on a choice question: show the leading option's votes against the rest
+            opts = sorted(q.get('options', []), key=lambda o: -o['votes'])
+            yes = opts[0]['votes'] if opts else 0
+            no = sum(o['votes'] for o in opts[1:])
+            if kind == 'winner':
+                label = f"{label}: {counted.get('label', '')}"
+        rows.append({'label': label, 'yes': yes, 'no': no, 'abstain': q.get('abstain', 0),
+                     'outcome': 'below quorum' if below else OUTCOME[kind]})
+    return rows
+
+
+def results_slide(ballot_json, previous_slug, prev_date):
+    results = ballot_json.get('results')
+    if not results or ballot_json.get('ballot', {}).get('status') != 'published':
+        return None
+    rows = result_rows(results)
+    if not rows:
+        return None
+    q = results.get('quorum')
+    foot = f"{results.get('voters', 0)} people voted."
+    if q:
+        foot += f" Quorum {q['required']} of {q['votingBody']}: {'met' if q['met'] else 'not met'}."
+    adopted = [r['label'] for r in rows if r['outcome'] == 'adopted']
+    notes = (f"Results of the {short_label(prev_date)} ballot ({previous_slug}). {foot} "
+             + (f"Adopted: {'; '.join(adopted)}. " if adopted else 'Nothing was adopted. ')
+             + 'Open for review items come back to the room; the full record is on the session page.')
+    chunks = [rows[i:i + 8] for i in range(0, len(rows), 8)]
+    slides = []
+    for k, chunk in enumerate(chunks):
+        slides.append({'type': 'results', 'kicker': 'Last week\'s ballot',
+                       'title': f"Results of the {short_label(prev_date)} ballot" + (f" ({k + 1}/{len(chunks)})" if len(chunks) > 1 else ''),
+                       'questions': chunk, 'footer': foot, 'notes': notes})
+    return slides
+
+
+def week_timeline(date):
+    return {'type': 'visual', 'kicker': 'After today', 'title': 'How today becomes a ballot',
+            'figure': {'form': 'timeline', 'steps': [
+                {'when': short_label(date), 'title': 'This meeting', 'text': 'Proposals and seconds go on the draft ballot', 'state': 'now'},
+                {'when': 'After host approval', 'title': 'Community review', 'text': '48 hours to comment', 'state': 'next'},
+                {'when': 'Then', 'title': 'Council screening', 'text': '24 hours to object', 'state': 'later'},
+                {'when': 'Then', 'title': 'Vote', 'text': '72 hours, results next session', 'state': 'later'}]},
+            'notes': ('What happens after this meeting. The draft ballot is built from what was proposed and seconded here. '
+                      'Once the host approves the draft, the community review runs 48 hours, the interim council '
+                      'screens for 24 hours, and the vote runs 72 hours. Results open the next session.')}
+
+
+def build(date, plan, ballot_json, previous_slug, prev_date, topic=None, allow_unconfirmed=False):
+    row = plan_row(plan, date)
+    confirmed = bool(row and row.get('status') == 'confirmed')
+    if not confirmed and not allow_unconfirmed:
+        raise SystemExit(3)
+    subject = (row or {}).get('subject') or 'Subject not yet confirmed'
+    slides = [{
+        'type': 'title', 'kicker': f'DP Listening Session, {day_label(date)}', 'title': subject,
+        'subtitle': '10:00 a.m. Pacific' + ('' if confirmed else '. Subject not yet confirmed by the host.'),
+        'notes': f"Welcome to the DP listening session on {day_label(date)}. Today's subject: {subject}."
+                 + ('' if confirmed else ' The subject is still to be confirmed.'),
+    }]
+    agenda = []
+    res = results_slide(ballot_json, previous_slug, prev_date) if ballot_json else None
+    if res:
+        agenda.append({'label': f'Results of the {short_label(prev_date)} ballot'})
+    agenda.append({'label': subject})
+    agenda += [{'label': 'Open floor: proposals and seconds'}, {'label': 'What happens next'}]
+    slides.append({'type': 'agenda', 'title': 'Today', 'items': agenda,
+                   'notes': 'Today: ' + '; '.join(a['label'] for a in agenda) + '.'})
+    if res:
+        slides += res
+    slides.append({'type': 'section', 'kicker': 'Today\'s subject', 'title': subject,
+                   'notes': f"Now to today's subject: {subject}."})
+    for s in (topic or {}).get('slides', []):
+        slides.append(s)
+    slides.append({'type': 'bullets', 'kicker': 'Open floor', 'title': 'Your turn',
+                   'bullets': ['Say what you think the book should say', 'Make a proposal; anyone can second it',
+                               'A seconded proposal goes on the draft ballot'],
+                   'notes': ('Open the floor. Anyone can make a proposal and anyone can second it. Seconded '
+                             'proposals go on the draft ballot that the community reviews this week.')})
+    slides.append(week_timeline(date))
+    return {'title': f"DP Listening Session {short_label(date)} (draft)", 'date': date, 'slides': slides}
+
+
+def main(argv):
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--date', required=True)
+    ap.add_argument('--previous-ballot', required=True, help='e.g. listening-2026-12-07')
+    ap.add_argument('--topic')
+    ap.add_argument('--site', default=SITE)
+    ap.add_argument('--plan-file')
+    ap.add_argument('--ballot-file')
+    ap.add_argument('--allow-unconfirmed', action='store_true')
+    a = ap.parse_args(argv)
+    plan = json.load(open(a.plan_file)) if a.plan_file else fetch(f'{a.site}/api/session-plan')
+    try:
+        ballot = json.load(open(a.ballot_file)) if a.ballot_file else fetch(f'{a.site}/api/ballots/{a.previous_ballot}')
+    except Exception as err:  # results are optional; the deck still builds and says nothing about them
+        print(f'previous ballot unreadable: {err}', file=sys.stderr)
+        ballot = None
+    prev_date = a.previous_ballot.rsplit('-', 3)[-3:]
+    prev_date = '-'.join(prev_date)
+    topic = json.load(open(a.topic)) if a.topic else None
+    try:
+        spec = build(a.date, plan, ballot, a.previous_ballot, prev_date, topic, a.allow_unconfirmed)
+    except SystemExit:
+        print(f'{a.date}: subject not confirmed; deck waits (use --allow-unconfirmed to build anyway)', file=sys.stderr)
+        return 3
+    json.dump(spec, sys.stdout, indent=1)
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

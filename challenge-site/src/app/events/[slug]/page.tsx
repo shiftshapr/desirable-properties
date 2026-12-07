@@ -14,6 +14,9 @@ import HowThisWorks from '@/components/sessions/HowThisWorks';
 import PhaseTracker from '@/components/sessions/PhaseTracker';
 import ProposeForNextSession from '@/components/sessions/ProposeForNextSession';
 import SessionBallot from '@/components/sessions/SessionBallot';
+import SessionVideo from '@/components/sessions/SessionVideo';
+import { videoOnTop } from '@/lib/sessions/session-video-core';
+import { getSessionVideo } from '@/lib/sessions/session-video-store.server';
 import BallotCountdown from '@/components/sessions/BallotCountdown';
 import SessionAskDeepi from '@/components/sessions/SessionAskDeepi';
 import SessionChat from '@/components/sessions/SessionChat';
@@ -224,6 +227,11 @@ export default async function SessionPage({ params, searchParams }: Props) {
   const votingNow = showBallot && current === 'Voting open' && ballotStatus === 'open';
   const topVoters = votingNow && BALLOT && !asOf ? await ballotVoterCount(BALLOT.slug) : null;
   const reviewClosed = closes ? now >= new Date(closes.at) : false;
+  // Meeting video (box2 posts it on YouTube after the meeting): at the top until community verification closes, then
+  // in the record. Once verification has closed, the ballot takes the top while voting is open (Daveed, 7 Dec 2026).
+  const video = await getSessionVideo(SESSION.slug).catch(() => null);
+  const videoTop = Boolean(video) && videoOnTop(now, SESSION.heldTo, closes?.at);
+  const ballotTop = Boolean(BALLOT) && votingNow && !videoTop;
   const draft = s.draft;
   const ballotBanner = preview
     ? null
@@ -322,6 +330,12 @@ export default async function SessionPage({ params, searchParams }: Props) {
           <CouncilScreeningTop slug={screening.slug} view={screening.view} signInHref={screening.signInHref} questions={draft.ballot.questions} />
         </div>
       ) : null}
+      {video && videoTop ? <SessionVideo video={video} meetingLabel={meetingShortDate(MEETING.date)} top /> : null}
+      {ballotTop && BALLOT ? (
+        <div className="mb-10 mt-6">
+          <SessionBallot ballot={BALLOT} staging={staging} heading={LABELS.vote} previewAt={asOf} />
+        </div>
+      ) : null}
       {leads.map((l) => l.node)}
 
       <ProposeForNextSession pagePath={PATH} />
@@ -335,6 +349,7 @@ export default async function SessionPage({ params, searchParams }: Props) {
           <a key={l.id} href={`#${l.id}`} className={linkClass}>{l.navLabel}</a>
         ))}
         <a href="#propose-next" className={linkClass}>Propose for next session</a>
+        {video ? <a href="#video" className={linkClass}>Meeting video</a> : null}
         <a href="#phase" className={linkClass}>Where this session is</a>
         {showBallot ? <a href="#vote" className={linkClass}>Vote</a> : null}
         {previous && PREVIOUS_WEEK ? <a href="#ballot-results" className={linkClass}>{PREVIOUS_WEEK} results</a> : null}
@@ -353,7 +368,7 @@ export default async function SessionPage({ params, searchParams }: Props) {
         <PhaseTracker rows={rows} heldFrom={SESSION.heldFrom} heldTo={SESSION.heldTo} closesLabel={closesLabel} clock={clock} />
 
         {/* Opens on the clock at the screening close, with the questions the council did not hold back. */}
-        {BALLOT ? <SessionBallot ballot={BALLOT} staging={staging} heading={LABELS.vote} previewAt={asOf} /> : null}
+        {BALLOT && !ballotTop ? <SessionBallot ballot={BALLOT} staging={staging} heading={LABELS.vote} previewAt={asOf} /> : null}
 
         {/* The previous session's results, read out in this meeting (shows once they are published). */}
         {previous && PREVIOUS_WEEK ? (
@@ -428,6 +443,8 @@ export default async function SessionPage({ params, searchParams }: Props) {
               ))}
             </ul>
           </SessionCollapsible>
+
+          {video && !videoTop ? <SessionVideo video={video} meetingLabel={meetingShortDate(MEETING.date)} top={false} /> : null}
 
           <SessionCollapsible id="transcript" defaultOpen={record.open.transcript} title={LABELS.transcript}>
             <p className="text-sm text-slate-300">{record.transcriptNote}</p>
