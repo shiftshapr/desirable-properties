@@ -3,10 +3,10 @@
   "sessions": [
     {
       "date": "2026-12-07",
-      "subject": "Growing the book",
-      "status": "proposed",
-      "source": "code (PR #380, 24 Nov); never confirmed",
-      "notes": "Held as planned; Daveed did not like this subject (7 Dec). Conflict: the Superintelligently Wrong inquiry page (/inquiries/superintelligently-wrong, Metaweb Inquiry 001) announced 7 Dec as the inquiry's next live session, around its companion article 'Preparing the World for Superintelligence' (possible responses, due Sat 5 Dec), after the problem article on Gometa (2 Dec)."
+      "subject": "Superintelligently Wrong, part two: preparing the world for superintelligence",
+      "status": "confirmed",
+      "source": "chat (Daveed, 7 Dec 8:45 AM PT)",
+      "notes": "Replaced 'Growing the book' on the morning of the meeting. Opening statement for the unwritten companion article; the inquiry page had promised this session."
     },
     {
       "date": "2026-12-14",
@@ -17,12 +17,6 @@
     }
   ],
   "ideas": [
-    {
-      "subject": "Superintelligently Wrong, part 2: the companion article 'Preparing the World for Superintelligence' (possible responses)",
-      "raisedBy": "Daveed",
-      "raisedOn": "2026-12-01",
-      "notes": "The inquiry page promised the live conversation for Mon 7 Dec; the session schedule never picked it up."
-    },
     {
       "subject": "Collective human intelligence",
       "raisedBy": "Daveed",
