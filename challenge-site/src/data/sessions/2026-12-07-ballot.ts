@@ -1,5 +1,7 @@
 import type { BallotQuestion } from '@/lib/ballots/ballot-core';
 import type { BallotTemplate } from '@/lib/sessions/session-state-core';
+import { setting } from '@/lib/process-settings';
+import { describeValue, quorumVotes } from '@/lib/process-settings-core';
 
 /**
  * Ballot of the 7 Dec 2026 listening session (page /events/listening-2026-12-07). Questions, options, labels and
@@ -61,8 +63,9 @@ const QUESTIONS: BallotQuestion[] = [
 
 /** The voting body: the people the session emails go to (76 at the 30 Nov review opening; update when the review opens if the list has grown). */
 export const VOTING_BODY_2026_12_07 = 76;
-/** 25% of the voting body, rounded up (23 Nov ballot, question 1). */
-export const QUORUM_2026_12_07 = Math.ceil(VOTING_BODY_2026_12_07 * 0.25);
+/** The quorum in process-settings.json (25% of the voting body since the 23 Nov ballot, question 1), rounded up. */
+const QUORUM_RULE = setting('quorum');
+export const QUORUM_2026_12_07 = quorumVotes(QUORUM_RULE, VOTING_BODY_2026_12_07) as number;
 
 export const BALLOT_2026_12_07: BallotTemplate = {
   slug: 'listening-2026-12-07',
@@ -79,7 +82,7 @@ export const BALLOT_2026_12_07: BallotTemplate = {
     'Question 1 is multi-select: tick every option that fits, or Abstain. Each option is decided on its own under the same rule, out of the voters who did not abstain.',
     'Question 3 is a choice: the option with the most votes wins.',
     'Abstain is counted but does not decide.',
-    `Quorum: 25% of the voting body, chosen on the 23 November ballot. The voting body is the ${VOTING_BODY_2026_12_07} people the session emails go to, so the quorum is ${QUORUM_2026_12_07} votes. If fewer vote, the questions carry on to the next week.`,
+    `Quorum: ${describeValue('quorum', QUORUM_RULE)}, chosen on the 23 November ballot. The voting body is the ${VOTING_BODY_2026_12_07} people the session emails go to, so the quorum is ${QUORUM_2026_12_07} votes. If fewer vote, the questions carry on to the next week.`,
     'Voting lasts 72 hours, as chosen on the 16 November ballot. You can change your votes until the ballot closes.',
     'Results are published on this page after the close.',
   ],
