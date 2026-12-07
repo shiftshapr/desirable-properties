@@ -14,6 +14,8 @@ import {
   suggestionSource,
   questionSourceLine,
   answerBody,
+  isClaimantOnly,
+  claimPostTarget,
 } from '../src/lib/pads/proposer-pad-core.ts';
 
 const NOTE = '0f0e0d0c-0b0a-4909-8807-060504030201';
@@ -104,4 +106,19 @@ test('yes / no answers, approving a draft pad, releasing a held redraft, and the
   assert.equal(questionSourceLine({ quote: 'who mints the identifier' }, true), 'From your text: \u201cwho mints the identifier\u201d');
   assert.equal(questionSourceLine({ cards: [1, 2] }, false), 'About how proposals 1, 2 narrow the proposal');
   assert.equal(questionSourceLine(null, true), null);
+});
+
+test('a Substack author claims a pad with a code (Canopi spec F)', () => {
+  assert.equal(proposerPadApiPath('sub-pad', ['claim'], 'POST'), '/api/proposer-pads/sub-pad/claim/');
+  assert.equal(proposerPadApiPath('sub-pad', ['claims', NOTE.toUpperCase(), 'verify'], 'POST'), `/api/proposer-pads/sub-pad/claims/${NOTE}/verify/`);
+  assert.equal(proposerPadApiPath('sub-pad', ['claims', NOTE, 'reject'], 'POST'), `/api/proposer-pads/sub-pad/claims/${NOTE}/reject/`);
+  assert.equal(proposerPadApiPath('sub-pad', ['claims', 'x', 'verify'], 'POST'), null);
+  assert.equal(proposerPadApiPath('sub-pad', ['claims', NOTE, 'delete'], 'POST'), null);
+  assert.equal(proposerPadApiPath('sub-pad', ['claim'], 'GET'), null);
+  assert.equal(isClaimantOnly(['claimant']), true);
+  assert.equal(isClaimantOnly(['claimant', 'preparer']), false);
+  assert.equal(isClaimantOnly(['proposer']), false);
+  const c = { open: true, claimed: false, handle: 'pat', postUrl: 'https://p.test/p/x', commentUrl: null, days: 14 };
+  assert.equal(claimPostTarget(c), 'https://p.test/p/x');
+  assert.equal(claimPostTarget({ ...c, commentUrl: 'https://p.test/p/x/comment/1' }), 'https://p.test/p/x/comment/1');
 });
