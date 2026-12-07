@@ -8,6 +8,9 @@ import transcript_2026_11_23 from '@/data/listening-2026-11-23-transcript.json';
 import record_2026_11_30 from '@/data/sessions/2026-11-30-record.json';
 import draft_2026_11_30 from '@/data/sessions/2026-11-30-draft.json';
 import transcript_2026_11_30 from '@/data/listening-2026-11-30-transcript.json';
+import record_2026_12_07 from '@/data/sessions/2026-12-07-record.json';
+import draft_2026_12_07 from '@/data/sessions/2026-12-07-draft.json';
+import transcript_2026_12_07 from '@/data/listening-2026-12-07-transcript.json';
 
 export type SessionRecordEntry = { record: SessionRecord; transcript: TranscriptFile; draft: SessionDraft | null };
 
@@ -15,4 +18,5 @@ export type SessionRecordEntry = { record: SessionRecord; transcript: Transcript
 export const SESSION_RECORDS: Readonly<Record<string, SessionRecordEntry>> = {
   'listening-2026-11-23': { record: record_2026_11_23 as SessionRecord, transcript: transcript_2026_11_23 as TranscriptFile, draft: draft_2026_11_23 as unknown as SessionDraft },
   'listening-2026-11-30': { record: record_2026_11_30 as SessionRecord, transcript: transcript_2026_11_30 as TranscriptFile, draft: draft_2026_11_30 as unknown as SessionDraft },
+  'listening-2026-12-07': { record: record_2026_12_07 as SessionRecord, transcript: transcript_2026_12_07 as TranscriptFile, draft: draft_2026_12_07 as unknown as SessionDraft },
 };
