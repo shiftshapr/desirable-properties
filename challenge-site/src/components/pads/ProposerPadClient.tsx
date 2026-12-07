@@ -14,7 +14,10 @@ import {
   suggestionSource,
   questionSourceLine,
   answerBody,
+  claimPostTarget,
+  isClaimantOnly,
   STATUS_LABEL,
+  type PadClaimView,
   type PadCard,
   type PadNote,
   type PadQuestion,
@@ -112,6 +115,127 @@ function Step({ n, title, children }: { n: number; title: string; children: Reac
       </h2>
       <div className="mt-4 space-y-4">{children}</div>
     </section>
+  );
+}
+
+/**
+ * Claiming a Substack author's pad (Canopi PROPOSAL_PAD_SPEC.md section F). The author asks for a one-time code and
+ * posts it from their Substack account; the preparer sees it there and verifies the claim with the link.
+ */
+function ClaimPanel({
+  claim,
+  preparer,
+  claimantOnly,
+  preparedBy,
+  busy,
+  act,
+}: {
+  claim: PadClaimView;
+  preparer: boolean;
+  claimantOnly: boolean;
+  preparedBy: string;
+  busy: string | null;
+  act: (key: string, path: string, body?: Record<string, unknown>, ok?: string) => Promise<unknown>;
+}) {
+  const [evidence, setEvidence] = useState<Record<string, string>>({});
+  const target = claimPostTarget(claim);
+  const mine = claim.mine;
+  if (claimantOnly && claim.open) {
+    return (
+      <div className="mt-3 rounded-lg border border-violet-700/60 bg-violet-950/30 p-3 text-sm text-violet-100">
+        <p className="font-semibold text-white">Is this your Substack post? Claim this pad</p>
+        <p className="mt-1">
+          These proposals were drafted from what @{claim.handle} wrote on Substack. You can read everything here. To answer the
+          questions and approve, edit or decline the proposals, show us the post is yours: get a code, then post it from your
+          Substack account.
+        </p>
+        {mine && mine.status === 'pending' ? (
+          <div className="mt-2 space-y-1">
+            <p>
+              Your code: <span className="rounded bg-slate-950 px-2 py-0.5 font-mono text-base text-white">{mine.code}</span>
+            </p>
+            <p>
+              Post it as a reply {target ? (
+                <a className="text-sky-300 underline" href={target} target="_blank" rel="noopener noreferrer">
+                  {claim.commentUrl ? `to ${preparedBy}'s comment on your post` : 'on your post'}
+                </a>
+              ) : (
+                `to ${preparedBy}'s comment on your post`
+              )}{' '}
+              from your Substack account, or in a Substack Note. Once {preparedBy} sees it there, this pad becomes yours and you
+              can decide on each proposal. The code works until {when(mine.expiresAt)}.
+            </p>
+          </div>
+        ) : (
+          <>
+            {mine && mine.status === 'expired' ? <p className="mt-2 text-amber-200">Your last code expired. Get a new one.</p> : null}
+            {mine && mine.status === 'rejected' ? <p className="mt-2 text-amber-200">Your last claim was not accepted.</p> : null}
+            {claim.can?.request ? (
+              <button className={`${btnMain} mt-2`} disabled={!!busy} onClick={() => act('claim', 'claim', {}, 'Here is your code.')}>
+                This is my post: get my code
+              </button>
+            ) : null}
+          </>
+        )}
+      </div>
+    );
+  }
+  if (!preparer) return null;
+  const claims = claim.claims || [];
+  return (
+    <div className="mt-3 rounded-lg border border-violet-700/60 bg-violet-950/30 p-3 text-sm text-violet-100">
+      <p className="font-semibold text-white">
+        Substack claim · @{claim.handle} · {claim.claimed ? 'claimed' : 'not claimed yet'}
+      </p>
+      {target ? (
+        <p className="mt-1">
+          The code is posted at{' '}
+          <a className="text-sky-300 underline" href={target} target="_blank" rel="noopener noreferrer">
+            {target}
+          </a>{' '}
+          (or in a Note). Check that the reply comes from @{claim.handle}, the post&apos;s author.
+        </p>
+      ) : null}
+      {claims.length === 0 ? <p className="mt-1 text-violet-200/80">Nobody has asked for a code yet.</p> : null}
+      <ul className="mt-2 space-y-2">
+        {claims.map((c) => (
+          <li key={c.id} className="rounded border border-slate-700 p-2">
+            <p>
+              <span className="font-mono text-white">{c.code}</span> · {c.name || 'Member'} ({c.email}) · {c.status}
+              {c.decidedBy ? ` by ${c.decidedBy}` : ''}
+              {c.evidenceUrl ? (
+                <>
+                  {' · '}
+                  <a className="text-sky-300 underline" href={c.evidenceUrl} target="_blank" rel="noopener noreferrer">
+                    evidence
+                  </a>
+                </>
+              ) : null}
+            </p>
+            {c.status === 'pending' && claim.open ? (
+              <div className="mt-1 flex flex-wrap items-center gap-2">
+                <input
+                  className={`${field} max-w-md`}
+                  placeholder="https link to the reply or Note with this code"
+                  value={evidence[c.id] || ''}
+                  onChange={(e) => setEvidence((m) => ({ ...m, [c.id]: e.target.value }))}
+                />
+                <button
+                  className={btnMain}
+                  disabled={!!busy || !(evidence[c.id] || '').startsWith('https://')}
+                  onClick={() => act(`verify-${c.id}`, `claims/${c.id}/verify`, { evidenceUrl: evidence[c.id] }, 'Claim verified. The pad is theirs.')}
+                >
+                  Verify
+                </button>
+                <button className={btnQuiet} disabled={!!busy} onClick={() => act(`reject-${c.id}`, `claims/${c.id}/reject`, {}, 'Claim turned down.')}>
+                  Turn down
+                </button>
+              </div>
+            ) : null}
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -293,7 +417,7 @@ export default function ProposerPadClient({ slug }: { slug: string }) {
                       const cards = q.affects.length ? `proposal${q.affects.length > 1 ? 's' : ''} ${q.affects.join(', ')}` : 'the proposals';
                       const ok = choice === 'no' && !words
                         ? `Answered No. ${pad.preparedBy} will look at ${cards}.`
-                        : `Answer saved. Updating ${cards} from your words; the new wording appears on the card in about a minute.`;
+                        : `Answer saved. Updating ${cards} from your words; the new wording appears on the proposal in about a minute.`;
                       if (await act(aKey, `questions/${q.n}/answer`, answerBody(choice, words), ok)) {
                         setDraft(aKey, '');
                         setAnswerMode((m) => ({ ...m, [q.n]: undefined }));
@@ -384,7 +508,7 @@ export default function ProposerPadClient({ slug }: { slug: string }) {
             Held for you: {suggestionSource(s).replace('Suggested', 'redrafted').toLowerCase()} · {pad.proposerName} has not seen it
           </p>
           <p className="mt-1 text-amber-100">
-            It uses words that are not in {pad.proposerName}&apos;s text, answers, the comments, the card or the chapter
+            It uses words that are not in {pad.proposerName}&apos;s text, answers, the comments, the proposal or the chapter
             {s.heldTerms?.length ? `: ${s.heldTerms.join(', ')}` : ''}. Release it only if those words belong.
           </p>
           <p className="mt-2 whitespace-pre-wrap leading-relaxed">
@@ -446,7 +570,7 @@ export default function ProposerPadClient({ slug }: { slug: string }) {
           {suggestionSource(s)} · a new wording{s.automatic ? ', drafted automatically' : ''}
         </p>
         {s.explanation ? <p className="mt-1 text-sm text-slate-200">{s.explanation}</p> : null}
-        {s.stale ? <p className="mt-1 text-xs text-amber-300">The card was edited after this was drafted; compare before using it.</p> : null}
+        {s.stale ? <p className="mt-1 text-xs text-amber-300">The proposal was edited after this was drafted; compare before using it.</p> : null}
         <p className="mt-2 text-xs text-slate-400">Changes against the current wording:</p>
         <p className="mt-1 whitespace-pre-wrap text-sm leading-relaxed">
           {sugDiff.map((op, i) =>
@@ -632,7 +756,7 @@ export default function ProposerPadClient({ slug }: { slug: string }) {
   return (
     <main className="mx-auto max-w-4xl space-y-8 px-4 py-10 text-slate-200">
       <header>
-        <p className="text-sm text-emerald-300">Proposal pad · {pad.viewer.label === 'Proposer' ? 'for you' : `viewing as ${pad.viewer.label.toLowerCase()}`}</p>
+        <p className="text-sm text-emerald-300">Proposal pad · {pad.viewer.label === 'Proposer' ? 'for you' : isClaimantOnly(pad.viewer.roles) && pad.claim ? `for @${pad.claim.handle}` : `viewing as ${pad.viewer.label.toLowerCase()}`}</p>
         <h1 className="mt-1 text-3xl font-bold text-white">{pad.title}</h1>
         <p className="mt-2 text-slate-300">
           Prepared by {pad.preparedBy} for {pad.proposerName}
@@ -652,6 +776,16 @@ export default function ProposerPadClient({ slug }: { slug: string }) {
               </button>
             ) : null}
           </div>
+        ) : null}
+        {pad.claim ? (
+          <ClaimPanel
+            claim={pad.claim}
+            preparer={pad.viewer.roles.includes('preparer')}
+            claimantOnly={isClaimantOnly(pad.viewer.roles)}
+            preparedBy={pad.preparedBy}
+            busy={busy}
+            act={act}
+          />
         ) : null}
         {pad.intro ? <p className="mt-3 whitespace-pre-wrap text-slate-300">{pad.intro}</p> : null}
         <p className="mt-3 rounded-lg border border-amber-700/60 bg-amber-950/30 p-3 text-sm text-amber-100">
@@ -704,7 +838,7 @@ export default function ProposerPadClient({ slug }: { slug: string }) {
       {pad.questions.length ? (
         <Step n={2} title="Open questions">
           <p className="text-sm text-slate-400">
-            Each question asks about something {isProposer ? 'you' : 'the proposer'} wrote, or about how a proposal narrows it. {isProposer ? 'Yes keeps the proposals as they are. No, or an answer in words, updates the proposals it bears on: you see what changed on each card, and you can approve it, edit it, or restore the previous wording. ' : ''} The chapter&apos;s co-editors and the
+            Each question asks about something {isProposer ? 'you' : 'the proposer'} wrote, or about how a proposal narrows it. {isProposer ? 'Yes keeps the proposals as they are. No, or an answer in words, updates the proposals it bears on: you see what changed on each proposal, and you can approve it, edit it, or restore the previous wording. ' : ''} The chapter&apos;s co-editors and the
             steering committee can read these and comment.
           </p>
           <ul className="space-y-3">{pad.questions.map(questionRow)}</ul>
@@ -740,7 +874,7 @@ export default function ProposerPadClient({ slug }: { slug: string }) {
                 if (failed.length) {
                   setFlash({
                     ok: false,
-                    text: `Not filed: ${failed.map((r: { n: number; error?: string }) => `proposal ${r.n} (${r.error === 'passage_not_found' ? 'the passage changed in the chapter; ask a question on the card' : r.error === 'editorial_freeze' ? 'the editorial freeze has started' : 'try again'})`).join('; ')}.`,
+                    text: `Not filed: ${failed.map((r: { n: number; error?: string }) => `proposal ${r.n} (${r.error === 'passage_not_found' ? 'the passage changed in the chapter; ask a question on the proposal' : r.error === 'editorial_freeze' ? 'the editorial freeze has started' : 'try again'})`).join('; ')}.`,
                   });
                 }
               }

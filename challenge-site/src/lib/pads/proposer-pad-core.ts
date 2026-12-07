@@ -102,8 +102,48 @@ export type ProposerPad = {
   copy: { approve: string; file: string };
   /** A new pad is a draft only the preparer sees until they approve it (owner, 7 Dec 2026). */
   draft?: boolean;
+  /** A Substack author's pad, claimed with a one-time code posted from their Substack account (Canopi spec F). */
+  claim?: PadClaimView | null;
   can: { file: boolean; approve?: boolean };
 };
+
+export type PadClaim = {
+  id: string;
+  code: string;
+  status: 'pending' | 'verified' | 'rejected' | 'expired';
+  expiresAt: string | null;
+  createdAt: string | null;
+  name?: string | null;
+  email?: string | null;
+  evidenceUrl?: string | null;
+  decidedBy?: string | null;
+  decidedAt?: string | null;
+};
+
+export type PadClaimView = {
+  open: boolean;
+  claimed: boolean;
+  handle: string;
+  postUrl: string | null;
+  commentUrl: string | null;
+  days: number;
+  /** The viewer's own claim (a signed-in person who is not yet the proposer). */
+  mine?: PadClaim | null;
+  can?: { request: boolean };
+  /** Every claim, for the preparer. */
+  claims?: PadClaim[];
+};
+
+/** Who is only looking: a signed-in person on an unclaimed Substack pad, not the proposer or a reviewer. */
+export function isClaimantOnly(roles: string[]): boolean {
+  const r = new Set(roles || []);
+  return r.has('claimant') && !['proposer', 'preparer', 'coeditor', 'steering'].some((x) => r.has(x));
+}
+
+/** Where the author should post their code: a reply to the preparer's comment if we have it, else their post. */
+export function claimPostTarget(c: PadClaimView): string | null {
+  return c.commentUrl || c.postUrl || null;
+}
 
 const SLUG_RE = /^[a-z0-9][a-z0-9-]{2,79}$/;
 const NOTE_ID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -121,7 +161,10 @@ export function proposerPadApiPath(slug: string, parts: string[], method: 'GET' 
   const base = `/api/proposer-pads/${slug}/`;
   const p = (parts || []).map((s) => String(s || ''));
   if (method === 'GET') return p.length === 0 ? base : null;
-  if (p.length === 1 && (p[0] === 'file' || p[0] === 'approve')) return `${base}${p[0]}/`;
+  if (p.length === 1 && ['file', 'approve', 'claim'].includes(p[0])) return `${base}${p[0]}/`;
+  if (p.length === 3 && p[0] === 'claims' && NOTE_ID_RE.test(p[1]) && ['verify', 'reject'].includes(p[2])) {
+    return `${base}claims/${p[1].toLowerCase()}/${p[2]}/`;
+  }
   if (p.length === 3 && p[0] === 'questions' && /^\d{1,2}$/.test(p[1]) && ['answer', 'comments', 'settle'].includes(p[2])) {
     return `${base}questions/${Number(p[1])}/${p[2]}/`;
   }

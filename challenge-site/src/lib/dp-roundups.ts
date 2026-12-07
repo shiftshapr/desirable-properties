@@ -173,6 +173,9 @@ const sessions: readonly SessionInput[] = [
     'Superintelligently Wrong, part two',
     'Superintelligently Wrong, part two: preparing the world for superintelligence.',
     'This week: Superintelligently Wrong, part two. An opening statement on preparing the world for superintelligence, then your strongest counterarguments and what part two must say. We open with the record and outcomes from 30 November. The book club reads the draft Rights chapter and closes by announcing next week\'s reading, the Metaweb Charter. We also take three proposals on who we are: what kind of community we are, members and members in principle, and our name.'),
+    // Same as SESSION_2026_12_07 (src/data/sessions/2026-12-07.ts); the test checks they match.
+    pageHref: '/events/listening-2026-12-07', chatAnchor: 'session-chat',
+    pageContents: 'The record, the draft for review and the session chat.',
     ballotResults: { slug: 'listening-2026-11-30', pageHref: '/events/listening-2026-11-30', heading: 'Results of the 30 November ballot' },
   },
   {

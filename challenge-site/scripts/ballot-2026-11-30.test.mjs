@@ -298,8 +298,9 @@ test('the menu points at the 30 Nov page through screening, voting and until its
   assert.equal(currentSession(new Date('2026-12-03T23:36:00Z')).href, DEF.pagePath); // council screening
   assert.equal(currentSession(new Date('2026-12-04T04:40:00Z')).href, DEF.pagePath);
   assert.equal(currentSession(new Date('2026-12-07T04:39:59Z')).href, DEF.pagePath);
-  // Vote closed, 7 Dec does not carry the results yet: 30 Nov stays current until the 7 Dec meeting starts.
-  assert.equal(currentSession(new Date('2026-12-07T04:40:00Z')).href, DEF.pagePath);
+  // Vote closed and the 7 Dec entry carries the 30 Nov results (ballotResults): the cycle is over, and the menu
+  // points at the 7 Dec session from the close.
+  assert.equal(currentSession(new Date('2026-12-07T04:40:00Z')).href, '/events/listening-2026-12-07');
   assert.notEqual(currentSession(new Date('2026-12-07T18:00:00Z')).href, DEF.pagePath);
 });
 
