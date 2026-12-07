@@ -173,6 +173,7 @@ const sessions: readonly SessionInput[] = [
     'Growing the book',
     'Growing the book: chapter titles, a case studies appendix, a book club and bookathons.',
     'This week: growing the book. How a chapter can change its title, and how the book grows. We\'ll cover a case studies appendix, a book club, and university "bookathons". We open with the record and outcomes from 30 November. The book club reads the draft Rights chapter and closes by announcing next week\'s reading, the Metaweb Charter. We also take three proposals on who we are: what kind of community we are, members and members in principle, and our name.'),
+    ballotResults: { slug: 'listening-2026-11-30', pageHref: '/events/listening-2026-11-30', heading: 'Results of the 30 November ballot' },
   },
   {
     reviewDocUrl: 'https://docs.google.com/document/d/1Zv8WjINlQ1UxgU1HZIOBMeS0OiJ80bRKQxVcpaO0ajo/edit',
