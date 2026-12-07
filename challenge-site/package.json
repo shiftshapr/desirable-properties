@@ -50,6 +50,7 @@
     "test:session-state": "node --experimental-strip-types --import ./scripts/ts-alias-hooks.mjs --test scripts/session-state.test.mjs",
     "test:session-record": "node --experimental-strip-types --import ./scripts/ts-alias-hooks.mjs --test scripts/session-record.test.mjs",
     "generate:session-record": "node --experimental-strip-types --import ./scripts/ts-alias-hooks.mjs scripts/generate-session-record.mjs",
+    "test:previous-ballot-results": "node --experimental-strip-types --import ./scripts/ts-alias-hooks.mjs --test scripts/previous-ballot-results.test.mjs",
     "test:current-session": "node --experimental-strip-types --import ./scripts/ts-alias-hooks.mjs --test scripts/current-session.test.mjs",
     "test:broadcast-unsubscribe": "node --experimental-strip-types --test scripts/broadcast-unsubscribe.test.mjs",
     "test:v1-promo": "node --experimental-strip-types --test scripts/v1-promo.test.mjs",
