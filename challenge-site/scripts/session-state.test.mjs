@@ -8,7 +8,7 @@ import { SCREENING_2026_11_30 } from '../src/data/sessions/2026-11-30-screening.
 import draft from '../src/data/sessions/2026-11-30-draft.json' with { type: 'json' };
 import { resolvedSession, sessionBallots, sessionScreenings } from '../src/data/sessions/registry.ts';
 import { phaseRows, isDraftVisible } from '../src/lib/sessions/session-phases.ts';
-import { applySessionState, checkAction, resolveSession } from '../src/lib/sessions/session-state-core.ts';
+import { applySessionState, autoOpeningAt, checkAction, resolveSession } from '../src/lib/sessions/session-state-core.ts';
 import { setSessionStateSnapshot } from '../src/lib/sessions/session-state.ts';
 
 const OPENED_AT = '2026-12-01T04:40:00.000Z';
@@ -33,7 +33,7 @@ const ev = (action, at, extra = {}) => ({
 });
 
 test('before the opening: no draft, no screening, no ballot', () => {
-  const r = resolveSession(unopened, []);
+  const r = resolveSession({ ...unopened, draftQuestions: undefined }, []);
   assert.equal(r.occurrence.draftVisibleAt, undefined);
   assert.equal(r.screening, null);
   assert.equal(r.ballot, null);
@@ -81,14 +81,16 @@ test('a scheduled opening can be moved or cancelled until it happens, never afte
 
 test('the opening can be backdated by at most 15 minutes', () => {
   const now = new Date('2026-12-01T04:55:00Z');
-  assert.equal(checkAction(unopened, [], 'open_review', OPENED_AT, now).ok, true);
-  assert.equal(checkAction(unopened, [], 'open_review', '2026-12-01T04:39:00Z', now).code, 'too_early');
+  const held = [ev('cancel_review_open', '2026-11-30T20:00:00Z')]; // automatic opening cancelled by the host
+  assert.equal(checkAction(unopened, held, 'open_review', OPENED_AT, now).ok, true);
+  assert.equal(checkAction(unopened, held, 'open_review', '2026-12-01T04:39:00Z', now).code, 'too_early');
 });
 
 test('decision and implementation entries follow the opening', () => {
   const now = new Date('2026-12-08T00:00:00Z');
-  assert.equal(checkAction(unopened, [], 'decision', now.toISOString(), now).code, 'not_open');
-  const opened = [ev('open_review', OPENED_AT)];
+  const held = [ev('cancel_review_open', '2026-11-30T20:00:00Z')];
+  assert.equal(checkAction(unopened, held, 'decision', now.toISOString(), now).code, 'not_open');
+  const opened = [...held, ev('open_review', OPENED_AT)];
   assert.equal(checkAction(unopened, opened, 'implementation', now.toISOString(), now).code, 'no_decision');
   const decided = [...opened, ev('decision', '2026-12-07T16:00:00Z', { note: 'Results published.' })];
   const occ = applySessionState(unopened.occurrence, decided);
@@ -104,4 +106,44 @@ test('registry: existing sessions keep their code times; the snapshot is applied
   assert.equal(sessionScreenings()[SCREENING_2026_11_30.slug], SCREENING_2026_11_30);
   assert.equal(resolvedSession(SESSION_2026_11_30.slug).openedFrom, 'code');
   setSessionStateSnapshot([]);
+});
+
+// Owner, 6 Dec 2026: a registered session's review opens by itself at 8:40 PM PT on the meeting day.
+test('automatic opening: 8:40 PM PT on the meeting day, same schedule as a host opening then', () => {
+  const r = resolveSession(unopened, []);
+  assert.equal(r.openedFrom, 'auto');
+  assert.equal(r.occurrence.draftVisibleAt, '2026-12-01T04:40:00Z');
+  assert.deepEqual(r.screening, SCREENING_2026_11_30);
+  assert.equal(r.ballot.opensAt, BALLOT_2026_11_30.opensAt);
+  assert.equal(r.ballot.closesAt, BALLOT_2026_11_30.closesAt);
+  assert.match(r.occurrence.phaseHistory.find((e) => e.phase === 'Community verification open').note, /Opened automatically/);
+});
+
+test('automatic opening handles daylight saving (PDT is UTC-7)', () => {
+  assert.equal(autoOpeningAt('2026-06-01'), '2026-06-02T03:40:00Z');
+  assert.equal(autoOpeningAt('2026-12-07'), '2026-12-08T04:40:00Z');
+});
+
+test('the host can move or cancel the automatic opening before it happens, never after', () => {
+  const before = new Date('2026-12-01T00:00:00Z');
+  assert.equal(checkAction(unopened, [], 'cancel_review_open', before.toISOString(), before).ok, true);
+  const cancelled = [ev('cancel_review_open', before.toISOString())];
+  const c = resolveSession(unopened, cancelled);
+  assert.equal(c.occurrence.draftVisibleAt, undefined);
+  assert.equal(c.openedFrom, null);
+  const moved = resolveSession(unopened, [ev('open_review', '2026-12-01T06:00:00Z')]);
+  assert.equal(moved.openedFrom, 'store');
+  assert.equal(moved.occurrence.draftVisibleAt, '2026-12-01T06:00:00Z');
+  const reopened = resolveSession(unopened, [...cancelled, ev('open_review', '2026-12-01T07:00:00Z')]);
+  assert.equal(reopened.occurrence.draftVisibleAt, '2026-12-01T07:00:00Z');
+  const after = new Date('2026-12-01T04:41:00Z');
+  assert.equal(checkAction(unopened, [], 'cancel_review_open', after.toISOString(), after).code, 'already_open');
+  assert.equal(checkAction(unopened, [], 'open_review', after.toISOString(), after).code, 'already_open');
+});
+
+test('no automatic opening without draft questions', () => {
+  const bare = { occurrence: unopened.occurrence };
+  const r = resolveSession(bare, []);
+  assert.equal(r.occurrence.draftVisibleAt, undefined);
+  assert.equal(r.openedFrom, null);
 });

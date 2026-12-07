@@ -19,8 +19,9 @@ const openEvent = {
   createdAt: '2026-12-01T04:39:00.000Z',
 };
 
-test('not opened: no times, no questions', () => {
-  const [item] = reviewFeed([resolveSession(unopened, [])], new Date('2026-12-01T00:00:00Z'));
+test('not opened (automatic opening cancelled by the host): no times, no questions', () => {
+  const hold = { ...openEvent, id: 'e0', action: 'cancel_review_open', at: '2026-11-30T20:00:00Z', createdAt: '2026-11-30T20:00:00.000Z' };
+  const [item] = reviewFeed([resolveSession(unopened, [hold])], new Date('2026-12-01T00:00:00Z'));
   assert.equal(item.state, 'not_opened');
   assert.equal(item.times, null);
   assert.deepEqual(item.questions, []);
@@ -49,4 +50,14 @@ test('opened in code (30 Nov as shipped) matches the store opening', () => {
   const [item] = reviewFeed([resolveSession({ occurrence: SESSION_2026_11_30, draftQuestions: draft.ballot.questions, ballot: BALLOT_2026_11_30 }, [])], new Date('2026-12-01T05:00:00Z'));
   assert.equal(item.openedFrom, 'code');
   assert.equal(item.times.reviewCloses, '2026-12-03T04:40:00Z');
+});
+
+test('automatic opening: scheduled before 8:40 PM PT on the meeting day, open after, with the draft questions', () => {
+  const before = reviewFeed([resolveSession(unopened, [])], new Date('2026-12-01T00:00:00Z'))[0];
+  assert.equal(before.state, 'scheduled');
+  assert.equal(before.openedFrom, 'auto');
+  const after = reviewFeed([resolveSession(unopened, [])], new Date('2026-12-01T05:00:00Z'))[0];
+  assert.equal(after.state, 'open');
+  assert.equal(after.times.opens, '2026-12-01T04:40:00Z');
+  assert.equal(after.questions.length, draft.ballot.questions.length);
 });

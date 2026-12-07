@@ -25,6 +25,21 @@ export function pacificWithUtc(iso: string): string {
   return `${ptDay} ${p('day')} ${p('month')}, ${p('hour')}:${p('minute')} ${p('dayPeriod')} PT (${utcDay === ptDay ? '' : `${utcDay} `}${utcTime})`;
 }
 
+/** A Pacific wall-clock time on a date (yyyy-mm-dd, 'HH:MM') as a UTC ISO string, daylight saving included. */
+export function pacificWallTimeToIso(date: string, hhmm: string): string {
+  const [y, mo, d] = date.split('-').map(Number);
+  const [h, mi] = hhmm.split(':').map(Number);
+  const guess = Date.UTC(y, mo - 1, d, h, mi);
+  const offsetAt = (ms: number) => {
+    const p = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' }).formatToParts(new Date(ms));
+    const g = (k: string) => Number(p.find((x) => x.type === k)?.value);
+    return Date.UTC(g('year'), g('month') - 1, g('day'), g('hour'), g('minute')) - ms;
+  };
+  let ms = guess - offsetAt(guess);
+  ms = guess - offsetAt(ms);
+  return new Date(ms).toISOString().replace('.000Z', 'Z');
+}
+
 export type ReviewTimes = { opens: string; reviewCloses: string; screeningCloses: string; votingCloses: string };
 
 export function reviewTimes(draftVisibleAt: string): ReviewTimes {
@@ -33,7 +48,7 @@ export function reviewTimes(draftVisibleAt: string): ReviewTimes {
   return { opens: draftVisibleAt, reviewCloses, screeningCloses, votingCloses: addHours(screeningCloses, VOTING_PERIOD_HOURS) };
 }
 
-export function reviewSchedule(draftVisibleAt: string, openedBy = 'Daveed Benjamin'): PhaseEntry[] {
+export function reviewSchedule(draftVisibleAt: string, openedBy = 'Daveed Benjamin', automatic = false): PhaseEntry[] {
   const t = reviewTimes(draftVisibleAt);
   return [
     {
@@ -41,7 +56,7 @@ export function reviewSchedule(draftVisibleAt: string, openedBy = 'Daveed Benjam
       by: openedBy,
       at: t.opens,
       scheduled: true,
-      note: `Approved by the host. The ${REVIEW_WINDOW_HOURS}-hour review closes ${pacificWithUtc(t.reviewCloses)}. Then the interim council screens the ballot for ${SCREENING_HOURS} hours, and voting runs ${VOTING_PERIOD_HOURS} hours, to ${pacificWithUtc(t.votingCloses)}.`,
+      note: `${automatic ? 'Opened automatically on the meeting day.' : 'Approved by the host.'} The ${REVIEW_WINDOW_HOURS}-hour review closes ${pacificWithUtc(t.reviewCloses)}. Then the interim council screens the ballot for ${SCREENING_HOURS} hours, and voting runs ${VOTING_PERIOD_HOURS} hours, to ${pacificWithUtc(t.votingCloses)}.`,
     },
     {
       phase: 'Community verification closed',
