@@ -8,17 +8,20 @@ import { BALLOT_2026_11_16 } from '../src/data/sessions/2026-11-16-ballot.ts';
 import { BALLOT_2026_11_23 } from '../src/data/sessions/2026-11-23-ballot.ts';
 import { BALLOT_2026_11_30 } from '../src/data/sessions/2026-11-30-ballot.ts';
 import { OPTION_PROVENANCE as R } from '../src/data/sessions/option-provenance.ts';
-import { draftOptionKey, namesOn, outcomeText, publicProvenance, seconds, withScreening } from '../src/lib/sessions/option-provenance-core.ts';
+import { draftOptionKey, evidenceHref, evidenceLabel, namesOn, outcomeText, publicProvenance, seconds, withScreening } from '../src/lib/sessions/option-provenance-core.ts';
 
 const read = (rel) => readFileSync(new URL(`../${rel}`, import.meta.url), 'utf8');
 const results = JSON.parse(read('src/data/sessions/2026-11-16-results.json')).results;
 const draft23 = JSON.parse(read('src/data/sessions/2026-11-23-draft.json'));
 const draft30 = JSON.parse(read('src/data/sessions/2026-11-30-draft.json'));
 const results23 = JSON.parse(read('src/data/sessions/2026-11-23-results.json')).results;
+const results30 = JSON.parse(read('src/data/sessions/2026-11-30-results.json')).results;
+const draft07 = JSON.parse(read('src/data/sessions/2026-12-07-draft.json'));
 const TX = {
   'meta-governance-2026-11-16': JSON.parse(read('src/data/meta-governance-2026-11-16-transcript.json')),
   'listening-2026-11-23': JSON.parse(read('src/data/listening-2026-11-23-transcript.json')),
   'listening-2026-11-30': JSON.parse(read('src/data/listening-2026-11-30-transcript.json')),
+  'listening-2026-12-07': JSON.parse(read('src/data/listening-2026-12-07-transcript.json')),
 };
 const speakers = new Set(Object.values(TX).flatMap((t) => t.turns.map((x) => x.speaker)));
 /** Named without speaking in a transcript: Markabadi (20 Nov walk-through, consented), Mike McGuire (by email). */
@@ -79,17 +82,15 @@ test('every 23 Nov draft ballot option has a record', () => {
     });
 });
 
-test('every 30 Nov draft ballot option has a record on the draft ballot (pending host approval)', () => {
+test('every 30 Nov draft ballot option has a record: same label and question as the draft', () => {
   for (const q of draft30.ballot.questions)
     q.options.forEach((label, i) => {
       const key = draftOptionKey(label, i);
       if (!key) return;
       const r = R.find((x) => x.id === `listening-2026-11-30/q${q.n}/${key}`);
       assert.ok(r, `q${q.n}/${key}`);
-      assert.equal(r.status, 'on_draft_ballot', r.id);
       assert.equal(r.optionLabel, label);
       assert.equal(r.questionText, q.question, r.id);
-      assert.equal(r.outcome, null, r.id);
     });
   // Seconders seen in the record: Daveed Benjamin seconded the outreach option; a second Zoom's transcript did not
   // record names nobody. Lord M.E.G.A Zion (named by Zoom's transcript, 00:53:53) proposed q4 and seconded q5.
@@ -97,6 +98,32 @@ test('every 30 Nov draft ballot option has a record on the draft ballot (pending
   assert.deepEqual(R.find((r) => r.id === 'listening-2026-11-30/q2/yes').seconders, []);
   assert.equal(R.find((r) => r.id === 'listening-2026-11-30/q4/yes').proposer, 'Lord M.E.G.A Zion');
   assert.ok(R.find((r) => r.id === 'listening-2026-11-30/q5/yes').seconders.some((s) => s.name === 'Lord M.E.G.A Zion' && s.kind === 'second'));
+});
+
+test('every 7 Dec draft ballot option has a record on the draft ballot (pending host approval)', () => {
+  for (const q of draft07.ballot.questions)
+    q.options.forEach((label, i) => {
+      const key = draftOptionKey(label, i);
+      if (!key) return;
+      const r = R.find((x) => x.id === `listening-2026-12-07/q${q.n}/${key}`);
+      assert.ok(r, `q${q.n}/${key}`);
+      assert.equal(r.status, 'on_draft_ballot', r.id);
+      assert.equal(r.optionLabel, label);
+      assert.equal(r.questionText, q.question, r.id);
+      assert.equal(r.outcome, null, r.id);
+    });
+  // No one said "I second" in the 7 Dec meeting: spoken views are support, never a second.
+  assert.ok(!R.some((r) => r.session === 'listening-2026-12-07' && r.seconders.some((s) => s.kind === 'second')));
+  assert.equal(R.find((r) => r.id === 'listening-2026-12-07/q4/yes').proposer, 'Stefan Berres');
+  assert.deepEqual(R.find((r) => r.id === 'listening-2026-12-07/q4/yes').seconders.map((s) => [s.name, s.kind]), [['Phahsa', 'support']]);
+  assert.equal(R.find((r) => r.id === 'listening-2026-12-07/decided/book-club-rights-charter').status, 'decided_in_meeting');
+  const ev = R.find((r) => r.id === 'listening-2026-12-07/q4/yes').proposerEvidence;
+  assert.equal(evidenceLabel(ev), '7 Dec 01:16:21');
+  assert.equal(evidenceHref(ev), '/events/listening-2026-12-07#t-4581');
+  // Every transcript evidence links to its session page.
+  for (const r of R) for (const e of evidenceOf(r)) if (e.kind === 'transcript') assert.ok(!evidenceHref(e).startsWith('undefined'), r.id);
+  for (const a of ['what-are-we', 'members-in-principle', 'our-name'])
+    assert.equal(R.find((r) => r.id === `listening-2026-12-07/agenda/${a}`).status, 'on_agenda', a);
 });
 
 test('names are real names: speakers in the transcripts (or the known exceptions), no emails, handles or "Laura Sanchez"', () => {
@@ -152,7 +179,7 @@ test('no seconder or supporter without evidence; "seconded" status needs a secon
 
 test('ids are unique, and council screening moves a draft option on or off the ballot', () => {
   assert.equal(new Set(R.map((r) => r.id)).size, R.length);
-  const r = R.find((x) => x.id === 'listening-2026-11-30/q3/yes');
+  const r = R.find((x) => x.id === 'listening-2026-12-07/q4/yes');
   assert.equal(withScreening(r, 'pending').status, 'on_draft_ballot');
   assert.equal(withScreening(r, 'goes_to_ballot').status, 'on_ballot');
   assert.equal(withScreening(r, 'held_back').status, 'screened_out');
@@ -183,16 +210,30 @@ test('public lists hide a session\'s draft ballot options while its draft is pen
   assert.ok(hidden.some((r) => r.id === 'listening-2026-11-30/decided/book-club-rights-chapter'));
   assert.ok(hidden.some((r) => r.id === 'listening-2026-11-30/agenda/rights-chapter'));
   assert.ok(hidden.some((r) => r.id === 'listening-2026-11-23/q2/yes'));
+  const hidden07 = publicProvenance(R, (session) => session === 'listening-2026-12-07');
+  assert.ok(!hidden07.some((r) => r.session === 'listening-2026-12-07' && /^q\d+$/.test(r.question)));
+  assert.ok(hidden07.some((r) => r.id === 'listening-2026-12-07/decided/book-club-rights-charter'));
+  assert.ok(hidden07.some((r) => r.id === 'listening-2026-12-07/raised/early-warning-case-study'));
   assert.equal(publicProvenance(R, () => false).length, R.length);
 });
 
-test('every 30 Nov ballot option has its record: same key, same label, same question', () => {
-  for (const q of BALLOT_2026_11_30.questions)
+test('every 30 Nov ballot option has its record with the published outcome (results published 7 Dec)', () => {
+  for (const q of BALLOT_2026_11_30.questions) {
+    const res = results30.questions.find((x) => x.key === q.key);
     for (const o of q.options.filter((x) => x.key !== 'abstain')) {
       const r = R.find((x) => x.id === `${BALLOT_2026_11_30.slug}/${q.key}/${o.key}`);
       assert.ok(r, `${q.key}/${o.key} missing`);
       assert.equal(r.optionLabel, o.label, r.id);
       assert.equal(r.questionN, q.n, r.id);
-      assert.equal(r.status, 'on_draft_ballot', `${r.id}: until the screening outcome moves it on or off the ballot`);
+      const expected = res.outcome.result === 'open_for_review' ? 'open_for_review' : publishedStatus(q, o, res);
+      assert.equal(r.status, expected, r.id);
+      assert.equal(r.outcome.votes, res.options.find((x) => x.key === o.key).votes, r.id);
+      assert.equal(r.outcome.ballots, res.ballots, r.id);
+      assert.equal(r.outcome.abstain, res.abstain, r.id);
+      assert.equal(r.outcome.result, res.outcome.result, r.id);
     }
+  }
+  assert.equal(results30.voters, 25);
+  assert.deepEqual(R.filter((r) => r.status === 'open_for_review').map((r) => r.id), ['listening-2026-11-30/q6/yes', 'listening-2026-11-30/q6/no']);
+  assert.equal(outcomeText(R.find((r) => r.id === 'listening-2026-11-30/q6/yes')), 'Kept open for review · 10 of 25 votes');
 });

@@ -1,0 +1,179 @@
+{
+  "slug": "listening-2026-12-07",
+  "date": "2026-12-07",
+  "description": "DP Listening Experiment 3/4, December 7–13, 2026: Superintelligently Wrong, part two (humanity's readiness for AI), the 30 November results, Version 1.1, who we are and how fast to go. The record, the draft ballot, the community review, council screening and the vote, all on one page.",
+  "dateLabel": "Monday 7 December 2026",
+  "timeLabel": "10:00–11:30 a.m. Pacific Time",
+  "lumaUrl": "https://luma.com/ihn1dfw9",
+  "transcriptSource": "Transcript from Zoom’s own meeting transcript, lightly cleaned. Speakers as Zoom named them (one from their own line in the Zoom chat).",
+  "transcriptNote": "From Zoom’s meeting transcript (about 102 minutes; times are the timeline of Zoom’s meeting transcript, from the start of the meeting). One entry per speaker turn, with the host’s longer turns split where the topic changes; small talk before the start, Deepi’s welcome messages, floor-passing lines and a private aside left out; misheard names corrected; section titles added; “[partly unclear]” marks passages Zoom did not catch well.",
+  "reviewDocTitle": "DP listening session, 7 December",
+  "open": {
+    "summary": true,
+    "decided": true,
+    "transcript": true
+  },
+  "lead": [
+    {
+      "kind": "callout",
+      "id": "book-club",
+      "navLabel": "Book club",
+      "eyebrow": "Book club",
+      "heading": "Next week: the Rights chapter and the Metaweb Charter",
+      "body": "This meeting’s discussion ran long and the book club was crowded out. Next week’s book club reads the draft Rights chapter, which Version 1.1 adds after the Introduction, and the Metaweb Charter, which may say who we are.",
+      "links": [
+        {
+          "label": "Read the draft Rights chapter (Gov Hub) →",
+          "href": "https://interfacehub.net/doc/draft/ML-Draft-058/read/",
+          "style": "primary",
+          "external": true
+        },
+        {
+          "label": "Read the Metaweb Charter (Gov Hub)",
+          "href": "https://interfacehub.net/doc/draft/ML-Draft-029/read/",
+          "style": "secondary",
+          "external": true
+        },
+        {
+          "label": "Book Club pad →",
+          "href": "/pads/book-club",
+          "style": "secondary"
+        },
+        {
+          "label": "The 14 December session",
+          "href": "/roundups/2026-12-14",
+          "style": "text"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "id": "two-readiness",
+      "afterSummary": 2,
+      "eyebrow": "The opening statement",
+      "heading": "Two kinds of readiness",
+      "caption": "The host’s opening (00:28:23): getting machines ready for humanity gets the attention; getting humanity ready for AI gets little.",
+      "alt": "Two panels. Machine readiness, which gets the attention: alignment, interpretability, resistance to manipulation. Humanity's readiness, which gets little: shared knowledge, epistemic resilience, collective sense-making.",
+      "figure": {
+        "form": "contrast",
+        "left": {
+          "title": "Machine readiness",
+          "items": [
+            "Alignment",
+            "Interpretability",
+            "Resistance to manipulation",
+            "Gets the attention"
+          ]
+        },
+        "right": {
+          "title": "Humanity’s readiness",
+          "items": [
+            "Shared knowledge",
+            "Epistemic resilience",
+            "Collective sense-making",
+            "Gets little attention"
+          ]
+        }
+      }
+    },
+    {
+      "id": "bridge-relations",
+      "afterSummary": 2,
+      "eyebrow": "A missing primitive",
+      "heading": "A bridge says how claims relate",
+      "caption": "The host’s proposal (00:25:23): a bridge joins a claim to another claim or to evidence, says how they relate, and carries its context with it.",
+      "alt": "A chain: a claim on one page, a bridge that says supports, contradicts, refines or supersedes, and another claim or evidence on another page; the context travels with the bridge.",
+      "figure": {
+        "form": "flow",
+        "steps": [
+          "A claim on one page",
+          "A bridge: supports, contradicts, refines or supersedes",
+          "Another claim or evidence"
+        ]
+      }
+    },
+    {
+      "id": "membership-rings",
+      "afterSummary": 9,
+      "eyebrow": "Proposed, on the draft ballot",
+      "heading": "Members in principle and members",
+      "caption": "The host’s proposal (01:10:23): anyone who shares our aims and takes part is a member in principle; a member has gone through a process still to be worked out.",
+      "alt": "Two rings. Inside, members, who have gone through a process. Around them, members in principle: anyone who shares our aims and takes part.",
+      "figure": {
+        "form": "rings",
+        "rings": [
+          {
+            "label": "Members",
+            "note": "through a process"
+          },
+          {
+            "label": "Members in principle",
+            "note": "share our aims and take part"
+          }
+        ]
+      }
+    }
+  ],
+  "summary": [
+    "Thirty-second introductions (00:06:18 to 00:23:43), several of them from people new to the group who came through the Internet Society (ISOC): John Paschoud (ISOC UK and the British Computer Society; years at the London School of Economics and with Internet2; works with UK politicians on internet governance, 00:09:06), Gustavo Avina Cerecer (ISOC México; builds web pages that detect social bias, 00:06:40), Leandra Preston (ISOC Nevada; gender studies and critical AI literacy; hopes to bring this work into a university class or centre, 00:07:44), Allison Gustavson (writer, Bitcoin, democratic politics and civic engagement, 00:11:14), Joel Okomoli (ISOC Kenya, AFRALO and the IGF, 00:12:36), Rick Botelho (asked for a WhatsApp group between sessions, 00:16:06; Leandra Preston posted WhatsApp and Signal links in the chat), Stefan Berres (organised the first Internet Governance Forum event in Chile; citizen participation, 00:17:42) and Micah Nyatindo, who proposed the Early Warning app Micah Nyatindo is building as a case study for the book (00:20:49).",
+    "Opening statement, “Superintelligently Wrong, part two” (00:25:23 to 00:32:43): a claim lives on one page, its evidence on another and its rebuttal in a thread no one links to; we democratised publishing without democratising knowledge construction, and a far more capable mind would inherit that. The host proposed a missing primitive, the bridge: a link that says whether one claim supports, contradicts, refines or supersedes another and carries its own context. Two kinds of readiness (00:28:23): machine readiness (alignment, interpretability, resistance to manipulation) gets the attention; humanity’s readiness (shared knowledge, epistemic resilience, collective sense-making) gets little. Of the possible outcomes, the host called only “epistemic regeneration” hopeful: humans and AI building pluralistic, self-correcting shared knowledge with expertise, independent verification and pluralism kept in the loop. Part two is unwritten; the host asked for the strongest counterarguments and what could be built in seven months.",
+    "Learning between sessions (00:32:44 to 00:39:41): Rick Botelho asked for learning designs unlike traditional teaching, a place for slow, asynchronous inquiry, and communities of practice, since most learning happens between sessions (00:32:44). Lord M.E.G.A Zion said we are missing evaluation and connection: people do not know each other’s names or side projects, and we should not rush before proper vetting among ourselves; there is a sweet spot between publishing the book now and adding more (00:35:13).",
+    "The host’s reply (00:39:41 to 00:45:33): Canopi is partly asynchronous on purpose, using stigmergy: notes left on a page or passage that others reply to, bookmark, quote and like; a Canopi demonstration, maybe next week (00:39:41). The work is like a constitution for the next layer of the internet, from digital rights to properties to code; whatever is ready by the freeze goes into Version 1.1, the book stays living and every revision is kept; there should be a place for people to say what they are working on (00:41:22). For newcomers: after Version 1.1 come requirements, then architectural decision records, then code, with the community in the loop (00:44:05).",
+    "Getting humanity ready for AI (00:45:33 to 00:57:57): Lord M.E.G.A Zion said we built something we have not educated ourselves to control, asked who the “superhuman” behind superintelligence is, and spoke of their work on a robot registry and TrustOS (00:46:35). Rick Botelho asked whether the book should cover meta-learning skills for working with AI, and said that avoiding politics means avoiding power, stewardship and governance (00:49:59). Allison Gustavson described a community Allison Gustavson founded that kept up to 100 people coming each week: a container where people meet as humans, grounding with music or poetry, and student teachers instead of experts; and asked how to bridge to people exploring wisdom who would never join a group like this (00:52:40). Joel Okomoli said what is popular overrides what works, so superintelligence needs evidence, and systems should move at suitable times, not all at once (00:55:46).",
+    "Results of the 30 November ballot (00:58:36): 25 voters, a new high (the quorum was 19); no ties. Passed: freeze Version 1.1 on 14 December, publish it by 31 December and enter it for the Nautilus Book Awards (23 to 2); revenue to the Meta-Layer Initiative, managed by the council (24 to 1); part of revenue for outreach incentives (17 to 3) and for thanking people who give a lot of time (19 to 3); ambassadors and side events (23 to 0); explore a global learning community (23 to 1); a Rights chapter after the Introduction and before DP1 (21 to 0); a chapter of cross-DP use cases (24 to 0). Kept open for review: the membership community of practice (10 to 8, 7 abstaining); it can come back on a later ballot. Counts from the published results.",
+    "Version 1.1 (01:02:16 to 01:05:15): co-editors act on open proposals (a patch changes text, an insert adds text; two co-editor approvals move one forward, two declines decline it); the host emails all co-editors about open items; open co-editor seats remain across the 24 DPs. The book also gets a contents page. The editorial freeze is Monday 14 December; what co-editors have not resolved goes to the interim council (Renad Baomar, Leandra Preston, Phahsa, Michelle Thuo and the host) in the last two weeks of December.",
+    "How this session decides, and proposal pads (01:05:15 to 01:09:17): a 48-hour review to correct the record or add options in the Google Doc, 24 hours for the council to decide what goes to the ballot, then a 72-hour vote; the host hopes for 30 voters (01:05:15). Proposals sent in by email or Substack now become a proposal pad that shows how the proposal would go into the book (placement, the change, the rationale, open questions); anyone can read it and the proposer can change or approve it (01:06:30).",
+    "Who we are (01:09:17 to 01:16:03): the host presented two of the session’s three proposals: what kind of community we are (learning, steward, guild; more than one can fit) and two kinds of membership, members in principle and members who have gone through a process (01:09:17, 01:10:23). Lord M.E.G.A Zion said the DPs are closer to the laws, rights and policies of our near future; stewardship means carrying the load for people who will live with AI without choosing it, with the door always open to those who learn and earn their way in, through a vetting process from viewer and learner up to steward; and asked for animated visuals that carry the DPs across languages (01:11:36). In the chat Gustavo Avina Cerecer wrote that the times demand at least a guild, alongside a more open group always open to new members. The third proposal, our name, was not reached.",
+    "Slow down, and a process others can replicate (01:16:21 to 01:30:07): Stefan Berres said the process is too fast and risks leaving everyone else behind; the priority should be that anyone can go through it, and the process should be designed so other groups can replicate it, like cell division: small groups that start their own communities, each with a working constitution, learning from each other over time (01:16:21). The host said that is for after Version 1.1 and the conversation should continue (01:20:37). John Paschoud said the book needs simpler forms and headlines to reach people, and that John Paschoud has views on the identity and authentication DPs from years of work on federated access (01:21:02, 01:23:04). The host said the 48-hour review is there for people who feel it is too fast, and the four-week experiment is evaluated after week four (01:24:17). Phahsa echoed “go slow to go fast” (Allison Gustavson, in the chat), supported groups splitting off if they stay in touch, and said we need not narrow down to one kind of community until pilots show what works (01:25:22).",
+    "Membership and vision (01:30:11 to 01:35:10): Rick Botelho came back to the membership vote: understand the no votes; under consent, people who vote no simply would not join; and decide whether this is a small club around the book or a self-organising, self-governing network, which needs money and a paid community manager (01:30:11). The host said it is what we want, not what the host wants: ideally thousands weighing in; more than 80 people have contributed to the book and there are 20 co-editors (01:33:03). In the chat Joel Okomoli wrote that the community needs an address.",
+    "Book club and closing (01:35:10 to 01:42:28): the book club was crowded out; the host proposed reading the Rights chapter and the Metaweb Charter next week; the charter may say who we are (01:35:10). Lord M.E.G.A Zion closed on due diligence and including everyone without standing still: “we are stewards of a time” (01:36:28). Asked by the host, Deepi summarised the record, the pace and Stefan Berres’s small groups (01:41:15). The host asked everyone to check the summary and the review doc; the ballot follows in a couple of days (01:41:46)."
+  ],
+  "decided": [
+    "Next week’s book club reads the draft Rights chapter (crowded out this week) and the Metaweb Charter. Proposed by the host (01:35:10); no one objected. No second is recorded."
+  ],
+  "followUps": [
+    "Daveed Benjamin: email all co-editors about their open proposals before the 14 December freeze (01:02:16).",
+    "Co-editors: act on open proposals before 14 December; anyone interested: sign up for an open co-editor seat (01:02:16).",
+    "Interim council: take up what co-editors have not resolved, in the last two weeks of December (01:02:16).",
+    "Daveed Benjamin: a Canopi demonstration, maybe next week (00:39:41), and a place for people to say what they are working on (00:41:22).",
+    "John Paschoud: read the identity and authentication DPs and send views before the freeze (01:24:17).",
+    "Everyone: read the draft Rights chapter and the Metaweb Charter before next week (01:35:10).",
+    "Everyone: check the summary, and correct the record or add options in the review doc during the 48-hour review (01:41:46).",
+    "Next week: evaluate the four-week experiment (01:24:17)."
+  ],
+  "speakers": [
+    "Daveed Benjamin (host)",
+    "John Paschoud",
+    "Gustavo Avina Cerecer (name from their own line in the Zoom chat)",
+    "Leandra Preston",
+    "Allison Gustavson",
+    "Joel Okomoli",
+    "Rick Botelho",
+    "Stefan Berres",
+    "Micah Nyatindo",
+    "Lord M.E.G.A Zion (Zoom name)",
+    "Phahsa",
+    "Deepi (the session agent)"
+  ],
+  "decisions": [
+    "What are we: a learning community, a steward community, a guild?",
+    "Should we have two kinds of membership: members in principle and members?",
+    "Which organizing name should we use for now?",
+    "Should we explore designing our process so that other groups can replicate it?"
+  ],
+  "openQuestions": [
+    "What is the strongest counterargument to part two, what must it contain, and what could we build in seven months to become collectively wiser? Raised by Daveed Benjamin (00:28:23); opened, not settled.",
+    "Is this a small club around the book or a self-organising, self-governing network that needs money and a paid community manager? What are the vision and mission? Raised by Rick Botelho (01:30:11).",
+    "How do we slow down without stopping, so that people beyond this group can follow and go through the process? Raised by Stefan Berres (01:16:21), Phahsa (01:25:22) and, in the chat, Allison Gustavson and Gustavo Avina Cerecer.",
+    "How do we equip people with meta-learning skills for working with AI, and should the book cover them? Raised by Rick Botelho (00:49:59).",
+    "How do we get to know each other and each other’s projects? Raised by Lord M.E.G.A Zion (00:35:13).",
+    "How can the ideas reach many more people in simpler forms, such as headlines or animated visuals? Raised by John Paschoud (01:21:02) and Lord M.E.G.A Zion (01:11:36).",
+    "How do we bridge to people exploring wisdom and the humanities who would never join a group like this? Raised by Allison Gustavson (00:52:40).",
+    "How many people and organisations are already involved? Asked by John Paschoud in the Zoom chat; the host said more than 80 contributors and 20 co-editors (01:33:03); organisations were not answered.",
+    "Does the 30 November membership community of practice, kept open for review, come back on a ballot? Raised by Daveed Benjamin (00:58:36) and Rick Botelho (01:30:11).",
+    "Early Warning as a case study for the book (Micah Nyatindo, 00:20:49): not discussed further.",
+    "Our name (the session’s third proposal): on the agenda, not reached in the meeting.",
+    "Proposed on the site, not reached: “Claude suggests that there are 53 essential or nice to have images” (Daveed Benjamin, 5 December): how should image suggestions be processed for Version 1.1?"
+  ]
+}
