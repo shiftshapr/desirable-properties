@@ -25,7 +25,7 @@ const DATES = readdirSync(new URL('src/data/sessions/', SITE))
   .sort();
 
 test('every record regenerates to itself from its transcript and draft (the files are generator output)', () => {
-  assert.deepEqual(DATES, ['2026-11-23', '2026-11-30']);
+  assert.deepEqual(DATES, ['2026-11-23', '2026-11-30', '2026-12-07']);
   for (const date of DATES) {
     const existing = readJson(`src/data/sessions/${date}-record.json`);
     const transcript = readJson(`src/data/listening-${date}-transcript.json`);

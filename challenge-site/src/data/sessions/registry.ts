@@ -1,9 +1,12 @@
 import { SESSION_2026_11_16 } from '@/data/sessions/2026-11-16';
 import { SESSION_2026_11_23 } from '@/data/sessions/2026-11-23';
 import { SESSION_2026_11_30 } from '@/data/sessions/2026-11-30';
+import { SESSION_2026_12_07 } from '@/data/sessions/2026-12-07';
 import { BALLOT_2026_11_16 } from '@/data/sessions/2026-11-16-ballot';
 import { BALLOT_2026_11_23 } from '@/data/sessions/2026-11-23-ballot';
 import { BALLOT_2026_11_30 } from '@/data/sessions/2026-11-30-ballot';
+import { BALLOT_2026_12_07 } from '@/data/sessions/2026-12-07-ballot';
+import draft_2026_12_07 from '@/data/sessions/2026-12-07-draft.json';
 import { SCREENING_2026_11_23 } from '@/data/sessions/2026-11-23-screening';
 import { SCREENING_2026_11_30 } from '@/data/sessions/2026-11-30-screening';
 import type { BallotDefinition } from '@/lib/ballots/ballot-core';
@@ -23,6 +26,7 @@ export const SESSION_ENTRIES: readonly SessionEntry[] = [
   { occurrence: SESSION_2026_11_16, ballot: BALLOT_2026_11_16 },
   { occurrence: SESSION_2026_11_23, screening: SCREENING_2026_11_23, ballot: BALLOT_2026_11_23 },
   { occurrence: SESSION_2026_11_30, screening: SCREENING_2026_11_30, ballot: BALLOT_2026_11_30 },
+  { occurrence: SESSION_2026_12_07, draftQuestions: draft_2026_12_07.ballot.questions, ballot: BALLOT_2026_12_07 },
 ];
 
 export function sessionEntry(slug: string): SessionEntry | undefined {
