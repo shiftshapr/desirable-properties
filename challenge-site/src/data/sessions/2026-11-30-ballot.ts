@@ -1,3 +1,5 @@
+import { setting } from '@/lib/process-settings';
+import { quorumVotes } from '@/lib/process-settings-core';
 import type { BallotDefinition, BallotQuestion } from '@/lib/ballots/ballot-core';
 
 /**
@@ -111,7 +113,7 @@ const CLOSES_AT = '2026-12-07T04:40:00.000Z';
 /** The voting body: the people the session emails go to (76 for the 30 Nov review-open email, 1 Dec 2026). */
 export const VOTING_BODY_2026_11_30 = 76;
 /** 25% of the voting body, rounded up: 19 votes. */
-export const QUORUM_2026_11_30 = Math.ceil(VOTING_BODY_2026_11_30 * 0.25);
+export const QUORUM_2026_11_30 = quorumVotes(setting('quorum', OPENS_AT), VOTING_BODY_2026_11_30) as number;
 
 export const BALLOT_2026_11_30: BallotDefinition = {
   slug: 'listening-2026-11-30',
