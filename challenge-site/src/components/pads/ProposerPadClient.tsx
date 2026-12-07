@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { useAuth } from '@/lib/auth-context';
+import { refreshSessionIdToken } from '@/lib/web3auth-login';
 import {
   cardDiff,
   changeKind,
@@ -21,7 +22,7 @@ import {
  * read from and written to Gov Hub through /api/pads/propose/<slug>/…; Gov Hub decides who may do what, and the
  * buttons only show what it allows.
  */
-type LoadState = { kind: 'loading' } | { kind: 'signin' } | { kind: 'missing' } | { kind: 'error'; text: string } | { kind: 'ready'; pad: ProposerPad };
+type LoadState = { kind: 'loading' } | { kind: 'signin' } | { kind: 'expired' } | { kind: 'missing' } | { kind: 'error'; text: string } | { kind: 'ready'; pad: ProposerPad };
 
 const box = 'rounded-xl border border-slate-800 bg-slate-900/40 p-4';
 const btn = 'rounded-lg px-3 py-1.5 text-sm font-semibold disabled:opacity-50';
@@ -35,20 +36,47 @@ function when(iso: string | null): string {
   return Number.isNaN(d.getTime()) ? '' : d.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
 }
 
-function signInHref(): string {
-  const here = typeof window === 'undefined' ? '/pads' : window.location.pathname;
-  return `/login?next=${encodeURIComponent(here)}`;
+/** Built from the slug, not window.location: the button is rendered on the server too, where there is no location,
+ * and the server's fallback href survived hydration and sent people to /pads after signing in (6 Dec 2026). */
+function signInHref(slug: string): string {
+  return `/login?next=${encodeURIComponent(`/pads/propose/${slug}`)}`;
 }
 
-function SignIn() {
+function SignIn({ slug }: { slug: string }) {
   return (
     <main className="mx-auto max-w-2xl px-4 py-12 text-slate-200">
       <h1 className="text-2xl font-bold text-white">Your proposal pad</h1>
       <p className="mt-3">Sign in with the email address we wrote to, and the pad opens here.</p>
       <p className="mt-4">
-        <a className={btnMain} href={signInHref()}>
+        <a className={btnMain} href={signInHref(slug)}>
           Sign in
         </a>
+      </p>
+    </main>
+  );
+}
+
+/**
+ * The site session (cookie) outlives the Gov Hub sign-in token it carries (about an hour). Gov Hub then answers 401
+ * although the header still shows the person signed in, and /login sends them straight back here (6 Dec 2026).
+ * So on a 401 we refresh the token once and retry before asking them to sign in again.
+ */
+async function fetchWithFreshToken(url: string, init?: RequestInit): Promise<Response> {
+  const res = await fetch(url, init);
+  if (res.status !== 401) return res;
+  const refreshed = await refreshSessionIdToken().catch(() => false);
+  return refreshed ? fetch(url, init) : res;
+}
+
+function SignInAgain({ onSignIn, busy }: { onSignIn: () => void; busy: boolean }) {
+  return (
+    <main className="mx-auto max-w-2xl px-4 py-12 text-slate-200">
+      <h1 className="text-2xl font-bold text-white">Your proposal pad</h1>
+      <p className="mt-3">Your sign-in has expired. Sign in again with the email address we wrote to, and the pad opens here.</p>
+      <p className="mt-4">
+        <button type="button" className={btnMain} disabled={busy} onClick={onSignIn}>
+          {busy ? 'Signing in…' : 'Sign in again'}
+        </button>
       </p>
     </main>
   );
@@ -84,7 +112,8 @@ function Step({ n, title, children }: { n: number; title: string; children: Reac
 }
 
 export default function ProposerPadClient({ slug }: { slug: string }) {
-  const { user, checked } = useAuth();
+  const { user, checked, login, logout, loginBusy } = useAuth();
+  const [reload, setReload] = useState(0);
   const [state, setState] = useState<LoadState>({ kind: 'loading' });
   const [busy, setBusy] = useState<string | null>(null);
   const [flash, setFlash] = useState<{ ok: boolean; text: string } | null>(null);
@@ -96,11 +125,11 @@ export default function ProposerPadClient({ slug }: { slug: string }) {
   useEffect(() => {
     if (!checked || !user) return;
     let cancelled = false;
-    fetch(`${base}/`, { cache: 'no-store' })
+    fetchWithFreshToken(`${base}/`, { cache: 'no-store' })
       .then(async (res) => {
         const data = await res.json().catch(() => ({}));
         if (cancelled) return;
-        if (res.status === 401) setState({ kind: 'signin' });
+        if (res.status === 401) setState({ kind: 'expired' });
         else if (res.status === 404) setState({ kind: 'missing' });
         else if (!res.ok || !data.pad) setState({ kind: 'error', text: data.error || 'The pad could not be loaded.' });
         else setState({ kind: 'ready', pad: data.pad as ProposerPad });
@@ -111,7 +140,7 @@ export default function ProposerPadClient({ slug }: { slug: string }) {
     return () => {
       cancelled = true;
     };
-  }, [checked, user, base]);
+  }, [checked, user, base, reload]);
 
   const setDraft = (key: string, value: string) => setDrafts((d) => ({ ...d, [key]: value }));
 
@@ -119,12 +148,16 @@ export default function ProposerPadClient({ slug }: { slug: string }) {
     setBusy(key);
     setFlash(null);
     try {
-      const res = await fetch(`${base}/${path}`, {
+      const res = await fetchWithFreshToken(`${base}/${path}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body),
       });
       const data = await res.json().catch(() => ({}));
+      if (res.status === 401) {
+        setState({ kind: 'expired' });
+        return false;
+      }
       if (!res.ok) {
         setFlash({ ok: false, text: data.error || 'That did not work. Try again.' });
         return false;
@@ -140,9 +173,24 @@ export default function ProposerPadClient({ slug }: { slug: string }) {
     }
   }
 
-  if (checked && !user && state.kind !== 'signin') return <SignIn />;
+  if (checked && !user && state.kind !== 'signin') return <SignIn slug={slug} />;
   if (state.kind === 'loading') return <main className="mx-auto max-w-4xl px-4 py-12 text-slate-300">Loading your pad…</main>;
-  if (state.kind === 'signin') return <SignIn />;
+  if (state.kind === 'signin') return <SignIn slug={slug} />;
+  if (state.kind === 'expired') {
+    return (
+      <SignInAgain
+        busy={loginBusy}
+        onSignIn={() => {
+          void (async () => {
+            await logout().catch(() => undefined);
+            await login().catch(() => undefined);
+            setState({ kind: 'loading' });
+            setReload((n) => n + 1);
+          })();
+        }}
+      />
+    );
+  }
   if (state.kind === 'missing') {
     return (
       <main className="mx-auto max-w-2xl px-4 py-12 text-slate-200">
