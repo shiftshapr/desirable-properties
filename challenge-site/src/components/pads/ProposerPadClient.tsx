@@ -252,14 +252,16 @@ export default function ProposerPadClient({ slug }: { slug: string }) {
         ) : null}
         {q.can.answer ? (
           <div className="mt-2 space-y-2">
-            <textarea className={field} rows={3} placeholder={q.answer ? 'Change your answer' : 'Your answer'} value={drafts[aKey] ?? ''} onChange={(e) => setDraft(aKey, e.target.value)} />
+            <textarea className={field} rows={3} placeholder={q.answer ? 'Add to or change your answer. Saving updates the proposals again.' : 'Your answer. Saving it updates the proposals this question bears on.'} value={drafts[aKey] ?? ''} onChange={(e) => setDraft(aKey, e.target.value)} />
             <button className={btnMain} disabled={!!busy || !(drafts[aKey] || '').trim()} onClick={async () => { if (await act(aKey, `questions/${q.n}/answer`, { answer: drafts[aKey] }, q.affects.length ? `Answer saved. Updating proposal${q.affects.length > 1 ? 's' : ''} ${q.affects.join(', ')} from your answer; the new wording appears on the card in about a minute.` : 'Answer saved. Updating the proposals from your answer; the new wording appears on the cards in about a minute.')) setDraft(aKey, ''); }}>
-              Save answer
+              {q.answer ? 'Save my revised answer' : 'Save answer'}
             </button>
           </div>
         ) : null}
         <Notes notes={q.comments} />
-        {q.can.comment ? (
+        {/* The proposer has one box, the answer (saving again revises it and updates the proposals again); a second
+            "comment" box beside it confused (Daveed, 7 Dec 2026). Everyone else comments. */}
+        {q.can.comment && !q.can.answer ? (
           <div className="mt-2 flex gap-2">
             <input className={field} placeholder="Add a comment" value={drafts[cKey] ?? ''} onChange={(e) => setDraft(cKey, e.target.value)} />
             <button className={btnQuiet} disabled={!!busy || !(drafts[cKey] || '').trim()} onClick={async () => { if (await act(cKey, `questions/${q.n}/comments`, { body: drafts[cKey] }, 'Comment added.')) setDraft(cKey, ''); }}>
