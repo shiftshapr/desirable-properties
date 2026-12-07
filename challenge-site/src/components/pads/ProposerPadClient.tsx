@@ -36,18 +36,19 @@ function when(iso: string | null): string {
   return Number.isNaN(d.getTime()) ? '' : d.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
 }
 
-function signInHref(): string {
-  const here = typeof window === 'undefined' ? '/pads' : window.location.pathname;
-  return `/login?next=${encodeURIComponent(here)}`;
+/** Built from the slug, not window.location: the button is rendered on the server too, where there is no location,
+ * and the server's fallback href survived hydration and sent people to /pads after signing in (6 Dec 2026). */
+function signInHref(slug: string): string {
+  return `/login?next=${encodeURIComponent(`/pads/propose/${slug}`)}`;
 }
 
-function SignIn() {
+function SignIn({ slug }: { slug: string }) {
   return (
     <main className="mx-auto max-w-2xl px-4 py-12 text-slate-200">
       <h1 className="text-2xl font-bold text-white">Your proposal pad</h1>
       <p className="mt-3">Sign in with the email address we wrote to, and the pad opens here.</p>
       <p className="mt-4">
-        <a className={btnMain} href={signInHref()}>
+        <a className={btnMain} href={signInHref(slug)}>
           Sign in
         </a>
       </p>
@@ -172,9 +173,9 @@ export default function ProposerPadClient({ slug }: { slug: string }) {
     }
   }
 
-  if (checked && !user && state.kind !== 'signin') return <SignIn />;
+  if (checked && !user && state.kind !== 'signin') return <SignIn slug={slug} />;
   if (state.kind === 'loading') return <main className="mx-auto max-w-4xl px-4 py-12 text-slate-300">Loading your pad…</main>;
-  if (state.kind === 'signin') return <SignIn />;
+  if (state.kind === 'signin') return <SignIn slug={slug} />;
   if (state.kind === 'expired') {
     return (
       <SignInAgain
