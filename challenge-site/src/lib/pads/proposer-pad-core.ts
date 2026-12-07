@@ -50,7 +50,7 @@ export type PadCard = {
  */
 export type PadSuggestion = {
   id: string;
-  status: 'queued' | 'running' | 'ready' | 'no_change' | 'failed';
+  status: 'queued' | 'running' | 'ready' | 'no_change' | 'failed' | 'applied';
   trigger: 'answer' | 'comment' | 'redraft' | 'preparer';
   questionN: number | null;
   proposedText: string | null;
@@ -125,7 +125,7 @@ export function proposerPadApiPath(slug: string, parts: string[], method: 'GET' 
   }
   if (
     p.length === 5 && p[0] === 'cards' && /^\d{1,2}$/.test(p[1]) && p[2] === 'suggestions' && NOTE_ID_RE.test(p[3]) &&
-    ['use', 'dismiss'].includes(p[4])
+    ['use', 'dismiss', 'restore'].includes(p[4])
   ) {
     return `${base}cards/${Number(p[1])}/suggestions/${p[3].toLowerCase()}/${p[4]}/`;
   }

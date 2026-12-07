@@ -253,7 +253,7 @@ export default function ProposerPadClient({ slug }: { slug: string }) {
         {q.can.answer ? (
           <div className="mt-2 space-y-2">
             <textarea className={field} rows={3} placeholder={q.answer ? 'Change your answer' : 'Your answer'} value={drafts[aKey] ?? ''} onChange={(e) => setDraft(aKey, e.target.value)} />
-            <button className={btnMain} disabled={!!busy || !(drafts[aKey] || '').trim()} onClick={async () => { if (await act(aKey, `questions/${q.n}/answer`, { answer: drafts[aKey] }, q.affects.length ? `Answer saved. Redrafting proposal${q.affects.length > 1 ? 's' : ''} ${q.affects.join(', ')} from your answer; the new wording appears on the card in about a minute.` : 'Answer saved. Redrafting the proposals from your answer; new wording appears on the cards in about a minute.')) setDraft(aKey, ''); }}>
+            <button className={btnMain} disabled={!!busy || !(drafts[aKey] || '').trim()} onClick={async () => { if (await act(aKey, `questions/${q.n}/answer`, { answer: drafts[aKey] }, q.affects.length ? `Answer saved. Updating proposal${q.affects.length > 1 ? 's' : ''} ${q.affects.join(', ')} from your answer; the new wording appears on the card in about a minute.` : 'Answer saved. Updating the proposals from your answer; the new wording appears on the cards in about a minute.')) setDraft(aKey, ''); }}>
               Save answer
             </button>
           </div>
@@ -287,12 +287,12 @@ export default function ProposerPadClient({ slug }: { slug: string }) {
     ) : null;
     const suggestForm = c.can.suggest ? (
       <details className="mt-2">
-        <summary className="cursor-pointer text-sm text-sky-300">Suggest a wording yourself</summary>
+        <summary className="cursor-pointer text-sm text-sky-300">Revise this proposal</summary>
         <div className="mt-2 space-y-2">
           <textarea className={field} rows={5} value={drafts[pKey] ?? c.proposedText} onChange={(e) => setDraft(pKey, e.target.value)} />
           <input className={field} placeholder="A note to the proposer (optional)" value={drafts[`${pKey}:n`] ?? ''} onChange={(e) => setDraft(`${pKey}:n`, e.target.value)} />
-          <button className={btnQuiet} disabled={!!busy || !(drafts[pKey] ?? '').trim()} onClick={async () => { if (await act(pKey, `cards/${c.n}/suggestions`, { proposedText: drafts[pKey], explanation: drafts[`${pKey}:n`] || undefined }, `Suggestion sent to ${pad.proposerName}.`)) { setDraft(pKey, ''); setDraft(`${pKey}:n`, ''); } }}>
-            Send suggestion
+          <button className={btnQuiet} disabled={!!busy || !(drafts[pKey] ?? '').trim()} onClick={async () => { if (await act(pKey, `cards/${c.n}/suggestions`, { proposedText: drafts[pKey], explanation: drafts[`${pKey}:n`] || undefined }, `Revision saved; ${pad.proposerName} is emailed.`)) { setDraft(pKey, ''); setDraft(`${pKey}:n`, ''); } }}>
+            Save the revision
           </button>
         </div>
       </details>
@@ -304,7 +304,7 @@ export default function ProposerPadClient({ slug }: { slug: string }) {
     if (s.status === 'queued' || s.status === 'running') {
       return (
         <div className={`${frame} border-sky-800 bg-sky-950/30 text-sm text-sky-100`} role="status">
-          {suggestionSource(s)}: redrafting this proposal now. The new wording appears here in about a minute.
+          {suggestionSource(s).replace('Suggested', 'Updating')}: rewriting this proposal now. The new wording appears here in about a minute.
         </div>
       );
     }
@@ -321,6 +321,27 @@ export default function ProposerPadClient({ slug }: { slug: string }) {
         {label}
       </button>
     );
+    if (s.status === 'applied') {
+      return (
+        <div className={`${frame} border-emerald-700 bg-emerald-950/20 text-sm`}>
+          <p className="text-xs uppercase tracking-wide text-emerald-300">
+            {s.byRole === 'preparer' ? `Revised by ${s.byName || pad.preparedBy}` : `Updated from ${s.questionN ? (isProposer ? `your answer to question ${s.questionN}` : `the answer to question ${s.questionN}`) : 'the answers'}`} · now version {c.version}
+          </p>
+          {s.explanation ? <p className="mt-1 text-slate-200">{s.explanation}</p> : null}
+          {isProposer ? (
+            <>
+              <p className="mt-1 text-slate-400">The change above shows the new wording. Approve it, edit it, or go back to the wording before this update.</p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                <button className={btnQuiet} disabled={!!busy} onClick={() => act(`rs:${c.n}`, `cards/${c.n}/suggestions/${s.id}/restore`, {}, 'The previous wording is back.')}>
+                  Restore the previous wording
+                </button>
+                {dismiss('OK, hide this note')}
+              </div>
+            </>
+          ) : null}
+        </div>
+      );
+    }
     if (s.status === 'no_change') {
       return (
         <div className={`${frame} border-slate-700 text-sm text-slate-300`}>
@@ -584,7 +605,7 @@ export default function ProposerPadClient({ slug }: { slug: string }) {
       {pad.questions.length ? (
         <Step n={2} title="Open questions">
           <p className="text-sm text-slate-400">
-            Questions the evaluation could not settle. {isProposer ? 'Each answer redrafts the proposals it affects: the new wording is offered on the card, and you choose whether to use it. ' : ''} The chapter&apos;s co-editors and the
+            Questions the evaluation could not settle. {isProposer ? 'Each answer updates the proposals it bears on: you see what changed on each card, and you can approve it, edit it, or restore the previous wording. ' : ''} The chapter&apos;s co-editors and the
             steering committee can read these and comment.
           </p>
           <ul className="space-y-3">{pad.questions.map(questionRow)}</ul>
