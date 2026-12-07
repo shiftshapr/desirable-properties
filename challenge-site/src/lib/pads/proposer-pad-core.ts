@@ -36,6 +36,10 @@ export type PadCard = {
   version: number;
   seedText: string;
   editedBy: string | null;
+  /** The latest change after the seed: by the proposer, the preparer, or the AI from an answer ('answer'). */
+  lastChange?: { by: string | null; role: string; at: string | null; fromQuestion: number | null; why: string | null } | null;
+  /** The version before the latest change, so the proposer can restore it. */
+  previous?: { version: number; proposedText: string; rationale: string } | null;
   status: 'open' | 'approved' | 'declined' | 'filed';
   declineReason: string | null;
   filed: { proposalId: string; status: string; label: string; reviewNote?: string | null } | null;
@@ -54,7 +58,9 @@ export type PadQuestion = {
   settledBy: string | null;
   settledAt: string | null;
   comments: PadNote[];
-  can: { answer: boolean; comment: boolean; settle: boolean };
+  /** Updating the proposals from this answer: running, done (cards changed) or failed. */
+  redraft?: { state: 'pending' | 'done' | 'failed'; at: string | null; cards: number[]; error: string | null } | null;
+  can: { answer: boolean; comment: boolean; settle: boolean; redraft?: boolean };
 };
 
 export type ProposerPad = {
@@ -74,6 +80,17 @@ export type ProposerPad = {
   can: { file: boolean };
 };
 
+/** True while an answer is still updating the proposals, so the page checks again shortly. */
+export function redraftPending(pad: Pick<ProposerPad, 'questions'>): boolean {
+  return pad.questions.some((q) => q.redraft?.state === 'pending');
+}
+
+/** "proposals 1 and 3" */
+export function cardList(ns: number[]): string {
+  if (ns.length === 1) return `proposal ${ns[0]}`;
+  return `proposals ${ns.slice(0, -1).join(', ')} and ${ns[ns.length - 1]}`;
+}
+
 const SLUG_RE = /^[a-z0-9][a-z0-9-]{2,79}$/;
 const NOTE_ID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -91,7 +108,7 @@ export function proposerPadApiPath(slug: string, parts: string[], method: 'GET' 
   const p = (parts || []).map((s) => String(s || ''));
   if (method === 'GET') return p.length === 0 ? base : null;
   if (p.length === 1 && p[0] === 'file') return `${base}file/`;
-  if (p.length === 3 && p[0] === 'questions' && /^\d{1,2}$/.test(p[1]) && ['answer', 'comments', 'settle'].includes(p[2])) {
+  if (p.length === 3 && p[0] === 'questions' && /^\d{1,2}$/.test(p[1]) && ['answer', 'comments', 'settle', 'redraft'].includes(p[2])) {
     return `${base}questions/${Number(p[1])}/${p[2]}/`;
   }
   if (p.length === 3 && p[0] === 'cards' && /^\d{1,2}$/.test(p[1]) && ['edit', 'decide', 'questions'].includes(p[2])) {

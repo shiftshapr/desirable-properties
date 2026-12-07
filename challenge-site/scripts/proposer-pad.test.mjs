@@ -5,7 +5,9 @@ import { test } from 'node:test';
 import {
   cardDiff,
   changeKind,
+  cardList,
   chapterHref,
+  redraftPending,
   groupCards,
   isPadSlug,
   proposerPadApiPath,
@@ -70,4 +72,13 @@ test('passage links open the chapter at the passage', async () => {
     'https://book.desirableproperties.org/viewer/dp13#:~:text=Bold%20and%20code%20with%20a%20link');
   assert.equal(passageHref('dp99', 'x'), 'https://book.desirableproperties.org');
   assert.equal(passageHref('dp4', ''), 'https://book.desirableproperties.org/viewer/dp4');
+});
+
+test('answers updating proposals: the redraft path is forwarded, pending is seen, card lists read', () => {
+  assert.equal(proposerPadApiPath('witmore-dp22', ['questions', '3', 'redraft'], 'POST'), '/api/proposer-pads/witmore-dp22/questions/3/redraft/');
+  assert.equal(proposerPadApiPath('witmore-dp22', ['questions', '3', 'redraft'], 'GET'), null);
+  assert.equal(redraftPending({ questions: [{ redraft: { state: 'done' } }, { redraft: null }] }), false);
+  assert.equal(redraftPending({ questions: [{ redraft: { state: 'pending' } }] }), true);
+  assert.equal(cardList([2]), 'proposal 2');
+  assert.equal(cardList([1, 3, 4]), 'proposals 1, 3 and 4');
 });

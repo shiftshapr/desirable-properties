@@ -6,9 +6,11 @@ import { useAuth } from '@/lib/auth-context';
 import { refreshSessionIdToken } from '@/lib/web3auth-login';
 import {
   cardDiff,
+  cardList,
   changeKind,
   passageHref,
   groupCards,
+  redraftPending,
   reviewSummary,
   STATUS_LABEL,
   type PadCard,
@@ -142,6 +144,14 @@ export default function ProposerPadClient({ slug }: { slug: string }) {
     };
   }, [checked, user, base, reload]);
 
+  // While an answer is updating the proposals (the AI takes up to a minute), check again every few seconds.
+  const pending = state.kind === 'ready' && redraftPending(state.pad);
+  useEffect(() => {
+    if (!pending) return;
+    const t = setTimeout(() => setReload((n) => n + 1), 4000);
+    return () => clearTimeout(t);
+  }, [pending, state]);
+
   const setDraft = (key: string, value: string) => setDrafts((d) => ({ ...d, [key]: value }));
 
   async function act(key: string, path: string, body: Record<string, unknown> = {}, ok = 'Saved.') {
@@ -230,9 +240,42 @@ export default function ProposerPadClient({ slug }: { slug: string }) {
         {q.can.answer ? (
           <div className="mt-2 space-y-2">
             <textarea className={field} rows={3} placeholder={q.answer ? 'Change your answer' : 'Your answer'} value={drafts[aKey] ?? ''} onChange={(e) => setDraft(aKey, e.target.value)} />
-            <button className={btnMain} disabled={!!busy || !(drafts[aKey] || '').trim()} onClick={async () => { if (await act(aKey, `questions/${q.n}/answer`, { answer: drafts[aKey] }, 'Answer saved.')) setDraft(aKey, ''); }}>
+            <button className={btnMain} disabled={!!busy || !(drafts[aKey] || '').trim()} onClick={async () => { if (await act(aKey, `questions/${q.n}/answer`, { answer: drafts[aKey] }, 'Answer saved. Updating the proposals it bears on…')) setDraft(aKey, ''); }}>
               Save answer
             </button>
+          </div>
+        ) : null}
+        {q.redraft ? (
+          <div className="mt-2 text-sm">
+            {q.redraft.state === 'pending' ? (
+              <p className="text-amber-200">Updating the proposals from this answer… this takes up to a minute.</p>
+            ) : q.redraft.state === 'done' ? (
+              <p className="text-emerald-200">
+                {q.redraft.cards.length ? (
+                  <>
+                    This answer updated{' '}
+                    {q.redraft.cards.map((n, i) => (
+                      <span key={n}>
+                        {i ? (i === q.redraft!.cards.length - 1 ? ' and ' : ', ') : ''}
+                        <a className="underline" href={`#card-${n}`}>
+                          {i ? n : cardList([n])}
+                        </a>
+                      </span>
+                    ))}
+                    . Review the new wording below.
+                  </>
+                ) : (
+                  'This answer did not call for a change to the proposals.'
+                )}
+              </p>
+            ) : (
+              <p className="text-rose-200">{q.redraft.error || 'The proposals were not updated.'}</p>
+            )}
+            {q.can.redraft && q.redraft.state !== 'pending' ? (
+              <button className={`${btnQuiet} mt-1`} disabled={!!busy} onClick={() => act(`rd:${q.n}`, `questions/${q.n}/redraft`, {}, 'Updating the proposals from this answer…')}>
+                {q.redraft.state === 'failed' ? 'Try again' : 'Update the proposals from this answer again'}
+              </button>
+            ) : null}
           </div>
         ) : null}
         <Notes notes={q.comments} />
@@ -301,6 +344,22 @@ export default function ProposerPadClient({ slug }: { slug: string }) {
             </>
           ) : null}
         </p>
+        {c.lastChange && c.lastChange.role !== 'proposer' && c.status !== 'filed' ? (
+          <div className="mt-3 rounded-lg border border-sky-900 bg-sky-950/40 p-2 text-sm text-sky-100">
+            <p>
+              {c.lastChange.role === 'answer'
+                ? `Updated from ${isProposer ? 'your' : `${pad.proposerName}'s`} answer to question ${c.lastChange.fromQuestion} (version ${c.version}).`
+                : `Revised by ${c.lastChange.by || pad.preparedBy} (version ${c.version}).`}
+              {c.lastChange.why ? ` ${c.lastChange.why}` : ''}
+              {isProposer && c.status === 'open' ? ' Approve it, edit it, or restore the previous wording.' : ''}
+            </p>
+            {isProposer && c.previous && c.can.edit ? (
+              <button className={`${btnQuiet} mt-1`} disabled={!!busy} onClick={() => act(`rs:${c.n}`, `cards/${c.n}/edit`, { proposedText: c.previous!.proposedText, rationale: c.previous!.rationale }, `Restored version ${c.previous!.version}'s wording.`)}>
+                Restore the previous wording
+              </button>
+            ) : null}
+          </div>
+        ) : null}
         {c.status === 'declined' && c.declineReason ? <p className="mt-2 text-sm text-slate-400">Your reason: {c.declineReason}</p> : null}
 
         {editing[c.n] && c.can.edit ? (
@@ -310,13 +369,22 @@ export default function ProposerPadClient({ slug }: { slug: string }) {
             <label className="block text-xs text-slate-400">Rationale</label>
             <textarea className={field} rows={4} value={drafts[rKey] ?? c.rationale} onChange={(e) => setDraft(rKey, e.target.value)} />
             <div className="flex gap-2">
-              <button className={btnMain} disabled={!!busy} onClick={async () => { if (await act(eKey, `cards/${c.n}/edit`, { proposedText: drafts[eKey] ?? c.proposedText, rationale: drafts[rKey] ?? c.rationale }, 'Your version is saved. Approve it when you are happy with it.')) setEditing((x) => ({ ...x, [c.n]: false })); }}>
-                Save my version
+              <button className={btnMain} disabled={!!busy} onClick={async () => { if (await act(eKey, `cards/${c.n}/edit`, { proposedText: drafts[eKey] ?? c.proposedText, rationale: drafts[rKey] ?? c.rationale }, isProposer ? 'Your version is saved. Approve it when you are happy with it.' : `Saved. ${pad.proposerName} will see the new version.`)) setEditing((x) => ({ ...x, [c.n]: false })); }}>
+                {isProposer ? 'Save my version' : 'Save new version'}
               </button>
               <button className={btnQuiet} onClick={() => setEditing((x) => ({ ...x, [c.n]: false }))}>
                 Cancel
               </button>
             </div>
+          </div>
+        ) : null}
+
+        {c.can.edit && !c.can.decide && !editing[c.n] ? (
+          <div className="mt-4">
+            <button className={btnQuiet} onClick={() => setEditing((x) => ({ ...x, [c.n]: true }))}>
+              Revise this proposal
+            </button>
+            <p className="mt-1 text-xs text-slate-400">Saves a new version. {pad.proposerName} still approves or declines it.</p>
           </div>
         ) : null}
 
