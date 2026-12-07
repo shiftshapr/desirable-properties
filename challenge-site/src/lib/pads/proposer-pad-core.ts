@@ -50,7 +50,7 @@ export type PadCard = {
  */
 export type PadSuggestion = {
   id: string;
-  status: 'queued' | 'running' | 'ready' | 'no_change' | 'failed' | 'applied';
+  status: 'queued' | 'running' | 'ready' | 'no_change' | 'failed' | 'applied' | 'held';
   trigger: 'answer' | 'comment' | 'redraft' | 'preparer';
   questionN: number | null;
   proposedText: string | null;
@@ -61,7 +61,13 @@ export type PadSuggestion = {
   automatic: boolean;
   stale: boolean;
   createdAt: string | null;
+  /** Words the redraft brought in from none of the proposer's text, answers, comments, the card or the chapter.
+   * Such a redraft is held: only the preparer sees it, and releases or dismisses it (owner, 7 Dec 2026). */
+  heldTerms?: string[] | null;
 };
+
+/** Where a question comes from: the proposer's own words, or the cards whose narrowing it asks them to accept. */
+export type QuestionSource = { quote: string } | { cards: number[] };
 
 export type PadQuestion = {
   n: number;
@@ -69,6 +75,9 @@ export type PadQuestion = {
   text: string;
   affects: number[];
   answer: string | null;
+  /** 'yes' / 'no' when answered with the buttons; null for a written answer. */
+  choice?: 'yes' | 'no' | null;
+  source?: QuestionSource | null;
   answeredAt: string | null;
   status: 'open' | 'answered' | 'settled';
   settledBy: string | null;
@@ -91,7 +100,9 @@ export type ProposerPad = {
   cards: PadCard[];
   counts: { open: number; approved: number; declined: number; filed: number };
   copy: { approve: string; file: string };
-  can: { file: boolean };
+  /** A new pad is a draft only the preparer sees until they approve it (owner, 7 Dec 2026). */
+  draft?: boolean;
+  can: { file: boolean; approve?: boolean };
 };
 
 const SLUG_RE = /^[a-z0-9][a-z0-9-]{2,79}$/;
@@ -110,7 +121,7 @@ export function proposerPadApiPath(slug: string, parts: string[], method: 'GET' 
   const base = `/api/proposer-pads/${slug}/`;
   const p = (parts || []).map((s) => String(s || ''));
   if (method === 'GET') return p.length === 0 ? base : null;
-  if (p.length === 1 && p[0] === 'file') return `${base}file/`;
+  if (p.length === 1 && (p[0] === 'file' || p[0] === 'approve')) return `${base}${p[0]}/`;
   if (p.length === 3 && p[0] === 'questions' && /^\d{1,2}$/.test(p[1]) && ['answer', 'comments', 'settle'].includes(p[2])) {
     return `${base}questions/${Number(p[1])}/${p[2]}/`;
   }
@@ -125,7 +136,7 @@ export function proposerPadApiPath(slug: string, parts: string[], method: 'GET' 
   }
   if (
     p.length === 5 && p[0] === 'cards' && /^\d{1,2}$/.test(p[1]) && p[2] === 'suggestions' && NOTE_ID_RE.test(p[3]) &&
-    ['use', 'dismiss', 'restore'].includes(p[4])
+    ['use', 'dismiss', 'restore', 'release'].includes(p[4])
   ) {
     return `${base}cards/${Number(p[1])}/suggestions/${p[3].toLowerCase()}/${p[4]}/`;
   }
@@ -229,4 +240,21 @@ export function suggestionSource(s: Pick<PadSuggestion, 'trigger' | 'questionN' 
   if (s.trigger === 'answer' && s.questionN) return `Suggested from your answer to question ${s.questionN}`;
   if (s.trigger === 'comment' && s.questionN) return `Suggested from the discussion of question ${s.questionN}`;
   return 'Suggested from your answers and the discussion';
+}
+
+/** The line under a question that says where it comes from. */
+export function questionSourceLine(source: QuestionSource | null | undefined, isProposer: boolean): string | null {
+  if (!source) return null;
+  if ('quote' in source && source.quote) return `${isProposer ? 'From your text' : 'From the proposer\'s text'}: \u201c${source.quote}\u201d`;
+  if ('cards' in source && source.cards?.length) {
+    return `About how proposal${source.cards.length > 1 ? 's' : ''} ${source.cards.join(', ')} narrow${source.cards.length > 1 ? '' : 's'} ${isProposer ? 'your' : 'the'} proposal`;
+  }
+  return null;
+}
+
+/** The body Gov Hub's answer endpoint takes for a button answer (yes / no) or a written one. */
+export function answerBody(choice: 'yes' | 'no' | null, words: string): { choice?: 'yes' | 'no'; answer?: string } {
+  const w = String(words || '').trim();
+  if (choice) return w ? { choice, answer: w } : { choice };
+  return { answer: w };
 }

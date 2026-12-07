@@ -12,6 +12,8 @@ import {
   redraftPending,
   reviewSummary,
   suggestionSource,
+  questionSourceLine,
+  answerBody,
 } from '../src/lib/pads/proposer-pad-core.ts';
 
 const NOTE = '0f0e0d0c-0b0a-4909-8807-060504030201';
@@ -87,4 +89,19 @@ test('suggestions: pending while being written, and where each came from', () =>
   assert.equal(suggestionSource({ trigger: 'answer', questionN: 2, byRole: 'assistant', byName: null }), 'Suggested from your answer to question 2');
   assert.equal(suggestionSource({ trigger: 'preparer', questionN: null, byRole: 'preparer', byName: 'Daveed' }), 'Suggested by Daveed');
   assert.equal(suggestionSource({ trigger: 'redraft', questionN: null, byRole: 'assistant', byName: null }), 'Suggested from your answers and the discussion');
+});
+
+test('yes / no answers, approving a draft pad, releasing a held redraft, and the question source line', () => {
+  assert.equal(proposerPadApiPath('witmore-dp22', ['approve'], 'POST'), '/api/proposer-pads/witmore-dp22/approve/');
+  assert.equal(
+    proposerPadApiPath('witmore-dp22', ['cards', '3', 'suggestions', NOTE, 'release'], 'POST'),
+    `/api/proposer-pads/witmore-dp22/cards/3/suggestions/${NOTE}/release/`,
+  );
+  assert.equal(proposerPadApiPath('witmore-dp22', ['approve'], 'GET'), null);
+  assert.deepEqual(answerBody('yes', ''), { choice: 'yes' });
+  assert.deepEqual(answerBody('no', '  I meant only online records. '), { choice: 'no', answer: 'I meant only online records.' });
+  assert.deepEqual(answerBody(null, 'Words.'), { answer: 'Words.' });
+  assert.equal(questionSourceLine({ quote: 'who mints the identifier' }, true), 'From your text: \u201cwho mints the identifier\u201d');
+  assert.equal(questionSourceLine({ cards: [1, 2] }, false), 'About how proposals 1, 2 narrow the proposal');
+  assert.equal(questionSourceLine(null, true), null);
 });
