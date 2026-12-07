@@ -121,6 +121,7 @@ export default function ProposerPadClient({ slug }: { slug: string }) {
   const [flash, setFlash] = useState<{ ok: boolean; text: string } | null>(null);
   const [drafts, setDrafts] = useState<Record<string, string>>({});
   const [editing, setEditing] = useState<Record<number, boolean>>({});
+  const [editingAnswer, setEditingAnswer] = useState<Record<number, boolean>>({});
   const [showSource, setShowSource] = useState(false);
   const base = `/api/pads/propose/${encodeURIComponent(slug)}`;
   const polls = useRef(0);
@@ -250,21 +251,37 @@ export default function ProposerPadClient({ slug }: { slug: string }) {
             <p className="mt-1 whitespace-pre-wrap text-slate-200">{q.answer}</p>
           </div>
         ) : null}
-        {q.can.answer ? (
+        {/* One box for the proposer (owner, 7 Dec 2026): before answering it saves the answer; after, it adds to the
+            discussion, with "Edit my answer" to change the answer itself. Others comment as before. */}
+        {q.can.answer && (!q.answer || editingAnswer[q.n]) ? (
           <div className="mt-2 space-y-2">
-            <textarea className={field} rows={3} placeholder={q.answer ? 'Change your answer' : 'Your answer'} value={drafts[aKey] ?? ''} onChange={(e) => setDraft(aKey, e.target.value)} />
-            <button className={btnMain} disabled={!!busy || !(drafts[aKey] || '').trim()} onClick={async () => { if (await act(aKey, `questions/${q.n}/answer`, { answer: drafts[aKey] }, q.affects.length ? `Answer saved. Updating proposal${q.affects.length > 1 ? 's' : ''} ${q.affects.join(', ')} from your answer; the new wording appears on the card in about a minute.` : 'Answer saved. Updating the proposals from your answer; the new wording appears on the cards in about a minute.')) setDraft(aKey, ''); }}>
-              Save answer
-            </button>
+            <textarea className={field} rows={3} placeholder="Your answer" value={drafts[aKey] ?? (editingAnswer[q.n] ? q.answer ?? '' : '')} onChange={(e) => setDraft(aKey, e.target.value)} />
+            <div className="flex flex-wrap gap-2">
+              <button className={btnMain} disabled={!!busy || !(drafts[aKey] ?? (editingAnswer[q.n] ? q.answer ?? '' : '')).trim()} onClick={async () => { if (await act(aKey, `questions/${q.n}/answer`, { answer: drafts[aKey] ?? q.answer }, q.affects.length ? `Answer saved. Updating proposal${q.affects.length > 1 ? 's' : ''} ${q.affects.join(', ')} from your answer; the new wording appears on the card in about a minute.` : 'Answer saved. Updating the proposals from your answer; the new wording appears on the cards in about a minute.')) { setDraft(aKey, ''); setEditingAnswer((x) => ({ ...x, [q.n]: false })); } }}>
+                Save answer
+              </button>
+              {editingAnswer[q.n] ? (
+                <button className={btnQuiet} onClick={() => { setEditingAnswer((x) => ({ ...x, [q.n]: false })); setDraft(aKey, ''); }}>
+                  Cancel
+                </button>
+              ) : null}
+            </div>
           </div>
         ) : null}
         <Notes notes={q.comments} />
-        {q.can.comment ? (
-          <div className="mt-2 flex gap-2">
-            <input className={field} placeholder="Add a comment" value={drafts[cKey] ?? ''} onChange={(e) => setDraft(cKey, e.target.value)} />
-            <button className={btnQuiet} disabled={!!busy || !(drafts[cKey] || '').trim()} onClick={async () => { if (await act(cKey, `questions/${q.n}/comments`, { body: drafts[cKey] }, 'Comment added.')) setDraft(cKey, ''); }}>
-              Comment
-            </button>
+        {q.can.comment && !(q.can.answer && (!q.answer || editingAnswer[q.n])) ? (
+          <div className="mt-2 space-y-1">
+            <div className="flex gap-2">
+              <input className={field} placeholder={isProposer ? 'Add to the discussion' : 'Add a comment'} value={drafts[cKey] ?? ''} onChange={(e) => setDraft(cKey, e.target.value)} />
+              <button className={btnQuiet} disabled={!!busy || !(drafts[cKey] || '').trim()} onClick={async () => { if (await act(cKey, `questions/${q.n}/comments`, { body: drafts[cKey] }, isProposer ? 'Added. The proposals are updated from it too.' : 'Comment added.')) setDraft(cKey, ''); }}>
+                Post
+              </button>
+            </div>
+            {q.can.answer && q.answer ? (
+              <button className="text-xs text-sky-300 underline" onClick={() => setEditingAnswer((x) => ({ ...x, [q.n]: true }))}>
+                Edit my answer
+              </button>
+            ) : null}
           </div>
         ) : null}
         {q.can.settle ? (
