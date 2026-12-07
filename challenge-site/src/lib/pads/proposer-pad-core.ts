@@ -166,3 +166,28 @@ export function chapterHref(dp: string, bookBase = 'https://book.desirableproper
   const n = Number(String(dp || '').replace(/\D/g, ''));
   return n >= 1 && n <= 24 ? `${bookBase}/viewer/dp${n}` : bookBase;
 }
+
+/** Encode one text-fragment term: everything but unreserved characters, plus the fragment's own - , & delimiters. */
+function fragmentTerm(text: string): string {
+  return encodeURIComponent(text).replace(/-/g, '%2D').replace(/,/g, '%2C').replace(/&/g, '%26');
+}
+
+/**
+ * Link straight to a card's passage in the chapter, highlighted, with a URL text fragment (#:~:text=start,end).
+ * Markdown marks are dropped because the fragment matches the rendered text. Long passages use the first and
+ * last few words, so small formatting differences in the middle don't break the match. Browsers without text
+ * fragments just open the chapter.
+ */
+export function passageHref(dp: string, passage: string, bookBase?: string): string {
+  const chapter = chapterHref(dp, bookBase);
+  const plain = String(passage || '')
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/[*_`#>]/g, ' ')
+    .replace(/^\s*[-+]\s+/gm, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!plain || chapter.endsWith('.org')) return chapter;
+  const words = plain.split(' ');
+  if (words.length <= 10) return `${chapter}#:~:text=${fragmentTerm(plain)}`;
+  return `${chapter}#:~:text=${fragmentTerm(words.slice(0, 5).join(' '))},${fragmentTerm(words.slice(-5).join(' '))}`;
+}
