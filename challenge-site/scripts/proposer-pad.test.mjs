@@ -25,6 +25,7 @@ test('the proxy forwards only the pad actions', () => {
   assert.equal(proposerPadApiPath('witmore-dp22', ['cards', '2', 'redraft'], 'POST'), '/api/proposer-pads/witmore-dp22/cards/2/redraft/');
   assert.equal(proposerPadApiPath('witmore-dp22', ['cards', '2', 'suggestions'], 'POST'), '/api/proposer-pads/witmore-dp22/cards/2/suggestions/');
   assert.equal(proposerPadApiPath('witmore-dp22', ['cards', '2', 'suggestions', NOTE, 'use'], 'POST'), `/api/proposer-pads/witmore-dp22/cards/2/suggestions/${NOTE}/use/`);
+  assert.equal(proposerPadApiPath('witmore-dp22', ['cards', '2', 'suggestions', NOTE, 'restore'], 'POST'), `/api/proposer-pads/witmore-dp22/cards/2/suggestions/${NOTE}/restore/`);
   assert.equal(proposerPadApiPath('witmore-dp22', ['cards', '2', 'suggestions', NOTE, 'delete'], 'POST'), null);
   assert.equal(proposerPadApiPath('witmore-dp22', ['cards', '2', 'suggestions', NOTE, 'use'], 'GET'), null);
   for (const [slug, parts, m] of [
