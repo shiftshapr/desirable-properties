@@ -11,6 +11,7 @@ import SessionCollapsible from '@/components/sessions/SessionCollapsible';
 import SessionInvite from '@/components/sessions/SessionInvite';
 import SessionPageShell from '@/components/sessions/SessionPageShell';
 import BallotResultsSummary from '@/components/sessions/BallotResultsSummary';
+import { ballotResultsFor } from '@/lib/sessions/previous-ballot-results';
 import BookClubStartsBlock from '@/components/sessions/BookClubStartsBlock';
 import { BOOK_CLUB } from '@/data/book-club';
 import { meetingLongDate, sessionWeekLabel, type MeetingRef } from '@/lib/sessions/session-labels';
@@ -116,7 +117,8 @@ function CommunitySessionPage({ event, ended, live }: { event: SessionEvent; end
   const link = 'text-cyan-300 underline hover:text-cyan-200';
   // Once a held session's page carries ballot results, the session-page button sits in that results section
   // instead of at the top, and the one-line intro is dropped (owner, 24 Nov 2026).
-  const resultsCarryCta = Boolean(ended && event.ballotResults && primary);
+  const ballotResults = ballotResultsFor(event);
+  const resultsCarryCta = Boolean(ended && ballotResults && primary);
   // The session the book club starts in carries the book club block: first until the meeting is over, lower
   // down afterwards (owner, 27 Nov 2026).
   const bookClubStarts = BOOK_CLUB.meetings[0]?.id === event.date;
@@ -157,7 +159,7 @@ function CommunitySessionPage({ event, ended, live }: { event: SessionEvent; end
         <p className="mt-3">{event.thisWeek ?? event.details ?? event.objective}</p>
       </section>
 
-      {event.ballotResults ? <BallotResultsSummary {...event.ballotResults} cta={resultsCarryCta && primary ? primary : undefined} /> : null}
+      {ballotResults ? <BallotResultsSummary {...ballotResults} cta={resultsCarryCta && primary ? primary : undefined} /> : null}
 
       {event.kind === 'gathering' ? (
         <section id="proposals" className="mt-8 scroll-mt-24">
@@ -194,9 +196,8 @@ function CommunitySessionPage({ event, ended, live }: { event: SessionEvent; end
           <ul className="mt-3 list-disc space-y-2 pl-6">
             <li>
               <Link href="/improve/open-items" className="text-cyan-300 underline hover:text-cyan-200">Open proposals for Version 1.1</Link>: every
-              open proposal on the book, each with its own{' '}
-              <Link href="/pads" className="text-cyan-300 underline hover:text-cyan-200">pad</Link> explaining the change in plain terms. The
-              DP&apos;s co-editors decide; some need only one more co-editor approval, and anyone signed in can say whether they support one.
+              proposal still open on the book, by Desirable Property. Each DP&apos;s co-editors decide its proposals; some need only
+              one more co-editor approval.
             </li>
             <li>
               <Link href="/improve" className="text-cyan-300 underline hover:text-cyan-200">Ideas for Version 1.1</Link>: the MTPs held back
