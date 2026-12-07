@@ -49,7 +49,7 @@ export async function POST(request: Request, ctx: RouteContext) {
     viewerUserId: session.userId,
   });
   const item = items.find((i) => i.key === itemKey);
-  if (!item?.govhubProposalId || item.status !== 'pending' || item.patchMode === 'bundle' || item.patchMode === 'dedup') {
+  if (!item?.govhubProposalId || item.status !== 'pending' || item.patchMode === 'bundle' || item.patchMode === 'dedup' || item.patchMode === 'glossary') {
     return NextResponse.json({ error: 'Only a pending patch or insert can be split or revised.' }, { status: 409 });
   }
 

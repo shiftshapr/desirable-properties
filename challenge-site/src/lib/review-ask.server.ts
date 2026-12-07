@@ -52,7 +52,9 @@ function proposalBlock(item: ReviewQueueItem): string {
       ? `an insert ${item.insertPosition === 'below' ? 'below' : 'above'} this anchored passage`
       : item.patchMode === 'replace'
         ? 'a patch replacing this passage'
-        : 'a bundle of edits';
+        : item.patchMode === 'glossary'
+          ? 'a change to one term of the chapter glossary'
+          : 'a bundle of edits';
   const lines = [
     '<proposal>',
     `Kind: ${where}. Author: ${item.authorName}. Status: ${item.status}.`,
