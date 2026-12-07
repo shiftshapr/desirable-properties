@@ -1,5 +1,5 @@
 import type { PhaseEntry } from '@/lib/sessions/session-phases';
-import { REVIEW_WINDOW_HOURS, SCREENING_HOURS, VOTING_PERIOD_HOURS } from '@/lib/sessions/session-rules';
+import { setting } from '@/lib/process-settings';
 
 /**
  * The clock after the host opens a session's review, all counted from the opening time (owner, 1 Dec 2026: when a
@@ -27,7 +27,17 @@ export function pacificWithUtc(iso: string): string {
 
 export type ReviewTimes = { opens: string; reviewCloses: string; screeningCloses: string; votingCloses: string };
 
+/** The review, screening and voting hours in force when the review opened (process-settings.json). */
+export function reviewHours(draftVisibleAt: string) {
+  return {
+    REVIEW_WINDOW_HOURS: setting('reviewWindowHours', draftVisibleAt),
+    SCREENING_HOURS: setting('screeningHours', draftVisibleAt),
+    VOTING_PERIOD_HOURS: setting('votingPeriodHours', draftVisibleAt),
+  };
+}
+
 export function reviewTimes(draftVisibleAt: string): ReviewTimes {
+  const { REVIEW_WINDOW_HOURS, SCREENING_HOURS, VOTING_PERIOD_HOURS } = reviewHours(draftVisibleAt);
   const reviewCloses = addHours(draftVisibleAt, REVIEW_WINDOW_HOURS);
   const screeningCloses = addHours(reviewCloses, SCREENING_HOURS);
   return { opens: draftVisibleAt, reviewCloses, screeningCloses, votingCloses: addHours(screeningCloses, VOTING_PERIOD_HOURS) };
@@ -35,6 +45,7 @@ export function reviewTimes(draftVisibleAt: string): ReviewTimes {
 
 export function reviewSchedule(draftVisibleAt: string, openedBy = 'Daveed Benjamin'): PhaseEntry[] {
   const t = reviewTimes(draftVisibleAt);
+  const { REVIEW_WINDOW_HOURS, SCREENING_HOURS, VOTING_PERIOD_HOURS } = reviewHours(draftVisibleAt);
   return [
     {
       phase: 'Community verification open',
