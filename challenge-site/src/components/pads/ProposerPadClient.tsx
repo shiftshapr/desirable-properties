@@ -7,7 +7,7 @@ import { refreshSessionIdToken } from '@/lib/web3auth-login';
 import {
   cardDiff,
   changeKind,
-  chapterHref,
+  passageHref,
   groupCards,
   reviewSummary,
   STATUS_LABEL,
@@ -289,8 +289,8 @@ export default function ProposerPadClient({ slug }: { slug: string }) {
         <p className="mt-3 text-xs uppercase tracking-wide text-slate-500">Rationale</p>
         <p className="mt-1 whitespace-pre-wrap text-sm text-slate-300">{c.rationale}</p>
         <p className="mt-2 text-sm">
-          <a className="text-sky-300 underline" href={chapterHref(c.dp)} target="_blank" rel="noopener noreferrer">
-            See the chapter
+          <a className="text-sky-300 underline" href={passageHref(c.dp, c.originalText)} target="_blank" rel="noopener noreferrer">
+            See the passage in the chapter
           </a>
           {c.filed ? (
             <>

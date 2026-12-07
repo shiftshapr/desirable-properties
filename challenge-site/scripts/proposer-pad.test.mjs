@@ -58,3 +58,16 @@ test('review list and groups', () => {
   assert.equal(s.waitingCardQuestions, 1);
   assert.deepEqual(groupCards(cards).map((g) => [g.label, g.cards.map((c) => c.n)]), [['A', [1, 2]], [null, [3]], ['B', [4]]]);
 });
+
+test('passage links open the chapter at the passage', async () => {
+  const { passageHref } = await import('../src/lib/pads/proposer-pad-core.ts');
+  assert.equal(passageHref('dp22', 'enforcement is claimed but not present'),
+    'https://book.desirableproperties.org/viewer/dp22#:~:text=enforcement%20is%20claimed%20but%20not%20present');
+  const long = 'A memory object carries a persistent identifier, a content reference, and the surrounding context (DP1, DP5, DP15).';
+  assert.equal(passageHref('dp22', long),
+    'https://book.desirableproperties.org/viewer/dp22#:~:text=A%20memory%20object%20carries%20a,surrounding%20context%20(DP1%2C%20DP5%2C%20DP15).');
+  assert.equal(passageHref('dp13', '**Bold** and `code` with [a link](https://x.y)'),
+    'https://book.desirableproperties.org/viewer/dp13#:~:text=Bold%20and%20code%20with%20a%20link');
+  assert.equal(passageHref('dp99', 'x'), 'https://book.desirableproperties.org');
+  assert.equal(passageHref('dp4', ''), 'https://book.desirableproperties.org/viewer/dp4');
+});
