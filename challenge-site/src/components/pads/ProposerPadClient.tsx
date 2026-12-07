@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useAuth } from '@/lib/auth-context';
 import { refreshSessionIdToken } from '@/lib/web3auth-login';
 import {
@@ -9,7 +9,9 @@ import {
   changeKind,
   passageHref,
   groupCards,
+  redraftPending,
   reviewSummary,
+  suggestionSource,
   STATUS_LABEL,
   type PadCard,
   type PadNote,
@@ -121,6 +123,27 @@ export default function ProposerPadClient({ slug }: { slug: string }) {
   const [editing, setEditing] = useState<Record<number, boolean>>({});
   const [showSource, setShowSource] = useState(false);
   const base = `/api/pads/propose/${encodeURIComponent(slug)}`;
+  const polls = useRef(0);
+
+  // While a card is being redrafted from an answer (about a minute), refresh quietly until the suggestion is in.
+  const pending = state.kind === 'ready' && redraftPending(state.pad);
+  useEffect(() => {
+    if (!pending) {
+      polls.current = 0;
+      return;
+    }
+    if (polls.current >= 40) return;
+    const t = setTimeout(() => {
+      polls.current += 1;
+      fetchWithFreshToken(`${base}/`, { cache: 'no-store' })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (data?.pad) setState({ kind: 'ready', pad: data.pad as ProposerPad });
+        })
+        .catch(() => undefined);
+    }, 5000);
+    return () => clearTimeout(t);
+  }, [pending, base, state]);
 
   useEffect(() => {
     if (!checked || !user) return;
@@ -230,7 +253,7 @@ export default function ProposerPadClient({ slug }: { slug: string }) {
         {q.can.answer ? (
           <div className="mt-2 space-y-2">
             <textarea className={field} rows={3} placeholder={q.answer ? 'Change your answer' : 'Your answer'} value={drafts[aKey] ?? ''} onChange={(e) => setDraft(aKey, e.target.value)} />
-            <button className={btnMain} disabled={!!busy || !(drafts[aKey] || '').trim()} onClick={async () => { if (await act(aKey, `questions/${q.n}/answer`, { answer: drafts[aKey] }, 'Answer saved.')) setDraft(aKey, ''); }}>
+            <button className={btnMain} disabled={!!busy || !(drafts[aKey] || '').trim()} onClick={async () => { if (await act(aKey, `questions/${q.n}/answer`, { answer: drafts[aKey] }, q.affects.length ? `Answer saved. Redrafting proposal${q.affects.length > 1 ? 's' : ''} ${q.affects.join(', ')} from your answer; the new wording appears on the card in about a minute.` : 'Answer saved. Redrafting the proposals from your answer; new wording appears on the cards in about a minute.')) setDraft(aKey, ''); }}>
               Save answer
             </button>
           </div>
@@ -250,6 +273,113 @@ export default function ProposerPadClient({ slug }: { slug: string }) {
           </button>
         ) : null}
       </li>
+    );
+  };
+
+  const suggestionView = (c: PadCard) => {
+    const s = c.suggestion;
+    const uKey = `u:${c.n}`;
+    const pKey = `p:${c.n}`;
+    const redraftBtn = c.can.redraft ? (
+      <button className={btnQuiet} disabled={!!busy} onClick={() => act(`rd:${c.n}`, `cards/${c.n}/redraft`, {}, 'Redrafting from your answers and the discussion. The new wording appears here in about a minute.')}>
+        Redraft from the answers
+      </button>
+    ) : null;
+    const suggestForm = c.can.suggest ? (
+      <details className="mt-2">
+        <summary className="cursor-pointer text-sm text-sky-300">Suggest a wording yourself</summary>
+        <div className="mt-2 space-y-2">
+          <textarea className={field} rows={5} value={drafts[pKey] ?? c.proposedText} onChange={(e) => setDraft(pKey, e.target.value)} />
+          <input className={field} placeholder="A note to the proposer (optional)" value={drafts[`${pKey}:n`] ?? ''} onChange={(e) => setDraft(`${pKey}:n`, e.target.value)} />
+          <button className={btnQuiet} disabled={!!busy || !(drafts[pKey] ?? '').trim()} onClick={async () => { if (await act(pKey, `cards/${c.n}/suggestions`, { proposedText: drafts[pKey], explanation: drafts[`${pKey}:n`] || undefined }, `Suggestion sent to ${pad.proposerName}.`)) { setDraft(pKey, ''); setDraft(`${pKey}:n`, ''); } }}>
+            Send suggestion
+          </button>
+        </div>
+      </details>
+    ) : null;
+    if (!s) {
+      return redraftBtn || suggestForm ? <div className="mt-3 flex flex-wrap items-start gap-2">{redraftBtn}{suggestForm}</div> : null;
+    }
+    const frame = 'mt-4 rounded-lg border p-3';
+    if (s.status === 'queued' || s.status === 'running') {
+      return (
+        <div className={`${frame} border-sky-800 bg-sky-950/30 text-sm text-sky-100`} role="status">
+          {suggestionSource(s)}: redrafting this proposal now. The new wording appears here in about a minute.
+        </div>
+      );
+    }
+    if (s.status === 'failed') {
+      return (
+        <div className={`${frame} border-slate-700 text-sm text-slate-300`}>
+          The automatic redraft did not work this time. It will try again{isProposer ? `, and ${pad.preparedBy} has been told` : ''}.
+          <div className="mt-2 flex flex-wrap gap-2">{redraftBtn}{suggestForm}</div>
+        </div>
+      );
+    }
+    const dismiss = (label: string) => (
+      <button className={btnQuiet} disabled={!!busy} onClick={() => act(`dm:${c.n}`, `cards/${c.n}/suggestions/${s.id}/dismiss`, {}, 'Kept your current wording.')}>
+        {label}
+      </button>
+    );
+    if (s.status === 'no_change') {
+      return (
+        <div className={`${frame} border-slate-700 text-sm text-slate-300`}>
+          <p className="text-xs uppercase tracking-wide text-slate-500">{suggestionSource(s)}</p>
+          <p className="mt-1">{s.explanation || 'The answers do not change the wording of this proposal.'}</p>
+          {isProposer || c.can.reply ? <div className="mt-2 flex flex-wrap gap-2">{dismiss('OK')}{redraftBtn}</div> : null}
+          {suggestForm}
+        </div>
+      );
+    }
+    const sugDiff = cardDiff({ patchMode: 'replace', originalText: c.proposedText, proposedText: s.proposedText || '' });
+    const editingSug = editing[-c.n];
+    return (
+      <div className={`${frame} border-emerald-700 bg-emerald-950/20`}>
+        <p className="text-xs uppercase tracking-wide text-emerald-300">
+          {suggestionSource(s)} · a new wording{s.automatic ? ', drafted automatically' : ''}
+        </p>
+        {s.explanation ? <p className="mt-1 text-sm text-slate-200">{s.explanation}</p> : null}
+        {s.stale ? <p className="mt-1 text-xs text-amber-300">The card was edited after this was drafted; compare before using it.</p> : null}
+        <p className="mt-2 text-xs text-slate-400">Changes against the current wording:</p>
+        <p className="mt-1 whitespace-pre-wrap text-sm leading-relaxed">
+          {sugDiff.map((op, i) =>
+            op.type === 'equal' ? (
+              <span key={i} className="text-slate-200">{op.text}</span>
+            ) : op.type === 'del' ? (
+              <del key={i} className="bg-rose-950/60 text-rose-300">{op.text}</del>
+            ) : (
+              <ins key={i} className="bg-emerald-950/60 text-emerald-200 no-underline">{op.text}</ins>
+            ),
+          )}
+        </p>
+        {s.rationale && s.rationale !== c.rationale ? (
+          <>
+            <p className="mt-2 text-xs text-slate-400">New rationale</p>
+            <p className="mt-1 whitespace-pre-wrap text-sm text-slate-300">{s.rationale}</p>
+          </>
+        ) : null}
+        {c.can.useSuggestion && editingSug ? (
+          <div className="mt-2 space-y-2">
+            <textarea className={field} rows={6} value={drafts[uKey] ?? s.proposedText ?? ''} onChange={(e) => setDraft(uKey, e.target.value)} />
+            <div className="flex gap-2">
+              <button className={btnMain} disabled={!!busy} onClick={async () => { if (await act(uKey, `cards/${c.n}/suggestions/${s.id}/use`, { proposedText: drafts[uKey] ?? s.proposedText }, 'Your edited version is saved. Approve it when you are happy with it.')) { setDraft(uKey, ''); setEditing((x) => ({ ...x, [-c.n]: false })); } }}>
+                Use my edited version
+              </button>
+              <button className={btnQuiet} onClick={() => setEditing((x) => ({ ...x, [-c.n]: false }))}>Cancel</button>
+            </div>
+          </div>
+        ) : c.can.useSuggestion ? (
+          <div className="mt-3 flex flex-wrap gap-2">
+            <button className={btnMain} disabled={!!busy} onClick={() => act(`us:${c.n}`, `cards/${c.n}/suggestions/${s.id}/use`, {}, 'The new wording is now your proposal. Approve it when you are happy with it.')}>
+              Use this wording
+            </button>
+            <button className={btnQuiet} onClick={() => setEditing((x) => ({ ...x, [-c.n]: true }))}>Edit it first</button>
+            {dismiss('Keep my current wording')}
+          </div>
+        ) : (
+          <p className="mt-2 text-xs text-slate-400">Waiting for {pad.proposerName} to use it or keep the current wording.</p>
+        )}
+      </div>
     );
   };
 
@@ -301,6 +431,7 @@ export default function ProposerPadClient({ slug }: { slug: string }) {
             </>
           ) : null}
         </p>
+        {suggestionView(c)}
         {c.status === 'declined' && c.declineReason ? <p className="mt-2 text-sm text-slate-400">Your reason: {c.declineReason}</p> : null}
 
         {editing[c.n] && c.can.edit ? (
@@ -453,7 +584,7 @@ export default function ProposerPadClient({ slug }: { slug: string }) {
       {pad.questions.length ? (
         <Step n={2} title="Open questions">
           <p className="text-sm text-slate-400">
-            Questions the evaluation could not settle. {isProposer ? 'Your answers help the co-editors decide. ' : ''} The chapter&apos;s co-editors and the
+            Questions the evaluation could not settle. {isProposer ? 'Each answer redrafts the proposals it affects: the new wording is offered on the card, and you choose whether to use it. ' : ''} The chapter&apos;s co-editors and the
             steering committee can read these and comment.
           </p>
           <ul className="space-y-3">{pad.questions.map(questionRow)}</ul>
