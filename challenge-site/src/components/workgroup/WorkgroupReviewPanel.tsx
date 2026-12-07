@@ -40,6 +40,7 @@ function signInAgain() {
 
 export default function WorkgroupReviewPanel({
   workgroupId,
+  workgroupSlug,
   dpId,
   canEdit,
   isMember,
@@ -281,10 +282,14 @@ export default function WorkgroupReviewPanel({
   }
 
   const allItems = data?.items || [];
+  // Glossary terms are many small proposals; they are decided on the Glossary tab, not here.
+  const glossaryOpen = allItems.filter(
+    (i) => i.patchMode === 'glossary' && ['pending', 'canopi_only'].includes(String(i.status).toLowerCase()),
+  ).length;
   const items =
     only === 'mtp'
       ? allItems.filter((i) => isMtpItem(i))
-      : allItems;
+      : allItems.filter((i) => i.patchMode !== 'glossary');
   const counts = reviewCounts(items, data?.isCoEditor ? data.viewerGovhubUserId || '' : null);
   const working = data?.workingRevision;
   /** After the freeze, a steering member's Approve and Decline record steering votes (two of three agree). */
@@ -461,6 +466,16 @@ export default function WorkgroupReviewPanel({
         canAct={Boolean(signedIn && isMember)}
         onFiled={() => void reload()}
       />
+      ) : null}
+
+      {only !== 'mtp' && glossaryOpen ? (
+        <p className="rounded-xl border border-cyan-900/60 bg-cyan-950/20 px-4 py-3 text-sm text-cyan-100">
+          {glossaryOpen} glossary {glossaryOpen === 1 ? 'proposal is' : 'proposals are'} open on the{' '}
+          <a href={`/workgroups/${encodeURIComponent(workgroupSlug)}?tab=glossary`} className="underline">
+            Glossary tab
+          </a>
+          , where they can be approved all at once.
+        </p>
       ) : null}
 
       {!loading && !error && items.length === 0 ? (
@@ -1074,6 +1089,7 @@ function AnchorFlag({
 function kindLabel(item: ReviewQueueItem): string {
   if (item.patchMode === 'bundle') return 'style pass';
   if (item.patchMode === 'dedup') return 'dedup';
+  if (item.patchMode === 'glossary') return 'glossary term';
   if (item.patchMode === 'insert' || item.insertText) return `insert ${item.insertPosition === 'below' ? 'below' : 'above'}`;
   return 'patch';
 }

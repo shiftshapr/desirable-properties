@@ -1,3 +1,4 @@
+import { alphaKey, glossaryTermOf } from '@/lib/dp-glossary';
 import { attachAnchorEvals } from '@/lib/anchor-eval.server';
 import { classifyDiscussPost } from '@/lib/discuss-patch';
 import { skippedCanopiPostIds } from '@/lib/canopi-filing-skips.server';
@@ -27,6 +28,7 @@ function patchModeOf(raw: string | null | undefined): ReviewQueueItem['patchMode
   const mode = String(raw || 'replace').toLowerCase();
   if (mode === 'editorial_bundle') return 'bundle';
   if (mode === 'dedup_bundle') return 'dedup';
+  if (mode === 'glossary_term') return 'glossary';
   return mode === 'insert' || mode === 'insert_after' ? 'insert' : 'replace';
 }
 
@@ -41,7 +43,9 @@ function normalizeAnchor(text: string): string {
   return String(text || '').replace(/\s+/g, ' ').trim().toLowerCase().slice(0, 240);
 }
 
-function conflictKey(item: Pick<ReviewQueueItem, 'anchorHash' | 'originalText' | 'key'>): string {
+function conflictKey(item: Pick<ReviewQueueItem, 'anchorHash' | 'originalText' | 'proposedText' | 'key' | 'patchMode'>): string {
+  // Glossary adds all anchor on the section heading: they conflict only when they name the same term.
+  if (item.patchMode === 'glossary') return `glossary:${alphaKey(glossaryTermOf(item) || item.key)}`;
   if (item.anchorHash) return item.anchorHash;
   const orig = normalizeAnchor(item.originalText);
   if (orig) return `text:${orig}`;
@@ -212,7 +216,7 @@ export async function buildWorkgroupReviewQueue(opts: {
   }
 
   for (const item of items) {
-    if (item.originalText && item.patchMode !== 'bundle' && item.patchMode !== 'dedup') {
+    if (item.originalText && item.patchMode !== 'bundle' && item.patchMode !== 'dedup' && item.patchMode !== 'glossary') {
       item.section = sectionLabelFor(passages, item.originalText);
     }
   }
@@ -249,7 +253,7 @@ export async function buildWorkgroupReviewQueue(opts: {
 /** Style-check input for a queue item, or null when it is not a checkable patch/insert. */
 export function styleCheckInputForItem(item: ReviewQueueItem, dpId: string | null): StyleCheckInput | null {
   const open = ['pending', 'canopi_only'].includes(String(item.status).toLowerCase());
-  if (!open || item.patchMode === 'bundle' || item.patchMode === 'dedup' || !item.proposedText.trim()) return null;
+  if (!open || item.patchMode === 'bundle' || item.patchMode === 'dedup' || item.patchMode === 'glossary' || !item.proposedText.trim()) return null;
   return {
     source: 'review',
     dpId,

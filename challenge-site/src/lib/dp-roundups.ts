@@ -152,10 +152,27 @@ const sessions: readonly SessionInput[] = [
   },
   {
     reviewDocUrl: 'https://docs.google.com/document/d/1mmESPEyXDAE7dey-P9uSbiBx-f1GMAnS_0hmuENzcoU/edit',
+    proposals: [
+      {
+        title: 'What are we? A learning community, a steward community, a guild',
+        by: 'Daveed Benjamin',
+        body: 'One multi-select question: tick every description that fits, each decided on its own. A learning community learns together in the open and revises its work as it learns. A steward community takes responsibility for something shared that it does not own (the Desirable Properties, the book, our record), with duties as well as rights. A guild is a community of practice with stages, shared standards and member roles, and the risk of gatekeeping if the door does not stay open. In an ever-evolving world, a steward community must also be a learning community.',
+      },
+      {
+        title: 'Members and members in principle',
+        by: 'Daveed Benjamin',
+        body: 'Two kinds of membership: anyone who shares our aims and takes part is a member in principle; a member has gone through a process. Starting points for the discussion: how someone becomes a member (sustained participation such as 4 of the last 8 sessions or ballots, a vote streak of 4 in a row, sponsorship with council screening, or asking with a week for the council to object), and which roles are for members only (standing for the council, being a co-editor, sponsoring new members). Who can vote is not part of this; it comes the week after.',
+      },
+      {
+        title: 'Our name for now',
+        by: 'Daveed Benjamin',
+        body: 'Choose an organizing name from Meta-Layer Guild (already used in Gov Hub and the draft Metaweb Charter), Meta-Layer Stewards, or Desirable Properties Community. Whichever wins is shown with the line "Open to everyone as a member in principle; members join through a process", and is reviewed by ballot when Version 1.1 is published, or by 31 March 2027 at the latest.',
+      },
+    ],
     ...listeningExperiment(3, '2026-12-07', 'https://luma.com/ihn1dfw9',
     'Growing the book',
     'Growing the book: chapter titles, a case studies appendix, a book club and bookathons.',
-    'This week: growing the book. How a chapter can change its title, and how the book grows. We\'ll cover a case studies appendix, a book club, and university "bookathons". We open with the record and outcomes from 30 November. The book club reads the draft Rights chapter and closes by announcing next week\'s reading, the Metaweb Charter.'),
+    'This week: growing the book. How a chapter can change its title, and how the book grows. We\'ll cover a case studies appendix, a book club, and university "bookathons". We open with the record and outcomes from 30 November. The book club reads the draft Rights chapter and closes by announcing next week\'s reading, the Metaweb Charter. We also take three proposals on who we are: what kind of community we are, members and members in principle, and our name.'),
   },
   {
     reviewDocUrl: 'https://docs.google.com/document/d/1Zv8WjINlQ1UxgU1HZIOBMeS0OiJ80bRKQxVcpaO0ajo/edit',

@@ -20,6 +20,7 @@ import WorkgroupCoEditorsPanel from '@/components/workgroup/WorkgroupCoEditorsPa
 import WorkgroupNextSteps, { type NextStepsReadiness } from '@/components/workgroup/WorkgroupNextSteps';
 import WorkgroupReviewPanel from '@/components/workgroup/WorkgroupReviewPanel';
 import WorkgroupMtpPanel from '@/components/workgroup/WorkgroupMtpPanel';
+import WorkgroupGlossaryPanel from '@/components/workgroup/WorkgroupGlossaryPanel';
 import type { ActivityFeedItem } from '@/lib/activity-feed';
 import { useAuth } from '@/lib/auth-context';
 import { dpWorkgroupCardImageSrc, dpDiscoveryImageAlt, dpImageAlt } from '@/lib/dp-images';
@@ -426,6 +427,15 @@ export default function WorkgroupCollabClient({
               workgroupSlug={workgroup.slug}
               dpId={dpId}
               canEdit={Boolean(workgroup.can_edit || initialCanEdit)}
+              isMember={isMember}
+              signedIn={signedIn}
+            />
+          ) : null}
+
+          {tab === 'glossary' ? (
+            <WorkgroupGlossaryPanel
+              workgroupId={workgroup.id}
+              dpId={dpId}
               isMember={isMember}
               signedIn={signedIn}
             />
