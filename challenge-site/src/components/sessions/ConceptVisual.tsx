@@ -1,4 +1,4 @@
-import { Bricolage_Grotesque } from 'next/font/google';
+import localFont from 'next/font/local';
 import type { ReactNode } from 'react';
 import type { MetaGovTurn } from '@/lib/meta-governance-2026-11-16-event';
 import type { ConceptFigure, SessionRecordVisual } from '@/lib/sessions/session-record';
@@ -6,7 +6,8 @@ import { Inline } from './DraftText';
 import s from './ConceptVisual.module.css';
 
 /** The display face of the RegenWorld Catalysis 1 (food-1) page, for the figures' labels and headings. */
-const display = Bricolage_Grotesque({ subsets: ['latin'], weight: ['500', '700', '800'], display: 'swap' });
+// Self-hosted: builds must not fetch Google Fonts (see src/app/layout.tsx).
+const display = localFont({ src: '../../fonts/bricolage-grotesque-latin-wght-normal.woff2', weight: '200 800', display: 'swap' });
 
 const SVG_TEXT = { fontFamily: 'inherit', fontWeight: 800 } as const;
 

@@ -3,6 +3,7 @@
   "project": "desirable-properties",
   "site": "desirableproperties.org",
   "entries": [
+    {"id": "self-hosted-fonts-2026-12-07", "date": "2026-12-07", "status": "open", "title": "Site fonts are served from the site itself", "summary": "The site's fonts now ship with the site instead of being fetched from Google Fonts at build time, so a slow reply from Google can no longer stop a deploy."},
     {"id": "proposer-pad-substack-claim-2026-12-07", "date": "2026-12-07", "status": "open", "title": "Substack authors can claim their proposal pad", "summary": "A proposal pad drafted from a Substack thread opens read-only to anyone signed in. The author gets a one-time code, posts it from their Substack account, and once Daveed sees it there the pad becomes theirs to answer, edit, approve and file."},
     {"id": "proposer-pad-proposal-word-2026-12-07", "date": "2026-12-07", "status": "open", "title": "Proposal pads say proposal, not card", "summary": "Messages on a proposal pad now call each draft change a proposal, the word the page uses everywhere else."},
     {"id": "proposer-pad-yes-no-2026-12-07", "date": "2026-12-07", "status": "open", "title": "Proposal pads: answer with Yes or No, and see where each question comes from", "summary": "Each open question on a proposal pad shows the proposer's own words it asks about, and can be answered Yes, No, or in words. The preparer approves a new pad before the proposer sees it, and reviews any redraft that brings in words the proposer never used."},
