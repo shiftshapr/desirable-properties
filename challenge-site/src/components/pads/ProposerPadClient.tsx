@@ -1,14 +1,17 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useAuth } from '@/lib/auth-context';
+import { refreshSessionIdToken } from '@/lib/web3auth-login';
 import {
   cardDiff,
   changeKind,
-  chapterHref,
+  passageHref,
   groupCards,
+  redraftPending,
   reviewSummary,
+  suggestionSource,
   STATUS_LABEL,
   type PadCard,
   type PadNote,
@@ -21,7 +24,7 @@ import {
  * read from and written to Gov Hub through /api/pads/propose/<slug>/…; Gov Hub decides who may do what, and the
  * buttons only show what it allows.
  */
-type LoadState = { kind: 'loading' } | { kind: 'signin' } | { kind: 'missing' } | { kind: 'error'; text: string } | { kind: 'ready'; pad: ProposerPad };
+type LoadState = { kind: 'loading' } | { kind: 'signin' } | { kind: 'expired' } | { kind: 'missing' } | { kind: 'error'; text: string } | { kind: 'ready'; pad: ProposerPad };
 
 const box = 'rounded-xl border border-slate-800 bg-slate-900/40 p-4';
 const btn = 'rounded-lg px-3 py-1.5 text-sm font-semibold disabled:opacity-50';
@@ -35,20 +38,47 @@ function when(iso: string | null): string {
   return Number.isNaN(d.getTime()) ? '' : d.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
 }
 
-function signInHref(): string {
-  const here = typeof window === 'undefined' ? '/pads' : window.location.pathname;
-  return `/login?next=${encodeURIComponent(here)}`;
+/** Built from the slug, not window.location: the button is rendered on the server too, where there is no location,
+ * and the server's fallback href survived hydration and sent people to /pads after signing in (6 Dec 2026). */
+function signInHref(slug: string): string {
+  return `/login?next=${encodeURIComponent(`/pads/propose/${slug}`)}`;
 }
 
-function SignIn() {
+function SignIn({ slug }: { slug: string }) {
   return (
     <main className="mx-auto max-w-2xl px-4 py-12 text-slate-200">
       <h1 className="text-2xl font-bold text-white">Your proposal pad</h1>
       <p className="mt-3">Sign in with the email address we wrote to, and the pad opens here.</p>
       <p className="mt-4">
-        <a className={btnMain} href={signInHref()}>
+        <a className={btnMain} href={signInHref(slug)}>
           Sign in
         </a>
+      </p>
+    </main>
+  );
+}
+
+/**
+ * The site session (cookie) outlives the Gov Hub sign-in token it carries (about an hour). Gov Hub then answers 401
+ * although the header still shows the person signed in, and /login sends them straight back here (6 Dec 2026).
+ * So on a 401 we refresh the token once and retry before asking them to sign in again.
+ */
+async function fetchWithFreshToken(url: string, init?: RequestInit): Promise<Response> {
+  const res = await fetch(url, init);
+  if (res.status !== 401) return res;
+  const refreshed = await refreshSessionIdToken().catch(() => false);
+  return refreshed ? fetch(url, init) : res;
+}
+
+function SignInAgain({ onSignIn, busy }: { onSignIn: () => void; busy: boolean }) {
+  return (
+    <main className="mx-auto max-w-2xl px-4 py-12 text-slate-200">
+      <h1 className="text-2xl font-bold text-white">Your proposal pad</h1>
+      <p className="mt-3">Your sign-in has expired. Sign in again with the email address we wrote to, and the pad opens here.</p>
+      <p className="mt-4">
+        <button type="button" className={btnMain} disabled={busy} onClick={onSignIn}>
+          {busy ? 'Signing in…' : 'Sign in again'}
+        </button>
       </p>
     </main>
   );
@@ -84,7 +114,8 @@ function Step({ n, title, children }: { n: number; title: string; children: Reac
 }
 
 export default function ProposerPadClient({ slug }: { slug: string }) {
-  const { user, checked } = useAuth();
+  const { user, checked, login, logout, loginBusy } = useAuth();
+  const [reload, setReload] = useState(0);
   const [state, setState] = useState<LoadState>({ kind: 'loading' });
   const [busy, setBusy] = useState<string | null>(null);
   const [flash, setFlash] = useState<{ ok: boolean; text: string } | null>(null);
@@ -92,15 +123,36 @@ export default function ProposerPadClient({ slug }: { slug: string }) {
   const [editing, setEditing] = useState<Record<number, boolean>>({});
   const [showSource, setShowSource] = useState(false);
   const base = `/api/pads/propose/${encodeURIComponent(slug)}`;
+  const polls = useRef(0);
+
+  // While a card is being redrafted from an answer (about a minute), refresh quietly until the suggestion is in.
+  const pending = state.kind === 'ready' && redraftPending(state.pad);
+  useEffect(() => {
+    if (!pending) {
+      polls.current = 0;
+      return;
+    }
+    if (polls.current >= 40) return;
+    const t = setTimeout(() => {
+      polls.current += 1;
+      fetchWithFreshToken(`${base}/`, { cache: 'no-store' })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (data?.pad) setState({ kind: 'ready', pad: data.pad as ProposerPad });
+        })
+        .catch(() => undefined);
+    }, 5000);
+    return () => clearTimeout(t);
+  }, [pending, base, state]);
 
   useEffect(() => {
     if (!checked || !user) return;
     let cancelled = false;
-    fetch(`${base}/`, { cache: 'no-store' })
+    fetchWithFreshToken(`${base}/`, { cache: 'no-store' })
       .then(async (res) => {
         const data = await res.json().catch(() => ({}));
         if (cancelled) return;
-        if (res.status === 401) setState({ kind: 'signin' });
+        if (res.status === 401) setState({ kind: 'expired' });
         else if (res.status === 404) setState({ kind: 'missing' });
         else if (!res.ok || !data.pad) setState({ kind: 'error', text: data.error || 'The pad could not be loaded.' });
         else setState({ kind: 'ready', pad: data.pad as ProposerPad });
@@ -111,7 +163,7 @@ export default function ProposerPadClient({ slug }: { slug: string }) {
     return () => {
       cancelled = true;
     };
-  }, [checked, user, base]);
+  }, [checked, user, base, reload]);
 
   const setDraft = (key: string, value: string) => setDrafts((d) => ({ ...d, [key]: value }));
 
@@ -119,12 +171,16 @@ export default function ProposerPadClient({ slug }: { slug: string }) {
     setBusy(key);
     setFlash(null);
     try {
-      const res = await fetch(`${base}/${path}`, {
+      const res = await fetchWithFreshToken(`${base}/${path}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body),
       });
       const data = await res.json().catch(() => ({}));
+      if (res.status === 401) {
+        setState({ kind: 'expired' });
+        return false;
+      }
       if (!res.ok) {
         setFlash({ ok: false, text: data.error || 'That did not work. Try again.' });
         return false;
@@ -140,9 +196,24 @@ export default function ProposerPadClient({ slug }: { slug: string }) {
     }
   }
 
-  if (checked && !user && state.kind !== 'signin') return <SignIn />;
+  if (checked && !user && state.kind !== 'signin') return <SignIn slug={slug} />;
   if (state.kind === 'loading') return <main className="mx-auto max-w-4xl px-4 py-12 text-slate-300">Loading your pad…</main>;
-  if (state.kind === 'signin') return <SignIn />;
+  if (state.kind === 'signin') return <SignIn slug={slug} />;
+  if (state.kind === 'expired') {
+    return (
+      <SignInAgain
+        busy={loginBusy}
+        onSignIn={() => {
+          void (async () => {
+            await logout().catch(() => undefined);
+            await login().catch(() => undefined);
+            setState({ kind: 'loading' });
+            setReload((n) => n + 1);
+          })();
+        }}
+      />
+    );
+  }
   if (state.kind === 'missing') {
     return (
       <main className="mx-auto max-w-2xl px-4 py-12 text-slate-200">
@@ -181,14 +252,16 @@ export default function ProposerPadClient({ slug }: { slug: string }) {
         ) : null}
         {q.can.answer ? (
           <div className="mt-2 space-y-2">
-            <textarea className={field} rows={3} placeholder={q.answer ? 'Change your answer' : 'Your answer'} value={drafts[aKey] ?? ''} onChange={(e) => setDraft(aKey, e.target.value)} />
-            <button className={btnMain} disabled={!!busy || !(drafts[aKey] || '').trim()} onClick={async () => { if (await act(aKey, `questions/${q.n}/answer`, { answer: drafts[aKey] }, 'Answer saved.')) setDraft(aKey, ''); }}>
-              Save answer
+            <textarea className={field} rows={3} placeholder={q.answer ? 'Add to or change your answer. Saving updates the proposals again.' : 'Your answer. Saving it updates the proposals this question bears on.'} value={drafts[aKey] ?? ''} onChange={(e) => setDraft(aKey, e.target.value)} />
+            <button className={btnMain} disabled={!!busy || !(drafts[aKey] || '').trim()} onClick={async () => { if (await act(aKey, `questions/${q.n}/answer`, { answer: drafts[aKey] }, q.affects.length ? `Answer saved. Updating proposal${q.affects.length > 1 ? 's' : ''} ${q.affects.join(', ')} from your answer; the new wording appears on the card in about a minute.` : 'Answer saved. Updating the proposals from your answer; the new wording appears on the cards in about a minute.')) setDraft(aKey, ''); }}>
+              {q.answer ? 'Save my revised answer' : 'Save answer'}
             </button>
           </div>
         ) : null}
         <Notes notes={q.comments} />
-        {q.can.comment ? (
+        {/* The proposer has one box, the answer (saving again revises it and updates the proposals again); a second
+            "comment" box beside it confused (Daveed, 7 Dec 2026). Everyone else comments. */}
+        {q.can.comment && !q.can.answer ? (
           <div className="mt-2 flex gap-2">
             <input className={field} placeholder="Add a comment" value={drafts[cKey] ?? ''} onChange={(e) => setDraft(cKey, e.target.value)} />
             <button className={btnQuiet} disabled={!!busy || !(drafts[cKey] || '').trim()} onClick={async () => { if (await act(cKey, `questions/${q.n}/comments`, { body: drafts[cKey] }, 'Comment added.')) setDraft(cKey, ''); }}>
@@ -202,6 +275,134 @@ export default function ProposerPadClient({ slug }: { slug: string }) {
           </button>
         ) : null}
       </li>
+    );
+  };
+
+  const suggestionView = (c: PadCard) => {
+    const s = c.suggestion;
+    const uKey = `u:${c.n}`;
+    const pKey = `p:${c.n}`;
+    const redraftBtn = c.can.redraft ? (
+      <button className={btnQuiet} disabled={!!busy} onClick={() => act(`rd:${c.n}`, `cards/${c.n}/redraft`, {}, 'Redrafting from your answers and the discussion. The new wording appears here in about a minute.')}>
+        Redraft from the answers
+      </button>
+    ) : null;
+    const suggestForm = c.can.suggest ? (
+      <details className="mt-2">
+        <summary className="cursor-pointer text-sm text-sky-300">Revise this proposal</summary>
+        <div className="mt-2 space-y-2">
+          <textarea className={field} rows={5} value={drafts[pKey] ?? c.proposedText} onChange={(e) => setDraft(pKey, e.target.value)} />
+          <input className={field} placeholder="A note to the proposer (optional)" value={drafts[`${pKey}:n`] ?? ''} onChange={(e) => setDraft(`${pKey}:n`, e.target.value)} />
+          <button className={btnQuiet} disabled={!!busy || !(drafts[pKey] ?? '').trim()} onClick={async () => { if (await act(pKey, `cards/${c.n}/suggestions`, { proposedText: drafts[pKey], explanation: drafts[`${pKey}:n`] || undefined }, `Revision saved; ${pad.proposerName} is emailed.`)) { setDraft(pKey, ''); setDraft(`${pKey}:n`, ''); } }}>
+            Save the revision
+          </button>
+        </div>
+      </details>
+    ) : null;
+    if (!s) {
+      return redraftBtn || suggestForm ? <div className="mt-3 flex flex-wrap items-start gap-2">{redraftBtn}{suggestForm}</div> : null;
+    }
+    const frame = 'mt-4 rounded-lg border p-3';
+    if (s.status === 'queued' || s.status === 'running') {
+      return (
+        <div className={`${frame} border-sky-800 bg-sky-950/30 text-sm text-sky-100`} role="status">
+          {suggestionSource(s).replace('Suggested', 'Updating')}: rewriting this proposal now. The new wording appears here in about a minute.
+        </div>
+      );
+    }
+    if (s.status === 'failed') {
+      return (
+        <div className={`${frame} border-slate-700 text-sm text-slate-300`}>
+          The automatic redraft did not work this time. It will try again{isProposer ? `, and ${pad.preparedBy} has been told` : ''}.
+          <div className="mt-2 flex flex-wrap gap-2">{redraftBtn}{suggestForm}</div>
+        </div>
+      );
+    }
+    const dismiss = (label: string) => (
+      <button className={btnQuiet} disabled={!!busy} onClick={() => act(`dm:${c.n}`, `cards/${c.n}/suggestions/${s.id}/dismiss`, {}, 'Kept your current wording.')}>
+        {label}
+      </button>
+    );
+    if (s.status === 'applied') {
+      return (
+        <div className={`${frame} border-emerald-700 bg-emerald-950/20 text-sm`}>
+          <p className="text-xs uppercase tracking-wide text-emerald-300">
+            {s.byRole === 'preparer' ? `Revised by ${s.byName || pad.preparedBy}` : `Updated from ${s.questionN ? (isProposer ? `your answer to question ${s.questionN}` : `the answer to question ${s.questionN}`) : 'the answers'}`} · now version {c.version}
+          </p>
+          {s.explanation ? <p className="mt-1 text-slate-200">{s.explanation}</p> : null}
+          {isProposer ? (
+            <>
+              <p className="mt-1 text-slate-400">The change above shows the new wording. Approve it, edit it, or go back to the wording before this update.</p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                <button className={btnQuiet} disabled={!!busy} onClick={() => act(`rs:${c.n}`, `cards/${c.n}/suggestions/${s.id}/restore`, {}, 'The previous wording is back.')}>
+                  Restore the previous wording
+                </button>
+                {dismiss('OK, hide this note')}
+              </div>
+            </>
+          ) : null}
+        </div>
+      );
+    }
+    if (s.status === 'no_change') {
+      return (
+        <div className={`${frame} border-slate-700 text-sm text-slate-300`}>
+          <p className="text-xs uppercase tracking-wide text-slate-500">{suggestionSource(s)}</p>
+          <p className="mt-1">{s.explanation || 'The answers do not change the wording of this proposal.'}</p>
+          {isProposer || c.can.reply ? <div className="mt-2 flex flex-wrap gap-2">{dismiss('OK')}{redraftBtn}</div> : null}
+          {suggestForm}
+        </div>
+      );
+    }
+    const sugDiff = cardDiff({ patchMode: 'replace', originalText: c.proposedText, proposedText: s.proposedText || '' });
+    const editingSug = editing[-c.n];
+    return (
+      <div className={`${frame} border-emerald-700 bg-emerald-950/20`}>
+        <p className="text-xs uppercase tracking-wide text-emerald-300">
+          {suggestionSource(s)} · a new wording{s.automatic ? ', drafted automatically' : ''}
+        </p>
+        {s.explanation ? <p className="mt-1 text-sm text-slate-200">{s.explanation}</p> : null}
+        {s.stale ? <p className="mt-1 text-xs text-amber-300">The card was edited after this was drafted; compare before using it.</p> : null}
+        <p className="mt-2 text-xs text-slate-400">Changes against the current wording:</p>
+        <p className="mt-1 whitespace-pre-wrap text-sm leading-relaxed">
+          {sugDiff.map((op, i) =>
+            op.type === 'equal' ? (
+              <span key={i} className="text-slate-200">{op.text}</span>
+            ) : op.type === 'del' ? (
+              <del key={i} className="bg-rose-950/60 text-rose-300">{op.text}</del>
+            ) : (
+              <ins key={i} className="bg-emerald-950/60 text-emerald-200 no-underline">{op.text}</ins>
+            ),
+          )}
+        </p>
+        {s.rationale && s.rationale !== c.rationale ? (
+          <>
+            <p className="mt-2 text-xs text-slate-400">New rationale</p>
+            <p className="mt-1 whitespace-pre-wrap text-sm text-slate-300">{s.rationale}</p>
+          </>
+        ) : null}
+        {c.can.useSuggestion && editingSug ? (
+          <div className="mt-2 space-y-2">
+            <textarea className={field} rows={6} value={drafts[uKey] ?? s.proposedText ?? ''} onChange={(e) => setDraft(uKey, e.target.value)} />
+            <div className="flex gap-2">
+              <button className={btnMain} disabled={!!busy} onClick={async () => { if (await act(uKey, `cards/${c.n}/suggestions/${s.id}/use`, { proposedText: drafts[uKey] ?? s.proposedText }, 'Your edited version is saved. Approve it when you are happy with it.')) { setDraft(uKey, ''); setEditing((x) => ({ ...x, [-c.n]: false })); } }}>
+                Use my edited version
+              </button>
+              <button className={btnQuiet} onClick={() => setEditing((x) => ({ ...x, [-c.n]: false }))}>Cancel</button>
+            </div>
+          </div>
+        ) : c.can.useSuggestion ? (
+          <div className="mt-3 flex flex-wrap gap-2">
+            <button className={btnMain} disabled={!!busy} onClick={() => act(`us:${c.n}`, `cards/${c.n}/suggestions/${s.id}/use`, {}, 'The new wording is now your proposal. Approve it when you are happy with it.')}>
+              Use this wording
+            </button>
+            <button className={btnQuiet} onClick={() => setEditing((x) => ({ ...x, [-c.n]: true }))}>Edit it first</button>
+            {dismiss('Keep my current wording')}
+          </div>
+        ) : (
+          <p className="mt-2 text-xs text-slate-400">Waiting for {pad.proposerName} to use it or keep the current wording.</p>
+        )}
+      </div>
     );
   };
 
@@ -241,8 +442,8 @@ export default function ProposerPadClient({ slug }: { slug: string }) {
         <p className="mt-3 text-xs uppercase tracking-wide text-slate-500">Rationale</p>
         <p className="mt-1 whitespace-pre-wrap text-sm text-slate-300">{c.rationale}</p>
         <p className="mt-2 text-sm">
-          <a className="text-sky-300 underline" href={chapterHref(c.dp)} target="_blank" rel="noopener noreferrer">
-            See the chapter
+          <a className="text-sky-300 underline" href={passageHref(c.dp, c.originalText)} target="_blank" rel="noopener noreferrer">
+            See the passage in the chapter
           </a>
           {c.filed ? (
             <>
@@ -253,6 +454,7 @@ export default function ProposerPadClient({ slug }: { slug: string }) {
             </>
           ) : null}
         </p>
+        {suggestionView(c)}
         {c.status === 'declined' && c.declineReason ? <p className="mt-2 text-sm text-slate-400">Your reason: {c.declineReason}</p> : null}
 
         {editing[c.n] && c.can.edit ? (
@@ -405,7 +607,7 @@ export default function ProposerPadClient({ slug }: { slug: string }) {
       {pad.questions.length ? (
         <Step n={2} title="Open questions">
           <p className="text-sm text-slate-400">
-            Questions the evaluation could not settle. {isProposer ? 'Your answers help the co-editors decide. ' : ''} The chapter&apos;s co-editors and the
+            Questions the evaluation could not settle. {isProposer ? 'Each answer updates the proposals it bears on: you see what changed on each card, and you can approve it, edit it, or restore the previous wording. ' : ''} The chapter&apos;s co-editors and the
             steering committee can read these and comment.
           </p>
           <ul className="space-y-3">{pad.questions.map(questionRow)}</ul>

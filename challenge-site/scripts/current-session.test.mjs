@@ -70,9 +70,9 @@ for (const [label, iso, href] of [
   ['30 Nov: last second of screening', '2026-12-04T04:39:59Z', NOV30],
   ['30 Nov: voting opens', '2026-12-04T04:40:00Z', NOV30],
   ['30 Nov: last second of voting', '2026-12-07T04:39:59Z', NOV30],
-  // 7 Dec does not carry the 30 Nov results yet, so 30 Nov stays current until the 7 Dec meeting starts.
-  ['30 Nov: voting closed, results not on 7 Dec yet', '2026-12-07T04:40:00Z', NOV30],
-  ['30 Nov: one second before the 7 Dec meeting', '2026-12-07T17:59:59Z', NOV30],
+  // 7 Dec carries the 30 Nov results (added 7 Dec), so 7 Dec takes over once the 30 Nov vote has closed.
+  ['30 Nov: voting closed, results on 7 Dec', '2026-12-07T04:40:00Z', '/roundups/2026-12-07'],
+  ['30 Nov: one second before the 7 Dec meeting', '2026-12-07T17:59:59Z', '/roundups/2026-12-07'],
   ['7 Dec meeting starts', '2026-12-07T18:00:00Z', '/roundups/2026-12-07'],
 ]) {
   test(`current session at phase boundary: ${label}`, () => {
@@ -81,8 +81,9 @@ for (const [label, iso, href] of [
 }
 
 test('after its vote closes, a session hands over only once the next session carries its results', () => {
-  const base = DP_ROUNDUP_EVENTS.filter((e) => e.kind === 'gathering');
-  const withResults = base.map((e) => (e.date === '2026-12-07'
+  const gatherings = DP_ROUNDUP_EVENTS.filter((e) => e.kind === 'gathering');
+  const base = gatherings.map((e) => (e.date === '2026-12-07' ? { ...e, ballotResults: undefined } : e));
+  const withResults = gatherings.map((e) => (e.date === '2026-12-07'
     ? { ...e, ballotResults: { slug: 'listening-2026-11-30', pageHref: NOV30, heading: 'Results of the 30 November ballot' } }
     : e));
   assert.equal(currentSession(new Date('2026-12-07T04:39:59Z'), { sessions: withResults }).href, NOV30); // still voting
