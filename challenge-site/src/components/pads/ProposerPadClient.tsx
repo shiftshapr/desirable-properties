@@ -293,7 +293,7 @@ export default function ProposerPadClient({ slug }: { slug: string }) {
                       const cards = q.affects.length ? `proposal${q.affects.length > 1 ? 's' : ''} ${q.affects.join(', ')}` : 'the proposals';
                       const ok = choice === 'no' && !words
                         ? `Answered No. ${pad.preparedBy} will look at ${cards}.`
-                        : `Answer saved. Updating ${cards} from your words; the new wording appears on the card in about a minute.`;
+                        : `Answer saved. Updating ${cards} from your words; the new wording appears on the proposal in about a minute.`;
                       if (await act(aKey, `questions/${q.n}/answer`, answerBody(choice, words), ok)) {
                         setDraft(aKey, '');
                         setAnswerMode((m) => ({ ...m, [q.n]: undefined }));
@@ -384,7 +384,7 @@ export default function ProposerPadClient({ slug }: { slug: string }) {
             Held for you: {suggestionSource(s).replace('Suggested', 'redrafted').toLowerCase()} · {pad.proposerName} has not seen it
           </p>
           <p className="mt-1 text-amber-100">
-            It uses words that are not in {pad.proposerName}&apos;s text, answers, the comments, the card or the chapter
+            It uses words that are not in {pad.proposerName}&apos;s text, answers, the comments, the proposal or the chapter
             {s.heldTerms?.length ? `: ${s.heldTerms.join(', ')}` : ''}. Release it only if those words belong.
           </p>
           <p className="mt-2 whitespace-pre-wrap leading-relaxed">
@@ -446,7 +446,7 @@ export default function ProposerPadClient({ slug }: { slug: string }) {
           {suggestionSource(s)} · a new wording{s.automatic ? ', drafted automatically' : ''}
         </p>
         {s.explanation ? <p className="mt-1 text-sm text-slate-200">{s.explanation}</p> : null}
-        {s.stale ? <p className="mt-1 text-xs text-amber-300">The card was edited after this was drafted; compare before using it.</p> : null}
+        {s.stale ? <p className="mt-1 text-xs text-amber-300">The proposal was edited after this was drafted; compare before using it.</p> : null}
         <p className="mt-2 text-xs text-slate-400">Changes against the current wording:</p>
         <p className="mt-1 whitespace-pre-wrap text-sm leading-relaxed">
           {sugDiff.map((op, i) =>
@@ -704,7 +704,7 @@ export default function ProposerPadClient({ slug }: { slug: string }) {
       {pad.questions.length ? (
         <Step n={2} title="Open questions">
           <p className="text-sm text-slate-400">
-            Each question asks about something {isProposer ? 'you' : 'the proposer'} wrote, or about how a proposal narrows it. {isProposer ? 'Yes keeps the proposals as they are. No, or an answer in words, updates the proposals it bears on: you see what changed on each card, and you can approve it, edit it, or restore the previous wording. ' : ''} The chapter&apos;s co-editors and the
+            Each question asks about something {isProposer ? 'you' : 'the proposer'} wrote, or about how a proposal narrows it. {isProposer ? 'Yes keeps the proposals as they are. No, or an answer in words, updates the proposals it bears on: you see what changed on each proposal, and you can approve it, edit it, or restore the previous wording. ' : ''} The chapter&apos;s co-editors and the
             steering committee can read these and comment.
           </p>
           <ul className="space-y-3">{pad.questions.map(questionRow)}</ul>
@@ -740,7 +740,7 @@ export default function ProposerPadClient({ slug }: { slug: string }) {
                 if (failed.length) {
                   setFlash({
                     ok: false,
-                    text: `Not filed: ${failed.map((r: { n: number; error?: string }) => `proposal ${r.n} (${r.error === 'passage_not_found' ? 'the passage changed in the chapter; ask a question on the card' : r.error === 'editorial_freeze' ? 'the editorial freeze has started' : 'try again'})`).join('; ')}.`,
+                    text: `Not filed: ${failed.map((r: { n: number; error?: string }) => `proposal ${r.n} (${r.error === 'passage_not_found' ? 'the passage changed in the chapter; ask a question on the proposal' : r.error === 'editorial_freeze' ? 'the editorial freeze has started' : 'try again'})`).join('; ')}.`,
                   });
                 }
               }
