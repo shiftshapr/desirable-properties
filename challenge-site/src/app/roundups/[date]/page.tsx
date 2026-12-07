@@ -196,9 +196,8 @@ function CommunitySessionPage({ event, ended, live }: { event: SessionEvent; end
           <ul className="mt-3 list-disc space-y-2 pl-6">
             <li>
               <Link href="/improve/open-items" className="text-cyan-300 underline hover:text-cyan-200">Open proposals for Version 1.1</Link>: every
-              open proposal on the book, each with its own{' '}
-              <Link href="/pads" className="text-cyan-300 underline hover:text-cyan-200">pad</Link> explaining the change in plain terms. The
-              DP&apos;s co-editors decide; some need only one more co-editor approval, and anyone signed in can say whether they support one.
+              proposal still open on the book, by Desirable Property. Each DP&apos;s co-editors decide its proposals; some need only
+              one more co-editor approval.
             </li>
             <li>
               <Link href="/improve" className="text-cyan-300 underline hover:text-cyan-200">Ideas for Version 1.1</Link>: the MTPs held back
