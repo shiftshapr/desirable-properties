@@ -1,0 +1,31 @@
+{
+  "about": "Planned subjects for upcoming DP sessions, one entry per meeting date (yyyy-mm-dd, Pacific). status: idea (floated, not chosen) | proposed (planned, not confirmed by Daveed) | confirmed (Daveed said so). source: how it was set (email, chat, admin, code). Box2's pre-close job emails Daveed when the next session has no confirmed subject; the deck and session page wait for a confirmed one. Edit by PR into staging.",
+  "sessions": [
+    {
+      "date": "2026-12-07",
+      "subject": "Superintelligently Wrong, part two: preparing the world for superintelligence",
+      "status": "confirmed",
+      "source": "chat (Daveed, 7 Dec 8:45 AM PT)",
+      "notes": "Replaced 'Growing the book' on the morning of the meeting. Opening statement for the unwritten companion article; the inquiry page had promised this session."
+    },
+    {
+      "date": "2026-12-14",
+      "subject": "Did the experiment work? Keep, change or stop the weekly cycle",
+      "status": "proposed",
+      "source": "code (PR #380, 24 Nov)",
+      "notes": "Last of the four-session pilot. Needs Daveed's confirmation."
+    }
+  ],
+  "ideas": [
+    {
+      "subject": "Collective human intelligence",
+      "raisedBy": "Daveed",
+      "raisedOn": "2026-12-07"
+    },
+    {
+      "subject": "The (context) bridge, leading to collective human intelligence",
+      "raisedBy": "Daveed",
+      "raisedOn": "2026-12-07"
+    }
+  ]
+}

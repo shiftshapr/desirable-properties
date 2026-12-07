@@ -12,6 +12,8 @@ import {
   redraftPending,
   reviewSummary,
   suggestionSource,
+  questionSourceLine,
+  answerBody,
   STATUS_LABEL,
   type PadCard,
   type PadNote,
@@ -122,6 +124,8 @@ export default function ProposerPadClient({ slug }: { slug: string }) {
   const [drafts, setDrafts] = useState<Record<string, string>>({});
   const [editing, setEditing] = useState<Record<number, boolean>>({});
   const [showSource, setShowSource] = useState(false);
+  // Per question: the answer box is open after "No" (asks what they meant) or "Write an answer instead".
+  const [answerMode, setAnswerMode] = useState<Record<number, 'no' | 'write' | undefined>>({});
   const base = `/api/pads/propose/${encodeURIComponent(slug)}`;
   const polls = useRef(0);
 
@@ -244,18 +248,66 @@ export default function ProposerPadClient({ slug }: { slug: string }) {
           </span>
         </p>
         <p className="mt-1 text-slate-100">{q.text}</p>
+        {questionSourceLine(q.source, isProposer) ? (
+          <p className="mt-1 text-xs italic text-slate-400">{questionSourceLine(q.source, isProposer)}</p>
+        ) : null}
         {q.answer ? (
           <div className="mt-2 rounded-lg bg-slate-950/60 p-2 text-sm">
             <p className="text-xs text-slate-400">{pad.proposerName}&apos;s answer · {when(q.answeredAt)}</p>
             <p className="mt-1 whitespace-pre-wrap text-slate-200">{q.answer}</p>
           </div>
         ) : null}
+        {/* Yes / No, with "write an answer instead" (Daveed, 7 Dec 2026). Questions are written so that Yes means the
+            card already reads the proposer right, so Yes changes nothing. No opens the box: the proposals are
+            redrafted only from the words they add, never from a guess. */}
         {q.can.answer ? (
           <div className="mt-2 space-y-2">
-            <textarea className={field} rows={3} placeholder={q.answer ? 'Add to or change your answer. Saving updates the proposals again.' : 'Your answer. Saving it updates the proposals this question bears on.'} value={drafts[aKey] ?? ''} onChange={(e) => setDraft(aKey, e.target.value)} />
-            <button className={btnMain} disabled={!!busy || !(drafts[aKey] || '').trim()} onClick={async () => { if (await act(aKey, `questions/${q.n}/answer`, { answer: drafts[aKey] }, q.affects.length ? `Answer saved. Updating proposal${q.affects.length > 1 ? 's' : ''} ${q.affects.join(', ')} from your answer; the new wording appears on the card in about a minute.` : 'Answer saved. Updating the proposals from your answer; the new wording appears on the cards in about a minute.')) setDraft(aKey, ''); }}>
-              {q.answer ? 'Save my revised answer' : 'Save answer'}
-            </button>
+            {!answerMode[q.n] ? (
+              <div className="flex flex-wrap items-center gap-2">
+                <button className={btnMain} disabled={!!busy} onClick={() => act(aKey, `questions/${q.n}/answer`, answerBody('yes', ''), 'Answered Yes. The proposals stay as they are.')}>
+                  Yes
+                </button>
+                <button className={btnQuiet} disabled={!!busy} onClick={() => setAnswerMode((m) => ({ ...m, [q.n]: 'no' }))}>
+                  No
+                </button>
+                <button className="text-sm text-sky-300 underline" onClick={() => setAnswerMode((m) => ({ ...m, [q.n]: 'write' }))}>
+                  {q.answer ? 'Change my answer in words' : 'Write an answer instead'}
+                </button>
+              </div>
+            ) : (
+              <>
+                <textarea
+                  className={field}
+                  rows={3}
+                  placeholder={answerMode[q.n] === 'no' ? 'What did you mean? The proposals are updated from what you write here.' : 'Your answer. Saving it updates the proposals this question bears on.'}
+                  value={drafts[aKey] ?? ''}
+                  onChange={(e) => setDraft(aKey, e.target.value)}
+                />
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    className={btnMain}
+                    disabled={!!busy || (answerMode[q.n] === 'write' && !(drafts[aKey] || '').trim())}
+                    onClick={async () => {
+                      const words = (drafts[aKey] || '').trim();
+                      const choice = answerMode[q.n] === 'no' ? 'no' : null;
+                      const cards = q.affects.length ? `proposal${q.affects.length > 1 ? 's' : ''} ${q.affects.join(', ')}` : 'the proposals';
+                      const ok = choice === 'no' && !words
+                        ? `Answered No. ${pad.preparedBy} will look at ${cards}.`
+                        : `Answer saved. Updating ${cards} from your words; the new wording appears on the proposal in about a minute.`;
+                      if (await act(aKey, `questions/${q.n}/answer`, answerBody(choice, words), ok)) {
+                        setDraft(aKey, '');
+                        setAnswerMode((m) => ({ ...m, [q.n]: undefined }));
+                      }
+                    }}
+                  >
+                    {answerMode[q.n] === 'no' ? ((drafts[aKey] || '').trim() ? 'Answer No, with this' : 'Answer No') : 'Save answer'}
+                  </button>
+                  <button className={btnQuiet} onClick={() => setAnswerMode((m) => ({ ...m, [q.n]: undefined }))}>
+                    Cancel
+                  </button>
+                </div>
+              </>
+            )}
           </div>
         ) : null}
         <Notes notes={q.comments} />
@@ -323,6 +375,38 @@ export default function ProposerPadClient({ slug }: { slug: string }) {
         {label}
       </button>
     );
+    if (s.status === 'held') {
+      // Only the preparer sees this (Gov Hub hides held redrafts from everyone else).
+      const heldDiff = cardDiff({ patchMode: 'replace', originalText: c.proposedText, proposedText: s.proposedText || '' });
+      return (
+        <div className={`${frame} border-amber-700 bg-amber-950/20 text-sm`}>
+          <p className="text-xs uppercase tracking-wide text-amber-300">
+            Held for you: {suggestionSource(s).replace('Suggested', 'redrafted').toLowerCase()} · {pad.proposerName} has not seen it
+          </p>
+          <p className="mt-1 text-amber-100">
+            It uses words that are not in {pad.proposerName}&apos;s text, answers, the comments, the proposal or the chapter
+            {s.heldTerms?.length ? `: ${s.heldTerms.join(', ')}` : ''}. Release it only if those words belong.
+          </p>
+          <p className="mt-2 whitespace-pre-wrap leading-relaxed">
+            {heldDiff.map((op, i) =>
+              op.type === 'equal' ? (
+                <span key={i} className="text-slate-200">{op.text}</span>
+              ) : op.type === 'del' ? (
+                <del key={i} className="bg-rose-950/60 text-rose-300">{op.text}</del>
+              ) : (
+                <ins key={i} className="bg-emerald-950/60 text-emerald-200 no-underline">{op.text}</ins>
+              ),
+            )}
+          </p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            <button className={btnQuiet} disabled={!!busy} onClick={() => act(`rl:${c.n}`, `cards/${c.n}/suggestions/${s.id}/release`, {}, `Released to ${pad.proposerName}.`)}>
+              Release it
+            </button>
+            {dismiss('Dismiss it')}
+          </div>
+        </div>
+      );
+    }
     if (s.status === 'applied') {
       return (
         <div className={`${frame} border-emerald-700 bg-emerald-950/20 text-sm`}>
@@ -362,7 +446,7 @@ export default function ProposerPadClient({ slug }: { slug: string }) {
           {suggestionSource(s)} · a new wording{s.automatic ? ', drafted automatically' : ''}
         </p>
         {s.explanation ? <p className="mt-1 text-sm text-slate-200">{s.explanation}</p> : null}
-        {s.stale ? <p className="mt-1 text-xs text-amber-300">The card was edited after this was drafted; compare before using it.</p> : null}
+        {s.stale ? <p className="mt-1 text-xs text-amber-300">The proposal was edited after this was drafted; compare before using it.</p> : null}
         <p className="mt-2 text-xs text-slate-400">Changes against the current wording:</p>
         <p className="mt-1 whitespace-pre-wrap text-sm leading-relaxed">
           {sugDiff.map((op, i) =>
@@ -556,6 +640,19 @@ export default function ProposerPadClient({ slug }: { slug: string }) {
           {pad.window.closesAt ? `, open until ${when(pad.window.closesAt)}` : ''}
           {pad.window.closed ? ' · closed' : ''}
         </p>
+        {pad.draft ? (
+          <div className="mt-3 rounded-lg border border-sky-700/60 bg-sky-950/30 p-3 text-sm text-sky-100">
+            <p>
+              This pad is a draft. Only you can see it. Read every question against {pad.proposerName}&apos;s own text, then
+              open the pad to them. Send the link only after that.
+            </p>
+            {pad.can.approve ? (
+              <button className={`${btnMain} mt-2`} disabled={!!busy} onClick={() => act('approve-pad', 'approve', {}, `The pad is open to ${pad.proposerName}.`)}>
+                Approve and open to {pad.proposerName}
+              </button>
+            ) : null}
+          </div>
+        ) : null}
         {pad.intro ? <p className="mt-3 whitespace-pre-wrap text-slate-300">{pad.intro}</p> : null}
         <p className="mt-3 rounded-lg border border-amber-700/60 bg-amber-950/30 p-3 text-sm text-amber-100">
           Approving a proposal files it under your name. It does not put it in the book: the chapter&apos;s co-editors decide that,
@@ -607,7 +704,7 @@ export default function ProposerPadClient({ slug }: { slug: string }) {
       {pad.questions.length ? (
         <Step n={2} title="Open questions">
           <p className="text-sm text-slate-400">
-            Questions the evaluation could not settle. {isProposer ? 'Each answer updates the proposals it bears on: you see what changed on each card, and you can approve it, edit it, or restore the previous wording. ' : ''} The chapter&apos;s co-editors and the
+            Each question asks about something {isProposer ? 'you' : 'the proposer'} wrote, or about how a proposal narrows it. {isProposer ? 'Yes keeps the proposals as they are. No, or an answer in words, updates the proposals it bears on: you see what changed on each proposal, and you can approve it, edit it, or restore the previous wording. ' : ''} The chapter&apos;s co-editors and the
             steering committee can read these and comment.
           </p>
           <ul className="space-y-3">{pad.questions.map(questionRow)}</ul>
@@ -643,7 +740,7 @@ export default function ProposerPadClient({ slug }: { slug: string }) {
                 if (failed.length) {
                   setFlash({
                     ok: false,
-                    text: `Not filed: ${failed.map((r: { n: number; error?: string }) => `proposal ${r.n} (${r.error === 'passage_not_found' ? 'the passage changed in the chapter; ask a question on the card' : r.error === 'editorial_freeze' ? 'the editorial freeze has started' : 'try again'})`).join('; ')}.`,
+                    text: `Not filed: ${failed.map((r: { n: number; error?: string }) => `proposal ${r.n} (${r.error === 'passage_not_found' ? 'the passage changed in the chapter; ask a question on the proposal' : r.error === 'editorial_freeze' ? 'the editorial freeze has started' : 'try again'})`).join('; ')}.`,
                   });
                 }
               }

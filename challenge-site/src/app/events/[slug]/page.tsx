@@ -27,6 +27,7 @@ import StillToDecide from '@/components/sessions/StillToDecide';
 import { Inline } from '@/components/sessions/DraftText';
 import V1Promo from '@/components/v1/V1Promo';
 import { SESSION_OCCURRENCES } from '@/data/sessions/occurrences';
+import { ballotResultsFor } from '@/lib/sessions/previous-ballot-results';
 import { SESSION_RECORDS, type SessionRecordEntry } from '@/data/sessions/records';
 import { resolvedSession } from '@/data/sessions/registry';
 import { primeSessionState } from '@/lib/sessions/session-state-store.server';
@@ -191,7 +192,7 @@ export default async function SessionPage({ params, searchParams }: Props) {
   /** This session's own review Google Doc, from its schedule entry (src/lib/dp-roundups.ts); never another session's. */
   const REVIEW_DOC = schedule?.reviewDocUrl;
   /** The previous session's results, read out in this meeting: from the schedule entry's ballotResults. */
-  const previous = schedule?.ballotResults ?? null;
+  const previous = schedule ? ballotResultsFor(schedule) : null;
   const previousDate = previous ? SESSION_OCCURRENCES.find((o) => o.slug === previous.slug)?.date : undefined;
   const PREVIOUS_WEEK = previousDate ? sessionWeekLabel(previousDate) : null;
 

@@ -801,6 +801,19 @@ CREATE TABLE IF NOT EXISTS dp_session_state_event (
 );
 
 CREATE INDEX IF NOT EXISTS dp_session_state_event_slug ON dp_session_state_event (session_slug, created_at);
+
+-- Planned subjects for upcoming community sessions (/admin -> Events -> Session plan). date NULL = an idea not yet
+-- given a date. status: idea | proposed | confirmed. Seeded from src/data/session-plan.json when empty.
+CREATE TABLE IF NOT EXISTS dp_session_plan (
+  id TEXT PRIMARY KEY,
+  date TEXT UNIQUE,
+  subject TEXT NOT NULL,
+  status TEXT NOT NULL,
+  source TEXT NOT NULL,
+  notes TEXT,
+  updated_by TEXT NOT NULL,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT clock_timestamp()
+);
 `;
 
 let pool: pg.Pool | null = null;
