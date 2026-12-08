@@ -28,11 +28,12 @@ test('checkPlanInput: dated subjects default to proposed, undated to idea; a con
 });
 
 test('nextSessionSubject asks only when the next session has no confirmed subject', () => {
-  const rows = sortPlan(seedRows(plan).map((r, i) => ({ ...r, id: String(i), updatedBy: 't', updatedAt: '' })));
+  // Independent of the seed's current statuses: 14 Dec is made "proposed" here.
+  const rows = sortPlan(seedRows(plan).map((r, i) => ({ ...r, id: String(i), updatedBy: 't', updatedAt: '', ...(r.date === '2026-12-14' ? { status: 'proposed' } : {}) })));
   const n = nextSessionSubject(rows, ['2026-12-07', '2026-12-14'], '2026-12-08');
   assert.equal(n.date, '2026-12-14');
   assert.equal(n.confirmed, false);
   const confirmed = rows.map((r) => (r.date === '2026-12-14' ? { ...r, status: 'confirmed' } : r));
   assert.equal(nextSessionSubject(confirmed, ['2026-12-14'], '2026-12-08').confirmed, true);
-  assert.equal(nextSessionSubject(rows, ['2026-12-21'], '2026-12-08').row, null);
+  assert.equal(nextSessionSubject(rows, ['2027-03-01'], '2026-12-08').row, null);
 });
