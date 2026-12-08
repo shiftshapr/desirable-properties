@@ -10,6 +10,8 @@ import dpMlDraftMap from '@/data/dp-ml-draft-map.json';
 import { FRONT_MATTER } from '@/lib/dp-steering';
 import { dpWorkgroupSlug } from '@/lib/dp-workgroup-slugs';
 import { GOVHUB_PUBLIC_BASE_URL } from '@/lib/govhub';
+import editorialSeed from '@/data/proposal-pad-editorial-notes.json';
+import { pickEditorialNotes, type EditorialNotes, type EditorialSeed } from '@/lib/pads/pad-editorial-core';
 import { sourceHash } from '@/lib/pads/pad-summary-core';
 import { summaryLookup } from '@/lib/pads/pad-summary-store.server';
 import {
@@ -200,6 +202,8 @@ export async function storedSummary(p: RawProposal, docLabel: string): Promise<P
 export type LoadedPad = {
   pad: ProposalPad;
   summary: PadSummary | null;
+  /** Editorial pass notes (conflicts, options, fit), while the proposal's text is what the pass read. */
+  editorial: EditorialNotes | null;
   workgroupId: string | null;
   workgroupSlug: string | null;
 };
@@ -228,6 +232,7 @@ export async function loadProposalPad(rawId: string): Promise<LoadedPad | null> 
   return {
     pad,
     summary,
+    editorial: pickEditorialNotes(editorialSeed as EditorialSeed, proposal.id, summaryHash(proposal, doc.label)),
     workgroupId: seats.workgroupId,
     workgroupSlug: dpWorkgroupSlug(doc.dpId),
   };

@@ -63,7 +63,9 @@ export default function ReviewReviseForm({ workgroupId, item, suggestion, deepi,
         setPassages(list);
         const wanted = (deepiMoves ? deepi?.passage : null) ?? suggestion?.suggestedPassage;
         if (wanted) {
-          const at = list.indexOf(wanted);
+          // Exact first; then ignoring outer whitespace (an editorial option's passage comes from a trimmed block).
+          const exact = list.indexOf(wanted);
+          const at = exact >= 0 ? exact : list.findIndex((p) => p.trim() === wanted.trim());
           if (at >= 0) setPicked(at);
           else setPassageError('The suggested passage has changed since it was read. Pick the place yourself.');
         }

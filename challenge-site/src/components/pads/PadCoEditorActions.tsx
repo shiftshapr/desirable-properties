@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useAuth } from '@/lib/auth-context';
 import AnchorSuggestion from '@/components/workgroup/AnchorSuggestion';
 import ReviewReviseForm from '@/components/workgroup/ReviewReviseForm';
+import { OPTION_TYPE_LABEL, optionDraft, type EditorialOption } from '@/lib/pads/pad-editorial-core';
 import type { ReviewQueueItem, ReviewQueueResponse } from '@/lib/workgroup-review-types';
 
 type Props = {
@@ -13,6 +14,8 @@ type Props = {
   proposalId: string;
   dpId: string | null;
   open: boolean;
+  /** Editorial pass options for this proposal; each one opens Revise already filled in. */
+  options?: EditorialOption[];
 };
 
 /**
@@ -20,7 +23,7 @@ type Props = {
  * viewer's standing and this item, POST /review/pick to approve or decline, ReviewReviseForm for /review/revise).
  * Gov Hub checks that the viewer is a co-editor of this DP; nothing here decides on its own.
  */
-export default function PadCoEditorActions({ workgroupId, workgroupSlug, proposalId, dpId, open }: Props) {
+export default function PadCoEditorActions({ workgroupId, workgroupSlug, proposalId, dpId, open, options = [] }: Props) {
   const { user, checked } = useAuth();
   const router = useRouter();
   const [queue, setQueue] = useState<ReviewQueueResponse | null>(null);
@@ -29,6 +32,7 @@ export default function PadCoEditorActions({ workgroupId, workgroupSlug, proposa
   const [result, setResult] = useState<{ ok: boolean; text: string } | null>(null);
   const [revising, setRevising] = useState(false);
   const [useSuggestion, setUseSuggestion] = useState(false);
+  const [optionId, setOptionId] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     if (!workgroupId) return;
@@ -61,6 +65,9 @@ export default function PadCoEditorActions({ workgroupId, workgroupSlug, proposa
   if (!open || !queue?.isCoEditor) return null;
   const item: ReviewQueueItem | undefined = queue.items.find((i) => i.govhubProposalId === proposalId);
   if (!item) return null;
+  // An option is actionable when it carries a revised text or a new place; the rest are advice on the pad.
+  const actionable = options.filter((o) => o.text || o.passage);
+  const chosen = actionable.find((o) => o.id === optionId) || null;
   const mineApproved = item.approvals.some((a) => a.userId && a.userId === queue.viewerGovhubUserId);
 
   async function hideSuggestion() {
@@ -129,11 +136,42 @@ export default function PadCoEditorActions({ workgroupId, workgroupSlug, proposa
           flag={item.anchorEval}
           canAct={!busy}
           onMove={() => {
+            setOptionId(null);
             setUseSuggestion(true);
             setRevising(true);
           }}
           onKeep={() => void hideSuggestion()}
         />
+      ) : null}
+      {actionable.length ? (
+        <div className="mt-3 rounded-lg border border-violet-800/50 bg-violet-950/15 px-3 py-2 text-sm">
+          <p className="font-medium text-violet-100">Options from the editorial pass</p>
+          <p className="mt-1 text-xs text-slate-400">
+            Each one opens the revise form already filled in. Nothing changes until you save it, and you can edit it first.
+          </p>
+          <ul className="mt-2 space-y-2">
+            {actionable.map((o) => (
+              <li key={o.id} className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <button
+                  type="button"
+                  disabled={Boolean(busy)}
+                  onClick={() => {
+                    setUseSuggestion(false);
+                    setOptionId(o.id);
+                    setRevising(true);
+                  }}
+                  className="rounded-lg border border-violet-700 px-3 py-1 text-sm text-violet-100 hover:border-violet-400 disabled:opacity-50"
+                >
+                  Revise with this…
+                </button>
+                <span className="text-slate-200">
+                  <span className="text-xs text-slate-400">{OPTION_TYPE_LABEL[o.type]} · </span>
+                  {o.title}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
       ) : null}
       <label className="mt-3 block text-sm text-slate-300">
         Decision note (optional to approve, required to decline; the author reads it)
@@ -157,6 +195,7 @@ export default function PadCoEditorActions({ workgroupId, workgroupSlug, proposa
           type="button"
           onClick={() => {
             setUseSuggestion(false);
+            setOptionId(null);
             setRevising((v) => !v);
           }}
           disabled={Boolean(busy)}
@@ -186,10 +225,11 @@ export default function PadCoEditorActions({ workgroupId, workgroupSlug, proposa
       {revising && workgroupId ? (
         <div className="mt-4" id={`revise-${item.key}`}>
           <ReviewReviseForm
-            key={useSuggestion ? 'suggested' : 'plain'}
+            key={useSuggestion ? 'suggested' : chosen ? `option-${chosen.id}` : 'plain'}
             workgroupId={workgroupId}
             item={item}
             suggestion={useSuggestion ? item.anchorEval : null}
+            deepi={chosen ? optionDraft(chosen, item) : null}
             onDone={(message) => {
               setRevising(false);
               setResult({ ok: true, text: message });
