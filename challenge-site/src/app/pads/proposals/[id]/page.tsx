@@ -233,7 +233,7 @@ export default async function ProposalPadPage({ params }: { params: Params }) {
         </Section>
 
         {editorial ? (
-          <Section id="editorial" title={editorial.kind === 'conflict' ? 'Conflicts and options' : 'Editorial notes'}>
+          <Section id="editorial" title={editorial.kind === 'conflict' ? 'Conflicts and options' : editorial.kind === 'resolves' ? 'What this fixes, and options' : 'Editorial notes'}>
             <PadEditorialNotes notes={editorial} open={open} />
           </Section>
         ) : null}

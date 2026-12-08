@@ -40,9 +40,14 @@ export type EditorialConflict = {
   note: string;
 };
 
+export type EditorialKind = 'conflict' | 'resolves' | 'clear';
+
 export type EditorialNotes = {
-  /** conflict: at least one conflict to resolve. clear: none found; the notes are for fit and strength. */
-  kind: 'conflict' | 'clear';
+  /**
+   * conflict: at least one conflict to resolve. resolves: the proposal is itself the fix for a contradiction already
+   * in the book. clear: none found; the notes are for fit and strength.
+   */
+  kind: EditorialKind;
   conflicts: EditorialConflict[];
   fit: string | null;
   placement: string | null;
@@ -53,7 +58,7 @@ export type EditorialNotes = {
 
 type SeedItem = {
   inputHash: string;
-  kind: 'conflict' | 'clear';
+  kind: string;
   conflicts?: EditorialConflict[];
   fit?: string | null;
   placement?: string | null;
@@ -74,7 +79,7 @@ export function pickEditorialNotes(seed: EditorialSeed, proposalId: string, hash
   const conflicts = (row.conflicts || []).filter((c) => c && c.with && c.note);
   if (!options.length && !conflicts.length && !row.fit && !row.placement) return null;
   return {
-    kind: row.kind === 'conflict' && conflicts.length ? 'conflict' : 'clear',
+    kind: (row.kind === 'conflict' || row.kind === 'resolves') && conflicts.length ? row.kind : 'clear',
     conflicts,
     fit: row.fit || null,
     placement: row.placement || null,
@@ -101,7 +106,8 @@ export function optionDraft(
 /** The notes as Markdown for the pad's chat context. */
 export function editorialContext(n: EditorialNotes): string {
   const lines = ['\n## Editorial pass notes (AI-generated; co-editors decide)'];
-  for (const c of n.conflicts) lines.push(`- Conflict with ${c.with}: ${c.note}`);
+  if (n.kind === 'resolves') lines.push('This proposal fixes a contradiction that is already in the book.');
+  for (const c of n.conflicts) lines.push(`- ${n.kind === 'resolves' ? 'Fixes a contradiction with' : 'Conflict with'} ${c.with}: ${c.note}`);
   if (n.fit) lines.push(`Fit: ${n.fit}`);
   if (n.placement) lines.push(`Placement: ${n.placement}`);
   for (const o of n.options) lines.push(`- Option (${OPTION_TYPE_LABEL[o.type]}): ${o.title}. ${o.why}`);

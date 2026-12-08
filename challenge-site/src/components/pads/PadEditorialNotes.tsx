@@ -6,17 +6,20 @@ import { OPTION_TYPE_LABEL, type EditorialNotes } from '@/lib/pads/pad-editorial
  */
 export default function PadEditorialNotes({ notes, open }: { notes: EditorialNotes; open: boolean }) {
   const conflict = notes.kind === 'conflict';
+  const resolves = notes.kind === 'resolves';
   return (
     <div className="space-y-4">
       <p className="text-sm text-slate-400">
         {conflict
           ? 'This proposal conflicts with other text in the book. Below is what conflicts, and ways to change the proposal so it no longer does.'
-          : 'No conflict with the current chapters was found. These notes cover how it fits, where it sits and how it could be stronger.'}
+          : resolves
+            ? 'This proposal fixes a contradiction that is already in the book. Below is what it fixes, and other ways to word the fix.'
+            : 'No conflict with the current chapters was found. These notes cover how it fits, where it sits and how it could be stronger.'}
       </p>
 
       {notes.conflicts.length ? (
         <div className="rounded-lg border border-amber-800/60 bg-amber-950/20 p-3 sm:p-4">
-          <h3 className="text-sm font-semibold text-amber-100">What it conflicts with</h3>
+          <h3 className="text-sm font-semibold text-amber-100">{resolves ? 'The contradiction it fixes' : 'What it conflicts with'}</h3>
           <ul className="mt-2 space-y-2 text-sm text-slate-200">
             {notes.conflicts.map((c, i) => (
               <li key={i}>
@@ -47,7 +50,7 @@ export default function PadEditorialNotes({ notes, open }: { notes: EditorialNot
       {notes.options.length ? (
         <div>
           <h3 className="text-base font-semibold text-white">
-            {conflict ? 'Options to reduce the conflict' : 'Options to strengthen it'}
+            {conflict ? 'Options to reduce the conflict' : resolves ? 'Other ways to word the fix' : 'Options to strengthen it'}
           </h3>
           <ul className="mt-2 space-y-3">
             {notes.options.map((o) => (

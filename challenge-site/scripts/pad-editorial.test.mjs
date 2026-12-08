@@ -55,3 +55,22 @@ test('the chat context lists conflicts and options', () => {
   assert.match(md, /Conflict with DP4 §13\.5/);
   assert.match(md, /Option \(Narrow it\): Say what sealing prevents/);
 });
+
+test('a proposal that fixes a contradiction keeps its own kind, and the chat context says so', () => {
+  const seed = { items: { p: { inputHash: 'h', kind: 'resolves', conflicts: [{ with: 'DP7 §10.3', note: 'Two sections give different limits.' }] } } };
+  const n = pickEditorialNotes(seed, 'p', 'h');
+  assert.equal(n.kind, 'resolves');
+  assert.match(editorialContext(n), /fixes a contradiction/);
+  assert.doesNotMatch(editorialContext(n), /Conflict with/);
+});
+
+test('the bundled notes are well formed: every option has an id, a title and a reason', async () => {
+  const { default: fs } = await import('node:fs');
+  const bundled = JSON.parse(fs.readFileSync(new URL('../src/data/proposal-pad-editorial-notes.json', import.meta.url), 'utf8'));
+  for (const [id, row] of Object.entries(bundled.items)) {
+    assert.match(row.inputHash, /^[0-9a-f]{16}$/, id);
+    assert.ok(['conflict', 'resolves', 'clear'].includes(row.kind), id);
+    if (row.kind !== 'clear') assert.ok(row.conflicts?.length, id);
+    for (const o of row.options || []) assert.ok(o.id && o.title && o.why, `${id} ${o.id}`);
+  }
+});
