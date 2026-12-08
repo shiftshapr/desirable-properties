@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/lib/auth-context';
+import AnchorSuggestion from '@/components/workgroup/AnchorSuggestion';
 import ReviewReviseForm from '@/components/workgroup/ReviewReviseForm';
 import type { ReviewQueueItem, ReviewQueueResponse } from '@/lib/workgroup-review-types';
 
@@ -27,6 +28,7 @@ export default function PadCoEditorActions({ workgroupId, workgroupSlug, proposa
   const [busy, setBusy] = useState<string | null>(null);
   const [result, setResult] = useState<{ ok: boolean; text: string } | null>(null);
   const [revising, setRevising] = useState(false);
+  const [useSuggestion, setUseSuggestion] = useState(false);
 
   const load = useCallback(async () => {
     if (!workgroupId) return;
@@ -60,6 +62,26 @@ export default function PadCoEditorActions({ workgroupId, workgroupSlug, proposa
   const item: ReviewQueueItem | undefined = queue.items.find((i) => i.govhubProposalId === proposalId);
   if (!item) return null;
   const mineApproved = item.approvals.some((a) => a.userId && a.userId === queue.viewerGovhubUserId);
+
+  async function hideSuggestion() {
+    if (!workgroupId || !item) return;
+    setBusy('hide');
+    try {
+      const res = await fetch(`/api/workgroups/${encodeURIComponent(workgroupId)}/review/anchor-dismiss`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ govhubProposalId: proposalId }),
+      });
+      const body = (await res.json().catch(() => ({}))) as { error?: string };
+      if (!res.ok) throw new Error(body.error || `Failed (${res.status})`);
+      await load();
+    } catch (err) {
+      setResult({ ok: false, text: err instanceof Error ? err.message : 'Failed' });
+    } finally {
+      setBusy(null);
+    }
+  }
 
   async function pick(action: 'promote' | 'drop') {
     if (!workgroupId || !item) return;
@@ -102,6 +124,17 @@ export default function PadCoEditorActions({ workgroupId, workgroupSlug, proposa
       </p>
       {mineApproved ? <p className="mt-2 text-sm text-emerald-200">You have approved this proposal.</p> : null}
       {!item.canPromote && item.promoteBlockReason ? <p className="mt-2 text-sm text-amber-200">{item.promoteBlockReason}</p> : null}
+      {item.anchorEval ? (
+        <AnchorSuggestion
+          flag={item.anchorEval}
+          canAct={!busy}
+          onMove={() => {
+            setUseSuggestion(true);
+            setRevising(true);
+          }}
+          onKeep={() => void hideSuggestion()}
+        />
+      ) : null}
       <label className="mt-3 block text-sm text-slate-300">
         Decision note (optional to approve, required to decline; the author reads it)
         <textarea
@@ -122,7 +155,10 @@ export default function PadCoEditorActions({ workgroupId, workgroupSlug, proposa
         </button>
         <button
           type="button"
-          onClick={() => setRevising((v) => !v)}
+          onClick={() => {
+            setUseSuggestion(false);
+            setRevising((v) => !v);
+          }}
           disabled={Boolean(busy)}
           className="rounded-lg border border-slate-600 px-4 py-1.5 text-sm text-slate-100 hover:border-cyan-500"
         >
@@ -150,8 +186,10 @@ export default function PadCoEditorActions({ workgroupId, workgroupSlug, proposa
       {revising && workgroupId ? (
         <div className="mt-4" id={`revise-${item.key}`}>
           <ReviewReviseForm
+            key={useSuggestion ? 'suggested' : 'plain'}
             workgroupId={workgroupId}
             item={item}
+            suggestion={useSuggestion ? item.anchorEval : null}
             onDone={(message) => {
               setRevising(false);
               setResult({ ok: true, text: message });
