@@ -181,9 +181,9 @@ const sessions: readonly SessionInput[] = [
   {
     reviewDocUrl: 'https://docs.google.com/document/d/1Zv8WjINlQ1UxgU1HZIOBMeS0OiJ80bRKQxVcpaO0ajo/edit',
     ...listeningExperiment(4, '2026-12-14', 'https://luma.com/pt5uhcqz',
-    'Did the experiment work?',
-    'Did the experiment work? Keep, change or stop the weekly cycle.',
-    'This week: did the experiment work? We look back at the four-session pilot: what worked, what didn\'t, and whether to keep the weekly cycle, change it or stop. We open with the record and outcomes from 7 December. The book club reads the Metaweb Charter; read it first if you can.'),
+    'Bridges',
+    'Bridges: the (context) bridge, and how it leads to collective human intelligence.',
+    'This week: bridges. The (context) bridge, and how it leads to collective human intelligence. We open with the record and outcomes from 7 December. The book club reads the Metaweb Charter; read it first if you can.'),
   },
 ];
 
