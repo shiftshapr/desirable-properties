@@ -31,7 +31,8 @@ AI assists; people decide. These AI systems contributed to this book:
 
 - **ChatGPT 4.0** synthesized the Calls for Input: it read every submission, mapped alignments and drafted the initial text of the Desirable Properties.
 - **Astra** ran the editorial passes that reconcile batches of community proposals into one change per idea, crediting every source.
-- **Opus 5.5** and **Fable 5.2** drafted and checked text with the editors: chapter revisions and reconciliations, session records and draft ballots, glossaries, diagrams, and consistency checks across chapters.
+- **Fable 5.2** made a full pass over every open proposal in the first and second editorial freezes.
+- **Opus 5.5** reviews contributors' inputs: it assesses fit, edits for style and narrows scope where needed, and finds the best place for each in the book.
 
 No AI system approved a change. Every passage in this book was proposed, reviewed and accepted by people: the co-editors of each chapter, the Steering Committee for Version 1.0, and the community by ballot. AI-drafted text is labelled as such where it is proposed, and contributors are credited in the [Acknowledgements](/viewer/acknowledgements).
 
