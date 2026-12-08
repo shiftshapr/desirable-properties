@@ -13,6 +13,28 @@ Developed in the open by the Meta-Layer community through two Calls for Input (2
 - How Version 1.0 was decided: [desirableproperties.org/steering](https://desirableproperties.org/steering)
 - Workgroups and drafts: [interfacehub.net](https://interfacehub.net)
 
+## How this book was built
+
+This book was written by people, in the open, with AI as an assistant at every stage and a person deciding every change.
+
+1. **Calls for Input.** Two public Calls for Input (2024 and 2025) gathered proposals from researchers, builders and communities. An AI model read every submission, mapped where they agreed and differed, and drafted the first text of each Desirable Property. Those drafts were proposals, not conclusions.
+2. **Workgroups and co-editors.** Each Desirable Property has a workgroup on [interfacehub.net](https://interfacehub.net) and two co-editors. Anyone can discuss, patch or insert text on the exact passage in the online edition; those proposals are filed under their authors' names. A proposal enters the book only when both co-editors approve it, and every decline carries a reason.
+3. **Reconciliation.** Editorial passes merge overlapping proposals into one change per idea, crediting every source, and return them to the co-editors for decision.
+4. **Steering.** Version 1.0 was approved by the Version 1.0 Steering Committee: 1,635 proposals decided, and all 28 documents signed off by two steering members.
+5. **Listening sessions and ballots.** Since Version 1.0, the community meets weekly in a listening session. Each session's record and draft ballot are published on one page for community verification, screened by the council, and put to a vote. Results adopted by ballot go to the co-editors and into the next numbered revision of the chapters they touch.
+
+Every change keeps its contributors' names and its source, and the full history of proposals, decisions and revisions is public.
+
+## AI disclosure
+
+AI assists; people decide. These AI systems contributed to this book:
+
+- **ChatGPT 4.0** synthesized the Calls for Input: it read every submission, mapped alignments and drafted the initial text of the Desirable Properties.
+- **Astra** ran the editorial passes that reconcile batches of community proposals into one change per idea, crediting every source.
+- **Opus 5.5** and **Fable 5.2** drafted and checked text with the editors: chapter revisions and reconciliations, session records and draft ballots, glossaries, diagrams, and consistency checks across chapters.
+
+No AI system approved a change. Every passage in this book was proposed, reviewed and accepted by people: the co-editors of each chapter, the Steering Committee for Version 1.0, and the community by ballot. AI-drafted text is labelled as such where it is proposed, and contributors are credited in the [Acknowledgements](/viewer/acknowledgements).
+
 © 2026 the contributors to the Desirable Properties of a Meta-Layer. This book is licensed under the [Creative Commons Attribution 4.0 International License (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/): you may share and adapt it for any purpose, provided you give appropriate credit and indicate if changes were made.
 
 The chapters of this book are inscribed on Bitcoin as part of a BRC333 digital monument. The online edition is the living reference: every page carries a discussion layer, and proposals toward Version 1.1 are open.
