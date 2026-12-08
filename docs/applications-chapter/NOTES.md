@@ -6,7 +6,7 @@ Companion to `APPLICATIONS-CHAPTER-DRAFT.md` (draft r00, 8 Dec 2026). Not yet on
 
 - 30 Nov ballot question: "Should the book add a chapter of cross-DP use cases and pilot demonstrations, as examples of what becomes possible?" Passed 24 to 0 (`challenge-site/src/data/sessions/2026-11-30-results.json`). Read out at the 7 Dec session (`2026-12-07-record.json`, summary item 6).
 - The host proposed it in the 30 Nov session (00:59:09) right after Laura Del Campo said her DP12 insert fits it ("a community outreach program where we turn these principles into practice"); the host said "your DP12 proposal would probably fit within that".
-- Owner asked on 8 Dec for the chapter to cover Laura's Civic Branch, Micah's early warning, Canopi and the Overweb.
+- Owner asked on 8 Dec for the chapter to cover Laura's civic prototype (owner called it Civic Branch), Micah's early warning, Canopi and the Overweb.
 
 ## 2. Sources, per application
 
@@ -22,15 +22,15 @@ Every DP section cited was checked against the chapter headings in `desirablepro
 ## 3. Rules applied
 
 - **No build state** (owner, 6 Dec). Canopi and Early Warning are described by what they do, never by how far along they are. Left out on purpose from Micah's talk: "working prototype", "every alert is simulated", "not connected to any live source", "a second version built with the public SDK". His pilot proposal is kept, since the chapter is for "pilot demonstrations".
-- **Open questions only from proposers' text or the chapters.** Early Warning: Micah's three questions verbatim, plus his ask for agency introductions. Civic Branch: Laura's opening question and her unnamed "participating city" / "one clearly defined community challenge". Overweb and Canopi: DP19's naming question and DP24 §19's site-annotation question (chapter text), plus the 7 Dec "place to say what you are working on" (Lord M.E.G.A Zion 00:35:13; host agreed 00:41:22). No questions of my own.
+- **Open questions only from proposers' text or the chapters.** Early Warning: Micah's three questions verbatim, plus his ask for agency introductions. Civic prototype: Laura's opening question and her unnamed "participating city" / "one clearly defined community challenge". Overweb and Canopi: DP19's naming question and DP24 §19's site-annotation question (chapter text), plus the 7 Dec "place to say what you are working on" (Lord M.E.G.A Zion 00:35:13; host agreed 00:41:22). No questions of my own.
 - **Figures** in the food-1 book-diagram lexicon (same generator as `/mnt/project-files/book-diagrams/`; `figures/gen_apps.py`), labels only from the chapter and proposers' text.
 
 ## 4. Things to check before filing
 
-1. **The name "Civic Branch".** It is the owner's name for Laura's proposal; her own title is "Prototyping Community-Governed AI and Measuring Societal ROI". Confirm the name with Laura, or use her title.
-2. **Laura's text is cut off.** Both Gov Hub and Canopi hold it truncated at about 5,000 characters, ending "A system that improves efficiency while reducing privacy, tr". The chapter quotes nothing past that point. Ask Laura for the rest.
+1. **Laura's title is used** (owner, 8 Dec): section 5 is "Prototyping Community-Governed AI and Measuring Societal ROI", not "Civic Branch".
+2. **Laura's text is cut off** (email to her asking for the rest, 8 Dec). Both Gov Hub and Canopi hold it truncated at about 5,000 characters, ending "A system that improves efficiency while reducing privacy, tr". The chapter quotes nothing past that point. Ask Laura for the rest.
 3. **Laura's DP12 insert is still pending.** DP12 §16 already carries similar pilot language (Sense/Recognize/Connect/Respond/Learn; "pilots should define the challenge, baseline…"). With the insert's substance in this chapter, co-editors could decline or shorten the DP12 insert with a pointer here, or keep both. Owner or co-editor call.
 4. **Credit and consent.** Micah and Laura are named and quoted. Both spoke in public sessions, but neither has seen this text. Send each their section before the vote.
 5. **Placement.** Drafted as the closing chapter after DP24. Micah said "appendix"; the ballot said "a chapter". Alternatives: an appendix, or a part between the Rights chapter and DP1.
-6. **Title.** Draft: "Applications: The Properties in Practice". Alternatives: "Use Cases and Pilot Demonstrations" (the ballot's words), "What Becomes Possible".
+6. **Title.** Draft: "What Becomes Possible: Applications Across the Properties" (echoes the ballot's "examples of what becomes possible"). Alternatives: "Applications: The Properties in Practice", "Use Cases and Pilot Demonstrations".
 7. **Timing.** The freeze is Mon 14 Dec. The chapter was approved in principle by ballot; whether its text needs its own vote before the freeze, or goes to co-editors / the interim council like other 1.1 changes, is the owner's call.

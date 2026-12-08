@@ -2,21 +2,21 @@
  {
   "slug": "apps-four-on-one-layer",
   "heading": "Four applications, one layer",
-  "eyebrow": "Applications chapter \u00b7 Purpose of this chapter",
-  "caption": "The Overweb is the shared layer above the page. Canopi is an application on it. Early Warning and the Civic Branch bring the properties to one concrete problem each.",
-  "alt": "Four stacked bands. At the bottom, pages people already use. Above them, the Overweb, the shared layer where identity, provenance, governance and containment persist across platforms. Above that, Canopi, conversation anchored to the page. At the top, Early Warning, alerts that carry their proof, and the Civic Branch, community-governed AI in a city."
+  "eyebrow": "What Becomes Possible \u00b7 Purpose of this chapter",
+  "caption": "The Overweb is the shared layer above the page. Canopi is an application on it. Early Warning and the civic prototype bring the properties to one concrete problem each.",
+  "alt": "Four stacked bands. At the bottom, pages people already use. Above them, the Overweb, the shared layer where identity, provenance, governance and containment persist across platforms. Above that, Canopi, conversation anchored to the page. At the top, Early Warning, alerts that carry their proof, and prototyping community-governed AI, a civic prototype in a participating city."
  },
  {
   "slug": "apps-early-warning-card",
   "heading": "Alerts that carry their proof",
-  "eyebrow": "Applications chapter, section 4 \u00b7 Early Warning",
+  "eyebrow": "What Becomes Possible, section 4 \u00b7 Early Warning",
   "caption": "Section 4.2. Each field answers a question a person asks before acting. Badges and provenance make trust visible; smart tags can carry location, source and signals.",
   "alt": "An alert card with seven fields: alert level; source, who issued it; location; time; verification, how it was checked; a map; and a Mark Safe button to tell others you are safe. Quote from Micah Nyatindo: information in emergencies is everywhere, but trust is the gap."
  },
  {
   "slug": "apps-civic-branch-cycle",
   "heading": "A transparent cycle, governed by the people affected",
-  "eyebrow": "Applications chapter, section 5 \u00b7 The Civic Branch",
+  "eyebrow": "What Becomes Possible, section 5 \u00b7 Prototyping community-governed AI",
   "caption": "Section 5.2, from Laura Del Campo\u2019s proposal. Findings, disagreements, limitations and lessons are documented so the community can evaluate the results and revise its approach.",
   "alt": "A loop of six steps: listen, deliberate, prototype, test, measure (by societal return on investment), improve, and back to listen. In the centre: people govern; AI assists with understanding and coordination."
  }

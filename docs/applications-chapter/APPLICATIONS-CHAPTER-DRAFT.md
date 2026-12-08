@@ -1,4 +1,4 @@
-# **Applications: The Properties in Practice**
+# **What Becomes Possible: Applications Across the Properties**
 
 *Proposed chapter for Version 1.1 of The Layered Web, approved by the 30 November 2026 ballot (24 to 0; results read out on 7 December). Placement proposed: after DP24, as the closing chapter of the book. Draft r00, open for community review.*
 
@@ -12,7 +12,7 @@ Like the Introduction, it is non-normative. It adds no property and no requireme
 
 ![Four applications, one layer](figures/apps-four-on-one-layer.png)
 
-*Figure: The Overweb is the shared layer above the page. Canopi is an application on that layer. Early Warning and the Civic Branch are uses that bring the properties to a concrete problem.*
+*Figure: The Overweb is the shared layer above the page. Canopi is an application on that layer. Early Warning and a community-governed civic AI prototype are uses that bring the properties to a concrete problem.*
 
 ## **1\. Why Applications Belong in the Book**
 
@@ -82,7 +82,7 @@ Canopi is an overlay application. It opens as a sidebar beside any page, through
 
 Canopi works asynchronously on purpose. It uses stigmergy: people leave traces on a page or passage, and others build on them later, the way ants coordinate through what they leave behind. The conversation stays where the text is, so a reader who arrives a month later finds it.
 
-This book is one place Canopi is used. Readers propose changes to a chapter from the passage itself: a patch changes the text, an insert adds text above or below it. The proposal is anchored to the exact words it concerns and goes to the chapter's co-editors for review. Several proposals in Version 1.1, including the one behind the Civic Branch (section 5), began this way.
+This book is one place Canopi is used. Readers propose changes to a chapter from the passage itself: a patch changes the text, an insert adds text above or below it. The proposal is anchored to the exact words it concerns and goes to the chapter's co-editors for review. Several proposals in Version 1.1, including the one behind section 5, began this way.
 
 ### **3.3 Properties It Draws On**
 
@@ -148,15 +148,15 @@ These are Micah Nyatindo's questions to the community:
 - "Which sources should we connect first?"
 - He also asked for introductions to weather or disaster agencies that could help test a pilot.
 
-## **5\. The Civic Branch: Prototyping Community-Governed AI**
+## **5\. Prototyping Community-Governed AI and Measuring Societal ROI**
 
-*Proposed by Laura Del Campo as an insert to DP12 (October 2026). In the 30 November session she described it as "a community outreach program where we turn these principles into practice and actually put them into action."*
+*Proposed by Laura Del Campo as an insert to DP12, under this title (October 2026). In the 30 November session she described it as "a community outreach program where we turn these principles into practice and actually put them into action."*
 
 ### **5.1 The Problem**
 
 Laura Del Campo's proposal opens with one question: "How do we move from community-based AI governance as a principle to something people can actually test, measure, and improve?"
 
-DP12 sets out how communities govern AI. Its path toward an ML-RFC (§16) asks for "live governance pilots" and says progress "should be demonstrated through working systems, not only specifications." The Civic Branch is one form such a pilot could take.
+DP12 sets out how communities govern AI. Its path toward an ML-RFC (§16) asks for "live governance pilots" and says progress "should be demonstrated through working systems, not only specifications." Laura Del Campo's civic prototype is one form such a pilot could take.
 
 ### **5.2 The Application**
 
@@ -166,7 +166,7 @@ AI would help "summarize evidence, explain proposals, translate information, ide
 
 A city would begin with one clearly defined challenge. Residents and experts identify the problem, set safeguards, decide what to test and define measurable outcomes. The work follows a transparent cycle: **Listen → Deliberate → Prototype → Test → Measure → Improve.** Findings, disagreements, limitations and lessons are documented so the community can evaluate results and revise its approach.
 
-![The Civic Branch cycle](figures/apps-civic-branch-cycle.png)
+![The civic prototype cycle](figures/apps-civic-branch-cycle.png)
 
 *Figure: The cycle from Laura Del Campo's proposal. People govern every step; AI assists with understanding and coordination.*
 
@@ -198,7 +198,7 @@ The chapters also carry other parts of the cycle: DP23 for participation across 
 
 ### **5.5 What It Shows**
 
-The Civic Branch takes governance out of the specification and into a city. It also answers a question the properties raise but do not settle on their own: how a community knows whether its governance is working. Societal ROI makes that a measure the community defines in advance, and keeps disagreement on the record rather than counting it as failure.
+The civic prototype takes governance out of the specification and into a city. It also answers a question the properties raise but do not settle on their own: how a community knows whether its governance is working. Societal ROI makes that a measure the community defines in advance, and keeps disagreement on the record rather than counting it as failure.
 
 ### **5.6 Open Questions**
 
@@ -209,7 +209,7 @@ From the proposal:
 
 ## **6\. What the Applications Show Together**
 
-| Property | Overweb | Canopi | Early Warning | Civic Branch |
+| Property | Overweb | Canopi | Early Warning | Civic prototype |
 |---|---|---|---|---|
 | DP1 Federated Authentication & Accountability | ● | ● | ● | |
 | DP2 Participant Agency | ● | ● | ● | ● |

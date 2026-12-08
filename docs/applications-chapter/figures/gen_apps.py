@@ -11,7 +11,7 @@ W = gen.W
 def layers():
     b = ''
     rows = [
-        ('Uses that bring the properties to a problem', C['seed'], [('Early Warning', 'Alerts that carry their proof'), ('The Civic Branch', 'Community-governed AI in a city')]),
+        ('Uses that bring the properties to a problem', C['seed'], [('Early Warning', 'Alerts that carry their proof'), ('Prototyping community-governed AI', 'A civic prototype in a participating city')]),
         ('An application on the layer', C['sky'], [('Canopi', 'Conversation anchored to the page')]),
         ('The shared layer above the page', C['leaf'], [('The Overweb', 'Identity, provenance, governance and containment that persist across platforms')]),
         ('Pages people already use', C['muted'], [('Any web page', None)]),
@@ -32,21 +32,21 @@ def layers():
     return b, y - 18
 
 b, h = layers()
-add('apps-four-on-one-layer', 'Applications chapter · Purpose of this chapter', 'Four applications, one layer', b, h,
-    'The Overweb is the shared layer above the page. Canopi is an application on it. Early Warning and the Civic Branch bring the properties to one concrete problem each.',
-    'Four stacked bands. At the bottom, pages people already use. Above them, the Overweb, the shared layer where identity, provenance, governance and containment persist across platforms. Above that, Canopi, conversation anchored to the page. At the top, Early Warning, alerts that carry their proof, and the Civic Branch, community-governed AI in a city.')
+add('apps-four-on-one-layer', 'What Becomes Possible · Purpose of this chapter', 'Four applications, one layer', b, h,
+    'The Overweb is the shared layer above the page. Canopi is an application on it. Early Warning and the civic prototype bring the properties to one concrete problem each.',
+    'Four stacked bands. At the bottom, pages people already use. Above them, the Overweb, the shared layer where identity, provenance, governance and containment persist across platforms. Above that, Canopi, conversation anchored to the page. At the top, Early Warning, alerts that carry their proof, and prototyping community-governed AI, a civic prototype in a participating city.')
 
 b, h = spec('One alert card', [('Alert level', None), ('Source', 'Who issued it'), ('Location', None), ('Time', None),
                                ('Verification', 'How it was checked'), ('Map', None), ('Mark Safe', 'Tell others you are safe')],
             note='“Information in emergencies is everywhere, but trust is the gap.” (Micah Nyatindo)', col=C['tomato'], ncol=2)
-add('apps-early-warning-card', 'Applications chapter, section 4 · Early Warning', 'Alerts that carry their proof', b, h,
+add('apps-early-warning-card', 'What Becomes Possible, section 4 · Early Warning', 'Alerts that carry their proof', b, h,
     'Section 4.2. Each field answers a question a person asks before acting. Badges and provenance make trust visible; smart tags can carry location, source and signals.',
     'An alert card with seven fields: alert level; source, who issued it; location; time; verification, how it was checked; a map; and a Mark Safe button to tell others you are safe. Quote from Micah Nyatindo: information in emergencies is everywhere, but trust is the gap.')
 
 b, h = flow([('Listen', None), ('Deliberate', None), ('Prototype', None), ('Test', None), ('Measure', 'Societal ROI'), ('Improve', 'and listen again')], per_row=6)
 t, th = T(56, h + 40, 'People govern every step; AI assists with understanding and coordination.', 18, C['seed'], 700, width=W - 112)
 b += t; h += th + 24
-add('apps-civic-branch-cycle', 'Applications chapter, section 5 · The Civic Branch', 'A transparent cycle, governed by the people affected', b, h,
+add('apps-civic-branch-cycle', 'What Becomes Possible, section 5 · Prototyping community-governed AI', 'A transparent cycle, governed by the people affected', b, h,
     'Section 5.2, from Laura Del Campo’s proposal. Findings, disagreements, limitations and lessons are documented so the community can evaluate the results and revise its approach.',
     'A loop of six steps: listen, deliberate, prototype, test, measure (by societal return on investment), improve, and back to listen. In the centre: people govern; AI assists with understanding and coordination.')
 
