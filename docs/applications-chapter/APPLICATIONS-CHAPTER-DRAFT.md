@@ -1,0 +1,245 @@
+# **Applications: The Properties in Practice**
+
+*Proposed chapter for Version 1.1 of The Layered Web, approved by the 30 November 2026 ballot (24 to 0; results read out on 7 December). Placement proposed: after DP24, as the closing chapter of the book. Draft r00, open for community review.*
+
+## **Purpose of This Chapter**
+
+The twenty-four Desirable Properties are written one at a time. Each names a condition, the threats it answers and the mechanisms that carry it. But no one meets a property on its own. A person meets an application: a place to read, an alert, a decision their city is about to make. Whatever an application does well or badly, it does through many properties at once.
+
+This chapter shows that meeting point. It describes four applications, each proposed or presented in the community's sessions, and traces which properties each one draws on, how they combine, and what each still leaves open. On 30 November the community voted to add "a chapter of cross-DP use cases and pilot demonstrations, as examples of what becomes possible". This is that chapter.
+
+Like the Introduction, it is non-normative. It adds no property and no requirement, and it does not certify any application. An application described here is an example of the properties working together, not a statement that it satisfies them.
+
+![Four applications, one layer](figures/apps-four-on-one-layer.png)
+
+*Figure: The Overweb is the shared layer above the page. Canopi is an application on that layer. Early Warning and the Civic Branch are uses that bring the properties to a concrete problem.*
+
+## **1\. Why Applications Belong in the Book**
+
+### **1.1 Properties Combine**
+
+The Introduction describes the properties as a map of dependency and emergence: foundational properties set the minimum conditions, intermediate ones enable coordination, and higher-order ones support collective intelligence. A map of dependency is easiest to read when something travels across it. Each application below starts with one problem and crosses many chapters to solve it. Following one through shows why DP1 matters to an emergency alert, or why DP4 matters to a city's deliberation, in a way a single chapter cannot.
+
+### **1.2 Examples, Not Certificates**
+
+There is no conformance testing for the Desirable Properties yet. So this chapter makes no claim that any application meets them. It says which properties an application draws on and what that combination makes possible. Whether a particular implementation honors those properties has to be checked in that implementation.
+
+The applications are also not endorsed over others. They are here because members of this community proposed or presented them, and the community voted for a chapter of examples. Other applications can join the chapter the same way (section 7).
+
+### **1.3 How to Read Each Application**
+
+Each application follows the same shape:
+
+- **The problem**: what the application responds to, in its proposer's terms.
+- **The application**: what it does, at the point where people meet it.
+- **Properties it draws on**: the Desirable Properties, and their sections, that the application depends on.
+- **What it shows**: what the combination makes possible that no single property does.
+- **Open questions**: what its proposer has asked, or what the chapters it relies on leave open.
+
+The open questions come only from the proposer's own words or from the text of the Desirable Properties. This chapter does not add questions of its own.
+
+## **2\. The Overweb: A Shared Layer Above the Page**
+
+### **2.1 The Problem**
+
+The Desirable Properties began as a challenge to define the next level of the Internet before its protocols are locked in. Each property names something that should hold for anyone, on any page. That raises a practical question: where do the properties live? A property that one site honors and the next ignores does not travel with the person.
+
+### **2.2 The Application**
+
+The Overweb is the coordination layer the book's requirements and architecture decisions describe: a working Meta-Layer where trust, context, presence and governance persist across platforms. The path runs from properties to requirements, from requirements to architecture decision records, and from those to the Overweb itself. It is a substrate for overlays, smart tags, presence, filters, meta-communities and governance, so that applications built on it share one identity space, one security model and one way of managing how AI agents act in that environment, kept as lightweight and protocol-agnostic as possible.
+
+The Overweb also has a history the book already records. The first edition of *The Metaweb* described the Overweb as a community-governed space with its own Bill of Rights, and the Rights chapter of this book grew from those rights. The Rights chapter widened their scope to the whole Meta-Layer; the Overweb is one place where communities can adopt them.
+
+### **2.3 Properties It Draws On**
+
+The Overweb is where the properties are meant to hold together, so it draws on all twenty-four. Some carry its shape more than others:
+
+- **DP1** §6 and §7: federated strong authentication as the entry condition, and sociotechnical zones as trust contexts.
+- **DP5**: names as portable anchors for people, artifacts, communities, overlays, smart tags and virtual spaces.
+- **DP8** §10.1: overlay-based governance.
+- **DP12** §5.2 and §5.3: zone-scoped governance and policy as executable objects.
+- **DP13**: containment that bounds what AI agents in the layer can do.
+- **DP24** §6 and §7: the layer model, and one shared launcher so that many overlays can coexist on a page without covering, crowding or imitating one another.
+
+### **2.4 What It Shows**
+
+A layer makes the properties portable. When identity, provenance, governance and containment live above the page, an application does not have to rebuild them, and a person does not lose them when they move from one site to another. Every other application in this chapter relies on that.
+
+### **2.5 Open Questions**
+
+- DP19 asks whether Metaweb, Overweb and related terms are clearly distinguished. The book's glossary defines each, but readers may still meet the names used loosely.
+- DP24 §19 asks: "Should the Meta-Layer honor a signal from a site that does not want to be annotated, and if so, which signal, and with what exceptions?" The answer decides how far any layer above the page can reach.
+
+## **3\. Canopi: Conversation Anchored to the Page**
+
+### **3.1 The Problem**
+
+The Introduction describes today's Web as a low-coordination environment (§6.1). The opening statement of the 7 December session put the cost plainly: a claim lives on one page, its evidence on another, and its rebuttal in a thread no one links to. Conversation about a page happens somewhere else, out of sight of the next reader, and is lost when the feed moves on.
+
+### **3.2 The Application**
+
+Canopi is an overlay application. It opens as a sidebar beside any page, through a browser extension or embedded by a site, and lets people leave notes on the page itself or anchored to a passage within it. Others reply to, quote, bookmark and react to those notes. Notes belong to communities, so a reader sees the conversations of the communities they chose, and a badge beside an anchored passage shows how many posts are there. Participants decide whether others see that they are present.
+
+Canopi works asynchronously on purpose. It uses stigmergy: people leave traces on a page or passage, and others build on them later, the way ants coordinate through what they leave behind. The conversation stays where the text is, so a reader who arrives a month later finds it.
+
+This book is one place Canopi is used. Readers propose changes to a chapter from the passage itself: a patch changes the text, an insert adds text above or below it. The proposal is anchored to the exact words it concerns and goes to the chapter's co-editors for review. Several proposals in Version 1.1, including the one behind the Civic Branch (section 5), began this way.
+
+### **3.3 Properties It Draws On**
+
+- **DP2** §7: presence that participants shape, with per-zone control over visibility.
+- **DP4** §6.2: personas as context boundaries, so a community sees the persona a person chose to show it.
+- **DP8**: the collaborative environment and meta-communities that notes belong to.
+- **DP14** §5.9: signals, such as a badge count, that match the underlying state.
+- **DP15** §5.8: provenance that stays with a note when it is quoted or moved.
+- **DP22** §7.1: memory objects with durable reference, so a conversation can be found again.
+- **DP24** §5.9 and §7: anchors that keep finding their passage, or show that they cannot, and a launcher shared with other overlays.
+
+### **3.4 What It Shows**
+
+Anchoring turns commentary into context. A note tied to the words it concerns can be checked against them; a proposal tied to a passage can be reviewed where it applies. Together these properties let a page carry its own discussion, which is the Introduction's "context as infrastructure" at the size of a single paragraph.
+
+### **3.5 Open Questions**
+
+- The same DP24 §19 question applies here: whether notes may be anchored on a page whose site has signalled that it does not want to be annotated.
+- In the 7 December session, participants asked for a place where people can say what they are working on. Whether that belongs in an application like this, or elsewhere, was left open.
+
+## **4\. Early Warning: Alerts That Carry Their Proof**
+
+*Proposed as a case study by Micah Nyatindo (30 November and 7 December 2026).*
+
+### **4.1 The Problem**
+
+Micah Nyatindo was among the people affected by floods in Kenya early in 2026. In his words, "the information was out there", but it "couldn't reach them earlier on for them to prepare". It was scattered across WhatsApp groups and social media, and "people couldn't tell which information to trust."
+
+In a flood or a fire, alerts reach people from the weather service, radio, WhatsApp and social media. "The hard part isn't getting information; it's knowing which alerts to trust and what to do." His summary: "information in emergencies is everywhere, but trust is the gap."
+
+### **4.2 The Application**
+
+Early Warning on the Meta-Layer does not add one more alerting app. Its aim is to bring alerts about wildfires, floods, earthquakes and other emergencies "directly to where people already are": an overlay and sidebar that keep alerts visible on any page a person is using.
+
+Each alert is a card with context. It shows the alert level, the source, the location and the time, with the details of how it was verified and a map. In Micah's phrase, these are "alerts that carry their proof". Badges and provenance make trust visible at a glance; smart tags can carry the location, the source and the signals behind an alert; and those signals can help avoid notification fatigue. A *Mark Safe* button lets a person in the affected area, for example on higher ground during a flood, tell others that they are safe.
+
+Micah has proposed a small pilot: one live public source per country, clearly labelled as testing, with a small group.
+
+![Alerts that carry their proof](figures/apps-early-warning-card.png)
+
+*Figure: One alert card. Each field answers a question a person asks before acting: what level, from whom, where, when, and how it was checked.*
+
+### **4.3 Properties It Draws On**
+
+- **DP1** §9.1 and §11.3: accountability bound to actions, and AI outputs bound to responsible entities, so an alert has someone who stands behind it.
+- **DP14** §5.9: real-time signals that show validity and uncertainty, and warnings that state assessed risk "promptly enough to inform the participant's next action".
+- **DP15** §5.8 and §5.9: provenance envelopes that keep an alert's origin intact as it travels, and verification that a person can read.
+- **DP2** §7: the person decides who sees that they marked themselves safe.
+- **DP4** §5.1 and §5.5: location shared for one purpose, and for as long as the emergency lasts.
+- **DP23**: alerts that reach people in the language they read.
+- **DP24** §7: an alert that stays visible beside other overlays without being hidden or crowded out.
+
+### **4.4 What It Shows**
+
+Provenance and real-time transparency are usually discussed as protections against falsehood. Early Warning shows them as something a person uses in a hurry. When the source, the time and the verification travel with the alert, deciding whether to trust it becomes part of reading it.
+
+### **4.5 Open Questions**
+
+These are Micah Nyatindo's questions to the community:
+
+- "What makes an alert trustworthy?"
+- "What do you need to see before acting?"
+- "Which sources should we connect first?"
+- He also asked for introductions to weather or disaster agencies that could help test a pilot.
+
+## **5\. The Civic Branch: Prototyping Community-Governed AI**
+
+*Proposed by Laura Del Campo as an insert to DP12 (October 2026). In the 30 November session she described it as "a community outreach program where we turn these principles into practice and actually put them into action."*
+
+### **5.1 The Problem**
+
+Laura Del Campo's proposal opens with one question: "How do we move from community-based AI governance as a principle to something people can actually test, measure, and improve?"
+
+DP12 sets out how communities govern AI. Its path toward an ML-RFC (§16) asks for "live governance pilots" and says progress "should be demonstrated through working systems, not only specifications." The Civic Branch is one form such a pilot could take.
+
+### **5.2 The Application**
+
+The proposal is a citizen-led, AI-enhanced civic prototype in a participating city. "Rather than creating an entirely new technological system, the prototype could connect existing tools, local institutions, technical expertise, and community knowledge to address real public challenges." Residents, educators, workers, businesses, civic organizations, public officials and AI experts would work together on issues such as housing affordability, education, agriculture and public services.
+
+AI would help "summarize evidence, explain proposals, translate information, identify competing perspectives, and make complex information more accessible." But "the people affected by these systems must have a meaningful role in governing them", and people "retain responsibility for consequential decisions."
+
+A city would begin with one clearly defined challenge. Residents and experts identify the problem, set safeguards, decide what to test and define measurable outcomes. The work follows a transparent cycle: **Listen → Deliberate → Prototype → Test → Measure → Improve.** Findings, disagreements, limitations and lessons are documented so the community can evaluate results and revise its approach.
+
+![The Civic Branch cycle](figures/apps-civic-branch-cycle.png)
+
+*Figure: The cycle from Laura Del Campo's proposal. People govern every step; AI assists with understanding and coordination.*
+
+### **5.3 Measuring Societal ROI**
+
+The proposal measures success differently. "Traditional return on investment measures financial value. But when AI becomes part of public life, financial efficiency alone cannot tell us whether a system is advancing society." **Societal return on investment** "asks whether technological investments produce meaningful, measurable improvements in people's lives, communities, and collective capacity to advance together."
+
+The measures are defined by the community before deployment. The proposal names seven:
+
+- **Human agency**: do residents gain greater understanding, choice and influence over decisions affecting their lives?
+- **Public participation**: are more people able and willing to participate, including those historically excluded?
+- **Community well-being**: are outcomes improving in affordability, education, health, employment and access to services?
+- **Trust and accountability**: can people understand, question, challenge and correct AI-assisted processes?
+- **Equity and accessibility**: are benefits reaching different communities, or concentrating among those already advantaged?
+- **Social cohesion and belonging**: are people from different backgrounds finding common ground and feeling comfortable participating?
+- **Collective capacity**: is the community becoming better equipped to cooperate, navigate disagreement, make informed decisions and solve future challenges?
+
+Cohesion is not agreement. "A healthy civic ecosystem makes room for disagreement without turning differences into division." Success "would mean more people having the opportunity, confidence, and willingness to participate. Not everyone arriving at the same conclusion." Evaluation should also count "unintended consequences, costs, and tradeoffs."
+
+### **5.4 Properties It Draws On**
+
+The proposal names three properties itself:
+
+- **DP12**, Community-based AI Governance: communities "help establish, review, challenge, and revise the rules governing civic AI." See §5.11 (AI-assisted governance with bounds), §10 (proposal, deliberation, ratification, appeal) and §16 (live governance pilots).
+- **DP4**, Data Sovereignty and Privacy: individuals "retain meaningful control over their personal information, identity, and consent."
+- **DP13**, AI Containment: AI systems "operate within transparent, enforceable boundaries, with human oversight, accountability, and mechanisms for correction."
+
+The chapters also carry other parts of the cycle: DP23 for participation across languages, DP14 for showing people how an AI-assisted summary was produced, and DP22 for keeping the record of findings and disagreements.
+
+### **5.5 What It Shows**
+
+The Civic Branch takes governance out of the specification and into a city. It also answers a question the properties raise but do not settle on their own: how a community knows whether its governance is working. Societal ROI makes that a measure the community defines in advance, and keeps disagreement on the record rather than counting it as failure.
+
+### **5.6 Open Questions**
+
+From the proposal:
+
+- Its opening question stands: how do we move from community-based AI governance as a principle to something people can actually test, measure, and improve?
+- It proposes "a participating city" and "one clearly defined community challenge". Which city, and which challenge first, are not yet named.
+
+## **6\. What the Applications Show Together**
+
+| Property | Overweb | Canopi | Early Warning | Civic Branch |
+|---|---|---|---|---|
+| DP1 Federated Authentication & Accountability | ● | ● | ● | |
+| DP2 Participant Agency | ● | ● | ● | ● |
+| DP4 Data Sovereignty and Privacy | ● | ● | ● | ● |
+| DP12 Community-based AI Governance | ● | | | ● |
+| DP13 AI Containment | ● | | | ● |
+| DP14 Trust and Transparency | ● | ● | ● | ● |
+| DP15 Security and Provenance | ● | ● | ● | |
+| DP22 Civic Memory | | ● | | ● |
+| DP23 Universal Participation | ● | | ● | ● |
+| DP24 Cross-Layer Resilience | ● | ● | ● | |
+
+*Table: Where each application draws most. Every application draws on more properties than are marked.*
+
+Three patterns run through all four.
+
+**Trust is shown where it is needed.** A badge beside a passage, a source on an alert card, a record of how a civic summary was made: each puts the evidence for trusting something at the point where a person decides. This is DP14 and DP15 doing their work at the interface.
+
+**People stay in the loop.** None of the four hands a consequential decision to a system. The person decides whether to act on an alert, whether to be seen, and, in a city, what to govern and how to measure it.
+
+**Things come to where people already are.** None asks people to move to a new platform. The layer sits above the pages they already use, and the civic prototype connects tools and institutions that already exist.
+
+## **7\. How Applications Join This Chapter**
+
+This chapter is meant to grow. An application joins it the way any change joins the book: someone proposes it, the community reviews it, and it is adopted before a version's freeze. A proposal should follow the shape in section 1.3, quote its proposer for the problem and the open questions, and name the properties it draws on by chapter and section.
+
+Applications that are only ideas are welcome. So are pilots with results. What the chapter asks of each is honesty about what it shows, and the same restraint the Rights chapter asks of its markers: an example that claims less and shows its open questions is worth more than one that claims too much.
+
+## **Notes**
+
+1. The 30 November ballot question read: "Should the book add a chapter of cross-DP use cases and pilot demonstrations, as examples of what becomes possible?" It passed 24 to 0. The results were read out at the 7 December session.
+2. Micah Nyatindo's words are from the session transcripts of 30 November (his presentation of Early Warning) and 7 December (his proposal of it as a case study).
+3. Laura Del Campo's words are from her proposed insert to DP12, "Prototyping Community-Governed AI and Measuring Societal ROI", filed from the book on 22 October 2026, and from the 30 November session transcript.

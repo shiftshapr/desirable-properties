@@ -1,0 +1,54 @@
+import sys, json
+sys.argv = ['x', '/tmp/appfigs/junk']
+import gen, gen2
+from gen import C, T, box, arrow, wrap
+from gen2 import flow, loop, columns, spec, FIGS, add
+gen.OUT = '/tmp/appfigs/out'
+FIGS.clear()
+W = gen.W
+
+# 1. four on one layer: stacked layers
+def layers():
+    b = ''
+    rows = [
+        ('Uses that bring the properties to a problem', C['seed'], [('Early Warning', 'Alerts that carry their proof'), ('The Civic Branch', 'Community-governed AI in a city')]),
+        ('An application on the layer', C['sky'], [('Canopi', 'Conversation anchored to the page')]),
+        ('The shared layer above the page', C['leaf'], [('The Overweb', 'Identity, provenance, governance and containment that persist across platforms')]),
+        ('Pages people already use', C['muted'], [('Any web page', None)]),
+    ]
+    y = 0
+    for label, col, items in rows:
+        h = 112
+        b += box(56, y, W - 112, h, gen2.SOFT.get(col, C['band']), stroke=col, r=18, sw=2.5)
+        t, _ = T(80, y + 30, label.upper(), 13.5, col, 800); b += t
+        n = len(items); gap = 20; iw = (W - 112 - 48 - gap * (n - 1)) / n
+        for i, (name, sub) in enumerate(items):
+            x = 80 + i * (iw + gap)
+            b += box(x, y + 44, iw, 52, C['band'], stroke=C['line'], r=12, sw=1.5)
+            t, _ = T(x + 16, y + 76 if not sub else y + 68, name, 18, C['ink'], 800); b += t
+            if sub:
+                t, _ = T(x + 16, y + 88, sub, 13.5, C['muted'], 600); b += t
+        y += h + 18
+    return b, y - 18
+
+b, h = layers()
+add('apps-four-on-one-layer', 'Applications chapter · Purpose of this chapter', 'Four applications, one layer', b, h,
+    'The Overweb is the shared layer above the page. Canopi is an application on it. Early Warning and the Civic Branch bring the properties to one concrete problem each.',
+    'Four stacked bands. At the bottom, pages people already use. Above them, the Overweb, the shared layer where identity, provenance, governance and containment persist across platforms. Above that, Canopi, conversation anchored to the page. At the top, Early Warning, alerts that carry their proof, and the Civic Branch, community-governed AI in a city.')
+
+b, h = spec('One alert card', [('Alert level', None), ('Source', 'Who issued it'), ('Location', None), ('Time', None),
+                               ('Verification', 'How it was checked'), ('Map', None), ('Mark Safe', 'Tell others you are safe')],
+            note='“Information in emergencies is everywhere, but trust is the gap.” (Micah Nyatindo)', col=C['tomato'], ncol=2)
+add('apps-early-warning-card', 'Applications chapter, section 4 · Early Warning', 'Alerts that carry their proof', b, h,
+    'Section 4.2. Each field answers a question a person asks before acting. Badges and provenance make trust visible; smart tags can carry location, source and signals.',
+    'An alert card with seven fields: alert level; source, who issued it; location; time; verification, how it was checked; a map; and a Mark Safe button to tell others you are safe. Quote from Micah Nyatindo: information in emergencies is everywhere, but trust is the gap.')
+
+b, h = flow([('Listen', None), ('Deliberate', None), ('Prototype', None), ('Test', None), ('Measure', 'Societal ROI'), ('Improve', 'and listen again')], per_row=6)
+t, th = T(56, h + 40, 'People govern every step; AI assists with understanding and coordination.', 18, C['seed'], 700, width=W - 112)
+b += t; h += th + 24
+add('apps-civic-branch-cycle', 'Applications chapter, section 5 · The Civic Branch', 'A transparent cycle, governed by the people affected', b, h,
+    'Section 5.2, from Laura Del Campo’s proposal. Findings, disagreements, limitations and lessons are documented so the community can evaluate the results and revise its approach.',
+    'A loop of six steps: listen, deliberate, prototype, test, measure (by societal return on investment), improve, and back to listen. In the centre: people govern; AI assists with understanding and coordination.')
+
+json.dump(FIGS, open('/tmp/appfigs/out/figures.json', 'w'), indent=1)
+print(len(FIGS))
