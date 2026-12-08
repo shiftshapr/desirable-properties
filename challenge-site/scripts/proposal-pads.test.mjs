@@ -281,3 +281,6 @@ test('glossary term adds point at "## Glossary" and are never "needs re-anchorin
   assert.equal(edit.anchorGone, true);
   assert.equal(edit.changes[0].mode, 'replace');
 });
+
+// Editorial pass notes run with the pad tests (kept in their own file).
+import './pad-editorial.test.mjs';
