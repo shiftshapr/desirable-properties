@@ -10,6 +10,8 @@ import ProposeForNextSession from '@/components/sessions/ProposeForNextSession';
 const PATH = '/inquiries/superintelligently-wrong';
 /** Article 1 on Gometa (Wed 2 Dec 2026, 7 AM PT). */
 const ARTICLE_1_URL = 'https://gometa.substack.com/p/superintelligently-wrong';
+/** Article 2 on Gometa, the practical continuation (published Wed 9 Dec 2026). */
+const ARTICLE_2_URL = 'https://gometa.substack.com/p/where-are-all-the-digital-knowledge';
 /** The Nov 30 session, where the seven-month question was first put to the community. */
 const FIRST_SESSION_PATH = '/events/listening-2026-11-30';
 
@@ -62,7 +64,7 @@ export default function SuperintelligentlyWrongInquiryPage() {
       <header className="border-b border-slate-800 pb-10">
         <p className="text-sm font-medium uppercase tracking-[0.15em] text-cyan-400">Metaweb Inquiry 001 · Open</p>
         <h1 className="mt-3 text-4xl font-bold text-white sm:text-5xl">Superintelligently Wrong</h1>
-        <p className="mt-4 text-sm text-slate-400">Last reviewed 1 December 2026 · Next session Monday 7 December, 10 AM Pacific</p>
+        <p className="mt-4 text-sm text-slate-400">Last reviewed 9 December 2026</p>
         <div className="mt-8 space-y-4 text-lg leading-relaxed text-slate-300">
           <p>
             We are building extraordinary artificial intelligence. But we have yet to build a comparable capacity to
@@ -76,8 +78,12 @@ export default function SuperintelligentlyWrongInquiryPage() {
             <a href={ARTICLE_1_URL} className={linkClass}>
               <em>Superintelligently Wrong</em>
             </a>{' '}
-            (the problem) and <em>Preparing the World for Superintelligence</em> (possible responses, out Saturday 5
-            December). These are starting points, and we invite you to challenge them.
+            (the problem) and{' '}
+            <a href={ARTICLE_2_URL} className={linkClass}>
+              <em>Where Are All the Digital Knowledge Builders?</em>
+            </a>{' '}
+            (part two: who already does this work, and a small experiment to test what would help). These are starting
+            points, and we invite you to challenge them.
           </p>
         </div>
         <div className="mt-8 flex flex-wrap gap-3">
@@ -109,8 +115,12 @@ export default function SuperintelligentlyWrongInquiryPage() {
 
         <Section id="join" title="Join the inquiry">
           <p>
-            Read the articles, contribute a source or an objection, answer the seven-month question, or join the live
-            conversation on Monday 7 December at 10 AM Pacific. You can also simply follow along. Contributions that
+            Read the articles, contribute a source or an objection, answer the seven-month question, or join a live
+            conversation at a weekly listening session (dates are on the{' '}
+            <Link href="/events" className={linkClass}>
+              Events
+            </Link>{' '}
+            page). You can also simply follow along. Contributions that
             genuinely advance understanding, including evidence that we are wrong, can be recognized with a Pearl.
           </p>
           <p>
