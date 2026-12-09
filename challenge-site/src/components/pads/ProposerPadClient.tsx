@@ -129,10 +129,12 @@ function ClaimPanel({
   preparedBy,
   busy,
   act,
+  closesAt,
 }: {
   claim: PadClaimView;
   preparer: boolean;
   claimantOnly: boolean;
+  closesAt: string | null;
   preparedBy: string;
   busy: string | null;
   act: (key: string, path: string, body?: Record<string, unknown>, ok?: string) => Promise<unknown>;
@@ -148,6 +150,7 @@ function ClaimPanel({
           These proposals were drafted from what @{claim.handle} wrote on Substack. You can read everything here. To answer the
           questions and approve, edit or decline the proposals, show us the post is yours: get a code, then post it from your
           Substack account.
+          {closesAt ? ` Claim it by ${when(closesAt)}: after that, the proposals are filed as drafted, with a link to your post.` : ''}
         </p>
         {mine && mine.status === 'pending' ? (
           <div className="mt-2 space-y-1">
@@ -790,6 +793,7 @@ export default function ProposerPadClient({ slug }: { slug: string }) {
             preparer={pad.viewer.roles.includes('preparer')}
             claimantOnly={isClaimantOnly(pad.viewer.roles)}
             preparedBy={pad.preparedBy}
+            closesAt={pad.window?.closesAt ?? null}
             busy={busy}
             act={act}
           />
