@@ -13,8 +13,8 @@
  * Outcome per question at the close: no standing objection means "Goes to the ballot"; one or more standing
  * objections means "Held back", with the reasons listed. If nobody acts, everything goes forward as drafted.
  *
- * Who: only the signed-in accounts mapped in the server-only council config (council-members.server.ts), by Gov Hub
- * account id. The name shown is the config's name, never the account's display name.
+ * Who: only the signed-in accounts holding a current council seat on Gov Hub (pad-votes council seats), by Gov Hub
+ * account id. The name shown is the seat's name, never the account's display name.
  *
  * This file is pure (no runtime imports), so scripts/council-screening.test.mjs can drive the handlers with fake
  * dependencies. The route under src/app/api/sessions/[slug]/screening/ wires in the real session reader and store.
