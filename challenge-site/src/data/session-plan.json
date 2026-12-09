@@ -10,20 +10,22 @@
     },
     {
       "date": "2026-12-14",
-      "subject": "Did the experiment work? Keep, change or stop the weekly cycle",
-      "status": "proposed",
-      "source": "code (PR #380, 24 Nov)",
-      "notes": "Last of the four-session pilot. Needs Daveed's confirmation."
+      "subject": "Bridges: the (context) bridge, and how it leads to collective human intelligence",
+      "status": "confirmed",
+      "source": "chat (Daveed, 7 Dec 8:55 PM PT)",
+      "notes": "Daveed: \"I think this next one should be about bridges.\" Moved the experiment retrospective to 21 Dec."
+    },
+    {
+      "date": "2026-12-21",
+      "subject": "Retrospective on the experiment: did it work? Keep, change or stop the weekly cycle",
+      "status": "confirmed",
+      "source": "chat (Daveed, 7 Dec 8:55 PM PT)",
+      "notes": "Daveed: \"21 should be retrospect on the experiment.\" No Luma event or session page yet."
     }
   ],
   "ideas": [
     {
       "subject": "Collective human intelligence",
-      "raisedBy": "Daveed",
-      "raisedOn": "2026-12-07"
-    },
-    {
-      "subject": "The (context) bridge, leading to collective human intelligence",
       "raisedBy": "Daveed",
       "raisedOn": "2026-12-07"
     }

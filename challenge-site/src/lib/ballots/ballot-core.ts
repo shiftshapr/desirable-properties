@@ -91,9 +91,8 @@ export type BallotDefinition = {
 export type BallotStatus = 'not_open' | 'open' | 'closed' | 'published';
 
 /**
- * The optional dp_ballot row: an early stop or published results. null = no row. With Gov Hub as the store
- * (PAD_VOTES_BACKEND=govhub) it is Gov Hub's view: status 'open' with a later closesAt when an outage extended the
- * vote, or 'unavailable' when Gov Hub did not answer.
+ * Gov Hub's view of a ballot: an early stop or published results, status 'open' with a later closesAt when an
+ * outage extended the vote, or 'unavailable' when Gov Hub did not answer. null = Gov Hub holds no such ballot.
  */
 export type BallotOverride =
   | { status: 'closed' | 'published' | 'open' | 'scheduled'; publishedAt: string | null; closesAt?: string }
