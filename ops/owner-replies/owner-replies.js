@@ -27,6 +27,8 @@ const LOGS = path.join(DIR, 'logs');
 const RELAY = process.env.OWNER_MAIL_RELAY || 'https://relay.shiftshapr.com';
 const CLAUDE_ENV = path.join(HOME, '.config', 'dp-batch', 'claude.env');
 const MAX_ATTEMPTS = 2;
+// systemd's PATH has no ~/.local/bin, where Claude Code lives on box #2.
+const CLAUDE_BIN = process.env.CLAUDE_BIN || (fs.existsSync(path.join(HOME, '.local', 'bin', 'claude')) ? path.join(HOME, '.local', 'bin', 'claude') : 'claude');
 
 const log = (...a) => console.log(new Date().toISOString(), ...a);
 const safeId = (id) => id.replace(/[^A-Za-z0-9_.:-]/g, '_').replace(/:/g, '_');
@@ -55,11 +57,11 @@ function claudeToken() {
 function runClaude(item, { spawn = spawnSync } = {}) {
   const prompt = fs.readFileSync(path.join(__dirname, 'prompt.md'), 'utf8') + '\n' + item.text;
   const logFile = path.join(LOGS, `${safeId(item.id)}.log`);
-  const r = spawn('claude', ['-p', prompt, '--permission-mode', 'bypassPermissions', '--output-format', 'text'], {
+  const r = spawn(CLAUDE_BIN, ['-p', prompt, '--permission-mode', 'bypassPermissions', '--output-format', 'text'], {
     cwd: HOME, encoding: 'utf8', timeout: 2 * 60 * 60 * 1000, maxBuffer: 32 * 1024 * 1024,
     env: { ...process.env, CLAUDE_CODE_OAUTH_TOKEN: claudeToken() },
   });
-  fs.appendFileSync(logFile, `--- ${new Date().toISOString()} exit ${r.status}\n${r.stdout || ''}\n${r.stderr || ''}\n`);
+  fs.appendFileSync(logFile, `--- ${new Date().toISOString()} exit ${r.status}${r.error ? ' ' + r.error.message : ''}\n${r.stdout || ''}\n${r.stderr || ''}\n`);
   return { ok: r.status === 0 && !!(r.stdout || '').trim(), report: (r.stdout || '').trim(), status: r.status, logFile };
 }
 
