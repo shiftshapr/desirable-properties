@@ -185,18 +185,25 @@ function ClaimPanel({
   return (
     <div className="mt-3 rounded-lg border border-violet-700/60 bg-violet-950/30 p-3 text-sm text-violet-100">
       <p className="font-semibold text-white">
-        Substack claim · @{claim.handle} · {claim.claimed ? 'claimed' : 'not claimed yet'}
+        Claiming by @{claim.handle} · {claim.claimed ? 'claimed' : 'not claimed yet'}
       </p>
+      {!claim.claimed ? (
+        <p className="mt-1">
+          Only you see this box. To take over the pad, @{claim.handle} presses &ldquo;get my code&rdquo; on this page, then
+          replies on Substack with that code. Their request shows up below. When you see their reply, paste its link next to
+          the code and press Verify.
+        </p>
+      ) : null}
       {target ? (
         <p className="mt-1">
-          The code is posted at{' '}
+          They will post the code as a reply to your comment at{' '}
           <a className="text-sky-300 underline" href={target} target="_blank" rel="noopener noreferrer">
             {target}
           </a>{' '}
-          (or in a Note). Check that the reply comes from @{claim.handle}, the post&apos;s author.
+          (or in a Substack Note). Before you verify, check the reply really comes from @{claim.handle}.
         </p>
       ) : null}
-      {claims.length === 0 ? <p className="mt-1 text-violet-200/80">Nobody has asked for a code yet.</p> : null}
+      {claims.length === 0 ? <p className="mt-1 text-violet-200/80">@{claim.handle} hasn&apos;t asked for a code yet, so there is nothing to do.</p> : null}
       <ul className="mt-2 space-y-2">
         {claims.map((c) => (
           <li key={c.id} className="rounded border border-slate-700 p-2">
