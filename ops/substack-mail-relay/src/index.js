@@ -13,7 +13,7 @@
 // fetch  POST /jobs/send       box jobs send owner mail here; it arrives from JOBS_ADDRESS with Reply-To JOBS_ADDRESS.
 // email  to JOBS_ADDRESS        an authenticated reply from the owner is queued in KV INBOX under "job:".
 // fetch  GET/DELETE /jobs/inbox the box2 owner-replies job reads the queue, acts, and deletes.
-// Secret JOBS_TOKEN (box jobs only; separate from SEND_TOKEN). Vars JOBS_ADDRESS, JOBS_NAME.
+// Auth: var JOBS_TOKEN_SHA256 (hash of the boxes' token) or secret JOBS_TOKEN. Vars JOBS_ADDRESS, JOBS_NAME.
 
 import { EmailMessage } from 'cloudflare:email';
 import PostalMime from 'postal-mime';
@@ -64,8 +64,22 @@ function authorized(request, env, secret = env.SEND_TOKEN) {
   return safeEqual(auth.replace(/^Bearer\s+/i, ''), secret);
 }
 
+/**
+ * Box jobs authenticate with a token that never leaves the boxes: the Worker holds only its SHA-256
+ * (var JOBS_TOKEN_SHA256, hex). JOBS_TOKEN (the plain token as a secret) also works.
+ */
+async function jobsAuthorized(request, env) {
+  const token = (request.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
+  if (!token) return false;
+  if (env.JOBS_TOKEN && safeEqual(token, env.JOBS_TOKEN)) return true;
+  if (!env.JOBS_TOKEN_SHA256) return false;
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(token));
+  const hex = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('');
+  return safeEqual(hex, String(env.JOBS_TOKEN_SHA256).toLowerCase());
+}
+
 async function handleJobsSend(request, env) {
-  if (!env.JOBS_TOKEN || !authorized(request, env, env.JOBS_TOKEN)) return json({ error: 'unauthorized' }, 401);
+  if (!(await jobsAuthorized(request, env))) return json({ error: 'unauthorized' }, 401);
   let payload;
   try { payload = await request.json(); } catch { return json({ error: 'body must be JSON' }, 400); }
   const { subject, text, in_reply_to: inReplyTo } = payload || {};
@@ -81,8 +95,9 @@ async function handleJobsSend(request, env) {
   return json({ ok: true, message_id: messageId });
 }
 
-async function handleInbox(request, env, url, prefix = 'reply', secret = env.SEND_TOKEN) {
-  if (!secret || !authorized(request, env, secret)) return json({ error: 'unauthorized' }, 401);
+async function handleInbox(request, env, url, prefix = 'reply') {
+  const ok = prefix === 'job' ? await jobsAuthorized(request, env) : authorized(request, env);
+  if (!ok) return json({ error: 'unauthorized' }, 401);
   if (request.method === 'GET') {
     const { keys } = await env.INBOX.list({ prefix: `${prefix}:` });
     const items = [];
@@ -199,7 +214,7 @@ export default {
     if (request.method === 'POST' && url.pathname === '/send') return handleSend(request, env);
     if (url.pathname === '/inbox') return handleInbox(request, env, url);
     if (request.method === 'POST' && url.pathname === '/jobs/send') return handleJobsSend(request, env);
-    if (url.pathname === '/jobs/inbox') return handleInbox(request, env, url, 'job', env.JOBS_TOKEN);
+    if (url.pathname === '/jobs/inbox') return handleInbox(request, env, url, 'job');
     if (request.method === 'GET' && url.pathname === '/health') return json({ ok: true });
     return json({ error: 'not found' }, 404);
   },

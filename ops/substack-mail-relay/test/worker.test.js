@@ -238,3 +238,12 @@ test('/jobs/send sends from and Reply-To the jobs address, only to the owner', a
   assert.match(sent[0].raw, /^From: Claude \(jobs\) <claude@reply\.shiftshapr\.com>\r\n/);
   assert.match(sent[0].raw, /\r\nReply-To: <claude@reply\.shiftshapr\.com>\r\n/);
 });
+
+test('/jobs/inbox accepts a token whose SHA-256 matches JOBS_TOKEN_SHA256', async () => {
+  const { createHash } = await import('node:crypto');
+  const e = jobsEnv({ JOBS_TOKEN: undefined, JOBS_TOKEN_SHA256: createHash('sha256').update('box-token').digest('hex') });
+  const ok = await worker.fetch(new Request('https://relay/jobs/inbox', { headers: { authorization: 'Bearer box-token' } }), e);
+  assert.equal(ok.status, 200);
+  const bad = await worker.fetch(new Request('https://relay/jobs/inbox', { headers: { authorization: 'Bearer other' } }), e);
+  assert.equal(bad.status, 401);
+});
