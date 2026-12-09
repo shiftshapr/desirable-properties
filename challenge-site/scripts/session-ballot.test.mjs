@@ -133,7 +133,7 @@ test('GET: signed out sees status only; published shows totals', async () => {
   assert.equal(pub.results.questions[0].outcome.result, 'passed');
 });
 
-// Gov Hub as the store of record (PAD_VOTES_BACKEND=govhub; handoff/specs/pad-votes-govhub-api.md).
+// Gov Hub, the store of record (handoff/specs/pad-votes-govhub-api.md).
 
 test('Gov Hub: an outage extension moves the close later; the status follows it', () => {
   const extended = { status: 'open', publishedAt: null, closesAt: '2026-11-23T06:00:00.000Z' };

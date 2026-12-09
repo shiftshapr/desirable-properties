@@ -2,7 +2,7 @@
  * Voter participation across the weekly session ballots: which ballots each account voted on and its weekly streak.
  * Pure functions. The rows say only that an account voted on a ballot (any answer, Abstain included), never how:
  * owner ruling 25 Nov 2026 (pad votes D5) dropped the non-abstain counts, which showed part of how someone voted.
- * With PAD_VOTES_BACKEND=govhub, Gov Hub computes the same list (services/pad_votes.public_participation).
+ * Gov Hub computes this list (services/pad_votes.public_participation).
  */
 
 /** One row per (ballot, account) that answered at least one question. */

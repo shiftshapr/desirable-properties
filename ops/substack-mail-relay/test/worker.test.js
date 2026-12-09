@@ -151,3 +151,90 @@ test('a reply ("Re: Substack ...") is not treated as a summary', async () => {
   assert.equal(isSummary('Re: Substack replies: 2026-12-05'), false);
   assert.equal(isSummary('Substack weekly review: week of 2026-11-28'), true);
 });
+
+function jobsInbound({ from = 'daveed@bridgit.io', auth = 'mx.cloudflare.net; dkim=pass header.d=bridgit.io header.s=zmail; spf=pass' } = {}) {
+  const raw = [
+    `From: Daveed <${from}>`, 'To: claude@reply.shiftshapr.com', 'Subject: Re: Reminder: pad votes cleanups (needs your yes)',
+    'Message-ID: <j1@bridgit.io>', 'In-Reply-To: <rem1@reply.shiftshapr.com>', 'Content-Type: text/plain; charset=UTF-8', '',
+    'yes, do the pad votes cleanups', '', 'On Wed, 9 Dec 2026 Claude (jobs) <claude@reply.shiftshapr.com> wrote:', '> Each needs your yes', '',
+  ].join('\r\n');
+  return {
+    from, to: 'claude@reply.shiftshapr.com', rejected: null,
+    headers: new Headers({ 'authentication-results': auth }),
+    raw: new Response(raw).body,
+    setReject(r) { this.rejected = r; },
+  };
+}
+
+function memKV() {
+  const m = new Map();
+  return {
+    m,
+    async put(k, v) { m.set(k, v); },
+    async get(k) { return m.get(k) ?? null; },
+    async delete(k) { m.delete(k); },
+    async list({ prefix }) { return { keys: [...m.keys()].filter((k) => k.startsWith(prefix)).map((name) => ({ name })) }; },
+  };
+}
+
+const jobsEnv = (extra = {}) => ({ ...env, JOBS_ADDRESS: 'claude@reply.shiftshapr.com', JOBS_NAME: 'Claude (jobs)', JOBS_TOKEN: 'jobs-secret', INBOX: memKV(), ...extra });
+
+test('reply to a job email is queued under job:, never fires the Substack task', async () => {
+  const calls = mockFetch();
+  const e = jobsEnv();
+  const msg = jobsInbound();
+  await worker.email(msg, e);
+  assert.equal(msg.rejected, null);
+  assert.equal(calls.length, 0);
+  const keys = [...e.INBOX.m.keys()];
+  assert.equal(keys.length, 1);
+  assert.match(keys[0], /^job:/);
+  const item = JSON.parse(e.INBOX.m.get(keys[0]));
+  assert.equal(item.reply, 'yes, do the pad votes cleanups');
+  assert.equal(item.in_reply_to, '<rem1@reply.shiftshapr.com>');
+  assert.match(item.text, /reply to a job email/);
+  assert.match(item.text, /QUOTED ORIGINAL[\s\S]*Each needs your yes/);
+});
+
+test('job replies from strangers or without DKIM are rejected', async () => {
+  const e = jobsEnv();
+  const a = jobsInbound({ from: 'stranger@example.com' });
+  await worker.email(a, e);
+  assert.ok(a.rejected);
+  const b = jobsInbound({ auth: 'mx.cloudflare.net; dkim=none; dmarc=fail header.from=bridgit.io' });
+  await worker.email(b, e);
+  assert.ok(b.rejected);
+  assert.equal(e.INBOX.m.size, 0);
+});
+
+test('/jobs/inbox needs JOBS_TOKEN (not SEND_TOKEN) and only sees job: items', async () => {
+  const e = jobsEnv();
+  await e.INBOX.put('reply:1:a', JSON.stringify({ text: 'substack' }));
+  await e.INBOX.put('job:1:b', JSON.stringify({ text: 'job' }));
+  const noAuth = await worker.fetch(new Request('https://relay/jobs/inbox', { headers: { authorization: 'Bearer send-secret' } }), e);
+  assert.equal(noAuth.status, 401);
+  const r = await worker.fetch(new Request('https://relay/jobs/inbox', { headers: { authorization: 'Bearer jobs-secret' } }), e);
+  const { items } = await r.json();
+  assert.deepEqual(items.map((i) => i.id), ['job:1:b']);
+  const badDel = await worker.fetch(new Request('https://relay/jobs/inbox?id=reply:1:a', { method: 'DELETE', headers: { authorization: 'Bearer jobs-secret' } }), e);
+  assert.equal(badDel.status, 400);
+  const del = await worker.fetch(new Request('https://relay/jobs/inbox?id=job:1:b', { method: 'DELETE', headers: { authorization: 'Bearer jobs-secret' } }), e);
+  assert.equal(del.status, 200);
+  assert.equal(e.INBOX.m.has('job:1:b'), false);
+  assert.equal(e.INBOX.m.has('reply:1:a'), true);
+});
+
+test('/jobs/send sends from and Reply-To the jobs address, only to the owner', async () => {
+  const sent = [];
+  const e = jobsEnv({ OUTBOX: { send: async (m) => sent.push(m) } });
+  const bad = await worker.fetch(new Request('https://relay/jobs/send', { method: 'POST', headers: { authorization: 'Bearer send-secret' }, body: '{}' }), e);
+  assert.equal(bad.status, 401);
+  const ok = await worker.fetch(new Request('https://relay/jobs/send', {
+    method: 'POST', headers: { authorization: 'Bearer jobs-secret' },
+    body: JSON.stringify({ subject: 'Reminder: x (needs your yes)', text: 'hi', to: 'else@x.com' }),
+  }), e);
+  assert.equal(ok.status, 200);
+  assert.equal(sent[0].to, 'daveed@bridgit.io');
+  assert.match(sent[0].raw, /^From: Claude \(jobs\) <claude@reply\.shiftshapr\.com>\r\n/);
+  assert.match(sent[0].raw, /\r\nReply-To: <claude@reply\.shiftshapr\.com>\r\n/);
+});
