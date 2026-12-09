@@ -7,6 +7,7 @@ import ActivityPatchPreview from '@/components/workgroup/ActivityPatchPreview';
 import ReviewCommentsSection from '@/components/workgroup/ReviewCommentsSection';
 import PrepublishCheck from '@/components/workgroup/PrepublishCheck';
 import ReviewAskDeepi from '@/components/workgroup/ReviewAskDeepi';
+import AnchorSuggestion from '@/components/workgroup/AnchorSuggestion';
 import ReviewReviseForm from '@/components/workgroup/ReviewReviseForm';
 import { isMtpItem } from '@/lib/dp-mtp';
 import SectionLabel from '@/components/workgroup/SectionLabel';
@@ -1050,40 +1051,7 @@ function AnchorFlag({
   onKeep: () => void;
 }) {
   const flag = item.anchorEval!;
-  return (
-    <div className="mt-3 rounded-lg border border-amber-800/60 bg-amber-950/20 px-3 py-2 text-sm">
-      <p className="font-medium text-amber-100">Claude suggests a better place for this</p>
-      <p className="mt-1 text-slate-300">{flag.reason}</p>
-      <p className="mt-2 text-xs text-slate-400">
-        Suggested: {flag.suggestedMode === 'insert' ? 'above' : 'below'} “{snippet(flag.suggestedPassage.replace(/^#{1,6}\s+/, ''), 180)}”
-      </p>
-      {canAct ? (
-        <>
-        <div className="mt-2 flex flex-wrap gap-2">
-          <button
-            type="button"
-            onClick={onMove}
-            className="rounded-lg border border-amber-700 px-3 py-1 text-sm text-amber-100 hover:border-amber-400"
-          >
-            Move to suggested passage…
-          </button>
-          <button
-            type="button"
-            onClick={onKeep}
-            className="rounded-lg px-3 py-1 text-sm text-slate-400 hover:text-slate-200"
-          >
-            Keep it where it is
-          </button>
-        </div>
-        <p className="mt-1 text-xs text-slate-500">
-          Move opens the Approve with changes form below, set to that passage. Nothing moves until you file it there.
-        </p>
-        </>
-      ) : (
-        <p className="mt-1 text-xs text-slate-500">Co-editors decide whether to move it.</p>
-      )}
-    </div>
-  );
+  return <AnchorSuggestion flag={flag} canAct={canAct} onMove={onMove} onKeep={onKeep} />;
 }
 
 function kindLabel(item: ReviewQueueItem): string {

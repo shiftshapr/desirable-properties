@@ -43,7 +43,7 @@
     "test:next-session-proposals": "node --experimental-strip-types --test scripts/next-session-proposals.test.mjs",
     "test:option-provenance": "node --experimental-strip-types --import ./scripts/ts-alias-hooks.mjs --test scripts/option-provenance.test.mjs",
     "test:ballot-participation": "node --experimental-strip-types --import ./scripts/ts-alias-hooks.mjs --test scripts/ballot-participation.test.mjs",
-    "test:proposal-pads": "node --experimental-strip-types --import ./scripts/ts-alias-hooks.mjs --test scripts/proposal-pads.test.mjs scripts/pad-summaries.test.mjs scripts/pad-invite.test.mjs",
+    "test:proposal-pads": "node --experimental-strip-types --import ./scripts/ts-alias-hooks.mjs --test scripts/anchor-eval.test.mjs scripts/proposal-pads.test.mjs scripts/pad-summaries.test.mjs scripts/pad-invite.test.mjs",
     "generate:proposal-pad-summaries": "node --experimental-strip-types --import ./scripts/ts-alias-hooks.mjs scripts/generate-proposal-pad-summaries.mjs",
     "test:attribution": "node --experimental-strip-types --import ./scripts/ts-alias-hooks.mjs --test scripts/attribution.test.mjs",
     "test:session-pads": "node --experimental-strip-types --import ./scripts/ts-alias-hooks.mjs --test scripts/session-pads.test.mjs",

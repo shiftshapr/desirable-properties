@@ -35,11 +35,17 @@ export type ReviewStyleCheck = {
 
 /** Claude found a better anchor for this proposal (src/lib/anchor-eval.server.ts). */
 export type ReviewAnchorEval = {
+  /**
+   * move: the anchor is in the chapter but a better place exists. relocate: the anchor is gone (the passage was
+   * rewritten) and this is where the proposal belongs now. covered: the anchor is gone and the current chapter
+   * already says what the proposal adds (no suggested passage).
+   */
+  kind: 'move' | 'relocate' | 'covered';
   reason: string;
   confidence: string | null;
-  /** The chapter block (Markdown) Claude suggests; Revise sends it as the new anchor. */
+  /** The chapter block (Markdown) Claude suggests; Revise sends it as the new anchor. Empty when covered. */
   suggestedPassage: string;
-  suggestedMode: 'insert' | 'insert_after';
+  suggestedMode: 'replace' | 'insert' | 'insert_after';
   evaluatedAt: string;
   model: string | null;
 };
