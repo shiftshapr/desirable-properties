@@ -36,9 +36,46 @@ export function reviewHours(draftVisibleAt: string) {
   };
 }
 
+/** Wall-clock parts of an instant in a time zone. */
+function zoned(ms: number, timeZone: string) {
+  const parts = new Intl.DateTimeFormat('en-US', { timeZone, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric' }).formatToParts(new Date(ms));
+  const n = (t: string) => Number(parts.find((x) => x.type === t)?.value ?? 0);
+  return { y: n('year'), mo: n('month'), d: n('day'), h: n('hour'), mi: n('minute'), s: n('second') };
+}
+
+/** The instant of a wall-clock time on a calendar day in a time zone (handles daylight saving). */
+function atZoned(y: number, mo: number, d: number, h: number, mi: number, timeZone: string): number {
+  let guess = Date.UTC(y, mo - 1, d, h, mi);
+  for (let i = 0; i < 3; i++) {
+    const z = zoned(guess, timeZone);
+    const diff = Date.UTC(z.y, z.mo - 1, z.d, z.h, z.mi) - Date.UTC(y, mo - 1, d, h, mi);
+    if (!diff) break;
+    guess -= diff;
+  }
+  return guess;
+}
+
+/**
+ * When a session's phase clock starts (process setting phaseClock, as in force at the opening): the opening itself, or
+ * the first daily `time` in `timeZone` at or after it, so every close lands on that hour and no window is shortened.
+ */
+export function clockStart(draftVisibleAt: string): string {
+  const clock = setting('phaseClock', draftVisibleAt);
+  if (clock.kind !== 'daily') return draftVisibleAt;
+  const open = Date.parse(draftVisibleAt);
+  const [hh, mm] = clock.time.split(':').map(Number);
+  const z = zoned(open, clock.timeZone);
+  let at = atZoned(z.y, z.mo, z.d, hh, mm, clock.timeZone);
+  if (at < open) {
+    const next = new Date(Date.UTC(z.y, z.mo - 1, z.d + 1));
+    at = atZoned(next.getUTCFullYear(), next.getUTCMonth() + 1, next.getUTCDate(), hh, mm, clock.timeZone);
+  }
+  return new Date(at).toISOString().replace('.000Z', 'Z');
+}
+
 export function reviewTimes(draftVisibleAt: string): ReviewTimes {
   const { REVIEW_WINDOW_HOURS, SCREENING_HOURS, VOTING_PERIOD_HOURS } = reviewHours(draftVisibleAt);
-  const reviewCloses = addHours(draftVisibleAt, REVIEW_WINDOW_HOURS);
+  const reviewCloses = addHours(clockStart(draftVisibleAt), REVIEW_WINDOW_HOURS);
   const screeningCloses = addHours(reviewCloses, SCREENING_HOURS);
   return { opens: draftVisibleAt, reviewCloses, screeningCloses, votingCloses: addHours(screeningCloses, VOTING_PERIOD_HOURS) };
 }
@@ -52,7 +89,7 @@ export function reviewSchedule(draftVisibleAt: string, openedBy = 'Daveed Benjam
       by: openedBy,
       at: t.opens,
       scheduled: true,
-      note: `Approved by the host. The ${REVIEW_WINDOW_HOURS}-hour review closes ${pacificWithUtc(t.reviewCloses)}. Then the interim council screens the ballot for ${SCREENING_HOURS} hours, and voting runs ${VOTING_PERIOD_HOURS} hours, to ${pacificWithUtc(t.votingCloses)}.`,
+      note: `Approved by the host. The ${REVIEW_WINDOW_HOURS}-hour review${t.opens === clockStart(t.opens) ? '' : ` (counted from ${pacificWithUtc(clockStart(t.opens))})`} closes ${pacificWithUtc(t.reviewCloses)}. Then the interim council screens the ballot for ${SCREENING_HOURS} hours, and voting runs ${VOTING_PERIOD_HOURS} hours, to ${pacificWithUtc(t.votingCloses)}.`,
     },
     {
       phase: 'Community verification closed',
