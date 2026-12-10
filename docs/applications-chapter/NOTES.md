@@ -19,6 +19,10 @@ Companion to `APPLICATIONS-CHAPTER-DRAFT.md` (draft r00, 8 Dec 2026). Not yet on
 
 Every DP section cited was checked against the chapter headings in `desirableproperties-book/content/local/`.
 
+## 2a. Overweb framing (owner, 10 Dec)
+
+The Overweb is not an application. Call it the Overweb substrate: an overlay application environment, a commons above the webpage. Describe it through the DP-to-code circuit (DPs → ML-REQ → ML-ADR → code, community in the loop): the Overweb substrate draws on the properties according to the requirements the community sets, so the chapter lists no DP sections "it draws on" and it has no column in the section 6 table. Source for the circuit: `docs/DP-LOOP-OPS.md`, the start-here page, and the 7 Dec session (00:44:05).
+
 ## 3. Rules applied
 
 - **No build state** (owner, 6 Dec). Canopi and Early Warning are described by what they do, never by how far along they are. Left out on purpose from Micah's talk: "working prototype", "every alert is simulated", "not connected to any live source", "a second version built with the public SDK". His pilot proposal is kept, since the chapter is for "pilot demonstrations".

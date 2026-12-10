@@ -1,10 +1,10 @@
 [
  {
   "slug": "apps-four-on-one-layer",
-  "heading": "Four applications, one layer",
+  "heading": "Three applications, one commons",
   "eyebrow": "What Becomes Possible \u00b7 Purpose of this chapter",
-  "caption": "The Overweb is the shared layer above the page. Canopi is an application on it. Early Warning and the civic prototype bring the properties to one concrete problem each.",
-  "alt": "Four stacked bands. At the bottom, pages people already use. Above them, the Overweb, the shared layer where identity, provenance, governance and containment persist across platforms. Above that, Canopi, conversation anchored to the page. At the top, Early Warning, alerts that carry their proof, and prototyping community-governed AI, a civic prototype in a participating city."
+  "caption": "The Overweb substrate is the commons above the page. Canopi is an application in it. Early Warning and the civic prototype bring the properties to one concrete problem each.",
+  "alt": "Four stacked bands. At the bottom, pages people already use. Above them, the Overweb substrate, the commons above the page, an overlay application environment shaped by requirements the community sets. Above that, Canopi, an application in the commons: conversation anchored to the page. At the top, Early Warning, alerts that carry their proof, and prototyping community-governed AI, a civic prototype in a participating city."
  },
  {
   "slug": "apps-early-warning-card",
@@ -19,5 +19,12 @@
   "eyebrow": "What Becomes Possible, section 5 \u00b7 Prototyping community-governed AI",
   "caption": "Section 5.2, from Laura Del Campo\u2019s proposal. Findings, disagreements, limitations and lessons are documented so the community can evaluate the results and revise its approach.",
   "alt": "A loop of six steps: listen, deliberate, prototype, test, measure (by societal return on investment), improve, and back to listen. In the centre: people govern; AI assists with understanding and coordination."
+ },
+ {
+  "slug": "apps-dp-to-code",
+  "heading": "From properties to code",
+  "eyebrow": "What Becomes Possible, section 2 \u00b7 The Overweb substrate",
+  "caption": "Section 2.2. A property never goes straight to code: it passes through requirements the community can read, contest and set.",
+  "alt": "Four steps left to right: Desirable Properties, what must be true; requirements (ML-REQ), what systems must satisfy; architecture decisions (ML-ADR), what we choose and why; code, the Overweb substrate built in public. The community is in the loop at every step, and a revised property flows through to the requirements, decisions and code that depend on it."
  }
 ]

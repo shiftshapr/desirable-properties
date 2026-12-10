@@ -6,13 +6,13 @@
 
 The twenty-four Desirable Properties are written one at a time. Each names a condition, the threats it answers and the mechanisms that carry it. But no one meets a property on its own. A person meets an application: a place to read, an alert, a decision their city is about to make. Whatever an application does well or badly, it does through many properties at once.
 
-This chapter shows that meeting point. It describes four applications, each proposed or presented in the community's sessions, and traces which properties each one draws on, how they combine, and what each still leaves open. On 30 November the community voted to add "a chapter of cross-DP use cases and pilot demonstrations, as examples of what becomes possible". This is that chapter.
+This chapter shows that meeting point. It describes the Overweb substrate, the commons above the page that applications are meant to run in, and three applications on it, each proposed or presented in the community's sessions. It traces which properties each one draws on, how they combine, and what each still leaves open. On 30 November the community voted to add "a chapter of cross-DP use cases and pilot demonstrations, as examples of what becomes possible". This is that chapter.
 
 Like the Introduction, it is non-normative. It adds no property and no requirement, and it does not certify any application. An application described here is an example of the properties working together, not a statement that it satisfies them.
 
-![Four applications, one layer](figures/apps-four-on-one-layer.png)
+![Three applications, one commons](figures/apps-four-on-one-layer.png)
 
-*Figure: The Overweb is the shared layer above the page. Canopi is an application on that layer. Early Warning and a community-governed civic AI prototype are uses that bring the properties to a concrete problem.*
+*Figure: The Overweb substrate is the commons above the page, an overlay application environment. Canopi is an application in it. Early Warning and a community-governed civic AI prototype are uses that bring the properties to a concrete problem.*
 
 ## **1\. Why Applications Belong in the Book**
 
@@ -28,7 +28,7 @@ The applications are also not endorsed over others. They are here because member
 
 ### **1.3 How to Read Each Application**
 
-Each application follows the same shape:
+Section 2, on the Overweb substrate, describes the environment the applications run on. Each application after it follows the same shape:
 
 - **The problem**: what the application responds to, in its proposer's terms.
 - **The application**: what it does, at the point where people meet it.
@@ -38,32 +38,40 @@ Each application follows the same shape:
 
 The open questions come only from the proposer's own words or from the text of the Desirable Properties. This chapter does not add questions of its own.
 
-## **2\. The Overweb: A Shared Layer Above the Page**
+## **2\. The Overweb Substrate: A Commons Above the Page**
 
-### **2.1 The Problem**
+The Overweb is not one of the applications in this chapter. It is the substrate they are meant to run on: an overlay application environment, a commons above the webpage. This chapter calls it the Overweb substrate. It comes first because the other three sit on it, and because the way it is shaped shows how the Desirable Properties are meant to reach code.
 
-The Desirable Properties began as a challenge to define the next level of the Internet before its protocols are locked in. Each property names something that should hold for anyone, on any page. That raises a practical question: where do the properties live? A property that one site honors and the next ignores does not travel with the person.
+### **2.1 What the Overweb Substrate Is**
 
-### **2.2 The Application**
+The Overweb is the coordination layer the book's requirements and architecture decisions describe: a Meta-Layer where trust, context, presence and governance persist across platforms. As a substrate it carries what overlays, smart tags, presence, filters, meta-communities and governance all rely on, so that applications built on it share one identity space and one security model, and one way of managing how AI agents act in that environment, kept as lightweight and protocol-agnostic as possible.
 
-The Overweb is the coordination layer the book's requirements and architecture decisions describe: a working Meta-Layer where trust, context, presence and governance persist across platforms. The path runs from properties to requirements, from requirements to architecture decision records, and from those to the Overweb itself. It is a substrate for overlays, smart tags, presence, filters, meta-communities and governance, so that applications built on it share one identity space, one security model and one way of managing how AI agents act in that environment, kept as lightweight and protocol-agnostic as possible.
+It is a commons rather than a platform. No single operator owns what sits above the page. Communities govern their own spaces in it, and applications from many builders coexist on the same page.
 
 The Overweb also has a history the book already records. The first edition of *The Metaweb* described the Overweb as a community-governed space with its own Bill of Rights, and the Rights chapter of this book grew from those rights. The Rights chapter widened their scope to the whole Meta-Layer; the Overweb is one place where communities can adopt them.
 
-### **2.3 Properties It Draws On**
+### **2.2 From Properties to Code**
 
-The Overweb is where the properties are meant to hold together, so it draws on all twenty-four. Some carry its shape more than others:
+The Overweb substrate is shaped by a circuit that runs from the Desirable Properties to code, with the community in the loop at each step:
 
-- **DP1** §6 and §7: federated strong authentication as the entry condition, and sociotechnical zones as trust contexts.
-- **DP5**: names as portable anchors for people, artifacts, communities, overlays, smart tags and virtual spaces.
-- **DP8** §10.1: overlay-based governance.
-- **DP12** §5.2 and §5.3: zone-scoped governance and policy as executable objects.
-- **DP13**: containment that bounds what AI agents in the layer can do.
-- **DP24** §6 and §7: the layer model, and one shared launcher so that many overlays can coexist on a page without covering, crowding or imitating one another.
+- **Desirable Properties**: what must be true, written and approved by the community. This book.
+- **Requirements (ML-REQ)**: what systems must satisfy, stated as testable requirements derived from the accepted properties.
+- **Architecture decision records (ML-ADR)**: what is chosen, and why, with the rationale written down.
+- **Code**: the Overweb substrate built to those decisions, in public.
 
-### **2.4 What It Shows**
+The circuit keeps running. When a property is revised, the requirements derived from it are revisited, and the decisions and code that depend on them follow. A property is never turned straight into code: it passes through requirements the community can read, contest and set.
 
-A layer makes the properties portable. When identity, provenance, governance and containment live above the page, an application does not have to rebuild them, and a person does not lose them when they move from one site to another. Every other application in this chapter relies on that.
+![From properties to code](figures/apps-dp-to-code.png)
+
+*Figure: The DP-to-code circuit. Each step is published, and the community is in the loop at every one.*
+
+### **2.3 How the Overweb Substrate Draws on the Properties**
+
+The Overweb substrate draws on the properties through the requirements the community sets. Which properties weigh most, and how each is met, is decided step by step in that circuit, not in this chapter. Some properties already name its shape: DP8 §10.1 describes overlay-based governance, and DP24 §6 and §7 describe the layers and a shared launcher so that many overlays can coexist on a page without covering, crowding or imitating one another. DP4 already treats a concrete choice, adopting a particular data-protection protocol, as "an Overweb ADR decision, not a DP4 requirement".
+
+### **2.4 What It Means for the Applications**
+
+A commons above the page makes the properties portable. When identity, provenance, governance and containment are set once, in the environment, an application does not have to rebuild them, and a person does not lose them when they move from one site to another. Each of the applications that follow relies on that.
 
 ### **2.5 Open Questions**
 
@@ -209,26 +217,26 @@ From the proposal:
 
 ## **6\. What the Applications Show Together**
 
-| Property | Overweb | Canopi | Early Warning | Civic prototype |
-|---|---|---|---|---|
-| DP1 Federated Authentication & Accountability | ● | ● | ● | |
-| DP2 Participant Agency | ● | ● | ● | ● |
-| DP4 Data Sovereignty and Privacy | ● | ● | ● | ● |
-| DP12 Community-based AI Governance | ● | | | ● |
-| DP13 AI Containment | ● | | | ● |
-| DP14 Trust and Transparency | ● | ● | ● | ● |
-| DP15 Security and Provenance | ● | ● | ● | |
-| DP22 Civic Memory | | ● | | ● |
-| DP23 Universal Participation | ● | | ● | ● |
-| DP24 Cross-Layer Resilience | ● | ● | ● | |
+| Property | Canopi | Early Warning | Civic prototype |
+|---|---|---|---|
+| DP1 Federated Authentication & Accountability | ● | ● | |
+| DP2 Participant Agency | ● | ● | ● |
+| DP4 Data Sovereignty and Privacy | ● | ● | ● |
+| DP12 Community-based AI Governance | | | ● |
+| DP13 AI Containment | | | ● |
+| DP14 Trust and Transparency | ● | ● | ● |
+| DP15 Security and Provenance | ● | ● | |
+| DP22 Civic Memory | ● | | ● |
+| DP23 Universal Participation | | ● | ● |
+| DP24 Cross-Layer Resilience | ● | ● | |
 
 *Table: Where each application draws most. Every application draws on more properties than are marked.*
 
-Three patterns run through all four.
+Three patterns run through all three applications.
 
 **Trust is shown where it is needed.** A badge beside a passage, a source on an alert card, a record of how a civic summary was made: each puts the evidence for trusting something at the point where a person decides. This is DP14 and DP15 doing their work at the interface.
 
-**People stay in the loop.** None of the four hands a consequential decision to a system. The person decides whether to act on an alert, whether to be seen, and, in a city, what to govern and how to measure it.
+**People stay in the loop.** None of the three hands a consequential decision to a system. The person decides whether to act on an alert, whether to be seen, and, in a city, what to govern and how to measure it.
 
 **Things come to where people already are.** None asks people to move to a new platform. The layer sits above the pages they already use, and the civic prototype connects tools and institutions that already exist.
 
