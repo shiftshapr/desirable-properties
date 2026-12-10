@@ -60,7 +60,7 @@ add('apps-dp-to-code', 'What Becomes Possible, section 2 · The Overweb substrat
 def metaweb():
     b = ''
     # layers above the page
-    lay = [('Other layers', C['muted'], 'Built by other communities, for other purposes', [('…', None)]),
+    lay = [('Other layers', C['muted'], 'Built by other organizations and enterprises, for other purposes', [('…', None)]),
            ('The Overweb', C['leaf'], 'The layer that sets out to afford basic human digital rights', [('Many Canopis', None), ('Early Warning', None), ('Civic prototype', None), ('Many more', None)])]
     y = 0
     for name, col, sub, apps in lay:
@@ -83,7 +83,7 @@ def metaweb():
 b, h = metaweb()
 add('apps-layers-of-the-metaweb', 'What Becomes Possible, section 2.2 · One layer among layers', 'The Overweb among the layers of the Metaweb', b, h,
     'Section 2.2. Many layers can sit above the page. The Overweb hosts many applications, including many like Canopi, and none of them is the Overweb.',
-    'Two layers above the pages people already use. A dashed layer of other layers, built by other communities for other purposes. The Overweb, the layer that sets out to afford basic human digital rights, holding many applications: many Canopis, Early Warning, the civic prototype, and many more. Together, existing websites and the layers above them make the Metaweb.')
+    'Two layers above the pages people already use. A dashed layer of other layers, built by other organizations and enterprises, for other purposes. The Overweb, the layer that sets out to afford basic human digital rights, holding many applications: many Canopis, Early Warning, the civic prototype, and many more. Together, existing websites and the layers above them make the Metaweb.')
 
 json.dump(FIGS, open('/tmp/appfigs/out/figures.json', 'w'), indent=1)
 print(len(FIGS))

@@ -52,7 +52,7 @@ The Overweb also has a history the book already records. The first edition of *T
 
 ### **2.2 One Layer Among Layers**
 
-The Metaweb is the web as it becomes with a Meta-Layer above it: existing websites plus the shared overlay of spaces, names, communities and tools that connects them. The Meta-Layer need not be a single layer. There can be many layers above the page, built by different communities for different purposes, and a person may move among several of them.
+The Metaweb is the web as it becomes with a Meta-Layer above it: existing websites plus the shared overlay of spaces, names, communities and tools that connects them. The Meta-Layer need not be a single layer. There can be many layers above the page, built by other organizations and enterprises for other purposes, and a person may move among several of them.
 
 The Overweb is one of those layers. What sets it apart is its intent: it is the layer that sets out to afford basic human digital rights. The first edition of *The Metaweb* put the contrast plainly: "You have rights on the Overweb. You don't have rights on Today's Web. Depending on where you are, you may have rights on the Metaweb." Other layers may honor some of those rights, or none. The Overweb is meant to make them part of the substrate itself, so that every application on it inherits them.
 
