@@ -10,9 +10,14 @@
  * Switches on the clock without a reload. Staging hosts and localhost can preview with ?v1phase=before|during|after.
  * Rendered in a shadow root, so the host site's CSS doesn't touch it. Optional on the mount:
  *   data-site="The Overweb"   names the host site in the analytics source parameter
+ *   data-substack="off"       don't add the estate Substack panel below this one
+ *
+ * Also loads /estate/substack-panel.js from the same server: the latest post from this site's Substack sits below
+ * this panel by default (see that file).
  */
 (function () {
   'use strict';
+  var SELF = document.currentScript && document.currentScript.src;
   var LAUNCH_AT = Date.parse('2026-11-13T18:00:00Z');
   var END_AT = Date.parse('2026-11-13T19:00:00Z');
   var DP = 'https://desirableproperties.org';
@@ -101,7 +106,20 @@
     }
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountAll);
-  else mountAll();
+  function loadSubstackPanel() {
+    if (window.__estateSubstackPanel || document.querySelector('script[src*="/estate/substack-panel.js"]')) return;
+    var s = document.createElement('script');
+    s.src = SELF ? new URL('substack-panel.js', SELF).toString() : DP + '/estate/substack-panel.js';
+    s.defer = true;
+    document.head.appendChild(s);
+  }
+
+  function start() {
+    mountAll();
+    loadSubstackPanel();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
   setInterval(mountAll, 30000);
 })();
