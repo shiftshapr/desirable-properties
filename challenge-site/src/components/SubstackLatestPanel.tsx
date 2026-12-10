@@ -28,6 +28,7 @@ export default async function SubstackLatestPanel({
   const post = latest?.ok ? latest.post : null;
   if (!latest || !post) return null;
   const url = withUtm(post.url, site);
+  const image = post.image || latest.brandImage;
   const date = postDate(post.publishedAt);
   return (
     <section
@@ -35,10 +36,10 @@ export default async function SubstackLatestPanel({
       className="border-b border-orange-500/40 bg-gradient-to-r from-slate-950 via-slate-900 to-orange-950/40"
     >
       <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-8 sm:flex-row sm:items-center sm:px-6">
-        {post.image ? (
+        {image ? (
           <a href={url} tabIndex={-1} aria-hidden="true" className="block w-full shrink-0 overflow-hidden rounded-lg sm:w-56">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={post.image} alt="" loading="lazy" className="aspect-video w-full object-cover" />
+            <img src={image} alt="" loading="lazy" className="aspect-video w-full object-cover" />
           </a>
         ) : null}
         <div>

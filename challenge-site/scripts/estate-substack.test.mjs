@@ -1,6 +1,7 @@
 // Estate Substack panel: feed parsing, site → publication map, and a cache that stays fresh but never rolls back.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { existsSync } from 'node:fs';
 import {
   createSubstackCache,
   parseSubstackFeed,
@@ -67,6 +68,9 @@ test('maps each estate site to its Substack (owner, 2026-12-10)', () => {
   assert.equal(SUBSTACK_PUBLICATIONS.layers.url, 'https://bridgit.substack.com');
   assert.equal(SUBSTACK_PUBLICATIONS.livethestory.url, 'https://livethestory.substack.com');
   assert.equal(SUBSTACK_PUBLICATIONS.dia.url, 'https://deintelligencia.substack.com');
+  for (const p of Object.values(SUBSTACK_PUBLICATIONS)) {
+    assert.ok(existsSync(new URL(`../public${p.image}`, import.meta.url)), `brand image ${p.image} is committed`);
+  }
 });
 
 function harness(responses) {
@@ -90,6 +94,7 @@ test('reads /feed, serves the cached copy within the ttl, refetches after it', a
   assert.equal(h.calls[0], 'https://gometa.substack.com/feed');
   assert.equal(a.ok, true);
   assert.equal(a.subscribe, 'https://gometa.substack.com/subscribe');
+  assert.equal(a.brandImage, '/estate/substack/gometa.webp');
   assert.equal(a.post.title, 'Superintelligently Wrong');
   h.tick(999);
   assert.equal((await h.cache.get('gometa')).post.title, 'Superintelligently Wrong');

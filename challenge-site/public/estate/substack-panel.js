@@ -79,8 +79,10 @@
     var post = data.post;
     var url = tag(post.url, site);
     var date = day(post.publishedAt);
-    var img = post.image
-      ? '<a class="i" href="' + esc(url) + '" tabindex="-1" aria-hidden="true"><img src="' + esc(post.image) + '" alt="" loading="lazy"></a>'
+    // The post's own image, else the publication's brand image (served next to this script).
+    var src = post.image || (data.brandImage ? API + data.brandImage : '');
+    var img = src
+      ? '<a class="i" href="' + esc(url) + '" tabindex="-1" aria-hidden="true"><img src="' + esc(src) + '" alt="" loading="lazy"></a>'
       : '';
     host.__esRoot.innerHTML =
       '<style>' + CSS + '</style>' +
