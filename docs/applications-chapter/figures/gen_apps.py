@@ -54,8 +54,36 @@ b, h = flow([('Desirable Properties', 'What must be true'), ('Requirements', 'ML
 t, th = T(56, h + 40, 'The community is in the loop at every step. When a property is revised, the requirements, decisions and code that depend on it follow.', 18, C['seed'], 700, width=W - 112)
 b += t; h += th + 24
 add('apps-dp-to-code', 'What Becomes Possible, section 2 · The Overweb substrate', 'From properties to code', b, h,
-    'Section 2.2. A property never goes straight to code: it passes through requirements the community can read, contest and set.',
+    'Section 2.3. A property never goes straight to code: it passes through requirements the community can read, contest and set.',
     'Four steps left to right: Desirable Properties, what must be true; requirements (ML-REQ), what systems must satisfy; architecture decisions (ML-ADR), what we choose and why; code, the Overweb substrate built in public. The community is in the loop at every step, and a revised property flows through to the requirements, decisions and code that depend on it.')
+
+def metaweb():
+    b = ''
+    # layers above the page
+    lay = [('Other layers', C['muted'], 'Built by other communities, for other purposes', [('…', None)]),
+           ('The Overweb', C['leaf'], 'The layer that sets out to afford basic human digital rights', [('Canopi', None), ('Another Canopi', None), ('Early Warning', None), ('Civic prototype', None), ('Many more', None)])]
+    y = 0
+    for name, col, sub, apps in lay:
+        h = 150
+        b += box(56, y, W - 112, h, gen2.SOFT.get(col, C['band']), stroke=col, r=18, sw=2.5, dash=('8 6' if col == C['muted'] else None))
+        t1, _ = T(80, y + 34, name, 20, col, 800); b += t1
+        t2, _ = T(80, y + 58, sub, 14.5, C['muted'], 600); b += t2
+        n = len(apps); gap = 14; iw = (W - 112 - 48 - gap * (n - 1)) / n
+        for i, (a, _) in enumerate(apps):
+            x = 80 + i * (iw + gap)
+            b += box(x, y + 78, iw, 50, C['band'], stroke=C['line'], r=12, sw=1.5)
+            t3, _ = T(x + iw / 2, y + 109, a, 16, C['ink'], 700, 'middle'); b += t3
+        y += h + 16
+    b += box(56, y, W - 112, 70, C['band'], stroke=C['line'], r=18, sw=2)
+    t4, _ = T(80, y + 42, 'Pages people already use', 18, C['ink'], 800); b += t4
+    y += 70 + 24
+    t5, h5 = T(56, y + 10, 'The Metaweb: existing websites plus the layers above them.', 18, C['seed'], 700, width=W - 112)
+    b += t5
+    return b, y + h5
+b, h = metaweb()
+add('apps-layers-of-the-metaweb', 'What Becomes Possible, section 2.2 · One layer among layers', 'The Overweb among the layers of the Metaweb', b, h,
+    'Section 2.2. Many layers can sit above the page. The Overweb hosts many applications, including many like Canopi, and none of them is the Overweb.',
+    'Two layers above the pages people already use. A dashed layer of other layers, built by other communities for other purposes. The Overweb, the layer that sets out to afford basic human digital rights, holding many applications: Canopi, another Canopi, Early Warning, the civic prototype, and many more. Together, existing websites and the layers above them make the Metaweb.')
 
 json.dump(FIGS, open('/tmp/appfigs/out/figures.json', 'w'), indent=1)
 print(len(FIGS))

@@ -24,7 +24,14 @@
   "slug": "apps-dp-to-code",
   "heading": "From properties to code",
   "eyebrow": "What Becomes Possible, section 2 \u00b7 The Overweb substrate",
-  "caption": "Section 2.2. A property never goes straight to code: it passes through requirements the community can read, contest and set.",
+  "caption": "Section 2.3. A property never goes straight to code: it passes through requirements the community can read, contest and set.",
   "alt": "Four steps left to right: Desirable Properties, what must be true; requirements (ML-REQ), what systems must satisfy; architecture decisions (ML-ADR), what we choose and why; code, the Overweb substrate built in public. The community is in the loop at every step, and a revised property flows through to the requirements, decisions and code that depend on it."
+ },
+ {
+  "slug": "apps-layers-of-the-metaweb",
+  "heading": "The Overweb among the layers of the Metaweb",
+  "eyebrow": "What Becomes Possible, section 2.2 \u00b7 One layer among layers",
+  "caption": "Section 2.2. Many layers can sit above the page. The Overweb hosts many applications, including many like Canopi, and none of them is the Overweb.",
+  "alt": "Two layers above the pages people already use. A dashed layer of other layers, built by other communities for other purposes. The Overweb, the layer that sets out to afford basic human digital rights, holding many applications: Canopi, another Canopi, Early Warning, the civic prototype, and many more. Together, existing websites and the layers above them make the Metaweb."
  }
 ]

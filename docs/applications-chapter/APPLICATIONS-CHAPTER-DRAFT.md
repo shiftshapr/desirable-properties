@@ -50,7 +50,19 @@ It is a commons rather than a platform. No single operator owns what sits above 
 
 The Overweb also has a history the book already records. The first edition of *The Metaweb* described the Overweb as a community-governed space with its own Bill of Rights, and the Rights chapter of this book grew from those rights. The Rights chapter widened their scope to the whole Meta-Layer; the Overweb is one place where communities can adopt them.
 
-### **2.2 From Properties to Code**
+### **2.2 One Layer Among Layers**
+
+The Metaweb is the web as it becomes with a Meta-Layer above it: existing websites plus the shared overlay of spaces, names, communities and tools that connects them. The Meta-Layer need not be a single layer. There can be many layers above the page, built by different communities for different purposes, and a person may move among several of them.
+
+The Overweb is one of those layers. What sets it apart is its intent: it is the layer that sets out to afford basic human digital rights. The first edition of *The Metaweb* put the contrast plainly: "You have rights on the Overweb. You don't have rights on Today's Web. Depending on where you are, you may have rights on the Metaweb." Other layers may honor some of those rights, or none. The Overweb is meant to make them part of the substrate itself, so that every application on it inherits them.
+
+The substrate is also not one application. It is meant to host many applications of every kind, including many applications like Canopi, built by different builders and chosen by the people who use them. Those applications draw on the substrate's shared services, such as identity, provenance and governance, rather than each building its own. No one of them is the Overweb, and none controls it.
+
+![The Overweb among the layers of the Metaweb](figures/apps-layers-of-the-metaweb.png)
+
+*Figure: The Metaweb can hold many layers above the page. The Overweb is the one that sets out to afford basic human digital rights, and it hosts many applications.*
+
+### **2.3 From Properties to Code**
 
 The Overweb substrate is shaped by a circuit that runs from the Desirable Properties to code, with the community in the loop at each step:
 
@@ -63,17 +75,17 @@ The circuit keeps running. When a property is revised, the requirements derived 
 
 ![From properties to code](figures/apps-dp-to-code.png)
 
-*Figure: The DP-to-code circuit. Each step is published, and the community is in the loop at every one.*
+*Figure: The DP-to-code circuit (section 2.3). Each step is published, and the community is in the loop at every one.*
 
-### **2.3 How the Overweb Substrate Draws on the Properties**
+### **2.4 How the Overweb Substrate Draws on the Properties**
 
 The Overweb substrate draws on the properties through the requirements the community sets. Which properties weigh most, and how each is met, is decided step by step in that circuit, not in this chapter. Some properties already name its shape: DP8 §10.1 describes overlay-based governance, and DP24 §6 and §7 describe the layers and a shared launcher so that many overlays can coexist on a page without covering, crowding or imitating one another. DP4 already treats a concrete choice, adopting a particular data-protection protocol, as "an Overweb ADR decision, not a DP4 requirement".
 
-### **2.4 What It Means for the Applications**
+### **2.5 What It Means for the Applications**
 
 A commons above the page makes the properties portable. When identity, provenance, governance and containment are set once, in the environment, an application does not have to rebuild them, and a person does not lose them when they move from one site to another. Each of the applications that follow relies on that.
 
-### **2.5 Open Questions**
+### **2.6 Open Questions**
 
 - DP19 asks whether Metaweb, Overweb and related terms are clearly distinguished. The book's glossary defines each, but readers may still meet the names used loosely.
 - DP24 §19 asks: "Should the Meta-Layer honor a signal from a site that does not want to be annotated, and if so, which signal, and with what exceptions?" The answer decides how far any layer above the page can reach.
@@ -87,6 +99,8 @@ The Introduction describes today's Web as a low-coordination environment (§6.1)
 ### **3.2 The Application**
 
 Canopi is an overlay application. It opens as a sidebar beside any page, through a browser extension or embedded by a site, and lets people leave notes on the page itself or anchored to a passage within it. Others reply to, quote, bookmark and react to those notes. Notes belong to communities, so a reader sees the conversations of the communities they chose, and a badge beside an anchored passage shows how many posts are there. Participants decide whether others see that they are present.
+
+Canopi is one application on the Overweb substrate, which is meant to host many applications like it. It is designed to draw on the substrate's shared services as they become available, rather than keep its own.
 
 Canopi works asynchronously on purpose. It uses stigmergy: people leave traces on a page or passage, and others build on them later, the way ants coordinate through what they leave behind. The conversation stays where the text is, so a reader who arrives a month later finds it.
 
