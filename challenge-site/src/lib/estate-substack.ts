@@ -21,14 +21,16 @@ export type SubstackPublication = {
   url: string;
   /** Fallback title until the feed's own <title> is read. */
   title: string;
+  /** Brand image (ChatGPT, 2026-12-10), a site path under public/: shown when a post has no image of its own. */
+  image: string;
 };
 
 export const SUBSTACK_PUBLICATIONS: Record<SubstackPubKey, SubstackPublication> = {
-  gometa: { key: 'gometa', url: 'https://gometa.substack.com', title: 'Pro Human-Nature-AI' },
-  layers: { key: 'layers', url: 'https://bridgit.substack.com', title: 'Layers' },
-  livethestory: { key: 'livethestory', url: 'https://livethestory.substack.com', title: 'Best Thing Ever' },
+  gometa: { key: 'gometa', url: 'https://gometa.substack.com', title: 'Pro Human-Nature-AI', image: '/estate/substack/gometa.webp' },
+  layers: { key: 'layers', url: 'https://bridgit.substack.com', title: 'Layers', image: '/estate/substack/layers.webp' },
+  livethestory: { key: 'livethestory', url: 'https://livethestory.substack.com', title: 'Best Thing Ever', image: '/estate/substack/livethestory.webp' },
   // DIA (owner, 2026-12-10)
-  dia: { key: 'dia', url: 'https://deintelligencia.substack.com', title: 'Deintelligencia' },
+  dia: { key: 'dia', url: 'https://deintelligencia.substack.com', title: 'Deintelligencia', image: '/estate/substack/dia.webp' },
 };
 
 /**
@@ -87,6 +89,8 @@ export type SubstackLatest = {
   title: string;
   home: string;
   subscribe: string;
+  /** The publication's brand image, a site path (prefix with the serving origin). */
+  brandImage: string;
   post: SubstackPost | null;
   /** When this copy was fetched from Substack (ISO). */
   fetchedAt: string | null;
@@ -212,6 +216,7 @@ export function createSubstackCache(opts: SubstackCacheOptions) {
       title: p.title,
       home: p.url,
       subscribe: subscribeUrl(p.url),
+      brandImage: p.image,
       post: null,
       fetchedAt: null,
       feedBuiltAt: null,
