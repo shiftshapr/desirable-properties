@@ -100,25 +100,30 @@ The Introduction describes today's Web as a low-coordination environment (§6.1)
 
 Canopi is an overlay application. It opens as a sidebar beside any page, through a browser extension or embedded by a site, and lets people leave notes on the page itself or anchored to a passage within it. Others reply to, quote, bookmark and react to those notes. Notes belong to communities, so a reader sees the conversations of the communities they chose, and a badge beside an anchored passage shows how many posts are there. Participants decide whether others see that they are present.
 
-Canopi runs as a standalone application today. It will be re-engineered to run on the Overweb substrate as the substrate's services become available, and it will then be one of many applications like it there.
+Canopi is a demonstration of many of the elements of the Overweb: overlays beside any page, conversation anchored to passages, communities, presence and visible signals. It does not yet offer many of the Overweb's affordances, such as data sovereignty and AI containment, which belong to the substrate. Canopi runs as a standalone application today. It will be re-engineered to run on the Overweb substrate as the substrate's services become available, and it will then be one of many applications like it there.
 
 Canopi works asynchronously on purpose. It uses stigmergy: people leave traces on a page or passage, and others build on them later, the way ants coordinate through what they leave behind. The conversation stays where the text is, so a reader who arrives a month later finds it.
 
 This book is one place Canopi is used. Readers propose changes to a chapter from the passage itself: a patch changes the text, an insert adds text above or below it. The proposal is anchored to the exact words it concerns and goes to the chapter's co-editors for review. Several proposals in Version 1.1, including the one behind section 5, began this way.
 
-### **3.3 Properties It Draws On**
+### **3.3 Properties It Demonstrates, and Properties It Awaits**
 
-- **DP2** §7: presence that participants shape, with per-zone control over visibility.
-- **DP4** §6.2: personas as context boundaries, so a community sees the persona a person chose to show it.
+The elements Canopi demonstrates draw on:
+
+- **DP2** §7: presence that participants shape, with control over who sees them.
 - **DP8**: the collaborative environment and meta-communities that notes belong to.
 - **DP14** §5.9: signals, such as a badge count, that match the underlying state.
-- **DP15** §5.8: provenance that stays with a note when it is quoted or moved.
 - **DP22** §7.1: memory objects with durable reference, so a conversation can be found again.
-- **DP24** §5.9 and §7: anchors that keep finding their passage, or show that they cannot, and a launcher shared with other overlays.
+- **DP24** §5.9: anchors that keep finding their passage, or show that they cannot.
+
+Other properties describe affordances that the Overweb substrate is meant to carry and that Canopi will draw on once it runs there, among them:
+
+- **DP4**: data sovereignty and privacy, including personas as context boundaries (§6.2).
+- **DP13**: AI containment, bounding what agents can do in the layer.
 
 ### **3.4 What It Shows**
 
-Anchoring turns commentary into context. A note tied to the words it concerns can be checked against them; a proposal tied to a passage can be reviewed where it applies. Together these properties let a page carry its own discussion, which is the Introduction's "context as infrastructure" at the size of a single paragraph.
+Anchoring turns commentary into context. A note tied to the words it concerns can be checked against them; a proposal tied to a passage can be reviewed where it applies. Together these elements let a page carry its own discussion, which is the Introduction's "context as infrastructure" at the size of a single paragraph.
 
 ### **3.5 Open Questions**
 
@@ -233,18 +238,18 @@ From the proposal:
 
 | Property | Canopi | Early Warning | Civic prototype |
 |---|---|---|---|
-| DP1 Federated Authentication & Accountability | ● | ● | |
+| DP1 Federated Authentication & Accountability | | ● | |
 | DP2 Participant Agency | ● | ● | ● |
-| DP4 Data Sovereignty and Privacy | ● | ● | ● |
+| DP4 Data Sovereignty and Privacy | | ● | ● |
 | DP12 Community-based AI Governance | | | ● |
 | DP13 AI Containment | | | ● |
 | DP14 Trust and Transparency | ● | ● | ● |
-| DP15 Security and Provenance | ● | ● | |
+| DP15 Security and Provenance | | ● | |
 | DP22 Civic Memory | ● | | ● |
 | DP23 Universal Participation | | ● | ● |
 | DP24 Cross-Layer Resilience | ● | ● | |
 
-*Table: Where each application draws most. Every application draws on more properties than are marked.*
+*Table: Where each application draws most. Canopi's column shows the elements it demonstrates today. Every application draws on more properties than are marked.*
 
 Three patterns run through all three applications.
 
