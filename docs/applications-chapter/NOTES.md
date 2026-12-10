@@ -32,5 +32,5 @@ Every DP section cited was checked against the chapter headings in `desirablepro
 3. **Laura's DP12 insert is still pending.** DP12 §16 already carries similar pilot language (Sense/Recognize/Connect/Respond/Learn; "pilots should define the challenge, baseline…"). With the insert's substance in this chapter, co-editors could decline or shorten the DP12 insert with a pointer here, or keep both. Owner or co-editor call.
 4. **Credit and consent.** Micah and Laura are named and quoted. Both spoke in public sessions, but neither has seen this text. Send each their section before the vote.
 5. **Placement.** Drafted as the closing chapter after DP24. Micah said "appendix"; the ballot said "a chapter". Alternatives: an appendix, or a part between the Rights chapter and DP1.
-6. **Title.** Draft: "What Becomes Possible: Applications Across the Properties" (echoes the ballot's "examples of what becomes possible"). Alternatives: "Applications: The Properties in Practice", "Use Cases and Pilot Demonstrations".
+6. **Title: decided** (owner, 10 Dec): "What Becomes Possible: Applications Across the Properties".
 7. **Timing.** The freeze is Mon 14 Dec. The chapter was approved in principle by ballot; whether its text needs its own vote before the freeze, or goes to co-editors / the interim council like other 1.1 changes, is the owner's call.
