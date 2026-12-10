@@ -3,8 +3,8 @@
   "slug": "apps-four-on-one-layer",
   "heading": "Three applications, one commons",
   "eyebrow": "What Becomes Possible \u00b7 Purpose of this chapter",
-  "caption": "The Overweb substrate is the commons above the page. Canopi is an application in it. Early Warning and the civic prototype bring the properties to one concrete problem each.",
-  "alt": "Four stacked bands. At the bottom, pages people already use. Above them, the Overweb substrate, the commons above the page, an overlay application environment shaped by requirements the community sets. Above that, Canopi, an application in the commons: conversation anchored to the page. At the top, Early Warning, alerts that carry their proof, and prototyping community-governed AI, a civic prototype in a participating city."
+  "caption": "The Overweb substrate is the commons above the page. Canopi is an application above the page, to be re-engineered onto the substrate. Early Warning and the civic prototype bring the properties to one concrete problem each.",
+  "alt": "Four stacked bands. At the bottom, pages people already use. Above them, the Overweb substrate, the commons above the page, an overlay application environment shaped by requirements the community sets. Above that, Canopi, an application above the page to be re-engineered onto the substrate: conversation anchored to the page. At the top, Early Warning, alerts that carry their proof, and prototyping community-governed AI, a civic prototype in a participating city."
  },
  {
   "slug": "apps-early-warning-card",
@@ -32,6 +32,6 @@
   "heading": "The Overweb among the layers of the Metaweb",
   "eyebrow": "What Becomes Possible, section 2.2 \u00b7 One layer among layers",
   "caption": "Section 2.2. Many layers can sit above the page. The Overweb hosts many applications, including many like Canopi, and none of them is the Overweb.",
-  "alt": "Two layers above the pages people already use. A dashed layer of other layers, built by other communities for other purposes. The Overweb, the layer that sets out to afford basic human digital rights, holding many applications: Canopi, another Canopi, Early Warning, the civic prototype, and many more. Together, existing websites and the layers above them make the Metaweb."
+  "alt": "Two layers above the pages people already use. A dashed layer of other layers, built by other communities for other purposes. The Overweb, the layer that sets out to afford basic human digital rights, holding many applications: many Canopis, Early Warning, the civic prototype, and many more. Together, existing websites and the layers above them make the Metaweb."
  }
 ]

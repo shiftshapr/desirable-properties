@@ -12,7 +12,7 @@ def layers():
     b = ''
     rows = [
         ('Uses that bring the properties to a problem', C['seed'], [('Early Warning', 'Alerts that carry their proof'), ('Prototyping community-governed AI', 'A civic prototype in a participating city')]),
-        ('An application in the commons', C['sky'], [('Canopi', 'Conversation anchored to the page')]),
+        ('An application above the page, to move onto the substrate', C['sky'], [('Canopi', 'Conversation anchored to the page')]),
         ('The commons above the page', C['leaf'], [('The Overweb substrate', 'An overlay application environment, shaped by requirements the community sets')]),
         ('Pages people already use', C['muted'], [('Any web page', None)]),
     ]
@@ -33,8 +33,8 @@ def layers():
 
 b, h = layers()
 add('apps-four-on-one-layer', 'What Becomes Possible · Purpose of this chapter', 'Three applications, one commons', b, h,
-    'The Overweb substrate is the commons above the page. Canopi is an application in it. Early Warning and the civic prototype bring the properties to one concrete problem each.',
-    'Four stacked bands. At the bottom, pages people already use. Above them, the Overweb substrate, the commons above the page, an overlay application environment shaped by requirements the community sets. Above that, Canopi, an application in the commons: conversation anchored to the page. At the top, Early Warning, alerts that carry their proof, and prototyping community-governed AI, a civic prototype in a participating city.')
+    'The Overweb substrate is the commons above the page. Canopi is an application above the page, to be re-engineered onto the substrate. Early Warning and the civic prototype bring the properties to one concrete problem each.',
+    'Four stacked bands. At the bottom, pages people already use. Above them, the Overweb substrate, the commons above the page, an overlay application environment shaped by requirements the community sets. Above that, Canopi, an application above the page to be re-engineered onto the substrate: conversation anchored to the page. At the top, Early Warning, alerts that carry their proof, and prototyping community-governed AI, a civic prototype in a participating city.')
 
 b, h = spec('One alert card', [('Alert level', None), ('Source', 'Who issued it'), ('Location', None), ('Time', None),
                                ('Verification', 'How it was checked'), ('Map', None), ('Mark Safe', 'Tell others you are safe')],
@@ -61,7 +61,7 @@ def metaweb():
     b = ''
     # layers above the page
     lay = [('Other layers', C['muted'], 'Built by other communities, for other purposes', [('…', None)]),
-           ('The Overweb', C['leaf'], 'The layer that sets out to afford basic human digital rights', [('Canopi', None), ('Another Canopi', None), ('Early Warning', None), ('Civic prototype', None), ('Many more', None)])]
+           ('The Overweb', C['leaf'], 'The layer that sets out to afford basic human digital rights', [('Many Canopis', None), ('Early Warning', None), ('Civic prototype', None), ('Many more', None)])]
     y = 0
     for name, col, sub, apps in lay:
         h = 150
@@ -83,7 +83,7 @@ def metaweb():
 b, h = metaweb()
 add('apps-layers-of-the-metaweb', 'What Becomes Possible, section 2.2 · One layer among layers', 'The Overweb among the layers of the Metaweb', b, h,
     'Section 2.2. Many layers can sit above the page. The Overweb hosts many applications, including many like Canopi, and none of them is the Overweb.',
-    'Two layers above the pages people already use. A dashed layer of other layers, built by other communities for other purposes. The Overweb, the layer that sets out to afford basic human digital rights, holding many applications: Canopi, another Canopi, Early Warning, the civic prototype, and many more. Together, existing websites and the layers above them make the Metaweb.')
+    'Two layers above the pages people already use. A dashed layer of other layers, built by other communities for other purposes. The Overweb, the layer that sets out to afford basic human digital rights, holding many applications: many Canopis, Early Warning, the civic prototype, and many more. Together, existing websites and the layers above them make the Metaweb.')
 
 json.dump(FIGS, open('/tmp/appfigs/out/figures.json', 'w'), indent=1)
 print(len(FIGS))

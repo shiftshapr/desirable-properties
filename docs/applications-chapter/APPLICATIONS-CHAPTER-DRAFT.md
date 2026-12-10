@@ -12,7 +12,7 @@ Like the Introduction, it is non-normative. It adds no property and no requireme
 
 ![Three applications, one commons](figures/apps-four-on-one-layer.png)
 
-*Figure: The Overweb substrate is the commons above the page, an overlay application environment. Canopi is an application in it. Early Warning and a community-governed civic AI prototype are uses that bring the properties to a concrete problem.*
+*Figure: The Overweb substrate is the commons above the page, an overlay application environment. Canopi is an application above the page, to be re-engineered onto the substrate. Early Warning and a community-governed civic AI prototype are uses that bring the properties to a concrete problem.*
 
 ## **1\. Why Applications Belong in the Book**
 
@@ -83,7 +83,7 @@ The Overweb substrate draws on the properties through the requirements the commu
 
 ### **2.5 What It Means for the Applications**
 
-A commons above the page makes the properties portable. When identity, provenance, governance and containment are set once, in the environment, an application does not have to rebuild them, and a person does not lose them when they move from one site to another. Each of the applications that follow relies on that.
+A commons above the page makes the properties portable. When identity, provenance, governance and containment are set once, in the environment, an application does not have to rebuild them, and a person does not lose them when they move from one site to another. Each of the applications that follow is meant to rely on that.
 
 ### **2.6 Open Questions**
 
@@ -100,7 +100,7 @@ The Introduction describes today's Web as a low-coordination environment (§6.1)
 
 Canopi is an overlay application. It opens as a sidebar beside any page, through a browser extension or embedded by a site, and lets people leave notes on the page itself or anchored to a passage within it. Others reply to, quote, bookmark and react to those notes. Notes belong to communities, so a reader sees the conversations of the communities they chose, and a badge beside an anchored passage shows how many posts are there. Participants decide whether others see that they are present.
 
-Canopi is one application on the Overweb substrate, which is meant to host many applications like it. It is designed to draw on the substrate's shared services as they become available, rather than keep its own.
+Canopi runs as a standalone application today. It will be re-engineered to run on the Overweb substrate as the substrate's services become available, and it will then be one of many applications like it there.
 
 Canopi works asynchronously on purpose. It uses stigmergy: people leave traces on a page or passage, and others build on them later, the way ants coordinate through what they leave behind. The conversation stays where the text is, so a reader who arrives a month later finds it.
 
