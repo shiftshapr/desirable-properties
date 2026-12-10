@@ -730,6 +730,16 @@ CREATE TABLE IF NOT EXISTS dp_anchor_eval (
   dismissed_at TIMESTAMPTZ
 );
 
+-- Unanchored proposals (passage rewritten since they were filed) get a re-anchor suggestion ('better_elsewhere',
+-- possibly as a replace) or 'covered' when the current chapter already says what they add.
+ALTER TABLE dp_anchor_eval DROP CONSTRAINT IF EXISTS dp_anchor_eval_verdict_check;
+ALTER TABLE dp_anchor_eval
+  ADD CONSTRAINT dp_anchor_eval_verdict_check CHECK (verdict IN ('best', 'better_elsewhere', 'covered'));
+ALTER TABLE dp_anchor_eval DROP CONSTRAINT IF EXISTS dp_anchor_eval_suggested_mode_check;
+ALTER TABLE dp_anchor_eval
+  ADD CONSTRAINT dp_anchor_eval_suggested_mode_check CHECK (suggested_mode IN ('replace', 'insert', 'insert_after'));
+ALTER TABLE dp_anchor_eval ADD COLUMN IF NOT EXISTS lost BOOLEAN NOT NULL DEFAULT false;
+
 -- Claude's last check of a working revision before it is published (src/lib/prepublish-check.server.ts).
 -- decisions: {"<edit index>": {"status": "accepted" | "skipped", "by": "...", "at": "..."}}.
 -- Steering committee notes: a private chat on /steering (src/lib/steering-notes.server.ts).

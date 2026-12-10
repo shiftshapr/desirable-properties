@@ -37,6 +37,13 @@
       "label": "Seats on an elected council",
       "appliesTo": "govhub",
       "history": [{ "value": 7, "from": "2026-11-23T00:00:00Z", "ballot": "meta-governance-2026-11-16", "question": "q11" }]
+    },
+    "phaseClock": {
+      "label": "Phase times",
+      "history": [
+        { "value": { "kind": "opening" }, "from": "2026-11-01T00:00:00Z", "source": "host", "note": "Review, screening and vote counted from the moment the host opened the review (e.g. 8:40 PM)." },
+        { "value": { "kind": "daily", "time": "20:00", "timeZone": "America/Los_Angeles" }, "from": "2026-12-10T08:00:00Z", "source": "host", "note": "Owner, 9 Dec 2026: every phase on the hour at 8 PM Pacific. The clock starts at the first 8 PM PT at or after the opening, so no window is ever shorter than its setting." }
+      ]
     }
   }
 }

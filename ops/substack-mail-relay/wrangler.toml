@@ -14,8 +14,14 @@ RELAY_ADDRESS = "substack@reply.shiftshapr.com"
 RELAY_NAME = "Claude (Substack)"
 # The "Substack reply (email)" scheduled task (created 2026-12-01).
 ROUTINE_ID = "trig_018ZGLqekFLtwfMcGAc2PfDN"
+# Job mail: owner reminders and "needs your yes" emails from box jobs. Replies are queued for box2's
+# owner-replies job (GET /jobs/inbox). Email Routing rule "claude@reply.shiftshapr.com -> this Worker".
+JOBS_ADDRESS = "claude@reply.shiftshapr.com"
+JOBS_NAME = "Claude (jobs)"
+# SHA-256 of the token in box2/box1 ~/.config/owner-replies/env (the token itself never leaves the boxes).
+JOBS_TOKEN_SHA256 = "47aedde5889642a28544c19e7cb83d1d627ba681d528e32fce6879c8c77aa791"
 
-# Secrets (wrangler secret put): SEND_TOKEN, ROUTINE_TOKEN
+# Secrets (wrangler secret put): SEND_TOKEN, ROUTINE_TOKEN, JOBS_TOKEN (box jobs)
 # Route: Email Routing rule "substack@reply.shiftshapr.com -> Worker substack-mail-relay" (dashboard).
 # HTTP: Custom domain relay.shiftshapr.com (or the workers.dev URL) for POST /send.
 

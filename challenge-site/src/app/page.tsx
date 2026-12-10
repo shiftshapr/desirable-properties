@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
 import Link from 'next/link';
 import ActivityToastHost from '@/components/ActivityToastHost';
 import ChallengeActivity from '@/components/ChallengeActivity';
@@ -9,6 +10,7 @@ import LayerHero from '@/components/LayerHero';
 import StartHereHomePanel from '@/components/StartHereHomePanel';
 import LayeredWebVideoCarousel from '@/components/LayeredWebVideoCarousel';
 import V1BookPanel from '@/components/V1BookPanel';
+import SubstackLatestPanel from '@/components/SubstackLatestPanel';
 import NorthStarServicesPanel from '@/components/NorthStarServicesPanel';
 import { layeredWebVideosAt } from '@/data/layered-web-videos';
 import { V1_LAUNCH_EVENT_PATH, V1_LAUNCH_SHORT } from '@/lib/v1-launch-event';
@@ -112,6 +114,11 @@ export default async function Home() {
         <div data-reveal>
           <V1BookPanel />
         </div>
+
+        {/* Latest post from the gometa Substack (src/lib/estate-substack.ts); streams in, never holds up the page. */}
+        <Suspense fallback={null}>
+          <SubstackLatestPanel />
+        </Suspense>
 
         {/* The Layered Web videos (src/data/layered-web-videos.ts) */}
         <section aria-labelledby="layered-web-videos-heading" className="border-b border-slate-800">

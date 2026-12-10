@@ -35,13 +35,18 @@ const MODE_LABEL: Record<Mode, string> = {
 export default function ReviewReviseForm({ workgroupId, item, suggestion, deepi, onDone, onCancel }: Props) {
   const [text, setText] = useState(deepi?.text ?? item.proposedText);
   const deepiMoves = Boolean(deepi && deepi.passageIndex >= 0 && deepi.passage.trim() !== item.originalText.trim());
-  const [placement, setPlacement] = useState<Placement>(suggestion || deepiMoves ? 'elsewhere' : 'same');
+  const [placement, setPlacement] = useState<Placement>((suggestion && suggestion.kind !== 'covered') || deepiMoves ? 'elsewhere' : 'same');
   const [passages, setPassages] = useState<string[] | null>(null);
   const [passageError, setPassageError] = useState<string | null>(null);
   const [picked, setPicked] = useState<number | null>(null);
   const [mode, setMode] = useState<Mode>(deepi?.patchMode ?? suggestion?.suggestedMode ?? 'insert_after');
   const [note, setNote] = useState(
-    deepi?.note ?? (suggestion ? `Same text, moved to a better place in the chapter. ${suggestion.reason}` : ''),
+    deepi?.note ??
+      (suggestion
+        ? suggestion.kind === 'relocate'
+          ? `Same text, re-anchored onto the current chapter. ${suggestion.reason}`
+          : `Same text, moved to a better place in the chapter. ${suggestion.reason}`
+        : ''),
   );
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -58,7 +63,9 @@ export default function ReviewReviseForm({ workgroupId, item, suggestion, deepi,
         setPassages(list);
         const wanted = (deepiMoves ? deepi?.passage : null) ?? suggestion?.suggestedPassage;
         if (wanted) {
-          const at = list.indexOf(wanted);
+          // Exact first; then ignoring outer whitespace (an editorial option's passage comes from a trimmed block).
+          const exact = list.indexOf(wanted);
+          const at = exact >= 0 ? exact : list.findIndex((p) => p.trim() === wanted.trim());
           if (at >= 0) setPicked(at);
           else setPassageError('The suggested passage has changed since it was read. Pick the place yourself.');
         }
