@@ -1,0 +1,7 @@
+[Unit]
+Description=DP weekly Monday deck (build, render, upload to Drive "DP decks")
+
+[Service]
+Type=oneshot
+EnvironmentFile=-%h/.config/dp-session-jobs.env
+ExecStart=/bin/sh -c 'exec python3 %h/handoff/session-deck/code/weekly_deck.py --home %h/handoff/session-deck --notify-cmd "$DP_NOTIFY_CMD"'
