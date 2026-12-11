@@ -1,0 +1,131 @@
+Prototyping Community-Governed AI and Measuring Societal ROI
+
+How do we move from community-based AI governance as a principle to something people can
+actually test, measure, and improve?
+
+One possibility is to establish a citizen-led, AI-enhanced civic prototype in a participating city.
+
+Rather than creating an entirely new technological system, the prototype could connect existing
+tools, local institutions, technical expertise, and community knowledge to address real public
+challenges.
+
+Residents, educators, workers, businesses, civic organizations, public officials, and AI experts
+could collaborate around issues such as housing affordability, education, agriculture, public
+services...etc.
+
+AI could help summarize evidence, explain proposals, translate information, identify competing
+perspectives, and make complex information more accessible.
+
+But the people affected by these systems must have a meaningful role in governing them.
+
+This provides a practical connection between three Desirable Properties:
+
+DP12- Community-Based AI Governance: Communities help establish, review, challenge, and
+revise the rules governing civic AI.
+
+DP4- Data Sovereignty and Privacy: Individuals retain meaningful control over their personal
+information, identity, and consent.
+
+DP13- AI Containment: AI systems operate within transparent, enforceable boundaries, with
+human oversight, accountability, and mechanisms for correction.
+
+From Principles to Practice
+
+A participating city could begin with one clearly defined community challenge.
+
+Residents and relevant experts would work together to identify the problem, establish
+safeguards, determine what should be tested, and define measurable outcomes.
+
+AI would assist with understanding and coordination, while people retain responsibility for
+consequential decisions.
+
+The process would follow a transparent cycle:
+
+Listen →Deliberate →Prototype →Test →Measure →Improve.
+Participation should be voluntary, accessible, and welcoming to people with different
+backgrounds, beliefs, abilities, and levels of technological understanding.
+
+The objective is not to manufacture agreement, but to create common ground where differences
+can be expressed respectfully and people can work toward shared solutions.
+
+Findings, disagreements, limitations and lessons learned would be documented so the
+community could evaluate the results and revise its approach.
+
+Measuring Societal ROI
+
+Traditional return on investment measures financial value.
+
+But when AI becomes part of public life, financial efficiency alone cannot tell us whether a
+system is advancing society.
+
+Societal Return on Investment (Societal ROI) asks whether technological investments produce
+meaningful, measurable improvements in people's lives, communities, and collective capacity to
+advance together.
+
+A civic AI prototype should therefore establish community-defined measures of success before
+deployment.
+
+These could include:
+
+- Human agency: Do residents gain greater understanding, choice, and influence over decisions
+affecting their lives?
+- Public participation: Are more people able and willing to participate, including those historically
+excluded?
+- Community well-being: Are outcomes improving in affordability, education, health,
+employment, and access to services?
+- Trust and accountability: Can people understand, question, challenge, and correct AI-assisted
+processes?
+- Equity and accessibility: Are benefits reaching different communities, or concentrating among
+those already advantaged?
+- Social cohesion and belonging: Are people from different backgrounds finding common
+ground, building trust across differences, and feeling comfortable participating?
+- Collective capacity: Is the community becoming better equipped to cooperate, navigate
+disagreement, make informed decisions, and solve future challenges?
+
+Measuring Connection Without Enforcing Agreement
+
+Social cohesion should not be measured simply by how often people agree.
+A healthy civic ecosystem makes room for disagreement without turning differences into
+division.
+
+Evaluation could examine whether participants feel heard and respected, whether previously
+disconnected groups are participating, whether people trust the fairness of the process, and
+whether collaboration continues across differences.
+
+Both participation data and voluntary, privacy-respecting community feedback could help assess
+these outcomes.
+
+Success would mean more people having the opportunity, confidence, and willingness to
+participate. Not everyone arriving at the same conclusion.
+
+Societal ROI should include meaningful feedback from affected residents, transparent evidence,
+and comparisons against conditions before implementation.
+
+It should also account for unintended consequences, costs, and tradeoffs. A system that
+improves efficiency while reducing privacy, trust, belonging, or meaningful participation cannot
+automatically be considered a societal success.
+
+Communities should help define what progress means and evaluate whether it is being
+achieved. Not simply accept the measurements selected by technology providers or
+government administrators.
+
+Building a Replicable Civic Ecosystem
+
+The objective is not to establish one ideal technological city.
+
+It is to develop a practical, adaptable framework through which communities can responsibly
+test emerging technologies while retaining meaningful authority over their use.
+
+Successful approaches could be documented and shared across municipalities, allowing other
+communities to learn from the evidence, adapt governance rules to local needs, and
+independently evaluate outcomes.
+
+The goal is not simply for AI to serve communities, but for communities to govern how AI serves
+them and determine whether it is genuinely advancing their collective well-being.
+
+By connecting community governance, social cohesion, and measurable societal ROI, we can
+begin moving from promises of technological abundance toward demonstrated human progress.
+
+The ultimate measure of advancement is not only what technology enables us to accomplish,
+but what it helps us become capable of accomplishing together.
+
