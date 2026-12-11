@@ -1,0 +1,8 @@
+[Unit]
+Description=DP session video (clean, upload to YouTube, top of the session page)
+
+[Service]
+Type=oneshot
+EnvironmentFile=-%h/.config/dp-session-jobs.env
+ExecStart=/bin/sh -c 'exec python3 %h/handoff/session-video/code/session_video.py --home %h/handoff/session-video --fetch-cmd "$DP_FETCH_CMD" --notify-cmd "$DP_NOTIFY_CMD"'
+TimeoutStartSec=3h

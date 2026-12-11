@@ -1,0 +1,9 @@
+[Unit]
+Description=Every 15 minutes on Sundays and Mondays: build the Monday deck once results are out
+
+[Timer]
+OnCalendar=Sun,Mon *-*-* *:02/15:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target
