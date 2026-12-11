@@ -32,7 +32,7 @@ The Overweb is not an application. Call it the Overweb substrate: an overlay app
 ## 4. Things to check before filing
 
 1. **Laura's title is used** (owner, 8 Dec): section 5 is "Prototyping Community-Governed AI and Measuring Societal ROI", not "Civic Branch".
-2. **Laura's text is cut off** (email to her asking for the rest, 8 Dec). Both Gov Hub and Canopi hold it truncated at about 5,000 characters, ending "A system that improves efficiency while reducing privacy, tr". The chapter quotes nothing past that point. Ask Laura for the rest.
+2. **Laura's full text received** (10 Dec, via the owner): `sources/del-campo-prototyping-community-governed-ai-full.txt`. Section 5 now quotes the ending and her "Building a Replicable Civic Ecosystem" section (new §5.4). Still to do: send her section 5 to check.
 3. **Laura's DP12 insert is still pending.** DP12 §16 already carries similar pilot language (Sense/Recognize/Connect/Respond/Learn; "pilots should define the challenge, baseline…"). With the insert's substance in this chapter, co-editors could decline or shorten the DP12 insert with a pointer here, or keep both. Owner or co-editor call.
 4. **Credit and consent.** Micah and Laura are named and quoted. Both spoke in public sessions, but neither has seen this text. Send each their section before the vote.
 5. **Placement.** Drafted as the closing chapter after DP24. Micah said "appendix"; the ballot said "a chapter". Alternatives: an appendix, or a part between the Rights chapter and DP1.

@@ -211,9 +211,17 @@ The measures are defined by the community before deployment. The proposal names 
 - **Social cohesion and belonging**: are people from different backgrounds finding common ground and feeling comfortable participating?
 - **Collective capacity**: is the community becoming better equipped to cooperate, navigate disagreement, make informed decisions and solve future challenges?
 
-Cohesion is not agreement. "A healthy civic ecosystem makes room for disagreement without turning differences into division." Success "would mean more people having the opportunity, confidence, and willingness to participate. Not everyone arriving at the same conclusion." Evaluation should also count "unintended consequences, costs, and tradeoffs."
+Cohesion is not agreement. "A healthy civic ecosystem makes room for disagreement without turning differences into division." Success "would mean more people having the opportunity, confidence, and willingness to participate. Not everyone arriving at the same conclusion." Evaluation should also count "unintended consequences, costs, and tradeoffs. A system that improves efficiency while reducing privacy, trust, belonging, or meaningful participation cannot automatically be considered a societal success."
 
-### **5.4 Properties It Draws On**
+The measures belong to the community: communities "should help define what progress means and evaluate whether it is being achieved. Not simply accept the measurements selected by technology providers or government administrators."
+
+### **5.4 Building a Replicable Civic Ecosystem**
+
+"The objective is not to establish one ideal technological city." It is "to develop a practical, adaptable framework through which communities can responsibly test emerging technologies while retaining meaningful authority over their use." Approaches that work could be documented and shared across municipalities, so other communities can learn from the evidence, adapt the governance rules to local needs and evaluate outcomes independently.
+
+In Laura Del Campo's words: "The goal is not simply for AI to serve communities, but for communities to govern how AI serves them and determine whether it is genuinely advancing their collective well-being." Connecting community governance, social cohesion and measurable societal ROI is how "we can begin moving from promises of technological abundance toward demonstrated human progress."
+
+### **5.5 Properties It Draws On**
 
 The proposal names three properties itself:
 
@@ -223,11 +231,11 @@ The proposal names three properties itself:
 
 The chapters also carry other parts of the cycle: DP23 for participation across languages, DP14 for showing people how an AI-assisted summary was produced, and DP22 for keeping the record of findings and disagreements.
 
-### **5.5 What It Shows**
+### **5.6 What It Shows**
 
-The civic prototype takes governance out of the specification and into a city. It also answers a question the properties raise but do not settle on their own: how a community knows whether its governance is working. Societal ROI makes that a measure the community defines in advance, and keeps disagreement on the record rather than counting it as failure.
+The civic prototype takes governance out of the specification and into a city. It also answers a question the properties raise but do not settle on their own: how a community knows whether its governance is working. Societal ROI makes that a measure the community defines in advance, and keeps disagreement on the record rather than counting it as failure. And because the framework is meant to be replicated, what one city learns becomes evidence another can use. As the proposal ends: "The ultimate measure of advancement is not only what technology enables us to accomplish, but what it helps us become capable of accomplishing together."
 
-### **5.6 Open Questions**
+### **5.7 Open Questions**
 
 From the proposal:
 
@@ -269,4 +277,4 @@ Applications that are only ideas are welcome. So are pilots with results. What t
 
 1. The 30 November ballot question read: "Should the book add a chapter of cross-DP use cases and pilot demonstrations, as examples of what becomes possible?" It passed 24 to 0. The results were read out at the 7 December session.
 2. Micah Nyatindo's words are from the session transcripts of 30 November (his presentation of Early Warning) and 7 December (his proposal of it as a case study).
-3. Laura Del Campo's words are from her proposed insert to DP12, "Prototyping Community-Governed AI and Measuring Societal ROI", filed from the book on 22 October 2026, and from the 30 November session transcript.
+3. Laura Del Campo's words are from her proposed insert to DP12, "Prototyping Community-Governed AI and Measuring Societal ROI", filed from the book on 22 October 2026 (full text supplied by the author in December 2026), and from the 30 November session transcript.
