@@ -78,7 +78,15 @@ def video_meta(date, subject, site=SITE):
             'Desirable Properties is a volunteer community project of the Meta-Layer Initiative that writes an open, '
             'public book on how the next layer of the internet should work. Sessions are free and open: '
             f'{site}')
-    return {'title': title[:100], 'description': desc}
+    return {'title': fit_title(title), 'description': desc}
+
+
+def fit_title(title, limit=100):
+    """YouTube titles max 100 characters: cut at a word and end with an ellipsis."""
+    if len(title) <= limit:
+        return title
+    cut = title[:limit - 1].rsplit(' ', 1)[0].rstrip(',;:')
+    return cut + '\u2026'
 
 
 SIL_START = re.compile(r'silence_start: (-?[\d.]+)')
@@ -283,6 +291,7 @@ def main(argv):
         state.update({'video_id': v['id'], 'privacy': v.get('status', {}).get('privacyStatus'),
                       'uploaded_at': now.isoformat(), 'title': meta['title'], 'source': src})
         json.dump(state, open(state_f, 'w'), indent=1)
+        os.remove(cleaned)  # it is on YouTube now; box2's disk is small (about 1 GB a week)
 
     if state.get('privacy') == 'private' and a.privacy != 'private':
         # Unaudited API project: YouTube locked it private. A private video embeds as "unavailable", so the page

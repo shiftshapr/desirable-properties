@@ -25,6 +25,15 @@ class Dates(unittest.TestCase):
         self.assertNotIn('—', m['description'])
 
 
+class Title(unittest.TestCase):
+    def test_long_title_cut_at_a_word(self):
+        t = sv.fit_title('DP Listening Session, 7 December 2026: ' + 'preparing the world for superintelligence ' * 3)
+        self.assertLessEqual(len(t), 100)
+        self.assertTrue(t.endswith('\u2026'))
+        self.assertFalse(t[:-1].endswith(' '))
+        self.assertEqual(sv.fit_title('Short'), 'Short')
+
+
 class Trim(unittest.TestCase):
     LOG = ('[silencedetect @ 0x1] silence_start: -0.02\n[silencedetect @ 0x1] silence_end: 300.5 | silence_duration: 300\n'
            '[silencedetect @ 0x1] silence_start: 1500\n[silencedetect @ 0x1] silence_end: 1530 | silence_duration: 30\n'
