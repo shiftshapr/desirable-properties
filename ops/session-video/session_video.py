@@ -14,7 +14,8 @@ the meeting is over, otherwise last Monday):
      --max-trim seconds at each end) and evens the loudness (EBU R128 loudnorm). Video is copied, not re-encoded.
   4. Uploads it to box2's YouTube channel (token from ~/handoff/dp-google/auth.py --scope youtube) with a resumable
      upload, public. Until YouTube's API audit passes, YouTube itself keeps API uploads private.
-  5. POSTs {slug, youtube, title} to the site with METAWEB_OPS_SECRET, writes the state file, notifies.
+  5. If YouTube kept it private (unaudited project), waits and re-checks each run, so the page never embeds an
+     unavailable video; notifies once. Once it is public, POSTs {slug, youtube, title} to the site with METAWEB_OPS_SECRET, writes the state file, notifies.
 Each step is idempotent: an uploaded video id is saved before the site call, so a failed site call never uploads twice.
 
 Usage: session_video.py [--home ~/handoff/session-video] [--source-dir DIR] [--fetch-cmd CMD] [--notify-cmd CMD]
@@ -175,6 +176,13 @@ def upload(s, path, meta, privacy):
             sent = int(rng.split('-')[1]) + 1 if rng else 0
 
 
+def privacy_of(s, video_id):
+    r = s.get('https://www.googleapis.com/youtube/v3/videos', params={'part': 'status', 'id': video_id})
+    r.raise_for_status()
+    items = r.json().get('items', [])
+    return items[0]['status'].get('privacyStatus') if items else None
+
+
 def post_site(site, secret, slug, video_id, title):
     req = urllib.request.Request(f'{site}/api/internal/session-video', method='POST',
                                  data=json.dumps({'slug': slug, 'youtube': video_id, 'title': title}).encode(),
@@ -276,6 +284,19 @@ def main(argv):
                       'uploaded_at': now.isoformat(), 'title': meta['title'], 'source': src})
         json.dump(state, open(state_f, 'w'), indent=1)
 
+    if state.get('privacy') == 'private' and a.privacy != 'private':
+        # Unaudited API project: YouTube locked it private. A private video embeds as "unavailable", so the page
+        # waits until it is public (after the audit, or once someone makes it public in YouTube Studio).
+        state['privacy'] = privacy_of(youtube_session(a.token, a.client), state['video_id']) or 'private'
+        json.dump(state, open(state_f, 'w'), indent=1)
+        if state['privacy'] == 'private':
+            if not state.get('private_alerted'):
+                notify(a.notify_cmd, f"The {date.isoformat()} session video is uploaded (https://youtu.be/{state['video_id']}) "
+                                     'but YouTube keeps it private until the API audit passes. It goes on the session '
+                                     'page as soon as it is public; make it public in YouTube Studio to post it now.')
+                state['private_alerted'] = now.isoformat()
+                json.dump(state, open(state_f, 'w'), indent=1)
+            return 0
     if a.no_site:
         notify(a.notify_cmd, f"Uploaded {meta['title']}: https://youtu.be/{state['video_id']} (not put on the page).")
         return 0

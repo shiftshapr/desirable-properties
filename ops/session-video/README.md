@@ -8,7 +8,9 @@ The page keeps it on top until community verification closes, then the ballot go
 meeting, evens the loudness, uploads it to the channel box2 signed in to (`~/handoff/dp-google/auth.py --scope
 youtube`, channel "Go Meta"), and POSTs it to `/api/internal/session-video` with `METAWEB_OPS_SECRET`. It saves the
 video id before the site call, so a retry never uploads twice. With no recording a day after the meeting it notifies
-once (`$DP_NOTIFY_CMD`, message on stdin).
+once (`$DP_NOTIFY_CMD`, message on stdin). If YouTube keeps the upload private (until the API audit passes), the
+page waits: the job re-checks each run and posts the video once it is public, so the page never embeds an unavailable
+video.
 
 Until YouTube's API audit passes, YouTube keeps API uploads private whatever privacy the job asks for.
 
