@@ -824,6 +824,16 @@ CREATE TABLE IF NOT EXISTS dp_session_plan (
   updated_by TEXT NOT NULL,
   updated_at TIMESTAMPTZ NOT NULL DEFAULT clock_timestamp()
 );
+
+-- The meeting video of a community session (YouTube), set by box2 after it uploads the recording, or from /admin.
+-- The session page shows it at the top from the end of the meeting until community verification closes.
+CREATE TABLE IF NOT EXISTS dp_session_video (
+  slug TEXT PRIMARY KEY,
+  youtube_id TEXT NOT NULL,
+  title TEXT,
+  updated_by TEXT NOT NULL,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT clock_timestamp()
+);
 `;
 
 let pool: pg.Pool | null = null;

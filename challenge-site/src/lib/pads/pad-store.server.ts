@@ -1,10 +1,12 @@
 /**
- * Pad tables (DP Postgres), created on first write the way the ballot tables are (ballot-store.server.ts); reads never
- * run DDL. pad_kind keeps the tables usable by other pad types (meeting pads) later.
+ * Pad follows (DP Postgres), created on first write; reads never run DDL. pad_kind keeps the table usable by other
+ * pad types (meeting pads) later.
  *
- * dp_pad_advisory  one current Support / Concern per (pad, account); a change overwrites the row (no history kept).
  * dp_pad_follow    one row per (pad, account) following it, with the email to write to and the status the follower
  *                  last heard about (the sweep compares it with Gov Hub and emails on a change).
+ *
+ * Support / Concern stances are Gov Hub signals (pad_kind proposal_pad; handoff/specs/pad-votes-govhub-api.md). The
+ * old dp_pad_advisory table is not used.
  */
 import 'server-only';
 import type pg from 'pg';
@@ -13,22 +15,9 @@ import { getDpPool } from '@/lib/dp-db';
 import { allowHit } from '@/lib/listening/rate-limit.server';
 import type { AdvisoryRow, CommunityDeps, FollowRow, PadKind, PadSession, Stance } from '@/lib/pads/pad-community-core';
 import { findPadProposal } from '@/lib/pads/proposal-pad.server';
-import { padVotesBackend, signalRows, writeSignal } from '@/lib/pad-votes/govhub.server';
+import { signalRows, writeSignal } from '@/lib/pad-votes/govhub.server';
 
 export const PAD_SCHEMA_SQL = `
-CREATE TABLE IF NOT EXISTS dp_pad_advisory (
-  pad_kind TEXT NOT NULL,
-  pad_id TEXT NOT NULL,
-  user_id TEXT NOT NULL,
-  stance TEXT NOT NULL CHECK (stance IN ('support', 'concern')),
-  reason TEXT,
-  show_name BOOLEAN NOT NULL DEFAULT false,
-  display_name TEXT,
-  cast_at TIMESTAMPTZ NOT NULL DEFAULT now(),
-  updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
-  PRIMARY KEY (pad_kind, pad_id, user_id)
-);
-
 CREATE TABLE IF NOT EXISTS dp_pad_follow (
   pad_kind TEXT NOT NULL,
   pad_id TEXT NOT NULL,
@@ -58,56 +47,11 @@ async function ensureSchema(pool: pg.Pool): Promise<void> {
   await schemaReady;
 }
 
-async function tableExists(pool: pg.Pool, table: 'dp_pad_advisory' | 'dp_pad_follow'): Promise<boolean> {
+async function tableExists(pool: pg.Pool, table: 'dp_pad_follow'): Promise<boolean> {
   const r = await pool.query('SELECT to_regclass($1) IS NOT NULL AS ok', [`public.${table}`]);
   return Boolean(r.rows[0]?.ok);
 }
 
-const iso = (v: unknown): string => (v instanceof Date ? v.toISOString() : String(v ?? ''));
-
-export async function advisoryRows(kind: PadKind, padId: string): Promise<AdvisoryRow[]> {
-  const pool = getDpPool();
-  if (!pool || !(await tableExists(pool, 'dp_pad_advisory'))) return [];
-  const r = await pool.query(
-    `SELECT user_id, stance, reason, show_name, display_name, updated_at FROM dp_pad_advisory
-     WHERE pad_kind = $1 AND pad_id = $2`,
-    [kind, padId],
-  );
-  return r.rows.map((row) => ({
-    user_id: String(row.user_id),
-    stance: row.stance as Stance,
-    reason: row.reason ? String(row.reason) : null,
-    show_name: Boolean(row.show_name),
-    display_name: row.display_name ? String(row.display_name) : null,
-    updated_at: iso(row.updated_at),
-  }));
-}
-
-async function saveAdvisory(
-  kind: PadKind,
-  padId: string,
-  session: PadSession,
-  v: { stance: Stance; reason: string | null; showName: boolean } | null,
-): Promise<void> {
-  const pool = getDpPool();
-  if (!pool) throw new Error('DP database is not configured');
-  await ensureSchema(pool);
-  if (!v) {
-    await pool.query('DELETE FROM dp_pad_advisory WHERE pad_kind = $1 AND pad_id = $2 AND user_id = $3', [
-      kind,
-      padId,
-      session.userId,
-    ]);
-    return;
-  }
-  await pool.query(
-    `INSERT INTO dp_pad_advisory (pad_kind, pad_id, user_id, stance, reason, show_name, display_name)
-     VALUES ($1, $2, $3, $4, $5, $6, $7)
-     ON CONFLICT (pad_kind, pad_id, user_id) DO UPDATE SET stance = EXCLUDED.stance, reason = EXCLUDED.reason,
-       show_name = EXCLUDED.show_name, display_name = EXCLUDED.display_name, updated_at = now()`,
-    [kind, padId, session.userId, v.stance, v.reason, v.showName, (session.displayName || session.username || '').slice(0, 120) || null],
-  );
-}
 
 async function isFollowing(kind: PadKind, padId: string, userId: string): Promise<boolean> {
   const pool = getDpPool();
@@ -189,10 +133,9 @@ const padCommunityDepsDp: CommunityDeps = {
       ? { id: found.proposal.id, status: String(found.proposal.status || ''), mlNumber: found.doc.mlNumber, dpId: found.doc.dpId }
       : null;
   },
-  advisoryRows: (kind: PadKind, padId: string) =>
-    padVotesBackend() === 'govhub' ? govhubAdvisoryRows(kind, padId) : advisoryRows(kind, padId),
-  saveAdvisory: (kind: PadKind, padId: string, session: PadSession, v: { stance: Stance; reason: string | null; showName: boolean } | null) =>
-    padVotesBackend() === 'govhub' ? govhubSaveAdvisory(kind, padId, v) : saveAdvisory(kind, padId, session, v),
+  advisoryRows: (kind: PadKind, padId: string) => govhubAdvisoryRows(kind, padId),
+  saveAdvisory: (kind: PadKind, padId: string, _session: PadSession, v: { stance: Stance; reason: string | null; showName: boolean } | null) =>
+    govhubSaveAdvisory(kind, padId, v),
   isFollowing,
   setFollow,
   allowHit: (key, max, windowMs) => allowHit(key, max, windowMs),
@@ -200,7 +143,7 @@ const padCommunityDepsDp: CommunityDeps = {
 
 export const padCommunityDeps: CommunityDeps = padCommunityDepsDp;
 
-/* ---------------- Gov Hub as the store of record (PAD_VOTES_BACKEND=govhub) ---------------- */
+/* ---------------- Gov Hub, the store of record for stances ---------------- */
 
 /** Standing advisory stances on one pad, read from Gov Hub (pad_kind proposal_pad) in the shape the core expects. */
 async function govhubAdvisoryRows(_kind: PadKind, padId: string): Promise<AdvisoryRow[]> {
