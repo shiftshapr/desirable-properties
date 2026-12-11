@@ -12,9 +12,9 @@
   },
   "currentEdition": "1.1",
   "liveEdition": {
-    "editionId": "1.0",
-    "label": "Version 1.0",
-    "status": "released"
+    "editionId": "1.1",
+    "label": "Version 1.1, in progress",
+    "status": "in_progress"
   },
   "editions": [
     {
@@ -866,11 +866,11 @@
           "mlNumber": null,
           "revision": null,
           "submissionId": null,
-          "sha256": "7cc9437ac6f204d40b16867c8bd90967f16ae02a46315b59bda053a8b260f001",
-          "revisionEdition": "1.0",
+          "sha256": "a370376f2a86dfcbcf772550d645390e9e0921c0860e0254465b41f1cac3a0a4",
+          "revisionEdition": "1.1",
           "source": "book-repo",
           "localPath": "/content/local/edition.md",
-          "localSha256": "7cc9437ac6f204d40b16867c8bd90967f16ae02a46315b59bda053a8b260f001",
+          "localSha256": "a370376f2a86dfcbcf772550d645390e9e0921c0860e0254465b41f1cac3a0a4",
           "archiveKey": null,
           "archiveRev": null,
           "inscriptionId": null,

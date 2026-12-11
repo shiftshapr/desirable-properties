@@ -151,7 +151,7 @@ const sessions: readonly SessionInput[] = [
     ballotResults: { slug: 'listening-2026-11-23', pageHref: '/events/listening-2026-11-23', heading: 'Results of the 23 November ballot' },
   },
   {
-    reviewDocUrl: 'https://docs.google.com/document/d/1mmESPEyXDAE7dey-P9uSbiBx-f1GMAnS_0hmuENzcoU/edit',
+    reviewDocUrl: 'https://docs.google.com/document/d/1bLdvjdWF7VyYMAv52AW6F2zpXbropQb9pV6C3w4PNrg/edit',
     proposals: [
       {
         title: 'What are we? A learning community, a steward community, a guild',

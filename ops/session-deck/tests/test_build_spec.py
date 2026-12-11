@@ -1,0 +1,40 @@
+import json, os, subprocess, sys, tempfile, unittest
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, ROOT)
+import build_spec, render_deck  # noqa: E402
+
+PLAN = json.load(open(os.path.join(HERE, 'fixture-plan.json')))
+BALLOT = json.load(open(os.path.join(HERE, 'fixture-ballot.json')))
+
+
+class BuildSpec(unittest.TestCase):
+    def test_confirmed_subject_builds_a_valid_deck(self):
+        spec = build_spec.build('2026-12-14', PLAN, BALLOT, 'listening-2026-12-07', '2026-12-07')
+        self.assertEqual(render_deck.spec_problems(spec), [])
+        self.assertEqual(spec['slides'][0]['title'], 'Fixture subject')
+        res = next(s for s in spec['slides'] if s['type'] == 'results')
+        self.assertEqual([q['outcome'] for q in res['questions']], ['adopted', 'adopted', 'not adopted'])
+        self.assertIn('Quorum 19 of 76: met', res['footer'])
+        render_deck.render(spec, os.path.join(tempfile.mkdtemp(), 'd.pptx'))
+
+    def test_unconfirmed_subject_waits(self):
+        r = subprocess.run([sys.executable, os.path.join(ROOT, 'build_spec.py'), '--date', '2026-12-21', '--previous-ballot',
+                            'listening-2026-12-14', '--plan-file', os.path.join(HERE, 'fixture-plan.json'),
+                            '--ballot-file', os.path.join(HERE, 'fixture-ballot.json')], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 3)
+        self.assertIn('subject not confirmed', r.stderr)
+
+    def test_unpublished_ballot_has_no_results_slide(self):
+        spec = build_spec.build('2026-12-14', PLAN, {'ballot': {'status': 'closed'}, 'results': None}, 'listening-2026-12-07', '2026-12-07')
+        self.assertFalse(any(s['type'] == 'results' for s in spec['slides']))
+        self.assertEqual(render_deck.spec_problems(spec), [])
+
+    def test_topic_slides_are_validated(self):
+        topic = {'slides': [{'type': 'visual', 'title': 'Bad', 'figure': {'form': 'flow', 'steps': ['only one']}, 'notes': 'n'}]}
+        spec = build_spec.build('2026-12-14', PLAN, BALLOT, 'listening-2026-12-07', '2026-12-07', topic)
+        self.assertTrue(any('flow needs 2-9 steps' in p for p in render_deck.spec_problems(spec)))
+
+
+if __name__ == '__main__':
+    unittest.main()

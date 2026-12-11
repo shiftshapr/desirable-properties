@@ -27,9 +27,16 @@ export type SettingValues = {
   approvalRule: ApprovalRule;
   quorum: QuorumRule;
   councilSeats: number;
+  phaseClock: PhaseClock;
 };
+/**
+ * When the phase clock of a session starts. 'opening': at the moment the host opens the review. 'daily': at the first
+ * `time` in `timeZone` at or after the opening, so every close (review, screening, vote) lands on that hour
+ * (owner, 9 Dec 2026: "Next time I'd like everything to be at the hour 8p").
+ */
+export type PhaseClock = { kind: 'opening' } | { kind: 'daily'; time: string; timeZone: string };
 export type SettingId = keyof SettingValues;
-export const SETTING_IDS: readonly SettingId[] = ['reviewWindowHours', 'votingPeriodHours', 'screeningHours', 'approvalRule', 'quorum', 'councilSeats'];
+export const SETTING_IDS: readonly SettingId[] = ['reviewWindowHours', 'votingPeriodHours', 'screeningHours', 'approvalRule', 'quorum', 'councilSeats', 'phaseClock'];
 
 export type HistoryEntry<V = unknown> = {
   value: V;
@@ -97,6 +104,12 @@ export function canApply<K extends SettingId>(id: K, value: SettingValues[K]): b
       if (q?.kind === 'share') return q.share > 0 && q.share <= 1 && (q.of ?? 'voting_body') === 'voting_body';
       if (q?.kind === 'votes') return posInt(q.votes);
       return false;
+    }
+    case 'phaseClock': {
+      const c = v as PhaseClock;
+      if (c?.kind === 'opening') return true;
+      if (c?.kind !== 'daily' || !/^([01]\d|2[0-3]):[0-5]\d$/.test(c.time)) return false;
+      try { new Intl.DateTimeFormat('en-US', { timeZone: c.timeZone }); return true; } catch { return false; }
     }
     default:
       return false;
@@ -179,6 +192,13 @@ export function describeValue(id: SettingId, value: unknown, unit?: string): str
     return `${Math.round(q.share * 100)}% of the ${q.of === 'active_voting_body' ? 'active ' : ''}voting body`;
   }
   if (id === 'councilSeats') return `${value} seats`;
+  if (id === 'phaseClock') {
+    const c = value as PhaseClock;
+    if (c.kind === 'opening') return 'counted from the moment the review opens';
+    const [h, m] = c.time.split(':').map(Number);
+    const t = `${h % 12 || 12}${m ? `:${String(m).padStart(2, '0')}` : ''} ${h < 12 ? 'AM' : 'PM'}`;
+    return `every phase opens and closes at ${t}${c.timeZone === 'America/Los_Angeles' ? ' Pacific' : ` (${c.timeZone})`}`;
+  }
   return unit ? `${value} ${unit}` : String(value);
 }
 
@@ -213,6 +233,7 @@ export const SETTING_WORDS: Record<SettingId, RegExp> = {
   approvalRule: /\b(approval rule|threshold|supermajority|majority)\b/i,
   quorum: /\bquorum\b/i,
   councilSeats: /\b(how many (members|seats)|council size|seats)\b/i,
+  phaseClock: /\b(phase (times?|clock)|on the hour|time of day)\b/i,
 };
 
 /** Questions that look like they decide a setting but have no `governs`: the draft must link them or say why not. */
