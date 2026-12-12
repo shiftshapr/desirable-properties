@@ -149,6 +149,22 @@ CREATE TABLE IF NOT EXISTS dp_broadcast_email_optout (
 
 CREATE INDEX IF NOT EXISTS dp_broadcast_unsubscribe_email ON dp_broadcast_unsubscribe (lower(email));
 
+-- DP mailing-list preferences (one level + two toggles per address; src/lib/mail-prefs/mail-prefs-core.ts).
+-- No row = defaults (key moments + reminders, both toggles on). history keeps every change and its reason.
+CREATE TABLE IF NOT EXISTS dp_mail_preference (
+  email TEXT PRIMARY KEY,
+  level TEXT NOT NULL DEFAULT 'reminders',
+  coeditor BOOLEAN NOT NULL DEFAULT true,
+  book_club BOOLEAN NOT NULL DEFAULT true,
+  paused_until TIMESTAMPTZ,
+  left_at TIMESTAMPTZ,
+  reason TEXT,
+  history JSONB NOT NULL DEFAULT '[]'::jsonb,
+  govhub_synced_at TIMESTAMPTZ,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
 CREATE TABLE IF NOT EXISTS dp_invite_global_event (
   id UUID PRIMARY KEY,
   title TEXT NOT NULL,

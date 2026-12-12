@@ -40,6 +40,40 @@ export function parseInput(text) {
   return out;
 }
 
+/** One stable token for an email (rules above). `q` runs SQL; returns {email, token, userId, reused}. */
+export async function tokenForEmail(q, email, userId, { dryRun = false } = {}) {
+  const pref = await q(
+    `SELECT unsubscribe_token, user_id FROM dp_broadcast_preference
+     WHERE lower(trim(email)) = $1 AND unsubscribe_token IS NOT NULL ORDER BY created_at LIMIT 1`,
+    [email],
+  );
+  if (pref.rows[0]) {
+    return { email, token: String(pref.rows[0].unsubscribe_token), userId: pref.rows[0].user_id || null, reused: true };
+  }
+  const idx = await q(
+    `SELECT token, user_id FROM dp_broadcast_unsubscribe
+     WHERE lower(trim(email)) = $1 ORDER BY (user_id IS NOT NULL) DESC, created_at LIMIT 1`,
+    [email],
+  );
+  if (idx.rows[0]) {
+    const token = String(idx.rows[0].token);
+    let linked = idx.rows[0].user_id || null;
+    if (userId && !linked && !dryRun) {
+      await q('UPDATE dp_broadcast_unsubscribe SET user_id = $2 WHERE token = $1 AND user_id IS NULL', [token, userId]);
+      linked = userId;
+    }
+    return { email, token, userId: linked, reused: true };
+  }
+  if (dryRun) return { email, token: null, userId, reused: false };
+  const token = crypto.randomBytes(24).toString('hex');
+  await q(
+    `INSERT INTO dp_broadcast_unsubscribe (token, user_id, email, created_at) VALUES ($1, $2, $3, now())
+     ON CONFLICT (token) DO NOTHING`,
+    [token, userId, email],
+  );
+  return { email, token, userId, reused: false };
+}
+
 async function readStdin() {
   let s = '';
   for await (const chunk of process.stdin) s += chunk;
@@ -58,44 +92,10 @@ async function main() {
   let reused = 0;
   try {
     for (const [email, userId] of wanted) {
-      const pref = await q(
-        `SELECT unsubscribe_token, user_id FROM dp_broadcast_preference
-         WHERE lower(trim(email)) = $1 AND unsubscribe_token IS NOT NULL ORDER BY created_at LIMIT 1`,
-        [email],
-      );
-      if (pref.rows[0]) {
-        reused++;
-        tokens.push({ email, token: String(pref.rows[0].unsubscribe_token), userId: pref.rows[0].user_id || null, reused: true });
-        continue;
-      }
-      const idx = await q(
-        `SELECT token, user_id FROM dp_broadcast_unsubscribe
-         WHERE lower(trim(email)) = $1 ORDER BY (user_id IS NOT NULL) DESC, created_at LIMIT 1`,
-        [email],
-      );
-      if (idx.rows[0]) {
-        const token = String(idx.rows[0].token);
-        let linked = idx.rows[0].user_id || null;
-        if (userId && !linked && !dryRun) {
-          await q('UPDATE dp_broadcast_unsubscribe SET user_id = $2 WHERE token = $1 AND user_id IS NULL', [token, userId]);
-          linked = userId;
-        }
-        reused++;
-        tokens.push({ email, token, userId: linked, reused: true });
-        continue;
-      }
-      if (dryRun) {
-        tokens.push({ email, token: null, userId, reused: false });
-        continue;
-      }
-      const token = crypto.randomBytes(24).toString('hex');
-      await q(
-        `INSERT INTO dp_broadcast_unsubscribe (token, user_id, email, created_at) VALUES ($1, $2, $3, now())
-         ON CONFLICT (token) DO NOTHING`,
-        [token, userId, email],
-      );
-      created++;
-      tokens.push({ email, token, userId, reused: false });
+      const t = await tokenForEmail(q, email, userId, { dryRun });
+      if (t.reused) reused++;
+      else if (t.token) created++;
+      tokens.push(t);
     }
   } finally {
     await pool.end();
