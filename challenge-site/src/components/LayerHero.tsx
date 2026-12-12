@@ -194,10 +194,11 @@ export default function LayerHero({ workgroupHref }: Props) {
         </div>
       </div>
 
-      {/* Copy – fixed position so image crossfades never shift layout */}
+      {/* Copy – fixed position so image crossfades never shift layout. Sits above the layer
+          labels (z-20) so on narrow screens the text and buttons are never covered by them. */}
       <div
-        className="absolute inset-x-0 top-0 z-10 mx-auto max-w-6xl px-4 pt-[10vh] sm:px-6 sm:pt-[14vh] lg:pt-[16vh]"
-        style={{ position: 'absolute', zIndex: 10, left: 0, right: 0, top: 0 }}
+        className="absolute inset-x-0 top-0 z-30 mx-auto max-w-6xl px-4 pt-[10vh] sm:px-6 sm:pt-[14vh] lg:pt-[16vh]"
+        style={{ position: 'absolute', zIndex: 30, left: 0, right: 0, top: 0 }}
       >
         <div className="max-w-xl lg:max-w-2xl">
           <h1 className="text-3xl font-bold leading-tight text-white drop-shadow-sm sm:text-5xl lg:text-6xl">
