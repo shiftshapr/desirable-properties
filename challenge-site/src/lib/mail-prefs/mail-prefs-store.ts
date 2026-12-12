@@ -41,10 +41,30 @@ function rowToPref(row: Record<string, unknown>): MailPreference {
   };
 }
 
+async function resolveGovHubToken(token: string): Promise<string | null> {
+  const secret = String(process.env.METAWEB_GOVHUB_INTERNAL_SECRET || '').trim();
+  if (!secret) return null;
+  try {
+    const res = await fetch(`${getGovHubProxyBaseUrl()}/api/internal/dp-mail-prefs/resolve`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Metaweb-Govhub-Secret': secret },
+      body: JSON.stringify({ token }),
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!res.ok) return null;
+    const j = (await res.json().catch(() => null)) as { email?: string } | null;
+    return normalizeMailEmail(j?.email);
+  } catch {
+    return null;
+  }
+}
+
 /** The address a preferences token stands for, or null. */
 export async function emailForMailPrefToken(token: string): Promise<string | null> {
   const t = String(token || '').trim();
-  if (!t || t.length > 400) return null;
+  if (!t || t.length > 600) return null;
+  // Links in Gov Hub's co-editor and pad emails carry a Gov Hub-signed token; Gov Hub says whose it is.
+  if (t.startsWith('g.')) return resolveGovHubToken(t);
   try {
     const found = await lookupUnsubscribeToken(t);
     const e = normalizeMailEmail(found?.email);
