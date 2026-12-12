@@ -140,10 +140,32 @@ export function isClaimantOnly(roles: string[]): boolean {
   return r.has('claimant') && !['proposer', 'preparer', 'coeditor', 'steering'].some((x) => r.has(x));
 }
 
+/** A reader who is not signed in (or signed in but not part of this pad): Gov Hub's read-only 'public' view. */
+export function isVisitor(roles: string[]): boolean {
+  const r = roles || [];
+  return r.length === 1 && r[0] === 'public';
+}
+
 /** Where the author should post their code: a reply to the preparer's comment if we have it, else their post. */
 export function claimPostTarget(c: PadClaimView): string | null {
   return c.commentUrl || c.postUrl || null;
 }
+
+/**
+ * What a signed-out visitor reads on a pad. The page cannot tell yet whose pad it is, so the words must work both for
+ * proposers we emailed and for Substack authors we only invited in a comment. "Sign in with the email address we wrote
+ * to" left Substack authors wondering which address and why the next screen wanted one (Tim Giardino, 9 Dec 2026).
+ */
+export const SIGN_IN_COPY: { intro: string; emailed: string; substack: string; privacy: string } = {
+  intro: 'To open this pad, sign in with an email address. There is no password: we send a one-time code to that address.',
+  emailed: 'If we emailed you about this pad, use that address.',
+  substack:
+    'If we invited you in a Substack comment, any address you like works. Once you are in, the pad gives you a short claim code to post as a reply on Substack, so we know the pad is yours.',
+  privacy: 'Only the person who prepared the pad sees your address. It is never posted on the pad or on Substack.',
+};
+
+export const SIGN_IN_AGAIN_COPY =
+  'Your sign-in has expired. Sign in again with the same email address you used before, and the pad opens here.';
 
 const SLUG_RE = /^[a-z0-9][a-z0-9-]{2,79}$/;
 const NOTE_ID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
