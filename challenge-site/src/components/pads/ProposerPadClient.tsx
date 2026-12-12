@@ -15,6 +15,8 @@ import {
   questionSourceLine,
   answerBody,
   claimPostTarget,
+  SIGN_IN_COPY,
+  SIGN_IN_AGAIN_COPY,
   isClaimantOnly,
   STATUS_LABEL,
   type PadClaimView,
@@ -53,7 +55,12 @@ function SignIn({ slug }: { slug: string }) {
   return (
     <main className="mx-auto max-w-2xl px-4 py-12 text-slate-200">
       <h1 className="text-2xl font-bold text-white">Your proposal pad</h1>
-      <p className="mt-3">Sign in with the email address we wrote to, and the pad opens here.</p>
+      <p className="mt-3">{SIGN_IN_COPY.intro}</p>
+      <ul className="mt-3 list-disc space-y-1 pl-5">
+        <li>{SIGN_IN_COPY.emailed}</li>
+        <li>{SIGN_IN_COPY.substack}</li>
+      </ul>
+      <p className="mt-3 text-sm text-slate-400">{SIGN_IN_COPY.privacy}</p>
       <p className="mt-4">
         <a className={btnMain} href={signInHref(slug)}>
           Sign in
@@ -79,7 +86,7 @@ function SignInAgain({ onSignIn, busy }: { onSignIn: () => void; busy: boolean }
   return (
     <main className="mx-auto max-w-2xl px-4 py-12 text-slate-200">
       <h1 className="text-2xl font-bold text-white">Your proposal pad</h1>
-      <p className="mt-3">Your sign-in has expired. Sign in again with the email address we wrote to, and the pad opens here.</p>
+      <p className="mt-3">{SIGN_IN_AGAIN_COPY}</p>
       <p className="mt-4">
         <button type="button" className={btnMain} disabled={busy} onClick={onSignIn}>
           {busy ? 'Signing in…' : 'Sign in again'}
