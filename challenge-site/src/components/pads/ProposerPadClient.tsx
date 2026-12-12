@@ -53,7 +53,14 @@ function SignIn({ slug }: { slug: string }) {
   return (
     <main className="mx-auto max-w-2xl px-4 py-12 text-slate-200">
       <h1 className="text-2xl font-bold text-white">Your proposal pad</h1>
-      <p className="mt-3">Sign in with the email address we wrote to, and the pad opens here.</p>
+      <p className="mt-3">
+        Sign in to open the pad. The sign-in asks for an email address and sends a one-time code to it; there is no
+        password.
+      </p>
+      <p className="mt-2">
+        If we emailed you about this pad, use that address. If you came from a Substack reply, any address of yours
+        works: after signing in you claim the pad by posting a code from your Substack account.
+      </p>
       <p className="mt-4">
         <a className={btnMain} href={signInHref(slug)}>
           Sign in
@@ -79,7 +86,7 @@ function SignInAgain({ onSignIn, busy }: { onSignIn: () => void; busy: boolean }
   return (
     <main className="mx-auto max-w-2xl px-4 py-12 text-slate-200">
       <h1 className="text-2xl font-bold text-white">Your proposal pad</h1>
-      <p className="mt-3">Your sign-in has expired. Sign in again with the email address we wrote to, and the pad opens here.</p>
+      <p className="mt-3">Your sign-in has expired. Sign in again with the same email address, and the pad opens here.</p>
       <p className="mt-4">
         <button type="button" className={btnMain} disabled={busy} onClick={onSignIn}>
           {busy ? 'Signing in…' : 'Sign in again'}
