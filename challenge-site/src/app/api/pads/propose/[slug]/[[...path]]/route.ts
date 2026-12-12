@@ -16,7 +16,8 @@ export async function GET(_request: Request, ctx: Ctx) {
   const { slug, path } = await ctx.params;
   const target = proposerPadApiPath(slug, path || [], 'GET');
   if (!target) return notFound();
-  return proxyGovHubJson(target);
+  // Signed out is allowed for reading: Gov Hub shows open Substack pads read-only and answers 401 for the rest.
+  return proxyGovHubJson(target, { requireAuth: false });
 }
 
 export async function POST(request: Request, ctx: Ctx) {

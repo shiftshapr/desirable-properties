@@ -133,3 +133,11 @@ test('signed-out pad text works for Substack authors we never emailed (Tim Giard
   assert.match(SIGN_IN_COPY.substack, /claim code/);
   assert.match(SIGN_IN_COPY.emailed, /emailed you/);
 });
+
+test('a signed-out reader is a read-only visitor, not a claimant (owner, 12 Dec 2026)', async () => {
+  const { isVisitor } = await import('../src/lib/pads/proposer-pad-core.ts');
+  assert.equal(isVisitor(['public']), true);
+  assert.equal(isVisitor(['claimant']), false);
+  assert.equal(isVisitor(['public', 'preparer']), false);
+  assert.equal(isVisitor([]), false);
+});

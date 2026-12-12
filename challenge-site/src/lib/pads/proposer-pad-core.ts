@@ -140,6 +140,12 @@ export function isClaimantOnly(roles: string[]): boolean {
   return r.has('claimant') && !['proposer', 'preparer', 'coeditor', 'steering'].some((x) => r.has(x));
 }
 
+/** A reader who is not signed in (or signed in but not part of this pad): Gov Hub's read-only 'public' view. */
+export function isVisitor(roles: string[]): boolean {
+  const r = roles || [];
+  return r.length === 1 && r[0] === 'public';
+}
+
 /** Where the author should post their code: a reply to the preparer's comment if we have it, else their post. */
 export function claimPostTarget(c: PadClaimView): string | null {
   return c.commentUrl || c.postUrl || null;

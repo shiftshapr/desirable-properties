@@ -18,6 +18,7 @@ import {
   SIGN_IN_COPY,
   SIGN_IN_AGAIN_COPY,
   isClaimantOnly,
+  isVisitor,
   STATUS_LABEL,
   type PadClaimView,
   type PadCard,
@@ -133,6 +134,8 @@ function ClaimPanel({
   claim,
   preparer,
   claimantOnly,
+  visitor,
+  slug,
   preparedBy,
   busy,
   act,
@@ -141,6 +144,8 @@ function ClaimPanel({
   claim: PadClaimView;
   preparer: boolean;
   claimantOnly: boolean;
+  visitor: boolean;
+  slug: string;
   closesAt: string | null;
   preparedBy: string;
   busy: string | null;
@@ -149,12 +154,38 @@ function ClaimPanel({
   const [evidence, setEvidence] = useState<Record<string, string>>({});
   const target = claimPostTarget(claim);
   const mine = claim.mine;
+  if (visitor) {
+    if (!claim.open) return null;
+    return (
+      <div className="mt-3 rounded-lg border border-violet-700/60 bg-violet-950/30 p-3 text-sm text-violet-100">
+        <p className="font-semibold text-white">Is this your Substack post? Claim this pad</p>
+        <p className="mt-1">
+          These proposals were drafted from what {`@${claim.handle} `}wrote on Substack. Anyone can read them here. To answer the
+          questions and have the proposals filed under your name, claim the pad: sign in with any email address (you get a
+          one-time code, no password), press &ldquo;get my code&rdquo;, and post that code as a reply{' '}
+          {target ? (
+            <a className="text-sky-300 underline" href={target} target="_blank" rel="noopener noreferrer">
+              {claim.commentUrl ? `to ${preparedBy}'s comment on your post` : 'on your post'}
+            </a>
+          ) : (
+            `to ${preparedBy}'s comment on your post`
+          )}
+          .{closesAt ? ` Claim it by ${when(closesAt)}: after that, the proposals are filed as drafted, with a link to your post.` : ''}
+        </p>
+        <p className="mt-2">
+          <a className={btnMain} href={signInHref(slug)}>
+            Sign in to claim
+          </a>
+        </p>
+      </div>
+    );
+  }
   if (claimantOnly && claim.open) {
     return (
       <div className="mt-3 rounded-lg border border-violet-700/60 bg-violet-950/30 p-3 text-sm text-violet-100">
         <p className="font-semibold text-white">Is this your Substack post? Claim this pad</p>
         <p className="mt-1">
-          These proposals were drafted from what @{claim.handle} wrote on Substack. You can read everything here. To answer the
+          These proposals were drafted from what {`@${claim.handle} `}wrote on Substack. You can read everything here. To answer the
           questions and approve, edit or decline the proposals, show us the post is yours: get a code, then post it from your
           Substack account.
           {closesAt ? ` Claim it by ${when(closesAt)}: after that, the proposals are filed as drafted, with a link to your post.` : ''}
@@ -290,15 +321,17 @@ export default function ProposerPadClient({ slug }: { slug: string }) {
     return () => clearTimeout(t);
   }, [pending, base, state]);
 
+  // Signed out, Gov Hub still answers for an open Substack author's pad (read-only, owner 12 Dec 2026: people must
+  // see the pad before being asked to sign in). Other pads answer 401, and then we ask them to sign in.
   useEffect(() => {
-    if (!checked || !user) return;
+    if (!checked) return;
     let cancelled = false;
-    fetchWithFreshToken(`${base}/`, { cache: 'no-store' })
+    (user ? fetchWithFreshToken(`${base}/`, { cache: 'no-store' }) : fetch(`${base}/`, { cache: 'no-store' }))
       .then(async (res) => {
         const data = await res.json().catch(() => ({}));
         if (cancelled) return;
-        if (res.status === 401) setState({ kind: 'expired' });
-        else if (res.status === 404) setState({ kind: 'missing' });
+        if (res.status === 401) setState({ kind: user ? 'expired' : 'signin' });
+        else if (res.status === 404) setState({ kind: user ? 'missing' : 'signin' });
         else if (!res.ok || !data.pad) setState({ kind: 'error', text: data.error || 'The pad could not be loaded.' });
         else setState({ kind: 'ready', pad: data.pad as ProposerPad });
       })
@@ -341,7 +374,6 @@ export default function ProposerPadClient({ slug }: { slug: string }) {
     }
   }
 
-  if (checked && !user && state.kind !== 'signin') return <SignIn slug={slug} />;
   if (state.kind === 'loading') return <main className="mx-auto max-w-4xl px-4 py-12 text-slate-300">Loading your pad…</main>;
   if (state.kind === 'signin') return <SignIn slug={slug} />;
   if (state.kind === 'expired') {
@@ -773,7 +805,7 @@ export default function ProposerPadClient({ slug }: { slug: string }) {
   return (
     <main className="mx-auto max-w-4xl space-y-8 px-4 py-10 text-slate-200">
       <header>
-        <p className="text-sm text-emerald-300">Proposal pad · {pad.viewer.label === 'Proposer' ? 'for you' : isClaimantOnly(pad.viewer.roles) && pad.claim ? `for @${pad.claim.handle}` : `viewing as ${pad.viewer.label.toLowerCase()}`}</p>
+        <p className="text-sm text-emerald-300">Proposal pad · {pad.viewer.label === 'Proposer' ? 'for you' : isClaimantOnly(pad.viewer.roles) && pad.claim ? `for @${pad.claim.handle}` : isVisitor(pad.viewer.roles) ? 'read-only' : `viewing as ${pad.viewer.label.toLowerCase()}`}</p>
         <h1 className="mt-1 text-3xl font-bold text-white">{pad.title}</h1>
         <p className="mt-2 text-slate-300">
           Prepared by {pad.preparedBy} for {pad.proposerName}
@@ -799,6 +831,8 @@ export default function ProposerPadClient({ slug }: { slug: string }) {
             claim={pad.claim}
             preparer={pad.viewer.roles.includes('preparer')}
             claimantOnly={isClaimantOnly(pad.viewer.roles)}
+            visitor={isVisitor(pad.viewer.roles)}
+            slug={slug}
             preparedBy={pad.preparedBy}
             closesAt={pad.window?.closesAt ?? null}
             busy={busy}
