@@ -11,7 +11,7 @@ that revision's edition looked up; it is never stored on the bridge).
 | 1.0 | released 13 Nov 2026 | The book signed off in four steering stages |
 | 1.1 | in progress | Every change since 1.0 |
 
-Rulings: Tension 3 and the Decisions table in [LAYERED-WEB-BRIEF.md](LAYERED-WEB-BRIEF.md); the Gov Hub API
+Rulings: Tension 3 and the Decisions table in LAYERED-WEB-BRIEF.md (private, shiftshapr/scripts `desirable-properties-private/docs/`); the Gov Hub API
 is `GET /api/doc/editions/?work=desirableproperties-book` (contract: `~/handoff/specs/edition-record-contract.md`).
 
 ## Two words

@@ -6,7 +6,7 @@ Product and engineering scope for **on-page co-presence** on publisher sites via
 
 **Canonical home:** `canopi/docs/WEB-EMBED-PRESENCE-SCOPE.md` (Canopi product repo). A copy may live in integration repos (e.g. desirable-properties) for cross-team reference.
 
-**Related:** `docs/BOOK-DISCUSS-EMBED.md`, `challenge-site/docs/CANOPI-ROOMS-COMMUNITY-CHAT-SCOPE.md`, `docs/meta_layer_rag.md` (On-Page Presence primitive), DP2 (visibility agency).
+**Related:** `docs/BOOK-DISCUSS-EMBED.md`, the Canopi Rooms scope (private, shiftshapr/scripts `desirable-properties-private/`), `docs/meta_layer_rag.md` (On-Page Presence primitive), DP2 (visibility agency).
 
 ---
 

@@ -44,7 +44,7 @@ if [ -f "/var/www/app.themetalayer.org/public/.env.production" ]; then
 else
     echo "❌ Production .env.production not found"
     echo ""
-    echo "You'll need to recreate it manually using ENV_RECOVERY_GUIDE.md"
+    echo "You'll need to recreate it manually using desirable-properties-private/web-app/ENV_RECOVERY_GUIDE.md in shiftshapr/scripts (private)"
     exit 1
 fi
 
