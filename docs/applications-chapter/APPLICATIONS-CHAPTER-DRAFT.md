@@ -191,7 +191,7 @@ The proposal is a citizen-led, AI-enhanced civic prototype in a participating ci
 
 AI would help "summarize evidence, explain proposals, translate information, identify competing perspectives, and make complex information more accessible." But "the people affected by these systems must have a meaningful role in governing them", and people "retain responsibility for consequential decisions."
 
-A city would begin with one clearly defined challenge. Residents and experts identify the problem, set safeguards, decide what to test and define measurable outcomes. The work follows a transparent cycle: **Listen → Deliberate → Prototype → Test → Measure → Improve.** Findings, disagreements, limitations and lessons are documented so the community can evaluate results and revise its approach.
+A city would begin with one clearly defined challenge. Residents and experts identify the problem, set safeguards, decide what to test and define measurable outcomes. The work follows a transparent cycle: **Listen → Deliberate → Prototype → Test → Measure → Improve.** "Participation should be voluntary, accessible, and welcoming to people with different backgrounds, beliefs, abilities, and levels of technological understanding." Findings, disagreements, limitations and lessons are documented so the community can evaluate results and revise its approach.
 
 ![The civic prototype cycle](figures/apps-civic-branch-cycle.png)
 
@@ -208,10 +208,10 @@ The measures are defined by the community before deployment. The proposal names 
 - **Community well-being**: are outcomes improving in affordability, education, health, employment and access to services?
 - **Trust and accountability**: can people understand, question, challenge and correct AI-assisted processes?
 - **Equity and accessibility**: are benefits reaching different communities, or concentrating among those already advantaged?
-- **Social cohesion and belonging**: are people from different backgrounds finding common ground and feeling comfortable participating?
+- **Social cohesion and belonging**: are people from different backgrounds finding common ground, building trust across differences, and feeling comfortable participating?
 - **Collective capacity**: is the community becoming better equipped to cooperate, navigate disagreement, make informed decisions and solve future challenges?
 
-Cohesion is not agreement. "A healthy civic ecosystem makes room for disagreement without turning differences into division." Success "would mean more people having the opportunity, confidence, and willingness to participate. Not everyone arriving at the same conclusion." Evaluation should also count "unintended consequences, costs, and tradeoffs. A system that improves efficiency while reducing privacy, trust, belonging, or meaningful participation cannot automatically be considered a societal success."
+Cohesion is not agreement. "Social cohesion should not be measured simply by how often people agree. A healthy civic ecosystem makes room for disagreement without turning differences into division." It means building trust across differences and strengthening a community's collective capacity to cooperate, without requiring agreement. Evaluation could ask whether participants feel heard and respected, whether previously disconnected groups are taking part, whether people trust the fairness of the process, and whether collaboration continues across differences. Success "would mean more people having the opportunity, confidence, and willingness to participate. Not everyone arriving at the same conclusion." Societal ROI should rest on "meaningful feedback from affected residents, transparent evidence, and comparisons against conditions before implementation", drawing on both participation data and voluntary, privacy-respecting community feedback. It should also count "unintended consequences, costs, and tradeoffs. A system that improves efficiency while reducing privacy, trust, belonging, or meaningful participation cannot automatically be considered a societal success."
 
 The measures belong to the community: communities "should help define what progress means and evaluate whether it is being achieved. Not simply accept the measurements selected by technology providers or government administrators."
 
@@ -229,7 +229,13 @@ The proposal names three properties itself:
 - **DP4**, Data Sovereignty and Privacy: individuals "retain meaningful control over their personal information, identity, and consent."
 - **DP13**, AI Containment: AI systems "operate within transparent, enforceable boundaries, with human oversight, accountability, and mechanisms for correction."
 
-The chapters also carry other parts of the cycle: DP23 for participation across languages, DP14 for showing people how an AI-assisted summary was produced, and DP22 for keeping the record of findings and disagreements.
+Reviewing this section in December 2026, Laura Del Campo named three more properties that strengthen the application:
+
+- **DP19**, Amplifying Presence and Community Engagement: cultivating public awareness, education, community-led outreach and meaningful sustained participation, without reducing engagement to a metric of attention.
+- **DP20**, Community Ownership: communities with meaningful and exercisable rights, decision-making authority, and a stake in the civic infrastructure and value they create together.
+- **DP22**, Civic Memory & Epistemic Continuity: preserving the knowledge, deliberations, disagreements, findings and lessons a community accumulates, so progress can continue across technological, institutional and generational transitions.
+
+The chapters also carry other parts of the cycle: DP23 for participation across languages, and DP14 for showing people how an AI-assisted summary was produced.
 
 ### **5.6 What It Shows**
 
@@ -240,7 +246,7 @@ The civic prototype takes governance out of the specification and into a city. I
 From the proposal:
 
 - Its opening question stands: how do we move from community-based AI governance as a principle to something people can actually test, measure, and improve?
-- It proposes "a participating city" and "one clearly defined community challenge". Which city, and which challenge first, are not yet named.
+- It proposes "a participating city" and "one clearly defined community challenge". Laura Del Campo's current focus is an initial prototype in a California city, but she prefers not to fix the framework to a particular municipality or challenge: both should emerge through community engagement, collaborative opportunities and local needs.
 
 ## **6\. What the Applications Show Together**
 
@@ -253,6 +259,8 @@ From the proposal:
 | DP13 AI Containment | | | ● |
 | DP14 Trust and Transparency | ● | ● | ● |
 | DP15 Security and Provenance | | ● | |
+| DP19 Amplifying Presence and Community Engagement | | | ● |
+| DP20 Community Ownership | | | ● |
 | DP22 Civic Memory | ● | | ● |
 | DP23 Universal Participation | | ● | ● |
 | DP24 Cross-Layer Resilience | ● | ● | |
