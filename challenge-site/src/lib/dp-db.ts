@@ -850,6 +850,45 @@ CREATE TABLE IF NOT EXISTS dp_session_video (
   updated_by TEXT NOT NULL,
   updated_at TIMESTAMPTZ NOT NULL DEFAULT clock_timestamp()
 );
+
+-- Member introductions (/people). The seed is src/data/introductions.json; a row here replaces the seed entry with the
+-- same slug (a correction, a hidden entry, an added update) or adds a person (box2's session-intros job).
+CREATE TABLE IF NOT EXISTS dp_intro_entry (
+  slug TEXT PRIMARY KEY,
+  entry JSONB NOT NULL,
+  updated_by TEXT NOT NULL,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT clock_timestamp()
+);
+
+-- Requests from /people to correct or remove an introduction. contact is never shown on the page.
+CREATE TABLE IF NOT EXISTS dp_intro_request (
+  id TEXT PRIMARY KEY,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT clock_timestamp(),
+  slug TEXT NOT NULL,
+  kind TEXT NOT NULL,
+  proposed TEXT NOT NULL DEFAULT '',
+  note TEXT NOT NULL DEFAULT '',
+  contact TEXT NOT NULL DEFAULT '',
+  address_key TEXT,
+  status TEXT NOT NULL DEFAULT 'new',
+  reviewed_by TEXT,
+  reviewed_at TIMESTAMPTZ
+);
+
+CREATE INDEX IF NOT EXISTS dp_intro_request_recent ON dp_intro_request (created_at DESC);
+
+-- A request is confirmed by a link mailed to the person's own registered address (never shown on the page).
+ALTER TABLE dp_intro_request ADD COLUMN IF NOT EXISTS token_hash TEXT;
+ALTER TABLE dp_intro_request ADD COLUMN IF NOT EXISTS token_expires_at TIMESTAMPTZ;
+ALTER TABLE dp_intro_request ADD COLUMN IF NOT EXISTS confirm_sent_at TIMESTAMPTZ;
+
+-- The address a person registered for a session with (Zoom or Luma), used only to confirm their own requests.
+CREATE TABLE IF NOT EXISTS dp_intro_contact (
+  slug TEXT PRIMARY KEY,
+  email TEXT NOT NULL,
+  source TEXT NOT NULL,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT clock_timestamp()
+);
 `;
 
 let pool: pg.Pool | null = null;

@@ -1,6 +1,7 @@
 export const DP_ADMIN_TAB_LABELS = {
   blueberries: 'Blueberries',
   'participant-edits': 'Participant edits',
+  introductions: 'Introductions',
   support: 'Support',
   broadcast: 'Broadcast',
   messages: 'Site messages',
@@ -23,7 +24,7 @@ export const DP_ADMIN_GROUPS = [
   {
     key: 'community',
     label: 'Community',
-    tabs: ['blueberries', 'participant-edits'] as const satisfies readonly DpAdminTabKey[],
+    tabs: ['blueberries', 'participant-edits', 'introductions'] as const satisfies readonly DpAdminTabKey[],
   },
   {
     key: 'outreach',
