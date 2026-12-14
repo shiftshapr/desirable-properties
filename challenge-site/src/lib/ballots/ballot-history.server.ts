@@ -5,6 +5,7 @@ import { resolvedSessions } from '@/data/sessions/registry';
 import snapshot16 from '@/data/sessions/2026-11-16-results.json';
 import snapshot23 from '@/data/sessions/2026-11-23-results.json';
 import snapshot30 from '@/data/sessions/2026-11-30-results.json';
+import snapshot07 from '@/data/sessions/2026-12-07-results.json';
 import { handleBallotGet, type BallotResults, type BallotStatus, type HeldBackQuestion } from '@/lib/ballots/ballot-core';
 import { activeBallotDeps } from '@/lib/ballots/ballot-store.server';
 import { historyEntry, sortHistory, type HistoryEntry } from '@/lib/ballots/ballot-history-core';
@@ -18,6 +19,7 @@ const SNAPSHOTS: Record<string, Snapshot> = {
   [(snapshot16 as Snapshot & { results: { slug: string } }).results.slug]: snapshot16 as Snapshot,
   [(snapshot23 as Snapshot & { results: { slug: string } }).results.slug]: snapshot23 as Snapshot,
   [(snapshot30 as Snapshot & { results: { slug: string } }).results.slug]: snapshot30 as Snapshot,
+  [(snapshot07 as Snapshot & { results: { slug: string } }).results.slug]: snapshot07 as Snapshot,
 };
 
 type BallotJson = {

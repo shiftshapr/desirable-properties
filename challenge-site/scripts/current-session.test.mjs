@@ -40,7 +40,7 @@ test('16 Nov stays current while its ballot is open, then 23 Nov takes over', ()
   assert.equal(sameDay.href, NOV23);
   assert.equal(sameDay.upcoming, false);
   const end = currentSession(new Date('2027-01-01T00:00:00Z'));
-  assert.equal(end.href, '/roundups/2026-12-14');
+  assert.equal(end.href, '/events/listening-2026-12-14');
   assert.equal(end.upcoming, false);
 });
 
@@ -109,8 +109,9 @@ test('a session with no ballot stays current for 48 hours after its meeting', ()
 test('a ballot only holds a session that has started; the latest such session wins', () => {
   const sessions = DP_ROUNDUP_EVENTS.filter((e) => e.kind === 'gathering');
   const ballots = [{ pagePath: NOV16, closesAt: '2026-12-31T00:00:00Z' }];
-  assert.equal(sessionWithOpenBallot(sessions, new Date('2026-11-15T00:00:00Z'), ballots), undefined);
-  assert.equal(sessionWithOpenBallot(sessions, new Date('2026-12-20T00:00:00Z'), ballots)?.pageHref, NOV16);
+  // No pending (untimed) ballots here: the 14 Dec draft ballot would otherwise hold its own session.
+  assert.equal(sessionWithOpenBallot(sessions, new Date('2026-11-15T00:00:00Z'), ballots, []), undefined);
+  assert.equal(sessionWithOpenBallot(sessions, new Date('2026-12-20T00:00:00Z'), ballots, [])?.pageHref, NOV16);
 });
 
 test('community sessions carry a specific meeting title next to the series title', async () => {
