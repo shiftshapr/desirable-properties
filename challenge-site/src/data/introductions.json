@@ -1,11 +1,13 @@
 {
-  "about": "Seed introductions for /people, from the 7 December 2026 listening session (Zoom's meeting transcript, src/data/listening-2026-12-07-transcript.json). Each intro says only what the person said; every quote is checked verbatim against their own turns by scripts/introductions.test.mjs. Later sessions are added by box2's session-intros job through /api/internal/introductions, not here.",
+  "about": "Seed introductions for /people, from the listening sessions' Zoom transcripts (src/data/listening-<date>-transcript.json). Each intro says only what the person said; every quote is checked verbatim against their own turns by scripts/introductions.test.mjs. Later sessions are added by box2's session-intros job through /api/internal/introductions, not here.",
   "entries": [
     {
       "slug": "gustavo-avina-cerecer",
       "name": "Gustavo Avina Cerecer",
       "place": "",
-      "tags": ["Internet Society (ISOC)"],
+      "tags": [
+        "Internet Society (ISOC)"
+      ],
       "intro": "Gustavo found the sessions through the Internet Society (ISOC). Computing and AI are one of his obsessions, and he builds web pages; the latest one is about detecting social bias. He came to learn, and hopes to be useful.",
       "quotes": [
         "I think that it's by ISOC, Internet Society",
@@ -21,7 +23,11 @@
       "slug": "leandra-preston",
       "name": "Leandra Preston",
       "place": "University of Central Florida",
-      "tags": ["ISOC Nevada", "Gender studies", "Critical AI literacy"],
+      "tags": [
+        "ISOC Nevada",
+        "Gender studies",
+        "Critical AI literacy"
+      ],
       "intro": "Leandra is a professor of gender studies at the University of Central Florida and a member of the ISOC Nevada chapter. Her work is in gender and technology and in critical AI literacy. She found the group through a workshop on human-centered AI, and hopes to bring this work into the university system, ideally as a class or a centre, and to get more students on board.",
       "quotes": [
         "I'm actually a member of the ISOC Nevada chapter",
@@ -39,7 +45,11 @@
       "slug": "john-paschoud",
       "name": "John Paschoud",
       "place": "United Kingdom",
-      "tags": ["British Computer Society", "ISOC UK", "Internet governance"],
+      "tags": [
+        "British Computer Society",
+        "ISOC UK",
+        "Internet governance"
+      ],
       "intro": "John is retired but still involved in the governance of various things, including the British Computer Society and the ISOC UK chapter. For a long time he worked at the London School of Economics and Political Science, running applied research projects with universities in other countries, including the Internet2 Consortium. He has also been a politician, helped run a part of London, and still talks with UK politicians, some now in government, about internet governance.",
       "quotes": [
         "I'm, uh… retired, so officially I don't get paid to do any of this stuff anymore, but I'm still quite involved in governance of various things",
@@ -58,7 +68,11 @@
       "slug": "allison-gustavson",
       "name": "Allison Gustavson",
       "place": "Evergreen, Colorado",
-      "tags": ["Writer", "Bitcoin", "Civic engagement"],
+      "tags": [
+        "Writer",
+        "Bitcoin",
+        "Civic engagement"
+      ],
       "intro": "Allison lives in Evergreen, Colorado, after years in the Boston area. She has been in the Bitcoin space for four or five years as a writer and co-wrote a book about Bitcoin, but her passion is democratic politics and civic engagement. She sees the group's work on co-creating a civic infrastructure for the internet as \"a beautiful template for how we can kind of imagine the future together.\"",
       "quotes": [
         "I'm in Evergreen, Colorado now, but we were here from the Boston area",
@@ -76,7 +90,11 @@
       "slug": "joel-okomoli",
       "name": "Joel Okomoli",
       "place": "Kakamega County, Kenya",
-      "tags": ["ISOC Kenya", "AFRALO", "IGF"],
+      "tags": [
+        "ISOC Kenya",
+        "AFRALO",
+        "IGF"
+      ],
       "intro": "Joel belongs to the ISOC Kenya chapter, which he joined after university about 16 years ago and helped lead for five or six years. He now represents the chapter in AFRALO, the African regional body, and is active in the Internet Governance Forum (IGF) space. He came across the group's mails through a cross-post from the Global Coalition on Encryption. His day job is ICT officer for Kakamega County, in the west of Kenya.",
       "quotes": [
         "I also belong to the ISOC Kenya chapter",
@@ -96,7 +114,10 @@
       "slug": "rick-botelho",
       "name": "Rick Botelho",
       "place": "",
-      "tags": ["Family medicine", "Metanoia"],
+      "tags": [
+        "Family medicine",
+        "Metanoia"
+      ],
       "intro": "Rick calls himself an unretired family medicine professional, in a time of creative flourishing. He is on part five of a six-part series on metanoia, inspired by a 16-day sprint on violence against women and girls. He asked for a group chat so people can stay in the loop between sessions, even when they can't make the meetings.",
       "quotes": [
         "I'm a unretired professional family medicine",
@@ -114,7 +135,10 @@
       "slug": "stefan-berres",
       "name": "Stefan Berres",
       "place": "Chile",
-      "tags": ["Internet Governance Forum", "Citizen participation"],
+      "tags": [
+        "Internet Governance Forum",
+        "Citizen participation"
+      ],
       "intro": "Stefan lost his job during the pandemic and reoriented. Asking where society's discussion about technology was happening, he found the Internet Governance Forum had no representation in Chile, so he and a team organised the first Internet Governance Forum event there. His concern is how to bring society into discussions like this one, and he has moved into citizen participation: how to get people together around these topics.",
       "quotes": [
         "I lost my job during pandemic sort of. And then I looked for reoriented",
@@ -132,7 +156,10 @@
       "slug": "micah-nyatindo",
       "name": "Micah Nyatindo",
       "place": "Meru, Kenya",
-      "tags": ["Graphic design", "Early Warning"],
+      "tags": [
+        "Graphic design",
+        "Early Warning"
+      ],
       "intro": "Micah is from Kenya and is in Meru. He is a graphic designer and a builder who likes to see things visually. After being affected by floods earlier this year, he is building Early Warning, a meta-layer app: during the floods the information existed but was scattered across WhatsApp groups and social media, and people couldn't tell which to trust. He proposed it as a case study for the book, and welcomes ideas.",
       "quotes": [
         "I'm from Kenya. Right now, I'm in a place in Kenya called Meru",
@@ -146,6 +173,25 @@
       ],
       "session": "listening-2026-12-07",
       "t": 1249,
+      "updates": []
+    },
+    {
+      "slug": "larahna-hughes",
+      "name": "LaRahna Hughes",
+      "place": "",
+      "tags": [
+        "Social science",
+        "Sustainable communities"
+      ],
+      "intro": "LaRahna joined for the first time on 14 December. She comes from the social science, and part of her work is how to build sustainable communities, including the technology of it. Before committing her time, she wants to understand how the group chooses to be together: conflict resolution, harm and repair.",
+      "quotes": [
+        "this is the first time I've been able to join. I'm LaRahna Hughes",
+        "I come from the social science",
+        "part of my work is about how do we build sustainable communities, and that includes the technology of it, too",
+        "What the pieces are that are in place to maintain the safety, both dealing with conflict and dealing with harm and repair"
+      ],
+      "session": "listening-2026-12-14",
+      "t": 3960,
       "updates": []
     }
   ]
