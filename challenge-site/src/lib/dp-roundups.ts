@@ -184,6 +184,9 @@ const sessions: readonly SessionInput[] = [
     'Bridges',
     'Bridges: the (context) bridge, and how it leads to collective human intelligence.',
     'This week: bridges. The (context) bridge, and how it leads to collective human intelligence. We open with the record and outcomes from 7 December. The book club reads the Metaweb Charter; read it first if you can.'),
+    // Same as SESSION_2026_12_14 (src/data/sessions/2026-12-14.ts); the test checks they match.
+    pageHref: '/events/listening-2026-12-14', chatAnchor: 'session-chat',
+    pageContents: 'The record, the draft for review and the session chat.',
   },
 ];
 
