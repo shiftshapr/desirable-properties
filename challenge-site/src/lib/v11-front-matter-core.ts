@@ -71,3 +71,63 @@ export function normalizeFrontMatter(raw: FrontMatterRaw): FrontMatterList {
   };
 }
 
+
+/**
+ * A request sent with the Acknowledgements request form (desirableproperties.org/acknowledgements/request), as Gov
+ * Hub's /api/dp/acknowledgements/requests/steering/ lists it for the steering committee (owner, 14 Dec 2026). Open
+ * means new (needs a decision) or accepted (decided, but the change is not in the text yet). Emails, notes and
+ * images stay on Gov Hub's review page.
+ */
+export type AckRequestItem = {
+  id: string;
+  reference: string;
+  kindLabel: string;
+  requestedName: string | null;
+  currentName: string | null;
+  callForInput: string | null;
+  targetList: string | null;
+  contribution: string | null;
+  contributionUrl: string | null;
+  status: 'new' | 'accepted';
+  createdAt: string | null;
+  nextStep: string | null;
+};
+
+export type AckRequestsReview = { items: AckRequestItem[]; reviewPath: string | null };
+
+function str(v: unknown): string | null {
+  return typeof v === 'string' && v.trim() ? v.trim() : null;
+}
+
+/** Gov Hub's steering list of Acknowledgements requests, or null when the viewer may not see it. Pure. */
+export function normalizeAckRequests(raw: unknown): AckRequestsReview | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const r = raw as Record<string, unknown>;
+  if (r.ok !== true || r.viewer_can_review !== true || !Array.isArray(r.items)) return null;
+  const items: AckRequestItem[] = [];
+  for (const it of r.items) {
+    if (!it || typeof it !== 'object') continue;
+    const i = it as Record<string, unknown>;
+    const id = str(i.id);
+    const reference = str(i.reference);
+    const status = i.status === 'new' || i.status === 'accepted' ? i.status : null;
+    if (!id || !reference || !status) continue;
+    const url = str(i.contribution_url);
+    items.push({
+      id,
+      reference,
+      kindLabel: str(i.kind_label) || 'Change request',
+      requestedName: str(i.requested_name),
+      currentName: str(i.current_name),
+      callForInput: str(i.call_for_input),
+      targetList: str(i.target_list),
+      contribution: str(i.contribution),
+      contributionUrl: url && /^https?:\/\//i.test(url) ? url : null,
+      status,
+      createdAt: str(i.created_at),
+      nextStep: str(i.next_step),
+    });
+  }
+  const path = str(r.review_path);
+  return { items, reviewPath: path && path.startsWith('/') ? path : null };
+}
