@@ -1,5 +1,6 @@
 import type { BallotDefinition } from '@/lib/ballots/ballot-core';
 import { screeningDefinition, type ScreeningDefinition } from '@/lib/screening/screening-core';
+import { keysOnBallot, needingSecond, type SecondableQuestion, type SecondRow } from '@/lib/sessions/seconding-core';
 import { reviewSchedule, reviewTimes } from '@/lib/sessions/review-schedule';
 import type { PhaseEntry, SessionOccurrence } from '@/lib/sessions/session-phases';
 import { SCREENING_HOURS, VOTING_PERIOD_HOURS } from '@/lib/sessions/session-rules';
@@ -40,7 +41,8 @@ export type BallotTemplate = Omit<BallotDefinition, 'opensAt' | 'closesAt'> & { 
 export type SessionEntry = {
   occurrence: SessionOccurrence;
   screening?: ScreeningDefinition;
-  draftQuestions?: ReadonlyArray<{ n: number; question: string }>;
+  /** A question with `needsSecond` goes to screening and the ballot only once seconded in the review (seconding-core.ts). */
+  draftQuestions?: ReadonlyArray<SecondableQuestion>;
   ballot?: BallotTemplate;
 };
 
@@ -95,28 +97,52 @@ export function applySessionState(occurrence: SessionOccurrence, events: readonl
   return { ...occurrence, draftVisibleAt, phaseHistory };
 }
 
-/** Session, screening and ballot with the store applied. Pure: the same events always give the same result. */
-export function resolveSession(entry: SessionEntry, events: readonly SessionStateEvent[]): ResolvedSession {
+/**
+ * Session, screening and ballot with the store applied. Pure: the same events, seconds and time always give the same
+ * result. `seconds` are the seconds given on the page during the review (undefined = not read yet: questions that wait
+ * for a second are left out).
+ */
+export function resolveSession(
+  entry: SessionEntry,
+  events: readonly SessionStateEvent[],
+  seconds?: readonly SecondRow[],
+  now: Date = new Date(),
+): ResolvedSession {
   const occurrence = applySessionState(entry.occurrence, events);
   const openedFrom = entry.occurrence.draftVisibleAt ? 'code' : occurrence.draftVisibleAt ? 'store' : null;
   let screening: ScreeningDefinition | null = entry.screening ?? null;
+  // Questions that waited for a second and did not get one stay off screening and the ballot.
+  let dropped = new Set<string>();
+  if (occurrence.draftVisibleAt && needingSecond(entry.draftQuestions).length) {
+    const qs = entry.draftQuestions ?? [];
+    const w = { opensAt: occurrence.draftVisibleAt, closesAt: reviewTimes(occurrence.draftVisibleAt).reviewCloses };
+    const keep = keysOnBallot(qs, seconds ?? [], w, now);
+    dropped = new Set(qs.map((q) => `q${q.n}`).filter((k) => !keep.has(k)));
+  } else if (needingSecond(entry.draftQuestions).length) {
+    dropped = new Set(needingSecond(entry.draftQuestions).map((q) => `q${q.n}`));
+  }
   if (!screening && occurrence.draftVisibleAt && entry.draftQuestions) {
     screening = screeningDefinition({
       slug: occurrence.slug,
       draftVisibleAt: occurrence.draftVisibleAt,
       reviewClosesAt: reviewTimes(occurrence.draftVisibleAt).reviewCloses,
       hours: SCREENING_HOURS,
-      questions: entry.draftQuestions,
+      questions: entry.draftQuestions.filter((q) => !dropped.has(`q${q.n}`)),
     });
   }
   let ballot: BallotDefinition | null = null;
   if (entry.ballot) {
     const { opensAt, closesAt } = entry.ballot;
-    if (opensAt && closesAt) ballot = entry.ballot as BallotDefinition;
+    if (opensAt && closesAt) {
+      ballot = dropped.size
+        ? ({ ...entry.ballot, questions: entry.ballot.questions.filter((q) => !dropped.has(q.key)) } as BallotDefinition)
+        : (entry.ballot as BallotDefinition);
+    }
     else if (screening) {
       // As with the literal times: the ballot opens at the screening close and runs VOTING_PERIOD_HOURS.
       ballot = {
         ...entry.ballot,
+        questions: entry.ballot.questions.filter((q) => !dropped.has(q.key)),
         opensAt: screening.closesAt,
         closesAt: new Date(t(screening.closesAt) + VOTING_PERIOD_HOURS * H).toISOString(),
       };
