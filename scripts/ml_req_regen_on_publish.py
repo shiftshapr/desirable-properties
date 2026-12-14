@@ -13,7 +13,7 @@ It never overwrites the working set and never publishes ML-REQ-NNN. `--adopt DPn
 chairs then publish numbered records on Gov Hub.
 
 Runs from the govhub-rail-sync deploy step (right after a Publish lands in the rails) and
-from the scheduled loop monitor as a fallback. See docs/DP-LOOP-OPS.md.
+from the scheduled loop monitor as a fallback. See desirable-properties-private/docs/DP-LOOP-OPS.md in shiftshapr/scripts (private).
 
   python3 scripts/ml_req_regen_on_publish.py --init        # record current served revs, no clones
   python3 scripts/ml_req_regen_on_publish.py               # clones for DPs published since

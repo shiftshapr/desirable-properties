@@ -9,7 +9,7 @@ deployed book HTML, GitHub Actions runs (gh), BRC333 sources-sat.json, Overweb
 working sets, meta-console ML-REQ/ADR YAML, code references.
 
 Writes one JSON (default data/loop/dp-loop-status.json) that challenge-site
-/admin?tab=loop-book and ?tab=loop-reqs render. See docs/DP-LOOP-OPS.md.
+/admin?tab=loop-book and ?tab=loop-reqs render. See desirable-properties-private/docs/DP-LOOP-OPS.md in shiftshapr/scripts (private).
 """
 from __future__ import annotations
 

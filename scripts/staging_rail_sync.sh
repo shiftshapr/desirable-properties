@@ -2,7 +2,7 @@
 # Staging sandbox rail sync: DEV Gov Hub approved revisions → staging book rails only.
 # Never commits to git and never touches the prod book. Called by the DEV Gov Hub publish
 # hook (via scripts/staging_rail_sync_gh_shim.sh) and by cron as a fallback.
-# See docs/DP-LOOP-OPS.md "Staging sandbox".
+# See desirable-properties-private/docs/DP-LOOP-OPS.md "Staging sandbox" in shiftshapr/scripts (private).
 set -euo pipefail
 REPO=/home/ubuntu/desirable-properties
 STAGING_BOOK=${STAGING_BOOK:-/home/ubuntu/desirableproperties-book-staging}

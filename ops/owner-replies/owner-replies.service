@@ -1,9 +1,0 @@
-[Unit]
-Description=Act on Daveed's email replies to job emails (relay /jobs/inbox -> claude -p -> reply email)
-After=network-online.target
-
-[Service]
-Type=oneshot
-WorkingDirectory=%h/owner-replies
-ExecStart=/usr/bin/node %h/owner-replies/owner-replies.js
-TimeoutStartSec=3h
