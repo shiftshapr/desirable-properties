@@ -163,6 +163,54 @@ def check_items(items, turns, existing, session):
     return posts, rejected
 
 
+# ---------- confirm addresses ----------
+
+def zoom_participants(date):
+    """[{name, email}] for the session on `date` from Zoom's past-meeting participants (S2S app creds in env:
+    ZOOM_ACCOUNT_ID, ZOOM_CLIENT_ID, ZOOM_CLIENT_SECRET; meeting DP_ZOOM_MEETING, default Daveed's room)."""
+    import base64
+    import urllib.parse
+    acct, cid, sec = (os.environ.get(k, '') for k in ('ZOOM_ACCOUNT_ID', 'ZOOM_CLIENT_ID', 'ZOOM_CLIENT_SECRET'))
+    if not (acct and cid and sec):
+        return []
+    auth = base64.b64encode(f'{cid}:{sec}'.encode()).decode()
+    req = urllib.request.Request(f'https://zoom.us/oauth/token?grant_type=account_credentials&account_id={acct}',
+                                 method='POST', headers={'Authorization': f'Basic {auth}'})
+    token = json.loads(urllib.request.urlopen(req, timeout=30).read())['access_token']
+
+    def get(path):
+        r = urllib.request.Request(f'https://api.zoom.us/v2{path}', headers={'Authorization': f'Bearer {token}'})
+        return json.loads(urllib.request.urlopen(r, timeout=30).read())
+
+    meeting = os.environ.get('DP_ZOOM_MEETING', '9904489285')
+    out = []
+    for inst in get(f'/past_meetings/{meeting}/instances').get('meetings', []):
+        start = dt.datetime.fromisoformat(inst['start_time'].replace('Z', '+00:00')).astimezone(PT).date().isoformat()
+        if start != date:
+            continue
+        uuid = urllib.parse.quote(urllib.parse.quote(inst['uuid'], safe=''), safe='')
+        for p in get(f'/past_meetings/{uuid}/participants?page_size=300').get('participants', []):
+            if p.get('user_email'):
+                out.append({'name': p.get('name', ''), 'email': p['user_email']})
+    return out
+
+
+def contact_posts(participants, entries):
+    """A confirm address for an entry only when exactly one participant's name matches it and gives one address."""
+    by_slug = {}
+    for p in participants:
+        email = str(p.get('email', '')).strip().lower()
+        if not EMAIL_RE.fullmatch(email):
+            continue
+        by_slug.setdefault(slugify(str(p.get('name', ''))), set()).add(email)
+    posts = []
+    for e in entries:
+        emails = by_slug.get(e['slug'], set())
+        if len(emails) == 1:
+            posts.append({'action': 'contact', 'slug': e['slug'], 'email': emails.pop(), 'source': 'zoom participants'})
+    return posts
+
+
 # ---------- model ----------
 
 def build_prompt(turns, existing):
@@ -285,6 +333,16 @@ def main(argv):
         else:
             failures += 1
             log(f"{a.date}: {p['action']} {who} -> {status} {body}")
+    # Confirm addresses (private) so people can confirm their own corrections and removals from /people.
+    try:
+        parts_file = os.path.join(DIGEST_IN, a.date, 'participants.json')
+        participants = json.load(open(parts_file)) if os.path.exists(parts_file) else zoom_participants(a.date)
+        status, body = http('GET', f'{a.site}/api/introductions')
+        for c in contact_posts(participants, body.get('entries', []) if status == 200 else []):
+            st, _ = http('POST', f'{a.site}/api/internal/introductions', c, secret)
+            log(f"{a.date}: contact {c['slug']} -> {st}")
+    except Exception as err:  # noqa: BLE001 (addresses are a convenience; the page update stands)
+        log(f'{a.date}: confirm addresses skipped: {err}')
     if failures:
         log(f'FAILED {a.date}: {failures} of {len(posts)} posts failed')
         return 1

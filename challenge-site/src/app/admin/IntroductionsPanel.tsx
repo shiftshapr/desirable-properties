@@ -11,6 +11,8 @@ export default function IntroductionsPanel() {
   const [filter, setFilter] = useState('new');
   const [entries, setEntries] = useState<Introduction[] | null>(null);
   const [requests, setRequests] = useState<IntroRequestRow[]>([]);
+  const [withContact, setWithContact] = useState<string[]>([]);
+  const [emails, setEmails] = useState<Record<string, string>>({});
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [drafts, setDrafts] = useState<Record<string, string>>({});
@@ -25,6 +27,7 @@ export default function IntroductionsPanel() {
         if (!cancelled) {
           setEntries(body.entries);
           setRequests(body.requests);
+          setWithContact(body.withContact || []);
           setError(body.database ? null : 'Postgres is not configured: showing the seed only; nothing can be saved.');
         }
       })
@@ -60,8 +63,9 @@ export default function IntroductionsPanel() {
         <h2 className="text-xl font-semibold text-white">Introductions</h2>
         <p className="mt-1 max-w-3xl text-sm text-slate-400">
           The <a href="/people" className="text-cyan-300">/people</a> page. box2 adds new introductions and updates after
-          each session. Anyone can send a request, so check it comes from the person before acting: for a removal, Hide
-          from page then mark it applied; for a correction, Use their text.
+          each session. When an entry has a confirm address (the email the person registered with, never shown), their
+          request goes to them as a confirm link and applies itself when they click. Requests here had no address, or
+          need a look: check they come from the person before acting.
         </p>
       </div>
 
@@ -142,6 +146,19 @@ export default function IntroductionsPanel() {
                 className="rounded bg-cyan-500 px-3 py-1 font-medium text-slate-950 disabled:opacity-40">
                 Save text
               </button>
+              <input
+                type="email"
+                placeholder={withContact.includes(e.slug) ? 'Confirm address on file (type to replace)' : 'Confirm address (private)'}
+                value={emails[e.slug] ?? ''}
+                onChange={(ev) => setEmails((d) => ({ ...d, [e.slug]: ev.target.value }))}
+                className="min-w-[16rem] rounded-md border border-slate-700 bg-slate-950 px-2 py-1 text-slate-100"
+              />
+              <button type="button" disabled={busy === e.slug || !(emails[e.slug] ?? '').trim()}
+                onClick={async () => { await patch(e.slug, { slug: e.slug, contactEmail: emails[e.slug] }); setEmails((d) => ({ ...d, [e.slug]: '' })); }}
+                className="rounded border border-slate-700 px-3 py-1 text-slate-200 disabled:opacity-40">
+                Save address
+              </button>
+              <span className="self-center text-xs text-slate-500">{withContact.includes(e.slug) ? 'has confirm address' : 'no confirm address'}</span>
               <button type="button" disabled={busy === e.slug} onClick={() => patch(e.slug, { slug: e.slug, hidden: !e.hidden })}
                 className="rounded border border-slate-700 px-3 py-1 text-slate-200 disabled:opacity-50">
                 {e.hidden ? 'Show on page' : 'Hide from page'}

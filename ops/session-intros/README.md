@@ -12,9 +12,12 @@ who have been before can share what has changed for them (the deck's standing "W
    and listed in `~/handoff/session-intros/out/<date>.json`; they are never posted.
 3. What passes goes to `POST /api/internal/introductions` (Bearer `METAWEB_OPS_SECRET`): `add` for someone new,
    `update` ("Since then") for someone already on the page. The page shows it at once; no PR or release.
-4. People ask to correct or remove their own entry from the page. Anyone can open that form, so nothing changes
-   until the request is checked in /admin → Community → Introductions (next: confirm by email to the address the
-   person registered with).
+4. The job also records each speaker's Zoom sign-in address (from `in/<date>/participants.json` if present, else
+   Zoom's past-meeting participants with the S2S creds) as a private confirm address, only when the name matches
+   one person with one address. It is never shown.
+5. People ask to correct or remove their own entry from the page. Anyone can open that form, so nothing changes
+   until the person clicks the confirm link mailed to that address (then it applies itself). Without an address the
+   request waits in /admin → Community → Introductions, where an admin can also add an address.
 
 Install on box2 (once):
 
@@ -23,9 +26,14 @@ Install on box2 (once):
     systemctl --user daemon-reload && systemctl --user enable --now dp-session-intros.timer
 
 Needs in `~/.config/dp-session-jobs.env`: `METAWEB_OPS_SECRET` (same value as box1's site), optional `DP_SITE`
-(`https://staging.desirableproperties.org` for a staging run). `claude` must be logged in on box2.
+(`https://staging.desirableproperties.org` for a staging run), and the Zoom S2S creds (`ZOOM_ACCOUNT_ID`,
+`ZOOM_CLIENT_ID`, `ZOOM_CLIENT_SECRET`, as in `~/.config/zoom-s2s.env`) for confirm addresses. `claude` must be logged in on box2.
 
 Check by hand: `session_intros.py --date 2026-12-07 --transcript-json <repo>/challenge-site/src/data/listening-2026-12-07-transcript.json --dry-run`.
+For the 7 Dec seed people, run once `--date 2026-12-07 --force` to record their confirm addresses (their intros are
+already on the page, so the adds are skipped). Zoom's participants call is untested; it needs the S2S app to have the
+past-meeting participants scope.
+
 Log: `~/handoff/session-intros/run.log` (`FAILED <date>` lines). Re-run a date: `--date <d> --force`.
 
 Tests: `python3 -m unittest discover -s ops/session-intros/tests`.

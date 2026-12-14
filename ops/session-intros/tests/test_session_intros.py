@@ -91,6 +91,12 @@ class Checks(unittest.TestCase):
         report = json.load(open(os.path.join(state, 'out', '2026-12-07-dry.json')))
         self.assertEqual(len(report['posts']), 1)
 
+    def test_confirm_address_only_for_one_clear_match(self):
+        parts = [{'name': 'Leandra Preston', 'email': 'L@Example.edu'}, {'name': 'Joel Okomoli', 'email': 'a@x.org'},
+                 {'name': 'Joel Okomoli', 'email': 'b@x.org'}, {'name': 'Stefan Berres', 'email': 'nope'}]
+        posts = si.contact_posts(parts, SEED)
+        self.assertEqual(posts, [{'action': 'contact', 'slug': 'leandra-preston', 'email': 'l@example.edu', 'source': 'zoom participants'}])
+
     def test_cron_window(self):
         from datetime import datetime
         self.assertIsNone(si.latest_monday(datetime(2026, 12, 14, 11, 0, tzinfo=si.PT)))

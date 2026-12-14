@@ -218,3 +218,20 @@ export function readOpsIntroInput(
 export function withUpdate(e: Introduction, u: IntroUpdate): Introduction {
   return { ...e, updates: [...e.updates.filter((x) => x.session !== u.session), u].sort((a, b) => (a.session < b.session ? -1 : 1)) };
 }
+
+/** A usable address for confirming a person's own requests (kept private, never on the page). */
+export function cleanContactEmail(value: unknown): string | null {
+  const s = String(value ?? '').trim().toLowerCase();
+  return s.length <= 200 && /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(s) ? s : null;
+}
+
+/**
+ * What a confirmed request does to the entry. A removal hides it. A correction takes the person's own text, unless it
+ * is empty or holds an email address: then nothing changes and the request waits for an admin.
+ */
+export function applyConfirmedRequest(e: Introduction, r: { kind: IntroRequestKind; proposed: string }): Introduction | null {
+  if (r.kind === 'remove') return { ...e, hidden: true };
+  const text = r.proposed.trim().slice(0, INTRO_LIMITS.intro);
+  if (!text || hasEmail(text) || /—/.test(text)) return null;
+  return { ...e, intro: text };
+}

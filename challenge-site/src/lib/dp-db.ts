@@ -876,6 +876,19 @@ CREATE TABLE IF NOT EXISTS dp_intro_request (
 );
 
 CREATE INDEX IF NOT EXISTS dp_intro_request_recent ON dp_intro_request (created_at DESC);
+
+-- A request is confirmed by a link mailed to the person's own registered address (never shown on the page).
+ALTER TABLE dp_intro_request ADD COLUMN IF NOT EXISTS token_hash TEXT;
+ALTER TABLE dp_intro_request ADD COLUMN IF NOT EXISTS token_expires_at TIMESTAMPTZ;
+ALTER TABLE dp_intro_request ADD COLUMN IF NOT EXISTS confirm_sent_at TIMESTAMPTZ;
+
+-- The address a person registered for a session with (Zoom or Luma), used only to confirm their own requests.
+CREATE TABLE IF NOT EXISTS dp_intro_contact (
+  slug TEXT PRIMARY KEY,
+  email TEXT NOT NULL,
+  source TEXT NOT NULL,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT clock_timestamp()
+);
 `;
 
 let pool: pg.Pool | null = null;
