@@ -16,9 +16,9 @@
 // Auth: var JOBS_TOKEN_SHA256 (hash of the boxes' token) or secret JOBS_TOKEN. Vars JOBS_ADDRESS, JOBS_NAME.
 //
 // Ops (box2 DP jobs for cloud threads):
-// fetch  /ops/*   bearer SEND_TOKEN; forwarded to the box2 dp-ops-agent through its Cloudflare Tunnel (var OPS_ORIGIN),
-//                 with the Access service token (secrets OPS_ACCESS_ID, OPS_ACCESS_SECRET) and OPS_AGENT_TOKEN.
-//                 GET and POST only; the agent itself allowlists what can be read or run.
+// fetch  /ops/*   bearer SEND_TOKEN; forwarded with OPS_AGENT_TOKEN to the box2 dp-ops-agent through the Workers VPC
+//                 binding OPS_VPC (private tunnel dp-ops-box2, no public hostname). GET and POST only; the agent
+//                 itself allowlists what can be read or run.
 
 import { EmailMessage } from 'cloudflare:email';
 import PostalMime from 'postal-mime';
@@ -28,14 +28,13 @@ import {
 
 async function handleOps(request, env, url) {
   if (!authorized(request, env)) return json({ error: 'unauthorized' }, 401);
-  if (!env.OPS_ORIGIN || !env.OPS_AGENT_TOKEN) return json({ error: 'ops route not configured' }, 503);
+  if (!env.OPS_VPC || !env.OPS_AGENT_TOKEN) return json({ error: 'ops route not configured' }, 503);
   if (request.method !== 'GET' && request.method !== 'POST') return json({ error: 'method not allowed' }, 405);
-  const target = new URL(url.pathname.replace(/^\/ops/, '') || '/', env.OPS_ORIGIN);
+  const target = new URL(url.pathname.replace(/^\/ops/, '') || '/', 'http://127.0.0.1:8787');
   target.search = url.search;
-  const headers = { authorization: `Bearer ${env.OPS_AGENT_TOKEN}` };
-  if (env.OPS_ACCESS_ID) headers['cf-access-client-id'] = env.OPS_ACCESS_ID;
-  if (env.OPS_ACCESS_SECRET) headers['cf-access-client-secret'] = env.OPS_ACCESS_SECRET;
-  const res = await fetch(target.toString(), { method: request.method, headers, redirect: 'manual' });
+  const res = await env.OPS_VPC.fetch(target.toString(), {
+    method: request.method, headers: { authorization: `Bearer ${env.OPS_AGENT_TOKEN}` }, redirect: 'manual',
+  });
   return new Response(res.body, { status: res.status, headers: { 'content-type': res.headers.get('content-type') || 'application/json' } });
 }
 
