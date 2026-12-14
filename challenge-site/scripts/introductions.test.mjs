@@ -15,7 +15,9 @@ import {
 const seed = JSON.parse(readFileSync(new URL('../src/data/introductions.json', import.meta.url), 'utf8')).entries;
 const transcripts = {
   'listening-2026-12-07': JSON.parse(readFileSync(new URL('../src/data/listening-2026-12-07-transcript.json', import.meta.url), 'utf8')),
+  'listening-2026-12-14': JSON.parse(readFileSync(new URL('../src/data/listening-2026-12-14-transcript.json', import.meta.url), 'utf8')),
 };
+const newcomerNotes = JSON.parse(readFileSync(new URL('../src/data/newcomer-notes.json', import.meta.url), 'utf8'));
 const spoken = (session, name) => {
   const tr = transcripts[session];
   if (!tr) return null;
@@ -111,4 +113,17 @@ test('only real addresses are kept as confirm addresses', () => {
   assert.equal(cleanContactEmail(' Ada@Example.ORG '), 'ada@example.org');
   assert.equal(cleanContactEmail('not an address'), null);
   assert.equal(cleanContactEmail(''), null);
+});
+
+test('every newcomer note quotes the speaker\'s own turn at its time', () => {
+  const notes = newcomerNotes.groups.flatMap((g) => g.notes);
+  assert.ok(notes.length >= 5);
+  for (const n of notes) {
+    const turn = transcripts[n.session]?.turns.find((t) => t.t === n.t);
+    assert.ok(turn, `${n.speaker} ${n.t}: no turn`);
+    assert.equal(turn.speaker, n.speaker, `${n.t}: turn is ${turn.speaker}`);
+    assert.ok(quoteFound(turn.text, n.quote), `${n.speaker} ${n.t}: quote not in their words: ${n.quote}`);
+    assert.equal(/\u2014/.test(n.text), false, 'no em dash');
+    assert.equal(/@/.test(n.text), false, 'no email');
+  }
 });
