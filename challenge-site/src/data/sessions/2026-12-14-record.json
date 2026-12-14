@@ -13,7 +13,29 @@
     "decided": true,
     "transcript": true
   },
-  "lead": [],
+  "lead": [
+    {
+      "kind": "callout",
+      "id": "newcomers",
+      "navLabel": "For newcomers",
+      "eyebrow": "For newcomers",
+      "heading": "New here? What people said you should know",
+      "body": "In this session people said what newcomers need: an orientation on what the project is and what a commitment means, how we choose to be with each other (conflict, harm and repair), and a welcome team, a monthly orientation session and a learning journey others can repeat. We gathered it, in their own words, with who is in the sessions.",
+      "links": [
+        {
+          "label": "For newcomers, and who's here →",
+          "href": "/people#newcomers",
+          "style": "primary"
+        },
+        {
+          "label": "Read the Metaweb Charter (Gov Hub)",
+          "href": "https://interfacehub.net/doc/draft/ML-Draft-029/read/",
+          "style": "secondary",
+          "external": true
+        }
+      ]
+    }
+  ],
   "visuals": [
     {
       "id": "link-vs-bridge",

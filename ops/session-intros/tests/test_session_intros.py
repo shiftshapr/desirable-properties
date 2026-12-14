@@ -77,7 +77,7 @@ class Checks(unittest.TestCase):
         self.assertIn('ONLY what the person said', p)
         self.assertIn('leandra-preston: Leandra Preston', p)
         self.assertIn('[464] Leandra Preston:', p)
-        self.assertNotIn('[6043]', p, 'only the first minutes')
+        self.assertIn('[6043]', p, 'the whole meeting: late joiners introduce themselves later')
 
     def test_dry_run_with_a_saved_answer_writes_a_report(self):
         state = tempfile.mkdtemp()
