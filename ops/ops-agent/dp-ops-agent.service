@@ -1,0 +1,12 @@
+[Unit]
+Description=DP ops agent (allowlisted job status/logs/rerun for cloud threads), 127.0.0.1 only
+After=network-online.target
+
+[Service]
+EnvironmentFile=%h/.config/dp-ops-agent/env
+ExecStart=/usr/bin/node %h/handoff/ops-agent/agent.js
+Restart=on-failure
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target

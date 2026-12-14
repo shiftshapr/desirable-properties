@@ -14,12 +14,30 @@
 // email  to JOBS_ADDRESS        an authenticated reply from the owner is queued in KV INBOX under "job:".
 // fetch  GET/DELETE /jobs/inbox the box2 owner-replies job reads the queue, acts, and deletes.
 // Auth: var JOBS_TOKEN_SHA256 (hash of the boxes' token) or secret JOBS_TOKEN. Vars JOBS_ADDRESS, JOBS_NAME.
+//
+// Ops (box2 DP jobs for cloud threads):
+// fetch  /ops/*   bearer SEND_TOKEN; forwarded to the box2 dp-ops-agent through its Cloudflare Tunnel (var OPS_ORIGIN),
+//                 with the Access service token (secrets OPS_ACCESS_ID, OPS_ACCESS_SECRET) and OPS_AGENT_TOKEN.
+//                 GET and POST only; the agent itself allowlists what can be read or run.
 
 import { EmailMessage } from 'cloudflare:email';
 import PostalMime from 'postal-mime';
 import {
   bareAddress, buildFireText, buildMime, isAuthenticatedFrom, safeEqual, splitReply,
 } from './lib.js';
+
+async function handleOps(request, env, url) {
+  if (!authorized(request, env)) return json({ error: 'unauthorized' }, 401);
+  if (!env.OPS_ORIGIN || !env.OPS_AGENT_TOKEN) return json({ error: 'ops route not configured' }, 503);
+  if (request.method !== 'GET' && request.method !== 'POST') return json({ error: 'method not allowed' }, 405);
+  const target = new URL(url.pathname.replace(/^\/ops/, '') || '/', env.OPS_ORIGIN);
+  target.search = url.search;
+  const headers = { authorization: `Bearer ${env.OPS_AGENT_TOKEN}` };
+  if (env.OPS_ACCESS_ID) headers['cf-access-client-id'] = env.OPS_ACCESS_ID;
+  if (env.OPS_ACCESS_SECRET) headers['cf-access-client-secret'] = env.OPS_ACCESS_SECRET;
+  const res = await fetch(target.toString(), { method: request.method, headers, redirect: 'manual' });
+  return new Response(res.body, { status: res.status, headers: { 'content-type': res.headers.get('content-type') || 'application/json' } });
+}
 
 const FIRE_URL = (id) => `https://api.anthropic.com/v1/claude_code/routines/${id}/fire`;
 
@@ -216,6 +234,7 @@ export default {
     if (request.method === 'POST' && url.pathname === '/jobs/send') return handleJobsSend(request, env);
     if (url.pathname === '/jobs/inbox') return handleInbox(request, env, url, 'job');
     if (request.method === 'GET' && url.pathname === '/health') return json({ ok: true });
+    if (url.pathname === '/ops' || url.pathname.startsWith('/ops/')) return handleOps(request, env, url);
     return json({ error: 'not found' }, 404);
   },
   async email(message, env) {

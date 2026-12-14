@@ -21,7 +21,12 @@ JOBS_NAME = "Claude (jobs)"
 # SHA-256 of the token in box2/box1 ~/.config/owner-replies/env (the token itself never leaves the boxes).
 JOBS_TOKEN_SHA256 = "47aedde5889642a28544c19e7cb83d1d627ba681d528e32fce6879c8c77aa791"
 
-# Secrets (wrangler secret put): SEND_TOKEN, ROUTINE_TOKEN, JOBS_TOKEN (box jobs)
+# Ops route /ops/* -> box2 dp-ops-agent through its Cloudflare Tunnel (behind Cloudflare Access).
+# Set OPS_ORIGIN once the tunnel hostname exists, e.g. "https://ops-box2.shiftshapr.com".
+# OPS_ORIGIN = ""
+
+# Secrets (wrangler secret put): SEND_TOKEN, ROUTINE_TOKEN, JOBS_TOKEN (box jobs),
+# OPS_AGENT_TOKEN, OPS_ACCESS_ID, OPS_ACCESS_SECRET (ops route)
 # Route: Email Routing rule "substack@reply.shiftshapr.com -> Worker substack-mail-relay" (dashboard).
 # HTTP: Custom domain relay.shiftshapr.com (or the workers.dev URL) for POST /send.
 
