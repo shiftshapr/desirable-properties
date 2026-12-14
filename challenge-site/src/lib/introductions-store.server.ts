@@ -65,11 +65,14 @@ export function introAddressKey(ip: string): string {
   return crypto.createHash('sha256').update(`intro-request:${ip || 'unknown'}`).digest('hex').slice(0, 32);
 }
 
-/** Stores a request. A removal request takes the entry off the page at once; an admin can put it back. */
+/**
+ * Stores a request. Nothing changes on the page by itself: anyone can open the form, so a removal or correction is
+ * applied only after review (or, later, after the person confirms it from their own registered address).
+ */
 export async function createIntroRequest(
   input: IntroRequestInput,
   addressKey: string,
-): Promise<{ ok: true; id: string; hidden: boolean } | { ok: false; error: 'no_database' | 'too_many' }> {
+): Promise<{ ok: true; id: string } | { ok: false; error: 'no_database' | 'too_many' }> {
   const pool = await ensureDpSchema();
   if (!pool) return { ok: false, error: 'no_database' };
   const counts = await pool.query(
@@ -86,15 +89,7 @@ export async function createIntroRequest(
     `INSERT INTO dp_intro_request (id, slug, kind, proposed, note, contact, address_key) VALUES ($1,$2,$3,$4,$5,$6,$7)`,
     [id, input.slug, input.kind, input.proposed, input.note, input.contact, addressKey],
   );
-  let hidden = false;
-  if (input.kind === 'remove') {
-    const e = await getIntroduction(input.slug);
-    if (e && !e.hidden) {
-      await saveIntroduction({ ...e, hidden: true }, 'removal request from /people');
-      hidden = true;
-    }
-  }
-  return { ok: true, id, hidden };
+  return { ok: true, id };
 }
 
 export async function listIntroRequests(status?: string): Promise<IntroRequestRow[] | null> {
