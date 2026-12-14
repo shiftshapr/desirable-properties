@@ -64,7 +64,7 @@ class BuildSpec(unittest.TestCase):
         agenda = next(s for s in spec['slides'] if s['type'] == 'agenda')
         self.assertIn('Notes from people who could not be here', [a['label'] for a in agenda['items']])
         kinds = [s.get('kicker') for s in spec['slides']]
-        self.assertLess(kinds.index('Notes from the community'), kinds.index("Today's subject"), 'before the subject')
+        self.assertEqual(kinds[kinds.index('Notes from the community') + 2], 'Open floor', 'right before the open floor')
         render_deck.render(spec, os.path.join(tempfile.mkdtemp(), 'd.pptx'))
 
     def test_no_notes_no_slide(self):

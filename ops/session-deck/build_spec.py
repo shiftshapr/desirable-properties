@@ -195,20 +195,21 @@ def build(date, plan, ballot_json, previous_slug, prev_date, topic=None, allow_u
     if res:
         agenda.append({'label': f'Results of the {short_label(prev_date)} ballot'})
     community = notes_slides(notes_json)
+    agenda.append({'label': subject})
     if community:
         agenda.append({'label': 'Notes from people who could not be here'})
-    agenda.append({'label': subject})
     agenda += [{'label': 'Open floor: proposals and seconds'}, {'label': 'What happens next'}]
     slides.append({'type': 'agenda', 'title': 'Today', 'items': agenda,
                    'notes': 'Today: ' + '; '.join(a['label'] for a in agenda) + '.'})
     slides.append(introductions_slide())
     if res:
         slides += res
-    slides += community
     slides.append({'type': 'section', 'kicker': 'Today\'s subject', 'title': subject,
                    'notes': f"Now to today's subject: {subject}."})
     for s in (topic or {}).get('slides', []):
         slides.append(s)
+    # Notes from people who could not come lead into the open floor, so the room can answer them.
+    slides += community
     slides.append({'type': 'bullets', 'kicker': 'Open floor', 'title': 'Your turn',
                    'bullets': ['Say what you think the book should say', 'Make a proposal; anyone can second it',
                                'A seconded proposal goes on the draft ballot'],
