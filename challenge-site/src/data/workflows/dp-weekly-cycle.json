@@ -1,7 +1,7 @@
 {
   "$comment": "The DP weekly listening cycle as one declarative workflow (owner, 14 Dec 2026: one page per cycle showing what ran, when, and what was missed). Each step names who runs it (runner + job), when it is due (an anchor of the cycle plus an offset), and how we know it happened: `site` = a fact the DP site reads itself, `report` = a run event a job posts to /api/internal/workflow-event. A step is automated only once it has run unattended end to end (`laptop` / `person` mark the ones that still need Daveed's Mac or Daveed). Evaluated by src/lib/workflows/cycle-core.ts; shown at /admin/cycle/<meeting date>.",
   "id": "dp-weekly-cycle",
-  "title": "DP weekly listening cycle",
+  "title": "DP weekly listening cycle (Cadence)",
   "timeZone": "America/Los_Angeles",
   "anchors": {
     "prevVoteClose": "Last week's ballot close",

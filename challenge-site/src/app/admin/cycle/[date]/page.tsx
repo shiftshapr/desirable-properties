@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import CyclePipelineClient from '@/app/admin/cycle/CyclePipelineClient';
 
 export const metadata: Metadata = {
-  title: 'Weekly cycle · Admin · Desirable Properties',
+  title: 'Cadence · Weekly cycle · Admin · Desirable Properties',
   robots: { index: false, follow: false },
 };
 

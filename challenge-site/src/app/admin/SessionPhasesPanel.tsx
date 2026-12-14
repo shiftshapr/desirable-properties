@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
+import Link from 'next/link';
 
 type Action = 'open_review' | 'cancel_review_open' | 'decision' | 'implementation';
 
@@ -107,7 +108,7 @@ export default function SessionPhasesPanel() {
     <section>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="text-lg font-semibold text-white">Session phases</h2>
-        <a href="/admin/cycle" className="text-sm text-cyan-300 hover:text-cyan-200">This week&apos;s cycle: every step, what ran, what was missed →</a>
+        <Link href="/admin/cycle" className="text-sm text-cyan-300 hover:text-cyan-200">Cadence: this week&apos;s cycle, every step, what ran, what was missed →</Link>
       </div>
       <p className="mt-1 mb-4 text-sm text-slate-400">
         Open a session&apos;s review here instead of a code change. The review close, council screening and the vote

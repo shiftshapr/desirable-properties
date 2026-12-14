@@ -90,11 +90,11 @@ export default function CyclePipelineClient({ date }: { date: string }) {
     <AdminAuthShell authState={authState} error={authError} onRetry={retry}>
       <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6">
         <p className="text-xs uppercase tracking-wide text-slate-500">
-          <Link href="/admin?tab=sessions" className="hover:text-slate-300">Site admin</Link> · Weekly cycle
+          <Link href="/admin?tab=sessions" className="hover:text-slate-300">Site admin</Link> · Cadence
         </p>
         <div className="mt-1 flex flex-wrap items-baseline justify-between gap-3">
           <h1 className="text-2xl font-bold text-white">
-            {data ? `Cycle of ${dayLabel(data.cycle)}` : 'Weekly cycle'}
+            {data ? `Cycle of ${dayLabel(data.cycle)}` : 'Cadence: weekly cycle'}
             {data?.session ? (
               <>
                 {': '}
