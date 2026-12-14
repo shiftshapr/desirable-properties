@@ -12,8 +12,9 @@ who have been before can share what has changed for them (the deck's standing "W
    and listed in `~/handoff/session-intros/out/<date>.json`; they are never posted.
 3. What passes goes to `POST /api/internal/introductions` (Bearer `METAWEB_OPS_SECRET`): `add` for someone new,
    `update` ("Since then") for someone already on the page. The page shows it at once; no PR or release.
-4. People correct or remove their own entry from the page. Removal hides it at once; corrections wait in
-   /admin → Community → Introductions.
+4. People ask to correct or remove their own entry from the page. Anyone can open that form, so nothing changes
+   until the request is checked in /admin → Community → Introductions (next: confirm by email to the address the
+   person registered with).
 
 Install on box2 (once):
 

@@ -60,8 +60,8 @@ export default function IntroductionsPanel() {
         <h2 className="text-xl font-semibold text-white">Introductions</h2>
         <p className="mt-1 max-w-3xl text-sm text-slate-400">
           The <a href="/people" className="text-cyan-300">/people</a> page. box2 adds new introductions and updates after
-          each session. A removal request takes the entry off the page at once (Show puts it back). A correction waits
-          here: use their text, then mark it applied.
+          each session. Anyone can send a request, so check it comes from the person before acting: for a removal, Hide
+          from page then mark it applied; for a correction, Use their text.
         </p>
       </div>
 
@@ -102,6 +102,13 @@ export default function IntroductionsPanel() {
                   onClick={async () => { await patch(r.id, { slug: r.slug, intro: r.proposed }); await patch(r.id, { requestId: r.id, status: 'applied' }); }}
                   className="rounded bg-cyan-500 px-3 py-1 font-medium text-slate-950 disabled:opacity-50">
                   Use their text
+                </button>
+              ) : null}
+              {r.kind === 'remove' && r.status !== 'applied' ? (
+                <button type="button" disabled={busy === r.id}
+                  onClick={async () => { await patch(r.id, { slug: r.slug, hidden: true }); await patch(r.id, { requestId: r.id, status: 'applied' }); }}
+                  className="rounded bg-rose-400 px-3 py-1 font-medium text-slate-950 disabled:opacity-50">
+                  Take it down
                 </button>
               ) : null}
               {(['applied', 'dismissed', 'new'] as const).filter((s) => s !== r.status).map((s) => (

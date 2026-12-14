@@ -4,7 +4,7 @@ import { useState } from 'react';
 
 type Kind = 'correct' | 'remove';
 
-/** "Correct or remove" on a /people entry: removal takes it off the page at once; a correction is reviewed. */
+/** "Correct or remove" on a /people entry. Both are requests: nothing changes on the page until they are checked. */
 export default function IntroCorrection({ slug, name, intro }: { slug: string; name: string; intro: string }) {
   const [open, setOpen] = useState(false);
   const [kind, setKind] = useState<Kind>('correct');
@@ -14,7 +14,6 @@ export default function IntroCorrection({ slug, name, intro }: { slug: string; n
   const [website, setWebsite] = useState('');
   const [state, setState] = useState<'idle' | 'sending' | 'sent'>('idle');
   const [error, setError] = useState<string | null>(null);
-  const [hidden, setHidden] = useState(false);
 
   async function send(ev: React.FormEvent) {
     ev.preventDefault();
@@ -28,7 +27,6 @@ export default function IntroCorrection({ slug, name, intro }: { slug: string; n
       });
       const body = await res.json().catch(() => ({}));
       if (!res.ok || !body.ok) throw new Error(body.message || 'It could not be sent. Please try again.');
-      setHidden(Boolean(body.hidden));
       setState('sent');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'It could not be sent.');
@@ -40,10 +38,8 @@ export default function IntroCorrection({ slug, name, intro }: { slug: string; n
     return (
       <p role="status" className="w-full rounded-lg border border-emerald-800/60 bg-emerald-950/30 px-3 py-2 text-sm text-emerald-200">
         {kind === 'remove'
-          ? hidden
-            ? 'Thank you. This introduction is off the page now (it may take a refresh).'
-            : 'Thank you. Your request is saved.'
-          : 'Thank you. Your correction is saved and will be applied soon.'}
+          ? 'Thank you. Your request is saved. We check that it comes from you before the introduction comes off the page.'
+          : 'Thank you. Your correction is saved. We check that it comes from you before it goes on the page.'}
       </p>
     );
   }
