@@ -841,6 +841,23 @@ CREATE TABLE IF NOT EXISTS dp_session_plan (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT clock_timestamp()
 );
 
+-- Run events of declarative workflows (src/data/workflows/*.json): one row per thing a job did (or failed to do) for
+-- one cycle, posted to /api/internal/workflow-event. The admin cycle page (/admin/cycle/<date>) compares them with what
+-- the workflow expects. Append-only; the same event posted twice is kept once.
+CREATE TABLE IF NOT EXISTS dp_workflow_event (
+  id BIGSERIAL PRIMARY KEY,
+  workflow TEXT NOT NULL,
+  cycle TEXT NOT NULL,
+  step TEXT NOT NULL,
+  status TEXT NOT NULL,
+  at TIMESTAMPTZ NOT NULL,
+  detail TEXT,
+  source TEXT NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT clock_timestamp(),
+  UNIQUE (workflow, cycle, step, status, at, source)
+);
+CREATE INDEX IF NOT EXISTS dp_workflow_event_cycle_idx ON dp_workflow_event (workflow, cycle);
+
 -- The meeting video of a community session (YouTube), set by box2 after it uploads the recording, or from /admin.
 -- The session page shows it at the top from the end of the meeting until community verification closes.
 CREATE TABLE IF NOT EXISTS dp_session_video (

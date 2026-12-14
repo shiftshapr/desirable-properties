@@ -1,0 +1,209 @@
+{
+  "$comment": "The DP weekly listening cycle as one declarative workflow (owner, 14 Dec 2026: one page per cycle showing what ran, when, and what was missed). Each step names who runs it (runner + job), when it is due (an anchor of the cycle plus an offset), and how we know it happened: `site` = a fact the DP site reads itself, `report` = a run event a job posts to /api/internal/workflow-event. A step is automated only once it has run unattended end to end (`laptop` / `person` mark the ones that still need Daveed's Mac or Daveed). Evaluated by src/lib/workflows/cycle-core.ts; shown at /admin/cycle/<meeting date>.",
+  "id": "dp-weekly-cycle",
+  "title": "DP weekly listening cycle",
+  "timeZone": "America/Los_Angeles",
+  "anchors": {
+    "prevVoteClose": "Last week's ballot close",
+    "meetingStart": "Monday meeting start",
+    "meetingEnd": "Monday meeting end",
+    "reviewOpen": "Community verification opens (planned: meeting day, 8 PM PT)",
+    "reviewClose": "Verification closes, council screening opens",
+    "ballotOpen": "Screening closes, voting opens",
+    "voteClose": "Voting closes",
+    "nextMeetingStart": "Next Monday meeting start"
+  },
+  "phases": [
+    { "id": "prep", "label": "Before the meeting" },
+    { "id": "meeting", "label": "Meeting" },
+    { "id": "draft", "label": "After the meeting: draft and page" },
+    { "id": "review", "label": "Community verification" },
+    { "id": "screening", "label": "Council screening" },
+    { "id": "vote", "label": "Vote" },
+    { "id": "close", "label": "Close and hand over to next week" }
+  ],
+  "steps": [
+    {
+      "id": "prev-results-published", "phase": "prep",
+      "label": "Last week's vote closed and results published",
+      "runner": "box2", "job": "dp-ballot-closeout (cron :07/:22/:37/:52, closeout.py)",
+      "due": { "anchor": "prevVoteClose", "plusMinutes": 30 },
+      "evidence": { "site": "prev-results-published", "report": true }
+    },
+    {
+      "id": "prev-results-email", "phase": "prep",
+      "label": "Last week's results email sent",
+      "runner": "box2", "job": "dp-ballot-closeout (results email)",
+      "due": { "anchor": "prevVoteClose", "plusMinutes": 90 },
+      "evidence": { "report": true }
+    },
+    {
+      "id": "subject-confirmed", "phase": "prep",
+      "label": "This session's subject confirmed by Daveed",
+      "runner": "person", "job": "dp-subject-check (box2, asks Thu 9 AM and Sun 10 AM PT)",
+      "due": { "anchor": "meetingStart", "plusMinutes": -1440 },
+      "evidence": { "site": "subject-confirmed" }
+    },
+    {
+      "id": "luma-invite", "phase": "prep",
+      "label": "Luma invites to people from past roundups",
+      "runner": "laptop", "job": "dp-luma-invite (Mac scheduled task, Chrome)",
+      "due": { "anchor": "meetingStart", "plusMinutes": -4320 },
+      "evidence": { "report": true }
+    },
+    {
+      "id": "deck-built", "phase": "prep",
+      "label": "Monday deck built (topic, last week's results)",
+      "runner": "box2", "job": "dp-session-deck.timer (Sun/Mon every 15 min)",
+      "due": { "anchor": "meetingStart", "plusMinutes": -60 },
+      "evidence": { "report": true }
+    },
+    {
+      "id": "recording-copied", "phase": "meeting",
+      "label": "Full meeting recording copied off the laptop",
+      "runner": "laptop", "job": "Zoom local recording on the MacBook, copied to the Mac mini, pulled by box2",
+      "due": { "anchor": "meetingEnd", "plusMinutes": 60 },
+      "evidence": { "report": true }
+    },
+    {
+      "id": "draft-built", "phase": "draft",
+      "label": "Draft summary and draft ballot built",
+      "runner": "box2", "job": "dp-session-draft.timer (run.sh, Claude Code)",
+      "due": { "anchor": "meetingEnd", "plusMinutes": 120 },
+      "evidence": { "report": true }
+    },
+    {
+      "id": "page-live", "phase": "draft",
+      "label": "Session page live on the site",
+      "runner": "person", "job": "draft PR into staging, release PR merged by Daveed, box1 pull-deploy",
+      "due": { "anchor": "meetingEnd", "plusMinutes": 300 },
+      "evidence": { "site": "session-registered" }
+    },
+    {
+      "id": "video-posted", "phase": "draft",
+      "label": "Meeting video on YouTube and at the top of the page",
+      "runner": "box2", "job": "dp-session-video.timer (every 15 min)",
+      "due": { "anchor": "meetingEnd", "plusMinutes": 240 },
+      "evidence": { "site": "video-on-page", "report": true }
+    },
+    {
+      "id": "review-opened", "phase": "review",
+      "label": "Draft approved and verification opened",
+      "runner": "person", "job": "Daveed at /admin, Session phases",
+      "due": { "anchor": "reviewOpen", "plusMinutes": 0 },
+      "evidence": { "site": "review-opened" }
+    },
+    {
+      "id": "review-open-mail", "phase": "review",
+      "label": "Verification-open email to the session list",
+      "runner": "box2", "job": "dp-review-open.timer",
+      "due": { "anchor": "reviewOpen", "plusMinutes": 60 },
+      "evidence": { "report": true }
+    },
+    {
+      "id": "luma-blast", "phase": "review",
+      "label": "Luma blast to registrants with the session page link",
+      "runner": "laptop", "job": "dp-luma-invite (Mac scheduled task, Chrome)",
+      "due": { "anchor": "reviewOpen", "plusMinutes": 180 },
+      "evidence": { "report": true }
+    },
+    {
+      "id": "heroes-review", "phase": "review",
+      "label": "DP Heroes WhatsApp/Signal update: verification open",
+      "runner": "box2", "job": "dp-heroes-whatsapp.timer",
+      "due": { "anchor": "reviewOpen", "plusMinutes": 120 },
+      "evidence": { "report": true }
+    },
+    {
+      "id": "review-closed", "phase": "screening",
+      "label": "Verification closed and corrections folded in",
+      "runner": "box2", "job": "dp-review-close.timer",
+      "due": { "anchor": "reviewClose", "plusMinutes": 60 },
+      "evidence": { "report": true }
+    },
+    {
+      "id": "council-notice", "phase": "screening",
+      "label": "Council screening notice emailed",
+      "runner": "box2", "job": "dp-council-notice.timer",
+      "due": { "anchor": "reviewClose", "plusMinutes": 60 },
+      "evidence": { "report": true }
+    },
+    {
+      "id": "ballot-open-mail", "phase": "vote",
+      "label": "Voting-open email to the session list",
+      "runner": "box2", "job": "dp-ballot-mail.timer (stage open)",
+      "due": { "anchor": "ballotOpen", "plusMinutes": 60 },
+      "evidence": { "report": true }
+    },
+    {
+      "id": "heroes-vote", "phase": "vote",
+      "label": "DP Heroes update: voting open",
+      "runner": "box2", "job": "dp-heroes-whatsapp.timer",
+      "due": { "anchor": "ballotOpen", "plusMinutes": 120 },
+      "evidence": { "report": true }
+    },
+    {
+      "id": "ballot-friday", "phase": "vote",
+      "label": "Friday reminder (everyone who hasn't voted)",
+      "runner": "box2", "job": "dp-ballot-mail.timer (stage friday)",
+      "due": { "anchor": "ballotOpen", "nextWeekday": 5, "atTime": "08:00", "plusMinutes": 60 },
+      "evidence": { "report": true }
+    },
+    {
+      "id": "ballot-saturday", "phase": "vote",
+      "label": "Saturday reminder and thank-you to voters",
+      "runner": "box2", "job": "dp-ballot-mail.timer (stages saturday, thanks)",
+      "due": { "anchor": "ballotOpen", "nextWeekday": 6, "atTime": "08:00", "plusMinutes": 60 },
+      "evidence": { "report": true }
+    },
+    {
+      "id": "ballot-sunday", "phase": "vote",
+      "label": "Sunday reminder",
+      "runner": "box2", "job": "dp-ballot-mail.timer (stage sunday)",
+      "due": { "anchor": "ballotOpen", "nextWeekday": 0, "atTime": "08:00", "plusMinutes": 60 },
+      "evidence": { "report": true }
+    },
+    {
+      "id": "ballot-final", "phase": "vote",
+      "label": "Last call, 3 hours before the close",
+      "runner": "box2", "job": "dp-ballot-mail.timer (stage final)",
+      "due": { "anchor": "voteClose", "plusMinutes": -120 },
+      "evidence": { "report": true }
+    },
+    {
+      "id": "results-published", "phase": "close",
+      "label": "Vote closed and results published",
+      "runner": "box2", "job": "dp-ballot-closeout (cron :07/:22/:37/:52, closeout.py)",
+      "due": { "anchor": "voteClose", "plusMinutes": 30 },
+      "evidence": { "site": "results-published", "report": true }
+    },
+    {
+      "id": "results-email", "phase": "close",
+      "label": "Results email sent",
+      "runner": "box2", "job": "dp-ballot-closeout (results email)",
+      "due": { "anchor": "voteClose", "plusMinutes": 90 },
+      "evidence": { "report": true }
+    },
+    {
+      "id": "process-settings", "phase": "close",
+      "label": "Passed process questions applied to the settings",
+      "runner": "box2", "job": "dp-ballot-closeout (process-settings-pr.sh)",
+      "due": { "anchor": "voteClose", "plusMinutes": 120 },
+      "evidence": { "report": true }
+    },
+    {
+      "id": "next-subject-confirmed", "phase": "close",
+      "label": "Next session's subject confirmed (before the vote closes)",
+      "runner": "person", "job": "dp-subject-check (box2) asks Daveed",
+      "due": { "anchor": "voteClose", "plusMinutes": 0 },
+      "evidence": { "site": "next-subject-confirmed" }
+    },
+    {
+      "id": "next-deck-built", "phase": "close",
+      "label": "Next Monday's deck built with these results",
+      "runner": "box2", "job": "dp-session-deck.timer",
+      "due": { "anchor": "nextMeetingStart", "plusMinutes": -60 },
+      "evidence": { "report": true }
+    }
+  ]
+}
