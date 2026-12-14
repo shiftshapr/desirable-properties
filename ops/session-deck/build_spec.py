@@ -105,6 +105,23 @@ def results_slide(ballot_json, previous_slug, prev_date):
     return slides
 
 
+PEOPLE_URL = 'desirableproperties.org/people'
+
+
+def introductions_slide():
+    """Standing slot at the start of every session (Daveed, 14 Dec 2026). What people say here goes on /people."""
+    return {'type': 'bullets', 'kicker': 'Introductions', 'title': "Who's here",
+            'bullets': ['New today? 30 seconds: who you are and what brings you',
+                        'Been here before? Share anything that has changed for you',
+                        'Then pick the next person',
+                        f'Read everyone\'s introductions at {PEOPLE_URL}'],
+            'notes': ('Open with introductions. Anyone new gets 30 seconds to say who they are and what brings them, '
+                      'then picks the next person. People who have been here before can share anything that has '
+                      'changed for them: a new role, a project, a move. After the meeting the introductions page at '
+                      f'{PEOPLE_URL} is updated from the transcript, with only what people said; anyone can correct '
+                      'or remove their own entry there.')}
+
+
 def week_timeline(date):
     return {'type': 'visual', 'kicker': 'After today', 'title': 'How today becomes a ballot',
             'figure': {'form': 'timeline', 'steps': [
@@ -129,7 +146,7 @@ def build(date, plan, ballot_json, previous_slug, prev_date, topic=None, allow_u
         'notes': f"Welcome to the DP listening session on {day_label(date)}. Today's subject: {subject}."
                  + ('' if confirmed else ' The subject is still to be confirmed.'),
     }]
-    agenda = []
+    agenda = [{'label': 'Introductions: new people, and what has changed'}]
     res = results_slide(ballot_json, previous_slug, prev_date) if ballot_json else None
     if res:
         agenda.append({'label': f'Results of the {short_label(prev_date)} ballot'})
@@ -137,6 +154,7 @@ def build(date, plan, ballot_json, previous_slug, prev_date, topic=None, allow_u
     agenda += [{'label': 'Open floor: proposals and seconds'}, {'label': 'What happens next'}]
     slides.append({'type': 'agenda', 'title': 'Today', 'items': agenda,
                    'notes': 'Today: ' + '; '.join(a['label'] for a in agenda) + '.'})
+    slides.append(introductions_slide())
     if res:
         slides += res
     slides.append({'type': 'section', 'kicker': 'Today\'s subject', 'title': subject,

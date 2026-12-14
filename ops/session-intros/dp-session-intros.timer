@@ -1,0 +1,10 @@
+[Unit]
+Description=After each Monday DP session, update /people (every 30 min, Mon 12:00 PT to Tue)
+
+[Timer]
+# The script itself decides the window in America/Los_Angeles; box2 runs UTC, so cover Mon and Tue UTC plus early Wed.
+OnCalendar=Mon,Tue,Wed *-*-* *:10,40:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target
