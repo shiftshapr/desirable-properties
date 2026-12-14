@@ -3,6 +3,7 @@
  * (handoff/specs/pad-votes-govhub-api.md); opening and closing need no command: the window (opensAt..closesAt) is in
  * the ballot definition.
  *
+ *   node --experimental-strip-types scripts/ballot-admin.mjs list    [--json]                            # every session ballot and its window
  *   node --experimental-strip-types scripts/ballot-admin.mjs status  [--slug s]
  *   node --experimental-strip-types scripts/ballot-admin.mjs results [--slug s] [--json] [--out file]   # totals; after the close
  *   node --experimental-strip-types scripts/ballot-admin.mjs publish [--slug s] [--prod]                # totals appear on the session page
@@ -23,10 +24,14 @@
  * postgresql:///desirable_properties_staging?host=/var/run/postgresql; `env` = DP_DATABASE_URL from the
  * environment, never printed). It prints counts per tag and referral only, never an account next to a tag.
  * No command prints how an account voted: totals only.
+ *
+ * Ballots come from the session registry (scripts/ops-ballots.mjs), the list the pages use. A ballot that follows the
+ * clock has no times in code, so its window is Gov Hub's (opens_at/closes_at). box2's close-out lists ballots with
+ * `list --json`.
  */
 import { writeFileSync } from 'fs';
 import pg from 'pg';
-import { SESSION_BALLOTS } from '../src/data/sessions/ballots.ts';
+import { registryBallots, withWindow } from './ops-ballots.mjs';
 import { applyApproval, checkDefinition, outcomeText, withDraftNumbers } from '../src/lib/ballots/ballot-core.ts';
 
 const DEFAULT_DB = 'postgresql:///desirable_properties_staging?host=/var/run/postgresql';
@@ -57,10 +62,9 @@ function dbName(url) {
 async function main() {
   const { cmd, opts } = args();
   const slug = String(opts.slug || 'meta-governance-2026-11-16');
-  const def = SESSION_BALLOTS[slug];
+  if (cmd === 'list') return list(opts);
+  const def = registryBallots()[slug];
   if (!def) throw new Error(`unknown ballot ${slug}`);
-  const problems = checkDefinition(def);
-  if (problems.length) throw new Error(`ballot definition: ${problems.join('; ')}`);
   if (cmd !== 'attribution') return govhub(cmd, opts, def);
   const url = opts.db === 'env' ? process.env.DP_DATABASE_URL || process.env.DATABASE_URL || '' : String(opts.db || DEFAULT_DB);
   if (!url) throw new Error('--db env: DP_DATABASE_URL is not set (run with node --env-file=.env.local)');
@@ -81,8 +85,33 @@ async function main() {
 
 const GOVHUB_PROD_URL = 'http://127.0.0.1:8000';
 
-async function govhub(cmd, opts, def) {
-  const base = String(opts['govhub-url'] || GOVHUB_PROD_URL).replace(/\/$/, '');
+function govhubBase(opts) {
+  return String(opts['govhub-url'] || GOVHUB_PROD_URL).replace(/\/$/, '');
+}
+
+/** Every registry ballot with its window (code's times, else Gov Hub's; null before Gov Hub holds it). Read-only. */
+async function list(opts) {
+  const base = govhubBase(opts);
+  const rows = [];
+  for (const b of Object.values(registryBallots())) {
+    let view = null;
+    if (!(b.opensAt && b.closesAt)) {
+      const res = await fetch(`${base}/api/pad-votes/ballots/dp/${encodeURIComponent(b.slug)}`, {
+        headers: { Accept: 'application/json' },
+        signal: AbortSignal.timeout(15_000),
+      });
+      if (res.ok) view = await res.json();
+      else if (res.status !== 404) throw new Error(`Gov Hub GET /ballots/dp/${b.slug}: ${res.status}`);
+    }
+    const w = withWindow(b, view);
+    rows.push({ slug: b.slug, title: b.title, opensAt: w.opensAt ?? null, closesAt: w.closesAt ?? null });
+  }
+  if (opts.json === true) console.log(JSON.stringify(rows));
+  else for (const r of rows) console.log(`${r.slug}  closes ${r.closesAt ?? '(not open yet)'}`);
+}
+
+async function govhub(cmd, opts, rawDef) {
+  const base = govhubBase(opts);
   const isProd = base === GOVHUB_PROD_URL;
   const secret = (process.env.GOVHUB_HERMES_API_KEY || '').trim()
     || (process.env.METAWEB_GOVHUB_INTERNAL_SECRET || process.env.DP_AUTH_HANDOFF_SECRET || process.env.METAWEB_OPS_SECRET || '').trim();
@@ -100,11 +129,16 @@ async function govhub(cmd, opts, def) {
     if (!res.ok) throw new Error(`Gov Hub ${method} ${path.split('?')[0]}: ${res.status} ${data.code || data.error || ''}`);
     return data;
   };
-  const slug = encodeURIComponent(def.slug);
+  const slug = encodeURIComponent(rawDef.slug);
   const view = await call(`/ballots/dp/${slug}`).catch((err) => {
     if (/: 404/.test(err.message)) return null;
     throw err;
   });
+  const def = withWindow(rawDef, view);
+  if (cmd !== 'status') {
+    const problems = checkDefinition(def);
+    if (problems.length) throw new Error(`ballot definition: ${problems.join('; ')}`);
+  }
   const status = view?.status ?? 'not registered';
   const report = (results) => {
     const r = withDraftNumbers(def, applyApproval(def, results));

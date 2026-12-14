@@ -13,6 +13,9 @@ import type { OptionProvenance } from '@/lib/sessions/option-provenance-core';
  * 7 Dec: the 30 Nov options carry their published outcomes (2026-11-30-results.json); the 7 Dec session added its draft
  * ballot, agenda proposals, the decision in the room and the raised ideas by hand.
  *
+ * 14 Dec: the 7 Dec options carry their published outcomes (2026-12-07-results.json; question 3 was held back at
+ * screening); the 14 Dec session added its draft ballot, the decision in the room and the raised ideas by hand.
+ *
  * Real names only. Seconders need evidence; "support" means someone spoke for the option without seconding it.
  */
 export const OPTION_PROVENANCE: readonly OptionProvenance[] = [
@@ -2734,8 +2737,13 @@ export const OPTION_PROVENANCE: readonly OptionProvenance[] = [
       "quote": "Are we a learning community?"
     },
     "seconders": [],
-    "status": "on_draft_ballot",
-    "outcome": null,
+    "status": "approved",
+    "outcome": {
+      "votes": 18,
+      "ballots": 26,
+      "abstain": 1,
+      "result": "passed"
+    },
     "notes": "Phahsa said it makes sense to be all of these until best practices are established through community pilots (01:25:22); that view is not counted as support for one option."
   },
   {
@@ -2768,8 +2776,13 @@ export const OPTION_PROVENANCE: readonly OptionProvenance[] = [
         }
       }
     ],
-    "status": "on_draft_ballot",
-    "outcome": null,
+    "status": "approved",
+    "outcome": {
+      "votes": 19,
+      "ballots": 26,
+      "abstain": 1,
+      "result": "passed"
+    },
     "notes": "Phahsa said it makes sense to be all of these until best practices are established (01:25:22); not counted as support for one option."
   },
   {
@@ -2803,8 +2816,13 @@ export const OPTION_PROVENANCE: readonly OptionProvenance[] = [
         }
       }
     ],
-    "status": "on_draft_ballot",
-    "outcome": null,
+    "status": "approved",
+    "outcome": {
+      "votes": 15,
+      "ballots": 26,
+      "abstain": 1,
+      "result": "passed"
+    },
     "notes": "Gustavo Avina Cerecer’s chat line asks for a guild alongside a more open group that is always open to new members. Phahsa said it makes sense to be all of these for now (01:25:22); not counted as support for one option."
   },
   {
@@ -2837,8 +2855,13 @@ export const OPTION_PROVENANCE: readonly OptionProvenance[] = [
         }
       }
     ],
-    "status": "on_draft_ballot",
-    "outcome": null,
+    "status": "approved",
+    "outcome": {
+      "votes": 23,
+      "ballots": 26,
+      "abstain": 2,
+      "result": "passed"
+    },
     "notes": "Lord M.E.G.A Zion spoke for a vetting process, from viewer and learner up to steward (01:11:36). Rick Botelho asked that the no votes be understood (01:30:11); not counted as support."
   },
   {
@@ -2855,8 +2878,13 @@ export const OPTION_PROVENANCE: readonly OptionProvenance[] = [
     "proposer": null,
     "proposerEvidence": null,
     "seconders": [],
-    "status": "on_draft_ballot",
-    "outcome": null,
+    "status": "not_approved",
+    "outcome": {
+      "votes": 1,
+      "ballots": 26,
+      "abstain": 2,
+      "result": "passed"
+    },
     "notes": "The standard \"No\" of a Yes/No question; nobody proposes it."
   },
   {
@@ -2879,9 +2907,9 @@ export const OPTION_PROVENANCE: readonly OptionProvenance[] = [
       "href": "/roundups/2026-12-07"
     },
     "seconders": [],
-    "status": "on_draft_ballot",
+    "status": "screened_out",
     "outcome": null,
-    "notes": "On the agenda; not discussed in the meeting."
+    "notes": "On the agenda; not discussed in the meeting. Held back at council screening (objection by Daveed Benjamin, 11 Dec: not discussed in the meeting; read the charter and decide what we are first); not voted on."
   },
   {
     "id": "listening-2026-12-07/q3/b",
@@ -2903,9 +2931,9 @@ export const OPTION_PROVENANCE: readonly OptionProvenance[] = [
       "href": "/roundups/2026-12-07"
     },
     "seconders": [],
-    "status": "on_draft_ballot",
+    "status": "screened_out",
     "outcome": null,
-    "notes": "On the agenda; not discussed in the meeting."
+    "notes": "On the agenda; not discussed in the meeting. Held back at council screening (objection by Daveed Benjamin, 11 Dec: not discussed in the meeting; read the charter and decide what we are first); not voted on."
   },
   {
     "id": "listening-2026-12-07/q3/c",
@@ -2927,9 +2955,9 @@ export const OPTION_PROVENANCE: readonly OptionProvenance[] = [
       "href": "/roundups/2026-12-07"
     },
     "seconders": [],
-    "status": "on_draft_ballot",
+    "status": "screened_out",
     "outcome": null,
-    "notes": "On the agenda; not discussed in the meeting."
+    "notes": "On the agenda; not discussed in the meeting. Held back at council screening (objection by Daveed Benjamin, 11 Dec: not discussed in the meeting; read the charter and decide what we are first); not voted on."
   },
   {
     "id": "listening-2026-12-07/q4/yes",
@@ -2961,8 +2989,13 @@ export const OPTION_PROVENANCE: readonly OptionProvenance[] = [
         }
       }
     ],
-    "status": "on_draft_ballot",
-    "outcome": null,
+    "status": "approved",
+    "outcome": {
+      "votes": 19,
+      "ballots": 26,
+      "abstain": 2,
+      "result": "passed"
+    },
     "notes": "The host said it is not for before Version 1.1 and the conversation should continue (01:20:37). No one said they seconded it."
   },
   {
@@ -2979,8 +3012,13 @@ export const OPTION_PROVENANCE: readonly OptionProvenance[] = [
     "proposer": null,
     "proposerEvidence": null,
     "seconders": [],
-    "status": "on_draft_ballot",
-    "outcome": null,
+    "status": "not_approved",
+    "outcome": {
+      "votes": 5,
+      "ballots": 26,
+      "abstain": 2,
+      "result": "passed"
+    },
     "notes": "The standard \"No\" of a Yes/No question; nobody proposes it."
   },
   {
@@ -3131,5 +3169,375 @@ export const OPTION_PROVENANCE: readonly OptionProvenance[] = [
     "status": "proposed",
     "outcome": null,
     "notes": "Recalls an offer of animations from an earlier session; not put forward as a ballot option."
+  },
+  {
+    "id": "listening-2026-12-14/q1/yes",
+    "session": "listening-2026-12-14",
+    "sessionLabel": "14 Dec 2026: Bridges",
+    "sessionHref": "/events/listening-2026-12-14",
+    "question": "q1",
+    "questionN": 1,
+    "questionText": "Should we set up an orientation for people new to the group: what the project is, what we are working on and why, what is asked of people and what a commitment means?",
+    "option": "yes",
+    "optionLabel": "Yes",
+    "origin": "participant",
+    "proposer": "LaRahna Hughes",
+    "proposerEvidence": {
+      "kind": "transcript",
+      "session": "listening-2026-12-14",
+      "at": "01:06:00",
+      "quote": "if there was some space for some sort of orientation"
+    },
+    "contributors": [
+      {
+        "name": "Renad Baomar",
+        "what": "One session a month for orienting new members",
+        "evidence": {
+          "kind": "transcript",
+          "session": "listening-2026-12-14",
+          "at": "01:11:21",
+          "quote": "dedicating one of the sessions each month"
+        }
+      }
+    ],
+    "seconders": [
+      {
+        "name": "Lord M.E.G.A Zion",
+        "kind": "second",
+        "evidence": {
+          "kind": "transcript",
+          "session": "listening-2026-12-14",
+          "at": "01:06:54",
+          "quote": "Absolutely, I believe that's what I was"
+        }
+      },
+      {
+        "name": "Renad Baomar",
+        "kind": "support",
+        "evidence": {
+          "kind": "transcript",
+          "session": "listening-2026-12-14",
+          "at": "01:11:21",
+          "quote": "dedicating one of the sessions each month"
+        }
+      },
+      {
+        "name": "Allison Gustavson",
+        "kind": "support",
+        "evidence": {
+          "kind": "source",
+          "label": "Zoom chat, 14 Dec",
+          "file": "~/handoff/sessions/2026-12-14/zoom/meeting_saved_new_chat.txt",
+          "at": "11:03:15",
+          "quote": "Exactly - we need onboarding and orientation"
+        }
+      }
+    ],
+    "status": "on_draft_ballot",
+    "outcome": null,
+    "notes": "The host asked “Anyone second that?” (01:06:51) and Lord M.E.G.A Zion answered “Absolutely”, tying it to the welcome team in Lord M.E.G.A Zion’s drafts (00:02:37); counted as a second. Renad Baomar suggested one session a month for orienting new members. In the Zoom chat Joel Okomoli wrote that orientation sometimes kills innovation; not counted as support. Renad Baomar spoke under the Zoom name “Oman Salalah” (host to confirm)."
+  },
+  {
+    "id": "listening-2026-12-14/q1/no",
+    "session": "listening-2026-12-14",
+    "sessionLabel": "14 Dec 2026: Bridges",
+    "sessionHref": "/events/listening-2026-12-14",
+    "question": "q1",
+    "questionN": 1,
+    "questionText": "Should we set up an orientation for people new to the group: what the project is, what we are working on and why, what is asked of people and what a commitment means?",
+    "option": "no",
+    "optionLabel": "No",
+    "origin": "standard",
+    "proposer": null,
+    "proposerEvidence": null,
+    "seconders": [],
+    "status": "on_draft_ballot",
+    "outcome": null,
+    "notes": "The standard \"No\" of a Yes/No question; nobody proposes it."
+  },
+  {
+    "id": "listening-2026-12-14/q2/yes",
+    "session": "listening-2026-12-14",
+    "sessionLabel": "14 Dec 2026: Bridges",
+    "sessionHref": "/events/listening-2026-12-14",
+    "question": "q2",
+    "questionN": 2,
+    "questionText": "Should we write down our community agreements: how we choose to be with each other, how we handle conflict, harm and repair, and what a commitment and accountability mean?",
+    "option": "yes",
+    "optionLabel": "Yes",
+    "origin": "participant",
+    "proposer": "LaRahna Hughes",
+    "proposerEvidence": {
+      "kind": "transcript",
+      "session": "listening-2026-12-14",
+      "at": "01:07:37",
+      "quote": "How are we choosing to be with each other"
+    },
+    "seconders": [
+      {
+        "name": "Lord M.E.G.A Zion",
+        "kind": "support",
+        "evidence": {
+          "kind": "transcript",
+          "session": "listening-2026-12-14",
+          "at": "01:10:10",
+          "quote": "exactly what you said, LaRahna"
+        }
+      },
+      {
+        "name": "Phahsa",
+        "kind": "support",
+        "evidence": {
+          "kind": "source",
+          "label": "Zoom chat, 14 Dec",
+          "file": "~/handoff/sessions/2026-12-14/zoom/meeting_saved_new_chat.txt",
+          "at": "11:13:07",
+          "quote": "The conflict resolution process is essential."
+        }
+      }
+    ],
+    "status": "on_draft_ballot",
+    "outcome": null,
+    "notes": "No one said they seconded it; spoken and chat support only. LaRahna Hughes listed the questions the agreements would answer in the Zoom chat (11:12:14)."
+  },
+  {
+    "id": "listening-2026-12-14/q2/no",
+    "session": "listening-2026-12-14",
+    "sessionLabel": "14 Dec 2026: Bridges",
+    "sessionHref": "/events/listening-2026-12-14",
+    "question": "q2",
+    "questionN": 2,
+    "questionText": "Should we write down our community agreements: how we choose to be with each other, how we handle conflict, harm and repair, and what a commitment and accountability mean?",
+    "option": "no",
+    "optionLabel": "No",
+    "origin": "standard",
+    "proposer": null,
+    "proposerEvidence": null,
+    "seconders": [],
+    "status": "on_draft_ballot",
+    "outcome": null,
+    "notes": "The standard \"No\" of a Yes/No question; nobody proposes it."
+  },
+  {
+    "id": "listening-2026-12-14/q3/yes",
+    "session": "listening-2026-12-14",
+    "sessionLabel": "14 Dec 2026: Bridges",
+    "sessionHref": "/events/listening-2026-12-14",
+    "question": "q3",
+    "questionN": 3,
+    "questionText": "Should the learning community design a replicable learning cycle on our core ideas (for example one session a month on bridges): a short presentation summed up in one picture, questions to check understanding, practice, homework and a one-pager?",
+    "option": "yes",
+    "optionLabel": "Yes",
+    "origin": "participant",
+    "proposer": "Stefan Berres",
+    "proposerEvidence": {
+      "kind": "transcript",
+      "session": "listening-2026-12-14",
+      "at": "00:51:06",
+      "quote": "one reflection just by the name Learning Club"
+    },
+    "seconders": [
+      {
+        "name": "Phahsa",
+        "kind": "support",
+        "evidence": {
+          "kind": "transcript",
+          "session": "listening-2026-12-14",
+          "at": "01:02:19",
+          "quote": "what Stefan was saying"
+        }
+      },
+      {
+        "name": "Renad Baomar",
+        "kind": "support",
+        "evidence": {
+          "kind": "transcript",
+          "session": "listening-2026-12-14",
+          "at": "01:11:21",
+          "quote": "I really like the idea of creating a replicable learning journey"
+        }
+      }
+    ],
+    "status": "on_draft_ballot",
+    "outcome": null,
+    "notes": "No one said they seconded it. The host saw heads nodding (00:54:27). Renad Baomar asked that it suit different generations and learning styles, with young people as a pilot audience."
+  },
+  {
+    "id": "listening-2026-12-14/q3/no",
+    "session": "listening-2026-12-14",
+    "sessionLabel": "14 Dec 2026: Bridges",
+    "sessionHref": "/events/listening-2026-12-14",
+    "question": "q3",
+    "questionN": 3,
+    "questionText": "Should the learning community design a replicable learning cycle on our core ideas (for example one session a month on bridges): a short presentation summed up in one picture, questions to check understanding, practice, homework and a one-pager?",
+    "option": "no",
+    "optionLabel": "No",
+    "origin": "standard",
+    "proposer": null,
+    "proposerEvidence": null,
+    "seconders": [],
+    "status": "on_draft_ballot",
+    "outcome": null,
+    "notes": "The standard \"No\" of a Yes/No question; nobody proposes it."
+  },
+  {
+    "id": "listening-2026-12-14/decided/next-week-review",
+    "session": "listening-2026-12-14",
+    "sessionLabel": "14 Dec 2026: Bridges",
+    "sessionHref": "/events/listening-2026-12-14",
+    "question": "decided",
+    "questionN": null,
+    "questionText": "Decided in the meeting",
+    "option": "next-week-review",
+    "optionLabel": "Next week’s opening half hour reviews the four-week experiment and our governance tools, with the community’s feedback",
+    "origin": "participant",
+    "proposer": "Phahsa",
+    "proposerEvidence": {
+      "kind": "transcript",
+      "session": "listening-2026-12-14",
+      "at": "01:02:19",
+      "quote": "I think that we should look into the very system"
+    },
+    "seconders": [
+      {
+        "name": "Daveed Benjamin",
+        "kind": "second",
+        "evidence": {
+          "kind": "transcript",
+          "session": "listening-2026-12-14",
+          "at": "01:05:27",
+          "quote": "I second that as something we need to focus on"
+        }
+      }
+    ],
+    "status": "decided_in_meeting",
+    "outcome": null,
+    "notes": "The host seconded it and made it next week’s 30-minute opening topic; no one objected. The host had already said next time would evaluate the four-week experiment (00:41:55)."
+  },
+  {
+    "id": "listening-2026-12-14/raised/deepi-live",
+    "session": "listening-2026-12-14",
+    "sessionLabel": "14 Dec 2026: Bridges",
+    "sessionHref": "/events/listening-2026-12-14",
+    "question": "raised",
+    "questionN": null,
+    "questionText": "Raised, not on the draft ballot",
+    "option": "deepi-live",
+    "optionLabel": "Deepi Live: a more capable Deepi with a live dashboard, and live languages",
+    "origin": "participant",
+    "proposer": "Lord M.E.G.A Zion",
+    "proposerEvidence": {
+      "kind": "transcript",
+      "session": "listening-2026-12-14",
+      "at": "00:57:05",
+      "quote": "Hello, everyone. Wow."
+    },
+    "seconders": [
+      {
+        "name": "Daveed Benjamin",
+        "kind": "support",
+        "evidence": {
+          "kind": "transcript",
+          "session": "listening-2026-12-14",
+          "at": "01:01:53",
+          "quote": "we can certainly work on making Deepi better"
+        }
+      }
+    ],
+    "status": "proposed",
+    "outcome": null,
+    "notes": "Proposed out loud; Lord M.E.G.A Zion will write it up as a proposal (01:01:40). The live language option was first raised with Deepi in the breakout room (00:40:40). Not a ballot option yet."
+  },
+  {
+    "id": "listening-2026-12-14/raised/welcome-team-vetting",
+    "session": "listening-2026-12-14",
+    "sessionLabel": "14 Dec 2026: Bridges",
+    "sessionHref": "/events/listening-2026-12-14",
+    "question": "raised",
+    "questionN": null,
+    "questionText": "Raised, not on the draft ballot",
+    "option": "welcome-team-vetting",
+    "optionLabel": "A welcome team for newcomers, and a vetting and evaluation process",
+    "origin": "participant",
+    "proposer": "Lord M.E.G.A Zion",
+    "proposerEvidence": {
+      "kind": "transcript",
+      "session": "listening-2026-12-14",
+      "at": "00:02:37",
+      "quote": "Right, uh, I'll just briefly head"
+    },
+    "seconders": [],
+    "status": "proposed",
+    "outcome": null,
+    "notes": "Drafts Lord M.E.G.A Zion is preparing, announced before the start; the welcome team is cited on question 1. Not put forward as a ballot option."
+  },
+  {
+    "id": "listening-2026-12-14/raised/steward-guild",
+    "session": "listening-2026-12-14",
+    "sessionLabel": "14 Dec 2026: Bridges",
+    "sessionHref": "/events/listening-2026-12-14",
+    "question": "raised",
+    "questionN": null,
+    "questionText": "Raised, not on the draft ballot",
+    "option": "steward-guild",
+    "optionLabel": "Call ourselves “a steward’s guild”",
+    "origin": "participant",
+    "proposer": "Lord M.E.G.A Zion",
+    "proposerEvidence": {
+      "kind": "transcript",
+      "session": "listening-2026-12-14",
+      "at": "01:21:09",
+      "quote": "That's fine. I don't want to draw too much time"
+    },
+    "seconders": [],
+    "status": "proposed",
+    "outcome": null,
+    "notes": "A name raised in the book club discussion; the host hopes we decide what to call ourselves by the end of the year (01:20:32). Not a ballot option."
+  },
+  {
+    "id": "listening-2026-12-14/raised/learning-community-hubs",
+    "session": "listening-2026-12-14",
+    "sessionLabel": "14 Dec 2026: Bridges",
+    "sessionHref": "/events/listening-2026-12-14",
+    "question": "raised",
+    "questionN": null,
+    "questionText": "Raised, not on the draft ballot",
+    "option": "learning-community-hubs",
+    "optionLabel": "Frame ourselves as “flourishing AI learning community hubs”",
+    "origin": "participant",
+    "proposer": "Rick Botelho",
+    "proposerEvidence": {
+      "kind": "transcript",
+      "session": "listening-2026-12-14",
+      "at": "01:22:51",
+      "quote": "Yeah, I'll be very brief"
+    },
+    "seconders": [],
+    "status": "proposed",
+    "outcome": null,
+    "notes": "Offered “to see where it lands”, toward network power; not put forward as a ballot option."
+  },
+  {
+    "id": "listening-2026-12-14/raised/hub-and-nodes",
+    "session": "listening-2026-12-14",
+    "sessionLabel": "14 Dec 2026: Bridges",
+    "sessionHref": "/events/listening-2026-12-14",
+    "question": "raised",
+    "questionN": null,
+    "questionText": "Raised, not on the draft ballot",
+    "option": "hub-and-nodes",
+    "optionLabel": "Grow as a hub-and-nodes network of small local groups, like Indivisible",
+    "origin": "participant",
+    "proposer": "Allison Gustavson",
+    "proposerEvidence": {
+      "kind": "transcript",
+      "session": "listening-2026-12-14",
+      "at": "01:24:20",
+      "quote": "Yeah, kind of along those same lines"
+    },
+    "seconders": [],
+    "status": "proposed",
+    "outcome": null,
+    "notes": "Rick Botelho replied that Indivisible lacks fidelity to first principles and that decentralisation needs a central meta-governance (01:26:04); not counted as support. Not a ballot option."
   }
 ];
