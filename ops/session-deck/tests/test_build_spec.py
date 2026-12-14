@@ -45,6 +45,33 @@ class BuildSpec(unittest.TestCase):
         spec = build_spec.build('2026-12-14', PLAN, BALLOT, 'listening-2026-12-07', '2026-12-07', topic)
         self.assertTrue(any('flow needs 2-9 steps' in p for p in render_deck.spec_problems(spec)))
 
+    NOTES = {'ok': True, 'notes': [
+        {'id': f'n{i}', 'name': None if i % 2 else 'Ana Reader', 'body': f'Note {i} \u2014 please ask about consent. ' + 'word ' * (60 if i == 0 else 3),
+         'mode': 'read' if i % 2 == 0 else 'chat', 'status': 'waiting'} for i in range(4)]
+        + [{'id': 'd', 'name': 'Done', 'body': 'Already read', 'mode': 'read', 'status': 'done'},
+           {'id': 'h', 'name': None, 'body': '', 'mode': 'read', 'status': 'hidden'}]}
+
+    def test_notes_from_the_community(self):
+        spec = build_spec.build('2026-12-14', PLAN, BALLOT, 'listening-2026-12-07', '2026-12-07', notes_json=self.NOTES)
+        self.assertEqual(render_deck.spec_problems(spec), [], 'em dashes in a note never break the deck')
+        notes = [s for s in spec['slides'] if s.get('kicker') == 'Notes from the community']
+        self.assertEqual(len(notes), 2, 'four waiting notes, three to a slide; done and hidden ones left out')
+        self.assertTrue(notes[0]['bullets'][0].startswith('Read aloud, from Ana Reader: Note 0'))
+        self.assertTrue(notes[0]['bullets'][1].startswith('For the chat, from Anonymous: Note 1'))
+        self.assertTrue(notes[0]['bullets'][0].endswith('...'), 'long notes are clipped on the slide')
+        self.assertIn('word ' * 59, notes[0]['notes'], 'the full text is in the speaker notes')
+        self.assertIn('send-a-note', notes[-1]['bullets'][-1])
+        agenda = next(s for s in spec['slides'] if s['type'] == 'agenda')
+        self.assertIn('Notes from people who could not be here', [a['label'] for a in agenda['items']])
+        kinds = [s.get('kicker') for s in spec['slides']]
+        self.assertLess(kinds.index('Notes from the community'), kinds.index("Today's subject"), 'before the subject')
+        render_deck.render(spec, os.path.join(tempfile.mkdtemp(), 'd.pptx'))
+
+    def test_no_notes_no_slide(self):
+        for nj in (None, {'ok': True, 'notes': []}):
+            spec = build_spec.build('2026-12-14', PLAN, BALLOT, 'listening-2026-12-07', '2026-12-07', notes_json=nj)
+            self.assertFalse(any(s.get('kicker') == 'Notes from the community' for s in spec['slides']))
+
 
 if __name__ == '__main__':
     unittest.main()

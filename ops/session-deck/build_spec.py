@@ -4,6 +4,7 @@
 Sources (all public, read only):
   - /api/session-plan               the session's subject and whether Daveed confirmed it
   - /api/ballots/<previous slug>    the previous session's published results
+  - /api/sessions/notes/<date>      notes people sent to this meeting (read aloud / post in chat), from /send-a-note
   - --topic FILE (optional)         the subject's own slides: an opening statement and concept visuals, in the same
                                     figure forms as the session pads (written by `claude -p` on box2 from the inquiry
                                     page and the session plan notes; render_deck.py validates every figure).
@@ -13,7 +14,7 @@ council screening 24 h, vote 72 h). The deck waits for a confirmed subject (Dave
 exits 3 unless --allow-unconfirmed, and then the title slide says the subject is not yet confirmed.
 
 Usage: build_spec.py --date 2026-12-14 --previous-ballot listening-2026-12-07 [--topic topic.json]
-                     [--site https://desirableproperties.org] [--plan-file F] [--ballot-file F] > spec.json
+                     [--site https://desirableproperties.org] [--plan-file F] [--ballot-file F] [--notes-file F] > spec.json
 """
 from __future__ import annotations
 
@@ -122,6 +123,49 @@ def introductions_slide():
                       'or remove their own entry there.')}
 
 
+NOTES_URL = 'desirableproperties.org/send-a-note'
+NOTE_CHARS = 150
+
+
+def _who(n):
+    return n.get('name') or 'Anonymous'
+
+
+def _plain(text):
+    """People's own words, made safe for render_deck's checks (no em dashes, no placeholder markers)."""
+    t = ' '.join((text or '').replace('\u2014', ', ').split())
+    return t.replace('[PLACEHOLDER', '(placeholder').replace('[placeholder', '(placeholder')
+
+
+def _clip(text, k=NOTE_CHARS):
+    t = _plain(text)
+    return t if len(t) <= k else t[:k - 3].rsplit(' ', 1)[0] + '...'
+
+
+def notes_slides(notes_json):
+    """'Notes from the community' (Daveed, 14 Dec 2026): notes people sent at /send-a-note, waiting to be read aloud
+    or posted in chat, three to a slide, in the order they came. The full text of each is in the speaker notes. The
+    deck is built before the meeting, so the slide also points at the live list for notes that came in later."""
+    notes = [n for n in (notes_json or {}).get('notes', []) if n.get('status') == 'waiting' and n.get('body')]
+    if not notes:
+        return []
+    chunks = [notes[i:i + 3] for i in range(0, len(notes), 3)]
+    slides = []
+    for k, chunk in enumerate(chunks):
+        bullets = [f"{'Read aloud' if n.get('mode') == 'read' else 'For the chat'}, from {_plain(_who(n))}: {_clip(n['body'])}" for n in chunk]
+        if k == len(chunks) - 1:
+            bullets.append(f'Later notes and ticking off: {NOTES_URL}')
+        notes_text = ' '.join(
+            f"Note {k * 3 + i + 1}, {'read it aloud' if n.get('mode') == 'read' else 'post it in the chat'}, from {_plain(_who(n))}: {_plain(n['body'])}"
+            for i, n in enumerate(chunk))
+        slides.append({'type': 'bullets', 'kicker': 'Notes from the community',
+                       'title': "From people who couldn't be here" + (f' ({k + 1}/{len(chunks)})' if len(chunks) > 1 else ''),
+                       'bullets': bullets,
+                       'notes': (notes_text + f' Notes that came in after this deck was built are on {NOTES_URL}; '
+                                 'tick each one off there once it is read or posted.')})
+    return slides
+
+
 def week_timeline(date):
     return {'type': 'visual', 'kicker': 'After today', 'title': 'How today becomes a ballot',
             'figure': {'form': 'timeline', 'steps': [
@@ -134,7 +178,7 @@ def week_timeline(date):
                       'screens for 24 hours, and the vote runs 72 hours. Results open the next session.')}
 
 
-def build(date, plan, ballot_json, previous_slug, prev_date, topic=None, allow_unconfirmed=False):
+def build(date, plan, ballot_json, previous_slug, prev_date, topic=None, allow_unconfirmed=False, notes_json=None):
     row = plan_row(plan, date)
     confirmed = bool(row and row.get('status') == 'confirmed')
     if not confirmed and not allow_unconfirmed:
@@ -150,6 +194,9 @@ def build(date, plan, ballot_json, previous_slug, prev_date, topic=None, allow_u
     res = results_slide(ballot_json, previous_slug, prev_date) if ballot_json else None
     if res:
         agenda.append({'label': f'Results of the {short_label(prev_date)} ballot'})
+    community = notes_slides(notes_json)
+    if community:
+        agenda.append({'label': 'Notes from people who could not be here'})
     agenda.append({'label': subject})
     agenda += [{'label': 'Open floor: proposals and seconds'}, {'label': 'What happens next'}]
     slides.append({'type': 'agenda', 'title': 'Today', 'items': agenda,
@@ -157,6 +204,7 @@ def build(date, plan, ballot_json, previous_slug, prev_date, topic=None, allow_u
     slides.append(introductions_slide())
     if res:
         slides += res
+    slides += community
     slides.append({'type': 'section', 'kicker': 'Today\'s subject', 'title': subject,
                    'notes': f"Now to today's subject: {subject}."})
     for s in (topic or {}).get('slides', []):
@@ -178,6 +226,7 @@ def main(argv):
     ap.add_argument('--site', default=SITE)
     ap.add_argument('--plan-file')
     ap.add_argument('--ballot-file')
+    ap.add_argument('--notes-file')
     ap.add_argument('--allow-unconfirmed', action='store_true')
     a = ap.parse_args(argv)
     plan = json.load(open(a.plan_file)) if a.plan_file else fetch(f'{a.site}/api/session-plan')
@@ -190,7 +239,12 @@ def main(argv):
     prev_date = '-'.join(prev_date)
     topic = json.load(open(a.topic)) if a.topic else None
     try:
-        spec = build(a.date, plan, ballot, a.previous_ballot, prev_date, topic, a.allow_unconfirmed)
+        notes = json.load(open(a.notes_file)) if a.notes_file else fetch(f'{a.site}/api/sessions/notes/{a.date}')
+    except Exception as err:  # notes are optional; without them the deck has no notes slide
+        print(f'notes unreadable: {err}', file=sys.stderr)
+        notes = None
+    try:
+        spec = build(a.date, plan, ballot, a.previous_ballot, prev_date, topic, a.allow_unconfirmed, notes)
     except SystemExit:
         print(f'{a.date}: subject not confirmed; deck waits (use --allow-unconfirmed to build anyway)', file=sys.stderr)
         return 3
