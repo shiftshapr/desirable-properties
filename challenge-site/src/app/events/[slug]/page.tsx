@@ -17,6 +17,7 @@ import SessionBallot from '@/components/sessions/SessionBallot';
 import SessionVideo from '@/components/sessions/SessionVideo';
 import { videoOnTop } from '@/lib/sessions/session-video-core';
 import { getSessionVideo } from '@/lib/sessions/session-video-store.server';
+import { listNewcomerNotes } from '@/lib/introductions-store.server';
 import BallotCountdown from '@/components/sessions/BallotCountdown';
 import SessionAskDeepi from '@/components/sessions/SessionAskDeepi';
 import SessionChat from '@/components/sessions/SessionChat';
@@ -253,7 +254,25 @@ export default async function SessionPage({ params, searchParams }: Props) {
     : null;
   // While the council's window is open, screening sits at the top of the page, open (owner, 3 Dec 2026).
   const screeningAtTop = Boolean(screening && draft && screening.view.screening.status === 'screening');
-  const leads = record.lead.map((l) => leadBlock(l, turns));
+  // "For newcomers": when box2 has added notes from this session to /people, the pad links there by itself
+  // (Daveed, 14 Dec 2026: no PR or merge per session). A record's own "newcomers" callout wins.
+  const newcomerCount = (await listNewcomerNotes().catch(() => [])).filter((n) => n.session === SESSION.slug).length;
+  const leadList: SessionRecordLead[] =
+    newcomerCount && !record.lead.some((l) => l.kind === 'callout' && l.id === 'newcomers')
+      ? [
+          ...record.lead,
+          {
+            kind: 'callout',
+            id: 'newcomers',
+            navLabel: 'For newcomers',
+            eyebrow: 'For newcomers',
+            heading: 'New here? What people said you should know',
+            body: `In this session people said things a newcomer should know (${newcomerCount} ${newcomerCount === 1 ? 'point' : 'points'}). They are gathered, in their own words, with who is in the sessions.`,
+            links: [{ label: "For newcomers, and who's here →", href: '/people#newcomers', style: 'primary' }],
+          },
+        ]
+      : record.lead;
+  const leads = leadList.map((l) => leadBlock(l, turns));
 
   return (
     <SessionPageShell
