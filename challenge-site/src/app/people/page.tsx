@@ -95,7 +95,7 @@ export default async function PeoplePage() {
       <p className="mt-6 max-w-3xl text-sm leading-relaxed text-slate-400">
         Each introduction is a short summary of what the person said in an open session, with a link to the moment in
         the transcript. Nothing else is added, and no email addresses are shown. If it is you and something is wrong,
-        or you would rather not be listed, use &ldquo;Correct or remove&rdquo;; we check the request comes from you before changing anything.
+        or you would rather not be listed, use &ldquo;Correct or remove&rdquo;; we send a confirm link to the address you registered with, so nobody can change someone else&rsquo;s entry.
         {latest ? <> Last updated from the {dayLabel(latest)} session.</> : null}
       </p>
 

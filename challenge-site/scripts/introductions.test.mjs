@@ -97,3 +97,18 @@ test('the job may add a new person or an update, never a duplicate or an unsourc
   assert.equal(upd.ok, true);
   assert.equal(readOpsIntroInput({ action: 'update', slug: 'nobody', update: {} }, slugs).ok, false);
 });
+
+import { applyConfirmedRequest, cleanContactEmail } from '../src/lib/introductions-core.ts';
+
+test('a confirmed removal hides the entry; a confirmed correction uses the person\'s own text', () => {
+  assert.equal(applyConfirmedRequest(seed[0], { kind: 'remove', proposed: '' }).hidden, true);
+  assert.equal(applyConfirmedRequest(seed[0], { kind: 'correct', proposed: 'Gustavo builds pages.' }).intro, 'Gustavo builds pages.');
+  assert.equal(applyConfirmedRequest(seed[0], { kind: 'correct', proposed: '' }), null, 'a note only waits for an admin');
+  assert.equal(applyConfirmedRequest(seed[0], { kind: 'correct', proposed: 'Write to me at g@example.org' }), null);
+});
+
+test('only real addresses are kept as confirm addresses', () => {
+  assert.equal(cleanContactEmail(' Ada@Example.ORG '), 'ada@example.org');
+  assert.equal(cleanContactEmail('not an address'), null);
+  assert.equal(cleanContactEmail(''), null);
+});

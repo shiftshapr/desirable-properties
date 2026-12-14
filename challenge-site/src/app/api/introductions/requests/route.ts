@@ -3,7 +3,10 @@ import { clientIpFromHeaders } from '@/lib/ack-request';
 import { readIntroRequest } from '@/lib/introductions-core';
 import { createIntroRequest, introAddressKey, listIntroductions } from '@/lib/introductions-store.server';
 
-/** A person asks to correct or remove their introduction on /people. Nothing changes until the request is reviewed. */
+/**
+ * A person asks to correct or remove their introduction on /people. Nothing changes yet: a confirm link goes to the
+ * address they registered with, or, if we have none, the request waits for an admin.
+ */
 export const dynamic = 'force-dynamic';
 const NO_STORE = { 'Cache-Control': 'no-store' };
 
@@ -28,5 +31,5 @@ export async function POST(request: Request) {
       ? fail('too_many', 'Too many requests for now. Please try again in an hour.', 429)
       : fail('unavailable', 'Requests cannot be saved right now. Please try again later.', 503);
   }
-  return NextResponse.json({ ok: true }, { headers: NO_STORE });
+  return NextResponse.json({ ok: true, confirmSent: result.confirmSent }, { headers: NO_STORE });
 }
