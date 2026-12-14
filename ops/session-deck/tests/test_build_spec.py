@@ -18,6 +18,16 @@ class BuildSpec(unittest.TestCase):
         self.assertIn('Quorum 19 of 76: met', res['footer'])
         render_deck.render(spec, os.path.join(tempfile.mkdtemp(), 'd.pptx'))
 
+    def test_every_deck_opens_with_introductions(self):
+        spec = build_spec.build('2026-12-14', PLAN, BALLOT, 'listening-2026-12-07', '2026-12-07')
+        agenda = next(s for s in spec['slides'] if s['type'] == 'agenda')
+        self.assertTrue(agenda['items'][0]['label'].startswith('Introductions'))
+        types = [s.get('kicker') for s in spec['slides']]
+        self.assertEqual(types.index('Introductions'), 2, 'right after the title and agenda')
+        intro = spec['slides'][2]
+        self.assertIn('desirableproperties.org/people', intro['notes'])
+        self.assertTrue(any('changed' in b for b in intro['bullets']))
+
     def test_unconfirmed_subject_waits(self):
         r = subprocess.run([sys.executable, os.path.join(ROOT, 'build_spec.py'), '--date', '2026-12-21', '--previous-ballot',
                             'listening-2026-12-14', '--plan-file', os.path.join(HERE, 'fixture-plan.json'),
