@@ -3,13 +3,15 @@ import { GOVHUB_PUBLIC_BASE_URL } from '@/lib/govhub';
 import { FRONT_MATTER } from '@/lib/dp-steering';
 import { fetchDocProposals } from '@/lib/pads/proposal-pad.server';
 import {
+  normalizeAckRequests,
   normalizeFrontMatter,
+  type AckRequestsReview,
   type FrontMatterDoc,
   type FrontMatterRaw as Raw,
   type FrontMatterReview,
 } from '@/lib/v11-front-matter-core';
 
-export type { FrontMatterDoc, FrontMatterReview };
+export type { AckRequestsReview, FrontMatterDoc, FrontMatterReview };
 
 /**
  * Version 1.1 front-matter review (owner, 11 Dec 2026): the DP council is the steering committee and reviews and
@@ -76,4 +78,23 @@ export async function isFrontMatterMl(ml: string): Promise<boolean> {
     /* fall through */
   }
   return FRONT_MATTER.some((f) => f.ml === ml);
+}
+
+/**
+ * Open requests from the Acknowledgements request form, for a signed-in steering member (or super admin); null for
+ * anyone else or when Gov Hub cannot be reached (owner, 14 Dec 2026: form requests reach the council on their own).
+ */
+export async function loadAckRequests(idToken: string | null): Promise<AckRequestsReview | null> {
+  if (!idToken) return null;
+  try {
+    const res = await fetch(`${GOVHUB_PUBLIC_BASE_URL}/api/dp/acknowledgements/requests/steering/`, {
+      headers: { Accept: 'application/json', Authorization: `Bearer ${idToken}` },
+      cache: 'no-store',
+      signal: AbortSignal.timeout(15_000),
+    });
+    if (!res.ok) return null;
+    return normalizeAckRequests(await res.json());
+  } catch {
+    return null;
+  }
 }

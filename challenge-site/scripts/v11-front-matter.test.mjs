@@ -2,7 +2,7 @@
 // the Contents included. Gov Hub's /api/doc/steering/front-matter/ answer, normalised for /steering/v1-1.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { normalizeFrontMatter, railForKey, sortFrontMatter } from '../src/lib/v11-front-matter-core.ts';
+import { normalizeAckRequests, normalizeFrontMatter, railForKey, sortFrontMatter } from '../src/lib/v11-front-matter-core.ts';
 import { FRONT_MATTER } from '../src/lib/dp-steering.ts';
 
 test('Gov Hub list: book order, Contents with its rail, members as names, bad rows dropped', () => {
@@ -47,4 +47,31 @@ test('static fallback includes the Foreword with its rail', () => {
   const foreword = FRONT_MATTER.find((f) => f.title === 'Foreword');
   assert.ok(foreword);
   assert.equal(foreword.rail, 'foreword');
+});
+
+test('Acknowledgements form requests: steering only, open statuses, unsafe links dropped', () => {
+  assert.equal(normalizeAckRequests({ ok: true, viewer_can_review: false }), null);
+  assert.equal(normalizeAckRequests({ ok: false, error: 'auth_required' }), null);
+  assert.equal(normalizeAckRequests(null), null);
+  const out = normalizeAckRequests({
+    ok: true,
+    viewer_can_review: true,
+    review_path: '/dp/acknowledgements/requests/',
+    items: [
+      {
+        id: 'a1', reference: 'ACK-WXEPX5', kind_label: 'Correct how my name appears', status: 'accepted',
+        requested_name: 'Saramiris Pascual', current_name: 'Sara Pascual', call_for_input: 'First Call for Input (2024)',
+        contribution: 'Founding group', contribution_url: 'https://docs.google.com/x', next_step: 'File a patch',
+      },
+      { id: 'a2', reference: 'ACK-B', status: 'new', contribution_url: 'javascript:alert(1)' },
+      { id: 'a3', reference: 'ACK-C', status: 'declined' },
+      { reference: 'ACK-D', status: 'new' },
+    ],
+  });
+  assert.deepEqual(out.items.map((i) => i.reference), ['ACK-WXEPX5', 'ACK-B']);
+  assert.equal(out.items[0].requestedName, 'Saramiris Pascual');
+  assert.equal(out.items[0].contributionUrl, 'https://docs.google.com/x');
+  assert.equal(out.items[1].contributionUrl, null);
+  assert.equal(out.items[1].kindLabel, 'Change request');
+  assert.equal(out.reviewPath, '/dp/acknowledgements/requests/');
 });
