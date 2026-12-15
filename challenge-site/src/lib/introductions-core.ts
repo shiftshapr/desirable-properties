@@ -292,3 +292,86 @@ export function readOpsNewcomerNote(body: unknown): { ok: true; note: NewcomerNo
   if (/—/.test(note.text)) problems.push('Em dash.');
   return problems.length ? { ok: false, problems } : { ok: true, note };
 }
+
+// ---------- Who comes: attendance, most frequent first ----------
+// Zoom's attendee list is not available to us, so a person counts as having come to a session when they spoke in its
+// transcript. People who only listened are not counted. Session agents and unnamed speakers are left out.
+
+export type SessionAttendance = {
+  session: string;
+  names: string[];
+  /** Where the names came from, e.g. "transcript speakers". */
+  source?: string;
+};
+
+export type Attendee = {
+  slug: string;
+  name: string;
+  /** Sessions they came to, of `total`. */
+  count: number;
+  total: number;
+  /** Sessions in a row they came to, ending at the latest session (0 if they missed the latest). */
+  streak: number;
+  /** The last session they came to. */
+  last: string;
+  /** They have an introduction card on the page. */
+  hasIntro: boolean;
+};
+
+const NOT_A_PERSON = /^(deepi\b|speaker unclear|\(unknown\)|unknown\b)/i;
+
+/** A transcript speaker label that names a person (not the session agent, not "Speaker unclear"). */
+export function isAttendeeName(name: string): boolean {
+  const n = String(name || '').trim();
+  return n.length > 0 && n.length <= INTRO_LIMITS.name && !NOT_A_PERSON.test(n) && !hasEmail(n);
+}
+
+/** Seed sessions with stored ones laid over them (same session: stored wins), oldest first. */
+export function mergeAttendance(seed: SessionAttendance[], stored: SessionAttendance[]): SessionAttendance[] {
+  const by = new Map<string, SessionAttendance>();
+  for (const s of seed) by.set(s.session, s);
+  for (const s of stored) by.set(s.session, s);
+  return [...by.values()].sort((a, b) => (a.session < b.session ? -1 : a.session > b.session ? 1 : 0));
+}
+
+/**
+ * Everyone who came, most frequent first; ties go to the longer current streak, then the most recent, then the name.
+ * People are matched across sessions and to their introduction by introSlug(name).
+ */
+export function computeAttendance(sessions: SessionAttendance[], entries: Pick<Introduction, 'slug' | 'name'>[] = []): Attendee[] {
+  const order = [...new Set(sessions.map((s) => s.session))].sort();
+  const intro = new Map(entries.map((e) => [e.slug, e.name]));
+  const seen = new Map<string, { name: string; sessions: Set<string> }>();
+  for (const s of sessions) {
+    for (const raw of s.names) {
+      if (!isAttendeeName(raw)) continue;
+      const slug = introSlug(raw);
+      if (!slug) continue;
+      const row = seen.get(slug) ?? { name: intro.get(slug) ?? raw.trim(), sessions: new Set<string>() };
+      row.sessions.add(s.session);
+      seen.set(slug, row);
+    }
+  }
+  const out: Attendee[] = [];
+  for (const [slug, row] of seen) {
+    let streak = 0;
+    for (let i = order.length - 1; i >= 0 && row.sessions.has(order[i]); i--) streak++;
+    const last = order.filter((x) => row.sessions.has(x)).pop() ?? '';
+    out.push({ slug, name: row.name, count: row.sessions.size, total: order.length, streak, last, hasIntro: intro.has(slug) });
+  }
+  return out.sort(
+    (a, b) => b.count - a.count || b.streak - a.streak || (a.last < b.last ? 1 : a.last > b.last ? -1 : 0) || a.name.localeCompare(b.name),
+  );
+}
+
+/** Body of { action: "attendance", session, names } from box2's job: who spoke in that session's transcript. */
+export function readOpsAttendance(body: unknown): { ok: true; attendance: SessionAttendance } | { ok: false; problems: string[] } {
+  const o = (body && typeof body === 'object' ? body : {}) as Record<string, unknown>;
+  const session = clean(o.session, 40);
+  const names = Array.isArray(o.names) ? [...new Set(o.names.map((n) => clean(n, INTRO_LIMITS.name)).filter(isAttendeeName))] : [];
+  const problems: string[] = [];
+  if (!/^listening-\d{4}-\d{2}-\d{2}$/.test(session)) problems.push('Bad session.');
+  if (!names.length) problems.push('No names.');
+  if (names.length > 200) problems.push('Too many names.');
+  return problems.length ? { ok: false, problems } : { ok: true, attendance: { session, names: names.sort(), source: clean(o.source, 80) || 'transcript speakers' } };
+}

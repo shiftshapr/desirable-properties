@@ -890,6 +890,15 @@ CREATE TABLE IF NOT EXISTS dp_newcomer_note (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT clock_timestamp()
 );
 
+-- Who came to each session (counted from who spoke in its transcript), for "Who comes" on /people. Seed: src/data/session-attendance.json.
+CREATE TABLE IF NOT EXISTS dp_session_attendance (
+  session TEXT PRIMARY KEY,
+  names JSONB NOT NULL,
+  source TEXT NOT NULL,
+  updated_by TEXT NOT NULL,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT clock_timestamp()
+);
+
 -- The address a person registered for a session with (Zoom or Luma), used only to confirm their own requests.
 CREATE TABLE IF NOT EXISTS dp_intro_contact (
   slug TEXT PRIMARY KEY,

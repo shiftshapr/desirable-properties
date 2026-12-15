@@ -89,7 +89,7 @@ class Checks(unittest.TestCase):
         si.http = lambda method, url, body=None, secret=None: (200, {'entries': []})
         self.assertEqual(si.main(['--date', '2026-12-07', '--dry-run', '--transcript-json', tj, '--model-output', answer]), 0)
         report = json.load(open(os.path.join(state, 'out', '2026-12-07-dry.json')))
-        self.assertEqual(len(report['posts']), 1)
+        self.assertEqual([p['action'] for p in report['posts']], ['attendance', 'add'])
 
     def test_confirm_address_only_for_one_clear_match(self):
         parts = [{'name': 'Leandra Preston', 'email': 'L@Example.edu'}, {'name': 'Joel Okomoli', 'email': 'a@x.org'},
@@ -112,6 +112,26 @@ class Checks(unittest.TestCase):
         p = si.build_newcomer_prompt(TURNS, [{'session': S, 'speaker': 'Ann', 'text': 'Read the charter.'}])
         self.assertIn('Ann: Read the charter.', p)
         self.assertIn('Use ONLY what the speaker said', p)
+
+    def test_attendance_is_who_spoke_without_deepi_or_unnamed(self):
+        p = si.attendance_post(TURNS + [{'t': 1, 'speaker': 'Speaker unclear', 'text': 'x'}, {'t': 2, 'speaker': '', 'text': 'y'}], S)
+        self.assertEqual(p['action'], 'attendance')
+        self.assertEqual(p['session'], S)
+        self.assertIn('Gustavo Avina Cerecer', p['names'])
+        self.assertIn('Daveed Benjamin', p['names'])
+        self.assertFalse(any(n.lower().startswith(('deepi', 'speaker unclear')) for n in p['names']))
+        self.assertEqual(p['names'], sorted(set(p['names'])))
+        self.assertIsNone(si.attendance_post([{'t': 0, 'speaker': 'Deepi', 'text': 'hi'}], S))
+
+    def test_zoom_names_are_cleaned_and_sessions_picked(self):
+        import datetime as dt
+        import zoom_attendance as za
+        self.assertEqual(za.clean_names(['Rick Botelho', 'rick botelho', 'iPhone', 'Deepi', "Ann's iPhone", 'Leandra Preston (she/her)', '+1 415 555 0100', 'a@b.co']),
+                         ['Leandra Preston', 'Rick Botelho'])
+        monday = dt.datetime(2026, 12, 14, 18, 0, tzinfo=dt.timezone.utc)
+        self.assertTrue(za.is_dp_session(monday, 90))
+        self.assertFalse(za.is_dp_session(monday, 10))
+        self.assertFalse(za.is_dp_session(monday + dt.timedelta(days=1), 90))
 
     def test_cron_window(self):
         from datetime import datetime
