@@ -99,6 +99,9 @@ export default async function PeoplePage() {
   const rank = new Map(attendees.map((a, i) => [a.slug, i]));
   // Most frequent first (the same order as the list above); anyone not yet counted keeps their place at the end.
   const entries = [...introductions].sort((x, y) => (rank.get(x.slug) ?? 1e6) - (rank.get(y.slug) ?? 1e6));
+  // Regulars are named: two or more meetings, or anyone who has introduced themselves. One-time visitors are a count.
+  const named = attendees.filter((a) => a.count >= 2 || a.hasIntro);
+  const onceOnly = attendees.length - named.length;
   const since = sessions[0]?.session;
   const latest = [...entries.map(lastSession), sessions.at(-1)?.session ?? ''].reduce((m, s) => (s > m ? s : m), '');
   return (
@@ -111,13 +114,13 @@ export default async function PeoplePage() {
         are new, this is a good way to understand who has recently attended before or during your first session.
       </p>
 
-      {attendees.length ? (
+      {named.length ? (
         <section aria-labelledby="who-comes" className="mt-8 rounded-xl border border-slate-800 bg-slate-900/40 p-5 sm:p-6">
           <h2 id="who-comes" className="text-base font-semibold text-white">
             Most frequent first <span className="font-normal text-slate-400">({sessions.length} sessions)</span>
           </h2>
           <ol className="mt-3 divide-y divide-slate-800">
-            {attendees.map((a) => (
+            {named.map((a) => (
               <li key={a.slug} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-2 text-sm">
                 <span className="text-slate-100">
                   {a.hasIntro ? (
@@ -136,6 +139,11 @@ export default async function PeoplePage() {
               </li>
             ))}
           </ol>
+          {onceOnly ? (
+            <p className="mt-2 text-sm text-slate-400">
+              And {onceOnly} {onceOnly === 1 ? 'person' : 'people'} who came once.
+            </p>
+          ) : null}
           <p className="mt-3 text-xs leading-relaxed text-slate-500">
             Counted from Zoom&rsquo;s attendee list where we have it, and otherwise from who spoke in the session&rsquo;s
             transcript (someone who only listened then is not counted). A
