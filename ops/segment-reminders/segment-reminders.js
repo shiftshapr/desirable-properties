@@ -125,7 +125,7 @@ async function tick(deps, st, opts = {}) {
     if (!notify(m.subject, m.text)) left.push(ev);
   }
   if (!opts.dry) { st.saveQueue(left); st.saveSnapshot(core.snapshot(data.days || [])); }
-  if (!prev) say('first tick: snapshot saved; changes are reported from the next tick');
+  if (!prev) say(opts.dry ? 'no snapshot yet (a dry run saves none); changes are reported from the tick after the first real one' : 'first tick: snapshot saved; changes are reported from the next tick');
 
   // 3. reminders
   let lists = null, listsError = null;
