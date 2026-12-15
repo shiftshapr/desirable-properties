@@ -18,6 +18,7 @@ import {
 } from '@/lib/calendar/calendar-core';
 import { shareIntents, sharesOnDay, type Share } from '@/lib/calendar/shares-core';
 import type { SearchHit } from '@/lib/calendar/transcript-search-core';
+import { chipLabel, STATUS_LABEL, type DayView } from '@/lib/segments/segments-core';
 import s from './calendar.module.css';
 
 /** Colour of each kind: windows verification yellow, screening orange, vote green (owner, 15 Dec 2026). */
@@ -139,6 +140,19 @@ export default function CalendarClient({
   const dlg = useRef<HTMLDialogElement>(null);
   const byId = useMemo(() => new Map(items.map((i) => [i.id, i])), [items]);
   const weeks = useMemo(() => monthWeeks(month), [month]);
+  // Who leads each session (Gov Hub segment sign-ups, /lead), keyed by the reader's local day of the session start.
+  const [leads, setLeads] = useState<Record<string, DayView>>({});
+  useEffect(() => {
+    const first = weeks[0]?.[0];
+    const last = weeks.at(-1)?.at(-1);
+    if (!first || !last) return;
+    const from = localDay(new Date(first.getTime() - 86400000));
+    const to = localDay(new Date(last.getTime() + 86400000));
+    fetch(`/api/sessions/segments?from=${from}&to=${to}`, { cache: 'no-store' })
+      .then((r) => r.json())
+      .then((j: { days?: DayView[] }) => setLeads(Object.fromEntries((j.days ?? []).map((d) => [localDay(new Date(d.starts_at)), d]))))
+      .catch(() => {});
+  }, [weeks]);
   const now = useMemo(() => new Date(nowIso), [nowIso]);
 
   const runSearch = useCallback(async (qq: string, sp: string) => {
@@ -371,9 +385,16 @@ export default function CalendarClient({
                           if (!(e.target as HTMLElement).closest(`.${s.seg}, .${s.chip}`)) setOpen({ day });
                         }}
                       >
-                        <button type="button" className={s.num} aria-label={`${fmtDay(day)}: everything on this day`}>
-                          {day.getDate()}
-                        </button>
+                        <div className={s.numRow}>
+                          <button type="button" className={s.num} aria-label={`${fmtDay(day)}: everything on this day`}>
+                            {day.getDate()}
+                          </button>
+                          {leads[key] && leads[key].phase !== 'past' ? (
+                            <span className={s.leadChip} data-chip={leads[key].summary.chip} title="Who leads this session: open the day">
+                              {chipLabel(leads[key].summary)}
+                            </span>
+                          ) : null}
+                        </div>
                         <div className={s.lane}>
                           {segs.map(({ x, seg }) => (
                             <button
@@ -475,6 +496,7 @@ export default function CalendarClient({
               ) : (
                 <p className={s.meta}>Nothing on the calendar this day.</p>
               )}
+              {open.day && leads[localDay(open.day)] ? <DayPlan day={leads[localDay(open.day)]} /> : null}
               <h3>Shared this day</h3>
               {dayShares.length ? (
                 <>
@@ -505,5 +527,37 @@ export default function CalendarClient({
         </div>
       </dialog>
     </div>
+  );
+}
+
+/** The session's stacked plan in the day view: each part in order, who leads it or runs it, and its status. */
+function DayPlan({ day }: { day: DayView }) {
+  const host = day.segments.find((x) => x.span === 'meeting');
+  const parts = day.segments.filter((x) => x.span !== 'meeting');
+  return (
+    <>
+      <h3>Who leads this session</h3>
+      <p className={s.meta} style={{ margin: 0 }}>
+        Host: {host?.co_leads[0]?.name ?? (host ? `none yet (${STATUS_LABEL[host.status].toLowerCase()})` : 'none')}
+      </p>
+      <ol className={s.plan}>
+        {parts.map((x) => (
+          <li key={x.key} className={s.planRow}>
+            <span className={s.dayWhen}>{fmtTime(x.starts_at)}</span>
+            <span>
+              <span className={s.dayTitle}>{x.label}</span>
+              {x.detail ? <span className={s.dayWhen}> · {x.detail}</span> : null}
+              <span className={s.planWho}>{x.run_by ? `Run by ${x.run_by}` : x.co_leads.length ? x.co_leads.map((c) => c.name).join(', ') : 'Needs a co-lead'}</span>
+            </span>
+            {x.run_by ? <span /> : <span className={s.leadChip} data-chip={x.status === 'filled' ? 'all_led' : x.status}>{STATUS_LABEL[x.status]}</span>}
+          </li>
+        ))}
+      </ol>
+      {day.phase === 'open' ? (
+        <Link className={s.link} href={`/lead?date=${day.date}#lead-a-segment`}>
+          Sign up to lead or co-lead
+        </Link>
+      ) : null}
+    </>
   );
 }
