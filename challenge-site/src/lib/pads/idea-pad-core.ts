@@ -54,7 +54,35 @@ export type IdeaContent = {
   quotes: IdeaQuote[];
   fields: IdeaField[];
   questions: IdeaQuestion[];
+  /** "What already exists": written by the hosts, never by the person (Gov Hub docs/IDEA-PADS.md). Optional. */
+  exists?: IdeaExists | null;
 };
+export type IdeaExistsStatus = 'live' | 'built' | 'planned';
+export type IdeaExistsItem = {
+  id: string;
+  title: string;
+  text: string;
+  status: IdeaExistsStatus;
+  since: string | null;
+  links: { label: string; href: string }[];
+  relatesTo: string[];
+};
+export type IdeaExists = { title: string; intro: string | null; asOf: string | null; items: IdeaExistsItem[] };
+
+/** Owner, 15 Dec 2026: say clearly what is live and what is still planned. */
+export const EXISTS_STATUS_LABEL: Record<IdeaExistsStatus, string> = {
+  live: 'Live',
+  built: 'Built, not released yet',
+  planned: 'Planned, not built',
+};
+
+/** Items grouped live, then built, then planned, each group keeping the pad's order. */
+export function existsGroups(ex: IdeaExists | null | undefined): { status: IdeaExistsStatus; items: IdeaExistsItem[] }[] {
+  if (!ex || !Array.isArray(ex.items)) return [];
+  return (['live', 'built', 'planned'] as const)
+    .map((status) => ({ status, items: ex.items.filter((i) => i.status === status) }))
+    .filter((g) => g.items.length > 0);
+}
 export type IdeaAnswer = { choice: 'yes' | 'no' | null; text: string | null; at: string | null };
 export type IdeaSuggestion = {
   id: string;
