@@ -128,6 +128,9 @@ class Checks(unittest.TestCase):
         import zoom_attendance as za
         self.assertEqual(za.clean_names(['Rick Botelho', 'rick botelho', 'iPhone', 'Deepi', "Ann's iPhone", 'Leandra Preston (she/her)', '+1 415 555 0100', 'a@b.co']),
                          ['Leandra Preston', 'Rick Botelho'])
+        self.assertEqual(za.clean_names(['Michelle Thuo (Co-host)', 'Michelle Thuo', 'salwa', 'Salwa El Mais', 'Salwa Co-Host',
+                                         "Nada's Notetaker (Otter.ai)", 'read.ai meeting notes', 'DP notes (Room 1)', 'Fireflies.ai Notetaker Chris']),
+                         ['Michelle Thuo', 'Salwa El Mais'])
         monday = dt.datetime(2026, 12, 14, 18, 0, tzinfo=dt.timezone.utc)
         self.assertTrue(za.is_dp_session(monday, 90))
         self.assertFalse(za.is_dp_session(monday, 10))

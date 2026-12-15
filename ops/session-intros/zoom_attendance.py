@@ -15,6 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import session_intros as si  # noqa: E402
 
+BOT = re.compile(r"(notetaker|note taker|read\.ai|fireflies|scribe by|otter\.ai|loom|calendly|fathom|tl;dv|^dp notes\b|^deepi\b)", re.I)
 DEVICE = re.compile(r"^(iphone|ipad|android|galaxy|samsung|zoom user|guest|unknown|.*'s (iphone|ipad|phone)|\+?[\d\s()-]{6,})$", re.I)
 
 
@@ -23,9 +24,20 @@ def clean_names(raw):
     for n in raw:
         n = re.sub(r'\s+', ' ', (n or '').strip())
         n = re.sub(r'\s*\((he|she|they)[^)]*\)\s*$', '', n, flags=re.I)  # "(she/her)"
-        if not n or '@' in n or len(n) > 120 or DEVICE.match(n) or si.NOT_A_PERSON.match(n):
+        n = re.sub(r'\s*\(?co-?host\)?\s*$', '', n, flags=re.I)  # "Michelle Thuo (Co-host)", "Salwa Co-Host"
+        if not n or '@' in n or len(n) > 120 or BOT.search(n) or DEVICE.match(n) or si.NOT_A_PERSON.match(n):
             continue
-        out.setdefault(si.slugify(n), n)
+        key = si.slugify(n)
+        # Prefer the fuller spelling when the same name comes in different cases ("salwa" / "Salwa").
+        if key not in out or (out[key].islower() and not n.islower()):
+            out[key] = n
+    # A first name alone ("Salwa") is the same person as the one full name in this session that starts with it.
+    for key, n in list(out.items()):
+        if ' ' in n:
+            continue
+        fuller = [k for k, m in out.items() if ' ' in m and si.slugify(m.split(' ')[0]) == key]
+        if len(fuller) == 1:
+            del out[key]
     return sorted(out.values())
 
 
