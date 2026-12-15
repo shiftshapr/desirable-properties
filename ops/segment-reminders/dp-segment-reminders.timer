@@ -1,0 +1,9 @@
+[Unit]
+Description=Run the DP segment reminders every 15 minutes
+
+[Timer]
+OnCalendar=*:03/15
+Persistent=true
+
+[Install]
+WantedBy=timers.target
