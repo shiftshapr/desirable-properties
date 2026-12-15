@@ -5,6 +5,7 @@
   --bg: #f3f5ee;
   --surface: #fff;
   --band: #e6ebdc;
+  --hover: #e1edcf;
   --ink: #1f2a1c;
   --muted: #5b6656;
   --line: #cfd6c3;
@@ -30,6 +31,7 @@
     --bg: #141a13;
     --surface: #1c241a;
     --band: #1a2218;
+    --hover: #2c3b25;
     --ink: #e7ecdf;
     --muted: #a3ad9b;
     --line: #334030;
@@ -125,3 +127,26 @@
   .seg { font-size: 0; padding: 0; }
   .dow { font-size: .7rem; padding: 6px; }
 }
+
+/* Day: the whole cell lights up and opens the day (owner, 15 Dec 2026). */
+.day { transition: background-color .12s ease; }
+.day:hover { background: var(--hover); }
+.out:hover { background: var(--hover); }
+.dayNav { display: flex; align-items: center; gap: 12px; }
+.dayNav > div { flex: 1; min-width: 0; }
+.dayNav button { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-size: 1.5rem; line-height: 1; cursor: pointer; }
+.dayNav button:hover { border-color: var(--leaf); color: var(--leaf); }
+.dayList { padding: 6px 22px 8px; display: grid; gap: 8px; max-height: 60vh; overflow: auto; }
+.dayList h3 { font-family: var(--display); font-weight: 800; font-size: .95rem; margin: 8px 0 0; }
+.dayItem, .shareLink { display: grid; gap: 2px; text-align: left; padding: 9px 12px; border: 1px solid var(--line); border-left: 5px solid var(--c, var(--leaf)); border-radius: 10px; background: transparent; color: var(--ink) !important; text-decoration: none; cursor: pointer; }
+.dayItem:hover, .shareLink:hover { border-color: var(--leaf); border-left-color: var(--c, var(--leaf)); }
+.dayKind { font-family: var(--display); font-weight: 700; font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.dayTitle { font-family: var(--display); font-weight: 700; font-size: .95rem; }
+.dayWhen, .shareAction { font-size: .85rem; color: var(--muted); }
+.shareAction { color: var(--leaf); font-weight: 600; }
+.shareRow { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: stretch; }
+.shareRow .shareLink { --c: var(--tomato); }
+.shareBtn { min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--band); color: var(--ink); font-family: var(--display); font-weight: 700; cursor: pointer; }
+.shareBtn:hover { border-color: var(--leaf); }
+.shareMenu { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; }
+.shareMenu a, .shareMenu button { min-height: 36px; display: inline-flex; align-items: center; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink) !important; text-decoration: none; font-family: var(--display); font-weight: 700; font-size: .85rem; cursor: pointer; }

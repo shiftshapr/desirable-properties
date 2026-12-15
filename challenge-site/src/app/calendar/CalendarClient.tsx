@@ -16,6 +16,7 @@ import {
   type CalendarItem,
   type CalendarKind,
 } from '@/lib/calendar/calendar-core';
+import { shareIntents, sharesOnDay, type Share } from '@/lib/calendar/shares-core';
 import type { SearchHit } from '@/lib/calendar/transcript-search-core';
 import s from './calendar.module.css';
 
@@ -66,6 +67,49 @@ function Highlight({ text, q }: { text: string; q: string }) {
   );
 }
 
+/** Share one link: the device's own share sheet where there is one, else copy plus "post your own" links. */
+function ShareButton({ share }: { share: Share }) {
+  const [openMenu, setOpenMenu] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const onShare = async () => {
+    if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+      try {
+        await navigator.share({ title: share.title, url: share.url });
+        return;
+      } catch (e) {
+        if (e instanceof DOMException && e.name === 'AbortError') return;
+      }
+    }
+    setOpenMenu((v) => !v);
+  };
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(share.url);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {}
+  };
+  return (
+    <>
+      <button type="button" className={s.shareBtn} onClick={onShare} aria-expanded={openMenu} aria-label={`Share “${share.title}”`}>
+        Share
+      </button>
+      {openMenu ? (
+        <div className={s.shareMenu}>
+          <button type="button" onClick={copy}>
+            {copied ? 'Copied' : 'Copy link'}
+          </button>
+          {shareIntents(share.title, share.url).map((x) => (
+            <a key={x.key} href={x.href} target="_blank" rel="noopener noreferrer">
+              {x.label}
+            </a>
+          ))}
+        </div>
+      ) : null}
+    </>
+  );
+}
+
 type Search = { q: string; speaker: string; hits: SearchHit[]; total: number; truncated: boolean } | null;
 
 const noop = () => () => {};
@@ -91,6 +135,7 @@ export default function CalendarClient({
   const [speaker, setSpeaker] = useState(initialSpeaker);
   const [search, setSearch] = useState<Search>(null);
   const [busy, setBusy] = useState(false);
+  const [shares, setShares] = useState<Share[]>([]);
   const dlg = useRef<HTMLDialogElement>(null);
   const byId = useMemo(() => new Map(items.map((i) => [i.id, i])), [items]);
   const weeks = useMemo(() => monthWeeks(month), [month]);
@@ -117,6 +162,10 @@ export default function CalendarClient({
     fetch('/api/calendar/search')
       .then((r) => r.json())
       .then((j) => setSpeakers(j.speakers ?? []))
+      .catch(() => {});
+    fetch('/api/calendar/shares')
+      .then((r) => r.json())
+      .then((j) => setShares(Array.isArray(j.shares) ? j.shares : []))
       .catch(() => {});
     if (initialQ || initialSpeaker) void Promise.resolve().then(() => runSearch(initialQ, initialSpeaker));
     const h = window.location.hash.slice(1);
@@ -180,6 +229,19 @@ export default function CalendarClient({
 
   const it = open?.item;
   const dayItems = open?.day ? itemsTouching(items, open.day) : [];
+  const dayShares = open?.day ? sharesOnDay(shares, open.day) : [];
+  const stepDay = useCallback((by: number) => {
+    setOpen((o) => (o?.day ? { day: new Date(o.day.getFullYear(), o.day.getMonth(), o.day.getDate() + by) } : o));
+  }, []);
+  useEffect(() => {
+    if (!open?.day) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'ArrowLeft') stepDay(-1);
+      if (e.key === 'ArrowRight') stepDay(1);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open?.day, stepDay]);
   const todayKey = mounted ? localDay(new Date()) : '';
   const [mm] = month.split('-').slice(1).map(Number);
 
@@ -305,10 +367,11 @@ export default function CalendarClient({
                         key={key}
                         className={`${s.day} ${day.getMonth() + 1 !== mm ? s.out : ''} ${key === todayKey ? s.today : ''}`}
                         onClick={(e) => {
-                          if (e.target === e.currentTarget) setOpen({ day });
+                          // Anywhere on the day that isn't one of its items opens the day.
+                          if (!(e.target as HTMLElement).closest(`.${s.seg}, .${s.chip}`)) setOpen({ day });
                         }}
                       >
-                        <button type="button" className={s.num} onClick={() => setOpen({ day })} aria-label={`${fmtDay(day)}: everything on this day`}>
+                        <button type="button" className={s.num} aria-label={`${fmtDay(day)}: everything on this day`}>
                           {day.getDate()}
                         </button>
                         <div className={s.lane}>
@@ -386,18 +449,51 @@ export default function CalendarClient({
         ) : open?.day ? (
           <>
             <div className={s.mh} style={{ '--c': 'var(--leaf)' } as CSSProperties}>
-              <div className={s.mk}>Day</div>
-              <h2 id="cal-dlg-title">{fmtDay(open.day)}</h2>
+              <div className={s.dayNav}>
+                <button type="button" onClick={() => stepDay(-1)} aria-label="Previous day">
+                  ‹
+                </button>
+                <div>
+                  <div className={s.mk}>Day</div>
+                  <h2 id="cal-dlg-title">{fmtDay(open.day)}</h2>
+                </div>
+                <button type="button" onClick={() => stepDay(1)} aria-label="Next day">
+                  ›
+                </button>
+              </div>
             </div>
-            <div className={s.links} style={{ paddingBottom: 10 }}>
+            <div className={s.dayList}>
+              <h3>On the calendar</h3>
               {dayItems.length ? (
                 dayItems.map((x) => (
-                  <button key={x.id} type="button" className={s.link} onClick={() => openItem(x)}>
-                    {x.title}
+                  <button key={x.id} type="button" className={s.dayItem} style={{ '--c': COLOR[x.kind][0] } as CSSProperties} onClick={() => openItem(x)}>
+                    <span className={s.dayKind}>{x.status === 'Planned' ? 'Planned session' : KIND_LABEL[x.kind]}</span>
+                    <span className={s.dayTitle}>{x.title}</span>
+                    <span className={s.dayWhen}>{x.kind === 'deadline' ? '' : WINDOW_KINDS.includes(x.kind) ? `until ${fmtDay(new Date(x.end))}, ${fmtTime(x.end)}` : fmtTime(x.start)}</span>
                   </button>
                 ))
               ) : (
-                <p className={s.meta}>Nothing on this day.</p>
+                <p className={s.meta}>Nothing on the calendar this day.</p>
+              )}
+              <h3>Shared this day</h3>
+              {dayShares.length ? (
+                <>
+                  <p className={s.meta}>Help them travel: read, like, repost or share.</p>
+                  {dayShares.map((x) => (
+                    <div key={x.id} className={s.shareRow}>
+                      <a className={s.shareLink} href={x.url} target="_blank" rel="noopener noreferrer">
+                        <span className={s.dayKind}>
+                          {x.source} · {fmtTime(x.at)}
+                        </span>
+                        <span className={s.dayTitle}>{x.title}</span>
+                        <span className={s.shareAction}>{x.action} →</span>
+                      </a>
+                      <ShareButton share={x} />
+                    </div>
+                  ))}
+                </>
+              ) : (
+                <p className={s.meta}>No Substack or social posts this day.</p>
               )}
             </div>
           </>

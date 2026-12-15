@@ -196,3 +196,48 @@ test('every deck on the calendar is a Google Slides link, keyed by a meeting dat
     assert.match(url, /^https:\/\/docs\.google\.com\/presentation\/d\/[\w-]+\/edit$/);
   }
 });
+
+// "Shared this day": Substack and social posts in the day modal (owner, 15 Dec 2026).
+import { mergeShares, parseSubstackArchive, parseSubstackFeedItems, shareIntents, sharesOnDay, socialShares, timeFromPostUrl } from '../src/lib/calendar/shares-core.ts';
+
+const pub = { key: 'gometa', label: 'Go Meta', url: 'https://gometa.substack.com' };
+
+test('social post times are read from the ids in their URLs', () => {
+  assert.equal(timeFromPostUrl('https://x.com/bridgitdao/status/2123183213598462445')?.slice(0, 16), '2026-11-18T22:34');
+  assert.equal(timeFromPostUrl('https://www.linkedin.com/feed/update/urn:li:activity:7528950345763500032/')?.slice(0, 16), '2026-11-18T22:40');
+  assert.equal(timeFromPostUrl('https://www.tiktok.com/@bridgitdao/video/7709676204630101278')?.slice(0, 16), '2026-11-19T00:41');
+  assert.equal(timeFromPostUrl('https://www.instagram.com/reel/Df5z_qnsYvg/')?.slice(0, 16), '2026-11-19T00:38');
+  assert.equal(timeFromPostUrl('https://youtu.be/OYohHLm6JCA'), null);
+});
+
+test('social entries without a time anywhere are left out; the data file all dates', () => {
+  const got = socialShares([{ url: 'https://youtu.be/OYohHLm6JCA' }, { url: 'https://youtu.be/x', at: '2026-11-18T20:00:00Z', title: 'Film' }, { url: 'javascript:alert(1)', at: '2026-11-18T20:00:00Z' }]);
+  assert.deepEqual(got.map((x) => [x.source, x.title, x.action]), [['YouTube', 'Film', 'Like and share on YouTube']]);
+  const file = JSON.parse(readFileSync(new URL('../src/data/social-posts.json', import.meta.url), 'utf8'));
+  assert.equal(socialShares(file.posts).length, file.posts.length);
+});
+
+test('Substack archive and feed: public posts only, https links, merged once by URL', () => {
+  const archive = [
+    { id: 1, title: 'Bridges', canonical_url: 'https://gometa.substack.com/p/bridges', post_date: '2026-12-14T17:00:00.000Z', audience: 'everyone' },
+    { id: 2, title: 'Paid', canonical_url: 'https://gometa.substack.com/p/paid', post_date: '2026-12-14T18:00:00.000Z', audience: 'only_paid' },
+    { id: 3, title: 'Bad', canonical_url: 'http://gometa.substack.com/p/bad', post_date: '2026-12-14T18:00:00.000Z' },
+  ];
+  const a = parseSubstackArchive(archive, pub);
+  assert.deepEqual(a.map((x) => x.title), ['Bridges']);
+  assert.equal(parseSubstackArchive({ error: 'x' }, pub).length, 0);
+  const xml = '<rss><channel><title>G</title><item><title><![CDATA[Bridges]]></title><link>https://gometa.substack.com/p/bridges</link><pubDate>Mon, 14 Dec 2026 17:00:00 GMT</pubDate></item><item><title>Older &amp; wiser</title><link>https://gometa.substack.com/p/older</link><pubDate>Mon, 07 Dec 2026 17:00:00 GMT</pubDate></item></channel></rss>';
+  const f = parseSubstackFeedItems(xml, pub);
+  assert.deepEqual(f.map((x) => x.title), ['Bridges', 'Older & wiser']);
+  assert.deepEqual(mergeShares(a, f).map((x) => x.title), ['Bridges', 'Older & wiser']);
+});
+
+test('shares land on the reader\'s local day, and every share gets share links', () => {
+  const shares = socialShares([{ url: 'https://x.com/bridgitdao/status/2123183213598462445' }, { url: 'https://www.tiktok.com/@bridgitdao/video/7709676204630101278' }]);
+  // 22:34Z and 00:41Z next day are both 18 Nov in Los Angeles.
+  assert.equal(sharesOnDay(shares, new Date(2026, 10, 18)).length, 2);
+  assert.equal(sharesOnDay(shares, new Date(2026, 10, 19)).length, 0);
+  const intents = shareIntents('Bridges', 'https://gometa.substack.com/p/bridges');
+  assert.deepEqual(intents.map((x) => x.key), ['x', 'linkedin', 'bluesky', 'whatsapp', 'email']);
+  assert.ok(intents.every((x) => x.href.includes(encodeURIComponent('https://gometa.substack.com/p/bridges'))));
+});
