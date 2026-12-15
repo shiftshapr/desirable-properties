@@ -212,8 +212,21 @@ export default async function SessionPage({ params, searchParams }: Props) {
   const preview = !visible && query.previewDraft === '1' && previewAllowed(host);
 
   const { sections, turns } = transcript as unknown as { sections: MetaGovSection[]; turns: MetaGovTurn[] };
+  // Start the store reads together (Gov Hub vote store, council screening, video, newcomer notes): one after another
+  // they kept a click on "Current session" waiting with nothing on screen (15 Dec 2026).
+  const draft = s.draft;
+  const ballotOverridePending = BALLOT && !asOf ? getBallotOverride(BALLOT.slug).catch(() => null) : Promise.resolve(null);
+  const videoPending = getSessionVideo(SESSION.slug).catch(() => null);
+  const screeningPending =
+    draft && (visible || preview)
+      ? readScreeningView(SESSION.slug).catch((err) => {
+          console.error('[screening] session page could not load the screening view:', err instanceof Error ? err.message : err);
+          return null;
+        })
+      : Promise.resolve(null);
+  const newcomerNotesPending = listNewcomerNotes().catch(() => []);
   // The vote store's view: an outage can extend the close, and publishing the results records the decision.
-  const ballotOverride = BALLOT && !asOf ? await getBallotOverride(BALLOT.slug).catch(() => null) : null;
+  const ballotOverride = await ballotOverridePending;
   const votingClosesAt = BALLOT ? votingCloseAt(BALLOT.closesAt, ballotOverride) : undefined;
   const session = votingClosesAt ? withPublishedDecision(SESSION, ballotOverride, votingClosesAt) : SESSION;
   const { rows, current } = phaseRows(session, now);
@@ -232,21 +245,14 @@ export default async function SessionPage({ params, searchParams }: Props) {
   const reviewClosed = closes ? now >= new Date(closes.at) : false;
   // Meeting video (box2 posts it on YouTube after the meeting): at the top until community verification closes, then
   // in the record. Once verification has closed, the ballot takes the top while voting is open (Daveed, 7 Dec 2026).
-  const video = await getSessionVideo(SESSION.slug).catch(() => null);
+  const video = await videoPending;
   const videoTop = Boolean(video) && videoOnTop(now, SESSION.heldTo, closes?.at);
   const ballotTop = Boolean(BALLOT) && votingNow && !videoTop;
-  const draft = s.draft;
   const ballotBanner = preview
     ? null
     : draftBallotBanner(current, { ...clock, reviewClosesAt: closes?.at }, { reviewHours: REVIEW_WINDOW_HOURS, votingHours: VOTING_PERIOD_HOURS });
   // Council screening per question: objections from the review closing until the window closes.
-  const screeningView =
-    draft && (visible || preview)
-      ? await readScreeningView(SESSION.slug).catch((err) => {
-          console.error('[screening] session page could not load the screening view:', err instanceof Error ? err.message : err);
-          return null;
-        })
-      : null;
+  const screeningView = await screeningPending;
   const screening = screeningView
     ? {
         slug: SESSION.slug,
@@ -258,7 +264,7 @@ export default async function SessionPage({ params, searchParams }: Props) {
   const screeningAtTop = Boolean(screening && draft && screening.view.screening.status === 'screening');
   // "For newcomers": when box2 has added notes from this session to /people, the pad links there by itself
   // (Daveed, 14 Dec 2026: no PR or merge per session). A record's own "newcomers" callout wins.
-  const newcomerCount = (await listNewcomerNotes().catch(() => [])).filter((n) => n.session === SESSION.slug).length;
+  const newcomerCount = (await newcomerNotesPending).filter((n) => n.session === SESSION.slug).length;
   const leadList: SessionRecordLead[] =
     newcomerCount && !record.lead.some((l) => l.kind === 'callout' && l.id === 'newcomers')
       ? [
