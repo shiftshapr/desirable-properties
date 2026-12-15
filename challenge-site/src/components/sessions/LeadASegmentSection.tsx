@@ -18,7 +18,7 @@ function firstSignupDay(now = new Date()): string {
  * eight Mondays; `date` pins it to one session (that session's own pad). Renders on the server so the prep kits carry
  * the session plan's subject, learning pads and the book club reading.
  */
-export default async function LeadASegmentSection({ date, standalone = false, pagePath }: { date?: string; standalone?: boolean; pagePath: string }) {
+export default async function LeadASegmentSection({ date, standalone = false, pagePath, select }: { date?: string; standalone?: boolean; pagePath: string; select?: string }) {
   const today = firstSignupDay();
   const dates = date ? (date >= today ? [date] : []) : upcomingMondays(today, 8);
   if (!dates.length) return null;
@@ -43,7 +43,7 @@ export default async function LeadASegmentSection({ date, standalone = false, pa
           </>
         )}
       </p>
-      <LeadASegment dates={dates} initialDate={dates[0]} kits={kits} pinned={Boolean(date)} signInHref={`/login?next=${encodeURIComponent(`${pagePath}#lead-a-segment`)}`} />
+      <LeadASegment dates={dates} initialDate={select && dates.includes(select) ? select : dates[0]} kits={kits} pinned={Boolean(date)} signInHref={`/login?next=${encodeURIComponent(`${pagePath}#lead-a-segment`)}`} />
     </section>
   );
 }
