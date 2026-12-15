@@ -5,6 +5,7 @@ import { useSearchParams } from 'next/navigation';
 import SupportAdminClient from '@/app/support/admin/SupportAdminClient';
 import BlueberriesAdminPanel from '@/app/admin/BlueberriesAdminPanel';
 import ParticipantEditsPanel from '@/app/admin/ParticipantEditsPanel';
+import IntroductionsPanel from '@/app/admin/IntroductionsPanel';
 import BroadcastAdminPanel from '@/app/admin/BroadcastAdminPanel';
 import SiteMessagesAdminPanel from '@/app/admin/SiteMessagesAdminPanel';
 import InviteContentAdminPanel from '@/app/admin/InviteContentAdminPanel';
@@ -12,6 +13,7 @@ import AdminInviteAiPanel from '@/app/admin/AdminInviteAiPanel';
 import AdminLongGapSendPanel from '@/components/admin/AdminLongGapSendPanel';
 import EventSeriesAdminPanel from '@/app/admin/EventSeriesAdminPanel';
 import SessionPhasesPanel from '@/app/admin/SessionPhasesPanel';
+import SessionPlanPanel from '@/app/admin/SessionPlanPanel';
 import SiteAdminPanel from '@/app/admin/SiteAdminPanel';
 import LoopBookPanel from '@/app/admin/LoopBookPanel';
 import LoopReqsPanel from '@/app/admin/LoopReqsPanel';
@@ -156,6 +158,7 @@ export default function DpAdminClient({ landingPads = false }: { landingPads?: b
 
           {tab === 'blueberries' ? <BlueberriesAdminPanel /> : null}
           {tab === 'participant-edits' ? <ParticipantEditsPanel /> : null}
+          {tab === 'introductions' ? <IntroductionsPanel /> : null}
           {tab === 'support' ? (
             <div className="-mx-4 sm:mx-0">
               <SupportAdminClient />
@@ -166,6 +169,7 @@ export default function DpAdminClient({ landingPads = false }: { landingPads?: b
           {tab === 'invite-content' ? <InviteContentAdminPanel /> : null}
           {tab === 'email-invites' ? <AdminInviteAiPanel /> : null}
           {tab === 'long-gap-send' ? <AdminLongGapSendPanel /> : null}
+          {tab === 'session-plan' ? <SessionPlanPanel /> : null}
           {tab === 'sessions' ? <SessionPhasesPanel /> : null}
           {tab === 'event-series' ? <EventSeriesAdminPanel /> : null}
           {tab === 'site' ? <SiteAdminPanel landingPads={landingPads} /> : null}

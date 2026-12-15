@@ -22,6 +22,8 @@ import {
   type HeldBackQuestion,
 } from '@/lib/ballots/ballot-core';
 import { LocalTime } from '@/components/time/LocalTime';
+import { PROCESS_SETTINGS } from '@/lib/process-settings';
+import { governsText } from '@/lib/process-settings-core';
 
 type Props = {
   ballot: BallotDefinition;
@@ -176,6 +178,7 @@ export default function SessionBallotPanel({ ballot, status, signedIn, signInHre
                 ) : null}
               </p>
               {q.correction ? <p className="mt-1 text-sm text-amber-200">{q.correction}</p> : null}
+              {q.governs && status !== 'published' ? <p className="mt-1 text-sm text-sky-200">{governsText(q, PROCESS_SETTINGS)}</p> : null}
             </>
           );
           if (hb) {

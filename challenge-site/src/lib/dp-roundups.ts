@@ -151,7 +151,7 @@ const sessions: readonly SessionInput[] = [
     ballotResults: { slug: 'listening-2026-11-23', pageHref: '/events/listening-2026-11-23', heading: 'Results of the 23 November ballot' },
   },
   {
-    reviewDocUrl: 'https://docs.google.com/document/d/1mmESPEyXDAE7dey-P9uSbiBx-f1GMAnS_0hmuENzcoU/edit',
+    reviewDocUrl: 'https://docs.google.com/document/d/1bLdvjdWF7VyYMAv52AW6F2zpXbropQb9pV6C3w4PNrg/edit',
     proposals: [
       {
         title: 'What are we? A learning community, a steward community, a guild',
@@ -170,16 +170,23 @@ const sessions: readonly SessionInput[] = [
       },
     ],
     ...listeningExperiment(3, '2026-12-07', 'https://luma.com/ihn1dfw9',
-    'Growing the book',
-    'Growing the book: chapter titles, a case studies appendix, a book club and bookathons.',
-    'This week: growing the book. How a chapter can change its title, and how the book grows. We\'ll cover a case studies appendix, a book club, and university "bookathons". We open with the record and outcomes from 30 November. The book club reads the draft Rights chapter and closes by announcing next week\'s reading, the Metaweb Charter. We also take three proposals on who we are: what kind of community we are, members and members in principle, and our name.'),
+    'Superintelligently Wrong, part two',
+    'Superintelligently Wrong, part two: preparing the world for superintelligence.',
+    'This week: Superintelligently Wrong, part two. An opening statement on preparing the world for superintelligence, then your strongest counterarguments and what part two must say. We open with the record and outcomes from 30 November. The book club reads the draft Rights chapter and closes by announcing next week\'s reading, the Metaweb Charter. We also take three proposals on who we are: what kind of community we are, members and members in principle, and our name.'),
+    // Same as SESSION_2026_12_07 (src/data/sessions/2026-12-07.ts); the test checks they match.
+    pageHref: '/events/listening-2026-12-07', chatAnchor: 'session-chat',
+    pageContents: 'The record, the draft for review and the session chat.',
+    ballotResults: { slug: 'listening-2026-11-30', pageHref: '/events/listening-2026-11-30', heading: 'Results of the 30 November ballot' },
   },
   {
     reviewDocUrl: 'https://docs.google.com/document/d/1Zv8WjINlQ1UxgU1HZIOBMeS0OiJ80bRKQxVcpaO0ajo/edit',
     ...listeningExperiment(4, '2026-12-14', 'https://luma.com/pt5uhcqz',
-    'Did the experiment work?',
-    'Did the experiment work? Keep, change or stop the weekly cycle.',
-    'This week: did the experiment work? We look back at the four-session pilot: what worked, what didn\'t, and whether to keep the weekly cycle, change it or stop. We open with the record and outcomes from 7 December. The book club reads the Metaweb Charter; read it first if you can.'),
+    'Bridges',
+    'Bridges: the (context) bridge, and how it leads to collective human intelligence.',
+    'This week: bridges. The (context) bridge, and how it leads to collective human intelligence. We open with the record and outcomes from 7 December. The book club reads the Metaweb Charter; read it first if you can.'),
+    // Same as SESSION_2026_12_14 (src/data/sessions/2026-12-14.ts); the test checks they match.
+    pageHref: '/events/listening-2026-12-14', chatAnchor: 'session-chat',
+    pageContents: 'The record, the draft for review and the session chat.',
   },
 ];
 

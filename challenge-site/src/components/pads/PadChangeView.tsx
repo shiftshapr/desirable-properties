@@ -93,6 +93,22 @@ export function ChangeInContext({ change, hint }: { change: PadChange; hint?: st
   const proposed = change.proposed.trim();
   const deletion = !proposed && change.mode === 'replace';
 
+  if (change.mode === 'glossary_add') {
+    return (
+      <div className="space-y-3">
+        <p className="text-sm text-slate-400">
+          Adds this term to the Glossary at the end of the chapter. Terms are kept in alphabetical order, and the
+          Glossary section is created if the chapter does not have one yet.
+        </p>
+        <Panel label="New glossary term" tone="after">
+          <Block>
+            <New>{clean(proposed)}</New>
+          </Block>
+        </Panel>
+      </div>
+    );
+  }
+
   if (!loc) {
     return (
       <div className="space-y-3">

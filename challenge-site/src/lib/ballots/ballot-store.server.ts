@@ -5,36 +5,33 @@ import { readSession } from '@/lib/auth-session';
 import { ARRIVAL_COOKIE, decodeArrival, voteAttribution } from '@/lib/attribution/attribution-core';
 import { sessionBallots, sessionScreenings } from '@/data/sessions/registry';
 import { primeSessionState } from '@/lib/sessions/session-state-store.server';
-import type { BallotDefinition, BallotDeps, BallotOverride, ResolvedBallot, SaveResult, VoteRow } from '@/lib/ballots/ballot-core';
+import type { BallotDefinition, BallotDeps, BallotOverride, ResolvedBallot, SaveResult } from '@/lib/ballots/ballot-core';
 import { applyScreening } from '@/lib/ballots/ballot-screening-core';
 import { activeScreeningDeps } from '@/lib/screening/screening-store.server';
 import { screenQuestions } from '@/lib/screening/screening-core';
-import { BALLOT_SCHEMA_SQL } from '@/lib/ballots/ballot-schema';
+import { BALLOT_ATTRIBUTION_SCHEMA_SQL } from '@/lib/ballots/ballot-schema';
 import { getDpPool } from '@/lib/dp-db';
 import { allowHit } from '@/lib/listening/rate-limit.server';
-import { forgetPublic, PAD_VOTES_SCOPE, padVotesBackend, padVotesFetch, padVotesPublic } from '@/lib/pad-votes/govhub.server';
+import { forgetPublic, PAD_VOTES_SCOPE, padVotesFetch, padVotesPublic } from '@/lib/pad-votes/govhub.server';
 import type { BallotResults } from '@/lib/ballots/ballot-core';
 import { storeVotes } from '@/lib/ballots/ballot-core';
 
-/** Real dependencies for the ballot handlers (ballot-core.ts). Reads never create tables. */
-
-const iso = (v: unknown): string | null => (v == null ? null : v instanceof Date ? v.toISOString() : String(v));
+/**
+ * Real dependencies for the ballot handlers (ballot-core.ts). Gov Hub is the only store of votes
+ * (handoff/specs/pad-votes-govhub-api.md); the DP site keeps only arrival attribution (dp_ballot_vote_attribution).
+ * Reads never create tables.
+ */
 
 let schemaReady: Promise<void> | null = null;
 
-async function ensureSchema(pool: pg.Pool): Promise<void> {
+async function ensureAttributionSchema(pool: pg.Pool): Promise<void> {
   if (!schemaReady) {
-    schemaReady = pool.query(BALLOT_SCHEMA_SQL).then(() => undefined);
+    schemaReady = pool.query(BALLOT_ATTRIBUTION_SCHEMA_SQL).then(() => undefined);
     schemaReady.catch(() => {
       schemaReady = null;
     });
   }
   await schemaReady;
-}
-
-async function tableExists(pool: pg.Pool, table: 'dp_ballot' | 'dp_ballot_vote'): Promise<boolean> {
-  const r = await pool.query(`SELECT to_regclass($1) IS NOT NULL AS ok`, [`public.${table}`]);
-  return Boolean(r.rows[0]?.ok);
 }
 
 /* ---------------- Screened ballots: what can be voted on ---------------- */
@@ -67,71 +64,19 @@ export async function resolveBallot(def: BallotDefinition, now = new Date()): Pr
 
 export async function getBallotOverride(slug: string): Promise<BallotOverride> {
   await primeSessionState();
-  if (padVotesBackend() === 'govhub') return govhubOverride(slug);
-  const pool = getDpPool();
-  if (!pool || !(await tableExists(pool, 'dp_ballot'))) return null;
-  const r = await pool.query('SELECT status, published_at FROM dp_ballot WHERE slug = $1', [slug]);
-  const row = r.rows[0];
-  if (!row || (row.status !== 'closed' && row.status !== 'published')) return null;
-  return { status: row.status, publishedAt: iso(row.published_at) };
-}
-
-async function myVotes(slug: string, userId: string): Promise<Record<string, string>> {
-  const pool = getDpPool();
-  if (!pool || !userId || !(await tableExists(pool, 'dp_ballot_vote'))) return {};
-  const r = await pool.query(
-    'SELECT question_key, option_key FROM dp_ballot_vote WHERE ballot_slug = $1 AND user_id = $2',
-    [slug, userId],
-  );
-  return Object.fromEntries(r.rows.map((row) => [String(row.question_key), String(row.option_key)]));
-}
-
-async function saveVotes(def: BallotDefinition, userId: string, votes: Record<string, string>): Promise<SaveResult> {
-  const pool = getDpPool();
-  if (!pool) throw new Error('DP database is not configured');
-  await ensureSchema(pool);
-  const client = await pool.connect();
-  try {
-    await client.query('BEGIN');
-    // Window on the database clock, and no early stop. A concurrent `ballot-admin close` takes a row lock on
-    // dp_ballot, so the FOR SHARE read waits for it.
-    const b = await client.query(
-      `SELECT now() AS now, now() >= $2::timestamptz AND now() < $3::timestamptz AS in_window,
-              (SELECT status FROM dp_ballot WHERE slug = $1 FOR SHARE) AS override`,
-      [def.slug, def.opensAt, def.closesAt],
-    );
-    if (!b.rows[0]?.in_window || b.rows[0]?.override) {
-      await client.query('ROLLBACK');
-      return { ok: false, code: 'not_open' };
-    }
-    const first = await client.query('SELECT 1 FROM dp_ballot_vote WHERE ballot_slug = $1 AND user_id = $2 LIMIT 1', [def.slug, userId]);
-    const isFirstSubmission = first.rowCount === 0;
-    for (const [question, option] of Object.entries(votes)) {
-      await client.query(
-        `INSERT INTO dp_ballot_vote (ballot_slug, question_key, user_id, option_key)
-         VALUES ($1, $2, $3, $4)
-         ON CONFLICT (ballot_slug, question_key, user_id)
-         DO UPDATE SET option_key = EXCLUDED.option_key, updated_at = now()`,
-        [def.slug, question, userId, option],
-      );
-    }
-    await client.query('COMMIT');
-    if (isFirstSubmission) await recordVoteAttribution(pool, def.slug, userId);
-    return { ok: true, savedAt: iso(b.rows[0].now) || new Date().toISOString() };
-  } catch (err) {
-    await client.query('ROLLBACK').catch(() => undefined);
-    throw err;
-  } finally {
-    client.release();
-  }
+  return govhubOverride(slug);
 }
 
 /**
- * How the account arrived, stored once with its first submission (never on later edits). Best effort: the vote is
- * already committed, and a failure here only loses the attribution.
+ * How the account arrived, stored once with its first submission (ON CONFLICT DO NOTHING keeps the first; later
+ * edits never change it). Best effort: the vote is already saved on Gov Hub, and a failure here only loses the
+ * attribution.
  */
-async function recordVoteAttribution(pool: pg.Pool, slug: string, userId: string): Promise<void> {
+async function recordVoteAttribution(slug: string, userId: string): Promise<void> {
+  const pool = getDpPool();
+  if (!pool || !userId) return;
   try {
+    await ensureAttributionSchema(pool);
     const a = voteAttribution(decodeArrival((await cookies()).get(ARRIVAL_COOKIE)?.value));
     await pool.query(
       `INSERT INTO dp_ballot_vote_attribution
@@ -145,44 +90,7 @@ async function recordVoteAttribution(pool: pg.Pool, slug: string, userId: string
   }
 }
 
-export async function ballotVoteRows(pool: pg.Pool, slug: string): Promise<VoteRow[]> {
-  if (!(await tableExists(pool, 'dp_ballot_vote'))) return [];
-  const r = await pool.query('SELECT question_key, option_key, user_id FROM dp_ballot_vote WHERE ballot_slug = $1', [slug]);
-  return r.rows.map((row) => ({
-    question_key: String(row.question_key),
-    option_key: String(row.option_key),
-    user_id: String(row.user_id),
-  }));
-}
-
-function ballotDepsDp(): BallotDeps {
-  return ballotDeps;
-}
-
-export const ballotDeps: BallotDeps = {
-  readSession: async () => {
-    const s = await readSession();
-    return s ? { userId: s.userId, username: s.username, displayName: s.displayName } : null;
-  },
-  getDefinition: (slug) => sessionBallots()[slug] ?? null,
-  getOverride: (slug) => getBallotOverride(slug).catch(() => null),
-  resolve: (def, now) => resolveBallot(def, now),
-  myVotes,
-  saveVotes,
-  resultRows: async (slug) => {
-    const pool = getDpPool();
-    return pool ? ballotVoteRows(pool, slug) : [];
-  },
-  voterCount: async (slug) => {
-    const pool = getDpPool();
-    if (!pool || !(await tableExists(pool, 'dp_ballot_vote'))) return 0;
-    const r = await pool.query('SELECT count(DISTINCT user_id)::int AS n FROM dp_ballot_vote WHERE ballot_slug = $1', [slug]);
-    return Number(r.rows[0]?.n ?? 0);
-  },
-  allowHit: (key, max, windowMs) => allowHit(key, max, windowMs),
-};
-
-/* ---------------- Gov Hub as the store of record (PAD_VOTES_BACKEND=govhub) ---------------- */
+/* ---------------- Gov Hub, the store of record for votes ---------------- */
 
 type GhBallot = {
   slug: string;
@@ -264,7 +172,7 @@ async function govhubMyVotes(slug: string): Promise<Record<string, string>> {
   return r.ok ? r.data.my_choices || {} : {};
 }
 
-async function govhubSaveVotes(def: BallotDefinition, _userId: string, votes: Record<string, string>): Promise<SaveResult> {
+async function govhubSaveVotes(def: BallotDefinition, userId: string, votes: Record<string, string>): Promise<SaveResult> {
   if (!(await ensureRegistered(def.slug))) return { ok: false, code: 'unavailable' };
   const r = await padVotesFetch<{ cast_at: string }>(`/ballots/${PAD_VOTES_SCOPE}/${encodeURIComponent(def.slug)}/vote`, {
     as: 'user',
@@ -273,6 +181,7 @@ async function govhubSaveVotes(def: BallotDefinition, _userId: string, votes: Re
   });
   if (r.ok) {
     forgetPublic(`/ballots/${PAD_VOTES_SCOPE}/${def.slug}`);
+    await recordVoteAttribution(def.slug, userId);
     return { ok: true, savedAt: r.data.cast_at || new Date().toISOString() };
   }
   if (r.unavailable) return { ok: false, code: 'unavailable' };
@@ -286,9 +195,14 @@ async function govhubResults(def: BallotDefinition): Promise<BallotResults | nul
   return b && b !== 'unavailable' ? b.results : null;
 }
 
-const govhubBallotDeps: BallotDeps = {
-  ...ballotDepsDp(),
+export const ballotDeps: BallotDeps = {
+  readSession: async () => {
+    const s = await readSession();
+    return s ? { userId: s.userId, username: s.username, displayName: s.displayName } : null;
+  },
+  getDefinition: (slug) => sessionBallots()[slug] ?? null,
   getOverride: (slug) => govhubOverride(slug).catch(() => ({ status: 'unavailable', publishedAt: null }) as BallotOverride),
+  resolve: (def, now) => resolveBallot(def, now),
   myVotes: govhubMyVotes,
   saveVotes: govhubSaveVotes,
   resultRows: async () => [],
@@ -297,6 +211,7 @@ const govhubBallotDeps: BallotDeps = {
     const b = await ghBallot(slug);
     return b && b !== 'unavailable' && typeof b.voters === 'number' ? b.voters : null;
   },
+  allowHit: (key, max, windowMs) => allowHit(key, max, windowMs),
 };
 
 /** Turnout so far for the countdown above the vote (activeBallotDeps; null when the store can't be read). */
@@ -305,8 +220,8 @@ export async function ballotVoterCount(slug: string): Promise<number | null> {
   return deps.voterCount ? deps.voterCount(slug).catch(() => null) : null;
 }
 
-/** The deps the ballot route uses: Gov Hub when PAD_VOTES_BACKEND=govhub, else the DP site's Postgres. */
-/** Call primeSessionState() first: getDefinition reads the loaded session state (ballots opened from the admin). */
+/** The deps the ballot route uses (Gov Hub). Call primeSessionState() first: getDefinition reads the loaded session
+ * state (ballots opened from the admin). */
 export function activeBallotDeps(): BallotDeps {
-  return padVotesBackend() === 'govhub' ? govhubBallotDeps : ballotDeps;
+  return ballotDeps;
 }

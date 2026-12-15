@@ -19,7 +19,7 @@ import {
   touchFromParams,
   voteAttribution,
 } from '../src/lib/attribution/attribution-core.ts';
-import { BALLOT_SCHEMA_SQL } from '../src/lib/ballots/ballot-schema.ts';
+import { BALLOT_ATTRIBUTION_SCHEMA_SQL } from '../src/lib/ballots/ballot-schema.ts';
 
 const p = (q) => new URLSearchParams(q);
 const T0 = new Date('2026-11-22T18:00:00Z');
@@ -172,10 +172,10 @@ test('wiring: middleware sets the cookie on page loads; first submission only; b
   assert.match(mw, /sameSite: 'lax'/);
   assert.match(mw, /httpOnly: true/);
   assert.match(mw, /startsWith\('\/api\/'\)/);
-  assert.match(BALLOT_SCHEMA_SQL, /CREATE TABLE IF NOT EXISTS dp_ballot_vote_attribution/);
-  assert.match(BALLOT_SCHEMA_SQL, /PRIMARY KEY \(ballot_slug, user_id\)/);
+  assert.match(BALLOT_ATTRIBUTION_SCHEMA_SQL, /CREATE TABLE IF NOT EXISTS dp_ballot_vote_attribution/);
+  assert.match(BALLOT_ATTRIBUTION_SCHEMA_SQL, /PRIMARY KEY \(ballot_slug, user_id\)/);
   const store = readFileSync(new URL('../src/lib/ballots/ballot-store.server.ts', import.meta.url), 'utf8');
-  assert.match(store, /if \(isFirstSubmission\) await recordVoteAttribution/);
+  assert.match(store, /await recordVoteAttribution\(def\.slug, userId\)/);
   assert.match(store, /ON CONFLICT \(ballot_slug, user_id\) DO NOTHING/);
   const core = readFileSync(new URL('../src/lib/ballots/ballot-core.ts', import.meta.url), 'utf8');
   assert.doesNotMatch(core, /attribution/i, 'tally code does not read attribution');

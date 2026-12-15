@@ -35,6 +35,15 @@ const QUESTIONS: BallotQuestion[] = [
     correction: "Corrected by the host on 25 November, after the review closed: the earlier note gave the size of the voting body (76 people, 19 votes) as the size of the active voting body. The active voting body has now been counted separately. Changed by the host on 26 November, during council screening: the last option was 25% of the active voting body. The active voting body is only about 28 people, so 25% would be 7 votes, too few to stand for the group; the option is now 75% of the active voting body (21 votes).",
     question: "What quorum should apply to ballots during the four-session pilot?",
     options: choice(["No quorum", "A minimum of 20 votes", "25% of the voting body", "75% of the active voting body"]),
+    governs: {
+      setting: 'quorum',
+      options: {
+        a: { kind: 'none' },
+        b: { kind: 'votes', votes: 20 },
+        c: { kind: 'share', share: 0.25 },
+        d: { kind: 'share', share: 0.75, of: 'active_voting_body' },
+      },
+    },
   },
   {
     key: 'q2',

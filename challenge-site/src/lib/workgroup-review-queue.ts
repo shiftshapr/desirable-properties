@@ -158,8 +158,8 @@ export async function buildWorkgroupReviewQueue(opts: {
         : anchored
           ? null
           : applicability === 'obsolete'
-            ? 'Obsolete: the passage this patch targets is gone from the current text. Drop it, or ask the author to re-propose against the current revision.'
-            : `Needs re-anchoring: written against ${proposal.created_on_revision_label || 'an older revision'} and the passage has changed since, so Promote would fail. Ask the author to re-propose on the current text, or Drop it.`,
+            ? 'Obsolete: the passage this patch targets is gone from the current text. Revise it onto the passage it belongs to now, or Decline it.'
+            : `Needs re-anchoring: written against ${proposal.created_on_revision_label || 'an older revision'} and the passage has changed since, so Approve would fail. Revise it onto the current passage, or Decline it.`,
     });
   }
 

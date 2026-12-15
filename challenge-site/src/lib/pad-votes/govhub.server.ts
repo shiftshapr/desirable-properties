@@ -6,9 +6,9 @@ import { getGovHubProxyBaseUrl } from '@/lib/web3auth-config';
 /**
  * Gov Hub as the store of record for pad votes (handoff/specs/pad-votes-govhub-api.md, owner approved 25 Nov 2026).
  *
- * PAD_VOTES_BACKEND=govhub switches the ballot, participation, advisory, supports and screening stores to Gov Hub's
- * /api/pad-votes API; anything else (the default) keeps them in the DP site's Postgres. With Gov Hub the DP site keeps
- * no vote of its own:
+ * The ballot, participation, advisory, supports and screening stores all use Gov Hub's /api/pad-votes API (the old
+ * backend switch and the DP site's own vote tables were retired in Dec 2026). The DP site keeps no vote of
+ * its own:
  *  - a vote or a signal goes with the visitor's own sign-in (their Bearer idToken), never as the site;
  *  - the site's server reads signal rows and council seats with the admin proxy (internal secret + admin email);
  *  - ballot results arrive as Gov Hub's aggregate counts. No endpoint gives the site anyone's choices but the
@@ -17,12 +17,6 @@ import { getGovHubProxyBaseUrl } from '@/lib/web3auth-config';
  * When Gov Hub is down (spec §9): reads of public data return the last good copy (never anyone's choices); casting
  * fails closed and the site stores nothing.
  */
-
-export type PadVotesBackend = 'dp' | 'govhub';
-
-export function padVotesBackend(): PadVotesBackend {
-  return (process.env.PAD_VOTES_BACKEND || '').trim().toLowerCase() === 'govhub' ? 'govhub' : 'dp';
-}
 
 export const PAD_VOTES_SCOPE = 'dp';
 

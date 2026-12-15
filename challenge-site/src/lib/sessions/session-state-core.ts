@@ -63,7 +63,7 @@ const latestFirst = (a: SessionStateEvent, b: SessionStateEvent) => t(b.createdA
  * or in the store opens at AUTO_OPEN_PT (Pacific) on the meeting day, the time every review so far has opened. The
  * host can still move it or cancel it from /admin before that time; a cancel stops the automatic opening.
  */
-export const AUTO_OPEN_PT = '20:40';
+export const AUTO_OPEN_PT = '20:00'; // owner 10 Dec 2026: every phase on the hour at 8 PM PT
 
 /** The automatic opening for a meeting date (yyyy-mm-dd, Pacific). */
 export function autoOpeningAt(date: string): string {

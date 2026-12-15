@@ -102,8 +102,10 @@ export const BOOK_CLUB = {
       chapter: 'The draft Rights chapter',
       startsAt: '2026-12-07T10:00:00-08:00',
       durationMin: 30,
-      sessionHref: '/roundups/2026-12-07',
+      sessionHref: '/events/listening-2026-12-07',
       sessionLabel: 'the 7 December session',
+      // 7 Dec record (01:35:10): the discussion ran long; the reading moves to 14 December with the Metaweb Charter.
+      summary: ['Not held: the session’s discussion ran long and the book club was crowded out. The draft Rights chapter is read on 14 December, with the Metaweb Charter.'],
       lumaUrl: 'https://luma.com/ihn1dfw9',
       featured: [
         { label: 'The draft Rights chapter (ML-Draft-058)', href: RIGHTS_CHAPTER_DRAFT_URL, note: 'Proposed for Version 1.1: rights mapped to the desirable properties.' },
@@ -124,18 +126,21 @@ export const BOOK_CLUB = {
       ],
     },
     {
-      // Proposed by the owner on 6 Dec 2026 ("it comes up so much"); announced at the end of the 7 December book club.
+      // Proposed by the owner on 6 Dec 2026 ("it comes up so much"); with the Rights chapter, which the 7 December
+      // book club did not reach (7 Dec record, 01:35:10).
       id: '2026-12-14',
-      chapter: 'The Metaweb Charter',
+      chapter: 'The draft Rights chapter and the Metaweb Charter',
       startsAt: '2026-12-14T10:00:00-08:00',
       durationMin: 30,
       sessionHref: '/roundups/2026-12-14',
       sessionLabel: 'the 14 December session',
       lumaUrl: 'https://luma.com/pt5uhcqz',
       featured: [
+        { label: 'The draft Rights chapter (ML-Draft-058)', href: RIGHTS_CHAPTER_DRAFT_URL, note: 'Added to Version 1.1 by the 30 November ballot: rights mapped to the desirable properties.' },
         { label: 'The Metaweb Charter (ML-Draft-029)', href: METAWEB_CHARTER_URL, note: 'The Meta-Layer Guild’s draft charter for stewarding the meta-layer. It comes up often in sessions.' },
       ],
       badgeActivities: [
+        { label: 'Read the draft Rights chapter', href: RIGHTS_CHAPTER_DRAFT_URL, prompt: 'One right you would add, drop or reword' },
         { label: 'Read the Metaweb Charter', href: METAWEB_CHARTER_URL, prompt: 'One article of the charter that matters most to you, and why' },
         { label: 'Your question or insight for the group', prompt: 'What would you bring to the meeting?' },
       ],

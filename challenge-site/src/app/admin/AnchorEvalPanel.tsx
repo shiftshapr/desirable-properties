@@ -37,7 +37,7 @@ export default function AnchorEvalPanel() {
       const body = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(body.error || `Error ${res.status}`);
       const results = (body.results || []) as Array<{ verdict: string | null; error: string | null }>;
-      const flagged = results.filter((r) => r.verdict === 'better_elsewhere').length;
+      const flagged = results.filter((r) => r.verdict === 'better_elsewhere' || r.verdict === 'covered').length;
       const failed = results.filter((r) => r.error).length;
       setLog((l) => [...l, `${dp.dpId || dp.name}: evaluated ${results.length}, flagged ${flagged}, failed ${failed}, already done ${body.skipped}`]);
     } catch (err) {

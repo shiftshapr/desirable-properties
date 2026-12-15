@@ -266,3 +266,21 @@ test('follow sweep: only changed statuses; the email carries the unsubscribe lin
   assert.ok(mail.html.includes('/api/broadcast/unsubscribe?token=t0k'));
   assert.ok(mail.text.includes('/api/broadcast/unsubscribe?token=t0k'));
 });
+
+test('glossary term adds point at "## Glossary" and are never "needs re-anchoring", even before the chapter has one', () => {
+  const add = pad({ patch_mode: 'glossary_term', original_text: '## Glossary', proposed_text: '**Zone**: A space with its own trust rules.' });
+  assert.equal(add.anchorGone, false);
+  assert.equal(add.kindLabel, 'Glossary term');
+  assert.equal(add.changes[0].mode, 'glossary_add');
+  assert.equal(add.changes[0].proposed, '**Zone**: A space with its own trust rules.');
+  assert.match(padChatContext(add, 'Zone', null), /Added to the chapter glossary/);
+  // Gov Hub's own flag still wins.
+  assert.equal(pad({ patch_mode: 'glossary_term', original_text: '## Glossary', applicability: 'needs-review' }).anchorGone, true);
+  // An edit to an existing term still needs its passage in the chapter.
+  const edit = pad({ patch_mode: 'glossary_term', original_text: '**Gone**: Not in this chapter.', proposed_text: '**Gone**: New.' });
+  assert.equal(edit.anchorGone, true);
+  assert.equal(edit.changes[0].mode, 'replace');
+});
+
+// Editorial pass notes run with the pad tests (kept in their own file).
+import './pad-editorial.test.mjs';

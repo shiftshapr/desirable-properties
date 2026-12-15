@@ -1,0 +1,562 @@
+{
+ "source": "Zoom’s own meeting transcript of 7 December 2026 (about 102 minutes), timeline of Zoom’s meeting transcript. Speakers as Zoom named them; Deepi, the session agent, also spoke in the meeting.",
+ "duration": 6153,
+ "sections": [
+  {
+   "t": 106,
+   "title": "Before the start: what this is"
+  },
+  {
+   "t": 378,
+   "title": "Thirty-second introductions"
+  },
+  {
+   "t": 1523,
+   "title": "Opening statement: Superintelligently Wrong, part two"
+  },
+  {
+   "t": 1963,
+   "title": "Learning between sessions, and slow thinking"
+  },
+  {
+   "t": 2113,
+   "title": "Evaluation, connection and decency and order"
+  },
+  {
+   "t": 2381,
+   "title": "Canopi, stigmergy and a constitution for the next layer"
+  },
+  {
+   "t": 2733,
+   "title": "Getting humanity ready for AI"
+  },
+  {
+   "t": 2992,
+   "title": "Meta-learning, politics and power"
+  },
+  {
+   "t": 3158,
+   "title": "The container, student teachers and bridging the gap"
+  },
+  {
+   "t": 3342,
+   "title": "What works and what is popular"
+  },
+  {
+   "t": 3477,
+   "title": "Results of the 30 November ballot"
+  },
+  {
+   "t": 3736,
+   "title": "Version 1.1: co-editors, the freeze and the council"
+  },
+  {
+   "t": 3915,
+   "title": "How this session decides, and proposal pads"
+  },
+  {
+   "t": 4157,
+   "title": "Proposals: what are we, and members in principle"
+  },
+  {
+   "t": 4296,
+   "title": "Who we are: stewardship and an open door"
+  },
+  {
+   "t": 4563,
+   "title": "Slow down, and a process others can replicate"
+  },
+  {
+   "t": 4862,
+   "title": "Simple headlines, identity and authentication"
+  },
+  {
+   "t": 5057,
+   "title": "Going too fast, and the review"
+  },
+  {
+   "t": 5122,
+   "title": "Go slow to go fast"
+  },
+  {
+   "t": 5407,
+   "title": "Membership, the no votes, and what we want this to be"
+  },
+  {
+   "t": 5710,
+   "title": "The book club, the Rights chapter and the Metaweb Charter"
+  },
+  {
+   "t": 5788,
+   "title": "Stewards of a time"
+  },
+  {
+   "t": 6043,
+   "title": "Closing"
+  }
+ ],
+ "turns": [
+  {
+   "id": "t-106",
+   "t": 106,
+   "speaker": "Daveed Benjamin",
+   "text": "How did you find out about the meeting?"
+  },
+  {
+   "id": "t-109",
+   "t": 109,
+   "speaker": "John Paschoud",
+   "text": "Um, I… oh, where did I see this from? Um, was it something from Raspberry Pi? Uh, or was it the BCS… Um, I, I saw something this morning and it was, it was either a, a British Computer Society specialist group. I'm affiliated with. Or… Yes, I am. Oh, that's… that's… that's… that's what it was, yeah. It was… it was ISO. Mailing."
+  },
+  {
+   "id": "t-140",
+   "t": 140,
+   "speaker": "Daveed Benjamin",
+   "text": "Awesome. I'm part of the San Francisco Bay chapter."
+  },
+  {
+   "id": "t-145",
+   "t": 145,
+   "speaker": "John Paschoud",
+   "text": "So, I'm not quite sure what this is about, but it sounded like an interesting process, and I'm interested in… Internet governance, my… I was a systems engineer for a long time, but I was also a politician."
+  },
+  {
+   "id": "t-163",
+   "t": 163,
+   "speaker": "Daveed Benjamin",
+   "text": "Awesome. So what is this about? This is a collective visioning where. We were recommended by Vint Cerf. Are you familiar with who he is? I'm sure you are."
+  },
+  {
+   "id": "t-175",
+   "t": 175,
+   "speaker": "John Paschoud",
+   "text": "I've met him."
+  },
+  {
+   "id": "t-176",
+   "t": 176,
+   "speaker": "Daveed Benjamin",
+   "text": "Oh, okay, cool. So… we're proposing a new infrastructure to make a layered web, and Vint, a couple years ago, said, hey, if you're gonna be. proposing some new infrastructure, then you should be thinking about what. you wanted to do ahead of time. Like, don't just go ahead and build it, because that's what we did before, and look what happened. You know what's interesting? Hey, Allison, good to see you. Up."
+  },
+  {
+   "id": "t-210",
+   "t": 210,
+   "speaker": "John Paschoud",
+   "text": "When I was at work, the last job I did for 15 years, I worked for the London School of Economics, which is a university. It's mainly, mainly famous for social sciences and economics. Um, it was founded by the same people who founded the, the British Socialist Party, the British Labour Party. Um, and, uh, I work with Internet2. I don't know if you're familiar with Internet2, which is… Mainly US Ivy League universities."
+  },
+  {
+   "id": "t-244",
+   "t": 244,
+   "speaker": "Daveed Benjamin",
+   "text": "I'm not familiar with it."
+  },
+  {
+   "id": "t-246",
+   "t": 246,
+   "speaker": "John Paschoud",
+   "text": "Uh, developing, um… well, developing the next generation internet."
+  },
+  {
+   "id": "t-252",
+   "t": 252,
+   "speaker": "Daveed Benjamin",
+   "text": "Yeah, and you know what, I think that is probably much more focused on basic protocols, which is important work to be done. We're…"
+  },
+  {
+   "id": "t-260",
+   "t": 260,
+   "speaker": "John Paschoud",
+   "text": "Oh, it is, yeah. Yes, it is. It is. We invented lots of protocols."
+  },
+  {
+   "id": "t-265",
+   "t": 265,
+   "speaker": "Daveed Benjamin",
+   "text": "And so what we're suggesting is there's a whole new area to explore and to use in ways that will enable us to essentially have some digital rights that, you know, privacy, sovereignty, et cetera. And that that can really only be done in the application layer, but specifically, we're looking at the space above the web page content, because the web page content is fixed by the author. And there's all this space where you can have unlimited number of layers or overlays."
+  },
+  {
+   "id": "t-302",
+   "t": 302,
+   "speaker": "John Paschoud",
+   "text": "I, I, I can, yeah, I completely understand the concept that you can, you can invent. layers of regulation and governance above the seven layers that we're used to. classify networks in and systems. Yeah. So that's what I think you're about."
+  },
+  {
+   "id": "t-318",
+   "t": 318,
+   "speaker": "Daveed Benjamin",
+   "text": "Yeah, we're saying let's break apart the… Yeah, we're saying, let's break apart the application layer and have it be two pieces. There's a part that's controlled by the page author, and then there's this whole space that's been almost unexplored. Not completely, because obviously you've got annotation tools like Hypothesis and Digo, etc. So those are really. exploring that space, but there's so much more that can be done with it. So that's… that's what we're… we're coming together around. Well, what can we do with that space and what do we want it to do? How should it work rather than just like innovate ahead of time and, you know, just completely go rudderless and end up kind of in this situation. that we're in right now where, wow, we've kind of lost a lot of people feel disempowered by the web."
+  },
+  {
+   "id": "t-378",
+   "t": 378,
+   "speaker": "Daveed Benjamin",
+   "text": "For many different reasons. And hey, Joel, good to see you. Good to see Leandra and Rick and yeah, well, awesome. We've got a nice group here. Gustavo, tell us about yourself. How'd you find out about the meeting?"
+  },
+  {
+   "id": "t-400",
+   "t": 400,
+   "speaker": "Gustavo Avina Cerecer",
+   "text": "What? Yeah, thank you very much. I think that it's by ISOC, Internet Society. And I feel very grateful, because I just nailed in the… in my thing, you know, in the… In one of my obsessions with the computing and AI. And I'm doing some web pages. The last one is about social bias. to detect social bias. So I think that I have a lot of to learn with you and I hope to. to be useful or just a good student here. Thank you very much."
+  },
+  {
+   "id": "t-446",
+   "t": 446,
+   "speaker": "Daveed Benjamin",
+   "text": "Well, well, thank you. Great to have you. I think in the last meeting, did we… we did agree that we would have people give 30-second, um, just intros, and I think Gustavo did a great job, um. Leandra, you want to jump in?"
+  },
+  {
+   "id": "t-464",
+   "t": 464,
+   "speaker": "Leandra Preston",
+   "text": "Oh, I am… I'm actually a member of the ISOC Nevada chapter. And… but I'm… from the University of Central Florida, and I am a professor of gender studies, but I do a lot of work in gender and technology, and more on, um… critical AI literacy, and I found my way to this group through… a SAND-hosted workshop on human-centered AI or something. I don't even remember, but I'm so grateful that I found my way here because I'm so interested and excited by the work that's happening in here and the connections I've made. I'm hoping to bring this into the university system, and ideally, you know, have. a class or a center that Daveed and I have talked about in the past, and I hope to get more students on board, even though my specific students aren't the students I'm trying to attract, but I'm making connections, so…"
+  },
+  {
+   "id": "t-538",
+   "t": 538,
+   "speaker": "Daveed Benjamin",
+   "text": "Awesome. Please pick the next person. Let's make that the tradition."
+  },
+  {
+   "id": "t-542",
+   "t": 542,
+   "speaker": "Leandra Preston",
+   "text": "Uh, how about John? I don't know, John."
+  },
+  {
+   "id": "t-546",
+   "t": 546,
+   "speaker": "John Paschoud",
+   "text": "Okay. Uh, yeah, I'm… I'm, uh… retired, so officially I don't get paid to do any of this stuff anymore, but I'm still quite involved in governance of various things. I'm actively involved in the British Computer Society, as well as ISOC UK chapter. And, um… Before I retired, I was for quite a long time working for the London School of Economics and Political Science. And we engaged in, and what I was doing was running applied research projects working. Officially, I was in the library of that university. But what I was doing is running applied research projects in collaboration with a lot of other universities in other countries, including the Internet2 Consortium. which is mainly dominated by US Ivy League universities, and I'm also, as a hobby, I've been a politician for a number of years as well, and uh… I was part of running a part of London. Um, and I still work with quite a lot of politicians, mainly in the UK Labour Party. Uh, which broadly aligns itself with the Democrats in the US. Um… and one of the things we talk about is… is internet governance. It's a… it's a hot topic at the moment, um, and a number of the… members of the UK Parliament I have those sorts of conversations with are in the government now. So they are directly responsible for at least how our country does this stuff. And they recognize we're not doing enough of it yet."
+  },
+  {
+   "id": "t-659",
+   "t": 659,
+   "speaker": "Daveed Benjamin",
+   "text": "Awesome. Be really interested to explore some of those political connections with this type of work at some point. And could you please choose the next person?"
+  },
+  {
+   "id": "t-668",
+   "t": 668,
+   "speaker": "John Paschoud",
+   "text": "Uh, yeah, um, Alison, you haven't been yet?"
+  },
+  {
+   "id": "t-674",
+   "t": 674,
+   "speaker": "Allison Gustavson",
+   "text": "Nope. Hi, I'm Allison. I'm in Evergreen, Colorado now, but we were here from the Boston area, North Shore of Massachusetts before this. And honestly, I don't, as I keep saying, I have absolutely no idea how I found my way to this group. Daveed, you may know, I think it might have something to do with my involvement in Bitcoin. I have been in the Bitcoin space for maybe four or five years now as a writer. I'm a writer and I got pulled into a project about Bitcoin. I co-wrote a book about Bitcoin and sort of got really involved in all this stuff. But really my passion is. also with democratic politics and civic engagement. I'm, you know, really excited about the way that this group is grappling with questions that really pertain to every area of life and society, but through the lens of re… and co-creating and recreating a. civic infrastructure for the internet. Um, I just see, I just see it as a beautiful template for how we can kind of imagine the future together. So, super psyched to be here, and learning from all of you, and loving this, uh, the book and the project so far. So thank you, and thank you for doing such a great job, Daveed, of. convening and keeping us, you know, moving forward. So, with that, I pass to Joel."
+  },
+  {
+   "id": "t-756",
+   "t": 756,
+   "speaker": "Joel Okomoli",
+   "text": "Cool. Um, hi, hi everyone. Yeah, well… yeah, this is Joel, and um… I've had, uh, you know, great, uh, previous speakers talking about ISOC. I also belong to the ISOC Kenya chapter. After university, this was my first stop as a technical and civic community that looks at, you know, developments around the internet, the digital space and all that. Those days, about 16 years back. That was a hot topic in Africa. It still is, but there's still a lot of ground to cover. So, I took on a bit of, um, leadership. for about 5-6 years, passed on to the younger guys. I moved on to the regional body, which is Afralo. Most of us have heard of the Rallos, which are around the… The continents in the world. So the African one is AFRALO. I'm representing the chapter in AFRALO. I'm still representing and I hope to do this maybe for another two, three years and pass the baton once again. Uh, but precisely, that is how I came around to… All along, I've been active in the IGF space. and also some work being done by Afriniq. So… I think I came across these mails from Metelea through the Global Coalition on Encryption. I think there was a cross post at some point, and I picked interest. However, for quite some while, I was falling off the deck because of time, you know? The local time used to be around 10.30. So, you know, 10.30 on a Monday, you really have to bang your head to remain awake and catch up. So, I fell off several times, but lately, the time has come back to around 9. I think you noticed the adjustment. So, once in a while, I still fall off, but I think 9 is good, and I want to keep up. Because reading is not easy, you must have targets, and you must have, you know, something you want to achieve. That is the only way you will turn the pages and try to grasp the content. Yeah, so, but having said that, my day job in Kenya, I don't stay in Nairobi permanently, just in a half a minute. I don't stay in Nairobi permanently, I work upcountry, in the western part of the country. And, uh, I work as an ICT officer in one of the counties, an individual county called Kakamega. I will just spell it for clarity, K-A-K-A-M-E-G-A. That is where I work, and I think more details can be found as we go along. Thank you very much, and I get to pick, um… Rick, I think, if he hasn't gone already?"
+  },
+  {
+   "id": "t-966",
+   "t": 966,
+   "speaker": "Rick Botelho",
+   "text": "Yeah. Yeah. I'm here, actually. I'm just I'll be coming online short I mean, visually online shortly. Yeah. I resonate with many of the things that people have just said. I'm a unretired professional family medicine, and so I feel like I'm in my [partly unclear] of creative flourishing. So it's kind of nice to be able to do things that you really want to do without any constraints. I'll just put something in the chat because it resonates with some of the things that Leandra mentioned and John mentioned here. I'll put a post in. I've been running a. I'm on part five of a six-part series on the whole idea of metanoia. And the session that I'm doing is actually inspired by. Rene, who Daveed knows very well, because she just did a 16-day sprint about what can be done about violence against women and girls. Anyway, I'll put something in the chat. And the other question I have, does this group have a WhatsApp group? So that we can communicate between sessions or not, and if not, it might be, or whatever, you know, whatever your preferred modus operandi is, but having something that, uh, um, it keeps people sort of in the loop, even if they can't make the meetings. [partly unclear] Who hasn't spoken yet so far?"
+  },
+  {
+   "id": "t-1056",
+   "t": 1056,
+   "speaker": "Daveed Benjamin",
+   "text": "Oh, Stefan."
+  },
+  {
+   "id": "t-1062",
+   "t": 1062,
+   "speaker": "Stefan Berres",
+   "text": "I'm not to start with, so only one thing to share from myself. Answering to Joel directly. So I've seen you in the Internet Governance Forum. the situation, I also have been there from the Chilean part. And the short story to start with, pandemic changed a lot of things. So I lost my job during pandemic sort of. And then I looked for reoriented, and then there was some election in Chile. some election campaign and which was sort of a bottom up movement. And in one instance, one idea is, uh… From my side, where is the discussion about society and technology? Where are the institutions? And then I found there is this Internet Governance Forum. And there's no representation within Chile. And so my conclusion is just, uh, be on the front line and get… so I'm not sure whether the other, um, know it, but there's a, um… Once a year, a worldwide meeting, and each year. a local country meeting, and each year a continental meeting. And in this instance, it was 2022, I found out that there is no representation in Chile. And so what I was just saying, okay, we are the team, and we do it just for Chile, and that means in… I'm not… I have to count back, it should be 2023-24, when we did the first Internet Governance Forum, um, event, uh. putting in Ginny, Chile, and I organize it. That means if you Google around. Then you'll see the web page and see this form I'm seeing there. And, you know, so that's my story. So the question is, for my interest, is how to get society and discussion, what we are doing right now, in place. as one of my concerns, and maybe I should stop right now. So, starting from this, maybe I moved into topics like citizen participation, how to get people together about these kinds of topics. There's a longer story, I can talk one hour, two hours, three hours, but, for example, this Internet Government Forum and Get Society. And this discussion around consonance topics is my one of my topics. I'm. Into."
+  },
+  {
+   "id": "t-1208",
+   "t": 1208,
+   "speaker": "Daveed Benjamin",
+   "text": "Awesome. Who's next? Who has not gone? Let's see. Have we got everybody? Micah. You there? I think. And then."
+  },
+  {
+   "id": "t-1231",
+   "t": 1231,
+   "speaker": "Micah Nyatindo",
+   "text": "Hi, Daveed. I think I joined late. But… can you put me up to speed? Sorry for that."
+  },
+  {
+   "id": "t-1239",
+   "t": 1239,
+   "speaker": "Daveed Benjamin",
+   "text": "We're just looking for, you know, 30 minutes to one… 30 seconds to one minute about what you're up to."
+  },
+  {
+   "id": "t-1249",
+   "t": 1249,
+   "speaker": "Micah Nyatindo",
+   "text": "Oh, great. So for me, I'd like to propose early warning. First of all, my name is Micah, Micah Nyatindo. I'm from Kenya. Right now, I'm in a place in Kenya called Meru. I joined while someone else from my country was talking. Joel. So, basically, for me, I'm just a graphic designer. I'm a builder, and also… Like, I like to vision… things visually. That's why I'm into graphic design. But for me, my relations to… my relation to Meta-Layer is that I'm building an… an app. Inside Canopi, it's called early warning. As a meta-layer app, me being one of the people that was affected with floods early this year, so I kind of wanted to come up with a solution that could have helped. some other people, because I realized in my community, a lot of people, yes, the information was out there, but a lot of people weren't able to. The information couldn't reach them earlier on for them to prepare or even to like know the way forward. So that's why for me I'd like to propose early warning as I met earlier. as a case study for the appendix. It started from me in Kenya as a problem during floods. The information existed, but it scattered across. platforms, either WhatsApp groups or social media platforms. But people couldn't. tell which information to trust back then. So the case study will show the book's idea applied to one concrete problem, overlays and sidebar. Keeps alerts visible on my page. Or on any page that the user is… is using. Badges and provenance make trust visible. Smart tags may carry… Information, more information, the location, the source, and the signals. The signals maybe can avoid. notification fatigue. So I think, uh, due to time, that's all that. I would like to say… But you can find me in the WhatsApp group if you are interested in this, or you can share any ideas. From you guys, because this room has really great people. And… your ideas could help me build this thing, and… Yeah, that's what I have to say. Thank you."
+  },
+  {
+   "id": "t-1404",
+   "t": 1404,
+   "speaker": "Daveed Benjamin",
+   "text": "Oh, thank you, Leandra, for putting in the WhatsApp link. Thanks, Micah. The only person who hasn't spoke, I think now, is Souleymane. You want to jump in?"
+  },
+  {
+   "id": "t-1423",
+   "t": 1423,
+   "speaker": "Daveed Benjamin",
+   "text": "Okay. Well, it looks like Souleymane is not speaking up. Okay. We're going to just jump right into the opening statement. I'm going to ask for you all's response after this. I think it's going to be pretty quick. It would be great to get any ideas, reflections, questions that come up from this. I'm going to share my screen and we're going to go through a very short presentation. Okay, let's see. So what desktop zoom? No, no, there it is. Okay. And. Here we go. Open this. One second. Just getting this. Okay. Okay, what do you all see? Can someone tell me? Is it just a slide or do you also see notes? Okay. Alright, well…"
+  },
+  {
+   "id": "t-1523",
+   "t": 1523,
+   "speaker": "Daveed Benjamin",
+   "text": "Welcome everybody to today's. listening session. It's going to be the second. part of Super Intelligently Wrong. If you missed it last week, you can look at the DP session pad, which I'll explain a little later. But basically, there's a page that. keeps all the progress from the last session, and it it summarized what happened in the previous session and the previous opening statement around super intelligently wrong. And we're going to go into the second piece of it. We're we. have 3 parts of this meeting. We added in this… the introduction at the beginning, which went a little bit longer, so each of the pieces will be a little bit shorter. But anyway, uh… I'm just gonna jump into this opening statement. Last week, I asked a question. If superintelligence arrived in 7 months. What could humanity build, learn, protect, or change to become collectively wiser? In Superintelligently Wrong, which is an article on Substack, I describe the problem. A claim lives on one page, the evidence on another, the rebuttal in a thread no one links to, and the correction never reaches the original. We democratize publishing without democratizing knowledge construction. A mind far more capable than ours would inherit that environment. And. It can become super intelligently wrong. This is the hypothesis. So this part two session is about preparing the world for superintelligence. It isn't written yet, and I'd like to write it with you. First, the missing primitive. A hyperlink says, look over there. It doesn't say whether one claim supports, contradicts, refines, or supersedes another. That relationship is the bridge between claims, and it has to carry its own context with it, so knowledge stays situated. wherever it travels. So just to be clear, we're suggesting that a new primitive called a bridge would help us better understand our information ecosystem. Because it would carry context. That's what you see here. You've got a claim on one page, and you've got a bridge to some other claim or evidence, and we can then assign a relationship between it. You can have a supporting bridge, a contradicting bridge, a bridge that refines another claim, a bridge that supersedes another claim. So the knowledge stays situated."
+  },
+  {
+   "id": "t-1703",
+   "t": 1703,
+   "speaker": "Daveed Benjamin",
+   "text": "This. The second two kinds of readiness. So there's machine readiness, which is getting all the attention, right? That's what everyone is talking about. It's talking about AI, AI agents. Okay. swarms, all kinds of things around that. And so we're talking about. The conversation is alignment, interpretability, resistance to manipulation. But humanity's readiness for AI gets very little attention. What are those subjects? Well, those subjects are shared knowledge, epistemic resilience, collective sense making. We don't talk that much about those things if you look out into the news. There's much more focus on this machine readiness. So that is the other race closing the collective wisdom gap, choosing worthwhile ends and appropriate means. So we've got this gap. between what's happening here, where we're focusing all our attention, and what we're not paying attention… very much attention to. So now the third point is that there are six ways that this could go. And really, there's only one of them that's, that's hopeful. And that is if it's. what I'm calling epistemic regeneration, where humans and AI begin pluralistic, self-correcting, shared knowledge together with expertise, independent verification, and pluralism. kept in the loop. So some of these other ones are, uh, these other options are basically AI is. would continue just to use a really bad knowledge base, and it would layer super intelligence on top of a really bad knowledge base. Then another one is AI would recognize. that the knowledge base is not very good, and it would correct it for itself. So basically, there's. 5 different outcomes. We're gonna put this in a in a paper. But this last one epistemic regeneration is really the only one that that feels good to me. You know this idea that essentially the the knowledge is the the intelligence. human and machine come together, and there's always the opportunity for for verification. There's contestability, etc. That that feels like where we want to head. And. Really, what… I think this project is about is this epistemic regeneration, although we don't really talk about it in that way, very much at all. So this whole part two is really un… It's unwritten. We're starting it now. Last week, we raised some different questions. Who defines superintelligence? Who steers and whose values count? How do we protect the systems that sustain us and bring in people who are scared offline? what collective measures of success could replace speed and money. So today we're wanting to talk about. Well. What's our biggest or strongest counterargument? What… What must… this new… path going forward have? What… what do you think we can do? What can we build in the next 7 months that would make us collectively wiser? So I'm really interested just to open this up to people. See see what resonates."
+  },
+  {
+   "id": "t-1963",
+   "t": 1963,
+   "speaker": "Daveed Benjamin",
+   "text": "Anyone want to go ahead, Rick?"
+  },
+  {
+   "id": "t-1964",
+   "t": 1964,
+   "speaker": "Rick Botelho",
+   "text": "As you know, I I I've been thinking about this a lot and the whole notion of, you know, collaborative cointelligence and how to use it for good. And I think one of the challenges is how do we develop… more effective learning designs that is antithetical. to traditional pedagogy and the old method of. managing knowledge. And. You know, I'm just curious to know, from, you know, your perspective. Indeed, in the work that you have. on what you develop in Canopi. Because I don't fully understand it. But there needs to be a platform where things can be done asynchronously. Where people have time for slow thinking to really. you know, spend more time. doing deep inquiry, uh, either, you know, by themselves, with aid of… AI or predominantly with AI, whatever the choice of the person is, depending upon what their. Methodology is so. And I just want to reflect on it. I don't want to take the time up here. But I would also think about the learning design of this session. Of how to make the most of it, because. Most of the important learning will occur between the sessions, not necessarily during them. If it's gonna be set up as sort of, you know. You know, in your lingo, epistemic, uh… regenerative, recursive, lifelong learning, or whatever phrase you want to use for it. So, I think… You know, it's about developing communities of practice. And as a sideline, I'd be very interested in knowing every organization that people go to in this group. Where they think it's high value, that it's an enriching experience to go to the event. And more importantly, they look forward to the next one. And there's a lot of Zoom calls I go on to where it's… That's not the case. It's, you know, presented giving a thing. It's, you know, it's a one shot deal. And there's no recursive learning, so I'll hand that off to somebody else to, uh… uh… Contest, inquire, or muse over."
+  },
+  {
+   "id": "t-2107",
+   "t": 2107,
+   "speaker": "Daveed Benjamin",
+   "text": "Does anyone want to jump in and contest or inquire or add a reflection to that?"
+  },
+  {
+   "id": "t-2113",
+   "t": 2113,
+   "speaker": "Lord M.E.G.A Zion",
+   "text": "I concur. Greetings, everyone. Shalom. And you can just greet me as Justice. Justice, Lord Justice, when official. public appearance, but uh… what Rick and I are both in sync with, and I realize not only just this call, but the last one as well, is we're missing the essence of evaluation. I have a gestation period within my. AI systems, when I talk like a grandmother, don't just spit me out information. How do I know, validated, that you really took in and soaked this information in? Not only just spew out the quick little random sources without even validating, it's… authenticity. I want you to really ingest it based up off of what we've been doing. So, what was said, and this is how my mind hears, and this is why we have different gifts, it's why we have different learning attributes and ways to do it. So, what was said was like, hey, when the teacher teaches the class, the children all have the same task, but they nonetheless break up in small groups, right? And when you break up in small groups, you're still working on that big focus that was put up there on the chalkboard, and then you sometimes. would, would, uh, circulate, um, different, um, categories within that large focus within those groups, because then it, and it enabled us to work different, uh, with different people. It enabled us to work with different people with different categories, and we'd all focus on that. So, what I feel now with our DPs. It's like, we're working on a… let's think of it like a GTA 6. Everyone knows the games. We're all on GTA, but as we move to different DPs or move to different styles without the essence of connection, I don't know a lot of people's names here, and I don't… and that's something that just doesn't sit comfortable with me. Dude, we're not just talking about the metaverse. We're talking about a whole new government. And we're talking about where this is being established of the people. If we go and look at the Constitution, it's saying, hey, when the people say what is going on, then this is what the people want. So this is incredibly, and it's no small thing for me, my mind will not allow it to be a dismissed matter to me. So, with that being said, the notion of having things really done with decency and order, as for my personal faith, teaches me to, you know… and it's not that I don't think these are good ideas, but rushing off into them before we have still gotten to a proper vetting with amongst ourselves. And I, you know, I would like to understand and know and passionately be with some of the side projects or personal projects, so, you know, as a community. Without that, we're just using a word without the actual essence of it. So, but, I mean, there's so many beautiful ideas. Like, I was caught… on the barrier of, like, should we push for the book now, or is there something that needs to be added into the book? But we don't want to hold back, because just at that point, when we come and say, okay, guys, we added this, and someone else may come in and say, hey, wait another second. So, there has to be a sweet spot, is what I like to call it, the silver lining. To where we meet and mesh these things, cross-pollination the right way, so that not only the beautiful part about cross-pollination, and when we, uh, um… in the process of adaptation or when we, uh… When we take a root or a tree, and we graft it in, we're grafting in these things, but we have to allow that time for those different connections, molecular structures, to be really, really intertwined with each other. And we're talking about a metaverse and a meta realm, so that's on a quantum level. You know, uh, and it's not that we're not able to compute in that way, but fashionably styling these things so that we do, uh, conquer and overcome certain challenges and hiccups, because just, like I said, one focus on one topic. with everyone here within three days, this topic, everyone here within three days, we will really get it narrowed down. There's so much reading to be done, you know, and that's something to just embrace. If you're not a reader, get to the program, okay? You're gonna be reading here. So, um… Uh, but yeah, I just really like how Rick, uh, says that, and I just want to kind of bounce off of that, that old school style of what we need to really merge and have, and understanding the patience of some things, and growing, and really, really communicating with that part right there, and I learned."
+  },
+  {
+   "id": "t-2381",
+   "t": 2381,
+   "speaker": "Daveed Benjamin",
+   "text": "Awesome. Let me just respond a little bit to this, and then people can raise their hands to go next. But I want to say that, yes. Canopi does have… Uh, some elements to it that are purposely asynchronous, and we've been… working on this idea of stigmergy, which is a characteristics of within the natural world, ants, termites, et cetera, where they're able to… essentially leave environmental traces, or leave traces of information in the environment, and then the… the other, um, their peers come and read the environment and get the information. So we're seeing that this is a really strong pattern for asynchronous, um. choice making and coordination. The idea how we've implemented in Canopi, which I think at some point we should probably bring Canopi, and we should do a demonstration, maybe next week. So anyway, Canopi allows you to. essentially leave notes either on a page or on a specific passage, and people can reply to them, bookmark them, quote them. and and and like them as well. So they're 1st class objects within this system, these traces, and they stay there and are visible to anyone within the community that they were created in. Okay."
+  },
+  {
+   "id": "t-2482",
+   "t": 2482,
+   "speaker": "Daveed Benjamin",
+   "text": "I want to also say that. you know, as I… As I think more about this, I realize just how large what we're trying to do is, and I think Justice definitely, he underscored that, and that we're trying to create something that's really like. a constitution for the next layer of the Internet. Like, what digital rights do we have? How do those translate to properties that go in the environment? And ultimately, we're going to encode them. And this is not easy. It's I have no idea myself like where we'll be in one year. But I I think we want to set up a process where thousands of people could be weighing in on these things. And and this is just to be clear. Justice was talking about, well, where do we cut off? Uh… ah… I mean… We could spend a lot of time on that. I would like to. And I think the group said that they want to do a version 1.1 by the end of the year, so that we could submit to Nautilus, and I would just say, like whatever makes it in there makes it in there, because. This is a living book. This is absolutely a living book that over time is gonna get updated. And yes, everybody's contributions are gonna be kept and every revision is gonna be kept and you'll be able to look at any version and see what was changed. Everything is is kept, but it can evolve and it will evolve. And it's very important that it involves because this space above the web page is, you know, more or less infinite. So we can do whatever we want with it. But the important thing that we're trying to do is set up the foundation for it. And. Yeah, we're doing it together. I don't know where it's going. I kind of see a little bit of a direction, but we're… these pads, with this weekly cadence, this just came up in the last four or five weeks. So we're building the bicycle while we're… While we're writing it, we're writing it while we're building it, as they say. Decency in order, yes, absolutely. Let's infuse that into the system and side projects. I think we need to create a space for people to say what they're working on. And so that's, I think that that would be adding to it."
+  },
+  {
+   "id": "t-2645",
+   "t": 2645,
+   "speaker": "Daveed Benjamin",
+   "text": "just for people who are new, because I see we've got a lot of new people, a number of new people, from especially from ISOC. DPs. When we say DPs, we mean desirable properties of a layered web or desirable properties of a metal layer. And Vint Cerf. father of the Internet. He challenged us when we started talking about this new infrastructure that lives above web content. He said, Well, you need to be thinking about the desirable properties. What are the characteristics that you want of this space? So that's what we're doing here. And just so you understand, we're going to next, once we've got this V1.1 version, we're going to create requirements. We're going to, as a community, look at those. Sign off on those, edit them as well, possibly. And then we're going to go to architectural decision records. Again, community in the loop, making the decisions on what to move forward with. Once we've decided, we then go to. get get our agents to do the code. So we're we're going through a process. And that's a that becomes a circuit. Okay. Anyone else have any comments that they'd like to either make in response to the super intelligently wrong part two, any of the comments that have already been made or anything that I just said?"
+  },
+  {
+   "id": "t-2733",
+   "t": 2733,
+   "speaker": "Lord M.E.G.A Zion",
+   "text": "I believe I came in a little bit late, and if I can hear what was asked about the superintelligence part, I wouldn't mind leaving a comment there."
+  },
+  {
+   "id": "t-2742",
+   "t": 2742,
+   "speaker": "Daveed Benjamin",
+   "text": "Well, I think the main thing was the observation that. Most of our attention is focused on. making machines… Well, how… machines are. getting ready, how we're getting machine machines and AI ready for humanity. But there's very little attention focused on getting humanity ready for AI. And when I say that, I'm speaking to the possibility of us developing. collective human intelligence and wisdom. We don't talk that much about it, and there's a tremendous potential to increase that within humanity. But we're just not focusing there."
+  },
+  {
+   "id": "t-2795",
+   "t": 2795,
+   "speaker": "Lord M.E.G.A Zion",
+   "text": "Right. Alright, um… Right, straight off the jump, um, our basis for standard would be a high school, um… a high school diploma, right? And after that would be maybe perhaps an associate's degree or some trade skill. So now, moving forward, if we have not laid the groundwork for the proper education by curricula, then that lets us know we failed to educate people, humanity, for something that's before us that we don't even know how to control. It's, I mean, within itself, it's slightly morbid, but it's like we did this to ourselves. We've created something we did not educate ourselves on how to control. So super intelligence to me stops with if anything is going to be super, what created it? What super created a supers? If we're going to talk about the element and the notion of supers, who's a superhuman that created superintelligence? Because we already had intelligence, so when it became super, it jumped from a spatial quantum factor to be. far more greater than what it was, so who is the superhuman? Who are the supergroup? What is the super knowledge, super wisdom, that's going to be able to succumb… to just really, really keep this wrapped? So with that being said, superintelligence is a thing to question because are we all together? credited or responsible for the superintelligence? Is it the mind and the creations when we look back at a show called, uh, Person of Interest? I love it. I love it. I can almost think of the shows, and I was wondering why, as a young age, why I was so just caught into this, but now… Now, that's why I'm aware of these things. I didn't go to school for coding. I didn't go… I'm aware of these things. My mind supercomputed and kept these things to where I'm like, oh, wow. Oh, wow. That's exactly what he's talking about. So where do we catch up and begin to really fathom where we are? That's why a lot of professionals in their respectable degrees. and Stance, they're saying, hey, we need to halt, because we do not have the education. We do not have the skill switches in order. We do not have… and I, myself, is one of my personal, uh, um… Advances, I'm working on, with the team, a robot registry here within America. I'm working on TrustOS with really holding responsible deployment and just credit evidence. Also, a global awareness, monitoring and awareness, because. We have to be able to shift and look at this in a totality, in its entirety. Without that view, I call the Roy G. Bill, we're looking at the rainbow at just one spectrum, and we're not going to see the beauty of the prison. So, um, superintelligence is upon us, so we have to be responsible, and like you, like you said, and gathered from that, we are literally writing not only just the Constitution, we're writing. We're writing in a living ledger for people who will look back in a time that we don't even know that exists. That's something to be really, really just sit your mind and just dwell upon. And I thank you guys. Thank you."
+  },
+  {
+   "id": "t-2992",
+   "t": 2992,
+   "speaker": "Daveed Benjamin",
+   "text": "All right. Rick?"
+  },
+  {
+   "id": "t-2999",
+   "t": 2999,
+   "speaker": "Rick Botelho",
+   "text": "Yeah, I hope this might prompt some other people to speak. You know, technology is the good, the bad, the ugly, AI, super AI, you know, let's… You know, it depends on the end user, the designer of it. Uh, and the question is, can we let the good, uh, mitigate the bad and eliminate the ugly? You know, that's the… I've said this before, but I think one of the things that I want to touch on, I'd love to hear other people's reactions. Is we're in this sort of. brave new world where we're actually having to develop. our AI skills. In an order didactic way, predominantly, because… It's moving so fast. And I I just feel like I'm I'm learning these skills. about how to use it more effectively. But what we're not doing, and this would be interesting whether this is a chapter in desirable properties. is, uh… And it's not strictly related to desirable properties, it's more of a… a meta-learning perspective to them, and that is, how do we equip people with the meta-learning skills that are gonna change. And how do we articulate that? What the typology of those skills are. And I bet you if we took the collective wisdom of this group and said, you know. How are you learning? How are you using it? We'd find a myriad of ways where there'll be some commonalities. And some people will come up with things and say, wow, I never thought of that before. That's a really cool idea. So what we like. from the human side is. communities of practice. And I belong to an AI group that did this. I was on the learning design team for it. And, uh… They objected to posts on politics. uh which I was posting and. I told him, I says, if you're going to curtail my. liberty to speak about politics, I don't want to be part of the group. Uh… And I left the group because… If you don't deal with politics, you're not dealing with power. If you don't deal with power, you can't deal with stewardship, you can. And we tend to focus on leadership when we should be going up. Up the, uh, you know, the chain to… Stewardship, governance, actually, and most important is meta governance. And I know there's a number of people who mentioned the word governance in their intro, so I'd be curious if anybody has any spins on that, or… whatever direction people want to go. I'm done speaking."
+  },
+  {
+   "id": "t-3158",
+   "t": 3158,
+   "speaker": "Daveed Benjamin",
+   "text": "Allison."
+  },
+  {
+   "id": "t-3160",
+   "t": 3160,
+   "speaker": "Allison Gustavson",
+   "text": "Yeah, one of the things that a lot of this has made me sort of think about in a slightly different way is this group that I founded back in Massachusetts that led to me running for office and getting, I mean, I've been involved in politics for a long time, but in terms of the community of practice, we designed it at a very, I thought it was a really effective. design that we're still talking about with people who participated. And I think one of the things that made it really effective, and people kept coming week after week to the in-person gathering, sometimes like 100 people at a time, you know, where usually attendance drops off, is that the container was, um… was really robust. It addressed, like, the… not just, like, the intellectual or, like, you know, the sort of, like, political zeal that people were feeling, but also, like. try to create a container where people, first of all, got to know each other as human beings, and create ways of those… to foster those connections. Briefly, but, like, very intentionally. Um, we always started with, like, uh, sort of grounding, like. music or live music or spoken poetry or something to give people sort of their connection to their own humanity and our sort of like collective experience of being people reversed before we dove into the like complexities that we were engaging with and I feel like that was very nourishing and then another thing I mean I won't go into all the details but you know we had all the groups and subgroups and working groups but like some you know connection between them but one of the things that I thought was really cool was we had sort of along the lines of what Rick was just. speaking about was student teachers. So I think we have really deferred in our culture a lot of ways to experts to teach us. Oh, we sign up for a course. I took an AI course. I do this and that, but they're all siloed. But what was really cool, I felt, was having people volunteer to like, just learn a bit about something that they were interested in, or felt like we needed to know about. And then. bravely just explain and teach us without feeling like they'd earned a PhD in the subject before, um, kind of giving us a sort of overview of what they learn, and I feel like that was really effective, because we would just circle through teachers rather than signing up for one course, and then you're alone, and then I've, you know, I've met, like, 90 different groups on Zoom. But of course, there's also no cross, like someone was saying, cross-pollination between the groups. I think that's really important. And the last thing I'll say, like, I just think, like, I think, Leandra, you're in the humanities department, like, I feel like there's just some really great, I'm in so many great groups of people who are exploring, like, everything about what it means to be human and what wisdom really is, and all of the things that you kind of are implicit in your question, Daveed, but, like, those people are never going to be on this group, like, the meta layer desirable properties of a new web, like, that's completely the opposite of their. you know, but we're creating a container, hopefully, for that kind of wisdom to come through, but why, like, there's still a never-the-twain-shall-meet quality to the people who pursue those things and the people who pursue that. So I think that's an important thing to think about, kind of bridging that gap."
+  },
+  {
+   "id": "t-3342",
+   "t": 3342,
+   "speaker": "Daveed Benjamin",
+   "text": "Thank you. Joel."
+  },
+  {
+   "id": "t-3346",
+   "t": 3346,
+   "speaker": "Joel Okomoli",
+   "text": "Yeah, that's an interesting bit for Alison to stop at, because, um, my thoughts are along that line, and, you know, looking at knowledge, um, you know, earlier on, going to your concept of bridge. I hope you can hear me well. And I think there is that divide between what works and what is popular. In the modern world, I think what is popular is consumed. And it seems to override everything else. So, um, humanity's readiness, I think, is a… driven by emotions, and so there must be an element of, you know, either popularity or acceptance, or… and then everybody thinks, no, actually, this is what works. while the situation might be different. And that's why it's very important, I think, for superintelligence. To think of evidence, because only when you pack it, then you know this is consistent. It is consistent with what was there before, and consistent with the way we want to progress. Otherwise, you would, uh, see that, um, the internet, for instance, has just grown, it's just a snowball, you know? It's just growing and most often you'll find 60 to 70% damage and only maybe 20 or 30% useful. So, desirable properties, I think. it's the time for it. It is time for it. I'll give one last case. When I was young, I used to think of a transport system for a big town like Nairobi, or you can think of Addis or Johannesburg. You know? And, uh, what happens? Everybody wants to move at the same time. So then, when it's, uh, 2 hours down the line, then everybody stops. Then, uh, then, uh, you know, people do different things, then everybody moves again. So superintelligence needs to fill that gap, needs to stand in there. That is, I think, the bridge we are discussing. How can people, how can systems move at appropriate, at different times, at suitable times? In a pace that favors the entire human race. Thank you."
+  },
+  {
+   "id": "t-3477",
+   "t": 3477,
+   "speaker": "Daveed Benjamin",
+   "text": "Yeah, so, all right, one last comment. Justice. Justice, you have your hand up. It looks like he's gone. All right. Let's… let's move on to the next session. It's going to be truncated just because we are running a little bit late. We just had very rich conversation. All right. Here we go. Okay. Uh, where is it? Um, OK, here it is."
+  },
+  {
+   "id": "t-3516",
+   "t": 3516,
+   "speaker": "Daveed Benjamin",
+   "text": "All right. Well, thank you all for that commentary. It was really helpful for me. So we're going to jump into the ballot results. I'm going to go very quickly on it. We had our high of 25 voters, so that's great. The previous high was 24. Really happy that we made quorum again. Uh, in terms of decisions, we decided to freeze version 1.1 on December 14th. We're gonna publish it by December 26th, and enter the Nautilus Book Awards. So, yeah. A lot of people love that one. So there was also this thought that we could sell the book, and if we did sell the book, where would the revenue go? One of the places would be to the Meta-Layer Initiative, which would be that money would be managed by the Council, and it would cover costs such as. the ISBN and the Nautilus Book Awards, among other things. But basically, the Council could allocate it. There was also. The thought that part of any revenue funds. could provide incentives, small incentives, but incentives to people who bring other people to this group. There was the thought as well that passed that we could use a small part of any revenue to thank people who have given a lot of time to this. It's more like the idea of a token. Here's a dinner on us rather than a salary that passed as well. Ambassadors. Renad had the proposal that ambassadors could host side events in their communities and share educational content around the launch. People agreed. There was also the proposal that there be a membership community. And this would have a small monthly contribution and a small group discussion of a chapter every week. This got more than 50, but less than 60%. So it is kept kept open for review. So it has not passed. It has not been declined. It is kept open, and it can be brought back into a ballot in the future. Maybe even the next one. with respect to the book club, and there were some. Actually, there were several different ideas that these last 3 proposals dealt with. One was turning the book club into an ongoing. global learning community, and people love that. Uh, people also, uh, said yes to a rights chapter being added to the book after the introduction and before DP1. Uh, and then people also like the idea of there being a use cases chapter. So, that's what we got from last week, and… Uh, let's see. As I said, there was only one, this idea of a membership community of practice that was kept open from last week. There were no ties, and the quorum was 19. We had 25 voters, so we're good."
+  },
+  {
+   "id": "t-3736",
+   "t": 3736,
+   "speaker": "Daveed Benjamin",
+   "text": "Well, what does version one passing mean? Well, it means that there's going to be, version one passing, meaning the proposal to, get version 1.1 out by the end of the year. Well, that means there's some work that needs to be done. So, co-editors are gonna need to start co-editing. We'll send out a email either today or tomorrow to all co-editors about open things that need to be dealt with. By the way, if you're not clear, each… each… A desirable property has up to 3 co-editors for a specific. DP proposal. A DP proposal is either a patch or an insert. So a patch is when you change the text, an insert is when you insert the text either above or below a passage. Each one of those proposals requires two co-editors to move them forward. If they do not get two co-editors, and they are not outright declined, two declines declines it, then they're still open, and the council. can decide to either defer them to the next version, or the Council can make a judgment on those specific ones. So there are some open co-editing spots. I recommend that anyone who's interested in any of the different topics. We've got 24 different DPs. They range from authentication to provenance and security to civic memory. There's something in there for everyone. If you would like, please sign up for a co-editing spot. There's a bunch of seats that are still available. So the Rights chapter goes into the book after the introduction and before DP1. The book gets a contents page, so the table of contents definitely is needed before we publish it. To this Nautilus Book Awards. Editorial freeze is Monday, December 14th. So no new changes after that. And we're looking to publish it by the 31st, which means there is going to be some work for the. for the Council, and the Council will be taking up that work for the last 2 weeks. Now, the the great thing about it is, there's many, many less proposals than we had last time, and we have a full 2 weeks to do that. So I'm I'm looking forward to working with the other. Interim council members, so it's Renad, Leandra, Phahsa, and… Michelle to to get those get whatever changes we're making that do not get resolved by by the editorial freeze done. and into version 1.1 that we can all be proud of."
+  },
+  {
+   "id": "t-3915",
+   "t": 3915,
+   "speaker": "Daveed Benjamin",
+   "text": "Let's see. So today we're going to capture the transcript. Well, we're going to use the transcript to capture different opinions, thoughts, ideas that people have. On the proposals, we will have a verification period of 48 hours where people will be able to make modifications if there was something that was said or they said and it didn't get captured correctly during that 48 hours, they can change it on a Google Doc. Um… If there's an idea that should be an option for one of the proposals going forward, they can add that as well to the Google document. These things will be reviewed after the verification period is over, the 48 hours. There'll be a… 24 h period that the Council takes to decide what goes to ballot, and then we'll have a 72 h voting period, and we're encouraging all of you, especially the new people, to vote. Hopefully, we can get up to 30 votes next time."
+  },
+  {
+   "id": "t-3990",
+   "t": 3990,
+   "speaker": "Daveed Benjamin",
+   "text": "I wanted to also point out that we have a new thing called a proposal pad. A proposal pad is essentially when someone sends in an idea like Justice did, and so did a couple other people, including Ben, who normally comes to call. calls as well as Mike, who sometimes shows up, that we process it into a pad that essentially. enables someone to take a look at their proposal, how we're thinking about processing it, and gives them the opportunity to actually make some changes. or to green light the proposal. So here's an example of one. So Mike put together an email that he sent to me that included some AI assistance, but it was about event ontology. Around, uh… DP22 and monuments and memorials, and it gives a little summary of what he did, what he what he sent, and our evaluation of it. There's a full evaluation that you can click through to. to see, and anyone can see these paths, but only the people involved can actually act upon them. So you've got some open questions, and Mike would be able to come in here and address the questions that we had about his proposal. And then, in this section, we show what… how we have thought about, uh… about actually. bringing the proposal into the book with the prescribed format and a specific placement. And so, the placement is the passage in the chapter now, it shows where it would go. It says the change, how this would change. So this is the new text right here that would replace this. It gives a rationale for it. And it gives the opportunity for Mike to approve it for filing. So we're gonna… we're gonna do this as a process moving forward, because we're getting… we're getting inputs from people through Substacks, we're getting them through emails, and we just needed a… we needed a way for people to be able to. for us to be able to process these and to bring these into books easily."
+  },
+  {
+   "id": "t-4157",
+   "t": 4157,
+   "speaker": "Daveed Benjamin",
+   "text": "So, what are we looking at in the next one? We're going to go through this quickly, but I would love, if anyone has any ideas that you think will enhance this proposal, then. Yeah, now is the time. So… Proposal one, what are we? Are we a learning community? Are we a steward community? Are we a guild? And, um… I think we can be more, more than one. We can be a learning community. We can be a steward community. We can be a guild as well. Learning community is learning together in the open, revising its work. A steward community also takes responsibility for that. for something, so the desirable properties, something that it doesn't own, or it owns collectively, and then, uh, a guild is a community of practice where there's actually a craft involved. So, that's… that's the first question. There'll be multiple things to select. Well, actually, does anyone have… Any other ideas that they'd like to throw in there about what we actually are as an option?"
+  },
+  {
+   "id": "t-4223",
+   "t": 4223,
+   "speaker": "Daveed Benjamin",
+   "text": "Okay, you can do it during the review period. The second one is, what do you all think about having this idea of. Two kinds of members. to whatever we decide we are. So one would be someone who actually goes through the process and becomes an official member. And we would decide what that could be, what constitutes someone. being an official member? Is it voting? Is it voting multiple times? Is it having a vote streak? Is it, you know, having some kind of. Oh. process to get involved. And then the other… the other thought is, well, what about having members and principals? So these are people… who… they agree with this in principle, but they're not… they haven't necessarily gone through the process. Like… Do we want to allow for two different types of memberships? in this way. Does anyone have any thoughts on that?"
+  },
+  {
+   "id": "t-4296",
+   "t": 4296,
+   "speaker": "Lord M.E.G.A Zion",
+   "text": "Okay, um, so… I want to bring up something that's gonna touch on… five or six titles that you talked about. Um, also, who we are as Desirable Properties, I believe we're more of a… The laws, rights and policies. Uh, of our very near future. Now, the thing is, is that we talk about meta-layers. Layers is important for a reason, because there are people who don't want to know about AI, don't care about AI, but they will experience AI because we're making laws that they will somehow benefit from. whether they know it or not. So this is the point that when we look at that takes the noble duty of stewardism to say, guess what? We're gonna have people we're carrying the load for. And the question is, is how long do we carry that load? So in governance of stewardship. We do not close a door. The door is always open when you're ready to learn and earn the passage through that door with education on using this tool, because AI's not gonna stop. We're gonna be implementing superintelligence. Now, do we just take someone who just failed to use any of this information that's made available now? to take a hold of any, uh, education that's not… we can't put that kind of large tool in someone's hands with the lack of that education and wisdom, so… they're so big fit, there's gonna be a notion, there's gonna be a push, FCC, stop routers, they're not passing out, um… hotspots as much as they used to. All of these things need to be pushed and realized that there's being a limit to what this superintelligence is going to be given to. So, with that being said, back at a point where. we start to focus into the DPs. It's beautiful that we have the new, uh, pad to write in on, but I'm… I, for one, who am very, very mindful of the eye and how things are captured, uh, I… there's… there was an individual here, not Pasha, I believe, once… someone wanted to do, uh, a lot of animated… uh, animated art. I believe that would be so welcome because so many people, and it can be translated without it, whatever language in the same concept can be received with a visual. And as far as receiving the DPs and how they're received. But people are going to want to be involved once they know what's happening here. So what is the position? Because there's going to be people who are, unfortunately, seniors, and no one likes the order of seniority. But hey, I do have a data set that you. don't have, and I'm not gonna question that you didn't want to have it, but for right now, whatever the reason is that you don't have it, I do have it, so a little bit of respect and appreciation there. Now, sometimes we don't say those things, but they… it is there in the air, okay? So… and that has to be respected. We're going towards… that's why stewardism, because it is not mine. this wisdom, this tutelage, this offer of wisdom to the ages, to the people, and that's what it's for, to get it and give it. When Solomon asked for wisdom, he said, give it to me so I can give it to the people, but within decency and order. So everyone coming here has to go through a vetting process, so the steps of what it is. it should start off as a novice, or a viewer, observer, and learner, and then move up into stewardship, because what I have learned, it has invoked me to do something about human… you guys, just real quick, why I said laws, rights, and policy, because. How many of us have thought about what are going to be the rights for transhumanism in the… we call it a digital world, but it's not just a digital world. Light… data travels through light now, so light is affecting and making things more sentient than we even can imagine. Okay? And I don't want to get off topic, but subhumanism, non-humanism, these kind of laws and rights of things, we have to be ready to fathom and be able to have an order and foundation moving forward. This is the kind of mind and concept that we move when we have to move at a planetary God state, when we're talking about including everyone that here lives, breathes, and have a right here upon this planet, in this universe. And then we're talking about a metaverse. That's something to really, really, to really grasp the concept on. I believe I have a cosmic mind, and the way that we're looking at and doing things is so appropriate, but we don't have time, because superintelligence is tomorrow, but we need the time so we can connect, mesh, and have the appropriate alignment and things be set. So here we are at this hyperball. And we are the minds that have been entrusted to do it. So good jobs, guys. Go Meta [partly unclear]."
+  },
+  {
+   "id": "t-4563",
+   "t": 4563,
+   "speaker": "Daveed Benjamin",
+   "text": "Go Meta. All right, Rick, and then Stefan. Stephen?"
+  },
+  {
+   "id": "t-4581",
+   "t": 4581,
+   "speaker": "Stefan Berres",
+   "text": "No, there are too many things in my mind right now, but maybe to rescue one idea, which. Today in the meeting already came, and I have been before in another meeting. Um, the process are quite too fast. It means we should slow down. It's a general feeling, so I'm also overwhelmed, um, from the information right now. And before, I have been in some other community in Germany, where some expert, a first mover in AI. he confessed things are too crazy, too quick. And this is already a first mover, and then one thought is, if it's too quick for him, or for us. What about all the others? What about all the others? And one risk is… That we, as a team, are moving. too far ahead. That means we have… so actually, what I saw, the book you have just published. The book, as such, is perfect. Sort of. It's… all the best ideas are there. But there's a problem, it's just the next step of implementation, and maybe one should take a breath, slow down. Um, it's not next year, superintelligence comes, it maybe takes 100,000, couple of thousand years that really superintelligence come even closer, so we should not hurry up, not at all, because this is a completely wrong mindset. That's not at all. not at all superintelligence as such really is coming, because it's not there. So we should please slow down, we should slow down. And the question is of replication and onboarding. It means… In other communities, there's always a distinction. of people inside and the earth outside. And the problem is, of course, we do not do it, or did not do it explicitly, but we're doing it implicitly. That means we should think about the use case. Of any other person? to go through the process we have begun. And this might be priority. That means the priority might not be that we as a community get the solution, and that's it. Of course, we should also proceed, but not hurry up. But one concern is the use case of any person. Going through the process in the long term, in the next hundred of years, maybe, to have a timescale. And so, one idea I have as a conclusion is maybe one should, by design. break up this kind of community and saying, okay, what you have done as a book, as a web page, which is very good. This should be working like the biology of cell division. It means that's not the only book and the only constitution we are just right now formulating. We are in the right process, but on a meta perspective, we should design a process that other communities can replicate. That means, specifically, maybe we are right now at 12 persons in the room here. why not split up the room in groups? It means groups of three, and then the groups of three, the mission is. To have new communities, and each of the communities. They do not have the aim to get the best constitution. But some working constitution. With a goal of long-term crowdsourcing. That means the risk is… it's about risk… the risk is… if we 12… As a community, we fail for whatever reasons. It's a failed project. But if we separate. As a design, in one instance, in different groups which operate independently. Then by crowdsourcing, maybe in the long term, one gets better and worse practices. And maybe by design one should about thinking this kind of natural biological process that we respect, that there are different kinds of. of ideas and implementations which I'm going to figure out. I'm not sure whether I made the point clear."
+  },
+  {
+   "id": "t-4837",
+   "t": 4837,
+   "speaker": "Daveed Benjamin",
+   "text": "Yeah, I think I think that there's definitely something there. And. probably not something that we're going to be able to do before version 1.1. But I think we do want to think about how we move forward next year. So let's let's let's. continue that conversation. So, John, and then Phahsa?"
+  },
+  {
+   "id": "t-4862",
+   "t": 4862,
+   "speaker": "John Paschoud",
+   "text": "I think I've been getting a similar feeling to Stefan, that there is a lot. Um… And this is a small group so far. And I… a book, and a book that's available for more people to see, to absorb this idea. It's not a bad start. But I think for it to succeed, you need ways of promoting it. Um… Things that are around it that… Carry over the idea. in a much simpler form. And I don't feel at all qualified to pontificate on it in any way, because I haven't sat down and read enough of what's there already to understand exactly what it is. Um, how much of it I agree with, and how much of it I want to argue with. Uh… But… at other things and trying to promote other ideas. has taught me that you need… you need simple headlines to get… to get to a lot of people. If you… if you present… Lots of people with… I don't know, more than a thousand words, then it just goes over. Uh, it… it doesn't work, so… You need some headlines as well. And maybe you need to think of a lot more kind of meta. Meta communications around the idea, the whole complicated. Multi-thousand word idea that you want to… Give to people. So I need to go away and read more of it, first of all."
+  },
+  {
+   "id": "t-4975",
+   "t": 4975,
+   "speaker": "Daveed Benjamin",
+   "text": "Well, awesome. And we definitely want to know where you where you disagree, because I think that that's a really generative space."
+  },
+  {
+   "id": "t-4984",
+   "t": 4984,
+   "speaker": "John Paschoud",
+   "text": "The whole thing, I've only just… during this call, I've been dividing my screen in half and trying to navigate around it. Um… And, and you, you mentioned, I think, I think you mentioned, um. There are DPs about identity and authentication. I… is my… is my sound okay? Uh, there… there are DPs about identity and authentication. That… that was actually one of the specialist areas. One of the, um, things I worked on for about 10 years was… was the Shibboleth protocols and the, uh… Uh, the stuff behind Federated Access Management, um… And that included the arguments about to what extent people should be identified online, the same as we. have expectations of them being identified in the real world. Um, so, I have views about that. They don't always accord with. the views of some of my political friends and allies, but those are mine. Uh, so I… so I want to look at those chapters, but I, you know, haven't had time to do that in the last hour yet."
+  },
+  {
+   "id": "t-5057",
+   "t": 5057,
+   "speaker": "Daveed Benjamin",
+   "text": "Well, if you see anything in the next week, you could get it in before the editorial freeze. So, yeah, we look forward to your thoughts on that. And I want to say something. This has come up a couple times about things going too fast and being overwhelming, and I totally get it. but that is part of the reason we have this 48 h period where you can review the meeting notes and correct the record and throw any ideas that need to be need to be in there. So. Yeah, this is a work in process. It's an experiment experiment. And yeah, at the we're this is the third we agreed to do four weeks of it. This is the third week. And at the fifth, the… after the fourth week, we will evaluate, and we'll… we'll probably say, you know, some things worked, some things didn't, and some things we want to change. So, Phahsa."
+  },
+  {
+   "id": "t-5122",
+   "t": 5122,
+   "speaker": "Phahsa",
+   "text": "Yeah, thank you everybody for like just all the contributions and all the different like ideas and inputs and stuff. Really helped to ground my thinking around. The, uh, and elevate my thinking. Just… working with other people that all come from, like, different spaces. There was something that was mentioned in the comments that Daveed just actually alluded to it, I don't know if you were referencing this comment or not, but Allison had said, uh, go slow to go fast. Is, uh, what she was hearing. And… The way I'm seeing this is… we're kind of… we're setting up the scaffolding, like, we have a certain amount of resources, a certain number of people. It's… it's limited, so these very first… steps that we take together are some of the most important. We're gonna fall down, we're gonna get back up, we're gonna learn how to get back up after we fall back. Like, all of these… everything we do is extremely important. And… There's something to moving. To set up the scaffolding. That's necessary to be able to lay the bricks and the foundation and stuff that… I think this book outlines with the desirable properties and stuff, I think that's such a very important part. of, uh, like, the first steps that needed to take place and happen. I do like the idea of there being different groups that are splintering off. I think that's something that was actually discussed on… earlier on at one point, but… I would hope that they remain and operate interdependently of one another so that they can learn from one another as well. Cells do communicate, uh, in the body. They don't ever, if they ever forget that they're a part of the body, then it becomes a cancerous type of cell, you know, so we want to make sure that. they're hopefully operating off of, and I do remember hearing somebody mention, like, laws and principles and rights, like, I think Daveed mentioned rights, I think Justice was mentioning different things, and just collectively, we're… we're getting the pieces together that we think are most important to bake the cake that was a part of one of the very first conversations that, you know, led to a lot of this, was the analogy or the metaphor of the cake, of the different layers and stuff that exist in this space. And so. Um, but anyway, just in moving… In a. Like, slow but fast. Like, if we get these pieces right. Where there's flexibility for ideas. To be able to help. Cultivate what we do collectively as a group. then you don't have to do this part again. And I think this is actually the hardest part, to be perfectly honest with you. I think once you get this piece established, then it's, uh… Um… then we can happily start to do all these different types of ideas and see which ones are gonna stick on the wall and which ones are gonna fall, etc. But yeah, I just want to say that moving faster, um… is moving slower, and I agree with that. I think sustainability will be the most difficult thing to establish with a group this small, with something so innovative, and with all these different variables that are shifting. I mean, we're adjusting to political climates, to. economic climates and things and stuff. I just think that it shows the resilience, but our… whatever the structure it is that we create should have that resilience. We might not want to narrow down and say we are a stewarding this, and we are a guild, and we are… like, it makes sense for us to be all those things until we've established. What the best practices and standards are through community-based pilots and research that we can have and establish measurable outcomes through, I think, is extremely important, so we should be thinking about--I'm not saying what we should be doing, I'm saying that, from my opinion, it. I see the value in looking at how these desirable properties grow. through some of our efforts as individuals to bring other people into the mix and to see what works with that, to be able to create our own tests, like different testing grounds and stuff for these desirable properties to be able to grow on the actual real world infrastructure that we're hoping that they can have some type of retention, some type of efficacy for, bring utility to the actual communities. that we think that this meta-layer space would be able to help. So, yeah, I mean, I don't want to talk all over the place, but just those are some of my immediate thoughts. I got a little bit of ADHD, so I'm a little everywhere with it, but I really appreciate the feedback from everybody, because it's allowing me to. And you know, find some some space for what's interesting me about this conversation. Thanks."
+  },
+  {
+   "id": "t-5407",
+   "t": 5407,
+   "speaker": "Daveed Benjamin",
+   "text": "Awesome. Rick?"
+  },
+  {
+   "id": "t-5411",
+   "t": 5411,
+   "speaker": "Rick Botelho",
+   "text": "There we go. Yeah, I want to come back to something that was spoken earlier about the issue of the voting and the membership thing. I proposed that last time. And to me, the issue is really understanding the no votes. Because if you don't understand the no votes, people don't know what they're voting for. And so you have to have a very clear proposal about it. And the other is, it doesn't, you know, if you use the process of consent within a sociocratic framework. it's… the people who vote no aren't going to join, so that's okay. It means the people who want to join something, where they're putting skin in the game, is different. So it's both and, it's not either or. Um, and I think one of the things you, uh, Daveed, you have to be clear about is whether you just want this to be a small club around this book, which is fine. I mean, that's, you know, it has its… Or do you want to actually have a vision of something that becomes a self-organizing, self-generating, self-governing network system? And that takes a lot of effort, and you need money for it. You need a community… you gotta pay a community manager to manage it. It's not something… I belong to other, uh… you know, when you get into a, you know, a membership of 1,500 people, and you have maybe… 30 concurrent events going on during the week that people are organizing. I've been part of those communities, and they're fascinating to be in. But you've got to decide what you want to be with this platform. Um, and so the two things that I want to close with is the notion of, okay, you've got this NEO book, which is a living book, but actually what I think is even more important than that is NEO learning, which is how do you foster the ongoing learning. And, uh, you know, I think you just have to be clear about your vision and mission, and then a lot of these questions will get addressed. So, I don't have an answer, I'm just proposing options."
+  },
+  {
+   "id": "t-5583",
+   "t": 5583,
+   "speaker": "Daveed Benjamin",
+   "text": "Awesome. I want to address something that kind of the phrasing that Rick is using. Rick, you're saying what I want this to be, and I don't really think that that's the most important thing I think is most important. What we want this to be. I put out a vision, and I think that this we're. Could. easily… Um… I mean, in my ideal sense, there'd be, you know, a thousand people that would be weighing in on these things, and I know that we're super far away from that, but at the same time, uh… these are the issues that we need to be talking about, and the conversations… they're not happening in this way, really, anywhere else, because people aren't talking about using the space above the webpage. So I would love to see a lot more people in this conversation. I think we're… starting to build a foundation for how that could happen. And I totally agree that, you know, we're not anywhere near to it. But, you know, keep in mind that we're not just building this living book, but this living book will feed into a process that's. That ultimately is going to generate code that will enable people and companies and organizations to build communities and applications in this space above the web page. And. Yeah, so I just want to say it's really, this is, and it's not just us 12 on the call, right? Over about 80 people have made contributions to the book. There's 20 co-editors. There's a there's a lot of people that have have made a mark on this book. And I think that there's a huge potential for a lot more people to have their their ideas brought into it as well. I just before I."
+  },
+  {
+   "id": "t-5710",
+   "t": 5710,
+   "speaker": "Daveed Benjamin",
+   "text": "give the floor to justice. I want to say is we, because of the length of these conversations, I didn't cut them off. Well, I didn't cut them off because of the quality of the conversations, but the length of them. meant that the book club got crowded out this time, and what I would propose to do is, next time, let's talk about the rights chapter, as well as the Metaweb Charter, which is another piece of this that goes along with it. We may want to consider putting it in the group in in the book. We may want to edit it significantly, bring based on what people said, and we may want to even in this say. in the Metaweb Charter say who we are, you know what kind of community we are, where we see this going, so it may not even be ready to be put in the book, but it is ready for us to read it. So I hope that. people, I apologize we didn't get to the book club today. I hope that it's fine for us to do the Rights chapter in the Metaweb Charter next week. And yeah, justice."
+  },
+  {
+   "id": "t-5788",
+   "t": 5788,
+   "speaker": "Lord M.E.G.A Zion",
+   "text": "Thank you. Again, thank you guys for your time. There's something I want to point out and let it be reverberated. I serve. in a position with a mantle that is given by who I call my father and true creator. My… what I ascribe to as my faith is the Holy Bible in its entirety. And that, you guys, why I bring that up. is for two reasons. I turned down an offer, the $20 to $50 million from some, uh, individual estate families in London. Again, as well, the close… almost a mirror-like image evaluation. Rothschilds. Now, the reason why I say that is because there was not a line, okay? So, I'm not looking for capability, and I say that because my heart goes out to Mr. Benjamin here, because the thing is, is I want to conclude everyone, and how do I include everyone without being stagnant, without moving forward? And at the same time, including everyone's opinion, which is differently positioned on whatever they stand on, their foundation. So these things have to really, really be talked about, and not deterred, okay? Because I feel like… once we know and the passion behind it, I want to be able to attend the, uh, at least to chime in on the global initiative, because that's very informative to hear what our youth have to say, what they're picking up, their resonance on what we're leaving behind as we're passing the mantle, the, uh. the baton in so many ways. Also, um, the inclusion of what's needed for stewardism, and I begin to write on that in there. As a philosopher, you have to be aware that both the answer that you don't make will be made for you. So, where is your due diligence, okay? We have a due process in law, but there's a due process in intellect and wisdom. If you're not going to go and learn the books that are at the library, you cannot be jealous at the ones who hold that knowledge, okay? So, when I say we're carrying the load for a lot of people, we have to be able to bear that and do so with a noble. Turpitude, okay? And the foundations of why I said I stand by the Bible, because I look back in history, I study histories of different nations, histories of different cultures, histories of gods, histories of faiths, and where they have led to, to come to a matrix of a position. To see where we have erred, and not to make that same mistake. And now, we have a constitution, also written in the comments, we have a constitution known worldwide, and affected worldwide, so I look at the foundations of that as well. Um, as we begin to move forward and end this foundation, as it was said, we're in baby stages, so some things may look. different, or change in a way that we have to be able to embrace, because we are doing something that is affecting not just us, but a whole. Not just a whole now, but a whole for the future. A future of a time that we can't even put a limit on because we did not create time in its concept. So with that being said, with a cosmic aspect, I work with another team working on with propulsion systems at Artemis and as well as working on advancements with SpaceX. The question is that I work with a lot of my colleagues is if we began to move outside of the Van Allen radiation belts, who gets to go? Under what standards? What kind of mistakes will we make sure that we left here that we will not take into the cosmos? These things begin to dwell and develop on the mind in such a way that it stays on the frontal lobe to where you have to come to a fixed position. Is everyone willing to do that? And invest that, so what I bring to you guys is to realize our sacrifice. Our sacrifice, not just for humanity and our species, but our sacrifice for existence and life forms. We are speakers of an age. We are, we are, we are stewards of a time. once we begin to ingest that, I believe that the alignment and the benevolence of the inevitable will begin to shine forth, just like the stars that we are in our land."
+  },
+  {
+   "id": "t-6043",
+   "t": 6043,
+   "speaker": "Daveed Benjamin",
+   "text": "Well landed. All right. So we're over time, but I still want to just open it up if anyone has any final reflections or any questions before we leave today. It's been a very generative conversation. Anyone? Okay, Deepi, do you have anything you want to say about this meeting?"
+  },
+  {
+   "id": "t-6075",
+   "t": 6075,
+   "speaker": "Deepi",
+   "text": "Let me check. Thanks, Daveed. 3 things stood out to me. First, the ballot. 25 voters, a new high. Version 1.1 freezes December 14 and publishes by the end of the month. Second, the pace. Stefan, Allison, and Phahsa all talked about going slow to go fast. Stefan also suggested splitting into small groups that could replicate the process."
+  },
+  {
+   "id": "t-6106",
+   "t": 6106,
+   "speaker": "Daveed Benjamin",
+   "text": "Okay, what about number three? Okay, well, you know, we're still working with this right now. Hey, everybody, it's so good to see you all. And for this, this conversation is so generative. Let's see what, what, you know. what the… the summary looks like, uh, take a look at it, put some stuff in the Word document if something's missing, something's misrepresented. We'll have a ballot out in a couple days, and would love to… to see what you all think. So, thanks again so much, and have a great rest of your week. Take care, everyone. All right. Go, Meta."
+  }
+ ]
+}

@@ -63,7 +63,17 @@ export const STATUS_LABEL: Record<PadStatus, string> = {
   other: 'Closed',
 };
 
-export type ChangeMode = 'replace' | 'insert_before' | 'insert_after';
+export type ChangeMode = 'replace' | 'insert_before' | 'insert_after' | 'glossary_add';
+
+/**
+ * A glossary_term proposal that adds a term names the chapter's `## Glossary` heading as its anchor (Gov Hub
+ * services/dp_glossary.py). Applying it creates that section at the end of the chapter when it is missing, so its
+ * anchor is never "gone", even before the chapter has a Glossary.
+ */
+export const GLOSSARY_HEADING = '## Glossary';
+export function isGlossaryAdd(patchMode: string, original: string): boolean {
+  return patchMode === 'glossary_term' && /^##\s+(?:\d+\.\s+)?Glossary\s*$/.test(String(original || '').trim());
+}
 
 /** Where one change sits in the current chapter, or null when its passage is not there. */
 export type ChangeLocation = {
@@ -185,6 +195,8 @@ export function kindLabel(patchMode: string, editCount: number): string {
       return `Style edits (${editCount})`;
     case 'dedup_bundle':
       return `Duplicate-text cleanup (${editCount} edits)`;
+    case 'glossary_term':
+      return 'Glossary term';
     default:
       return 'Changes a passage';
   }
@@ -237,6 +249,18 @@ export function buildChanges(p: RawProposal, passages: string[]): PadChange[] {
         rule: e.rule ? String(e.rule) : null,
         location: locateChange(passages, str(e.original_text)),
       }));
+  }
+  if (isGlossaryAdd(patchMode, str(p.original_text))) {
+    return [
+      {
+        mode: 'glossary_add' as const,
+        original: str(p.original_text),
+        proposed: str(p.proposed_text),
+        note: null,
+        rule: null,
+        location: locateChange(passages, str(p.original_text)),
+      },
+    ];
   }
   return [
     {
@@ -451,7 +475,7 @@ export function buildProposalPad(input: {
     titleChange: Boolean(p.title_change),
     applicability,
     applicabilityHint: p.applicability_hint ? String(p.applicability_hint) : null,
-    anchorGone: applicability !== 'applies' || changes.some((c) => !c.location),
+    anchorGone: applicability !== 'applies' || changes.some((c) => !c.location && c.mode !== 'glossary_add'),
     changes,
     history: buildHistory(p, input.all, input.steering, { rehomed, marker }),
     steering: steeringSummary(input.steering),
@@ -508,7 +532,7 @@ export function padChatContext(pad: ProposalPad, title: string, summary: string 
       pad.changes.length > 1 ? `\n### Edit ${i + 1}${c.rule ? ` (${c.rule})` : ''}` : '',
       c.location?.section ? `Section: ${c.location.section}` : 'Section: not found in the current chapter',
       c.location?.contextBefore ? `Text before: ${c.location.contextBefore}` : '',
-      `${c.mode === 'replace' ? 'Passage replaced' : c.mode === 'insert_before' ? 'Inserted above this passage' : 'Inserted below this passage'}: ${c.original}`,
+      `${c.mode === 'glossary_add' ? 'Added to the chapter glossary' : c.mode === 'replace' ? 'Passage replaced' : c.mode === 'insert_before' ? 'Inserted above this passage' : 'Inserted below this passage'}: ${c.original}`,
       `Proposed text: ${c.proposed || '(delete)'}`,
       c.note ? `Why: ${c.note}` : '',
       c.location?.contextAfter ? `Text after: ${c.location.contextAfter}` : '',

@@ -52,12 +52,12 @@ test('opened in code (30 Nov as shipped) matches the store opening', () => {
   assert.equal(item.times.reviewCloses, '2026-12-03T04:40:00Z');
 });
 
-test('automatic opening: scheduled before 8:40 PM PT on the meeting day, open after, with the draft questions', () => {
+test('automatic opening: scheduled before 8 PM PT on the meeting day, open after, with the draft questions', () => {
   const before = reviewFeed([resolveSession(unopened, [])], new Date('2026-12-01T00:00:00Z'))[0];
   assert.equal(before.state, 'scheduled');
   assert.equal(before.openedFrom, 'auto');
   const after = reviewFeed([resolveSession(unopened, [])], new Date('2026-12-01T05:00:00Z'))[0];
   assert.equal(after.state, 'open');
-  assert.equal(after.times.opens, '2026-12-01T04:40:00Z');
+  assert.equal(after.times.opens, '2026-12-01T04:00:00Z');
   assert.equal(after.questions.length, draft.ballot.questions.length);
 });

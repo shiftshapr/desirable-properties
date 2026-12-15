@@ -1,0 +1,4 @@
+{"ok":true,"ballot":{"status":"published"},"results":{"slug":"listening-2026-12-07","voters":20,"quorum":{"required":19,"votingBody":76,"met":true},"questions":[
+{"key":"q1","n":1,"question":"Fixture yes/no","kind":"yes_no","ballots":20,"abstain":2,"options":[{"key":"yes","label":"Yes","votes":14},{"key":"no","label":"No","votes":4}],"outcome":{"result":"passed","yes":14,"no":4}},
+{"key":"q2","n":2,"question":"Fixture approval","kind":"approval","ballots":20,"abstain":1,"options":[],"outcome":{"result":"approval","answered":19,"options":[{"key":"a","label":"Option A","votes":12,"result":"passed"},{"key":"b","label":"Option B","votes":5,"result":"not_passed"}]}},
+{"key":"q3","n":3,"question":"Fixture none","kind":"yes_no","ballots":0,"abstain":0,"options":[],"outcome":{"result":"no_votes"}}]}}

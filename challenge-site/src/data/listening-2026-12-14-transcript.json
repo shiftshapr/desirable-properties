@@ -1,0 +1,418 @@
+{
+ "source": "Zoom’s own meeting transcript of 14 December 2026 (about 93 minutes), timeline of Zoom’s meeting transcript. Speakers as Zoom named them, except one participant who joined under a place name (Renad Baomar, from the host calling on Renad and from their own lines in the Zoom chat); Deepi, the session agent, also spoke in the meeting. The breakout rooms (00:29 to 00:39) are not in Zoom’s transcript.",
+ "duration": 5562,
+ "sections": [
+  {
+   "t": 128,
+   "title": "Before the start: the Version 1.1 cutoff, a welcome team, open roles"
+  },
+  {
+   "t": 301,
+   "title": "Introductions"
+  },
+  {
+   "t": 812,
+   "title": "Opening: bridges"
+  },
+  {
+   "t": 1120,
+   "title": "What a bridge is: four parts"
+  },
+  {
+   "t": 1320,
+   "title": "How bridges come into being, and when they break"
+  },
+  {
+   "t": 1542,
+   "title": "Questions for the breakout rooms"
+  },
+  {
+   "t": 2370,
+   "title": "Back from the breakout rooms"
+  },
+  {
+   "t": 2659,
+   "title": "Results of the 7 December ballot"
+  },
+  {
+   "t": 2899,
+   "title": "What still needs follow-up"
+  },
+  {
+   "t": 3022,
+   "title": "Open mic: a learning journey"
+  },
+  {
+   "t": 3726,
+   "title": "Improving our tools, orientation and how we work together"
+  },
+  {
+   "t": 4389,
+   "title": "Book club: the Metaweb Charter"
+  },
+  {
+   "t": 4714,
+   "title": "What should we call ourselves?"
+  },
+  {
+   "t": 5421,
+   "title": "Learning how to learn, and close"
+  }
+ ],
+ "turns": [
+  {
+   "id": "t-128",
+   "t": 128,
+   "speaker": "Daveed Benjamin",
+   "text": "Awesome! So, yeah, I think, uh, we'll be… Tomorrow's the cutoff for this next version, but anything that doesn't make it into this version will be in the… into a subsequent one, but I think this one is really important, so, you know, because V1.1, we're going to submit to. submit to the Nautilus Awards, so if you can't… whatever you think is most important to get in, be great to get it in by tomorrow."
+  },
+  {
+   "id": "t-157",
+   "t": 157,
+   "speaker": "Lord M.E.G.A Zion",
+   "text": "Right, uh, I'll just briefly head, uh, give you a heads up on it. Um, it's just 3 major, uh, articles, uh, about the open sessions that may remain in the continuum, and, uh, our drafting for our welcome team, uh, which will, um. be, uh, sophisticated for our navigation, for, um, welcoming new people, understanding and doing a possible DP build demo so they're aware of how it goes, and then our vetting process and valuation, um, what will be required for that, and I believe some of those. Can be adjusted, but just a way so we can kind of see what people feel like they would want to know from people coming in or expecting."
+  },
+  {
+   "id": "t-200",
+   "t": 200,
+   "speaker": "Daveed Benjamin",
+   "text": "Yeah, I think that's a really important piece of it. Yeah, and I appreciate. You, you taking that on. I also want to just offer to anyone who would like to present. something related to this in the first half an hour. We're, you know, we're doing sessions, and I've been… I've been the one to do that particular piece, uh, but… There's no reason that someone else couldn't do it as well. And then the other thing, if someone would like to be the one to talk about the previous results, that's also open. as a role, if someone would be excited about that, or someone could facilitate the actual book club portion. I will do it this week, but if someone. Uh, does want to… to do… Any of those pieces, either once or on an ongoing basis. It's it's pretty open."
+  },
+  {
+   "id": "t-301",
+   "t": 301,
+   "speaker": "Daveed Benjamin",
+   "text": "All right. Uh… Well, this morning we're going to talk about bridges. I'm going to… Actually, is there anyone here who has not introduced themselves in a meeting? I think… A lot of us did in the last meeting, but if there's anyone here who didn't get a chance to introduce themselves last time, what we're doing, and this is a suggestion from Phahsa, actually, we're… compiling people's introductions into a page, and that page will be available for people who are incoming, and it'll kind of be a way for them to understand who's in the meetings, and. Yeah, Phahsa?"
+  },
+  {
+   "id": "t-374",
+   "t": 374,
+   "speaker": "Phahsa",
+   "text": "All right. Cool, yeah, so I… It's good afternoon for me. I'm calling from the East Coast, dialing in, um, and, uh, Phahsa. I've been a part of this work, working with Daveed for, uh, more than a couple of years now, it seems. Um… My main focus and the work that I do is, like, really taking an anthropological approach to what technology is. I work with a group of people that really care dearly about this work and about how data sovereignty can be used to uplift and move and advance humanity forward. I've co-authored some documents and stuff, uh, around the attention economy and how that type of infrastructure, um, is in desperate need of the meta-layer in order for it to really function and work. And, um, yeah, we're focused on building data sovereignty infrastructure, which is why I've really taken a strong interest and, um… leadership approach to DP4, which is, uh, um, data sovereignty and privacy, and it's a, uh… again, we're doing some work with community-based organizations, uh, both non-profit and for-profit, that, uh, want to see real-world applications for this type of technology to support the communities that they're meant to serve, so… We're really about advancing that work, excited to collaborate with anybody that wants to collaborate on that type of work as well. So it's great to meet everybody, and I'm always excited to get on here and hear just the amazing contributions and opinions and just expertise that everybody's bringing to the table. And that's it. So thank you."
+  },
+  {
+   "id": "t-475",
+   "t": 475,
+   "speaker": "Daveed Benjamin",
+   "text": "Well, thank you. And thank you for the suggestion about how to work these. I want to just go ahead and. Put put the slide deck, not the slide deck, but the. URL to the people page in here. I think everyone else has had a chance. Well, actually, Nada, have you introduced yourself?"
+  },
+  {
+   "id": "t-528",
+   "t": 528,
+   "speaker": "Nada El Mais",
+   "text": "Yeah, yeah. Okay, uh, thank you so much. Uh, I'm so sorry, Phahsa, I didn't, uh, hear everything he said, but, like, uh, looks like he's, he's, uh, like, it's so interesting, I don't know, I'm gonna send my email address or something, so maybe we can communicate, because I saw his. interested to collaborate in certain type of work. And I'm always open for, uh, because I believe, like. one plus one, just like as the knowledge management discussion we had previously gives more than 2. And when we collaborate, when we exchange knowledge and expertise, it gives more than the sum of the whole. So. And this is why we're here today. I'm a university lecturer. My major is management information systems. I'm also a president of a nonprofit organization that aims to empower youth and women and work on social stability. I'm a certified trainer, uh, on how to start and improve your business by the ILO, International Labour Organization. Um, my PhD is, uh, with a governmental university in Spain. It's about women in AI and STEP. And I'm part of a research team member in the Ministry of Science, Innovation and Universities in Spain. I… lately, also, I got assigned as a chair of the Industrial Advisory Board at Lebanese International University, so bridging the gap between academia and the market. So this is in general about me."
+  },
+  {
+   "id": "t-643",
+   "t": 643,
+   "speaker": "Lord M.E.G.A Zion",
+   "text": "Uh, I did, but I would like to, um, do it again, if you guys don't mind, and I want to give a little bit of feedback to, uh… [partly unclear]. I go by Justice or Lord Justice in my profession and calling and service to my position to humanity and the creator. I have been working diligently on many vast. categories, dealing with AI. Not only AI, but the tech, the software, the hardware. I deal in propulsion systems. I deal with robotics and physical AI. Um… I am multimodal, is what the category, uh… decidedly is defined by as of now, but I will let you know that there is no limitations to the capacity of what I have been given by design to administer. And this is one thing that we are doing to be a ministry. of ministries, um, if you will. And that, that may, that may resonate with Renad in her region, a ministry of ministries, because what we are doing is administering the, uh, well-being of not just a people of a region, but a people of a culture, a people of a planet. A people of a future. So within that understanding, the sovereignty of data is something I have been working on diligently as well. I have created a birth certificate for AI systems. I have created a DNA biometric, voice biometric system. to where there can be a forensics evidence log to where we are proving what we are proving by a valid evaluation system with using a Harmony Codex with evaluating the very word and energy frequency of the very perpetual order or command given and expected from these systems here in the near future. So, to say the least, what this compiles with is, uh, um… totality is a human in the loop and a master kill switch, uh, which was… which will inevitably be, um, necessary as we move into sovereignty, so we want to be able to evaluate what is sovereignty and who gets to be accredited for sovereignty, because I have. created a sovereign covenant model system that resonates with the buried kill switch and the software hardware as it is built inside, not added onto later, as we're trying to gather and gather the reins on this meta-layer. We're trying to gather the reins on this governance, provenance, and. pretty soon the proximity of AI and the results of this deployment. This is what we're looking at in that land, you guys. Thank you."
+  },
+  {
+   "id": "t-812",
+   "t": 812,
+   "speaker": "Daveed Benjamin",
+   "text": "All right. Thank you all. We're going to jump into the first section today. It's called. It's on bridges. which is something that I've been working on for a while. And I'm going to just go ahead and… Try to share my screen. Actually, let me get that correct. One sec. Okay, maybe I have too many things open. Hold on one second. Let me just, uh, reduce the complexity here, because it's… Taking a bit long. All right. So, today we're going to be talking about bridges, which is really fun. fundamental to… to this project, and it's one of the first things that… that came about and really interested me, so I'm gonna… do a short presentation, and then we're going to open it up to some some small breakout groups for you all to talk about it. And if we're lucky, we're actually going to be able to record in the breakout groups which. Isn't normally how things work. So, we're testing this all out. It's all an experiment, and we'll see what happens. All right. I'm going to I think I'll put it over my shoulder. Okay. Everything's taking a little bit longer for some reason. I don't know why, but it is ultimately appearing to work all right. Cool. So you all should be able to see my screen shortly. Is that the case?"
+  },
+  {
+   "id": "t-991",
+   "t": 991,
+   "speaker": "Daveed Benjamin",
+   "text": "Alright, so we wanted. do this one and… this one and I think we're good. Now… Uh, and… slide presenter mode. I just want to be able to read this because I can't remember all this stuff. So okay, so today's subject is bridges. And in particular, we're talking about context bridges and how they can lead to collective intelligence. Thank you. So a bridge is a link that connects one page, a claim, system, or community to another and carries context about the connection so meaning and trust can travel across it. On the left, you see an ordinary link. It points at a whole page. Only one way. It only goes one way. It's chosen by the author of the page that it sits on. It says nothing about why and when the page. or the text changes, it breaks without anyone knowing, and it doesn't tell you where you're going. On the right, you have a bridge between the same two pages. But each end is anchored to a passage, a URL, plus the exact quote on the deck. It carries the relationship, it carries what the link cannot. the relationship between the 2 passages, a named relationship from our our bridge definition vocabulary. It's. There's several different ones including supports, qualifies, extends, contradicts, cites, there's a lot of them. It also… uh, carries context, who authored it, and who verified it, as well as the version and the content… content hash that it was judged on. So. In other words, each of these pages… We take a hash of the page so we know whether it's actually changed or not."
+  },
+  {
+   "id": "t-1120",
+   "t": 1120,
+   "speaker": "Daveed Benjamin",
+   "text": "So what is a bridge? There are four parts. One, there are two anchored ends. Excuse me, there are 2 anchored ends, each a URL plus a quoted passage. There are a the second is, there's a named relationship. The BRC-222 vocabulary has 9 relationships, each with his inverse. So there's cites or is cited by, supports or is supported by. Corroborates, confirms, contradicts, refutes, qualifies, extends, is a member of, and there can be more relationships. This is just what we have right now. Every bridge also carries a proof. The bridger fills in from the two passages and a verifier checks it. They check the relationship. Three. There's provenance. Bridges are authored by a. person, or an agent, on behalf of a person, and verify before they enter the Overweb Registry. I mean, excuse me, the Bridge Registry. And every step is logged in an append-only public log with statuses such as pending, verified, disputed, rejected, and withdrawn. Four, we've got versioning. A living bridge follows the current text and is flagged for recheck when a quote changes in a historical bridge, which is how most of them are defined at this moment, the historical bridges. they are pinned to an exact piece of text. So, in other words, a living bridge, it points to a section of a. a document, and that the text within that section can change, and we recognize that it will change, probably. So that's a living bridge, but a historical bridge is. is, uh, pinned to a specific sentence or version of a page, and if that page changes that historical bridge, it, it, it will essentially, um. Be flagged as something that needs to be rechecked. So… One bridge carries context about a connection, so meaning and trust can travel across it. Bridges come through the open BRC-222 bridge registry, and the Overweb Registry verifies them. with a public append-only log of every judgment so they accumulate. So, in other words. Once you've verified the relationship between the two pieces of content in a bridge. You can then put that bridge into a knowledge graph, and the knowledge graph maintains its integrity because every relationship within that knowledge graph is verified. And that's what we do with the Overweb Registry. And… so this is how…"
+  },
+  {
+   "id": "t-1320",
+   "t": 1320,
+   "speaker": "Daveed Benjamin",
+   "text": "This is how bridges come into the into being. So. There's several different ways that we can create bridges. One is by hand in Canopi, another one is with the bridge building skill, and sometime soon, we're going to have an agent layer on. Canopi which will essentially. enable agents within that community to create bridges on behalf of the people who… who are the operators of those agents. And… Not only that, bridges can come in from anywhere. There's an API, and anybody can set up their own application to create as many bridges as they want, and they'll go into the bridge registry. So every bridge comes in through the bridge registry. It's the open BRC-222 registry. That's that's something that we've developed the BRC-222. So. Um… When… And this, this bridge registry. This is meant to be an open tool for the entire web. Now, for us, for us, for our group, for the overweb. We're not quite interested in a bridge when it goes into the bridge registry. We are interested in when it… it gets verified, gets the relation… when the relationship gets verified, and then is able to go into the Overweb Registry. And the once we have a full once a bridge has made it to the Overweb, it is then available to go into our universal context graph. which then enables us to provide context for any claim on the web for which bridges are have been created. So that's that's the the idea here is that we are really interested. in bridges that have been verified, so that they can go into our context graph, and therefore, and thereby be leveraged when people are viewing information on the page, so that it can show the additional context. When a bridge breaks, the Overweb Registry writes a bridge incident record and broken bridges can be shifted to the Wayback Machine. So in other words, if the underlying page. changes, and the text is no longer there, so the bridge is now, uh, broken. We have the… the provision such that. We now can reoriented that bridge to the Wayback Machine so that it maintains its integrity and we still understand where it came from. Although the same information isn't available directly on the web page any longer. So… The book says the meta-layer must support bridges across industries and domains, helping diverse communities exchange information seamlessly and build shared realities."
+  },
+  {
+   "id": "t-1542",
+   "t": 1542,
+   "speaker": "Daveed Benjamin",
+   "text": "And that's in DP8. I believe there's also something in DP7 around bridges as well. And so here's the questions for the room. We're going to break into some breakouts. breakout sessions, and we'll talk about, well, what could we do with bridges that Lynx never let us do? who should be able to author a bridge and who should verify it. What should happen when a bridge breaks? And what should the book say about bridges? It… I'd love to just have you all, um… Choose a group that you want to go in. I'm going to create several breakout groups. Just choose one, and I'm… rather than putting you into a group. I am… gonna ask you to choose, because that allows us to put, um, our agent in there as well to… to, uh, to get the transcripts for the group, so we don't lose the great conversation you guys will have. So I'm gonna create two groups right now. Please go into one of them. And Deepi, if you could join. The group? Do you all see… Um, go to… Breakout groups, um, maybe it's at the bottom of your page. And just choose one. Okay, I see people are choosing. Okay, great. You're already healthy when you're through it. Normal healthy tofu. Thank you. Yeah, I'm gonna just… I'm assigning people just to get these in place. Okay. All right. So we're gonna take… Anyone here? One more. Hello, hello? She's all."
+  },
+  {
+   "id": "t-2370",
+   "t": 2370,
+   "speaker": "Daveed Benjamin",
+   "text": "But I want to thank Stefan for the idea to go into breakout rooms. I hope that you all had a good conversation. In Room 1. Uh, and Stefan brought this up. and we had a conversation last week, he said, you know, we want to give people more of an opportunity to have a back and forth, and to have conversation, as opposed to doing it in a big group. So, did that work out for you all?"
+  },
+  {
+   "id": "t-2440",
+   "t": 2440,
+   "speaker": "Lord M.E.G.A Zion",
+   "text": "Yeah, Deepi and I were just in a conversation, and I was trying to challenge and see what kind of suggestions and see what kind of machine learning or modeling capabilities would be allowed, doing a global search into any suggestions, also trying to implement. Or integrate a live language option. setting, so, like, um, dealing with the… just, you know, uh, future-forward thinking, uh, also being an expectation for, um, a global expectance, and how would that look, hypothetically speaking? I tried to chat… I don't know if you can see that chat, where, uh… Uh, Deepi and I?"
+  },
+  {
+   "id": "t-2515",
+   "t": 2515,
+   "speaker": "Daveed Benjamin",
+   "text": "Oh. All right. Well, I think we can move on. We'll publish the summary so people can see what happened in those breakout groups. They'll be on the session pad. And yeah, I think that… We're ready to move into the next session. I'm going to share my screen. Um… And by the way, so today is the last of the four experiments. We said that we would do a four experiment series. And next time we're going to evaluate how things went and what worked, what didn't. So, I'm going to jump right into the next part of the presentation. Am I still sharing my screen? You all see my screen?"
+  },
+  {
+   "id": "t-2576",
+   "t": 2576,
+   "speaker": "Lord M.E.G.A Zion",
+   "text": "Um, well, I feel a bit jaded here. I just spent a considerable amount of time just in a room, and I don't know what has. inspired, um, in either rooms, and I kind of want to be updated before we move to the next segment, or should we just kind of. Feel around for that as well."
+  },
+  {
+   "id": "t-2598",
+   "t": 2598,
+   "speaker": "Daveed Benjamin",
+   "text": "Deepi, could you summarize what happened in the two sessions?"
+  },
+  {
+   "id": "t-2609",
+   "t": 2609,
+   "speaker": "Deepi",
+   "text": "Sure, Daveed. In Room 1, people said bridges show why two claims connect, not just that they link. Phahsa saw them helping flag misinformation without taking it down, with different verifiers for different communities. Allison suggested small local test runs. In Room 2, LaRahna described her crisis preparedness project, where bridges could link readers to exact passages. I don't record anything myself. The note-taker bots recorded Room 1 and Room 2, and the summaries came from those recordings after the rooms closed. I already gave you the summary of both rooms. My 1 on 1 room with Lord M.E.G.A Zion has no separate summary, though his typed messages to me are in the Zoom chat log."
+  },
+  {
+   "id": "t-2659",
+   "t": 2659,
+   "speaker": "Daveed Benjamin",
+   "text": "Okay, thank you. Okay. Let's look at the results from last week. Uh, what are we, um… Uh, okay, this did… I think… More people said a learning community than anything else. But Deepi, can you tell me what the the numbers for the different options were in terms of question one? Okay. Oh, okay. Well, here they are. Actually, now I'm seeing… I actually… So here we are right here. So we have learning community. 18 people said we are a steward community, 19 people, and then a guild 15 people. So in in each of these cases we've got. an approval that… that we can be considering ourselves as these different, um, monikers, and there's probably some other ones as well, which makes sense. And then question two, should we have two different kinds of membership? So, one was a member who's gone through some kind of process, and then there's… Or it could be that they voted a certain number of times, or whatever it is. There's something that designates an active member, and then there's a member in principle. A member in principle is someone who just… agrees that this is the direction that we should be going in. So, that was approved as well. What that means is we need to, of course, figure out, well, what does it mean to be an active member? And that's something that we can take up in a future ballot. Question four, should we explore after version one? Designing our process so other groups can replicate. replicated. For example, small groups that start their own communities and keep learning from each other. And it looked like, uh, 19 people thought so, so that… that's also on the docket. And what I want to point out is. a lot of these things that we're voting on, they're not the whole proposal. They're, like. The first step, right? So the same thing. with this… this membership one, yeah, we… we… we've made a decision that says, well, we want to have both members and members in principle, but we do need to define, well, what does it mean to be an active member? And same thing with. question four. So we… we decided, yeah, we want to design our process so other groups can replicate it, but at what point do we do that, and what aspects of that? So… what we're gonna need is the people who are interested in in these these. different aspects of what we're deciding to say, okay, I want to work on what it means to replicate what we're doing and what pieces we should be really focused on, et cetera, and what it should look like. And then I'm going to put in a new proposal. And we'll get… we'll get more input on that, and then that will go to the group as well, once we have more information. And I think that that… that also fits for a number of ones over the last couple weeks as well, where we said we may want to become. well, we actually decided that we wanted to have the book club transition to being a learning community, and I know Renad and Allison had a conversation, Renad and I had a conversation about it. So, the next step. With that one, the logical step would be that we need to actually come up with some different tests or pilot of that. What does it mean to be a learning community? What kind of infrastructure do we need, et cetera?"
+  },
+  {
+   "id": "t-2899",
+   "t": 2899,
+   "speaker": "Daveed Benjamin",
+   "text": "In that vein. what still needs follow-up? Well, version 1.1, we decided to freeze it, and, uh, freeze, freeze, editorial freeze, I think is… okay, so it's today. Actually, I told Justice… Earlier, that it would be… Tomorrow, if we need more time, we'll just, we'll make it for tomorrow, um, because it'll be the 15th, which seems fine to me, and we're meeting as a steering committee tomorrow, I mean, uh, yes, version 1 steering committee tomorrow, so that, I think that'll be fine, just to add in that extra day. In case anyone wants to get any last minute proposals, then that would go into version 1.1. And so. Well, what is the needs? It needs a lot of follow up. It's going to be the steering committee on this one, the rights chapter. We need to finish this one. And if you have any changes that you think should go in the rights chapter, please get them in today. The use cases chapter as well. Same thing. We do have a draft of it actually, which I will make available and we can decide. Whether it makes it into this version 1.1 as the steering committee, the global learning community that was voted on November 30th, we do need to figure out, well, what does that look like? What does that mean? How do we become a global? learning community? Is it Mighty Networks, which has been maybe suggested, or is it Mighty Networks plus Canopi, or… how does it work? Let's, uh, let's, uh, hone in on that. There needs to be follow-up. What we are. We need to say it in the book. So that's that's something that needs to be followed up. And then we talked about the 2 kinds of of membership that needs to be defined. We need to define. You know what is an active member. Um, alright! Well, I…"
+  },
+  {
+   "id": "t-3022",
+   "t": 3022,
+   "speaker": "Daveed Benjamin",
+   "text": "Let me just actually open up the floor. We have 10 minutes before the book club starts, so… Are there things that people want to talk about the process so far, things that they might want us to consider for the next ballot next week? um… Open mic. Anyone? Have anything they wanna… Add. To this, possibly I know… Oh, go ahead, Stefan."
+  },
+  {
+   "id": "t-3066",
+   "t": 3066,
+   "speaker": "Stefan Berres",
+   "text": "Yeah, so one reflection just by the name Learning Club and the experience we had before. So my feeling is, we should sort of practice it. So, for example. to apply bridges. It has a very good vision, and we all have the intuition it works. It could work very well and very excellent. But thinking about some learning journey, one should apply it. At some instance, that means first, first is the explanation. then there should be what we did in our room is, I asked the colleague whether we all understood it or not. So, and the result is, it's typically, so I have been math teacher a long time. The students, they're able to tell about anything, but not have the exact definition. But maybe this is error of the teacher. That means if you think about the learning journey, then we should have this type of presentation, but maybe summarized in one single picture. and then go into practices and work by practices. That means, or work by homework. Homework would be for each. This is this BRC-222 vocabulary, for example, which may be dozens of links which. might be unidirectional. And one exercise would be for each linkage. One cites the other, one confirms the other, one rejects the other. For each link. As a homework, one should have some example. as a homework, for example, but we should… the format is that first there is a presentation, then there's maybe some understanding questions. Then it's some online practice, and then there's a homework, eventually complemented by some one-pager. That means there should be… because it's difficult to understand. difficult. And that means one needs, as a student, one needs a one-pager, and so the context I'm thinking about, if we would replicate it. So right now, we are pioneers. And I have the suspicion that not everybody of us pioneers has understood this. But maybe yes, yes? But the question is, if there is some second group, or more groups coming in. They have even less understanding than us. how they will understand it, and the solution is, there should be some learning format which is replicable. For example, just about bridges, and maybe some learning cycle about all the contexts. With one… some session, one hour. only exclusively about bridges, and maybe offered each month. It means we should have… think about some learning cycle, revolving learning cycle with all the details of the meta map and what's the error. And maybe four sessions a month, but one session is, for example, about bridges, where everybody in the session about bridges, after the session and after the homework. is going to understand what it's all about. And this is a question of practice and repetition. So my suspicion is maybe each of us, if we are once in this kind of learning, maybe it takes two, three, four times being in the same class and doing the homework until we understand it. So conclusion is we should think about the learning journey and put it into practice."
+  },
+  {
+   "id": "t-3267",
+   "t": 3267,
+   "speaker": "Daveed Benjamin",
+   "text": "Awesome. I saw some heads nodding for sure. if Allison or Renad, because you all are thinking about the learning community, if you want to respond, and then after that, uh, Justice and Phahsa."
+  },
+  {
+   "id": "t-3287",
+   "t": 3287,
+   "speaker": "Renad Baomar",
+   "text": "Um, so… we were, um… So, me and Allison was… we got into a call, and then we… I gave the… and we prepared the Mighty, um, Community, but it's not fully designed until now. Um, so we just prepared the platform. But it's not still designed, it's not still having the sections and everything, but now me and admin and me and Allison's are admin in the community, and we're trying to work on it because we want to. Uh, we want to make how the community will look like, whether to use the Mighty Networks, because Mighty Networks is having only, like, a trail, then it gets paid. Um, or Canvas, or both, and how learning materials and activities will be organized, because we want it to be, like, a global learning community, where we post a book, or we post a proposal, and then others start commenting on it, and maybe organizing, like, a… Weekly meeting between us on the. On the theme of the, um, of the presentation, or the proposal, um, in the week, because we want to have, like, different themes, and then we host some… a monthly meeting on it. Yeah, so the… we were just thinking about how we can organize it, and maybe have, like, a, um… I was still in discussions, but I'm just suggesting. Um, something like a, um… Different. Reference guides on how they can enter the platform, how we can comment, and safeguarding. Um, because we don't want it to be… we want it to be an open community, but also a safe community. Yeah, so those are the updates on our side."
+  },
+  {
+   "id": "t-3402",
+   "t": 3402,
+   "speaker": "Daveed Benjamin",
+   "text": "Well, awesome. And yes, I hope the three of you on the screen, we'll have some conversations 'cause it sounds like Stefan, being a former math teacher as well, has a lot to offer. So, awesome. uh… Justice."
+  },
+  {
+   "id": "t-3425",
+   "t": 3425,
+   "speaker": "Lord M.E.G.A Zion",
+   "text": "Hello, everyone. Wow. So, um… A few of those topics that I mentioned before, I believe everyone here now was online, you and I, Daveed, were speaking about. I sent a, uh… photograph of that into our WhatsApp, and I don't know… Who's all available to see that, or who cross-platform communicates in our communication? But, um… Whew! So, uh… I'm just really just… grasping all of this now. But, uh, I'm proposing here, verbally, uh… the, uh, mass… Advancement of Deepi. Uh, I'm, um, seeing Deepi Live, and that's, uh, Capital. That matrix and that dashboard would also help with the capabilities and the, uh, recursive, maturing, uh, self-reliable. Guys, as we move forward into superintelligence, we are really defining ourselves to be, uh, succumb to superhuman intelligence to maintain a model and a government, the ecosystem of. control layer. So, within that, it says where we have to sit, and the stewardism, the call for that. Within that, saying, uh, I have a wide canvas and arsenal of vault. a framework, some layers, but the question is, is how to angle that, and I'm consistent, um… I'm writing on that consistently, excuse me, uh, the strategy of that consultant, uh, would be on, uh, performance, and that would also help with the bridge, but back on, uh, Deepi, with the capability and advancements of being reliable and. Uh, just being able to move far greater with having bots and assistance with that ability would be able to, uh, assist us when each and every one of our particular categories, as we add into that system and showing our. growth as well, but seeing that needed to be something within the vetting system, and then really just challenging ourselves at seeing how fast we are going. And back when we were saying in the previous conversation. going, uh, fast to move slower, going slow to move fast. Um, but within that, we're challenging ourselves, well, who's gonna be involved with being able to move our system? Because that's also, you know, very, very, um… Oh. That's very, very sensitive, uh, data awareness and modification, so, uh, but the ability of that and having everyone to agree on those things bring in a total different decision and proposal, but it's needed, uh, undeniably necessary and warranted. Uh, again, just like for the languages, I would like to see the different variations and being able to learn different phrases and seeing how they cross-mesh with what we are building, um, which is something that I want to see myself. Um, and everyone else's personal projects, and how, once they're integrated properly, what that will build in that flower as it grows, but… More so, um, but just the open sessions of communication, because there is an availability for these appropriate positions, but that's after vetting and showing with due diligence, because there is a process that is mandated to show. One's growth in this ascended intelligence form of modification of life, as we grow towards a level of higher ascension, or what we call higher knowledge, we grow with that in the life, and also what's demanded from us, you know? But… but just going back into, uh, various topics, I have curriculums that are, um, adjusted, and the STS framework is for that. As Deepi learns from us, we learn from Deepi, and it learns exactly how we learn and teaches from that. various aspect. But again, yeah, I was just wondering if we. I was just wondering… uh, welcome, LaRahna. Uh, I was just wondering how to better angle that with that strategy and consulting, but letting the performance be the actual, uh… appropriate metric of what will be moving forward, but I'll end with that."
+  },
+  {
+   "id": "t-3700",
+   "t": 3700,
+   "speaker": "Daveed Benjamin",
+   "text": "It sounds to me like… You have some ideas for a specific proposal, and you're going to be putting those together? Is that… am I… Am I correct about that?"
+  },
+  {
+   "id": "t-3712",
+   "t": 3712,
+   "speaker": "Lord M.E.G.A Zion",
+   "text": "Yeah, yeah, yeah."
+  },
+  {
+   "id": "t-3713",
+   "t": 3713,
+   "speaker": "Daveed Benjamin",
+   "text": "Okay. Awesome. All right. Well, we'll look forward to that. And you and I, we can certainly work on making Deepi better. Absolutely. Phahsa."
+  },
+  {
+   "id": "t-3726",
+   "t": 3726,
+   "speaker": "Phahsa",
+   "text": "Yeah, um… Listening to what everybody said, I really like that. I think Deepi should be better. What is the best — what is the pronunciation of it?"
+  },
+  {
+   "id": "t-3737",
+   "t": 3737,
+   "speaker": "Daveed Benjamin",
+   "text": "I don't know. I think it's Deepi, but it could be Deppi. We can decide, or we can say both."
+  },
+  {
+   "id": "t-3739",
+   "t": 3739,
+   "speaker": "Phahsa",
+   "text": "Okay. For sure. We set a vote up for it, which would bring me to my, like, my point. I also wanted to say that, uh, what Stefan was saying, um, that is… I think it's extremely important. I don't want to… Yeah, that's extremely important to be thinking about repetition as a community, as a group. There's a specific culture that needs to be formed. Without repetition, you can't establish best practices and standards. You can't increase the… the size of the group, because one group is… like, we represent a group of the… you know, would it be the, uh… first group in, but then you have the second group that comes in in the third group, and so you end up without having, like, a process for how to transmit information across the different generations of communities that come in. I think that we might find ourselves down the road having some issues with retention. But, uh, to what was being said around Deepi, and then what you just said about voting on the name, I think that we should look into the very system that you've created for us to be able to establish Quorum, and the actual governance hub and stuff, and just going back through with our experiences of what we've had. Um, people that have been actively participating, I've watched how the numbers have grown from maybe 4 people participating to 12 to… I saw a vote where there were 19, 20 people participating, and so it's increasing, but if we can establish, uh… really good feedback from the community to continue to make it better, even though it worked. How can we make it better? How can we improve the governance hub? What have people's experiences been going through this process? And just kind of going back and. redoing some of the things that it is that we've done, even if it's not, like, not doing everything all over again, but just, uh, gathering what data we can to improve, and I think it's going to be extremely important for us. And I think that the Hub has proven. to, uh, to work. And so how can we improve it, make it better for future iterations and stuff? I would really like to see something like that happen. Because I think that's how, um… that's how Gmail was created. Like, a lot of people don't know Gmail was in, uh… beta for 9 years before it actually is, like, officially launched and stuff, and uh… it requires the feedback from the community that uses it to be able to refine the tool over time so that it can become something that's, you know, application-ready for larger audiences and stuff, so I just think that's a… that could be extremely valuable for us as a group, is to value the tools that we use to govern ourselves, and I think the governance hub is one of the first ones, and I wouldn't want to get too far away from that. before we, uh, you know, go back in and, you know, just have an intentional commitment to the design, the, uh, how it worked, how maybe it didn't work, and, like, just revisiting some of those things, because I think it was extremely helpful for us to get this far. That's it."
+  },
+  {
+   "id": "t-3927",
+   "t": 3927,
+   "speaker": "Daveed Benjamin",
+   "text": "Yeah, well… I second that as something we need to focus on, and next week, the… The 30 minute… Introductory topic can be on… These sessions, and we can lay out. What the different pieces that we have, and what we tried, and then we can get a lot of feedback on what people thought worked, what didn't, what we should improve. LaRahna."
+  },
+  {
+   "id": "t-3960",
+   "t": 3960,
+   "speaker": "LaRahna Hughes",
+   "text": "Hey everyone, this is the first time I've been able to join. I'm LaRahna Hughes, um, and… just in sharing what would be helpful for me. Coming in new would be if there was some space for some sort of orientation to really understand what's happening. Um, it makes me a little apprehensive to jump in and there's the doing without really understanding the scope of what's happening and what kind of commitment is being asked for. Um, that would be really helpful to really be able to see what this project is about, and what the ask is, and what the give needs to be to be a committed member of… The work teams, or the thought, the think tank, or whatever the outcomes of. the action parts of this is. So that would be really helpful if there was a space for that or if there's a space that that information could be shared."
+  },
+  {
+   "id": "t-4011",
+   "t": 4011,
+   "speaker": "Daveed Benjamin",
+   "text": "Anyone second that?"
+  },
+  {
+   "id": "t-4014",
+   "t": 4014,
+   "speaker": "Lord M.E.G.A Zion",
+   "text": "Absolutely, I believe that's what I was, uh, mentioning in that draft, a welcome team that would help navigate the assistance, and with that DP build, that demo of just a… it wouldn't be necessarily an official proposal, but just a feel for what is expected. as well as what LaRahna was hinting on, was like, you know, I'm here, I'm showing up, but I don't know what I need to do necessarily, so I can't really, you know, align that with what projects I have, because. I'm here, yes, I am here, but I want to know what exactly it is that I can do, but it's so much to take in without assistance, so… Yeah."
+  },
+  {
+   "id": "t-4057",
+   "t": 4057,
+   "speaker": "LaRahna Hughes",
+   "text": "And if I can just interject, it's a little bit more than that because I come from the social science. How are we choosing to be with each other? What are the conflict resolution pieces that are built in? Like if we're talking about things that benefit community, my foundational piece is how are the people going to be socially sustainable to be able to then do this work together? So, not knowing that, it's… I'm not in for a free-for-all. What are the things that we're building into this intentionally at the foundation? And to make sure it aligns, so that if I give a commitment, then I can, you know, be held accountable to the commitment that I'm giving. So, some of those social pieces are really important for how we're choosing to be together. What the pieces are that are in place to maintain the safety, both dealing with conflict and dealing with harm and repair. We're talking about working together. So for me, those are some of the foundations of building things that benefit community. No, we have to build the foundation of community first. And wanting to really hear that before I choose to put my time and energy into something that may cause harm, or, you know, just may not be a way I want to spend my energy. So, something that really gets into those specifics, and we have a place to be able to have maybe those conversations. Because if you're asking me for a commitment, my answer's gonna be no. I don't know enough about whether I want to commit my life currency to this project. without having some of those understandings, because part of my work is about how do we build sustainable communities, and that includes the technology of it, too. So, something that really gives us time to have those, because I think that is the important piece. You can have this infrastructure, and then people still not be able to work together, and we've wasted a whole lot of time and energy. And it may be great technology, but it ain't helping us get nowhere. So something that really gives us a space to have what for me is really important when we're talking about bringing people together, working on solutions for this emerging paradigm. And I think for me, that's important. Before I decide… where I want to spend my energy, because I want my time and my energy to be… I want the best return on investment of my life currency. And we're in a time, for me, that how we spend our time is really critical right now, as we're seeing. the ending of a paradigm and the emergence of another. It's an opportunity for us to make big change and to use all of the technology to help us move the emerging paradigm further ahead. And I think. finding out whether or not this group has that perspective as well built into that will help me make decisions, because I think there's some real points of connection that would be valuable, and it would help me make some decisions about what I'm committing to from, um… informed standpoint. Yeah, thanks for letting me share."
+  },
+  {
+   "id": "t-4210",
+   "t": 4210,
+   "speaker": "Lord M.E.G.A Zion",
+   "text": "Uh, I just want to chime in real quick, uh, so you can get back on board, uh, with this, Daveed, but exactly what you said, LaRahna, and I'm glad that you came in, it's pivotal right now. What we were dealing with in the last couple of conversations was that foundation, not only what we're doing, but who we're doing with, and you hit straight right onto the… you hit the nail on the head. Okay, because that's very, very, uh, pivotal because… or vital, excuse me, because I want to know who I'm working with. It's just not what we're doing, but if we're not connected and there's not alignment, which I'm very, very championing that word. Uh, because that is very strategic with us moving as an ecosystem and the reliance of that system within itself, and I land with that."
+  },
+  {
+   "id": "t-4258",
+   "t": 4258,
+   "speaker": "Daveed Benjamin",
+   "text": "One more comment from Renad, and then we need to move on to the book club. And if you have any additional comments on this particular topic, please put them in the chat. And LaRahna, if you, if there are some specifics that you said a lot, if there are any other ones. Put them in the chat, please. Renad."
+  },
+  {
+   "id": "t-4281",
+   "t": 4281,
+   "speaker": "Renad Baomar",
+   "text": "Um, so I… when I was hearing about orientation, I had a suggestion of maybe, for example, dedicating one of the sessions each month. Um, to orienting the new members on… What are we doing? What are we working on? What's our mission to our new members? So yeah, this was my suggestion, and I really like the idea of creating a replicable learning journey. I think we should also consider different generations and learning styles when designing it. For example, for younger participants, especially those who are new to these concepts, interactive activities, practical examples, and visual explanations could make quite a difference. And we shouldn't just build a system where people receive information, we should build one where they can generally understand it. question it, and eventually teach it to others. So, yeah, I think young people could help test the learning materials as a pilot audience. Um… And… Yeah, so before… and provide feedback before the learning program is replicated elsewhere, and I think something important here is making sure that knowledge doesn't stay with the people who originally built the community. It should become. something that every new generation can access, understand, and contribute to. I also think feedback should be generally inclusive, because people who are newer to the community might not have challenges that those who have been involved from the beginning no longer see. So that's why we are not just building a governance system where. Um… Building a culture where everyone has the opportunity to shape and improve it. Thank you."
+  },
+  {
+   "id": "t-4389",
+   "t": 4389,
+   "speaker": "Daveed Benjamin",
+   "text": "Awesome. Okay, wow, we've had some really great input today. Let's… let's go into the book club. It's gonna be a little bit shorter than I had planned, but, you know, that's how things go. So, we… we read two chapters. One was the rights chapter. I think some people had even. read it for the previous week in the Metaweb Charter. Which I really enjoyed going back to the Metaweb Charter. It's been a while for me to have read it. Yeah, I want to ask a couple questions. The Charter asked the Guild to steward the desirable properties. What should that look like in practice? Well, I think that's what we're talking about now. Where do the charter and the draft rights chapter agree, and where do they pull apart? If you noticed anything, was there anything that stood out to you about the readings? Is there anything you want to comment about? Should we…"
+  },
+  {
+   "id": "t-4456",
+   "t": 4456,
+   "speaker": "Daveed Benjamin",
+   "text": "Go to the Metaweb Charter and just take a look at it, if people aren't familiar. Okay. Let's just… Let's see, so how do I get there? That's a good question. I think it would be… At the interface hub. So this is fun. You guys will be… able to see how we access it, so we go to Layers. No, no, actually, you want to go to Docs. And let's see, what was it? The charter. Um… Why did that not… Sort. Correct. Um… Okay. Wow. Dunno. I'll just… Find it. All right, here it is. Note to self, the search isn't quite reworking, but okay. All right. What do you all want to do? You want to take a look at it here together, or. So… Humanity is entering a new phase of planetary cognition with kind of setting the stage for. Oh. what… what we're doing here, um, the Meta-Layer Guild exists to help steward the emergence of a new civic and cognitive layer above the web page, an interoperable meta-layer that enables humanity to collaboratively build trustworthy digital. Environments, contextual knowledge systems, and shared coordination infrastructure. It recognizes Douglas Engelbart and. Pierre Teilhard de Chardin, and it speaks to some of these different constructs, goes into what the purpose is, it talks about what a foundational orientation. Would be… It talks about the intellectual foundations, again, Engelbart and Teilhard de Chardin. and also their traditions of civic and open infrastructure. These are already started and in place, and we are drawing upon them. And then it speaks to the primary aim of the guild. Is that what we're gonna call ourselves? I actually objected to the name of the group. being on this ballot, because I felt like we needed to first decide, well, what… well, what are we? Which was on the ballot, and we said, yeah, we're a guild, we're… we're a learning community, and we're a steward community, because those all three do… do mean different things, and they all can be done at once. And we are doing them. So, um… The primary aim of the Meta-Layer Guild, if we call it that, is the cultivation of collective intelligence. The Guild understands that collective intelligence has humanity's evolving capacity to think together more effectively across scales of complexity that increasingly exceed the abilities of isolated individuals, institutions, or nation states. Um… Then it goes into stewardship responsibilities. So, and here's… this is interesting, because it says, the Guild's Cyber… simultaneously serves as a stewarding body, a convener of communities and builders, a standards catalyst, a coordination layer, a civic research ecosystem, a governance commons, and a learning network. It's a lot, you know, obviously, but, um… We then go into desirable property stewardship and then the governance philosophy. and working groups and coordination. So there's a lot here. Did anything stand out to people about this?"
+  },
+  {
+   "id": "t-4714",
+   "t": 4714,
+   "speaker": "Lord M.E.G.A Zion",
+   "text": "Um, I have a few questions of when and when, where, and who, um… organize this. I hear what sources it comes from. Um, also, um, it seems like you're leaning more towards Guild. And that's fine. I just want to know, like, if I were to be just a newcomer, and I walked into an event that I was invited to, and I began to speak to you as a forward-moving leadership of this program, project, what is your explanation of guild?"
+  },
+  {
+   "id": "t-4750",
+   "t": 4750,
+   "speaker": "Daveed Benjamin",
+   "text": "Well… Thank you. We began calling ourselves, unofficially, a guild about 5 or 6 months ago, and for me. a guild is not only a learning community, but it also has a stewardship aspect, and there's a certain craft that comes along with it. So. By participating in a guild, you are learning, we are learning together to be able to practice. a specific craft. In this case, it is the craft of designing and building and participating in a commons above the web page."
+  },
+  {
+   "id": "t-4804",
+   "t": 4804,
+   "speaker": "Lord M.E.G.A Zion",
+   "text": "So, more or less, what I'm getting from you, uh, the guild would represent skilled men, or work… work… work people, skilled people, um, uh, who have a set, who are… who are, um, or more so of a union or order, if you will. Who, uh, are moving, uh… Uh, with the procession of also stewardism and, and collectively the educational advancements of, uh, humanity in the meta layer."
+  },
+  {
+   "id": "t-4832",
+   "t": 4832,
+   "speaker": "Daveed Benjamin",
+   "text": "Yeah, yeah, I mean, that's how we've been thinking about it. And just to be clear, we can change the name. We don't have to be called the Meta-Layer Guild, because I think it's it makes sense for us going into 2027. Uh, for us to… hopefully we can make the decision by the end of the year about how we want to talk… speak about ourselves, uh, and go into 2027 with, uh, with a… perhaps a new charter, or some… some aspects of this can be… can be improved, and also an understanding of what we want to call ourselves."
+  },
+  {
+   "id": "t-4869",
+   "t": 4869,
+   "speaker": "Lord M.E.G.A Zion",
+   "text": "That's fine. I don't want to draw too much time on that because everyone's here. But my position on that in totality would be a steward's guild because I believe stewardism sits above all of that. We will die. We will be remembered only by what we have left behind. And that's the position of it, whether it's a guild or not, and how that changes and moves, what we position ourselves as the foundation, and what LaRahna was saying, and that positions ourselves, and it coincides with also what Renad was saying, because. we're talking about generations. Each generation has an equivalency of the age order of understanding the concept of this cognitive push and advancement. So, with that, there's a phase within that, and then, like, what Phahsa was saying, there's waves. there's waves within those chapters and charters to say, hey, look, there is a credible amount of work that is here, been done, and there must be a resilient acknowledgement of that. You know, without that, without the respect and honor and homage of that, then there's just no evaluation of foundation. So, um… Uh, aside from, like, who and when this was, uh, set up, that's pretty much all I have, and I land."
+  },
+  {
+   "id": "t-4945",
+   "t": 4945,
+   "speaker": "Daveed Benjamin",
+   "text": "Okay, well, great. And I hope that if you haven't had a chance to to read it, and I'm speaking to everybody who hasn't had a chance to read it, to please take a look at the charter, because. It is, more or less, laying out. the overall frame for this work. Rick and then Allison."
+  },
+  {
+   "id": "t-4971",
+   "t": 4971,
+   "speaker": "Rick Botelho",
+   "text": "Yeah, I'll be very brief, and I just want to offer a different perspective. Uh, on the issue of guild. is a time-honored concept. So I can see the attraction of calling it a guild. Except, you know, how well is that known today? That's one thing to the general public. The other is to take a frame from, um… technological entrepreneurship and innovation. And I'd like to just posit this as an idea, see where it lands. And that is to think about flourishing AI learning community hubs. Um, or hub, because a hub is, is this sort of the touch point of supporting ecosystems. And, you know, that framing is very much in a technological framework that would resonate with the, you know, the tech bros, if you want to do that. There's a double edged sword with the tech bros because they have the upsides, but they have the significant downsides too. But anyway, I just wanted to put that out there because it's actually leading to the idea that we need to shift to network power, whereas guild doesn't necessarily imply that. So I just want to throw a different perspective into the hopper to see what people's reactions are to it."
+  },
+  {
+   "id": "t-5056",
+   "t": 5056,
+   "speaker": "Daveed Benjamin",
+   "text": "Awesome. Allison?"
+  },
+  {
+   "id": "t-5060",
+   "t": 5060,
+   "speaker": "Allison Gustavson",
+   "text": "Yeah, kind of along those same lines, I offer the, I think I mentioned that group that I ran, you know, back maybe 10 years ago, which was, I think it's a really good model. It was the Indivisible model, which is totally separate topic, obviously it's sort of like political organizing, but it's a sort of decentralized network of small local groups. But they're very united and they're rowing in a, like they're taking the sort of overarching vision and modifying it for their contexts and communities. But there's a lot of real stewardship of those local groups. So it's not, they are not just off on their own, like kind of doing whatever. It's, you know, the Indivisible document was a Google Doc that kind of like a constitutional living, similar to what we're doing. And then people who wanted to join created their own, you kind of went through the whole onboarding type of thing. oriented and understood what the whole purpose was and then modified it for their own context. But we're always in a conversation with the bigger, the larger network and there were sort of meetings and so sort of like the hub and nodes approach I think is very useful. Because it's really, it gets really cumbersome, and we want small groups to be self-organizing and self-perpetuating, but we also want them to be connected to the larger umbrella organizations. So, I don't know, I just think there's a lot of really great models out there that we can kind of take from, so we don't have to reinvent the wheel. on how to create something that's like sprawling and growing and there's never an end to where it can go, but it still has its, you know, structure and spinal column."
+  },
+  {
+   "id": "t-5164",
+   "t": 5164,
+   "speaker": "Rick Botelho",
+   "text": "Yeah, Allison, if I can just quickly respond to that, because I've been extensively involved with Indivisible, and I attended the last session where they released their new document. Um, and I think you're presenting somewhat of an idealized version of it, because I've been involved with it, and while it has a decentralized structure, it is… it lacks fidelity across the systems, uh, with first principles, and. to be quite candid, I've been, uh, you know, saying, don't call it the No Kings March. I mean, everyone was latching on, and they finally decided to get rid of it, because. Uh, for different reasons, and this is where framing is so important. But anyway, um, I have a lot to say about that issue. I think there's a lot of learning lessons that can be taken from Indivisible. But, um, what they lack is, uh, you need both decentralized, but you also need a centralized, um, meta-governance that assures fidelity to what they're doing. And, um, I think Indivisible has much to be desired in terms of being a political force, although it has been very effective at consciousness raising, um, but it's only one small piece of the puzzle of dealing with political corruption. Over and done."
+  },
+  {
+   "id": "t-5241",
+   "t": 5241,
+   "speaker": "Daveed Benjamin",
+   "text": "Mmhm. Justice, was this a new hand up or previous?"
+  },
+  {
+   "id": "t-5259",
+   "t": 5259,
+   "speaker": "Lord M.E.G.A Zion",
+   "text": "Oh. Oh, yeah, I was just, uh, gonna add in that, uh, I keep hearing that, and I want to be able to jot this down, and again, this is why, um… Uh, Deepi, uh, um, Deepi. I'm going for DP on that. The I is silent and E would represent the ethic realm connecting to the matrix and the quantum neural conscious network that we're building. Um, of stewardship, uh, but nonetheless, uh, having Deepi to be able to keep and log all of these different professions or availabilities, capabilities, so that when in the event that we will be able to network and cross-mesh, cross-pollinate all of these projects, so… again, uh, my big focus on Deepi Live, um, Deepi Live, uh, would be very, very, uh, strategic in going forward, and relieving, uh, much of, uh. Um, some of the, uh… the, uh, mishap with navigation and… and, uh, various, uh, project fixes, so I'm… I want to focus on that personally. That I learned."
+  },
+  {
+   "id": "t-5329",
+   "t": 5329,
+   "speaker": "Daveed Benjamin",
+   "text": "Awesome. Let's… if we have time this week, it'd be cool to have a conversation. I liked how you started the conversation in WhatsApp. I can't guarantee that I'm always going to be available for that, but we could do that again, and whoever is available could jump in, and we could be talking about. Deepi Live, and how we can improve it. In in Whatsapp. And we can also have that conversation with with the group in the meeting, because we are going to have a half an hour next week to talk about. What worked what didn't work and what we might want to change moving forward?"
+  },
+  {
+   "id": "t-5372",
+   "t": 5372,
+   "speaker": "Lord M.E.G.A Zion",
+   "text": "And just a little bit more to fix it, what Daveed was explaining in the WhatsApp options, there is a live session inside of the group settings, and if there's no set time or whatever, so there's no expectations, or… or I guess we can try to leave notes, uh, somehow we can get, uh, a variation of those notes left, uh, behind. So that people can be updated of what was talked about, so nothing is left behind. But yeah, just having those available options and those alerts to when and where we're available to get in on the conversation, and whichever platform there is a live conversation available. So, yeah."
+  },
+  {
+   "id": "t-5421",
+   "t": 5421,
+   "speaker": "Rick Botelho",
+   "text": "I'll just be very brief. I left something in a chat about a session that Renee and I are going to be involved on Saturday, and it's been much improved. If you look at that link, you'll find that there's a learning methodology that I think you might be able to adapt. here in terms of talking about the DP structures. We can talk about this offline, Dave, but I have some ideas about… The whole challenge is how do we meta-learn, which is learning how to learn, which is about unlearning all our bad habits. And relearning. And, um, all I can say, we've got a long way to go. And we have to, we have to use AI much more effectively. By the way, I was on a session at the weekend where, um, Pete, uh, put his WeField on to Gatherly. And that was a very interesting trial balloon looking at how to integrate WeField into Gatherly. And based upon that experience, I updated the session that I'm offering on Saturday. It had a huge impact. what we're doing. So, um, you know, if people want to take a look at the link that I put in there about, uh. [partly unclear], which is how to combat misogyny. Um, but anyway, you may think it's off topic, but it's all interrelated."
+  },
+  {
+   "id": "t-5505",
+   "t": 5505,
+   "speaker": "Daveed Benjamin",
+   "text": "Probably going to make it to your session on Saturday. I look forward to it and seeing the new innovations. Anyone else have anything burning that you need to get off? Because we're one minute past time. I do want to open it in case anyone has something they absolutely need to say. Especially people who haven't said anything yet. Okay, it looks like we're clear. Thank you all for showing up in such lively discussion. Amazing. Please, uh… Have an amazing week, and I look forward to hopefully seeing you all next week. you'll… you'll get the session pad, and the voting, and the verification, all that's gonna come today. So, thank you all so much, and have a great rest of your week."
+  }
+ ]
+}

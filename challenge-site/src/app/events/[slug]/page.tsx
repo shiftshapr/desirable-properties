@@ -13,7 +13,12 @@ import { reviewDocChannels } from '@/components/sessions/ReviewActions';
 import HowThisWorks from '@/components/sessions/HowThisWorks';
 import PhaseTracker from '@/components/sessions/PhaseTracker';
 import ProposeForNextSession from '@/components/sessions/ProposeForNextSession';
+import SendNoteToNextMeeting from '@/components/sessions/SendNoteToNextMeeting';
 import SessionBallot from '@/components/sessions/SessionBallot';
+import SessionVideo from '@/components/sessions/SessionVideo';
+import { videoOnTop } from '@/lib/sessions/session-video-core';
+import { getSessionVideo } from '@/lib/sessions/session-video-store.server';
+import { listNewcomerNotes } from '@/lib/introductions-store.server';
 import BallotCountdown from '@/components/sessions/BallotCountdown';
 import SessionAskDeepi from '@/components/sessions/SessionAskDeepi';
 import SessionChat from '@/components/sessions/SessionChat';
@@ -27,6 +32,7 @@ import StillToDecide from '@/components/sessions/StillToDecide';
 import { Inline } from '@/components/sessions/DraftText';
 import V1Promo from '@/components/v1/V1Promo';
 import { SESSION_OCCURRENCES } from '@/data/sessions/occurrences';
+import { ballotResultsFor } from '@/lib/sessions/previous-ballot-results';
 import { SESSION_RECORDS, type SessionRecordEntry } from '@/data/sessions/records';
 import { resolvedSession } from '@/data/sessions/registry';
 import { primeSessionState } from '@/lib/sessions/session-state-store.server';
@@ -191,7 +197,7 @@ export default async function SessionPage({ params, searchParams }: Props) {
   /** This session's own review Google Doc, from its schedule entry (src/lib/dp-roundups.ts); never another session's. */
   const REVIEW_DOC = schedule?.reviewDocUrl;
   /** The previous session's results, read out in this meeting: from the schedule entry's ballotResults. */
-  const previous = schedule?.ballotResults ?? null;
+  const previous = schedule ? ballotResultsFor(schedule) : null;
   const previousDate = previous ? SESSION_OCCURRENCES.find((o) => o.slug === previous.slug)?.date : undefined;
   const PREVIOUS_WEEK = previousDate ? sessionWeekLabel(previousDate) : null;
 
@@ -223,6 +229,11 @@ export default async function SessionPage({ params, searchParams }: Props) {
   const votingNow = showBallot && current === 'Voting open' && ballotStatus === 'open';
   const topVoters = votingNow && BALLOT && !asOf ? await ballotVoterCount(BALLOT.slug) : null;
   const reviewClosed = closes ? now >= new Date(closes.at) : false;
+  // Meeting video (box2 posts it on YouTube after the meeting): at the top until community verification closes, then
+  // in the record. Once verification has closed, the ballot takes the top while voting is open (Daveed, 7 Dec 2026).
+  const video = await getSessionVideo(SESSION.slug).catch(() => null);
+  const videoTop = Boolean(video) && videoOnTop(now, SESSION.heldTo, closes?.at);
+  const ballotTop = Boolean(BALLOT) && votingNow && !videoTop;
   const draft = s.draft;
   const ballotBanner = preview
     ? null
@@ -244,7 +255,25 @@ export default async function SessionPage({ params, searchParams }: Props) {
     : null;
   // While the council's window is open, screening sits at the top of the page, open (owner, 3 Dec 2026).
   const screeningAtTop = Boolean(screening && draft && screening.view.screening.status === 'screening');
-  const leads = record.lead.map((l) => leadBlock(l, turns));
+  // "For newcomers": when box2 has added notes from this session to /people, the pad links there by itself
+  // (Daveed, 14 Dec 2026: no PR or merge per session). A record's own "newcomers" callout wins.
+  const newcomerCount = (await listNewcomerNotes().catch(() => [])).filter((n) => n.session === SESSION.slug).length;
+  const leadList: SessionRecordLead[] =
+    newcomerCount && !record.lead.some((l) => l.kind === 'callout' && l.id === 'newcomers')
+      ? [
+          ...record.lead,
+          {
+            kind: 'callout',
+            id: 'newcomers',
+            navLabel: 'For newcomers',
+            eyebrow: 'For newcomers',
+            heading: 'New here? What people said you should know',
+            body: `In this session people said things a newcomer should know (${newcomerCount} ${newcomerCount === 1 ? 'point' : 'points'}). They are gathered, in their own words, with who is in the sessions.`,
+            links: [{ label: "For newcomers, and who's here →", href: '/people#newcomers', style: 'primary' }],
+          },
+        ]
+      : record.lead;
+  const leads = leadList.map((l) => leadBlock(l, turns));
 
   return (
     <SessionPageShell
@@ -321,9 +350,17 @@ export default async function SessionPage({ params, searchParams }: Props) {
           <CouncilScreeningTop slug={screening.slug} view={screening.view} signInHref={screening.signInHref} questions={draft.ballot.questions} />
         </div>
       ) : null}
+      {video && videoTop ? <SessionVideo video={video} meetingLabel={meetingShortDate(MEETING.date)} top /> : null}
+      {ballotTop && BALLOT ? (
+        <div className="mb-10 mt-6">
+          <SessionBallot ballot={BALLOT} staging={staging} heading={LABELS.vote} previewAt={asOf} />
+        </div>
+      ) : null}
       {leads.map((l) => l.node)}
 
       <ProposeForNextSession pagePath={PATH} />
+
+      <SendNoteToNextMeeting />
 
       <div className="mt-8">
         <HowThisWorks />
@@ -334,6 +371,8 @@ export default async function SessionPage({ params, searchParams }: Props) {
           <a key={l.id} href={`#${l.id}`} className={linkClass}>{l.navLabel}</a>
         ))}
         <a href="#propose-next" className={linkClass}>Propose for next session</a>
+        <a href="#send-a-note" className={linkClass}>Send a note to the next meeting</a>
+        {video ? <a href="#video" className={linkClass}>Meeting video</a> : null}
         <a href="#phase" className={linkClass}>Where this session is</a>
         {showBallot ? <a href="#vote" className={linkClass}>Vote</a> : null}
         {previous && PREVIOUS_WEEK ? <a href="#ballot-results" className={linkClass}>{PREVIOUS_WEEK} results</a> : null}
@@ -352,7 +391,7 @@ export default async function SessionPage({ params, searchParams }: Props) {
         <PhaseTracker rows={rows} heldFrom={SESSION.heldFrom} heldTo={SESSION.heldTo} closesLabel={closesLabel} clock={clock} />
 
         {/* Opens on the clock at the screening close, with the questions the council did not hold back. */}
-        {BALLOT ? <SessionBallot ballot={BALLOT} staging={staging} heading={LABELS.vote} previewAt={asOf} /> : null}
+        {BALLOT && !ballotTop ? <SessionBallot ballot={BALLOT} staging={staging} heading={LABELS.vote} previewAt={asOf} /> : null}
 
         {/* The previous session's results, read out in this meeting (shows once they are published). */}
         {previous && PREVIOUS_WEEK ? (
@@ -427,6 +466,8 @@ export default async function SessionPage({ params, searchParams }: Props) {
               ))}
             </ul>
           </SessionCollapsible>
+
+          {video && !videoTop ? <SessionVideo video={video} meetingLabel={meetingShortDate(MEETING.date)} top={false} /> : null}
 
           <SessionCollapsible id="transcript" defaultOpen={record.open.transcript} title={LABELS.transcript}>
             <p className="text-sm text-slate-300">{record.transcriptNote}</p>

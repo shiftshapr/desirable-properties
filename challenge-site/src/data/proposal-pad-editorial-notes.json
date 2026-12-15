@@ -1,0 +1,1105 @@
+{
+ "model": "claude-fable-5-2",
+ "generatedAt": "2026-12-08",
+ "items": {
+  "c12c9171-af6c-443f-97ac-96c98c0e68d7": {
+   "inputHash": "0bde81dfb7066f7e",
+   "kind": "clear",
+   "conflicts": [],
+   "fit": "Fits Section 10.4, which says the chapters evolve as ML-Drafts but not who looks after that. The six quoted duties and the two closing quotes match Article VI of ML-Draft-029 word for word (checked 8 Dec 2026).",
+   "placement": "Right place. It keeps the existing paragraph and adds one below it, before the paragraph on how different audiences use the drafts.",
+   "options": [
+    {
+     "id": "a",
+     "type": "narrow",
+     "title": "Say the charter proposes the duties, since it is still a draft",
+     "why": "The proposal calls the charter \"a draft charter\" and says \"The charter is itself a draft\", yet says the Guild \"undertakes\" the six duties. Writing \"would\" keeps the book from stating a commitment that the draft has not yet made binding. The link is also written as a link, as other chapters do.",
+     "text": "The DP chapters are published as ML-Drafts to signal that they are works in progress. They are meant to evolve through critique, experimentation, and lived experience. Promotion toward more formal consensus documents, such as ML-RFCs, is expected to occur only where rough consensus emerges over time.\n\nHow the Desirable Properties are kept alive is set out in a companion document, The Metaweb Charter (ML-Draft-029), a draft charter for stewardship of the Meta-Layer ecosystem. Under its Article VI, Desirable Properties Stewardship, the Meta-Layer Guild would “maintain and evolve the DPs transparently,” “evaluate implementations against the DPs,” “facilitate public deliberation regarding the DPs,” “encourage experimental implementations,” “identify tensions and tradeoffs among DPs,” and “support participatory refinement processes.” The charter also recognizes that “no implementation will perfectly satisfy all DPs simultaneously. Balancing desirable properties requires ongoing civic deliberation.” The charter is itself a draft, open for comment at [interfacehub.net/doc/draft/ML-Draft-029](https://interfacehub.net/doc/draft/ML-Draft-029/)."
+    },
+    {
+     "id": "b",
+     "type": "strengthen",
+     "title": "Also cite Article IX, which describes ML-Drafts and ML-RFCs",
+     "why": "Section 10.4 is about ML-Drafts and ML-RFCs, and the charter has an article on exactly that. Article IX calls ML-Drafts \"exploratory proposals\" and says ML-RFCs \"represent more mature proposals that have undergone broader deliberation, implementation experience, ecosystem review, and participatory refinement.\" One added sentence would tie the charter to this section more closely than Article VI alone.",
+     "text": "The DP chapters are published as ML-Drafts to signal that they are works in progress. They are meant to evolve through critique, experimentation, and lived experience. Promotion toward more formal consensus documents, such as ML-RFCs, is expected to occur only where rough consensus emerges over time.\n\nHow the Desirable Properties are kept alive is set out in a companion document, The Metaweb Charter (ML-Draft-029), a draft charter for stewardship of the Meta-Layer ecosystem. Under its Article VI, Desirable Properties Stewardship, the Meta-Layer Guild would “maintain and evolve the DPs transparently,” “evaluate implementations against the DPs,” “facilitate public deliberation regarding the DPs,” “encourage experimental implementations,” “identify tensions and tradeoffs among DPs,” and “support participatory refinement processes.” The charter also recognizes that “no implementation will perfectly satisfy all DPs simultaneously. Balancing desirable properties requires ongoing civic deliberation.” Its Article IX describes ML-Drafts as “exploratory proposals” and ML-RFCs as “more mature proposals that have undergone broader deliberation, implementation experience, ecosystem review, and participatory refinement.” The charter is itself a draft, open for comment at [interfacehub.net/doc/draft/ML-Draft-029](https://interfacehub.net/doc/draft/ML-Draft-029/)."
+    }
+   ]
+  },
+  "66283105-a69f-4e3d-b83d-d449a23d4a55": {
+   "inputHash": "1ec5a43e2077bf2d",
+   "kind": "resolves",
+   "conflicts": [
+    {
+     "with": "DP4, Section 13.5",
+     "note": "DP1 9.3 says sealed contributions are \"immutable\", while DP4 says \"Deletion/revocation MUST propagate with auditable receipts\"."
+    },
+    {
+     "with": "DP22, Section 7.6",
+     "note": "DP22 requires \"governed forgetting\", with \"a record that attenuation occurred\"."
+    }
+   ],
+   "fit": "This is the fix for that contradiction. It matches DP1 19.7, which only asks that records be \"tamper-resistant after defined edit windows\". As filed it already avoids deciding which chapter wins and points to the open question in Section 20.",
+   "placement": "Right place: it replaces the one sentence in 9.3 that says \"immutable\".",
+   "options": [
+    {
+     "id": "a",
+     "type": "narrow",
+     "title": "Change only the word, and leave the cross-references out",
+     "why": "The smallest fix. It removes \"immutable\" and says nothing about DP4 or DP22, so nothing new is claimed about how the three chapters relate.",
+     "text": "After this period, contributions become sealed: protected from silent alteration, attributable, and part of the shared civic memory."
+    },
+    {
+     "id": "b",
+     "type": "consent",
+     "title": "Say outright that a participant's deletion request and governed attenuation still apply",
+     "why": "This decides the precedence that Section 20 leaves open: sealing would not block deletion a participant asks for under DP4 or attenuation a community governs under DP22. The steering record flagged this as a real policy choice, so take it only if the co-editors mean to settle it.",
+     "text": "After this period, contributions become sealed: protected from silent alteration, attributable, and part of the shared civic memory. Sealing does not prevent deletion that a participant requests under DP4 (Section 13.5) or attenuation that a community governs under DP22 (Section 7.6). Each of those leaves a record that the change occurred."
+    }
+   ]
+  },
+  "e6811f89-bbfe-4e46-a42c-33f95f9659c3": {
+   "inputHash": "a7b954db368fb42e",
+   "kind": "conflict",
+   "conflicts": [
+    {
+     "with": "DP4, Section 5.13",
+     "note": "DP4 already carries \"Reference implementation example: PDP-Connect (PDPP)\" with the same two opening paragraphs. This would be a second copy."
+    },
+    {
+     "with": "DP1 itself",
+     "note": "The heading says 13.1 while the rationale says \"placed at §13.4\", and Section 13 has no subsections. \"Verified conformance rung\" and \"Overweb ADR decision\" are not defined in DP1. The citation \"[web:pdpp.dev]\" is a placeholder; DP4 now links pdpp.dev properly."
+    }
+   ],
+   "fit": "The part that is new for DP1 is the mapping of PDPP roles, agreed terms and the trust registry to Sections 9.1, 9.2 and 8.5. The fourth bullet, on range-limited requests and sybil resistance, is a looser match: DP4 5.13 maps the same feature to minimization.",
+   "placement": "After the closing \"opaque legitimacy\" paragraph of Section 13 it reads as an afterthought. DP4 5.13 cross-references \"DP1, Section 9\", so the end of Section 9.2 is where a reader arriving from DP4 would look.",
+   "options": [
+    {
+     "id": "a",
+     "type": "narrow",
+     "title": "Shrink it to a short pointer to DP4 5.13 that keeps only the DP1 mapping",
+     "why": "Removes the duplicate text, the placeholder citations and the undefined terms, and keeps what only this proposal says. The range-limited bullet is left out because DP4 already maps it.",
+     "text": "DP4, Section 5.13 describes PDP-Connect (PDPP), an open specification for moving personal data with consent, as a non-normative reference example. Three of its features show DP1 mechanisms in practice. Its Source, Accessor, and Operator roles bind each transfer to identifiable parties with a declared purpose, which is one realization of action-bound accountability (Section 9.1). Agreed terms are recorded in a form visible to both parties, so later actions can be checked against the original grant (Section 9.2). Identity at its Verified level is anchored in a recognized trust registry, which is one workable form of cross-zone identity signalling (Section 8.5). The example is illustrative. DP1 does not require PDPP."
+    },
+    {
+     "id": "b",
+     "type": "move",
+     "title": "The same short pointer, placed at the end of Section 9.2",
+     "why": "DP4 5.13 points readers to \"DP1, Section 9\". Placing the pointer there makes that cross-reference land on it.",
+     "text": "DP4, Section 5.13 describes PDP-Connect (PDPP), an open specification for moving personal data with consent, as a non-normative reference example. Three of its features show DP1 mechanisms in practice. Its Source, Accessor, and Operator roles bind each transfer to identifiable parties with a declared purpose, which is one realization of action-bound accountability (Section 9.1). Agreed terms are recorded in a form visible to both parties, so later actions can be checked against the original grant (Section 9.2). Identity at its Verified level is anchored in a recognized trust registry, which is one workable form of cross-zone identity signalling (Section 8.5). The example is illustrative. DP1 does not require PDPP.",
+     "passage": "Anonymity from other participants can coexist with extensive visibility to an operator or institution. Identity-system review should distinguish public disclosure, operator observation, and inferred linkage rather than treating a pseudonym as evidence that all three are controlled.",
+     "mode": "insert_after"
+    },
+    {
+     "id": "c",
+     "type": "merge",
+     "title": "Decline here and add the three DP1 mappings to DP4 5.13 instead",
+     "why": "Keeps the example in one chapter. It needs a new proposal on DP4, credited to the same author, adding the Section 9.1, 9.2 and 8.5 mappings to the list DP4 already has."
+    }
+   ]
+  },
+  "3275bc04-4415-467d-9b6a-f9ef7dfffcb8": {
+   "inputHash": "1eac4b8caec5a5d8",
+   "kind": "conflict",
+   "conflicts": [
+    {
+     "with": "DP2, Section 7.1",
+     "note": "DP2 already requires \"per-zone controls for visibility, linkage, and discoverability\", which is this proposal's third sentence."
+    },
+    {
+     "with": "DP8, Section 10.3.1",
+     "note": "DP8 covers discovery \"outside a single ranking system or fixed canon\" and now says \"Listing identifiable members should remain voluntary\", which is the first sentence."
+    }
+   ],
+   "fit": "Two of the three sentences are now said elsewhere. What no chapter says yet is the middle one: discovery should \"minimize unnecessary exposure of membership and origin metadata, particularly where association itself places people at risk\". Consent is already in the text (\"consenting members\", \"Participants should control whether, where, and to whom they are discoverable\").",
+   "placement": "Section 7 of DP1 is about zone conditions and proof of humanity, so a new 7.5 on discovery sits oddly here. DP8 10.3.1 is where discovery lives.",
+   "options": [
+    {
+     "id": "a",
+     "type": "narrow",
+     "title": "Keep only the sentence no chapter has, with pointers to DP2 and DP8",
+     "why": "Removes the overlap with both chapters and keeps the author's distinct point about people for whom association is itself a risk.",
+     "text": "Discovery of communities and members is covered in DP8, Section 10.3.1, and control over who is discoverable in DP2, Section 7.1. Discovery mechanisms should minimize unnecessary exposure of membership and origin metadata, particularly where association itself places people at risk."
+    },
+    {
+     "id": "b",
+     "type": "move",
+     "title": "Decline here and file that one sentence into DP8 10.3.1",
+     "why": "DP8 10.3.1 already says listing members is voluntary and points to DP2 7.1. Adding the metadata sentence there, credited to the same author, gives the idea one home. It needs a new proposal on DP8, because a pad can only move text within its own chapter."
+    }
+   ]
+  },
+  "0ea51398-2d90-4e0d-8158-8e4fe06114fa": {
+   "inputHash": "4cfcbbc05daa522f",
+   "kind": "conflict",
+   "conflicts": [
+    {
+     "with": "Proposal 3ab20604 (DP5, Section 8)",
+     "note": "It repeats the rule \"first-position record, the full stack, or any subset\" and cites the §13.4a that only this proposal would create."
+    },
+    {
+     "with": "DP5, Section 20",
+     "note": "DP5 does not \"treat blockchain anchoring as a requirement, only as one available mechanism\". The MUSTs here bind every resolver, and the first note says \"Bitcoin ordinals could be a practical substrate today\"."
+    },
+    {
+     "with": "DP5, Section 22.10",
+     "note": "Namespace succession is an open question. The note settles it: \"If the substrate dissolves, a new substrate should accommodate existing identifiers via a community-ratified migration.\""
+    },
+    {
+     "with": "DP5, Section 13",
+     "note": "Section 13 is label validation and the in-use rule. \"13.4a\" is outside the numbering, and the text opens with \"§13.4a —\" as running words."
+    }
+   ],
+   "fit": "The first paragraph's stance (no canonical resolver, contention shown, forks not hidden) agrees with 7.2, 10.3 and Section 18. The trouble is its strength and scope, and the two notes.",
+   "placement": "Resolver ordering already has a home in 12.3, \"Canonicality and ordering\", which begins \"Where ordinal inscriptions are used\".",
+   "options": [
+    {
+     "id": "a",
+     "type": "scope",
+     "title": "Scope it to \"where inscriptions are used\", at SHOULD strength, in 12.3, without the two notes",
+     "why": "Scoping it removes the clash with Section 20, because resolvers that do not use inscriptions are no longer bound. SHOULD matches 12.3 and avoids a new conformance surface that Section 21 does not list. It also absorbs the ordering rule from 3ab20604, so that one can be declined as covered. If the co-editors want MUST, change the word back and add a line to Section 21.",
+     "text": "Where inscriptions are used, how much of the ordered record a resolver shows is the resolver's choice. A resolver SHOULD surface inscriptions in the order the substrate determines: the order in which they are registered on the underlying chain, as that chain's protocol defines it. A resolver SHOULD NOT invent or reorder inscriptions. It MAY surface only the first-position record, the full stack, or any subset, and SHOULD publish its depth-selection logic. When a response includes depth, it SHOULD identify the substrate and the chain or namespace the depth applies to.\n\nDifferent resolvers surfacing different depths is the expected condition, not a failure. The participant selects, compares, and routes, and no single resolver is canonical. When the substrate is forked or under contention, the resolver SHOULD show the contention rather than flatten it. A response that hides a fork is a degradation path (Section 18).",
+     "passage": "Where ordinal inscriptions are used, canonicality SHOULD be determined by documented ordering rules, such as lowest qualifying inscription number where adopted, rather than arbitrary string ordering.",
+     "mode": "insert_after"
+    },
+    {
+     "id": "b",
+     "type": "narrow",
+     "title": "File the two notes separately, as an example and as an open question",
+     "why": "The substrate note fits 11.4, which already says inscriptions \"can anchor durable metadata and namespace records\". The sentence on migration when a substrate dissolves fits open question 22.10 as a question, not a decision. Each needs its own proposal, so the first paragraph is not held up by them."
+    }
+   ]
+  },
+  "3ab20604-f3c1-4bdb-b8a2-99b5e0d7166c": {
+   "inputHash": "22cb683d97508a90",
+   "kind": "conflict",
+   "conflicts": [
+    {
+     "with": "Proposal 0ea51398 (DP5)",
+     "note": "The last sentence is the same depth rule, and the rationale \"defers fork behavior and chain-identification contract to §13.4a\", which does not exist."
+    },
+    {
+     "with": "DP5, Section 20 and Sections 11.1 to 11.3",
+     "note": "Section 8 is the reference flow for every resolver. A MUST to \"return inscriptions in substrate-determined order\" presumes an inscription chain, while DP5 does not \"treat blockchain anchoring as a requirement\"."
+    },
+    {
+     "with": "DP5, Section 12.3",
+     "note": "12.3 already says canonicality \"SHOULD be determined by documented ordering rules\" where ordinal inscriptions are used."
+    }
+   ],
+   "fit": "The idea, that order comes from the substrate and not from the resolver, is consistent with the lock-in concern in Section 18. As filed it puts four normative sentences inside step 3 of a seven-step list.",
+   "placement": "Step 3 of the Section 8 list is the wrong place. 12.3 is where ordering lives.",
+   "options": [
+    {
+     "id": "a",
+     "type": "scope",
+     "title": "Leave step 3 alone and put the scoped ordering rule in 12.3",
+     "why": "Limits the rule to resolvers that use inscriptions, at the strength 12.3 already uses, and keeps the seven-step list intact. The depth sentence is left to 0ea51398.",
+     "text": "Where inscriptions are used, a resolver SHOULD return them in substrate-determined order: the order in which they are registered on the underlying chain, as that chain's protocol defines it. A resolver SHOULD NOT invent or reorder inscriptions.",
+     "passage": "Where ordinal inscriptions are used, canonicality SHOULD be determined by documented ordering rules, such as lowest qualifying inscription number where adopted, rather than arbitrary string ordering.",
+     "mode": "insert_after"
+    },
+    {
+     "id": "b",
+     "type": "merge",
+     "title": "Decline this one and let 0ea51398 carry the rule",
+     "why": "The first option on 0ea51398 already includes this ordering rule and the depth rule in one passage in 12.3. Taking that one and declining this avoids saying it twice."
+    }
+   ]
+  },
+  "1692e7b0-758f-46a1-9939-28426127dcb0": {
+   "inputHash": "42f598b20f815f1b",
+   "kind": "clear",
+   "conflicts": [],
+   "fit": "The hidden-cost lens (\"a low price hides costs that other people carry\") extends 6.5, which describes maintenance work \"performed for free\". The author sets his own limit: \"DP6 does not need to solve every social or environmental problem\". The one weak point is the first sentence: \"New Economics for Sustainable Development (NESD)\" appears nowhere else in the book and has no source.",
+   "placement": "The passage it points at is still in 6.5; only the capital letters in \"Meta-Layer\" changed, which is why the pad says it needs re-anchoring. As filed it would also sit between the \"Without community economies\" paragraph and the \"With them\" paragraph that answers it. Below the \"With them\" paragraph keeps that pair together.",
+   "options": [
+    {
+     "id": "a",
+     "type": "move",
+     "title": "Re-anchor it below the \"With them\" paragraph, without the NESD sentence",
+     "why": "Keeps every point the author makes and his stated limit, and drops only the reference that has no source. This is the wording the steering record suggested.",
+     "text": "Valuable work that is already being done, often unpaid or unseen, should be recognized. In commerce that includes community trust, care work, safety, access, learning, creative work, and the helpful use of attention. A sale should not be judged by price alone: DP6 can show when a low price hides costs that other people carry, such as data tracking, pressure to buy, unpaid community work, or weak safety support. DP6 does not need to solve every social or environmental problem; it focuses on clear costs, real choice, and fair community rules.",
+     "passage": "With them, a community can fund its own moderation, compensate its curators and translators, set terms for commerce that depends on its reputation, and sustain itself without a host extracting the difference. That is the point at which DP6 stops being a set of protections against bad commerce and becomes infrastructure for economic self-determination, and the point at which DP17's sustainability and DP20's ownership become achievable rather than aspirational.",
+     "mode": "insert_after"
+    },
+    {
+     "id": "b",
+     "type": "strengthen",
+     "title": "Keep the NESD reference, with a source from the author",
+     "why": "If the link to NESD matters to the author, it needs a citation the reader can follow, as other outside references in the book have. Ask the author for one, then re-anchor the full text below the \"With them\" paragraph.",
+     "text": "This connects DP6 to New Economics for Sustainable Development (NESD), which asks that valuable work already being done, often unpaid or unseen, be recognized. In commerce that includes community trust, care work, safety, access, learning, creative work, and the helpful use of attention. A sale should not be judged by price alone: DP6 can show when a low price hides costs that other people carry, such as data tracking, pressure to buy, unpaid community work, or weak safety support. DP6 does not need to solve every social or environmental problem; it focuses on clear costs, real choice, and fair community rules.",
+     "passage": "With them, a community can fund its own moderation, compensate its curators and translators, set terms for commerce that depends on its reputation, and sustain itself without a host extracting the difference. That is the point at which DP6 stops being a set of protections against bad commerce and becomes infrastructure for economic self-determination, and the point at which DP17's sustainability and DP20's ownership become achievable rather than aspirational.",
+     "mode": "insert_after"
+    }
+   ]
+  },
+  "c92a4d88-caa1-489d-8baa-cfe113838c40": {
+   "inputHash": "8ea357775f5f608d",
+   "kind": "resolves",
+   "conflicts": [
+    {
+     "with": "DP24, Sections 7 and 18",
+     "note": "DP7 10.11 says tray registration \"should declare a tool's name, role, permissions, and availability\". DP24 says clients \"MUST register with a shared launcher when one is present\" and lists \"name, icon, publisher, and requested actions\"."
+    },
+    {
+     "with": "DP2, Section 8.5",
+     "note": "DP2 also describes \"a shared tray\", and DP2 and DP7 point at each other, not at DP24."
+    }
+   ],
+   "fit": "This is a one-sentence pointer that tells builders DP24 holds the rule. It does not say which chapter wins.",
+   "placement": "The sentence it replaces is still in 10.11; only the apostrophe changed, which is why the pad says it needs re-anchoring. That sentence closes the paragraph about Navigator panels, so a pointer added there could be read as being about the Navigator panel. The tray paragraph just above is the clearer place.",
+   "options": [
+    {
+     "id": "a",
+     "type": "move",
+     "title": "Put the pointer at the end of the tray paragraph",
+     "why": "Same content, placed where \"the tray\" is the subject, so it cannot be read as referring to the Navigator panel.",
+     "text": "DP24 (Section 7) calls this tray a shared launcher and sets the registration and coexistence rules for it.",
+     "passage": "An open tray interface can let assistants, wallets, chat tools, and other overlays coexist without competing for the same page space. Registration should declare a tool's name, role, permissions, and availability; claimed priority should not override the participant's choices about display, pinning, expansion, or ordering. Placement should remain adaptable across browsers, devices, and assistive technologies.",
+     "mode": "insert_after"
+    },
+    {
+     "id": "b",
+     "type": "strengthen",
+     "title": "Also say that DP24 makes registration a requirement",
+     "why": "States what each chapter says without ranking them: DP7 describes a pattern, and DP24 Section 18 lists registration among its minimum requirements. A builder then knows the \"should\" here is not the whole story.",
+     "text": "DP24 (Section 7) calls this tray a shared launcher and sets the registration and coexistence rules for it. This section describes the pattern; DP24 (Section 18) makes registering with a shared launcher a requirement for conforming clients.",
+     "passage": "An open tray interface can let assistants, wallets, chat tools, and other overlays coexist without competing for the same page space. Registration should declare a tool's name, role, permissions, and availability; claimed priority should not override the participant's choices about display, pinning, expansion, or ordering. Placement should remain adaptable across browsers, devices, and assistive technologies.",
+     "mode": "insert_after"
+    }
+   ]
+  },
+  "38ae09a3-e14e-4b3c-85cf-80e0315d9afa": {
+   "inputHash": "b5e762785f79b8b8",
+   "kind": "conflict",
+   "conflicts": [
+    {
+     "with": "DP4, Section 5.13",
+     "note": "DP4 already carries the PDPP example with the same introduction, mechanism mapping and conformance text. Its cross-reference line points to \"DP7, Section 10\"."
+    },
+    {
+     "with": "DP7, Section 10 and DP1",
+     "note": "It cites \"DP1's accountable action binding\", which is not a DP1 phrase (DP1 9.1 is \"Action-Bound Accountability\"), and \"The interface contract under DP7 §10\", though Section 10 lists no such operations."
+    }
+   ],
+   "fit": "The numbering objection from the steering record no longer holds: 10.11 and 10.12 are now in the chapter, so 10.13 is the right number. What is specific to DP7 is the layering pattern (operations kept separate from the connector) and the link to receipt logs in 10.4.",
+   "placement": "Right place: the end of Section 10, above Section 11.",
+   "options": [
+    {
+     "id": "a",
+     "type": "narrow",
+     "title": "Keep only what is specific to interoperability and point to DP4 for the rest",
+     "why": "Removes the duplicated introduction and conformance text, fixes the two cross-references that do not resolve, and replaces the placeholder citation with a pointer to DP4, which now links the source. DP4's pointer to \"DP7, Section 10\" then lands on something.",
+     "text": "### 10.13 Reference implementation example: PDP-Connect (PDPP)\n\nThis subsection is non-normative. DP4, Section 5.13 describes PDP-Connect (PDPP), an open specification for moving personal data with the consent of the person it belongs to, and maps it to DP4's consent mechanisms. This subsection adds only what is specific to interoperability. Whether PDPP is adopted for a given Meta-Layer system is that system's decision, not a DP7 requirement.\n\n**Mechanism mapping:**\n\n- Agreed terms visible to both parties correspond to the receipt logs for transfers in Section 10.4.\n- Source, Accessor, and Operator roles with declared purpose and expiration correspond to DP1's action-bound accountability (DP1, Section 9.1).\n\n**Layering pattern:**\n\nA system can keep the operations it exposes (read scopes, grant permissions, expire access, produce receipts, revoke) separate from the connector that adapts those operations to a specific standard. PDPP is then one connector target. Another standard can be added as a second connector without changing what the system itself does."
+    },
+    {
+     "id": "b",
+     "type": "merge",
+     "title": "Decline here and keep the example in DP4 only",
+     "why": "One chapter owns the example. DP4 5.13 would then need its cross-reference to \"DP7, Section 10\" changed or removed, in a separate proposal on DP4."
+    }
+   ]
+  },
+  "dfe0c854-b357-42f3-a267-25498a1d1cc8": {
+   "inputHash": "3cf0ef5f0f5d09b5",
+   "kind": "resolves",
+   "conflicts": [
+    {
+     "with": "DP1 and DP18, Section 5.13",
+     "note": "DP8 16.3 says reputation \"MUST persist across pages, sessions, and supported systems\". DP18 says reputation is portable \"only with context preserved\" and that what travels is \"the evidence of contribution, not a summary judgment of it\"."
+    }
+   ],
+   "fit": "This settles the reading on one zone's state across the surfaces it spans, which is what the failure mode \"governance fragmentation\" is about. Co-editors should know it rewords an existing minimum-alignment MUST.",
+   "placement": "Right place: it replaces the first bullet of 16.3.",
+   "options": [
+    {
+     "id": "a",
+     "type": "narrow",
+     "title": "Separate roles and permissions from reputation",
+     "why": "Roles and permissions keep the plain MUST. Reputation gets its own sentence, so the DP18 limit is stated instead of implied by a semicolon.",
+     "text": "A zone's roles and permissions MUST persist across the pages, sessions, and supported systems that zone spans. Reputation persists within the zone, and what travels to other zones is governed by DP18 (Section 5.13)"
+    }
+   ]
+  },
+  "956ac448-6a7d-4c69-9f01-3e7bcdf8ec7d": {
+   "inputHash": "aa29175bfe270b11",
+   "kind": "conflict",
+   "conflicts": [
+    {
+     "with": "DP24, Sections 5.9, 8 and 9.5",
+     "note": "DP24 owns anchoring. 9.5 says \"Annotating a page without its owner's permission is part of what makes the Meta-Layer independent\", 8.2 defines the level \"Anchor notes to passages\", and 5.9 already requires clients to tell participants \"before they write, when a page supports only page-level notes or none at all\", which is this proposal's last sentence."
+    },
+    {
+     "with": "DP8, Section 10.1",
+     "note": "10.1 describes where governance runs. DP8 states its requirements in Sections 9 and 16, so a MUST and a MUST NOT here would stand alone."
+    }
+   ],
+   "fit": "The rationale's own point is that \"DP24 regulates anchoring (§5.9, §8)\" but \"no DP makes the capability itself a requirement\". That gap is real. The question is which chapter states it and at what strength.",
+   "placement": "One sentence under 10.1 would be the only requirement in DP8's architecture section.",
+   "options": [
+    {
+     "id": "a",
+     "type": "narrow",
+     "title": "In DP8, describe the capability and point to DP24, without MUST",
+     "why": "Removes the clash with DP24 and with the shape of Section 10. DP8 then says what the overlay architecture makes possible, and DP24 keeps the rules.",
+     "text": "Because governance operates through overlays, a contribution can attach to a specific part of a page – a passage of text, an image or a region of it, a moment or segment of audio or video, or a single post on a social platform – and not only to the page as a whole. This does not depend on the page owner's cooperation. DP24 (Sections 5.9, 8, and 9.5) sets the page-capability and step-back rules that apply."
+    },
+    {
+     "id": "b",
+     "type": "move",
+     "title": "Make it a requirement in DP24, beside the page-capability levels",
+     "why": "If the co-editors want fine-grained anchoring to be required, DP24 8.2 is where the levels are defined, and Section 18 is where DP24 keeps its minimum requirements. That needs a new proposal on DP24. This one can then be declined with a pointer to it, or kept in the narrowed form above."
+    }
+   ]
+  },
+  "5ff1437c-1a33-4f9c-98b8-8de5b6c27fe2": {
+   "inputHash": "ed86499bc15524ab",
+   "kind": "resolves",
+   "conflicts": [
+    {
+     "with": "DP9, Section 5.1.7",
+     "note": "5.1.7 says \"Ownership stakes and financial tokens are optional instruments, not conditions of alignment\", but the Section 15 minimum list still says \"align incentives with governance and ownership pathways (DP3, DP20)\"."
+    }
+   ],
+   "fit": "This brings the minimum list into line with 5.1.7, which begins its second paragraph \"Where such pathways exist\". It adds no new requirement.",
+   "placement": "Right place: it replaces one bullet in the Section 15 list.",
+   "options": [
+    {
+     "id": "a",
+     "type": "narrow",
+     "title": "A shorter wording of the same fix",
+     "why": "Says the same thing in fewer words, for a list whose other items are short.",
+     "text": "align incentives with governance (DP3) and with any ownership pathways the program offers (DP20)"
+    }
+   ]
+  },
+  "199e6c70-caf2-4dce-9bfb-edb2bf526fd4": {
+   "inputHash": "4d9325ea4025bca1",
+   "kind": "resolves",
+   "conflicts": [
+    {
+     "with": "DP2, Section 8.5",
+     "note": "DP2 says \"An overlay is a tool that appears on top of a web page, such as an annotation panel, a discussion thread, or an AI assistant.\" DP10's example says an overlay \"is a layer of notes and context that sits on top of a web page\"."
+    }
+   ],
+   "fit": "The fix keeps the beginner-level wording of Maya's example and makes the overlay a tool, as DP2 does.",
+   "placement": "Right place: it changes a few words inside the example in Section 1.",
+   "options": [
+    {
+     "id": "a",
+     "type": "narrow",
+     "title": "Use DP2's verb as well",
+     "why": "DP2 says an overlay \"appears on top of a web page\". Using the same verb leaves no difference between the two glosses.",
+     "text": "an overlay is a tool that appears on top of a web page and adds notes and context"
+    }
+   ]
+  },
+  "617fade2-aa38-4841-8c25-5c3349f6e4b9": {
+   "inputHash": "b6bef8b309984b2f",
+   "kind": "clear",
+   "conflicts": [],
+   "fit": "Connecting present work to \"the decisions, experiments, and people that preceded it\" fits 5.10, which is about communities making their own learning spaces. The phrase \"part of the development stack\" is in a different register from the rest of the section.",
+   "placement": "As filed it creates a \"5.10.1\" after 5.10's closing \"Failure mode\" line. Every other subsection ends on its failure mode, so the new text would trail the section.",
+   "options": [
+    {
+     "id": "a",
+     "type": "narrow",
+     "title": "Add it as one item in 5.10's list",
+     "why": "The steering record suggested this form. It keeps the idea inside the list of learning spaces and needs no new heading.",
+     "text": "- knowledge maps\n- annotated reading paths\n- trusted source collections\n- bridge libraries\n- local civic guides\n- peer learning circles\n- community curricula\n- project-based learning paths\n- lineage records of the decisions, experiments, and people behind a system",
+     "passage": "- knowledge maps\n- annotated reading paths\n- trusted source collections\n- bridge libraries\n- local civic guides\n- peer learning circles\n- community curricula\n- project-based learning paths",
+     "mode": "replace"
+    },
+    {
+     "id": "b",
+     "type": "move",
+     "title": "Keep it as a paragraph, placed before the failure mode, without the heading",
+     "why": "Keeps the author's three points in full sentences, and keeps \"Failure mode\" as the last line of 5.10.",
+     "text": "Learning environments can also sit where participants build, maintain, and pass systems on. Lineage-based learning and nonlinear exploration can connect present work to the decisions, experiments, and people that preceded it. This treats education as a long-term community practice rather than only a sequence of marketable skills.",
+     "passage": "Community-authored learning helps participants see knowledge as something they can contribute to, not only consume.",
+     "mode": "insert_after"
+    }
+   ]
+  },
+  "dddc69fd-18f6-4e5d-8fb6-ecc01feb55c5": {
+   "inputHash": "c61ee8b6d7626820",
+   "kind": "clear",
+   "conflicts": [],
+   "fit": "The objection in the steering record no longer holds. DP7 10.11 now says \"Navigator User Interfaces provide a related pattern for shareable, remixable task and learning flows\", so the reference to DP7 resolves. DP2 8.5 defines the panel. What remains unclear is the opening phrase \"Navigation-standard work\", which DP10 does not define.",
+   "placement": "As filed it follows the sentence that closes Section 16 (\"DP10 will likely mature through multiple component RFCs rather than one monolithic standard\"), so it would trail the conclusion.",
+   "options": [
+    {
+     "id": "a",
+     "type": "move",
+     "title": "Place it before the closing sentence, with both section references",
+     "why": "Replaces the undefined opening phrase with a link to the list of candidates just above, names the two sections where the Navigator pattern is described, and leaves the section's closing sentence last.",
+     "text": "Work on these candidates should test shareable and remixable educational flows, including the Navigator User Interface pattern in DP2 (Section 8.5) and DP7 (Section 10.11). Evaluation should ask whether learners and communities can author their own pathways and carry them between tools.",
+     "passage": "- Shared Meta-Layer Glossary Standard\n- PEARL Badge and Evidence Schema\n- AI Learning Assistant Safety Requirements\n- Learning Feedback Object Standard\n- Credential Recognition and Translation Framework",
+     "mode": "insert_after"
+    }
+   ]
+  },
+  "197e9958-2c71-40e4-8959-35a3f5659744": {
+   "inputHash": "728aeefb2a631803",
+   "kind": "clear",
+   "conflicts": [],
+   "fit": "The general point fits 10.2, which requires authorship to be \"accountable and plural\". The text is carefully limited: such use should \"remain optional and contestable\" and should not \"impose a spiritual framework on others nor substitute for baseline protections\". The open point from the steering record is that the Sefirot would be the only named religious tradition in the book. The rationale says the example is the author's distinctive contribution.",
+   "placement": "As filed it follows the \"Failure mode\" line that closes 10.2. Placing it above that line keeps the failure mode last, as in the other subsections.",
+   "options": [
+    {
+     "id": "a",
+     "type": "strengthen",
+     "title": "Keep the Sefirot, marked as one contributor's example, above the failure mode",
+     "why": "The style guide asks that examples say what they are. Naming it as an example proposed by a contributor keeps the author's contribution and makes clear the book is not adopting one tradition.",
+     "text": "Communities may explore culturally situated scaffolds for ethical deliberation. One example proposed by a contributor is the ten Sefirot from Kabbalah, used to consider balance, empathy, and responsibility without reducing judgment to a single utility measure. Any such scaffold should preserve its provenance, remain optional and contestable, and neither impose a spiritual or cultural framework on others nor substitute for baseline protections.",
+     "passage": "Whoever writes the constitution exercises governing power over everyone the system touches. DP11 requires that authorship be attributable, that the process for revision be stated, and that affected communities have a route to propose, contest, and, within their own zones, tighten provisions (DP12).",
+     "mode": "insert_after"
+    },
+    {
+     "id": "b",
+     "type": "narrow",
+     "title": "Keep the general point only",
+     "why": "The first and last sentences stand on their own. This avoids naming a single tradition, but it removes what the rationale calls the source's \"distinctive optional ethical example\", so ask the author first.",
+     "text": "Communities may explore culturally situated scaffolds for ethical deliberation. Such use should preserve its provenance, remain optional and contestable, and neither impose a spiritual framework on others nor substitute for baseline protections.",
+     "passage": "Whoever writes the constitution exercises governing power over everyone the system touches. DP11 requires that authorship be attributable, that the process for revision be stated, and that affected communities have a route to propose, contest, and, within their own zones, tighten provisions (DP12).",
+     "mode": "insert_after"
+    }
+   ]
+  },
+  "6fff7dda-5adf-456f-bb55-029676e4c085": {
+   "inputHash": "3ad6521d032d461d",
+   "kind": "conflict",
+   "conflicts": [
+    {
+     "with": "DP12, Sections 5.1.7, 5.3 and 5.5",
+     "note": "These three sections were rewritten by accepted proposals, so three of the 23 edits point at text that is gone. The bundle applies all or nothing (\"if the chapter has changed under any of them, nothing is applied\")."
+    }
+   ],
+   "fit": "Some findings no longer hold: 5.3 now carries its own content and is not a restatement of 5.1.1 and 5.1.2.",
+   "placement": "This bundle is being declined and refiled against the current chapter, so no options are offered here.",
+   "options": []
+  },
+  "fde00b02-f8c3-466f-85cc-f473f7b624fc": {
+   "inputHash": "43bee8911f6102b7",
+   "kind": "conflict",
+   "conflicts": [
+    {
+     "with": "DP12, Section 16",
+     "note": "Section 16 now says pilots \"should define the challenge, baseline, affected groups, safeguards, measures of success\" before deployment, and that \"Efficiency gains cannot by themselves establish success where rights or meaningful participation deteriorate\". That covers part of this text in compact form."
+    },
+    {
+     "with": "DP12, Section 17",
+     "note": "It is placed after the chapter's last line. Closing Orientation is a short ending with no new content."
+    },
+    {
+     "with": "Proposal 7be8e721 (DP16, \"7.6 Federated civic pilots\")",
+     "note": "The same civic-pilot theme is open in DP16. Where pilot programme content lives has not been decided."
+    }
+   ],
+   "fit": "What Section 16 does not yet have is the author's core idea: \"Societal Return on Investment\", the seven community-defined measures, and \"Social cohesion should not be measured simply by how often people agree\". The description of a participating city and the six-step cycle is a programme, not a condition a DP12-aligned system meets. As filed the bold markup is broken in many places and cannot be applied.",
+   "placement": "Section 16, after the paragraph on what pilots define before deployment, is where the chapter talks about pilots.",
+   "options": [
+    {
+     "id": "a",
+     "type": "narrow",
+     "title": "A compact paragraph in Section 16 with what is new: Societal ROI and its measures",
+     "why": "Uses the author's own sentences. It adds the definition, the seven measures and the point about cohesion, and leaves out what Section 16 already says and the city programme.",
+     "text": "One way to evaluate such pilots is societal return on investment (Societal ROI): whether technological investments produce meaningful, measurable improvements in people's lives, communities, and collective capacity to advance together. Communities define the measures before deployment. These could include human agency, public participation, community well-being, trust and accountability, equity and accessibility, social cohesion and belonging, and collective capacity.\n\nSocial cohesion is not measured by how often people agree. Success means more people having the opportunity, confidence, and willingness to participate, not everyone arriving at the same conclusion. Communities help define what progress means and evaluate whether it is being achieved, rather than accepting the measurements selected by technology providers or government administrators.",
+     "passage": "Before deployment, pilots should define the challenge, baseline, affected groups, safeguards, measures of success, responsible decision-makers, and conditions for stopping or revising the trial. Evaluation should include costs, unintended effects, disagreements, and whether feedback changed practice. Efficiency gains cannot by themselves establish success where rights or meaningful participation deteriorate. Experiments must remain within their authorized scope; changes to that scope follow the ratification and emergency procedures above.",
+     "mode": "insert_after"
+    },
+    {
+     "id": "b",
+     "type": "move",
+     "title": "The full text, with the markup repaired, as a subsection of Section 16",
+     "why": "Keeps every point in the author's words. Only the markup, a few sentence joins and the first-person \"we\" and \"us\" are changed, to match the book's third-person voice. It is long for a Path section, so the co-editors may prefer the compact form.",
+     "text": "### 16.1 Prototyping community-governed AI and measuring societal ROI\n\nHow can community-based AI governance move from a principle to something people can test, measure, and improve?\n\nOne possibility is to establish a citizen-led, AI-enhanced civic prototype in a participating city. Rather than creating an entirely new technological system, the prototype could connect existing tools, local institutions, technical expertise, and community knowledge to address real public challenges.\n\nResidents, educators, workers, businesses, civic organizations, public officials, and AI experts could collaborate around issues such as housing affordability, education, agriculture, and public services. AI could help summarize evidence, explain proposals, translate information, identify competing perspectives, and make complex information more accessible.\n\n**The people affected by these systems must have a meaningful role in governing them.**\n\nThis provides a practical connection between three Desirable Properties:\n\n- **DP12 – Community-based AI Governance:** Communities help establish, review, challenge, and revise the rules governing civic AI.\n- **DP4 – Data Sovereignty and Privacy:** Individuals retain meaningful control over their personal information, identity, and consent.\n- **DP13 – AI Containment:** AI systems operate within transparent, enforceable boundaries, with human oversight, accountability, and mechanisms for correction.\n\n**From principles to practice**\n\nA participating city could begin with one clearly defined community challenge. Residents and relevant experts would work together to identify the problem, establish safeguards, determine what should be tested, and define measurable outcomes. AI would assist with understanding and coordination, while people retain responsibility for consequential decisions.\n\nThe process would follow a transparent cycle: listen, deliberate, prototype, test, measure, improve.\n\nParticipation should be voluntary, accessible, and welcoming to people with different backgrounds, beliefs, abilities, and levels of technological understanding. The objective is not to manufacture agreement, but to create common ground where differences can be expressed respectfully and people can work toward shared solutions.\n\nFindings, disagreements, limitations, and lessons learned would be documented so the community could evaluate the results and revise its approach.\n\n**Measuring societal ROI**\n\nTraditional return on investment measures financial value. When AI becomes part of public life, financial efficiency alone cannot tell whether a system is advancing society.\n\n**Societal return on investment (Societal ROI) asks whether technological investments produce meaningful, measurable improvements in people's lives, communities, and collective capacity to advance together.**\n\nA civic AI prototype should therefore establish community-defined measures of success before deployment. These could include:\n\n- **Human agency:** Do residents gain greater understanding, choice, and influence over decisions affecting their lives?\n- **Public participation:** Are more people able and willing to participate, including those historically excluded?\n- **Community well-being:** Are outcomes improving in affordability, education, health, employment, and access to services?\n- **Trust and accountability:** Can people understand, question, challenge, and correct AI-assisted processes?\n- **Equity and accessibility:** Are benefits reaching different communities, or concentrating among those already advantaged?\n- **Social cohesion and belonging:** Are people from different backgrounds finding common ground, building trust across differences, and feeling comfortable participating?\n- **Collective capacity:** Is the community becoming better equipped to cooperate, navigate disagreement, make informed decisions, and solve future challenges?\n\n**Measuring connection without enforcing agreement**\n\nSocial cohesion should not be measured simply by how often people agree. **A healthy civic ecosystem makes room for disagreement without turning differences into division.**\n\nEvaluation could examine whether participants feel heard and respected, whether previously disconnected groups are participating, whether people trust the fairness of the process, and whether collaboration continues across differences. Both participation data and voluntary, privacy-respecting community feedback could help assess these outcomes.\n\nSuccess would mean more people having the opportunity, confidence, and willingness to participate, not everyone arriving at the same conclusion.\n\nSocietal ROI should include meaningful feedback from affected residents, transparent evidence, and comparisons against conditions before implementation. It should also account for unintended consequences, costs, and tradeoffs. A system that improves efficiency while reducing privacy, trust, belonging, or meaningful participation cannot automatically be considered a societal success.\n\n**Communities should help define what progress means and evaluate whether it is being achieved, not simply accept the measurements selected by technology providers or government administrators.**\n\n**Building a replicable civic ecosystem**\n\nThe objective is not to establish one ideal technological city. It is to develop a practical, adaptable framework through which communities can responsibly test emerging technologies while retaining meaningful authority over their use.\n\nSuccessful approaches could be documented and shared across municipalities, allowing other communities to learn from the evidence, adapt governance rules to local needs, and independently evaluate outcomes.\n\n**The goal is not simply for AI to serve communities, but for communities to govern how AI serves them and determine whether it is genuinely advancing their collective well-being.**\n\nBy connecting community governance, social cohesion, and measurable societal ROI, communities can begin moving from promises of technological abundance toward demonstrated human progress.\n\n**The ultimate measure of advancement is not only what technology enables people to accomplish, but what it helps them become capable of accomplishing together.**",
+     "passage": "Before deployment, pilots should define the challenge, baseline, affected groups, safeguards, measures of success, responsible decision-makers, and conditions for stopping or revising the trial. Evaluation should include costs, unintended effects, disagreements, and whether feedback changed practice. Efficiency gains cannot by themselves establish success where rights or meaningful participation deteriorate. Experiments must remain within their authorized scope; changes to that scope follow the ratification and emergency procedures above.",
+     "mode": "insert_after"
+    },
+    {
+     "id": "c",
+     "type": "scope",
+     "title": "Hold the city programme for the cross-DP use cases chapter",
+     "why": "The 30 November ballot approved a chapter of cross-DP use cases and pilot demonstrations. The participating-city description connects DP12, DP4 and DP13, as the text itself says, so it fits there, with the compact paragraph staying in DP12. Decide this together with the DP16 pilot proposal."
+    }
+   ]
+  },
+  "753e6149-16db-4f20-aa9f-dfba61447a85": {
+   "inputHash": "fc4004f00b5a93c5",
+   "kind": "clear",
+   "conflicts": [],
+   "fit": "The concern is that governance rules could be used as \"an open-ended mandate to filter human speech\". DP12 has no sentence on that. The terms \"information-transfer rules\", \"concentrated narrative control\" and \"institutional surveillance\" are not used elsewhere in DP12. The one approval was qualified: \"Clarifying how communities can challenge improper information control would strengthen this addition.\"",
+   "placement": "5.10 is about moving policies, decisions, credentials and receipts between systems. This text changes the subject after \"Portability without enforceability or authority is non-compliant with DP12.\" It states a limit on what governance may do, which is what Section 13, Non-Goals, is for.",
+   "options": [
+    {
+     "id": "a",
+     "type": "move",
+     "title": "Make it one line in Section 13, Non-Goals",
+     "why": "Says the limit where the chapter lists its limits, in the words of the proposal's second sentence.",
+     "text": "- guarantee unanimous agreement or optimal decisions\n- eliminate expert roles or moderation\n- replace legal systems or jurisdictional obligations\n- mandate a single governance mechanism or tooling stack\n- license open-ended filtering of participant speech; access and routing conditions need an explicit purpose and authority",
+     "passage": "- guarantee unanimous agreement or optimal decisions\n- eliminate expert roles or moderation\n- replace legal systems or jurisdictional obligations\n- mandate a single governance mechanism or tooling stack",
+     "mode": "replace"
+    },
+    {
+     "id": "b",
+     "type": "strengthen",
+     "title": "Keep both sentences in Section 13 and add how communities can challenge such a rule",
+     "why": "This answers the approving co-editor's note. Section 14 already requires \"accessible standing for affected people to seek review of decisions\" (Section 10.1), so the added sentence points there.",
+     "text": "Rules that govern how information moves are held to the same limit. They should make concentrated narrative control and institutional surveillance contestable rather than reproduce them across systems. Access and routing conditions need an explicit purpose and authority, not an open-ended mandate to filter human speech. Affected participants can seek review of such a rule (Section 10.1).",
+     "passage": "It defines conditions for **legitimate, executable governance**.",
+     "mode": "insert_after"
+    }
+   ]
+  },
+  "46d7a789-e1d8-4cfd-97c4-316299fcecbf": {
+   "inputHash": "fd11054f1e4fccfa",
+   "kind": "resolves",
+   "conflicts": [
+    {
+     "with": "DP12, Section 10.4",
+     "note": "DP13 8.1 says \"Updated rules are enforced immediately\". DP12 requires \"notice periods before enforcement begins, proportional to the change's impact\"."
+    }
+   ],
+   "fit": "This is one of a pair with ad45aa5c, which fixes the same word in Section 9. They should be decided together. Removing \"immediately\" does not slow safety responses: Section 9 separately lets communities \"pause or quarantine classes of agents and integrations\".",
+   "placement": "Right place: it replaces the last step of the 8.1 list.",
+   "options": [
+    {
+     "id": "a",
+     "type": "strengthen",
+     "title": "Name the notice period here too, as the Section 9 fix does",
+     "why": "The Section 9 fix says \"after any notice period\". Saying it in 8.1 as well makes the two read the same.",
+     "text": "Updated rules are enforced from their effective date, after any notice period and without release-cycle lag (DP13)"
+    }
+   ]
+  },
+  "ad45aa5c-b61d-4855-a1d1-e03a76fb9851": {
+   "inputHash": "3c6f15cac43669c0",
+   "kind": "resolves",
+   "conflicts": [
+    {
+     "with": "DP12, Section 10.4",
+     "note": "DP13 Section 9 says revisions \"take effect immediately\". DP12 requires \"notice periods before enforcement begins\"."
+    }
+   ],
+   "fit": "The wording \"reach runtime on their effective date\" keeps what DP13 means, that runtime should not lag governance by a release cycle, and respects DP12's notice. It is one of a pair with 46d7a789 and should be decided with it.",
+   "placement": "Right place: it replaces the last bullet of the communities list in Section 9. No change suggested.",
+   "options": []
+  },
+  "b632bff9-694e-489c-85dc-6d2ef834a853": {
+   "inputHash": "3405a1bfa3dd0f02",
+   "kind": "conflict",
+   "conflicts": [
+    {
+     "with": "DP13, Section 5",
+     "note": "Every condition in Section 5 can be observed and enforced from outside, at \"the execution boundary\". This adds a condition about what an agent's prediction and value systems \"are grounded in\", which cannot be checked there."
+    },
+    {
+     "with": "DP13, Sections 6.8 and 13",
+     "note": "The same thesis is already in the chapter in milder form. 6.8 says \"External limits on amplification reduce the damage but cannot correct what the agent was trained to value\", and the open questions ask \"how to specify and test truth constraints on the prediction and value systems of learning agents\"."
+    },
+    {
+     "with": "Current practice",
+     "note": "The steering record notes that \"treated as unstable by default, kept in a restricted tier\" would apply to every current production model, since none can show such grounding."
+    }
+   ],
+   "fit": "The opening sentence, \"External containment is not internal stability\", names a real limit of Section 5 and agrees with 6.8. The two-part model of an agent is stated as fact, and the default restricted tier is a policy the chapter has not adopted.",
+   "placement": "Directly after the Section 5 list is the right place for a sentence about what that list leaves out.",
+   "options": [
+    {
+     "id": "a",
+     "type": "narrow",
+     "title": "Turn the requirement into a disclosure, in Section 5's own terms",
+     "why": "Section 5 ends: \"Where a dimension cannot be enforced in a given deployment, that gap is a disclosure obligation\". This applies the same rule to grounding. It keeps the author's distinction and his test (observed consequences, not approval), without the agent model or the default tier.",
+     "text": "External containment is not internal stability. A system that claims containment should also state, for each autonomous AI actor, what is known about how the actor's predictions and values are grounded in observed consequences rather than in human approval or narrative coherence. Where that cannot be shown, the gap is disclosed, like any other gap in this section."
+    },
+    {
+     "id": "b",
+     "type": "consent",
+     "title": "Make the restricted tier a choice each community can make",
+     "why": "Section 9 already lets communities \"set containment tiers and default postures per zone\" and \"require attestation or restricted execution for high-risk capabilities\". This keeps the author's consequence as something a community may adopt, not a default for everyone.",
+     "text": "External containment is not internal stability. A system that claims containment should also state, for each autonomous AI actor, what is known about how the actor's predictions and values are grounded in observed consequences rather than in human approval or narrative coherence. Where that cannot be shown, the gap is disclosed. A community may treat such an actor as unstable and keep it in a restricted tier, as it may for any high-risk capability (Section 9)."
+    },
+    {
+     "id": "c",
+     "type": "move",
+     "title": "Leave Section 5 as it is and rely on 6.8 and the open question",
+     "why": "If the co-editors think the chapter already carries the point, this can be declined with a note pointing the author to 6.8 and to the open question on truth constraints, which came from the same review."
+    }
+   ]
+  },
+  "f7c6d411-b47c-4641-87fe-eeba778533e8": {
+   "inputHash": "a4fd2e4f553b9342",
+   "kind": "resolves",
+   "conflicts": [
+    {
+     "with": "DP15, Section 14.10",
+     "note": "6.7 says a system with a single-provider dependency \"does not satisfy DP15\". The minimum-alignment rule says that where independence is not yet achievable, the dependency \"MUST be disclosed together with a documented migration path and a bounded blast-radius statement\"."
+    }
+   ],
+   "fit": "The fix is right, but its reference is out of date. It cites \"§12.10\". The independence rule is now Section 14.10, and Section 12 is \"Relationship to Other Desirable Properties\". DP15 also no longer uses the section sign.",
+   "placement": "Right place: it extends the last sentence of 6.7.",
+   "options": [
+    {
+     "id": "a",
+     "type": "strengthen",
+     "title": "Fix the reference to Section 14.10 and split the long sentence",
+     "why": "Points at the section that holds the rule today, and names all three things that section requires. Two sentences are easier to read than one of forty-five words.",
+     "text": "A system whose verification collapses because one attestation, identity, or witnessing service fails does not satisfy DP15. The only exception is the interim dependency that Section 14.10 allows: one that is disclosed, with a documented migration path and a bounded blast-radius statement."
+    }
+   ]
+  },
+  "21fc9a86-2280-42b4-bdbf-7649953fee29": {
+   "inputHash": "73cd6647d2a141e5",
+   "kind": "clear",
+   "conflicts": [],
+   "fit": "The text is carefully limited: \"a route for collaboration, not evidence of W3C endorsement or a prerequisite for independent conforming implementations\". The difficulty is the subject. It is about \"registration and tray-coordination specifications\", and the word \"tray\" does not appear in DP16.",
+   "placement": "DP16's path lists roadmap artefacts, milestone receipts and retrospectives. Overlay registration now lives in DP24 (Section 7, and 14.4 \"Launcher registration protocol\"), with the tray pattern in DP7 10.11. DP24's own Path Toward ML-RFC (Section 20) is the natural home.",
+   "options": [
+    {
+     "id": "a",
+     "type": "move",
+     "title": "Decline here and file it in DP24, Section 20, using DP24's word \"launcher\"",
+     "why": "A pad can only move text within its own chapter, so this needs a new proposal on DP24, credited to the same author. Suggested wording: \"Cross-browser overlay work could use an open standards venue, such as a proposed W3C Community Group, to develop the launcher registration and coexistence specifications in Section 7. This is a route for collaboration, not evidence of W3C endorsement or a prerequisite for independent conforming implementations.\""
+    }
+   ]
+  },
+  "7be8e721-2948-4be5-9215-1b1ec08c5b03": {
+   "inputHash": "0f321b766e18134f",
+   "kind": "conflict",
+   "conflicts": [
+    {
+     "with": "DP20",
+     "note": "It says \"city/citizen ownership arrangements addressed in DP20\". DP20 has no passage on municipal, city or citizen ownership, so the pointer leads nowhere."
+    },
+    {
+     "with": "DP16, Section 7.5",
+     "note": "7.5 already requires that \"sequencing and selection criteria are published, along with what earlier cohorts are expected to absorb in risk and what later cohorts gain\", which is most of the second paragraph."
+    },
+    {
+     "with": "Proposal fde00b02 (DP12) and DP12, Section 16",
+     "note": "Civic-pilot programme content is also proposed in DP12, and Section 16 of DP12 now describes live governance pilots. DP19 5.14, \"Municipal and civic engagement\", covers the municipal side."
+    }
+   ],
+   "fit": "What is specific to DP16 here is that federated trials \"share reusable development and evidence rather than repeat isolated setup\" and that reuse should \"not imply that one city's result automatically generalizes\". Neither is in 7.5.",
+   "placement": "After 7.5 is the right neighbourhood. Whether it needs its own subsection is the question.",
+   "options": [
+    {
+     "id": "a",
+     "type": "narrow",
+     "title": "Keep 7.6, without the DP20 pointer and without repeating 7.5",
+     "why": "Removes the cross-reference that does not resolve and points to 7.5 for what 7.5 already says. \"European municipal frameworks\" stays as the author's proposed starting context.",
+     "text": "### 7.6 Federated civic pilots\n\nMunicipal pilots can test civic feedback, participatory governance, youth literacy, and cross-regional collaboration across different local conditions. European municipal frameworks are one proposed starting context.\n\nFederated trials should share reusable development and evidence rather than repeat isolated setup. Cohort selection follows Section 7.5 and also documents actual participation, funding, and governance conditions. Reuse should preserve differences among contexts, not imply that one city's result automatically generalizes."
+    },
+    {
+     "id": "b",
+     "type": "scope",
+     "title": "Fold the two new points into 7.5 as two sentences",
+     "why": "Keeps only what 7.5 lacks, with no new subsection and no programme content, which leaves the question of where pilots live to be settled once for the book.",
+     "text": "Federated trials across municipalities or communities should share reusable development and evidence rather than repeat isolated setup. Reuse should preserve differences among contexts, not imply that one city's result automatically generalizes.",
+     "passage": "Where rollout proceeds by community, zone, or region, sequencing and selection criteria are published, along with what earlier cohorts are expected to absorb in risk and what later cohorts gain.",
+     "mode": "insert_after"
+    }
+   ]
+  },
+  "c65d6f84-fb69-4af8-a5e7-517f45168542": {
+   "inputHash": "60fb22f0dfde28b2",
+   "kind": "resolves",
+   "conflicts": [
+    {
+     "with": "DP17, Section 7.2 and DP8",
+     "note": "5.6 says participation \"SHOULD be proportional to stake\". 7.2 says \"Financial holding must not silently convert into governance authority\"."
+    }
+   ],
+   "fit": "The fix reads \"stake\" as how much a community is affected, which follows from 5.6's own failure mode: communities that \"bear impact without influence\". This is the only place DP17 uses the word, so the co-editors should confirm that is the intended meaning.",
+   "placement": "Right place. One detail: DP17 writes cross-references as \"(Section 3.2)\", not \"(7.2)\".",
+   "options": [
+    {
+     "id": "a",
+     "type": "narrow",
+     "title": "Replace the word \"stake\" instead of defining it",
+     "why": "One sentence instead of two, with no term left to be misread, and the reference in the chapter's own style.",
+     "text": "Participation SHOULD be proportional to how much a community is affected by the decision, and to responsibility or role, not to the size of its financial holding (Section 7.2)."
+    }
+   ]
+  },
+  "33898fae-bdc4-4a5c-9914-e8edff5fa9be": {
+   "inputHash": "ccebe5d3048a7136",
+   "kind": "clear",
+   "conflicts": [],
+   "fit": "The comment asked for \"Wikipedia or other widely known examples as a short case study\". The draft answers with environmental cost: \"balancing reliable access with the environmental cost of infrastructure\". DP17 is about funding. The list just above this sentence is about \"underpaid or unpaid contributors\", \"boom-bust funding cycles\" and \"governance systems without budget authority\". So the example illustrates a different kind of sustainability from the one the chapter means.",
+   "placement": "The end of the Problem Statement is a reasonable place. The chapter's other examples are single lines that start with \"**Example:**\".",
+   "options": [
+    {
+     "id": "a",
+     "type": "strengthen",
+     "title": "Make the case study about how Wikipedia is funded",
+     "why": "That is what would illustrate DP17. It needs a Wikimedia source on funding in place of the environmental page, chosen by the author or a co-editor, so no text is drafted here."
+    },
+    {
+     "id": "b",
+     "type": "narrow",
+     "title": "Format it as one \"Example\" line, as the rest of the chapter does",
+     "why": "Whichever source is used, a one-line example in the chapter's existing form will read as part of the chapter, not as an aside."
+    }
+   ]
+  },
+  "9d17433a-4987-4544-9eea-97806bbc1ee1": {
+   "inputHash": "0cf7e5423d41fc78",
+   "kind": "clear",
+   "conflicts": [],
+   "fit": "The comment asked whether \"first-class concerns\" is a term of art and suggested \"fundamental requirements\". The rationale says the change keeps \"the requirement's strength\", but it also changes \"must\" to \"MUST\". The Core Principle is written in lower case, so that is a change in strength as the book uses capitals. The same term also stays two sections earlier: \"DP17 reframes sustainability as a first-class design constraint\".",
+   "placement": "Right place: it replaces one sentence in Section 4.",
+   "options": [
+    {
+     "id": "a",
+     "type": "narrow",
+     "title": "Change the wording only, and keep \"must\" in lower case",
+     "why": "Does what the comment asked and nothing more.",
+     "text": "Funding must support governance, safety, infrastructure, and community development as fundamental requirements."
+    }
+   ]
+  },
+  "3dc62044-47d8-4ae2-b871-dc91b8bc3591": {
+   "inputHash": "7dd4c90e9bb7c403",
+   "kind": "clear",
+   "conflicts": [],
+   "fit": "A lighter profile fits Section 15, which calls its statements \"non-normative\" and \"an assessment aid rather than as a conformance test\". The four essentials named (\"visible feedback routing, scoped reputation, decay, and a way to appeal\") are all items in the Section 15 list. It also answers \"steward overload\", which Section 9.2 names.",
+   "placement": "The proposal points at the Open Questions list in Section 16, and that list has since changed capital letters, so the pad says it needs re-anchoring. The approving co-editor's note said it belongs at the end of Section 15, after 15.8.",
+   "options": [
+    {
+     "id": "a",
+     "type": "move",
+     "title": "Re-anchor it after 15.8, as the approving co-editor asked",
+     "why": "Same text, in the section it is about.",
+     "passage": "The rules governing feedback and reputation are published, versioned, and amendable through the zone's governance process, with a record of who changed what and why.",
+     "mode": "insert_after"
+    },
+    {
+     "id": "b",
+     "type": "strengthen",
+     "title": "Give it a heading and tie the four essentials to the list above",
+     "why": "A heading lets small communities find it. Naming the list makes clear the profile is a subset of Section 15, not a separate standard.",
+     "text": "### 15.9 A lighter profile for small communities\n\nReceipts, stewards, appeals, and audits are a lot for a small group to run. A lighter profile for small communities keeps four essentials from the list above: visible feedback routing, scoped reputation, decay, and a way to appeal. The rest can be added as the community grows.",
+     "passage": "The rules governing feedback and reputation are published, versioned, and amendable through the zone's governance process, with a record of who changed what and why.",
+     "mode": "insert_after"
+    }
+   ]
+  },
+  "c9fce930-b424-4177-bd23-9a537c073fe7": {
+   "inputHash": "53822d246e43024b",
+   "kind": "conflict",
+   "conflicts": [
+    {
+     "with": "DP3",
+     "note": "It cites \"A shared opt-in A/B capability, described in DP3\". DP3 describes no such capability. The closest text is DP3 6.5, \"Circuit breakers and staged rollout\", which deploys changes \"to a bounded population or zone before general application\"."
+    },
+    {
+     "with": "DP18, Section 7",
+     "note": "The second sentence is already covered: \"Reputation must not become a pretext for continuous behavioral surveillance.\""
+    }
+   ],
+   "fit": "Comparing defined variants and feeding the results into the learning record fits 5.15, which lists what an experiment should define. The proposal's own word \"opt-in\" is the consent safeguard, and it can be stated here without depending on DP3.",
+   "placement": "Right place: it follows the sentence in 5.15 about trying new mechanisms.",
+   "options": [
+    {
+     "id": "a",
+     "type": "consent",
+     "title": "State the opt-in rule here and drop the pointer to DP3",
+     "why": "Removes the reference that leads nowhere and keeps the author's two points: comparison of variants feeds the learning record, and taking part is opt-in.",
+     "text": "Where maintainers or third-party developers compare defined variants of a mechanism, taking part in the comparison should be opt-in, and the results feed into this learning record. Real-time feedback does not authorize unrestricted collection of participant activity."
+    },
+    {
+     "id": "b",
+     "type": "narrow",
+     "title": "Point to what DP3 does have: staged rollout",
+     "why": "DP3 6.5 is the nearest existing mechanism. This keeps a link to DP3 that resolves.",
+     "text": "Where maintainers or third-party developers compare defined variants of a mechanism, taking part in the comparison should be opt-in, and the results feed into this learning record. DP3 (Section 6.5) covers staged rollout to a bounded population with halt conditions."
+    }
+   ]
+  },
+  "38c50b0b-366c-4197-9bf9-5be92ebf4872": {
+   "inputHash": "1e4b0d6c127285ae",
+   "kind": "clear",
+   "conflicts": [],
+   "fit": "The summary is accurate to the chapter and reads well on its own. The steering record held it back because no chapter had a plain-language opener. One now does: Section 1 of DP8 ends with a paragraph that begins \"In plain terms: a community is any group of people who choose to share rules\".",
+   "placement": "The sentence it points at is still the first line of Section 1; only the capital letters in \"Meta-Layer\" changed, which is why the pad says it needs re-anchoring. Placing it above that line puts a paragraph before the chapter names its property. DP8 puts its plain-terms paragraph at the end of Section 1.",
+   "options": [
+    {
+     "id": "a",
+     "type": "move",
+     "title": "Place it at the end of Section 1, opening with \"In plain terms:\", as DP8 does",
+     "why": "Follows the one precedent in the book and keeps the formal opening sentence first.",
+     "text": "In plain terms: DP18 is about how a community listens and how it remembers. When people speak up, they should be able to see what happened to what they said. When someone does good work or causes harm, the community should remember it in the place where it happened, without turning it into a single score that follows them everywhere. And people should always be able to question that memory, repair their mistakes, and grow past them.",
+     "passage": "If DP18 is weak, predictable failures follow: communities ask for feedback but do not act on it; reputation becomes a vanity metric; harmful actors launder trust across contexts; contributors burn out because recognition is invisible; AI systems optimize for shallow approval signals; and governance adapts only after legitimacy breaks.",
+     "mode": "insert_after"
+    }
+   ]
+  },
+  "5e69a8c9-a783-4ab2-8ff9-4628b2c97b5d": {
+   "inputHash": "654a2dd7b44a544d",
+   "kind": "conflict",
+   "conflicts": [
+    {
+     "with": "Introduction, Section 10.4",
+     "note": "The rationale says the terms are explained nowhere in the book. Section 10.4, \"ML-Drafts as a Living Process\", explains both: chapters are \"published as ML-Drafts to signal that they are works in progress\", and promotion to ML-RFCs happens \"only where rough consensus emerges over time\"."
+    },
+    {
+     "with": "Every other chapter",
+     "note": "Each chapter has a Path Toward ML-RFC section. A definition in DP18 alone would make it the odd one out. The sentence \"The naming borrows from the internet's long-standing Request for Comments documents\" is a claim the book does not make anywhere else."
+    }
+   ],
+   "fit": "The underlying point is fair: a reader who starts at Section 17 does not know the two terms.",
+   "placement": "The sentence it points at is still the first line of Section 17; only the capital letters in \"Meta-Layer\" changed, which is why the pad says it needs re-anchoring.",
+   "options": [
+    {
+     "id": "a",
+     "type": "narrow",
+     "title": "A short gloss in the Introduction's own words, with a pointer to it",
+     "why": "Gives the reader the meaning without a second, different definition, and without the naming claim.",
+     "text": "In plain terms, an ML-Draft is a work in progress, meant to evolve through critique, experimentation, and lived experience. An ML-RFC is a more formal consensus document, reached only where rough consensus emerges over time (Introduction, Section 10.4). The lists below describe what DP18 needs before it can make that move.",
+     "passage": "DP18 is currently an ML-Draft and serves as exploratory scaffolding for how feedback loops and reputation can function as accountable learning infrastructure in the Meta-Layer.",
+     "mode": "insert_after"
+    },
+    {
+     "id": "b",
+     "type": "scope",
+     "title": "Decline here and define the terms once, in the chapter glossaries",
+     "why": "The Version 1.1 chapter glossaries are open for review now. Adding \"ML-Draft\" and \"ML-RFC\" there, in the Introduction's words, serves every chapter's Path section and not only DP18's."
+    }
+   ]
+  },
+  "a01b6976-d026-4559-ab33-9aef2b2ba8bf": {
+   "inputHash": "d4b268b4bc1fea82",
+   "kind": "conflict",
+   "conflicts": [
+    {
+     "with": "Proposal 0dbcc417 (DP21, Section 5.4)",
+     "note": "This asks, as an open question, \"Can a contribution originate in a non-text format and remain authoritative in that format?\" The other proposal, from the same comment thread, answers it with a MUST: \"The Meta-Layer MUST allow contributions from non-text modalities to remain authoritative in their original form.\" Both cannot go in as they stand."
+    }
+   ],
+   "fit": "Both questions suit Section 14. The rationale says it uses \"format\" where the commenter wrote \"modality\"; DP21's own word is \"modality\".",
+   "placement": "It points at the Section 14 heading, so it would land between the heading and the list, and it is written as a \"-\" bullet while the list is numbered 1 to 14.",
+   "options": [
+    {
+     "id": "a",
+     "type": "narrow",
+     "title": "Add both as numbered questions 15 and 16 at the end of the list",
+     "why": "Fixes the form and uses the chapter's word \"modality\". Take this if the co-editors want the authority question left open, and then lower or decline the MUST in 0dbcc417.",
+     "text": "15. Who governs the semantic object schema?\n16. Can a contribution originate in a non-text modality and remain authoritative in that form?",
+     "passage": "1. What minimum semantic object model enables modality-independent rendering?\n2. How should trust signals map across visual, audio, haptic, spatial, and assistive forms?\n3. What is the standard way to express uncertainty in voice interfaces?\n4. What sensor permissions should be mandatory to disclose?\n5. How should AR overlays represent governance zone, source, and dispute status?\n6. What accessibility conformance standards should apply to Meta-Layer overlays?\n7. How should multi-modal feedback objects be structured?\n8. How should participant sensory preferences be stored and ported?\n9. What are safe defaults for ambient interfaces?\n10. How should systems indicate stale or desynchronized modality states?\n11. How should AI summaries be audited for modality-specific distortion?\n12. What physical-world safety constraints should apply to AR and haptic interactions?\n13. How should multi-modal systems operate in low-bandwidth or crisis conditions?\n14. What rights should participants have when modality-specific limitations affect governance participation?",
+     "mode": "insert_after"
+    },
+    {
+     "id": "b",
+     "type": "scope",
+     "title": "Keep only the schema-governance question",
+     "why": "Take this if the co-editors accept the MUST in 0dbcc417. The second question would then be settled, and only the first stays open.",
+     "text": "15. Who governs the semantic object schema?",
+     "passage": "1. What minimum semantic object model enables modality-independent rendering?\n2. How should trust signals map across visual, audio, haptic, spatial, and assistive forms?\n3. What is the standard way to express uncertainty in voice interfaces?\n4. What sensor permissions should be mandatory to disclose?\n5. How should AR overlays represent governance zone, source, and dispute status?\n6. What accessibility conformance standards should apply to Meta-Layer overlays?\n7. How should multi-modal feedback objects be structured?\n8. How should participant sensory preferences be stored and ported?\n9. What are safe defaults for ambient interfaces?\n10. How should systems indicate stale or desynchronized modality states?\n11. How should AI summaries be audited for modality-specific distortion?\n12. What physical-world safety constraints should apply to AR and haptic interactions?\n13. How should multi-modal systems operate in low-bandwidth or crisis conditions?\n14. What rights should participants have when modality-specific limitations affect governance participation?",
+     "mode": "insert_after"
+    }
+   ]
+  },
+  "970de64c-3da8-45c8-bae0-9ec1a54a4d65": {
+   "inputHash": "e0fd83fd1e0ce90a",
+   "kind": "conflict",
+   "conflicts": [
+    {
+     "with": "DP21, Section 7.2",
+     "note": "The list is scoped by its first line: \"Multi-modal agency means participants shape how they are addressed and sensed\". Every existing item is about modality, sensors, cues or leaving an immersive context. This item is about passages and clients."
+    },
+    {
+     "with": "DP24, Section 10",
+     "note": "DP24 already lists what participants can do with anchors, such as \"see when a note's passage has changed or its anchor has detached, and read the original quote\". A right to follow a passage would sit beside that."
+    }
+   ],
+   "fit": "The rationale states the real gap: \"§5.12 requires shared identifiers across modalities, but not across clients\", so \"each passage splits into one conversation per vendor\". That is a point about context anchoring, which is 5.12.",
+   "placement": "5.12, \"Context anchoring\", is the section the rationale itself names.",
+   "options": [
+    {
+     "id": "a",
+     "type": "move",
+     "title": "Say it in 5.12 as a point about identifiers shared across clients",
+     "why": "Puts the idea in the section the rationale names, in the rationale's own terms, and leaves the 7.2 list about modality.",
+     "text": "Shared identifiers should also hold across clients, so that a passage is one object that participants can follow, save, or react to from any client, not one conversation per tool.",
+     "passage": "Every multi-modal representation must remain anchored to shared identifiers.",
+     "mode": "insert_after"
+    },
+    {
+     "id": "b",
+     "type": "move",
+     "title": "Decline here and add the item to DP24, Section 10",
+     "why": "DP24's list of what participants must be able to do with anchors is the other natural home. That needs a new proposal on DP24, credited to the same author."
+    }
+   ]
+  },
+  "0dbcc417-40a4-4318-b453-f0ac608ccd26": {
+   "inputHash": "c8568b87007084b0",
+   "kind": "conflict",
+   "conflicts": [
+    {
+     "with": "Proposal a01b6976 (DP21, Section 14)",
+     "note": "This makes it a MUST that non-text contributions \"remain authoritative in their original form\". The other proposal lists the same point as an open question. The co-editors need to pick one."
+    },
+    {
+     "with": "DP21, Section 5.4",
+     "note": "The list under \"A semantic object SHOULD include:\" holds field names such as \"identifier\", \"object type\" and \"scope\". This adds three full sentences as the first item, one of them a MUST about the Meta-Layer and not about the object."
+    }
+   ],
+   "fit": "The MUST agrees with Section 12 of DP21, which says machine captioning and summarization \"may not become the authoritative record of what a participant expressed\". So the chapter already leans this way.",
+   "placement": "Below the field list, as its own paragraph, keeps the list a list of fields.",
+   "options": [
+    {
+     "id": "a",
+     "type": "move",
+     "title": "Make it a paragraph below the field list",
+     "why": "Same content and same strength, in the commenter's own framing (\"be itself a governance artifact\"), without breaking the list.",
+     "text": "The semantic object schema is itself a governance artifact. Changes to its fields, types, or required values SHOULD undergo community review. Contributions that originate in a non-text modality MUST be able to remain authoritative in their original form.",
+     "passage": "- identifier\n- object type\n- scope\n- provenance\n- confidence level\n- governance zone\n- permissions\n- freshness\n- dispute status\n- modality rendering rules",
+     "mode": "insert_after"
+    },
+    {
+     "id": "b",
+     "type": "narrow",
+     "title": "Keep the governance point and leave authority as the open question",
+     "why": "Take this if the co-editors would rather not settle the authority question yet. It pairs with the first option on a01b6976.",
+     "text": "The semantic object schema is itself a governance artifact. Changes to its fields, types, or required values SHOULD undergo community review.",
+     "passage": "- identifier\n- object type\n- scope\n- provenance\n- confidence level\n- governance zone\n- permissions\n- freshness\n- dispute status\n- modality rendering rules",
+     "mode": "insert_after"
+    }
+   ]
+  },
+  "981f8156-a8a2-4178-bd0e-18d5feaa1490": {
+   "inputHash": "219fe98b6246dc19",
+   "kind": "clear",
+   "conflicts": [],
+   "fit": "This gives 5.11 a test for the sentence before it, \"each rendering preserves the function of the signal\". The wording is the commenter's own. It fits the section's closing failure mode, \"missing signal class, where a participant in one modality never receives a critical warning\".",
+   "placement": "Right place: directly after \"Equivalence does not mean sameness.\"",
+   "options": [
+    {
+     "id": "a",
+     "type": "strengthen",
+     "title": "Say who the test is for: people who actually use each modality",
+     "why": "DP21 5.5 is \"Accessibility-first design\". Naming the people tested makes clear that equivalence is judged with participants in each modality, not assumed by designers.",
+     "text": "Two renderings are equivalent when, under testing with participants who use each modality, people reach comparable understanding and take comparable actions."
+    }
+   ]
+  },
+  "6b1fbc4a-d424-4068-aa5e-c186abe6c24f": {
+   "inputHash": "54bbe171f7251cd5",
+   "kind": "conflict",
+   "conflicts": [
+    {
+     "with": "DP22, Section 7.3 and Section 30",
+     "note": "7.3 says \"Interpretation is represented as a layer attached to an object rather than as a replacement for it.\" The proposal lets readers \"choose whose accepted changes they see\" and does not say how an accepted replacement stays distinct from the source."
+    },
+    {
+     "with": "DP24, Section 9.5",
+     "note": "Acting \"without the page owner's cooperation\" is already stated in DP24: \"Annotating a page without its owner's permission is part of what makes the Meta-Layer independent.\""
+    },
+    {
+     "with": "DP8 and DP12",
+     "note": "Who accepts a change for a community is community governance. 7.3 already ties elevation of a reading to \"a recorded governance act\" under DP8 and DP12."
+    },
+    {
+     "with": "Proposal fedd91fd (DP22, Section 8.3)",
+     "note": "Filed the same day by the same proposer. Both add SHOULD-level mechanisms to DP22."
+    }
+   ],
+   "fit": "The mechanism is the one the book itself is edited with. The rationale's point is fair: DP22 \"lets corrections coexist as interpretation, but is silent on proposing replacement text\". The route to the owner already depends on the owner choosing to take part (\"Where the owner of the source takes part\").",
+   "placement": "7.3 is right if a proposed change is treated as one kind of interpretation layer.",
+   "options": [
+    {
+     "id": "a",
+     "type": "narrow",
+     "title": "Frame a proposed change as an interpretation layer that never replaces the source",
+     "why": "Resolves the clash with 7.3 by saying outright that the preserved artifact is untouched and stays one step away. Acceptance becomes the \"recorded governance act\" 7.3 already names, and the owner-permission point is left to DP24.",
+     "text": "A proposed change to a passage – replacement text, or text to insert before or after it – is one kind of interpretation layer. It is shown against the passage as it currently reads, with its author and rationale, and it never replaces the preserved artifact. Each community decides whether to accept a proposal for its own readers, as a recorded governance act (DP8, DP12). Readers choose whose accepted changes they see, and the unaltered source stays one step away. Where the owner of the source takes part, proposals SHOULD reach the owner's own review process with their author, passage, and rationale intact, and the owner's decision SHOULD be recorded on the proposal."
+    },
+    {
+     "id": "b",
+     "type": "merge",
+     "title": "Decide it together with fedd91fd",
+     "why": "Both proposals add a participant-made object to DP22: a proposed change here, a typed link there. Deciding them in one sitting avoids two different treatments in two sections."
+    }
+   ]
+  },
+  "fedd91fd-0bd0-428d-b039-2efa62dd07e4": {
+   "inputHash": "84cf12adcfba216b",
+   "kind": "conflict",
+   "conflicts": [
+    {
+     "with": "DP22, Section 24.1",
+     "note": "24.1, \"Typed relationships and reviewed connections\", already says graphs \"should distinguish relationships such as support, contradiction, and citation at the appropriate artifact or subresource granularity\". This would be a second statement of the same mechanism."
+    },
+    {
+     "with": "DP22, Section 8",
+     "note": "Section 8 describes domains and uses no capital keywords. Two SHOULDs in 8.3 would be the only ones there."
+    },
+    {
+     "with": "Proposal 6b1fbc4a (DP22, Section 7.3)",
+     "note": "Filed the same day by the same proposer. Both add SHOULD-level mechanisms to DP22."
+    }
+   ],
+   "fit": "Three things here are not in 24.1: a \"published, extensible vocabulary of relationship types\", links \"visible from both of its ends\", and links \"readable by any conforming client\". The rationale is right that several chapters speak of bridges without defining them.",
+   "placement": "24.1 is where typed relationships live, so the three new points belong there.",
+   "options": [
+    {
+     "id": "a",
+     "type": "merge",
+     "title": "Add only the three new points to 24.1",
+     "why": "Gives the mechanism one home and keeps Section 8 free of requirements. Nothing already in 24.1 is repeated.",
+     "text": "Relationship types SHOULD come from a published, extensible vocabulary rather than untyped links. A connection SHOULD be visible from both of its ends and readable by any conforming client, so that it does not belong to the tool that made it.",
+     "passage": "Civic memory graphs should distinguish relationships such as support, contradiction, and citation at the appropriate artifact or subresource granularity. AI can suggest connections, but human review should precede their acceptance into the community's recorded interpretive structure.",
+     "mode": "insert_after"
+    },
+    {
+     "id": "b",
+     "type": "narrow",
+     "title": "Keep one sentence in 8.3 that points to 24.1, without SHOULD",
+     "why": "Keeps the worked examples in the domain section, in that section's descriptive voice.",
+     "text": "Participants can link a specific part of one resource to a specific part of another – a sentence to the report that supports it, a claim to the moment in a video that contradicts it – and state what the relationship is (Section 24.1)."
+    }
+   ]
+  },
+  "4a34908e-9e3f-4729-b4bb-0fbfd2ee431d": {
+   "inputHash": "cd319e779b26f40d",
+   "kind": "conflict",
+   "conflicts": [
+    {
+     "with": "DP24, Sections 6.1 and 6.2",
+     "note": "The layer table lists the host website \"as content only\", and 6.2 says authority \"never flows up from lower layers. A host page ... cannot grant itself or anyone else the right to act in it.\" The sentence \"The owner's rules apply to the owner's community on the page\" can be read as the owner governing because they own the page."
+    },
+    {
+     "with": "DP24, Section 9",
+     "note": "Section 9 is \"Tensions and Tradeoffs\" and has no capital keywords. DP24 keeps its requirements in Sections 5 and 18."
+    },
+    {
+     "with": "DP24, Section 6.1",
+     "note": "\"Web embeds\" are already listed as a kind of Meta-Layer client, so an owner's embed is already bound by Sections 5 to 7. What is new is \"the same shared layer\" and the governance sentence."
+    }
+   ],
+   "fit": "The participant-side aims agree with Section 7: taking part without installing, no split between people who installed a client and people who did not, and \"a participant's own client keeps working beside the owner's\".",
+   "placement": "Section 7, on clients coexisting on one page, is where a subsection on owner-installed embeds fits.",
+   "options": [
+    {
+     "id": "a",
+     "type": "narrow",
+     "title": "Say that owning the page grants no authority, and move it to the end of Section 7",
+     "why": "Resolves the clash with 6.2 in the chapter's own words: the owner acts as a community steward like any other, and those rules reach that community only. It also ties the embed to the shared launcher rules it already falls under.",
+     "text": "### 7.6 Owner-installed embeds\n\nPage owners can also choose to take part. An owner can add a Meta-Layer client to their own pages – a web embed (Section 6.1) – so that visitors can take part without installing anything. Such an embed SHOULD join the same shared layer that participants reach through their own clients rather than open a separate one. It registers with the shared launcher like any other client (Section 7.1).\n\nOwning the page grants no authority in the Meta-Layer (Section 6.2). An owner who runs a community on the page does so as that community's steward, under its own governance, and those rules apply to that community only. A participant's own client keeps working beside the owner's.",
+     "passage": "- The shared launcher is reachable by keyboard and announced once to assistive technologies, not once per client.\n- Only one client panel holds focus at a time, and the participant can always return focus to the host page.\n- Overlays follow DP21 and DP23 for modality and language access.",
+     "mode": "insert_after"
+    },
+    {
+     "id": "b",
+     "type": "scope",
+     "title": "Keep it in 9.5 as a tension, without SHOULD",
+     "why": "If the co-editors are not ready to add a requirement, the idea can be recorded in the tradeoffs section in descriptive voice, with the authority point made explicit.",
+     "text": "Page owners can also choose to take part by adding a web embed to their own pages, so that visitors can take part without installing anything. An embed that opens a separate conversation splits people along install lines; one that joins the same shared layer does not. Owning the page grants no authority in the Meta-Layer (Section 6.2), and a participant's own client keeps working beside the owner's."
+    }
+   ]
+  }
+ }
+}

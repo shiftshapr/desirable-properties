@@ -1,0 +1,14 @@
+{"title":"Fixture deck (test only, not real data)","slides":[
+{"type":"title","kicker":"DP Listening Session","title":"Fixture subject for the renderer test","subtitle":"Monday 14 December 2026, 10:00 a.m. Pacific","notes":"Welcome. Fixture notes."},
+{"type":"agenda","title":"Today","items":[{"label":"Results of the last ballot","when":"10:05"},{"label":"Opening statement","when":"10:15"},{"label":"Open floor","when":"10:40"},{"label":"Next steps","when":"11:20"}],"notes":"Walk the agenda."},
+{"type":"results","kicker":"Last week's ballot","title":"Results of the fixture ballot","questions":[{"label":"Question one","yes":14,"no":3,"abstain":2,"outcome":"adopted"},{"label":"Question two with a much longer label that wraps","yes":9,"no":8,"abstain":2,"outcome":"open for review"},{"label":"Question three","yes":4,"no":13,"abstain":1,"outcome":"not adopted"}],"footer":"19 voted, quorum 19.","notes":"Read out results."},
+{"type":"section","kicker":"Part 1","title":"Opening statement","notes":"Section notes."},
+{"type":"statement","kicker":"The claim","quote":"A fixture quote for layout testing only.","attribution":"Fixture","notes":"Statement notes."},
+{"type":"visual","kicker":"Flow","title":"Flow form","figure":{"form":"flow","steps":["A right","Desirable Properties","Requirements","Decision records","Code"]},"caption":"Caption text.","notes":"Flow notes."},
+{"type":"visual","kicker":"Rings","title":"Rings form","figure":{"form":"rings","rings":[{"label":"You"},{"label":"Family","note":"close"},{"label":"Community"},{"label":"City","note":"wide"}]},"notes":"Rings notes."},
+{"type":"visual","kicker":"Growth","title":"Growth form","figure":{"form":"growth","stages":[{"count":1,"label":"1 seed"},{"count":100,"label":"~100"},{"count":10000,"label":"~10,000"}],"contrast":{"count":1,"label":"1 drive"}},"notes":"Growth notes."},
+{"type":"visual","kicker":"Ladder","title":"Ladder form","figure":{"form":"ladder","rungs":[{"level":"Hardest","bars":3,"items":["Item a","Item b"]},{"level":"Middle","bars":2,"items":["Item c"]},{"level":"Easiest","bars":1,"items":["Item d","Item e"],"start":true}]},"notes":"Ladder notes."},
+{"type":"visual","kicker":"Timeline","title":"Timeline form","figure":{"form":"timeline","steps":[{"when":"Mon","title":"Meeting","state":"done"},{"when":"Mon night","title":"Review opens","state":"now"},{"when":"Wed","title":"Council screens","state":"next"},{"when":"Sun","title":"Vote closes","text":"Results next Monday","state":"later"}]},"notes":"Timeline notes."},
+{"type":"visual","kicker":"Contrast","title":"Contrast form","figure":{"form":"contrast","left":{"title":"Today","items":["One","Two"]},"right":{"title":"Proposed","items":["Three","Four","Five"]}},"notes":"Contrast notes."},
+{"type":"bullets","kicker":"Next","title":"What happens this week","bullets":["Review opens after the host approves the draft","Council screens","Vote runs 72 hours"],"notes":"Bullets notes."}
+]}

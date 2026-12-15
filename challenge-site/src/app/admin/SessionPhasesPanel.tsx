@@ -107,7 +107,7 @@ export default function SessionPhasesPanel() {
     <section>
       <h2 className="text-lg font-semibold text-white">Session phases</h2>
       <p className="mt-1 mb-4 text-sm text-slate-400">
-        A new session&apos;s review opens by itself at 8:40 PM PT on the meeting day. Move or cancel it here before then. The review close, council screening and the vote
+        A new session&apos;s review opens by itself at 8 PM PT on the meeting day. Move or cancel it here before then. The review close, council screening and the vote
         follow the opening on the clock. Sessions opened in code keep their times and cannot be changed here.
       </p>
       {error ? <p className="mb-3 rounded border border-red-700 bg-red-950/40 px-3 py-2 text-sm text-red-200">{error}</p> : null}

@@ -54,9 +54,9 @@ export function splitReply(text) {
 }
 
 /** Text handed to the reply task through the fire API, trimmed to the API limit. */
-export function buildFireText({ from, date, subject, messageId, inReplyTo, reply, quoted }) {
+export function buildFireText({ kind = 'a Substack summary', quotedLabel = 'QUOTED SUMMARY', from, date, subject, messageId, inReplyTo, reply, quoted }) {
   const head = [
-    'Email reply to a Substack summary, relayed by the substack-mail-relay Worker.',
+    `Email reply to ${kind}, relayed by the substack-mail-relay Worker.`,
     `From: ${from}`,
     `Date: ${date || ''}`,
     `Subject: ${subject || ''}`,
@@ -66,7 +66,7 @@ export function buildFireText({ from, date, subject, messageId, inReplyTo, reply
     '=== REPLY (what Daveed wrote) ===',
     reply || '(empty)',
     '',
-    '=== QUOTED SUMMARY (for reference only) ===',
+    `=== ${quotedLabel} (for reference only) ===`,
     '',
   ].join('\n');
   const room = FIRE_TEXT_LIMIT - head.length - 32;

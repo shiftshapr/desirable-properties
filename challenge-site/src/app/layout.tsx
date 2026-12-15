@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
+import localFont from 'next/font/local';
 import SiteShell from '@/components/SiteShell';
 import CanonicalHostScript from '@/components/CanonicalHostScript';
 import CanopiAuthReturnScript from '@/components/CanopiAuthReturnScript';
@@ -14,14 +14,20 @@ import { landingPadsEnabled } from '@/lib/landing-pads/flag';
 import { SHARE_IMAGE, SITE_NAME, SITE_ORIGIN } from '@/lib/site-metadata';
 import './globals.css';
 
-const geistSans = Geist({
+// Self-hosted (src/fonts, from @fontsource-variable, OFL): a build must never depend on fetching Google Fonts,
+// which failed two staging deploys on 7 Dec 2026.
+const geistSans = localFont({
+  src: '../fonts/geist-latin-wght-normal.woff2',
   variable: '--font-geist-sans',
-  subsets: ['latin'],
+  weight: '100 900',
+  display: 'swap',
 });
 
-const geistMono = Geist_Mono({
+const geistMono = localFont({
+  src: '../fonts/geist-mono-latin-wght-normal.woff2',
   variable: '--font-geist-mono',
-  subsets: ['latin'],
+  weight: '100 900',
+  display: 'swap',
 });
 
 export const metadata: Metadata = {

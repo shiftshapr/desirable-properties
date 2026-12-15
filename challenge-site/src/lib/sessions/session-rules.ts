@@ -1,10 +1,15 @@
+import { setting } from '@/lib/process-settings';
+
 /**
- * Process rules decided by the community in the 16 November 2026 ballot (results published 23 November):
- * question 2, correction window 48 hours (18 of 24); question 3, voting period 72 hours (21 of 24).
- * Sessions held from 23 November on use these. The 16 November session itself ran a 24-hour review.
+ * The hour counts and the quorum below are the CURRENT values in src/data/process-settings.json (7 Dec 2026), the one
+ * place they are stored; a ballot question that governs one changes it there. For a session or ballot already under
+ * way, read the value at its start with setting(id, at) instead (review-schedule.ts does).
+ *
+ * 16 November 2026 ballot (results published 23 November): question 2, correction window 48 hours (18 of 24);
+ * question 3, voting period 72 hours (21 of 24). The 16 November session itself ran a 24-hour review.
  */
-export const REVIEW_WINDOW_HOURS = 48;
-export const VOTING_PERIOD_HOURS = 72;
+export const REVIEW_WINDOW_HOURS = setting('reviewWindowHours');
+export const VOTING_PERIOD_HOURS = setting('votingPeriodHours');
 
 /**
  * Council screening (host's rule for the pilot, 24 Nov 2026, inside the 16 Nov ballot's "published screening criteria,
@@ -15,7 +20,7 @@ export const VOTING_PERIOD_HOURS = 72;
  * with a standing objection at the close is held back, with the reasons listed. If the council does not act, every
  * question goes to the ballot as drafted. Mechanism: src/lib/screening/screening-core.ts.
  */
-export const SCREENING_HOURS = 24;
+export const SCREENING_HOURS = setting('screeningHours');
 /**
  * Rules decided in the 23 November 2026 ballot (6 voters; results published 30 November, 7:45 AM PT; no quorum
  * applied to that ballot). Sessions from 30 November on use these.
@@ -28,7 +33,9 @@ export const SCREENING_HOURS = 24;
  *   has something to add; opt-in text reminders; transcripts published on the session page and kept (all passed).
  * - Question 9: after the front matter, the book club reads chapters the group picks (4 of 6).
  */
-export const QUORUM_SHARE_OF_VOTING_BODY = 0.25;
+const QUORUM = setting('quorum');
+/** Share of the voting body needed for a quorum, now; null when the current rule is not a share. */
+export const QUORUM_SHARE_OF_VOTING_BODY: number | null = QUORUM.kind === 'share' ? QUORUM.share : null;
 export const OPTION_NEEDS_SECOND = true;
 export const SECONDING_RULE = 'an option goes into the draft ballot only once another participant has seconded it';
 

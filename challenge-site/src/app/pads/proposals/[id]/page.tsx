@@ -3,11 +3,13 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { AnchorMissing, ChangeInContext } from '@/components/pads/PadChangeView';
 import { PadAdvisory, PadFollowButton } from '@/components/pads/PadCommunity';
+import PadEditorialNotes from '@/components/pads/PadEditorialNotes';
 import PadCoEditorActions from '@/components/pads/PadCoEditorActions';
 import PadChat from '@/components/pads/PadChat';
 import PadInvite from '@/components/pads/PadInvite';
 import { dpDetailHref } from '@/lib/dp-links';
 import { VERSION_MARKER_LABEL } from '@/lib/dp-v11';
+import { editorialContext } from '@/lib/pads/pad-editorial-core';
 import { DECISION_RULE_COPY, padDecisionRule } from '@/lib/pads/pad-settings';
 import { publicBase } from '@/lib/pads/pad-email.server';
 import { proposalInviteFromLoaded } from '@/lib/pads/pad-invite.server';
@@ -136,7 +138,7 @@ export default async function ProposalPadPage({ params }: { params: Params }) {
     );
   }
   if (!loaded) notFound();
-  const { pad, summary, workgroupId, workgroupSlug } = loaded;
+  const { pad, summary, editorial, workgroupId, workgroupSlug } = loaded;
   const title = summary?.title || fallbackTitle(pad);
   const rule = DECISION_RULE_COPY[padDecisionRule(process.env.PAD_DECISION_RULE)];
   const dpNumber = pad.dpId ? Number(pad.dpId.slice(2)) : null;
@@ -229,6 +231,12 @@ export default async function ProposalPadPage({ params }: { params: Params }) {
         <Section id="change" title="The change">
           <Changes pad={pad} />
         </Section>
+
+        {editorial ? (
+          <Section id="editorial" title={editorial.kind === 'conflict' ? 'Conflicts and options' : editorial.kind === 'resolves' ? 'What this fixes, and options' : 'Editorial notes'}>
+            <PadEditorialNotes notes={editorial} open={open} />
+          </Section>
+        ) : null}
 
         <Section id="record" title="The record">
           <dl className="grid gap-x-6 gap-y-3 text-sm sm:grid-cols-[10rem_1fr]">
@@ -325,7 +333,7 @@ export default async function ProposalPadPage({ params }: { params: Params }) {
 
         <Section id="weigh-in" title={open ? 'Decide and weigh in' : 'Weigh in'}>
           <div className="space-y-4">
-            <PadCoEditorActions workgroupId={workgroupId} workgroupSlug={workgroupSlug} proposalId={pad.id} dpId={pad.dpId} open={open} />
+            <PadCoEditorActions workgroupId={workgroupId} workgroupSlug={workgroupSlug} proposalId={pad.id} dpId={pad.dpId} open={open} options={editorial?.options} />
             <PadAdvisory padId={pad.id} ml={pad.mlNumber} ruleBadge={rule.badge} ruleLine={rule.line} />
           </div>
         </Section>
@@ -338,7 +346,7 @@ export default async function ProposalPadPage({ params }: { params: Params }) {
           <PadChat
             padId={pad.shortId}
             dpNumber={dpNumber}
-            context={padChatContext(pad, title, summary?.summary || null)}
+            context={padChatContext(pad, title, summary?.summary || null) + (editorial ? editorialContext(editorial) : '')}
             starters={[
               'Explain this proposal to me like I am new to the book.',
               'What would change for people if this went in?',

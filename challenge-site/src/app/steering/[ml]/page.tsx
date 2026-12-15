@@ -10,6 +10,7 @@ import { dpIdFromMlNumber } from '@/lib/dp-govhub-patch-status';
 import { dpDetailHref } from '@/lib/dp-links';
 import { dpWorkgroupSlug } from '@/lib/dp-workgroup-slugs';
 import { viewerIsSteering } from '@/lib/steering-notes.server';
+import { isFrontMatterMl } from '@/lib/v11-front-matter.server';
 
 /** True while a steering stage is open; with none open, each DP's co-editors decide its proposals. */
 async function steeringStageOpen(): Promise<boolean> {
@@ -46,6 +47,23 @@ function CoEditorsDecide({ ml }: { ml: string }) {
   );
 }
 
+/** Front matter (Version 1.1, owner 11 Dec 2026): the council, as the steering committee, decides it at any time. */
+function CouncilDecides() {
+  return (
+    <div className="mt-8 rounded-xl border border-violet-800/60 bg-violet-950/20 p-4 text-sm text-slate-300">
+      <p>
+        For Version 1.1 the council acts as the steering committee, and it decides the front matter&apos;s proposals:
+        two members must agree on the same decision, and on the same wording for an edit.
+      </p>
+      <p className="mt-2">
+        <Link href="/steering/v1-1" className="text-cyan-300 underline hover:text-cyan-200">
+          All front matter and the Contents
+        </Link>
+      </p>
+    </div>
+  );
+}
+
 type PageProps = { params: Promise<{ ml: string }>; searchParams: Promise<{ stage?: string }> };
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -72,9 +90,10 @@ export default async function SteeringDocumentPage({ params, searchParams }: Pag
       </main>
     );
   }
-  const [steering, stageOpen] = await Promise.all([
+  const [steering, stageOpen, frontMatter] = await Promise.all([
     session?.idToken ? viewerIsSteering(session.idToken) : Promise.resolve(false),
     steeringStageOpen(),
+    isFrontMatterMl(ml),
   ]);
   return (
     <main className="mx-auto w-full min-w-0 max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
@@ -88,13 +107,13 @@ export default async function SteeringDocumentPage({ params, searchParams }: Pag
           </a>
         ) : null}
       </div>
-      {stageOpen ? null : <CoEditorsDecide ml={ml} />}
+      {stageOpen ? null : frontMatter ? <CouncilDecides /> : <CoEditorsDecide ml={ml} />}
       {session?.userId ? (
         <>
           <SteeringSweep ml={ml} />
           {steering ? <SteeringNotes ml={ml} /> : null}
         </>
-      ) : stageOpen ? (
+      ) : stageOpen || frontMatter ? (
         <p className="mt-8 rounded-xl border border-slate-800 bg-slate-950/40 p-4 text-sm text-slate-300">
           <Link
             href={`/login?next=${encodeURIComponent(`/steering/${ml}`)}`}
@@ -102,7 +121,7 @@ export default async function SteeringDocumentPage({ params, searchParams }: Pag
           >
             Sign in
           </Link>{' '}
-          as a steering committee member to decide this document&apos;s proposals.
+          as a steering committee member (for Version 1.1, a council member) to decide this document&apos;s proposals.
         </p>
       ) : null}
     </main>

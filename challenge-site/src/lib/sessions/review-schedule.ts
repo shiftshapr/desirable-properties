@@ -1,5 +1,5 @@
 import type { PhaseEntry } from '@/lib/sessions/session-phases';
-import { REVIEW_WINDOW_HOURS, SCREENING_HOURS, VOTING_PERIOD_HOURS } from '@/lib/sessions/session-rules';
+import { setting } from '@/lib/process-settings';
 
 /**
  * The clock after the host opens a session's review, all counted from the opening time (owner, 1 Dec 2026: when a
@@ -42,21 +42,71 @@ export function pacificWallTimeToIso(date: string, hhmm: string): string {
 
 export type ReviewTimes = { opens: string; reviewCloses: string; screeningCloses: string; votingCloses: string };
 
+/** The review, screening and voting hours in force when the review opened (process-settings.json). */
+export function reviewHours(draftVisibleAt: string) {
+  return {
+    REVIEW_WINDOW_HOURS: setting('reviewWindowHours', draftVisibleAt),
+    SCREENING_HOURS: setting('screeningHours', draftVisibleAt),
+    VOTING_PERIOD_HOURS: setting('votingPeriodHours', draftVisibleAt),
+  };
+}
+
+/** Wall-clock parts of an instant in a time zone. */
+function zoned(ms: number, timeZone: string) {
+  const parts = new Intl.DateTimeFormat('en-US', { timeZone, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric' }).formatToParts(new Date(ms));
+  const n = (t: string) => Number(parts.find((x) => x.type === t)?.value ?? 0);
+  return { y: n('year'), mo: n('month'), d: n('day'), h: n('hour'), mi: n('minute'), s: n('second') };
+}
+
+/** The instant of a wall-clock time on a calendar day in a time zone (handles daylight saving). */
+function atZoned(y: number, mo: number, d: number, h: number, mi: number, timeZone: string): number {
+  let guess = Date.UTC(y, mo - 1, d, h, mi);
+  for (let i = 0; i < 3; i++) {
+    const z = zoned(guess, timeZone);
+    const diff = Date.UTC(z.y, z.mo - 1, z.d, z.h, z.mi) - Date.UTC(y, mo - 1, d, h, mi);
+    if (!diff) break;
+    guess -= diff;
+  }
+  return guess;
+}
+
+/**
+ * When a session's phase clock starts (process setting phaseClock, as in force at the opening): the opening itself, or
+ * the daily `time` in `timeZone` nearest the opening. Owner, 14 Dec 2026: every phase is at 8 PM PT and a late start
+ * never moves the schedule ("we will not adjust even if things start a couple hours late"): an opening at 8:40 PM, or
+ * a couple of hours after midnight, still counts from that evening's 8 PM. Late starts are caught by the cycle page.
+ */
+export function clockStart(draftVisibleAt: string): string {
+  const clock = setting('phaseClock', draftVisibleAt);
+  if (clock.kind !== 'daily') return draftVisibleAt;
+  const open = Date.parse(draftVisibleAt);
+  const [hh, mm] = clock.time.split(':').map(Number);
+  const z = zoned(open, clock.timeZone);
+  const day = (offset: number) => {
+    const d = new Date(Date.UTC(z.y, z.mo - 1, z.d + offset));
+    return atZoned(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate(), hh, mm, clock.timeZone);
+  };
+  const at = [day(-1), day(0), day(1)].reduce((a, b) => (Math.abs(b - open) < Math.abs(a - open) ? b : a));
+  return new Date(at).toISOString().replace('.000Z', 'Z');
+}
+
 export function reviewTimes(draftVisibleAt: string): ReviewTimes {
-  const reviewCloses = addHours(draftVisibleAt, REVIEW_WINDOW_HOURS);
+  const { REVIEW_WINDOW_HOURS, SCREENING_HOURS, VOTING_PERIOD_HOURS } = reviewHours(draftVisibleAt);
+  const reviewCloses = addHours(clockStart(draftVisibleAt), REVIEW_WINDOW_HOURS);
   const screeningCloses = addHours(reviewCloses, SCREENING_HOURS);
   return { opens: draftVisibleAt, reviewCloses, screeningCloses, votingCloses: addHours(screeningCloses, VOTING_PERIOD_HOURS) };
 }
 
 export function reviewSchedule(draftVisibleAt: string, openedBy = 'Daveed Benjamin', automatic = false): PhaseEntry[] {
   const t = reviewTimes(draftVisibleAt);
+  const { REVIEW_WINDOW_HOURS, SCREENING_HOURS, VOTING_PERIOD_HOURS } = reviewHours(draftVisibleAt);
   return [
     {
       phase: 'Community verification open',
       by: openedBy,
       at: t.opens,
       scheduled: true,
-      note: `${automatic ? 'Opened automatically on the meeting day.' : 'Approved by the host.'} The ${REVIEW_WINDOW_HOURS}-hour review closes ${pacificWithUtc(t.reviewCloses)}. Then the interim council screens the ballot for ${SCREENING_HOURS} hours, and voting runs ${VOTING_PERIOD_HOURS} hours, to ${pacificWithUtc(t.votingCloses)}.`,
+      note: `${automatic ? 'Opened automatically on the meeting day.' : 'Approved by the host.'} The ${REVIEW_WINDOW_HOURS}-hour review${t.opens === clockStart(t.opens) ? '' : ` (counted from ${pacificWithUtc(clockStart(t.opens))})`} closes ${pacificWithUtc(t.reviewCloses)}. Then the interim council screens the ballot for ${SCREENING_HOURS} hours, and voting runs ${VOTING_PERIOD_HOURS} hours, to ${pacificWithUtc(t.votingCloses)}.`,
     },
     {
       phase: 'Community verification closed',

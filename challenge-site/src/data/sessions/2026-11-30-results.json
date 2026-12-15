@@ -1,0 +1,289 @@
+{
+ "source": {
+  "url": "https://desirableproperties.org/api/ballots/listening-2026-11-30",
+  "fetchedAt": "2026-12-07",
+  "publishedAt": "2026-12-07T11:52:04.590Z",
+  "note": "Snapshot of the published results of the 30 Nov ballot (read through the public ballot API). Used to set the outcomes in src/data/sessions/option-provenance.ts and to test them."
+ },
+ "results": {
+  "questions": [
+   {
+    "abstain": 0,
+    "ballots": 25,
+    "key": "q1",
+    "kind": "yes_no",
+    "n": 1,
+    "options": [
+     {
+      "key": "yes",
+      "label": "Yes",
+      "votes": 23
+     },
+     {
+      "key": "no",
+      "label": "No",
+      "votes": 2
+     },
+     {
+      "key": "abstain",
+      "label": "Abstain",
+      "votes": 0
+     }
+    ],
+    "outcome": {
+     "result": "passed",
+     "yes": 23,
+     "no": 2
+    },
+    "question": "Should Version 1.1 be frozen on 14 December, published by 31 December 2026 and entered for the 2027 Nautilus Book Awards?"
+   },
+   {
+    "abstain": 0,
+    "ballots": 25,
+    "key": "q2",
+    "kind": "yes_no",
+    "n": 2,
+    "options": [
+     {
+      "key": "yes",
+      "label": "Yes",
+      "votes": 24
+     },
+     {
+      "key": "no",
+      "label": "No",
+      "votes": 1
+     },
+     {
+      "key": "abstain",
+      "label": "Abstain",
+      "votes": 0
+     }
+    ],
+    "outcome": {
+     "result": "passed",
+     "yes": 24,
+     "no": 1
+    },
+    "question": "Should revenue from the book go to the Meta-Layer Initiative, managed by the council, to pay or reimburse costs such as ISBNs and award entries?"
+   },
+   {
+    "abstain": 5,
+    "ballots": 25,
+    "key": "q3",
+    "kind": "yes_no",
+    "n": 3,
+    "options": [
+     {
+      "key": "yes",
+      "label": "Yes",
+      "votes": 17
+     },
+     {
+      "key": "no",
+      "label": "No",
+      "votes": 3
+     },
+     {
+      "key": "abstain",
+      "label": "Abstain",
+      "votes": 5
+     }
+    ],
+    "outcome": {
+     "result": "passed",
+     "yes": 17,
+     "no": 3
+    },
+    "question": "Should part of any revenue from the book fund outreach, including incentives for people who bring others in?"
+   },
+   {
+    "abstain": 3,
+    "ballots": 25,
+    "key": "q4",
+    "kind": "yes_no",
+    "n": 4,
+    "options": [
+     {
+      "key": "yes",
+      "label": "Yes",
+      "votes": 19
+     },
+     {
+      "key": "no",
+      "label": "No",
+      "votes": 3
+     },
+     {
+      "key": "abstain",
+      "label": "Abstain",
+      "votes": 3
+     }
+    ],
+    "outcome": {
+     "result": "passed",
+     "yes": 19,
+     "no": 3
+    },
+    "question": "Should a small part of any revenue go to thanking people who give a lot of time, as a token rather than a salary?"
+   },
+   {
+    "abstain": 2,
+    "ballots": 25,
+    "key": "q5",
+    "kind": "yes_no",
+    "n": 5,
+    "options": [
+     {
+      "key": "yes",
+      "label": "Yes",
+      "votes": 23
+     },
+     {
+      "key": "no",
+      "label": "No",
+      "votes": 0
+     },
+     {
+      "key": "abstain",
+      "label": "Abstain",
+      "votes": 2
+     }
+    ],
+    "outcome": {
+     "result": "passed",
+     "yes": 23,
+     "no": 0
+    },
+    "question": "Should the book have ambassadors who host side events in their communities and share educational content around its launch?"
+   },
+   {
+    "abstain": 7,
+    "ballots": 25,
+    "key": "q6",
+    "kind": "yes_no",
+    "n": 6,
+    "options": [
+     {
+      "key": "yes",
+      "label": "Yes",
+      "votes": 10
+     },
+     {
+      "key": "no",
+      "label": "No",
+      "votes": 8
+     },
+     {
+      "key": "abstain",
+      "label": "Abstain",
+      "votes": 7
+     }
+    ],
+    "outcome": {
+     "result": "open_for_review",
+     "yes": 10,
+     "no": 8
+    },
+    "question": "Should we explore a membership community of practice around the book, with a small monthly contribution and small-group discussion of a chapter a week?"
+   },
+   {
+    "abstain": 1,
+    "ballots": 25,
+    "key": "q7",
+    "kind": "yes_no",
+    "n": 7,
+    "options": [
+     {
+      "key": "yes",
+      "label": "Yes",
+      "votes": 23
+     },
+     {
+      "key": "no",
+      "label": "No",
+      "votes": 1
+     },
+     {
+      "key": "abstain",
+      "label": "Abstain",
+      "votes": 1
+     }
+    ],
+    "outcome": {
+     "result": "passed",
+     "yes": 23,
+     "no": 1
+    },
+    "question": "Should we explore turning the book club into an ongoing global learning community online, starting with a pilot?"
+   },
+   {
+    "abstain": 2,
+    "ballots": 23,
+    "key": "q8",
+    "kind": "yes_no",
+    "n": 8,
+    "options": [
+     {
+      "key": "yes",
+      "label": "Yes",
+      "votes": 21
+     },
+     {
+      "key": "no",
+      "label": "No",
+      "votes": 0
+     },
+     {
+      "key": "abstain",
+      "label": "Abstain",
+      "votes": 2
+     }
+    ],
+    "outcome": {
+     "result": "passed",
+     "yes": 21,
+     "no": 0
+    },
+    "question": "Should Version 1.1 add a Rights chapter, after the Introduction and before DP1, that maps rights to the desirable properties?"
+   },
+   {
+    "abstain": 1,
+    "ballots": 25,
+    "key": "q9",
+    "kind": "yes_no",
+    "n": 9,
+    "options": [
+     {
+      "key": "yes",
+      "label": "Yes",
+      "votes": 24
+     },
+     {
+      "key": "no",
+      "label": "No",
+      "votes": 0
+     },
+     {
+      "key": "abstain",
+      "label": "Abstain",
+      "votes": 1
+     }
+    ],
+    "outcome": {
+     "result": "passed",
+     "yes": 24,
+     "no": 0
+    },
+    "question": "Should the book add a chapter of cross-DP use cases and pilot demonstrations, as examples of what becomes possible?"
+   }
+  ],
+  "slug": "listening-2026-11-30",
+  "voters": 25,
+  "quorum": {
+   "required": 19,
+   "votingBody": 76,
+   "met": true
+  }
+ }
+}

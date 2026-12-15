@@ -1,3 +1,4 @@
+import { mailPrefLinks } from '@/lib/mail-prefs/mail-prefs-core';
 import crypto from 'crypto';
 import { ensureDpSchema } from '@/lib/dp-db';
 import { enrichBroadcastAudienceEmails } from '@/lib/dp-broadcast-email';
@@ -309,8 +310,18 @@ function publicBase() {
 }
 
 function appendUnsubscribeFooter(html: string, text: string | undefined, unsubscribeUrl: string) {
-  const footerHtml = `<p style="font-size:12px;color:#666;margin-top:2em;">You received this because you joined a Desirable Properties workgroup. <a href="${escapeHtml(unsubscribeUrl)}">Unsubscribe from challenge updates</a>.</p>`;
-  const footerText = `\n\nYou received this because you joined a Desirable Properties workgroup. Unsubscribe: ${unsubscribeUrl}`;
+  // The same token opens the mail-preferences page (one level, two toggles, pause or leave).
+  const token = (() => {
+    try {
+      return new URL(unsubscribeUrl).searchParams.get('token');
+    } catch {
+      return null;
+    }
+  })();
+  const manageUrl = token ? mailPrefLinks(unsubscribeUrl.split('/api/')[0], token).manage : null;
+  const manageHtml = manageUrl ? ` <a href="${escapeHtml(manageUrl)}">Manage preferences</a> ·` : '';
+  const footerHtml = `<p style="font-size:12px;color:#666;margin-top:2em;">You received this because you joined a Desirable Properties workgroup.${manageHtml} <a href="${escapeHtml(unsubscribeUrl)}">Unsubscribe from challenge updates</a>.</p>`;
+  const footerText = `\n\nYou received this because you joined a Desirable Properties workgroup.${manageUrl ? ` Manage preferences: ${manageUrl}` : ''} Unsubscribe: ${unsubscribeUrl}`;
   return {
     html: html.includes('</body>')
       ? html.replace('</body>', `${footerHtml}</body>`)

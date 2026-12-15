@@ -6,8 +6,7 @@ import { DP_ROUNDUP_EVENTS } from '@/lib/dp-roundups';
 import { BOOK_CLUB, bookClubHref, bookClubProposalKey } from '@/data/book-club';
 import { getDpPool } from '@/lib/dp-db';
 import { allowHit } from '@/lib/listening/rate-limit.server';
-import { interimCouncil } from '@/lib/screening/council-members.server';
-import { councilSeats, padVotesBackend, primeCouncilSeats, signalRows, writeSignal } from '@/lib/pad-votes/govhub.server';
+import { councilSeats, primeCouncilSeats, signalRows, writeSignal } from '@/lib/pad-votes/govhub.server';
 import {
   LIMITS,
   nextSession,
@@ -57,43 +56,46 @@ async function ensureSchema(pool: pg.Pool) {
 }
 
 async function tableExists(pool: pg.Pool) {
-  const r = await pool.query(`SELECT to_regclass('public.dp_session_proposal_support') IS NOT NULL AS ok`);
+  const r = await pool.query(`SELECT to_regclass('public.dp_session_proposal') IS NOT NULL AS ok`);
   return Boolean(r.rows[0]?.ok);
 }
 
-async function rows(date: string): Promise<{ proposals: ProposalRow[]; supports: SupportRow[] }> {
+/** The proposals for one session date (content, kept here). Supports are Gov Hub signals: see rows(). */
+async function proposalRows(date: string): Promise<ProposalRow[]> {
   const pool = getDpPool();
-  if (!pool || !(await tableExists(pool))) return { proposals: [], supports: [] };
+  if (!pool || !(await tableExists(pool))) return [];
   const p = await pool.query(
     `SELECT id, session_date, user_id, name, title, body, created_at, withdrawn_at, hidden_at, hidden_by_name, hidden_reason
        FROM dp_session_proposal WHERE session_date = $1 ORDER BY created_at`,
     [date],
   );
-  const s = await pool.query(
-    `SELECT s.proposal_id, s.user_id, s.name, s.created_at FROM dp_session_proposal_support s
-       JOIN dp_session_proposal p ON p.id = s.proposal_id WHERE p.session_date = $1`,
-    [date],
-  );
+  return p.rows.map((r) => ({
+    id: String(r.id),
+    session_date: String(r.session_date),
+    user_id: String(r.user_id),
+    name: String(r.name),
+    title: String(r.title),
+    body: String(r.body),
+    created_at: iso(r.created_at) || '',
+    withdrawn_at: iso(r.withdrawn_at),
+    hidden_at: iso(r.hidden_at),
+    hidden_by_name: r.hidden_by_name == null ? null : String(r.hidden_by_name),
+    hidden_reason: r.hidden_reason == null ? null : String(r.hidden_reason),
+  }));
+}
+
+/**
+ * Proposals plus their supports. The proposals stay here (they are content, not votes); each support is a Gov Hub
+ * signal (pad_kind session_proposal, pad_ref = proposal id), named by design.
+ */
+async function rows(date: string): Promise<{ proposals: ProposalRow[]; supports: SupportRow[] }> {
+  const proposals = await proposalRows(date);
+  const signals = await signalRows('session_proposal', proposals.map((p) => p.id));
   return {
-    proposals: p.rows.map((r) => ({
-      id: String(r.id),
-      session_date: String(r.session_date),
-      user_id: String(r.user_id),
-      name: String(r.name),
-      title: String(r.title),
-      body: String(r.body),
-      created_at: iso(r.created_at) || '',
-      withdrawn_at: iso(r.withdrawn_at),
-      hidden_at: iso(r.hidden_at),
-      hidden_by_name: r.hidden_by_name == null ? null : String(r.hidden_by_name),
-      hidden_reason: r.hidden_reason == null ? null : String(r.hidden_reason),
-    })),
-    supports: s.rows.map((r) => ({
-      proposal_id: String(r.proposal_id),
-      user_id: String(r.user_id),
-      name: String(r.name),
-      created_at: iso(r.created_at) || '',
-    })),
+    proposals,
+    supports: signals
+      .filter((r) => !r.superseded_at)
+      .map((r) => ({ proposal_id: r.pad_ref, user_id: r.user_id, name: r.name, created_at: r.created_at })),
   };
 }
 
@@ -131,24 +133,16 @@ async function target(db: pg.Pool, s: TargetSession, id: string) {
   return r.rows[0] ?? null;
 }
 
-const support: ProposalDeps['support'] = async (s, v, id, name, on): Promise<WriteResult> => {
+const support: ProposalDeps['support'] = async (s, v, id, _name, on): Promise<WriteResult> => {
   const db = await pool();
   const row = await target(db, s, id);
   if (!row) return { ok: false, code: 'not_found' };
   if (row.withdrawn_at || row.hidden_at) return { ok: false, code: 'gone' };
   if (String(row.user_id) === v.userId) return { ok: false, code: 'own' };
-  const r = on
-    ? await db.query(
-        `INSERT INTO dp_session_proposal_support (proposal_id, user_id, name) SELECT $2, $3, $4 WHERE ${OPEN}
-         ON CONFLICT DO NOTHING`,
-        [s.startsAt, id, v.userId, name],
-      )
-    : await db.query(`DELETE FROM dp_session_proposal_support WHERE proposal_id = $2 AND user_id = $3 AND ${OPEN}`, [
-        s.startsAt,
-        id,
-        v.userId,
-      ]);
-  return r.rowCount ? { ok: true } : { ok: false, code: 'already' };
+  if (Date.now() >= new Date(s.startsAt).getTime()) return { ok: false, code: 'closed' };
+  const r = await writeSignal('session_proposal', id, {}, on ? 'POST' : 'DELETE');
+  if (r.ok) return { ok: true };
+  throw new Error(`Gov Hub support: ${r.status} ${String(r.data.code || '')}`);
 };
 
 const withdraw: ProposalDeps['withdraw'] = async (s, v, id) => {
@@ -183,7 +177,7 @@ export const proposalDeps: ProposalDeps = {
     return s && s.userId ? { userId: s.userId, displayName: s.displayName } : null;
   },
   sessions: allTargets,
-  members: interimCouncil,
+  members: councilSeats,
   rows,
   add,
   support,
@@ -216,43 +210,8 @@ export async function readAllProposals(): Promise<{ session: TargetSession; prop
   return out;
 }
 
-/* ---------------- Gov Hub as the store of record for supports (PAD_VOTES_BACKEND=govhub) ---------------- */
-// The proposals themselves stay here (they are content, not votes); each support is a Gov Hub signal
-// (pad_kind session_proposal, pad_ref = proposal id), named by design.
-
-async function govhubRowsFor(date: string): Promise<{ proposals: ProposalRow[]; supports: SupportRow[] }> {
-  const { proposals } = await rows(date);
-  const signals = await signalRows('session_proposal', proposals.map((p) => p.id));
-  return {
-    proposals,
-    supports: signals
-      .filter((r) => !r.superseded_at)
-      .map((r) => ({ proposal_id: r.pad_ref, user_id: r.user_id, name: r.name, created_at: r.created_at })),
-  };
-}
-
-const govhubSupport: ProposalDeps['support'] = async (s, v, id, _name, on): Promise<WriteResult> => {
-  const db = await pool();
-  const row = await target(db, s, id);
-  if (!row) return { ok: false, code: 'not_found' };
-  if (row.withdrawn_at || row.hidden_at) return { ok: false, code: 'gone' };
-  if (String(row.user_id) === v.userId) return { ok: false, code: 'own' };
-  if (Date.now() >= new Date(s.startsAt).getTime()) return { ok: false, code: 'closed' };
-  const r = await writeSignal('session_proposal', id, {}, on ? 'POST' : 'DELETE');
-  if (r.ok) return { ok: true };
-  throw new Error(`Gov Hub support: ${r.status} ${String(r.data.code || '')}`);
-};
-
-const govhubProposalDeps: ProposalDeps = {
-  ...proposalDeps,
-  members: councilSeats,
-  rows: govhubRowsFor,
-  support: govhubSupport,
-};
-
-/** The deps for this request: Gov Hub supports and council seats when PAD_VOTES_BACKEND=govhub. */
+/** The deps for this request, with the council seats (who may hide a proposal) loaded first. */
 export async function activeProposalDeps(): Promise<ProposalDeps> {
-  if (padVotesBackend() !== 'govhub') return proposalDeps;
   await primeCouncilSeats();
-  return govhubProposalDeps;
+  return proposalDeps;
 }

@@ -1,9 +1,9 @@
 {
   "schema": "dp-book-chapter-archives/v1",
   "description": "Frozen copies of each chapter as it read on the book just before Version 1.0 (13 November 2026). Served at /viewer/<key>/<rev>; Canopi discussion made on that text is moved there (specs/canopi-page-move.md).",
-  "current_label": "Version 1.0",
-  "current_edition": "1.0",
-  "current_edition_status": "released",
+  "current_label": "Version 1.1, in progress",
+  "current_edition": "1.1",
+  "current_edition_status": "in_progress",
   "editions_manifest": "/json/editions.json",
   "archives": [
     {

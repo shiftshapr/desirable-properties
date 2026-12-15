@@ -38,6 +38,24 @@ GENERATED = (
 )
 
 
+def _merge_takes_parent_manifest(sha: str) -> bool:
+    """A merge commit whose manifest equals one parent's brought that parent's manifest along and wrote nothing of
+    its own, e.g. staging-follows-main carrying a [rail-sync] commit from main into staging (owner OK, 14 Dec 2026)."""
+    try:
+        parents = subprocess.run(['git', '-C', str(REPO_ROOT), 'rev-list', '--parents', '-n', '1', sha],
+                                 check=True, capture_output=True, text=True).stdout.split()[1:]
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        return False
+    if len(parents) < 2:
+        return False
+    for parent in parents:
+        same = subprocess.run(['git', '-C', str(REPO_ROOT), 'diff', '--quiet', parent, sha, '--', *GENERATED],
+                              capture_output=True)
+        if same.returncode == 0:
+            return True
+    return False
+
+
 def rail_sync_rule(base: str) -> list[str]:
     """Every commit since ``base`` that touched the generated manifest must say [rail-sync]."""
     try:
@@ -53,7 +71,7 @@ def rail_sync_rule(base: str) -> list[str]:
         if not rec:
             continue
         sha, subject, body = (rec.split('\x00') + ['', ''])[:3]
-        if '[rail-sync]' not in body:
+        if '[rail-sync]' not in body and not _merge_takes_parent_manifest(sha):
             errs.append(f'commit {sha[:10]} "{subject}" edits the editions manifest without [rail-sync] '
                         f'(only the rail sync may change it)')
     return errs

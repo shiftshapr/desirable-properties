@@ -108,20 +108,20 @@ test('registry: existing sessions keep their code times; the snapshot is applied
   setSessionStateSnapshot([]);
 });
 
-// Owner, 6 Dec 2026: a registered session's review opens by itself at 8:40 PM PT on the meeting day.
-test('automatic opening: 8:40 PM PT on the meeting day, same schedule as a host opening then', () => {
+// Owner, 6 Dec 2026: a registered session's review opens by itself on the meeting day; 10 Dec: at 8 PM PT, so every phase is on the hour.
+test('automatic opening: 8 PM PT on the meeting day, same schedule as a host opening then', () => {
   const r = resolveSession(unopened, []);
   assert.equal(r.openedFrom, 'auto');
-  assert.equal(r.occurrence.draftVisibleAt, '2026-12-01T04:40:00Z');
-  assert.deepEqual(r.screening, SCREENING_2026_11_30);
-  assert.equal(r.ballot.opensAt, BALLOT_2026_11_30.opensAt);
-  assert.equal(r.ballot.closesAt, BALLOT_2026_11_30.closesAt);
+  assert.equal(r.occurrence.draftVisibleAt, '2026-12-01T04:00:00Z');
+  const host = resolveSession(unopened, [ev('open_review', '2026-12-01T04:00:00Z')]);
+  assert.equal(r.ballot.opensAt, host.ballot.opensAt);
+  assert.equal(r.ballot.closesAt, host.ballot.closesAt);
   assert.match(r.occurrence.phaseHistory.find((e) => e.phase === 'Community verification open').note, /Opened automatically/);
 });
 
 test('automatic opening handles daylight saving (PDT is UTC-7)', () => {
-  assert.equal(autoOpeningAt('2026-06-01'), '2026-06-02T03:40:00Z');
-  assert.equal(autoOpeningAt('2026-12-07'), '2026-12-08T04:40:00Z');
+  assert.equal(autoOpeningAt('2026-06-01'), '2026-06-02T03:00:00Z');
+  assert.equal(autoOpeningAt('2026-12-07'), '2026-12-08T04:00:00Z');
 });
 
 test('the host can move or cancel the automatic opening before it happens, never after', () => {
