@@ -11,6 +11,8 @@ export type LearningPad = {
   layer: string;
   title: string;
   description: string;
+  /** Session dates (YYYY-MM-DD) whose subject this pad prepares; shown in the opening co-leads' prep kit. */
+  forSessions?: readonly string[];
 };
 
 export const LEARNING_PADS: readonly LearningPad[] = [
@@ -21,6 +23,8 @@ export const LEARNING_PADS: readonly LearningPad[] = [
     title: 'Bridges: how meaning and trust travel across the web',
     description:
       'A learning pad on bridges, from the 14 December 2026 listening session: a picture lesson, the talk itself, check questions, practice, homework, a glossary and a one-pager.',
+    // 4 Jan 2027 is "the bridge" in the Q1 season plan (src/data/session-plan.json).
+    forSessions: ['2026-12-14', '2027-01-04'],
   },
 ];
 

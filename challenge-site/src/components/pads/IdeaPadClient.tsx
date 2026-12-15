@@ -7,6 +7,8 @@ import {
   answerLine,
   changedFields,
   currentText,
+  EXISTS_STATUS_LABEL,
+  existsGroups,
   STATUS_LABEL,
   type IdeaField,
   type IdeaQuote,
@@ -397,6 +399,49 @@ export default function IdeaPadClient({ slug }: { slug: string }) {
         {host ? held.map(suggestionBlock) : null}
         {c.fields.map(fieldBlock)}
       </Section>
+
+      {c.exists && existsGroups(c.exists).length ? (
+        <Section title={c.exists.title || 'What already exists'} id="exists">
+          <p className="text-sm text-slate-400">
+            From the hosts{c.exists.asOf ? `, as of ${c.exists.asOf}` : ''}. This is not {owner ? 'your' : `${c.person}'s`} proposal: it is what already exists, so the proposal can build on it.
+          </p>
+          {c.exists.intro ? <p>{c.exists.intro}</p> : null}
+          {existsGroups(c.exists).map((g) => (
+            <div key={g.status} className="space-y-3">
+              <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-400">{EXISTS_STATUS_LABEL[g.status]}</h3>
+              {g.items.map((it) => (
+                <div key={it.id} className={`${box} ${g.status === 'live' ? 'border-emerald-900' : g.status === 'built' ? 'border-amber-900' : 'border-slate-700 border-dashed'}`}>
+                  <p className="font-semibold text-white">
+                    {it.title}
+                    <span className={`ml-2 rounded px-1.5 py-0.5 text-xs font-medium ${g.status === 'live' ? 'bg-emerald-900/60 text-emerald-200' : g.status === 'built' ? 'bg-amber-900/60 text-amber-200' : 'bg-slate-800 text-slate-300'}`}>
+                      {EXISTS_STATUS_LABEL[it.status]}
+                    </span>
+                  </p>
+                  {it.since ? <p className="mt-0.5 text-xs text-slate-400">{it.since}</p> : null}
+                  <p className="mt-2 text-sm text-slate-200">{it.text}</p>
+                  {it.links.length ? (
+                    <p className="mt-2 text-sm">
+                      {it.links.map((l, i) => (
+                        <span key={l.href}>
+                          {i ? ' · ' : ''}
+                          <a className="underline" href={l.href}>
+                            {l.label}
+                          </a>
+                        </span>
+                      ))}
+                    </p>
+                  ) : null}
+                  {it.relatesTo.length ? (
+                    <p className="mt-2 text-xs text-slate-400">
+                      Relates to what {owner ? 'you' : c.person} said at {[...new Set(it.relatesTo.map((id) => quotes[id]?.at || id))].join(', ')}
+                    </p>
+                  ) : null}
+                </div>
+              ))}
+            </div>
+          ))}
+        </Section>
+      ) : null}
 
       {c.questions.length ? (
         <Section title={owner ? 'Questions for you' : `Questions for ${c.person}`}>

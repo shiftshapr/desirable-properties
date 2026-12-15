@@ -67,10 +67,10 @@ test('registered: last in SESSION_ENTRIES with its draft questions, chat slug, r
   assert.ok(ev.reviewDocUrl);
 });
 
-test('before the opening: no screening and no ballot; after it (store), both follow the clock', () => {
+test('with no host action it opens by itself at 8 PM PT on the meeting day; a store opening also follows the clock', () => {
   const s0 = resolvedSession(SESSION.slug, []);
-  assert.equal(s0.screening, null);
-  assert.equal(s0.ballot, null);
+  assert.equal(s0.openedFrom, 'auto');
+  assert.equal(s0.occurrence.draftVisibleAt, '2026-12-15T04:00:00Z');
   const at = '2026-12-15T04:40:00.000Z';
   const ev = { id: 'e1', slug: SESSION.slug, action: 'open_review', at, by: 'Daveed Benjamin', note: null, createdAt: '2026-12-15T04:41:00Z' };
   const s = resolvedSession(SESSION.slug, [ev]);
