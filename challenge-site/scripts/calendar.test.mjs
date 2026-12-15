@@ -175,3 +175,24 @@ test('privacy: no email address survives in any published transcript', () => {
     for (const t of turns) assert.doesNotMatch(scrubText(t.text), /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i, `${f} ${t.t}`);
   }
 });
+
+test('past gatherings outside the registry: their own page, recording, slides and Luma; a registry session wins', () => {
+  const meetings = [
+    { date: '2026-10-19', start: '2026-10-19T11:30:00-07:00', end: '2026-10-19T13:00:00-07:00', title: 'Bring the Chapters Together', subtitle: 'DP Roundup', summary: 'Integrate.', pageHref: '/roundups/2026-10-19', lumaUrl: 'https://luma.com/8aiegsj7', recordingHref: null, deckUrl: 'https://docs.google.com/presentation/d/x/edit' },
+    { date: '2026-12-14', start: '2026-12-14T10:00:00-08:00', end: '2026-12-14T11:30:00-08:00', title: 'dup', subtitle: 'x', summary: 'x', pageHref: '/x' },
+  ];
+  const items = buildCalendarItems({ ...base, meetings }).filter((i) => i.kind === 'session');
+  assert.deepEqual(items.map((i) => i.id), ['meeting-2026-10-19', 'session-listening-2026-12-14']);
+  assert.equal(items[0].start, '2026-10-19T18:30:00Z');
+  assert.equal(items[0].status, 'Held');
+  assert.deepEqual(items[0].links.map((l) => l.label), ['Meeting page', 'Slides', 'Luma']);
+  assert.ok(items[0].links.every((l) => l.href));
+});
+
+test('every deck on the calendar is a Google Slides link, keyed by a meeting date', () => {
+  const decks = JSON.parse(readFileSync(new URL('../src/data/meeting-decks.json', import.meta.url), 'utf8')).decks;
+  for (const [date, url] of Object.entries(decks)) {
+    assert.match(date, /^2026-\d{2}-\d{2}$/);
+    assert.match(url, /^https:\/\/docs\.google\.com\/presentation\/d\/[\w-]+\/edit$/);
+  }
+});

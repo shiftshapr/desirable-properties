@@ -2,12 +2,16 @@ import 'server-only';
 import { cache } from 'react';
 import { BOOK_CLUB } from '@/data/book-club';
 import deadlinesFile from '@/data/calendar-deadlines.json';
+import decksFile from '@/data/meeting-decks.json';
 import planSeed from '@/data/session-plan.json';
 import { SESSION_RECORDS } from '@/data/sessions/records';
 import { resolvedSessions } from '@/data/sessions/registry';
 import metaGovTranscript from '@/data/meta-governance-2026-11-16-transcript.json';
 import { loadBallotHistory } from '@/lib/ballots/ballot-history.server';
-import { buildCalendarItems, pacificDate, type CalendarItem, type DeadlineInput, type PlannedInput, type SessionInput } from '@/lib/calendar/calendar-core';
+import { DP_ROUNDUP_EVENTS } from '@/lib/dp-roundups';
+import { buildCalendarItems, pacificDate, type CalendarItem, type DeadlineInput, type MeetingInput, type PlannedInput, type SessionInput } from '@/lib/calendar/calendar-core';
+
+const DECKS = decksFile.decks as Record<string, string>;
 import { listIntroductions } from '@/lib/introductions-store.server';
 import { fold, type SearchDoc } from '@/lib/calendar/transcript-search-core';
 import { listSessionPlan } from '@/lib/sessions/session-plan-store.server';
@@ -45,6 +49,7 @@ async function loadItems(): Promise<CalendarItem[]> {
         pagePath: s.ballot?.pagePath ?? `/events/${o.slug}`,
         hasTranscript: Boolean(rec) || o.slug === 'meta-governance-2026-11-16',
         videoUrl: video ? `https://www.youtube.com/watch?v=${video.youtubeId}` : null,
+        deckUrl: DECKS[o.date] ?? null,
         review: s.screening ? { opensAt: s.screening.opensAt, closesAt: s.screening.windowStartsAt } : null,
         screening: s.screening ? { opensAt: s.screening.windowStartsAt, closesAt: s.screening.closesAt } : null,
         ballot: s.ballot
@@ -53,8 +58,22 @@ async function loadItems(): Promise<CalendarItem[]> {
       };
     }),
   );
+  // Every gathering of the year in dp-roundups.ts (DP Roundups from 28 Sep, the V1 launch); registry sessions win.
+  const meetings: MeetingInput[] = DP_ROUNDUP_EVENTS.map((e) => ({
+    date: e.date,
+    start: e.startsAt,
+    end: e.endsAt,
+    title: e.meetingTitle ?? e.focus,
+    subtitle: e.kind === 'roundup' ? 'DP Roundup' : e.kind === 'launch' ? 'Version 1.0 launch' : e.seriesTitle,
+    summary: e.objective,
+    pageHref: e.pageHref ?? e.href,
+    lumaUrl: e.lumaUrl || null,
+    recordingHref: e.recordingHref,
+    deckUrl: DECKS[e.date] ?? null,
+  }));
   return buildCalendarItems({
     sessions,
+    meetings,
     bookClub: BOOK_CLUB.meetings.map((m) => ({ id: m.id, chapter: m.chapter, startsAt: m.startsAt, durationMin: m.durationMin, featured: m.featured })),
     plan,
     deadlines: deadlinesFile.deadlines as DeadlineInput[],

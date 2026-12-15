@@ -59,11 +59,29 @@ export type SessionInput = {
   pagePath: string;
   hasTranscript: boolean;
   videoUrl?: string | null;
+  deckUrl?: string | null;
   /** Verification and screening times (screening definition), null until the host opens the review. */
   review?: { opensAt: string; closesAt: string } | null;
   screening?: { opensAt: string; closesAt: string } | null;
   /** The vote: times from the ballot store (close times move with outage extensions). */
   ballot?: { slug: string; opensAt: string; closesAt: string; published: boolean } | null;
+};
+
+/**
+ * A past gathering that is not in the session registry (the DP Roundups from 28 Sep, the V1 launch): from
+ * src/lib/dp-roundups.ts. Links only to pages and files that exist.
+ */
+export type MeetingInput = {
+  date: string;
+  start: string;
+  end: string;
+  title: string;
+  subtitle: string;
+  summary: string;
+  pageHref: string;
+  lumaUrl?: string | null;
+  recordingHref?: string | null;
+  deckUrl?: string | null;
 };
 
 export type BookClubInput = { id: string; chapter: string; startsAt: string; durationMin: number; featured?: { label: string; href: string }[] };
@@ -74,6 +92,8 @@ export type DeadlineInput = { id: string; at: string; title: string; summary: st
 
 export type CalendarInput = {
   sessions: readonly SessionInput[];
+  /** Gatherings outside the registry; a date that has a registry session is skipped. */
+  meetings?: readonly MeetingInput[];
   bookClub: readonly BookClubInput[];
   plan: readonly PlannedInput[];
   deadlines: readonly DeadlineInput[];
@@ -133,6 +153,7 @@ function sessionItems(s: SessionInput, clubOnDay: BookClubInput | undefined, now
       { label: 'Session page', href: s.pagePath },
       { label: 'Transcript', href: s.hasTranscript ? `${s.pagePath}#transcript` : null },
       { label: 'Video', href: s.videoUrl ?? null },
+      ...(s.deckUrl ? [{ label: 'Slides', href: s.deckUrl }] : []),
       { label: 'Ballot results', href: s.ballot?.published ? `/ballots#${s.ballot.slug}` : null },
       ...(s.lumaUrl ? [{ label: 'Luma', href: s.lumaUrl }] : []),
       ...(clubOnDay ? [{ label: 'Book club reading', href: `/pads/book-club?m=${clubOnDay.id}` }] : []),
@@ -213,6 +234,27 @@ export function buildCalendarItems(input: CalendarInput): CalendarItem[] {
     const date = s.heldFrom ? pacificDate(s.heldFrom) : '';
     sessionDates.add(date);
     items.push(...sessionItems(s, clubByDate.get(date), now));
+  }
+  for (const m of input.meetings ?? []) {
+    if (sessionDates.has(m.date)) continue;
+    sessionDates.add(m.date);
+    const held = now.getTime() >= ms(m.end);
+    items.push({
+      id: `meeting-${m.date}`,
+      kind: 'session',
+      start: new Date(m.start).toISOString().replace('.000Z', 'Z'),
+      end: new Date(m.end).toISOString().replace('.000Z', 'Z'),
+      title: m.title,
+      subtitle: m.subtitle,
+      status: held ? 'Held' : 'Upcoming',
+      summary: m.summary,
+      links: [
+        { label: 'Meeting page', href: m.pageHref },
+        ...(m.recordingHref ? [{ label: 'Recording', href: m.recordingHref }] : []),
+        ...(m.deckUrl ? [{ label: 'Slides', href: m.deckUrl }] : []),
+        ...(m.lumaUrl ? [{ label: 'Luma', href: m.lumaUrl }] : []),
+      ],
+    });
   }
   for (const m of input.bookClub) items.push(clubItem(m, now));
   const start = input.plannedStart ?? '10:00';
