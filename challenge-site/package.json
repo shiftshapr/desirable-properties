@@ -41,6 +41,7 @@
     "test:session-ballot": "node --experimental-strip-types --import ./scripts/ts-alias-hooks.mjs --test scripts/session-ballot.test.mjs scripts/ballot-approval.test.mjs scripts/ballot-2026-11-23.test.mjs scripts/ballot-2026-11-30.test.mjs scripts/ballot-2026-12-07.test.mjs scripts/ballot-closeout-phases.test.mjs",
     "test:council-screening": "node --experimental-strip-types --test scripts/council-screening.test.mjs",
     "test:book-club": "node --experimental-strip-types --test scripts/book-club.test.mjs",
+    "test:meeting-notes": "node --experimental-strip-types --test scripts/meeting-notes.test.mjs",
     "test:next-session-proposals": "node --experimental-strip-types --test scripts/next-session-proposals.test.mjs",
     "test:option-provenance": "node --experimental-strip-types --import ./scripts/ts-alias-hooks.mjs --test scripts/option-provenance.test.mjs",
     "test:ballot-participation": "node --experimental-strip-types --import ./scripts/ts-alias-hooks.mjs --test scripts/ballot-participation.test.mjs",
@@ -68,6 +69,7 @@
     "test:ballot-history": "node --experimental-strip-types --test scripts/ballot-history.test.mjs",
     "test:v11-front-matter": "node --experimental-strip-types --import ./scripts/ts-alias-hooks.mjs --test scripts/v11-front-matter.test.mjs",
     "test:idea-pads": "node --experimental-strip-types --test scripts/idea-pads.test.mjs",
+    "test:learning-pads": "node --experimental-strip-types --test scripts/learning-pads.test.mjs",
     "test:review-feed": "node --experimental-strip-types --import ./scripts/ts-alias-hooks.mjs --test scripts/review-feed.test.mjs"
   },
   "dependencies": {

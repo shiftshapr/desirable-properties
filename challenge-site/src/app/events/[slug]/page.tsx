@@ -13,6 +13,7 @@ import { reviewDocChannels } from '@/components/sessions/ReviewActions';
 import HowThisWorks from '@/components/sessions/HowThisWorks';
 import PhaseTracker from '@/components/sessions/PhaseTracker';
 import ProposeForNextSession from '@/components/sessions/ProposeForNextSession';
+import SendNoteToNextMeeting from '@/components/sessions/SendNoteToNextMeeting';
 import SessionBallot from '@/components/sessions/SessionBallot';
 import SessionVideo from '@/components/sessions/SessionVideo';
 import { videoOnTop } from '@/lib/sessions/session-video-core';
@@ -359,6 +360,8 @@ export default async function SessionPage({ params, searchParams }: Props) {
 
       <ProposeForNextSession pagePath={PATH} />
 
+      <SendNoteToNextMeeting />
+
       <div className="mt-8">
         <HowThisWorks />
       </div>
@@ -368,6 +371,7 @@ export default async function SessionPage({ params, searchParams }: Props) {
           <a key={l.id} href={`#${l.id}`} className={linkClass}>{l.navLabel}</a>
         ))}
         <a href="#propose-next" className={linkClass}>Propose for next session</a>
+        <a href="#send-a-note" className={linkClass}>Send a note to the next meeting</a>
         {video ? <a href="#video" className={linkClass}>Meeting video</a> : null}
         <a href="#phase" className={linkClass}>Where this session is</a>
         {showBallot ? <a href="#vote" className={linkClass}>Vote</a> : null}
