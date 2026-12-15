@@ -1,0 +1,9 @@
+{
+  "$comment": "Social posts the estate sent, shown under 'Shared this day' in /calendar's day modal so people can repost them (Daveed, 15 Dec 2026). One entry per post: url (required), title (optional), at (ISO time; only needed where the URL carries no time: X, LinkedIn, TikTok and Instagram URLs do). Substack posts come from the publications themselves and do not go here.",
+  "posts": [
+    { "url": "https://www.linkedin.com/feed/update/urn:li:activity:7528950345763500032/", "title": "The Layered Web V1 launch" },
+    { "url": "https://x.com/bridgitdao/status/2123183213598462445", "title": "The Layered Web V1 launch" },
+    { "url": "https://www.instagram.com/reel/Df5z_qnsYvg/", "title": "The Layered Web V1 launch reel" },
+    { "url": "https://www.tiktok.com/@bridgitdao/video/7709676204630101278", "title": "The Layered Web V1 launch" }
+  ]
+}
