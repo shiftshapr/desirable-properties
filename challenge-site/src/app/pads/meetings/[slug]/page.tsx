@@ -108,7 +108,8 @@ function TrackerItem({ item }: { item: MeetingPadItem }) {
         <span className="font-mono text-xs text-slate-500">#{item.n}</span>
         <StatusBadge status={item.status} />
         <span className="text-xs text-slate-500">
-          {shortDate(item.statusDate)} · at {item.at} in the call
+          {shortDate(item.statusDate)}
+          {item.at ? ` · at ${item.at} in the call` : ''}
         </span>
       </div>
       <p className="mt-2 text-sm leading-relaxed text-slate-100">{item.raised}</p>
