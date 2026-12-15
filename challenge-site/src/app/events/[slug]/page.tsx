@@ -14,6 +14,7 @@ import HowThisWorks from '@/components/sessions/HowThisWorks';
 import PhaseTracker from '@/components/sessions/PhaseTracker';
 import ProposeForNextSession from '@/components/sessions/ProposeForNextSession';
 import SendNoteToNextMeeting from '@/components/sessions/SendNoteToNextMeeting';
+import LeadASegmentSection from '@/components/sessions/LeadASegmentSection';
 import SessionBallot from '@/components/sessions/SessionBallot';
 import SessionVideo from '@/components/sessions/SessionVideo';
 import { videoOnTop } from '@/lib/sessions/session-video-core';
@@ -361,6 +362,8 @@ export default async function SessionPage({ params, searchParams }: Props) {
       <ProposeForNextSession pagePath={PATH} />
 
       <SendNoteToNextMeeting />
+
+      <LeadASegmentSection pagePath={PATH} />
 
       <div className="mt-8">
         <HowThisWorks />

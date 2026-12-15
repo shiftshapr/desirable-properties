@@ -1,0 +1,232 @@
+/**
+ * Lead a segment of a Monday session (Daveed, 15 Dec 2026; mockup https://claude.ai/artifact/KNBjKHETrDa3ZS9y33nnZU).
+ * Each session has three segments in deck order: meta-layer opening, ballot results and listening, book club
+ * chapter. Each takes 1 to 3 co-leads (no single lead) and is open, gated (a host approves) or filled. The data
+ * lives in Gov Hub (interface-gov-hub docs/EVENT-SEGMENTS.md, /api/v1/segments/dp/); this site's server calls it
+ * with the internal secret and the signed-in person's email. Pure code here (tests: scripts/segments.test.mjs);
+ * the Gov Hub calls and sign-in are in segments.server.ts.
+ */
+
+export type SegmentStatus = 'open' | 'gated' | 'filled';
+export type Chip = 'all_led' | 'open' | 'gated' | 'past' | 'not_open';
+
+export type SegmentClaimAdmin = { id: number; name: string; email: string; state: string; note: string | null; created_at: string };
+
+export type SegmentView = {
+  key: string;
+  label: string;
+  minutes: number;
+  blurb: string | null;
+  starts_at: string;
+  status: SegmentStatus;
+  base_status: SegmentStatus;
+  auto_filled: boolean;
+  gate: 'host' | null;
+  seats: number;
+  free: number;
+  co_leads: { name: string }[];
+  requests: number;
+  waitlist: number;
+  detail_label: string | null;
+  detail: string | null;
+  note: string | null;
+  can_sign_up: boolean;
+  me: { id: number; state: 'confirmed' | 'requested' | 'waitlist' | 'declined' } | null;
+  claims?: SegmentClaimAdmin[];
+};
+
+export type DayView = {
+  group: string;
+  date: string;
+  title: string;
+  phase: 'open' | 'past' | 'not_open';
+  starts_at: string;
+  ends_at: string;
+  step_back_until: string;
+  segments: SegmentView[];
+  summary: { led: number; total: number; open: number; gated: number; chip: Chip };
+};
+
+export const SEGMENT_GROUP = 'dp';
+
+export const STATUS_LABEL: Record<SegmentStatus, string> = { open: 'Open', gated: 'Gated', filled: 'Filled' };
+
+/** Chip text for a calendar day or a date picker. */
+export function chipLabel(s: DayView['summary']): string {
+  switch (s.chip) {
+    case 'all_led':
+      return `${s.total}/${s.total} led`;
+    case 'open':
+      return `${s.open} open`;
+    case 'gated':
+      return 'Gated';
+    case 'past':
+      return 'Held';
+    default:
+      return 'Not open yet';
+  }
+}
+
+export const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+const WRITE_ACTIONS = ['sign_up', 'withdraw', 'set_detail'] as const;
+const HOST_ACTIONS = ['approve', 'decline', 'assign', 'remove', 'set'] as const;
+export type SegmentAction = (typeof WRITE_ACTIONS)[number] | (typeof HOST_ACTIONS)[number];
+
+export type Viewer = { email: string | null; name: string; host: boolean } | null;
+
+export type SegmentDeps = {
+  viewer: () => Promise<Viewer>;
+  /** GET Gov Hub /api/v1/segments/dp/<date>/ with email/admin when given. */
+  day: (date: string, email: string | null, admin: boolean) => Promise<{ status: number; body: unknown }>;
+  /** GET Gov Hub /api/v1/segments/dp/?from&to (public view). */
+  range: (from: string, to: string, email: string | null) => Promise<{ status: number; body: unknown }>;
+  /** POST Gov Hub /api/v1/segments/dp/<date>/<key>/. */
+  act: (date: string, key: string, body: Record<string, unknown>) => Promise<{ status: number; body: unknown }>;
+  /** Tell the host when a co-lead steps back late or a segment is left with no co-lead. Best effort. */
+  notifyHost?: (info: { date: string; key: string; name: string; late: boolean; uncovered: boolean }) => Promise<void>;
+};
+
+function json(body: unknown, status = 200): Response {
+  return new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
+}
+
+function viewerOut(v: Viewer) {
+  return v ? { signedIn: true, name: v.name, host: v.host, hasEmail: Boolean(v.email) } : { signedIn: false, name: null, host: false, hasEmail: false };
+}
+
+export async function handleSegmentsRange(request: Request, deps: SegmentDeps): Promise<Response> {
+  const url = new URL(request.url);
+  const from = url.searchParams.get('from') || '';
+  const to = url.searchParams.get('to') || '';
+  if (!DATE_RE.test(from) || !DATE_RE.test(to)) return json({ ok: false, error: 'bad_range' }, 400);
+  const v = await deps.viewer().catch(() => null);
+  const r = await deps.range(from, to, v?.email ?? null);
+  return json({ ...(r.body as object), viewer: viewerOut(v) }, r.status);
+}
+
+export async function handleSegmentsGet(date: string, deps: SegmentDeps): Promise<Response> {
+  if (!DATE_RE.test(date)) return json({ ok: false, error: 'bad_date' }, 400);
+  const v = await deps.viewer().catch(() => null);
+  const r = await deps.day(date, v?.email ?? null, Boolean(v?.host));
+  return json({ ...(r.body as object), viewer: viewerOut(v) }, r.status);
+}
+
+export async function handleSegmentsPost(request: Request, date: string, deps: SegmentDeps): Promise<Response> {
+  if (!DATE_RE.test(date)) return json({ ok: false, error: 'bad_date' }, 400);
+  const v = await deps.viewer().catch(() => null);
+  if (!v) return json({ ok: false, error: 'Sign in to sign up.' }, 401);
+  if (!v.email) return json({ ok: false, error: 'Your account has no email address, so we cannot sign you up. Add one in your profile.' }, 400);
+  let b: Record<string, unknown>;
+  try {
+    b = (await request.json()) as Record<string, unknown>;
+  } catch {
+    return json({ ok: false, error: 'bad_request' }, 400);
+  }
+  const action = String(b.action || '') as SegmentAction;
+  const key = String(b.segment || '');
+  if (!/^[a-z0-9][a-z0-9_-]{0,39}$/.test(key)) return json({ ok: false, error: 'bad_segment' }, 400);
+  const isHostAction = (HOST_ACTIONS as readonly string[]).includes(action);
+  if (!isHostAction && !(WRITE_ACTIONS as readonly string[]).includes(action)) return json({ ok: false, error: 'bad_action' }, 400);
+  if (isHostAction && !v.host) return json({ ok: false, error: 'Only a host can do that.' }, 403);
+
+  const body: Record<string, unknown> = { action };
+  if (isHostAction) {
+    Object.assign(body, { host: true, by: v.email });
+    for (const k of ['claim_id', 'email', 'name', 'status', 'seats', 'note', 'detail']) if (k in b) body[k] = b[k];
+  } else {
+    // The person acts as themselves: the email and name come from their sign-in, never from the request.
+    Object.assign(body, { email: v.email, name: v.name });
+    if (action === 'sign_up' && typeof b.note === 'string') body.note = b.note.slice(0, 500);
+    if (action === 'set_detail') body.detail = typeof b.detail === 'string' ? b.detail.slice(0, 300) : '';
+  }
+  const r = await deps.act(date, key, body);
+  const out = r.body as { ok?: boolean; late?: boolean; uncovered?: boolean };
+  if (action === 'withdraw' && out?.ok && (out.late || out.uncovered) && deps.notifyHost) {
+    await deps.notifyHost({ date, key, name: v.name, late: Boolean(out.late), uncovered: Boolean(out.uncovered) }).catch(() => undefined);
+  }
+  if (out?.ok) {
+    // Re-read so a host gets the admin view (claims with emails) back.
+    const fresh = await deps.day(date, v.email, v.host);
+    return json({ ...(fresh.body as object), result: out, viewer: viewerOut(v) }, fresh.status);
+  }
+  return json({ ok: false, error: errorText((out as { error?: string })?.error) }, r.status);
+}
+
+const ERRORS: Record<string, string> = {
+  already_signed_up: 'You have already signed up for this segment.',
+  not_open_for_sign_up: 'Sign-ups for this date are not open.',
+  not_an_event_date: 'There is no session on that date.',
+  no_free_seat: 'All three co-lead seats are taken.',
+  not_signed_up: 'You are not signed up for this segment.',
+  co_leads_only: 'Only the co-leads of this segment can set that.',
+  name_required: 'Your account needs a display name first.',
+};
+
+export function errorText(code: string | undefined): string {
+  return (code && ERRORS[code]) || 'That did not work. Reload the page and try again.';
+}
+
+/** Mondays (the group's weekday) from `today` for `weeks` weeks, as YYYY-MM-DD. */
+export function upcomingMondays(today: string, weeks = 8): string[] {
+  const d = new Date(`${today}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + ((8 - d.getUTCDay()) % 7));
+  const out: string[] = [];
+  for (let i = 0; i < weeks; i++) {
+    out.push(d.toISOString().slice(0, 10));
+    d.setUTCDate(d.getUTCDate() + 7);
+  }
+  return out;
+}
+
+export function addDays(date: string, n: number): string {
+  const d = new Date(`${date}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+}
+
+export type PrepLink = { label: string; href: string; note?: string };
+export type PrepKit = { segment: string; items: PrepLink[]; steps: { due: string; text: string }[] };
+
+export type PrepInput = {
+  date: string;
+  subject: string | null;
+  subjectNotes: string | null;
+  learningPads: { title: string; href: string }[];
+  previousSession: { date: string; href: string | null } | null;
+  bookClub: { chapter: string; href: string } | null;
+  bookContentsHref: string;
+};
+
+/**
+ * What a co-lead gets for each segment once they are signed up: the links that help them prepare, and dated steps
+ * (outline by the Thursday before, slides by the Sunday, run it Monday).
+ */
+export function prepKit(key: string, p: PrepInput): PrepKit {
+  const thu = addDays(p.date, -4);
+  const sun = addDays(p.date, -1);
+  const steps = [
+    { due: thu, text: 'Share a short outline with your co-leads and the host.' },
+    { due: sun, text: 'Your slides go into the Monday deck (the deck job builds it Sunday night).' },
+    { due: p.date, text: 'Run your segment. Agree with your co-leads who speaks when.' },
+  ];
+  const items: PrepLink[] = [];
+  if (key === 'opening') {
+    items.push({ label: p.subject ? `Subject: ${p.subject}` : 'Subject: not confirmed yet', href: '/calendar', note: p.subjectNotes ?? 'The host confirms the subject in the session plan.' });
+    for (const lp of p.learningPads) items.push({ label: `Learning pad: ${lp.title}`, href: lp.href, note: 'Lesson, video, check questions and a one-pager to build from.' });
+    if (!p.learningPads.length) items.push({ label: 'Learning pads', href: '/pads/learn', note: 'No learning pad for this subject yet. Ask the host for a starter pad; see the bridges pad for the shape.' });
+    items.push({ label: 'Search past sessions', href: '/calendar', note: 'Find what was said about the subject before, by speaker.' });
+    items.push({ label: 'Deck order', href: '/rules', note: 'The topic section opens the deck: lead with one native visual of the core idea.' });
+  } else if (key === 'ballot') {
+    if (p.previousSession?.href) items.push({ label: `Ballot results from ${p.previousSession.date}`, href: p.previousSession.href, note: 'Final once voting closes the Sunday before.' });
+    items.push({ label: 'Still to be decided', href: '/rules#still-to-decide', note: 'What the community has not settled yet.' });
+    items.push({ label: 'Notes sent to this meeting', href: '/send-a-note', note: 'Read them aloud or post them in chat, as each sender chose.' });
+    items.push({ label: 'Follow-ups', href: '/calendar', note: 'Only items that still need follow-up go on the slides.' });
+  } else if (key === 'book_club') {
+    if (p.bookClub) items.push({ label: `Reading: ${p.bookClub.chapter}`, href: p.bookClub.href });
+    items.push({ label: 'Pick the chapter', href: p.bookContentsHref, note: 'From the book’s Contents. Name it on this page so the book club page shows it.' });
+    items.push({ label: 'Book club page and prompts', href: '/pads/book-club' });
+    items.push({ label: 'Learning pads', href: '/pads/learn', note: 'Use one for the chapter when it exists.' });
+  }
+  return { segment: key, items, steps };
+}

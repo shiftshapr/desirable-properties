@@ -43,6 +43,7 @@
     "test:council-screening": "node --experimental-strip-types --test scripts/council-screening.test.mjs",
     "test:book-club": "node --experimental-strip-types --test scripts/book-club.test.mjs",
     "test:meeting-notes": "node --experimental-strip-types --test scripts/meeting-notes.test.mjs",
+    "test:segments": "node --experimental-strip-types --test scripts/segments.test.mjs",
     "test:next-session-proposals": "node --experimental-strip-types --test scripts/next-session-proposals.test.mjs",
     "test:option-provenance": "node --experimental-strip-types --import ./scripts/ts-alias-hooks.mjs --test scripts/option-provenance.test.mjs",
     "test:ballot-participation": "node --experimental-strip-types --import ./scripts/ts-alias-hooks.mjs --test scripts/ballot-participation.test.mjs",
