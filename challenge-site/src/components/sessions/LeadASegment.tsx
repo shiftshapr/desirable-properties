@@ -17,7 +17,7 @@ const TONE: Record<string, string> = {
   past: 'border-slate-600 text-slate-400',
   not_open: 'border-slate-600 text-slate-400',
 };
-const BAR: Record<string, string> = { opening: 'border-t-sky-500', ballot: 'border-t-emerald-500', book_club: 'border-t-amber-700' };
+const BAR: Record<string, string> = { host: 'border-t-cyan-400', opening: 'border-t-sky-500', ballot: 'border-t-emerald-500', book_club: 'border-t-amber-700' };
 
 function dayLabel(date: string) {
   return new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(`${date}T12:00:00Z`));
@@ -130,7 +130,7 @@ export default function LeadASegment({
       ) : (
         <>
           <p className="mt-4 text-sm text-slate-400">
-            {day.title}, <LocalTime iso={day.starts_at} />. {day.summary.led} of {day.summary.total} segments have a co-lead.
+            {day.title}, <LocalTime iso={day.starts_at} />. {day.summary.led} of {day.summary.total} parts are covered.
             {day.phase === 'not_open' ? ' Sign-ups for this date open 8 weeks before.' : null}
             {day.phase === 'past' ? ' This session has been held.' : null}
           </p>
@@ -140,10 +140,20 @@ export default function LeadASegment({
             </p>
           ) : null}
           {error ? <p role="alert" className="mt-3 rounded-lg border border-rose-700/70 bg-rose-950/30 px-3 py-2 text-sm text-rose-200">{error}</p> : null}
-          <div className="mt-4 grid gap-4 md:grid-cols-3">
-            {day.segments.map((s) => (
-              <SegmentCard key={s.key} s={s} day={day} viewer={viewer} busy={busy} kit={kits[date]?.[s.key]} act={(p) => act(s.key, p)} />
+          {day.segments
+            .filter((s) => s.span === 'meeting')
+            .map((s) => (
+              <div key={s.key} className="mt-4">
+                <SegmentCard s={s} day={day} viewer={viewer} busy={busy} kit={kits[date]?.[s.key]} act={(p) => act(s.key, p)} />
+              </div>
             ))}
+          <RunOfShowList day={day} />
+          <div className="mt-4 grid gap-4 md:grid-cols-3">
+            {day.segments
+              .filter((s) => s.span !== 'meeting' && !s.run_by)
+              .map((s) => (
+                <SegmentCard key={s.key} s={s} day={day} viewer={viewer} busy={busy} kit={kits[date]?.[s.key]} act={(p) => act(s.key, p)} />
+              ))}
           </div>
         </>
       )}
@@ -151,18 +161,40 @@ export default function LeadASegment({
   );
 }
 
+/** The whole session in order, Deepi's parts included, so people see where their segment sits. */
+function RunOfShowList({ day }: { day: DayView }) {
+  const parts = day.segments.filter((s) => s.span !== 'meeting');
+  return (
+    <ol aria-label="Run of the session" className="mt-4 divide-y divide-slate-800 rounded-xl border border-slate-700 bg-slate-950/40 text-sm">
+      {parts.map((s) => (
+        <li key={s.key} className="grid grid-cols-[5.5rem_1fr] gap-3 px-3 py-2 sm:grid-cols-[6.5rem_1fr_auto]">
+          <span className="text-slate-400"><LocalTime iso={s.starts_at} weekday={false} style="time" /></span>
+          <span className="text-slate-200">
+            {s.label} <span className="text-slate-500">· {s.minutes} min</span>
+          </span>
+          <span className="col-start-2 text-slate-400 sm:col-start-auto">
+            {s.run_by ? `Run by ${s.run_by}` : s.co_leads.length ? s.co_leads.map((c) => c.name).join(', ') : 'Needs a co-lead'}
+          </span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 function SegmentCard({ s, day, viewer, busy, kit, act }: { s: SegmentView; day: DayView; viewer: ViewerOut | null; busy: boolean; kit?: PrepKit; act: (p: Record<string, unknown>) => void }) {
   const me = s.me?.state;
+  const host = s.span === 'meeting';
+  const role = host ? 'host' : 'co-lead';
   const canAct = Boolean(viewer?.signedIn) && day.phase === 'open';
   const [detail, setDetail] = useState(s.detail ?? '');
   let button: { label: string; primary: boolean } | null = null;
   if (canAct && s.can_sign_up) {
     if (s.status === 'filled') button = { label: 'Join the waitlist', primary: false };
-    else if (s.status === 'gated') button = { label: 'Ask to co-lead', primary: false };
-    else button = { label: 'Sign up to co-lead', primary: true };
+    else if (s.status === 'gated') button = { label: `Ask to ${role}`, primary: false };
+    else button = { label: `Sign up to ${role}`, primary: true };
   }
   const myState =
-    me === 'confirmed' ? 'You are a co-lead.' : me === 'requested' ? 'You asked to co-lead. The host will reply.' : me === 'waitlist' ? 'You are on the waitlist.' : me === 'declined' ? 'The host did not take your request this time.' : null;
+    me === 'confirmed' ? `You are ${host ? 'the host' : 'a co-lead'}.` : me === 'requested' ? `You asked to ${role}. An admin will reply.` : me === 'waitlist' ? 'You are on the waitlist.' : me === 'declined' ? 'Your request was not taken this time.' : null;
 
   return (
     <section aria-labelledby={`seg-${s.key}`} className={`flex flex-col gap-3 rounded-xl border border-slate-700 border-t-8 bg-slate-900/40 p-4 ${BAR[s.key] ?? 'border-t-slate-500'}`}>
@@ -171,17 +203,17 @@ function SegmentCard({ s, day, viewer, busy, kit, act }: { s: SegmentView; day: 
         <Pill tone={s.status}>{STATUS_LABEL[s.status]}</Pill>
       </div>
       <p className="text-sm text-slate-400">
-        <LocalTime iso={s.starts_at} weekday={false} /> · about {s.minutes} min
+        {host ? 'The whole session' : <><LocalTime iso={s.starts_at} weekday={false} /> · about {s.minutes} min</>}
         {s.blurb ? <><br />{s.blurb}</> : null}
       </p>
       {s.detail_label ? <p className="text-sm text-slate-300">{s.detail_label}: {s.detail || <span className="text-slate-500">chosen by the co-leads</span>}</p> : null}
       <p className="text-sm text-slate-200">
-        Co-leads: {s.co_leads.length ? s.co_leads.map((c) => c.name).join(', ') : <span className="text-slate-500">none yet</span>}
-        <span className="text-slate-400"> · {s.free} of {s.seats} seats free</span>
+        {host ? 'Host' : 'Co-leads'}: {s.co_leads.length ? s.co_leads.map((c) => c.name).join(', ') : <span className="text-slate-500">none yet</span>}
+        <span className="text-slate-400"> · {s.free} of {s.seats} {s.seats === 1 ? 'seat' : 'seats'} free</span>
         {s.requests ? <span className="text-slate-400"> · {s.requests} asking</span> : null}
         {s.waitlist ? <span className="text-slate-400"> · {s.waitlist} waiting</span> : null}
       </p>
-      {s.gate ? <p className="text-xs text-slate-400">Gated: the host approves each request.</p> : null}
+      {s.gate ? <p className="text-xs text-slate-400">Gated: an admin approves each request.</p> : null}
       {s.note ? <p className="text-sm text-slate-300">{s.note}</p> : null}
       {myState ? <p className="text-sm font-semibold text-cyan-200">{myState}</p> : null}
       {button ? (
@@ -201,15 +233,15 @@ function SegmentCard({ s, day, viewer, busy, kit, act }: { s: SegmentView; day: 
           <button type="submit" disabled={busy} className="min-h-11 rounded-lg border border-slate-500 px-3 text-sm text-slate-100 disabled:opacity-50">Save</button>
         </form>
       ) : null}
-      {(me === 'confirmed' || viewer?.host) && kit ? <PrepKitView kit={kit} /> : null}
+      {(me === 'confirmed' || viewer?.host) && kit ? <PrepKitView kit={kit} open={me === 'confirmed'} /> : null}
       {viewer?.host ? <HostPanel s={s} busy={busy} act={act} /> : null}
     </section>
   );
 }
 
-function PrepKitView({ kit }: { kit: PrepKit }) {
+function PrepKitView({ kit, open }: { kit: PrepKit; open: boolean }) {
   return (
-    <details className="rounded-lg border border-cyan-800/60 bg-cyan-950/20 p-3 text-sm" open>
+    <details className="break-words rounded-lg border border-cyan-800/60 bg-cyan-950/20 p-3 text-sm" open={open}>
       <summary className="cursor-pointer font-semibold text-cyan-200">Your prep kit</summary>
       <ul className="mt-2 space-y-2">
         {kit.items.map((i) => (
@@ -236,7 +268,7 @@ function HostPanel({ s, busy, act }: { s: SegmentView; busy: boolean; act: (p: R
   const seated = (s.claims ?? []).filter((c) => c.state === 'confirmed');
   return (
     <details className="rounded-lg border border-amber-800/60 bg-amber-950/10 p-3 text-sm">
-      <summary className="cursor-pointer font-semibold text-amber-200">Host settings</summary>
+      <summary className="cursor-pointer font-semibold text-amber-200">Admin settings</summary>
       <div className="mt-2 flex flex-wrap gap-3">
         <label className="flex items-center gap-2">Status
           <select disabled={busy} value={s.base_status} onChange={(e) => act({ action: 'set', status: e.target.value })} className="min-h-9 rounded border border-slate-600 bg-slate-950 px-2">
@@ -275,7 +307,7 @@ function HostPanel({ s, busy, act }: { s: SegmentView; busy: boolean; act: (p: R
       <form className="mt-3 flex flex-wrap gap-2" onSubmit={(e) => { e.preventDefault(); act({ action: 'assign', email, name }); setEmail(''); setName(''); }}>
         <input aria-label="Name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Name" className="min-h-9 flex-1 rounded border border-slate-600 bg-slate-950 px-2" />
         <input aria-label="Email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" className="min-h-9 flex-1 rounded border border-slate-600 bg-slate-950 px-2" />
-        <button type="submit" disabled={busy || !email || !name} className="min-h-9 rounded border border-slate-500 px-3 disabled:opacity-50">Add co-lead</button>
+        <button type="submit" disabled={busy || !email || !name || s.free <= 0} className="min-h-9 rounded border border-slate-500 px-3 disabled:opacity-50">Place in a seat</button>
       </form>
     </details>
   );

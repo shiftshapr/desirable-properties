@@ -1,7 +1,8 @@
 /**
  * Lead a segment of a Monday session (Daveed, 15 Dec 2026; mockup https://claude.ai/artifact/KNBjKHETrDa3ZS9y33nnZU).
- * Each session has three segments in deck order: meta-layer opening, ballot results and listening, book club
- * chapter. Each takes 1 to 3 co-leads (no single lead) and is open, gated (a host approves) or filled. The data
+ * Each session has a host for the whole meeting (one seat, an admin approves) and three segments in deck order:
+ * meta-layer opening, ballot results and listening, book club chapter. Each segment takes 1 to 3 co-leads (no single
+ * lead). Every part is open, gated (an admin approves) or filled; admins can also place anyone in any open seat. The data
  * lives in Gov Hub (interface-gov-hub docs/EVENT-SEGMENTS.md, /api/v1/segments/dp/); this site's server calls it
  * with the internal secret and the signed-in person's email. Pure code here (tests: scripts/segments.test.mjs);
  * the Gov Hub calls and sign-in are in segments.server.ts.
@@ -17,6 +18,11 @@ export type SegmentView = {
   label: string;
   minutes: number;
   blurb: string | null;
+  /** 'meeting': the host seat, for the whole session (Daveed, 15 Dec 2026). */
+  span: 'meeting' | 'segment';
+  /** Run-of-show part. Only 'segment' takes sign-ups; the others are run by `run_by` (Deepi). */
+  kind: 'opening' | 'segment' | 'closing' | 'linger';
+  run_by: string | null;
   starts_at: string;
   status: SegmentStatus;
   base_status: SegmentStatus;
@@ -157,7 +163,7 @@ const ERRORS: Record<string, string> = {
   already_signed_up: 'You have already signed up for this segment.',
   not_open_for_sign_up: 'Sign-ups for this date are not open.',
   not_an_event_date: 'There is no session on that date.',
-  no_free_seat: 'All three co-lead seats are taken.',
+  no_free_seat: 'Every seat is taken.',
   not_signed_up: 'You are not signed up for this segment.',
   co_leads_only: 'Only the co-leads of this segment can set that.',
   name_required: 'Your account needs a display name first.',
@@ -206,12 +212,17 @@ export function prepKit(key: string, p: PrepInput): PrepKit {
   const thu = addDays(p.date, -4);
   const sun = addDays(p.date, -1);
   const steps = [
-    { due: thu, text: 'Share a short outline with your co-leads and the host.' },
+    { due: thu, text: key === 'host' ? 'Check every segment has a co-lead; place people in open seats if not.' : 'Share a short outline with your co-leads and the host.' },
     { due: sun, text: 'Your slides go into the Monday deck (the deck job builds it Sunday night).' },
-    { due: p.date, text: 'Run your segment. Agree with your co-leads who speaks when.' },
+    { due: p.date, text: key === 'host' ? 'Host the session: welcome people, keep the order, hand over between segments.' : 'Run your segment. Agree with your co-leads who speaks when.' },
   ];
   const items: PrepLink[] = [];
-  if (key === 'opening') {
+  if (key === 'host') {
+    items.push({ label: 'The run of the session', href: '/lead', note: 'Who co-leads each segment, and when each starts.' });
+    items.push({ label: 'Notes sent to this meeting', href: '/send-a-note', note: 'Hand them to the segment they belong to, or read them at the end.' });
+    items.push({ label: 'Deck order', href: '/rules', note: 'Topic first, then ballot results, follow-ups, book club, next week, open floor.' });
+    if (p.subject) items.push({ label: `Subject: ${p.subject}`, href: '/calendar' });
+  } else if (key === 'opening') {
     items.push({ label: p.subject ? `Subject: ${p.subject}` : 'Subject: not confirmed yet', href: '/calendar', note: p.subjectNotes ?? 'The host confirms the subject in the session plan.' });
     for (const lp of p.learningPads) items.push({ label: `Learning pad: ${lp.title}`, href: lp.href, note: 'Lesson, video, check questions and a one-pager to build from.' });
     if (!p.learningPads.length) items.push({ label: 'Learning pads', href: '/pads/learn', note: 'No learning pad for this subject yet. Ask the host for a starter pad; see the bridges pad for the shape.' });
@@ -229,4 +240,35 @@ export function prepKit(key: string, p: PrepInput): PrepKit {
     items.push({ label: 'Learning pads', href: '/pads/learn', note: 'Use one for the chapter when it exists.' });
   }
   return { segment: key, items, steps };
+}
+
+/** Deepi's run of show (Deepi thread, 15 Dec 2026): what box1 reads to run the welcome, timekeeping and closing. */
+export type RunOfShow = {
+  date: string;
+  starts_at: string;
+  ends_at: string;
+  host: { name: string } | null;
+  segments: { id: string; title: string; kind: SegmentView['kind']; starts_at: string; minutes: number; run_by: string | null; leads: string[]; detail: string | null }[];
+};
+
+/** Turns a Gov Hub day into the run of show. Times are UTC ISO; leads are the names people signed up with. */
+export function runOfShow(day: DayView): RunOfShow {
+  const host = day.segments.find((s) => s.span === 'meeting');
+  return {
+    date: day.date,
+    starts_at: day.starts_at,
+    ends_at: day.ends_at,
+    host: host?.co_leads[0] ? { name: host.co_leads[0].name } : null,
+    segments: day.segments
+      .filter((s) => s.span !== 'meeting')
+      .map((s) => ({ id: s.key, title: s.label, kind: s.kind, starts_at: s.starts_at, minutes: s.minutes, run_by: s.run_by, leads: s.co_leads.map((c) => c.name), detail: s.detail })),
+  };
+}
+
+export async function handleRunOfShow(date: string, deps: Pick<SegmentDeps, 'day'>): Promise<Response> {
+  if (!DATE_RE.test(date)) return json({ ok: false, error: 'bad_date' }, 400);
+  const r = await deps.day(date, null, false);
+  const b = r.body as { ok?: boolean; day?: DayView; error?: string };
+  if (!b?.ok || !b.day) return json({ ok: false, error: b?.error || 'unavailable' }, r.status === 200 ? 502 : r.status);
+  return json({ ok: true, ...runOfShow(b.day) });
 }

@@ -77,6 +77,7 @@ test('chips, Mondays and the prep kit', () => {
   assert.equal(chipLabel({ led: 1, total: 3, open: 2, gated: 0, chip: 'open' }), '2 open');
   assert.deepEqual(upcomingMondays('2026-12-15', 3), ['2026-12-21', '2026-12-28', '2027-01-04']);
   assert.deepEqual(upcomingMondays('2026-12-21', 1), ['2026-12-21']);
+  assert.ok(prepKit('host', { date: '2027-01-04', subject: null, subjectNotes: null, learningPads: [], previousSession: null, bookClub: null, bookContentsHref: '' }).items.length >= 3);
   const base = { date: '2027-01-04', subject: 'The bridge', subjectNotes: null, learningPads: [{ title: 'Bridges', href: '/pads/learn/bridges' }], previousSession: { date: '2026-12-28', href: '/events/x' }, bookClub: null, bookContentsHref: 'https://book/viewer/contents' };
   const kit = prepKit('opening', base);
   assert.ok(kit.items.some((i) => i.href === '/pads/learn/bridges'));
@@ -84,4 +85,20 @@ test('chips, Mondays and the prep kit', () => {
   assert.ok(prepKit('opening', { ...base, learningPads: [] }).items.some((i) => i.href === '/pads/learn'));
   assert.ok(prepKit('ballot', base).items.some((i) => i.href === '/events/x'));
   assert.ok(prepKit('book_club', base).items.some((i) => i.href === 'https://book/viewer/contents'));
+});
+
+test('run of show: host apart, parts in order with who runs them', async () => {
+  const { runOfShow, handleRunOfShow } = await import('../src/lib/segments/segments-core.ts');
+  const seg = (key, kind, extra = {}) => ({ key, label: key, kind, span: 'segment', minutes: 5, starts_at: 'x', run_by: null, co_leads: [], detail: null, ...extra });
+  const day = { date: '2027-01-11', starts_at: 'a', ends_at: 'b', segments: [
+    seg('host', 'segment', { span: 'meeting', co_leads: [{ name: 'Hana' }] }),
+    seg('welcome', 'opening', { run_by: 'Deepi' }),
+    seg('ballot', 'segment', { co_leads: [{ name: 'Ana' }, { name: 'Ben' }] }),
+    seg('linger', 'linger', { run_by: 'Deepi' }),
+  ] };
+  const r = runOfShow(day);
+  assert.deepEqual(r.host, { name: 'Hana' });
+  assert.deepEqual(r.segments.map((s) => [s.id, s.kind, s.run_by, s.leads]), [['welcome', 'opening', 'Deepi', []], ['ballot', 'segment', null, ['Ana', 'Ben']], ['linger', 'linger', 'Deepi', []]]);
+  const res = await handleRunOfShow('2027-01-11', { day: async () => ({ status: 200, body: { ok: true, day } }) });
+  assert.equal((await res.json()).host.name, 'Hana');
 });
