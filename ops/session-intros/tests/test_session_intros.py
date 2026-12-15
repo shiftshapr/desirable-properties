@@ -77,7 +77,7 @@ class Checks(unittest.TestCase):
         self.assertIn('ONLY what the person said', p)
         self.assertIn('leandra-preston: Leandra Preston', p)
         self.assertIn('[464] Leandra Preston:', p)
-        self.assertNotIn('[6043]', p, 'only the first minutes')
+        self.assertIn('[6043]', p, 'the whole meeting: late joiners introduce themselves later')
 
     def test_dry_run_with_a_saved_answer_writes_a_report(self):
         state = tempfile.mkdtemp()
@@ -96,6 +96,22 @@ class Checks(unittest.TestCase):
                  {'name': 'Joel Okomoli', 'email': 'b@x.org'}, {'name': 'Stefan Berres', 'email': 'nope'}]
         posts = si.contact_posts(parts, SEED)
         self.assertEqual(posts, [{'action': 'contact', 'slug': 'leandra-preston', 'email': 'l@example.edu', 'source': 'zoom participants'}])
+
+    def test_newcomer_notes_need_the_speakers_own_words(self):
+        good = {'group': 'asked', 'speaker': 'Leandra Preston', 't': 1, 'text': 'x.', 'quote': 'I hope to get more students on board'}
+        borrowed = {'group': 'now', 'speaker': 'Gustavo Avina Cerecer', 't': 1, 'text': 'x.', 'quote': 'I hope to get more students on board'}
+        agent = {'group': 'now', 'speaker': 'Deepi (the session agent)', 't': 1, 'text': 'x.', 'quote': 'anything at all here'}
+        posts, rejected = si.check_newcomer_notes([good, borrowed, agent], TURNS, [], S)
+        self.assertEqual(len(posts), 1)
+        self.assertEqual(posts[0]['note']['t'], 464, 'snapped to her turn')
+        self.assertEqual(len(rejected), 2)
+        again, _ = si.check_newcomer_notes([good], TURNS, [posts[0]['note']], S)
+        self.assertEqual(again, [], 'a note already stored is not posted twice')
+
+    def test_newcomer_prompt_lists_what_is_there(self):
+        p = si.build_newcomer_prompt(TURNS, [{'session': S, 'speaker': 'Ann', 'text': 'Read the charter.'}])
+        self.assertIn('Ann: Read the charter.', p)
+        self.assertIn('Use ONLY what the speaker said', p)
 
     def test_cron_window(self):
         from datetime import datetime

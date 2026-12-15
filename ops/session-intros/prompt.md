@@ -1,4 +1,4 @@
-You read the transcript of a Desirable Properties (DP) weekly listening session. Near the start, people introduce
+You read the transcript of a Desirable Properties (DP) weekly listening session. At the start (and when someone joins late or speaks for the first time), people introduce
 themselves in about 30 seconds, and people who have been before may share what has changed for them. Your job is to
 find those introductions and updates and write them up for the public page desirableproperties.org/people.
 

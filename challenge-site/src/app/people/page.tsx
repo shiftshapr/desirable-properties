@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import IntroCorrection from '@/components/people/IntroCorrection';
+import NewcomerNotes from '@/components/people/NewcomerNotes';
 import { clock, lastSession, sessionDate, sessionHref, type Introduction } from '@/lib/introductions-core';
-import { listIntroductions } from '@/lib/introductions-store.server';
+import { listIntroductions, listNewcomerNotes } from '@/lib/introductions-store.server';
 import { pageOpenGraph } from '@/lib/site-metadata';
 
 const DESCRIPTION =
@@ -64,7 +65,7 @@ function Person({ e }: { e: Introduction }) {
 }
 
 export default async function PeoplePage() {
-  const entries = await listIntroductions();
+  const [entries, newcomerNotes] = await Promise.all([listIntroductions(), listNewcomerNotes()]);
   const latest = entries.reduce((m, e) => (lastSession(e) > m ? lastSession(e) : m), '');
   return (
     <main className="mx-auto w-full min-w-0 max-w-4xl px-4 py-10 sm:px-6 sm:py-14">
@@ -99,6 +100,12 @@ export default async function PeoplePage() {
         {latest ? <> Last updated from the {dayLabel(latest)} session.</> : null}
       </p>
 
+      <p className="mt-4 text-sm">
+        <a href="#newcomers" className="text-cyan-300 hover:text-cyan-200">
+          New here? What people in the sessions said you should know →
+        </a>
+      </p>
+
       {entries.length ? (
         <ul className="mt-8 space-y-4">
           {entries.map((e) => (
@@ -108,6 +115,8 @@ export default async function PeoplePage() {
       ) : (
         <p className="mt-8 text-slate-400">No introductions yet.</p>
       )}
+
+      <NewcomerNotes notes={newcomerNotes} />
 
       <p className="mt-10 text-sm text-slate-400">
         Sessions are on Mondays at 10:00 a.m. Pacific.{' '}
