@@ -123,7 +123,7 @@ export default async function RulesPage() {
         </>
       ) : null}
 
-      <h2 className="mt-10 border-b border-slate-700 pb-2 text-2xl font-bold text-white">Still to be decided</h2>
+      <h2 id="still-to-decide" className="mt-10 scroll-mt-24 border-b border-slate-700 pb-2 text-2xl font-bold text-white">Still to be decided</h2>
       <div className="mt-5 space-y-5">
         {open.filter((t) => t.status === 'open').map((t) => <TopicCard key={t.topic.id} t={t} />)}
         {open.filter((t) => t.status === 'partly').length ? (

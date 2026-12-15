@@ -61,6 +61,7 @@ export function buildSiteNavLinks(
         .filter((event) => event.href !== current)
         .map((event) => ({ href: event.href, label: event.label, external: event.external })),
       { href: EVENTS_INDEX_HREF, label: 'All events' },
+      { href: '/calendar', label: 'Calendar and transcript search' },
       { href: PADS_INDEX_HREF, label: PADS_NAV_LABEL },
       { href: BALLOT_OPTIONS_HREF, label: BALLOT_OPTIONS_NAV_LABEL },
     ],

@@ -4,6 +4,7 @@ import CanopiWebEmbed from '@/components/canopi/CanopiWebEmbed';
 import PaperBody from '@/components/papers/PaperBody';
 import PaperHeader from '@/components/papers/PaperHeader';
 import { COMMUNITIES_PAPER } from '@/data/papers/communities';
+import { featurePadHref } from '@/data/feature-pads';
 import { PAPERS_PATH, paperDiscussHref, paperPath } from '@/lib/papers';
 
 const paper = COMMUNITIES_PAPER;
@@ -49,6 +50,12 @@ export default function CommunitiesPaperPage() {
                 className="inline-flex rounded-lg border border-slate-700 px-4 py-2 text-sm font-medium text-slate-200 hover:border-cyan-600"
               >
                 Read DP8
+              </Link>
+              <Link
+                href={featurePadHref('first-class-communities')}
+                className="inline-flex rounded-lg border border-slate-700 px-4 py-2 text-sm font-medium text-slate-200 hover:border-cyan-600"
+              >
+                Feature pad: requirements and status
               </Link>
             </div>
           </section>
