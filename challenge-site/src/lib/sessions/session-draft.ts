@@ -21,6 +21,12 @@ export type SessionDraft = {
       multi?: boolean;
       /** A dated note, shown under the context, when the host corrected the context after the review. Optional. */
       correction?: string;
+      /**
+       * Nobody seconded it in the meeting: it waits for a second on the session page during the review and goes to
+       * screening and the ballot only if seconded (seconding-core.ts). Set `proposer` with it (real name).
+       */
+      needsSecond?: boolean;
+      proposer?: string;
     }>;
   };
   /** A proposal made after the meeting (16 Nov: the interim council). Optional. */

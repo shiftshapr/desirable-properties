@@ -1,4 +1,5 @@
 import type { ScreeningView } from "@/lib/screening/screening-core";
+import type { SecondingView } from "@/lib/sessions/seconding-core";
 import { provenanceFor } from "@/lib/sessions/option-provenance";
 import {
   draftOptionKey,
@@ -18,6 +19,7 @@ export default function DraftBallot({
   screening,
   session,
   header,
+  seconding,
 }: {
   ballot: SessionDraft["ballot"];
   /** Meeting-specific: sessionSectionLabels(meeting).draftBallot. */
@@ -28,6 +30,8 @@ export default function DraftBallot({
   session?: string;
   /** Banner derived from the session's phase (draftBallotBanner); falls back to the draft file's header. */
   header?: string | null;
+  /** Seconds during the review, for questions nobody seconded in the meeting. */
+  seconding?: SecondingView | null;
 }) {
   return (
     <SessionCollapsible
@@ -104,6 +108,27 @@ export default function DraftBallot({
                   ))}
                 </ul>
               ) : null}
+              {q.needsSecond
+                ? (() => {
+                    const sv = seconding?.questions.find((x) => x.n === q.n);
+                    const n = sv?.seconders.length ?? 0;
+                    return (
+                      <p className="mt-2 text-sm text-amber-200">
+                        Not seconded in the meeting.{" "}
+                        {n
+                          ? `Seconded during the review by ${sv!.seconders.map((x) => x.name).join(", ")}.`
+                          : seconding?.state === "closed"
+                            ? "Not seconded during the review: it stays off the ballot."
+                            : "It goes on the ballot only if someone seconds it during the review."}{" "}
+                        {seconding?.state === "open" ? (
+                          <a href={`#needs-second-q${q.n}`} className="text-cyan-300 hover:text-cyan-200">
+                            Second it
+                          </a>
+                        ) : null}
+                      </p>
+                    );
+                  })()
+                : null}
               {screening
                 ? (() => {
                     const sq = screening.view.questions.find(

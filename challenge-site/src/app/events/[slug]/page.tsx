@@ -9,6 +9,8 @@ import CouncilScreeningTop from '@/components/sessions/CouncilScreeningTop';
 import BallotResultsSummary from '@/components/sessions/BallotResultsSummary';
 import BookClubStartsBlock from '@/components/sessions/BookClubStartsBlock';
 import DraftForReview from '@/components/sessions/DraftForReview';
+import NeedsSecond from '@/components/sessions/NeedsSecond';
+import { readSecondingView } from '@/lib/sessions/session-seconds-store.server';
 import { reviewDocChannels } from '@/components/sessions/ReviewActions';
 import HowThisWorks from '@/components/sessions/HowThisWorks';
 import PhaseTracker from '@/components/sessions/PhaseTracker';
@@ -260,6 +262,17 @@ export default async function SessionPage({ params, searchParams }: Props) {
         signInHref: `/login?next=${encodeURIComponent(`${PATH}#council-screening`)}`,
       }
     : null;
+  // Proposals nobody seconded in the meeting: secondable on the page while the review is open (Daveed, 14 Dec 2026).
+  // At the top of the page while seconds are open; inside the draft afterwards.
+  const secondingView =
+    draft && visible && !asOf
+      ? await readSecondingView(SESSION.slug).catch((err) => {
+          console.error('[seconds] session page could not load the seconds:', err instanceof Error ? err.message : err);
+          return null;
+        })
+      : null;
+  const seconding = secondingView ? { view: secondingView, signInHref: `/login?next=${encodeURIComponent(`${PATH}#needs-second`)}` } : null;
+  const secondingAtTop = Boolean(seconding && seconding.view.state === 'open');
   // While the council's window is open, screening sits at the top of the page, open (owner, 3 Dec 2026).
   const screeningAtTop = Boolean(screening && draft && screening.view.screening.status === 'screening');
   // "For newcomers": when box2 has added notes from this session to /people, the pad links there by itself
@@ -354,7 +367,17 @@ export default async function SessionPage({ params, searchParams }: Props) {
       <MaybeScreeningProvider slug={SESSION.slug} view={screening?.view ?? null}>
       {screeningAtTop && screening && draft ? (
         <div className="mb-10 mt-6">
-          <CouncilScreeningTop slug={screening.slug} view={screening.view} signInHref={screening.signInHref} questions={draft.ballot.questions} />
+          <CouncilScreeningTop
+            slug={screening.slug}
+            view={screening.view}
+            signInHref={screening.signInHref}
+            questions={draft.ballot.questions.filter((q) => screening.view.questions.some((x) => x.n === q.n))}
+          />
+        </div>
+      ) : null}
+      {secondingAtTop && seconding && draft ? (
+        <div className="mb-10 mt-6">
+          <NeedsSecond view={seconding.view} draft={draft} turns={turns} signInHref={seconding.signInHref} />
         </div>
       ) : null}
       {video && videoTop ? <SessionVideo video={video} meetingLabel={meetingShortDate(MEETING.date)} top /> : null}
@@ -424,6 +447,8 @@ export default async function SessionPage({ params, searchParams }: Props) {
             screening={screening}
             screeningAtTop={screeningAtTop}
             ballotBanner={ballotBanner}
+            seconding={seconding}
+            secondingAtTop={secondingAtTop}
             reviewChannels={REVIEW_DOC ? reviewDocChannels(REVIEW_DOC, record.reviewDocTitle) : undefined}
           />
         ) : (
