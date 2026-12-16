@@ -31,7 +31,7 @@ DIGEST_IN = os.environ.get('DP_DIGEST_IN', os.path.join(HOME, 'repos/dp-meeting-
 STATE = os.environ.get('DP_INTROS_STATE', os.path.join(HOME, 'handoff/session-intros'))
 HOST = os.environ.get('DP_HOST_NAME', 'Daveed Benjamin')
 SKIP_SPEAKERS = {HOST.lower(), 'deepi', 'deepi (the session agent)'}
-INTRO_MINUTES = int(os.environ.get('DP_INTRO_MINUTES', '45'))
+INTRO_MINUTES = int(os.environ.get('DP_INTRO_MINUTES', '240'))  # whole meeting: late joiners introduce themselves later (LaRahna Hughes, 14 Dec, 01:06)
 PT = ZoneInfo('America/Los_Angeles')
 EMAIL_RE = re.compile(r'[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}', re.I)
 PHONE_RE = re.compile(r'\+?\d[\d ()-]{8,}\d')
@@ -163,6 +163,48 @@ def check_items(items, turns, existing, session):
     return posts, rejected
 
 
+# ---------- "For newcomers" notes ----------
+
+NEWCOMER_GROUPS = ('now', 'asked', 'building')
+
+
+def build_newcomer_prompt(turns, existing_notes):
+    lines = [f"[{t['t']}] {t['speaker'] or '(unknown)'}: {t['text']}" for t in turns]
+    ex = '\n'.join(f"- ({n.get('session')}) {n.get('speaker')}: {n.get('text')}" for n in existing_notes) or '(nothing yet)'
+    tmpl = open(os.path.join(HERE, 'prompt-newcomers.md'), encoding='utf-8').read()
+    return tmpl.format(host=HOST, existing=ex, transcript='\n'.join(lines))
+
+
+def check_newcomer_notes(notes, turns, existing_notes, session):
+    """Bodies for {action: newcomer}. The quote must be word for word in one of that speaker's own turns; t is
+    snapped to that turn. Deepi, unknown speakers, contact details and repeats of a stored note are dropped."""
+    by_speaker = {}
+    for t in turns:
+        by_speaker.setdefault(t['speaker'], []).append(t)
+    taken = {(n.get('session'), int(n.get('t', -1))) for n in existing_notes}
+    posts, rejected = [], []
+    for n in notes[:12]:
+        speaker = str(n.get('speaker', '')).strip()
+        quote = str(n.get('quote', '')).strip()
+        text = clean_text(n.get('text'), 500)
+        group = str(n.get('group', ''))
+        if speaker not in by_speaker or speaker.lower().startswith('deepi'):
+            rejected.append({'note': n, 'why': 'speaker'}); continue
+        if group not in NEWCOMER_GROUPS or not text:
+            rejected.append({'note': n, 'why': 'group or text'}); continue
+        turn = next((t for t in by_speaker[speaker] if len(norm(quote).split()) >= 4 and quote_found(t['text'], quote)), None)
+        if not turn:
+            rejected.append({'note': n, 'why': 'quote not in their own words'}); continue
+        if EMAIL_RE.search(text) or EMAIL_RE.search(quote) or PHONE_RE.search(text):
+            rejected.append({'note': n, 'why': 'contact details'}); continue
+        if (session, turn['t']) in taken:
+            continue
+        taken.add((session, turn['t']))
+        posts.append({'action': 'newcomer', 'note': {'group': group, 'session': session, 't': turn['t'],
+                                                     'speaker': speaker, 'text': text, 'quote': quote}})
+    return posts, rejected
+
+
 # ---------- confirm addresses ----------
 
 def zoom_participants(date):
@@ -281,6 +323,7 @@ def main(argv):
     ap.add_argument('--vtt')
     ap.add_argument('--transcript-json')
     ap.add_argument('--model-output', help='use this saved model answer instead of calling claude')
+    ap.add_argument('--newcomer-output', help='saved model answer for the newcomer notes')
     ap.add_argument('--site', default=SITE)
     a = ap.parse_args(argv)
     if a.cron:
@@ -310,11 +353,23 @@ def main(argv):
         existing = body.get('entries', [])
         out = open(a.model_output).read() if a.model_output else ask_model(build_prompt(turns, existing))
         items = parse_model(out)
+        existing_notes = body.get('newcomerNotes', [])
+        if a.newcomer_output:
+            nout = open(a.newcomer_output).read()
+        elif a.model_output:
+            nout = '{"notes": []}'
+        else:
+            nout = ask_model(build_newcomer_prompt(turns, existing_notes))
+        m = re.search(r'\{.*\}', nout, re.S)
+        newcomer_items = json.loads(m.group(0)).get('notes', []) if m else []
     except Exception as err:  # noqa: BLE001 (any failure is logged and retried next run)
         log(f'FAILED {a.date}: {err}')
         return 1
     posts, rejected = check_items(items, turns, existing, session)
-    report = {'date': a.date, 'posts': posts, 'rejected': rejected, 'model_items': len(items)}
+    nposts, nrejected = check_newcomer_notes(newcomer_items, turns, existing_notes, session)
+    posts += nposts
+    rejected += nrejected
+    report = {'date': a.date, 'posts': posts, 'rejected': rejected, 'model_items': len(items) + len(newcomer_items)}
     os.makedirs(os.path.join(STATE, 'out'), exist_ok=True)
     json.dump(report, open(os.path.join(STATE, 'out', f'{a.date}{"-dry" if a.dry_run else ""}.json'), 'w'), indent=1)
     if a.dry_run:
@@ -327,7 +382,7 @@ def main(argv):
     failures = 0
     for p in posts:
         status, body = http('POST', f'{a.site}/api/internal/introductions', p, secret)
-        who = p.get('slug') or p['entry']['slug']
+        who = p.get('slug') or (p['entry']['slug'] if 'entry' in p else f"{p['note']['speaker']} {p['note']['t']}")
         if status == 200 or (status == 400 and any('already on the page' in x for x in body.get('problems', []))):
             log(f"{a.date}: {p['action']} {who} ok")
         else:

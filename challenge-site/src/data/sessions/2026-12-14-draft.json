@@ -89,7 +89,9 @@
      "No",
      "Abstain"
     ],
-    "label": "Participant proposal"
+    "label": "Participant proposal",
+    "needsSecond": true,
+    "proposer": "LaRahna Hughes"
    },
    {
     "n": 3,
@@ -100,7 +102,9 @@
      "No",
      "Abstain"
     ],
-    "label": "Participant proposal"
+    "label": "Participant proposal",
+    "needsSecond": true,
+    "proposer": "Stefan Berres"
    }
   ]
  },
@@ -108,7 +112,7 @@
   "Draft visibility: draftVisibleAt is unset, so this draft is hidden from the page until the review opens. The automatic 8:40 PM PT opening (PR #500) is not merged into staging or main yet, so open the review from /admin → Sessions when you have checked the draft.",
   "Speakers come from Zoom’s own meeting transcript (it was there, so it is the transcript; times are Zoom’s). No turns are marked “Speaker unclear”. No Deepi live record was copied to box 2, so nothing here comes from Deepi’s notes; Deepi’s spoken summary of the breakout rooms at 00:43:29 is in the transcript.",
   "Name to confirm: one participant joined under the Zoom name “Oman Salalah”. They are drafted as Renad Baomar: you called on Renad each time just before they spoke (00:54:27, 01:10:58), they spoke of setting up the learning community with Allison, and in the Zoom chat they answered “Perfectly summarized, Renad!”. Renad Baomar was also in the meeting under their own name. Please confirm.",
-  "Seconding rule (23 November ballot, question 2): an option goes into the draft ballot only once another participant has seconded it. Question 1 was seconded: you asked “Anyone second that?” (01:06:51) and Lord M.E.G.A Zion answered “Absolutely” (01:06:54). Questions 2 and 3 have spoken support only (question 2: Lord M.E.G.A Zion, and Phahsa in the chat; question 3: Phahsa and Renad Baomar). If spoken support does not count as a second, drop them, or ask for a second in the session chat during the review.",
+  "Seconding rule (23 November ballot, question 2): an option goes into the draft ballot only once another participant has seconded it. Question 1 was seconded: you asked “Anyone second that?” (01:06:51) and Lord M.E.G.A Zion answered “Absolutely” (01:06:54). Questions 2 and 3 have spoken support only (question 2: Lord M.E.G.A Zion, and Phahsa in the chat; question 3: Phahsa and Renad Baomar), so they are marked as waiting for a second: during the review the page lists them and any signed-in participant other than the proposer can second them. Seconded before the review closes, they go to council screening and the ballot; otherwise they stay off it.",
   "Question 2 could also be folded into question 1: LaRahna Hughes raised the agreements as part of what a newcomer needs to know when coming in new (01:07:37). They are drafted separately because one is a welcome and the other is how we work together.",
   "Decided in the room: Phahsa proposed gathering the community’s feedback on our governance tools and process (01:02:19); you seconded it and made it next week’s 30-minute opening topic (01:05:27). It is recorded as decided, not drafted as a question.",
   "Version 1.1 freeze: the 30 November ballot fixed it for 14 December. You said the editorial freeze is today but you would allow tomorrow, 15 December, for last-minute proposals, as the steering committee meets then (00:48:19). The summary records that as your announcement; no one objected and no one seconded it.",

@@ -1,0 +1,15 @@
+{
+  "$comment": "Dated deadlines shown on /calendar that no other store already holds (sessions, windows, book club and planned subjects come from their own sources). One entry per deadline: id (letters, digits, hyphens), at (ISO), title, summary, links. Add by PR into staging.",
+  "deadlines": [
+    {
+      "id": "v11-pad-filing",
+      "at": "2026-12-13T08:00:00Z",
+      "title": "Proposal pads filed before the V1.1 freeze",
+      "summary": "Proposal pads that their authors had not claimed or finished were filed automatically one day before the Version 1.1 freeze. Authors who agreed are named; others are cited by a link to their public comment.",
+      "links": [
+        { "label": "Steering Version 1.1", "href": "/steering/v1-1" },
+        { "label": "Help shape Version 1.1", "href": "/improve" }
+      ]
+    }
+  ]
+}

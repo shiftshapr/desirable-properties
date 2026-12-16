@@ -5,6 +5,7 @@ import { readSession } from '@/lib/auth-session';
 import { ARRIVAL_COOKIE, decodeArrival, voteAttribution } from '@/lib/attribution/attribution-core';
 import { sessionBallots, sessionScreenings } from '@/data/sessions/registry';
 import { primeSessionState } from '@/lib/sessions/session-state-store.server';
+import { secondsFinal } from '@/lib/sessions/session-seconds-store.server';
 import type { BallotDefinition, BallotDeps, BallotOverride, ResolvedBallot, SaveResult } from '@/lib/ballots/ballot-core';
 import { applyScreening } from '@/lib/ballots/ballot-screening-core';
 import { activeScreeningDeps } from '@/lib/screening/screening-store.server';
@@ -116,6 +117,9 @@ async function ensureRegistered(slug: string): Promise<boolean> {
   await primeSessionState();
   const def = sessionBallots()[slug];
   if (!def) return true;
+  // A question that waited for a second is on the ballot only if seconded before the review closed: register only
+  // once those seconds have been read after the close, so Gov Hub never freezes a ballot missing one.
+  if (!secondsFinal(slug)) return false;
   const at = registered.get(slug);
   if (at && Date.now() - at < REGISTER_MS) return true;
   let body: BallotDefinition = def;

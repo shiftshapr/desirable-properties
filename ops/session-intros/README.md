@@ -10,18 +10,21 @@ who have been before can share what has changed for them (the deck's standing "W
    `claude -p` (prompt in `prompt.md`) for introductions and updates, and **checks every quote word for word against
    that speaker's own turns**. Items with invented or borrowed words, contact details, the host or Deepi are dropped
    and listed in `~/handoff/session-intros/out/<date>.json`; they are never posted.
-3. What passes goes to `POST /api/internal/introductions` (Bearer `METAWEB_OPS_SECRET`): `add` for someone new,
+3. A second pass (`prompt-newcomers.md`) finds what people said that newcomers should know (how to take part, what
+   newcomers asked for, what is being built for them), one verbatim quote per note, checked against that speaker's
+   own turn, and posts each as `{action: "newcomer"}`. It shows in /people#newcomers at once.
+4. What passes goes to `POST /api/internal/introductions` (Bearer `METAWEB_OPS_SECRET`): `add` for someone new,
    `update` ("Since then") for someone already on the page. The page shows it at once; no PR or release.
-4. The job also records each speaker's Zoom sign-in address (from `in/<date>/participants.json` if present, else
+5. The job also records each speaker's Zoom sign-in address (from `in/<date>/participants.json` if present, else
    Zoom's past-meeting participants with the S2S creds) as a private confirm address, only when the name matches
    one person with one address. It is never shown.
-5. People ask to correct or remove their own entry from the page. Anyone can open that form, so nothing changes
+6. People ask to correct or remove their own entry from the page. Anyone can open that form, so nothing changes
    until the person clicks the confirm link mailed to that address (then it applies itself). Without an address the
    request waits in /admin → Community → Introductions, where an admin can also add an address.
 
 Install on box2 (once):
 
-    mkdir -p ~/handoff/session-intros/code && cp session_intros.py prompt.md ~/handoff/session-intros/code/
+    mkdir -p ~/handoff/session-intros/code && cp session_intros.py prompt.md prompt-newcomers.md ~/handoff/session-intros/code/
     cp dp-session-intros.{service,timer} ~/.config/systemd/user/
     systemctl --user daemon-reload && systemctl --user enable --now dp-session-intros.timer
 

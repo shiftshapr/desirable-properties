@@ -145,7 +145,7 @@ export type SignalRow = {
 };
 
 /** Every signal row on these pads (admin proxy). Throws when Gov Hub is unavailable, like a database error did. */
-export async function signalRows(padKind: 'proposal_pad' | 'session_proposal' | 'screening', refs: string[]): Promise<SignalRow[]> {
+export async function signalRows(padKind: 'proposal_pad' | 'session_proposal' | 'screening' | 'session_second', refs: string[]): Promise<SignalRow[]> {
   const list = [...new Set(refs.filter(Boolean))];
   if (!list.length) return [];
   const q = encodeURIComponent(list.join(','));
@@ -155,7 +155,7 @@ export async function signalRows(padKind: 'proposal_pad' | 'session_proposal' | 
 }
 
 export async function writeSignal(
-  padKind: 'proposal_pad' | 'session_proposal' | 'screening',
+  padKind: 'proposal_pad' | 'session_proposal' | 'screening' | 'session_second',
   ref: string,
   body: Record<string, unknown>,
   method: 'POST' | 'DELETE' = 'POST',

@@ -17,7 +17,7 @@ export type BookClubMeeting = {
   id: string;
   /** What is being read, as it appears in the chapter selector. */
   chapter: string;
-  /** ISO start time with offset. */
+  /** ISO start time with offset. Book club starts at 11:00 AM Pacific, the last part of the Monday session (Daveed, 15 Dec 2026). */
   startsAt: string;
   durationMin: number;
   /** Where the meeting happens (no Zoom links here: the session page and Luma carry them). */
@@ -64,8 +64,8 @@ export const BOOK_CLUB = {
     {
       id: '2026-11-30',
       chapter: 'Front matter',
-      startsAt: '2026-11-30T10:00:00-08:00',
-      durationMin: 30,
+      startsAt: '2026-11-30T11:00:00-08:00',
+      durationMin: 20,
       sessionHref: '/events/listening-2026-11-30',
       sessionLabel: 'the 30 November session',
       lumaUrl: 'https://luma.com/gra1xda9',
@@ -100,8 +100,8 @@ export const BOOK_CLUB = {
       // Decided on 30 November (record, 01:10:28 and 01:26:41).
       id: '2026-12-07',
       chapter: 'The draft Rights chapter',
-      startsAt: '2026-12-07T10:00:00-08:00',
-      durationMin: 30,
+      startsAt: '2026-12-07T11:00:00-08:00',
+      durationMin: 20,
       sessionHref: '/events/listening-2026-12-07',
       sessionLabel: 'the 7 December session',
       // 7 Dec record (01:35:10): the discussion ran long; the reading moves to 14 December with the Metaweb Charter.
@@ -130,8 +130,8 @@ export const BOOK_CLUB = {
       // book club did not reach (7 Dec record, 01:35:10).
       id: '2026-12-14',
       chapter: 'The draft Rights chapter and the Metaweb Charter',
-      startsAt: '2026-12-14T10:00:00-08:00',
-      durationMin: 30,
+      startsAt: '2026-12-14T11:00:00-08:00',
+      durationMin: 20,
       sessionHref: '/roundups/2026-12-14',
       sessionLabel: 'the 14 December session',
       lumaUrl: 'https://luma.com/pt5uhcqz',

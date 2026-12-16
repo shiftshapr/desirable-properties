@@ -1,0 +1,105 @@
+{
+  "about": "What people said in the listening sessions that newcomers should know, the seed for /people#newcomers (later sessions are added by box2's session-intros job through /api/internal/introductions, action \"newcomer\", into the site database) and linked from the session pads. Each note is a plain summary of what one person said, with their own words (quote) checked verbatim against their turns in the transcript by scripts/introductions.test.mjs. Nothing is added that they did not say.",
+  "notes": [
+    {
+      "group": "now",
+      "session": "listening-2026-12-14",
+      "t": 4945,
+      "speaker": "Daveed Benjamin",
+      "text": "Read the Metaweb Charter: it lays out the overall frame for this work.",
+      "quote": "please take a look at the charter, because. It is, more or less, laying out. the overall frame for this work",
+      "link": {
+        "label": "Read the Metaweb Charter",
+        "href": "https://interfacehub.net/doc/draft/ML-Draft-029/read/"
+      }
+    },
+    {
+      "group": "now",
+      "session": "listening-2026-12-14",
+      "t": 4750,
+      "speaker": "Daveed Benjamin",
+      "text": "Why \"guild\": a guild is a learning community with a stewardship side and a craft. Here the craft is designing, building and taking part in a commons above the web page. The name is still open; the aim is to decide by the end of the year.",
+      "quote": "a guild is not only a learning community, but it also has a stewardship aspect, and there's a certain craft that comes along with it"
+    },
+    {
+      "group": "now",
+      "session": "listening-2026-12-14",
+      "t": 200,
+      "speaker": "Daveed Benjamin",
+      "text": "Roles are open to anyone, once or on an ongoing basis: present the opening topic in the first half hour, talk through the previous ballot's results, or facilitate the book club.",
+      "quote": "There's no reason that someone else couldn't do it as well"
+    },
+    {
+      "group": "now",
+      "session": "listening-2026-12-14",
+      "t": 301,
+      "speaker": "Daveed Benjamin",
+      "text": "Introduce yourself at a session: introductions are collected on this page so people coming in can see who is in the meetings. The idea was Phahsa's.",
+      "quote": "this is a suggestion from Phahsa, actually, we're… compiling people's introductions into a page"
+    },
+    {
+      "group": "now",
+      "session": "listening-2026-12-14",
+      "t": 3927,
+      "speaker": "Daveed Benjamin",
+      "text": "The next session (21 December) opens with how these sessions work: the pieces we have, what we tried, and your feedback on what worked and what to improve.",
+      "quote": "What the different pieces that we have, and what we tried, and then we can get a lot of feedback on what people thought worked"
+    },
+    {
+      "group": "asked",
+      "session": "listening-2026-12-14",
+      "t": 3960,
+      "speaker": "LaRahna Hughes",
+      "text": "An orientation: what the project is, what is being asked, and what it means to commit to it.",
+      "quote": "what this project is about, and what the ask is, and what the give needs to be to be a committed member"
+    },
+    {
+      "group": "asked",
+      "session": "listening-2026-12-14",
+      "t": 4057,
+      "speaker": "LaRahna Hughes",
+      "text": "The social foundations first: how we choose to be with each other, conflict resolution, and how harm and repair are handled, so a commitment can be made from an informed standpoint.",
+      "quote": "How are we choosing to be with each other? What are the conflict resolution pieces that are built in?"
+    },
+    {
+      "group": "building",
+      "session": "listening-2026-12-14",
+      "t": 157,
+      "speaker": "Lord M.E.G.A Zion",
+      "text": "A welcome team is being drafted: help finding your way, welcoming new people, and possibly a demo of a DP build so you can see how it goes.",
+      "quote": "our drafting for our welcome team"
+    },
+    {
+      "group": "building",
+      "session": "listening-2026-12-14",
+      "t": 4281,
+      "speaker": "Renad Baomar",
+      "text": "Proposed: one session a month to orient new members on what we are doing and our mission, with learning designed for different generations and learning styles.",
+      "quote": "dedicating one of the sessions each month. Um, to orienting the new members"
+    },
+    {
+      "group": "building",
+      "session": "listening-2026-12-14",
+      "t": 3066,
+      "speaker": "Stefan Berres",
+      "text": "Proposed: a learning journey others can repeat: a presentation summed up in one picture, questions to check understanding, practice, homework and a one-pager, for example one session on bridges each month.",
+      "quote": "the solution is, there should be some learning format which is replicable"
+    },
+    {
+      "group": "building",
+      "session": "listening-2026-12-14",
+      "t": 3287,
+      "speaker": "Renad Baomar",
+      "text": "Renad Baomar and Allison Gustavson have set up a space for a global learning community (not designed yet), with reference guides and safeguarding so it is open and also safe.",
+      "quote": "we want it to be an open community, but also a safe community"
+    },
+    {
+      "group": "building",
+      "session": "listening-2026-12-14",
+      "t": 3739,
+      "speaker": "Phahsa",
+      "text": "Repetition matters: a way to pass what we learn to each new group that comes in.",
+      "quote": "you end up without having, like, a process for how to transmit information across the different generations of communities that come in"
+    }
+  ]
+}

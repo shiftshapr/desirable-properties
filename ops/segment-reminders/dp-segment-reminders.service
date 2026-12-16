@@ -1,0 +1,7 @@
+[Unit]
+Description=DP segment reminders: Thursday and Sunday emails to the host and co-leads, admin notices for late step-backs and requests (Daveed, 15 Dec 2026)
+
+[Service]
+Type=oneshot
+ExecStart=/bin/bash -lc 'exec ~/handoff/segment-reminders/code/segment-reminders.sh'
+TimeoutStartSec=20min

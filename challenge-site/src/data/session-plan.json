@@ -21,6 +21,104 @@
       "status": "confirmed",
       "source": "chat (Daveed, 7 Dec 8:55 PM PT)",
       "notes": "Daveed: \"21 should be retrospect on the experiment.\" No Luma event or session page yet."
+    },
+    {
+      "date": "2026-12-28",
+      "subject": "Year in retrospect",
+      "status": "confirmed",
+      "source": "chat (Daveed, 14 Dec 3:55 PM PT)",
+      "notes": "Daveed: \"28th topic year in retrospect.\""
+    },
+    {
+      "date": "2027-01-04",
+      "subject": "The bridge: what does it take to cross from one world, or one side, to another?",
+      "status": "confirmed",
+      "source": "chat (Daveed, 14 Dec 3:55 PM PT): January follows the Substack season plan",
+      "notes": "Season week 1. Substack: Mon 4 Jan 'Bridges for a divided public' (draws on the 14 Dec session), Wed 6 Jan 'What a bridge is'. Substack season plan 'One subject, three becomings' (11 Dec), https://claude.ai/artifact/Hn2ArjmNEhFbDxojxLBWQK"
+    },
+    {
+      "date": "2027-01-11",
+      "subject": "The unified context graph: what if what you and your communities know could be found and connected without anyone owning it?",
+      "status": "confirmed",
+      "source": "chat (Daveed, 14 Dec 3:55 PM PT): January follows the Substack season plan",
+      "notes": "Season week 2, moltlayer launch day (pinned; if the launch slips the whole season moves with it, go/no-go 4 Jan). Substack season plan 'One subject, three becomings' (11 Dec), https://claude.ai/artifact/Hn2ArjmNEhFbDxojxLBWQK"
+    },
+    {
+      "date": "2027-01-18",
+      "subject": "Post-quantum security: is a safer lock enough if the house is rotten?",
+      "status": "confirmed",
+      "source": "chat (Daveed, 14 Dec 3:55 PM PT): January follows the Substack season plan",
+      "notes": "Season week 3. Martin Luther King Jr. Day in the US. Substack season plan 'One subject, three becomings' (11 Dec), https://claude.ai/artifact/Hn2ArjmNEhFbDxojxLBWQK"
+    },
+    {
+      "date": "2027-01-25",
+      "subject": "What an agent can never do: what should an agent never be allowed to do among us?",
+      "status": "proposed",
+      "source": "code (14 Dec): quarter built out from the Substack season plan; not yet confirmed by Daveed",
+      "notes": "Season week 4, subject bank rank 1 (floats; the Wednesday swap rule can move it). Substack season plan 'One subject, three becomings' (11 Dec), https://claude.ai/artifact/Hn2ArjmNEhFbDxojxLBWQK"
+    },
+    {
+      "date": "2027-02-01",
+      "subject": "The room upstairs: the web has a layer above the page, built from the bridge, the graph and the lock",
+      "status": "proposed",
+      "source": "code (14 Dec): quarter built out from the Substack season plan; not yet confirmed by Daveed",
+      "notes": "Season week 5, the plan's default. Substack: 'Helpless in the Digital Age' and 'Either I'm Insane, or the Web Has Room Upstairs'. Substack season plan 'One subject, three becomings' (11 Dec), https://claude.ai/artifact/Hn2ArjmNEhFbDxojxLBWQK"
+    },
+    {
+      "date": "2027-02-08",
+      "subject": "Who governs the agents: who decides what agents may do, and how?",
+      "status": "proposed",
+      "source": "code (14 Dec): quarter built out from the Substack season plan; not yet confirmed by Daveed",
+      "notes": "Season week 6, bank rank 2. Substack season plan 'One subject, three becomings' (11 Dec), https://claude.ai/artifact/Hn2ArjmNEhFbDxojxLBWQK"
+    },
+    {
+      "date": "2027-02-15",
+      "subject": "Who keeps what we say: who owns our conversations, and what should a community remember?",
+      "status": "proposed",
+      "source": "code (14 Dec): quarter built out from the Substack season plan; not yet confirmed by Daveed",
+      "notes": "Season week 7, bank rank 3. Presidents' Day in the US. Substack season plan 'One subject, three becomings' (11 Dec), https://claude.ai/artifact/Hn2ArjmNEhFbDxojxLBWQK"
+    },
+    {
+      "date": "2027-02-22",
+      "subject": "Real or counterfeit: how do we know who is speaking?",
+      "status": "proposed",
+      "source": "code (14 Dec): quarter built out from the Substack season plan; not yet confirmed by Daveed",
+      "notes": "Season week 8, bank rank 4. Substack season plan 'One subject, three becomings' (11 Dec), https://claude.ai/artifact/Hn2ArjmNEhFbDxojxLBWQK"
+    },
+    {
+      "date": "2027-03-01",
+      "subject": "Agents at the gathering: what changes when agents RSVP, attend and speak?",
+      "status": "proposed",
+      "source": "code (14 Dec): quarter built out from the Substack season plan; not yet confirmed by Daveed",
+      "notes": "Season week 9, bank rank 5 (ready only once the Canopi Events integration is proven). Substack season plan 'One subject, three becomings' (11 Dec), https://claude.ai/artifact/Hn2ArjmNEhFbDxojxLBWQK"
+    },
+    {
+      "date": "2027-03-08",
+      "subject": "A name of our own: who gets an address on the web, and who decides?",
+      "status": "proposed",
+      "source": "code (14 Dec): quarter built out from the Substack season plan; not yet confirmed by Daveed",
+      "notes": "Season week 10, bank rank 6 (meta-domains, DP5). Substack season plan 'One subject, three becomings' (11 Dec), https://claude.ai/artifact/Hn2ArjmNEhFbDxojxLBWQK"
+    },
+    {
+      "date": "2027-03-15",
+      "subject": "Safe conduct: what do we do when an agent causes harm?",
+      "status": "proposed",
+      "source": "code (14 Dec): quarter built out from the Substack season plan; not yet confirmed by Daveed",
+      "notes": "Season week 11, bank rank 7. Substack season plan 'One subject, three becomings' (11 Dec), https://claude.ai/artifact/Hn2ArjmNEhFbDxojxLBWQK"
+    },
+    {
+      "date": "2027-03-22",
+      "subject": "Writing to a new kind of mind: if something is listening, what do we owe it, and it us?",
+      "status": "proposed",
+      "source": "code (14 Dec): quarter built out from the Substack season plan; not yet confirmed by Daveed",
+      "notes": "Season week 12, bank rank 8. Substack season plan 'One subject, three becomings' (11 Dec), https://claude.ai/artifact/Hn2ArjmNEhFbDxojxLBWQK"
+    },
+    {
+      "date": "2027-03-29",
+      "subject": "Post-quantum checkpoint: did the lock arrive, and is the house any sounder?",
+      "status": "proposed",
+      "source": "code (14 Dec): quarter built out from the Substack season plan; not yet confirmed by Daveed",
+      "notes": "Season week 13, pinned to Solana's 31 Mar post-quantum target. Substack season plan 'One subject, three becomings' (11 Dec), https://claude.ai/artifact/Hn2ArjmNEhFbDxojxLBWQK"
     }
   ],
   "ideas": [

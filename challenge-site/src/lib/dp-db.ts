@@ -899,6 +899,14 @@ ALTER TABLE dp_intro_request ADD COLUMN IF NOT EXISTS token_hash TEXT;
 ALTER TABLE dp_intro_request ADD COLUMN IF NOT EXISTS token_expires_at TIMESTAMPTZ;
 ALTER TABLE dp_intro_request ADD COLUMN IF NOT EXISTS confirm_sent_at TIMESTAMPTZ;
 
+-- "For newcomers" notes on /people, added by box2 after each session (seed: src/data/newcomer-notes.json).
+CREATE TABLE IF NOT EXISTS dp_newcomer_note (
+  id TEXT PRIMARY KEY,
+  note JSONB NOT NULL,
+  updated_by TEXT NOT NULL,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT clock_timestamp()
+);
+
 -- The address a person registered for a session with (Zoom or Luma), used only to confirm their own requests.
 CREATE TABLE IF NOT EXISTS dp_intro_contact (
   slug TEXT PRIMARY KEY,
