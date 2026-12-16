@@ -25,3 +25,11 @@ export async function saveSessionVideo(slug: string, youtubeId: string, title: s
   );
   return getSessionVideo(slug);
 }
+
+/** Takes the session's video off its page (a removal request). True if there was one. */
+export async function removeSessionVideo(slug: string): Promise<boolean | null> {
+  const pool = await ensureDpSchema();
+  if (!pool) return null;
+  const r = await pool.query(`DELETE FROM dp_session_video WHERE slug = $1`, [slug]);
+  return (r.rowCount ?? 0) > 0;
+}

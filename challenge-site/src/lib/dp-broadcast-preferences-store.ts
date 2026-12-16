@@ -192,6 +192,9 @@ export async function isEmailOptedOut(email: string | null | undefined) {
     `SELECT 1 FROM dp_broadcast_email_optout WHERE email = $1
      UNION ALL
      SELECT 1 FROM dp_broadcast_preference WHERE do_not_send AND lower(trim(email)) = $1
+     UNION ALL
+     -- Left the active DP list, or paused (mail-preferences page): no list mail of any kind.
+     SELECT 1 FROM dp_mail_preference WHERE email = $1 AND (left_at IS NOT NULL OR paused_until > now())
      LIMIT 1`,
     [e],
   );

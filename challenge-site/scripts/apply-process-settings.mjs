@@ -12,11 +12,13 @@
  *   Refuses a ballot that is not published. Safe to run again: a question already applied is skipped.
  * check: every `governs` link is valid, and no ballot question that mentions a setting is left unlinked (exit 1).
  *
+ * Ballots come from the session registry (scripts/ops-ballots.mjs).
+ *
  * Box2's close-out runs scripts/process-settings-pr.sh after publishing, which calls `apply --write` and opens and
  * merges the PR into staging.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
-import { SESSION_BALLOTS } from '@/data/sessions/ballots';
+import { registryBallots } from './ops-ballots.mjs';
 import { applyApproval } from '@/lib/ballots/ballot-core';
 import { applyBallot, checkGoverns, describeValue, unlinkedSettingQuestions } from '@/lib/process-settings-core';
 
@@ -62,7 +64,7 @@ async function main() {
   const { cmd, opts } = args();
   const doc = JSON.parse(readFileSync(SETTINGS_PATH, 'utf8'));
   if (cmd === 'check') {
-    const defs = Object.values(SESSION_BALLOTS);
+    const defs = Object.values(registryBallots());
     const problems = checkGoverns(doc, defs);
     for (const def of defs)
       for (const u of unlinkedSettingQuestions(def))
@@ -76,8 +78,8 @@ async function main() {
   }
   if (cmd !== 'apply') throw new Error(`unknown command ${cmd}`);
   const slug = String(opts.slug || '');
-  const def = SESSION_BALLOTS[slug];
-  if (!def) throw new Error(`no ballot ${slug} in src/data/sessions/ballots.ts`);
+  const def = registryBallots()[slug];
+  if (!def) throw new Error(`no ballot ${slug} in the session registry (src/data/sessions/registry.ts)`);
   const { results, published, publishedAt } = await loadResults(slug, opts);
   if (!published || !results) throw new Error(`${slug} is not published yet: nothing applied`);
   const at = String(opts.at || publishedAt || new Date().toISOString());

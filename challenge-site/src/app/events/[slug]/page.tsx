@@ -9,14 +9,19 @@ import CouncilScreeningTop from '@/components/sessions/CouncilScreeningTop';
 import BallotResultsSummary from '@/components/sessions/BallotResultsSummary';
 import BookClubStartsBlock from '@/components/sessions/BookClubStartsBlock';
 import DraftForReview from '@/components/sessions/DraftForReview';
+import NeedsSecond from '@/components/sessions/NeedsSecond';
+import { readSecondingView } from '@/lib/sessions/session-seconds-store.server';
 import { reviewDocChannels } from '@/components/sessions/ReviewActions';
 import HowThisWorks from '@/components/sessions/HowThisWorks';
 import PhaseTracker from '@/components/sessions/PhaseTracker';
 import ProposeForNextSession from '@/components/sessions/ProposeForNextSession';
+import SendNoteToNextMeeting from '@/components/sessions/SendNoteToNextMeeting';
+import LeadASegmentSection from '@/components/sessions/LeadASegmentSection';
 import SessionBallot from '@/components/sessions/SessionBallot';
 import SessionVideo from '@/components/sessions/SessionVideo';
 import { videoOnTop } from '@/lib/sessions/session-video-core';
 import { getSessionVideo } from '@/lib/sessions/session-video-store.server';
+import { listNewcomerNotes } from '@/lib/introductions-store.server';
 import BallotCountdown from '@/components/sessions/BallotCountdown';
 import SessionAskDeepi from '@/components/sessions/SessionAskDeepi';
 import SessionChat from '@/components/sessions/SessionChat';
@@ -209,8 +214,21 @@ export default async function SessionPage({ params, searchParams }: Props) {
   const preview = !visible && query.previewDraft === '1' && previewAllowed(host);
 
   const { sections, turns } = transcript as unknown as { sections: MetaGovSection[]; turns: MetaGovTurn[] };
+  // Start the store reads together (Gov Hub vote store, council screening, video, newcomer notes): one after another
+  // they kept a click on "Current session" waiting with nothing on screen (15 Dec 2026).
+  const draft = s.draft;
+  const ballotOverridePending = BALLOT && !asOf ? getBallotOverride(BALLOT.slug).catch(() => null) : Promise.resolve(null);
+  const videoPending = getSessionVideo(SESSION.slug).catch(() => null);
+  const screeningPending =
+    draft && (visible || preview)
+      ? readScreeningView(SESSION.slug).catch((err) => {
+          console.error('[screening] session page could not load the screening view:', err instanceof Error ? err.message : err);
+          return null;
+        })
+      : Promise.resolve(null);
+  const newcomerNotesPending = listNewcomerNotes().catch(() => []);
   // The vote store's view: an outage can extend the close, and publishing the results records the decision.
-  const ballotOverride = BALLOT && !asOf ? await getBallotOverride(BALLOT.slug).catch(() => null) : null;
+  const ballotOverride = await ballotOverridePending;
   const votingClosesAt = BALLOT ? votingCloseAt(BALLOT.closesAt, ballotOverride) : undefined;
   const session = votingClosesAt ? withPublishedDecision(SESSION, ballotOverride, votingClosesAt) : SESSION;
   const { rows, current } = phaseRows(session, now);
@@ -229,21 +247,14 @@ export default async function SessionPage({ params, searchParams }: Props) {
   const reviewClosed = closes ? now >= new Date(closes.at) : false;
   // Meeting video (box2 posts it on YouTube after the meeting): at the top until community verification closes, then
   // in the record. Once verification has closed, the ballot takes the top while voting is open (Daveed, 7 Dec 2026).
-  const video = await getSessionVideo(SESSION.slug).catch(() => null);
+  const video = await videoPending;
   const videoTop = Boolean(video) && videoOnTop(now, SESSION.heldTo, closes?.at);
   const ballotTop = Boolean(BALLOT) && votingNow && !videoTop;
-  const draft = s.draft;
   const ballotBanner = preview
     ? null
     : draftBallotBanner(current, { ...clock, reviewClosesAt: closes?.at }, { reviewHours: REVIEW_WINDOW_HOURS, votingHours: VOTING_PERIOD_HOURS });
   // Council screening per question: objections from the review closing until the window closes.
-  const screeningView =
-    draft && (visible || preview)
-      ? await readScreeningView(SESSION.slug).catch((err) => {
-          console.error('[screening] session page could not load the screening view:', err instanceof Error ? err.message : err);
-          return null;
-        })
-      : null;
+  const screeningView = await screeningPending;
   const screening = screeningView
     ? {
         slug: SESSION.slug,
@@ -251,9 +262,38 @@ export default async function SessionPage({ params, searchParams }: Props) {
         signInHref: `/login?next=${encodeURIComponent(`${PATH}#council-screening`)}`,
       }
     : null;
+  // Proposals nobody seconded in the meeting: secondable on the page while the review is open (Daveed, 14 Dec 2026).
+  // At the top of the page while seconds are open; inside the draft afterwards.
+  const secondingView =
+    draft && visible && !asOf
+      ? await readSecondingView(SESSION.slug).catch((err) => {
+          console.error('[seconds] session page could not load the seconds:', err instanceof Error ? err.message : err);
+          return null;
+        })
+      : null;
+  const seconding = secondingView ? { view: secondingView, signInHref: `/login?next=${encodeURIComponent(`${PATH}#needs-second`)}` } : null;
+  const secondingAtTop = Boolean(seconding && seconding.view.state === 'open');
   // While the council's window is open, screening sits at the top of the page, open (owner, 3 Dec 2026).
   const screeningAtTop = Boolean(screening && draft && screening.view.screening.status === 'screening');
-  const leads = record.lead.map((l) => leadBlock(l, turns));
+  // "For newcomers": when box2 has added notes from this session to /people, the pad links there by itself
+  // (Daveed, 14 Dec 2026: no PR or merge per session). A record's own "newcomers" callout wins.
+  const newcomerCount = (await newcomerNotesPending).filter((n) => n.session === SESSION.slug).length;
+  const leadList: SessionRecordLead[] =
+    newcomerCount && !record.lead.some((l) => l.kind === 'callout' && l.id === 'newcomers')
+      ? [
+          ...record.lead,
+          {
+            kind: 'callout',
+            id: 'newcomers',
+            navLabel: 'For newcomers',
+            eyebrow: 'For newcomers',
+            heading: 'New here? What people said you should know',
+            body: `In this session people said things a newcomer should know (${newcomerCount} ${newcomerCount === 1 ? 'point' : 'points'}). They are gathered, in their own words, with who is in the sessions.`,
+            links: [{ label: "For newcomers, and who's here →", href: '/people#newcomers', style: 'primary' }],
+          },
+        ]
+      : record.lead;
+  const leads = leadList.map((l) => leadBlock(l, turns));
 
   return (
     <SessionPageShell
@@ -327,7 +367,17 @@ export default async function SessionPage({ params, searchParams }: Props) {
       <MaybeScreeningProvider slug={SESSION.slug} view={screening?.view ?? null}>
       {screeningAtTop && screening && draft ? (
         <div className="mb-10 mt-6">
-          <CouncilScreeningTop slug={screening.slug} view={screening.view} signInHref={screening.signInHref} questions={draft.ballot.questions} />
+          <CouncilScreeningTop
+            slug={screening.slug}
+            view={screening.view}
+            signInHref={screening.signInHref}
+            questions={draft.ballot.questions.filter((q) => screening.view.questions.some((x) => x.n === q.n))}
+          />
+        </div>
+      ) : null}
+      {secondingAtTop && seconding && draft ? (
+        <div className="mb-10 mt-6">
+          <NeedsSecond view={seconding.view} draft={draft} turns={turns} signInHref={seconding.signInHref} />
         </div>
       ) : null}
       {video && videoTop ? <SessionVideo video={video} meetingLabel={meetingShortDate(MEETING.date)} top /> : null}
@@ -340,6 +390,10 @@ export default async function SessionPage({ params, searchParams }: Props) {
 
       <ProposeForNextSession pagePath={PATH} />
 
+      <SendNoteToNextMeeting />
+
+      <LeadASegmentSection pagePath={PATH} />
+
       <div className="mt-8">
         <HowThisWorks />
       </div>
@@ -349,6 +403,7 @@ export default async function SessionPage({ params, searchParams }: Props) {
           <a key={l.id} href={`#${l.id}`} className={linkClass}>{l.navLabel}</a>
         ))}
         <a href="#propose-next" className={linkClass}>Propose for next session</a>
+        <a href="#send-a-note" className={linkClass}>Send a note to the next meeting</a>
         {video ? <a href="#video" className={linkClass}>Meeting video</a> : null}
         <a href="#phase" className={linkClass}>Where this session is</a>
         {showBallot ? <a href="#vote" className={linkClass}>Vote</a> : null}
@@ -392,6 +447,8 @@ export default async function SessionPage({ params, searchParams }: Props) {
             screening={screening}
             screeningAtTop={screeningAtTop}
             ballotBanner={ballotBanner}
+            seconding={seconding}
+            secondingAtTop={secondingAtTop}
             reviewChannels={REVIEW_DOC ? reviewDocChannels(REVIEW_DOC, record.reviewDocTitle) : undefined}
           />
         ) : (

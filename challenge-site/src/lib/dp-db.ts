@@ -149,6 +149,22 @@ CREATE TABLE IF NOT EXISTS dp_broadcast_email_optout (
 
 CREATE INDEX IF NOT EXISTS dp_broadcast_unsubscribe_email ON dp_broadcast_unsubscribe (lower(email));
 
+-- DP mailing-list preferences (one level + two toggles per address; src/lib/mail-prefs/mail-prefs-core.ts).
+-- No row = defaults (key moments + reminders, both toggles on). history keeps every change and its reason.
+CREATE TABLE IF NOT EXISTS dp_mail_preference (
+  email TEXT PRIMARY KEY,
+  level TEXT NOT NULL DEFAULT 'reminders',
+  coeditor BOOLEAN NOT NULL DEFAULT true,
+  book_club BOOLEAN NOT NULL DEFAULT true,
+  paused_until TIMESTAMPTZ,
+  left_at TIMESTAMPTZ,
+  reason TEXT,
+  history JSONB NOT NULL DEFAULT '[]'::jsonb,
+  govhub_synced_at TIMESTAMPTZ,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
 CREATE TABLE IF NOT EXISTS dp_invite_global_event (
   id UUID PRIMARY KEY,
   title TEXT NOT NULL,
@@ -825,6 +841,23 @@ CREATE TABLE IF NOT EXISTS dp_session_plan (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT clock_timestamp()
 );
 
+-- Run events of declarative workflows (src/data/workflows/*.json): one row per thing a job did (or failed to do) for
+-- one cycle, posted to /api/internal/workflow-event. The admin cycle page (/admin/cycle/<date>) compares them with what
+-- the workflow expects. Append-only; the same event posted twice is kept once.
+CREATE TABLE IF NOT EXISTS dp_workflow_event (
+  id BIGSERIAL PRIMARY KEY,
+  workflow TEXT NOT NULL,
+  cycle TEXT NOT NULL,
+  step TEXT NOT NULL,
+  status TEXT NOT NULL,
+  at TIMESTAMPTZ NOT NULL,
+  detail TEXT,
+  source TEXT NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT clock_timestamp(),
+  UNIQUE (workflow, cycle, step, status, at, source)
+);
+CREATE INDEX IF NOT EXISTS dp_workflow_event_cycle_idx ON dp_workflow_event (workflow, cycle);
+
 -- The meeting video of a community session (YouTube), set by box2 after it uploads the recording, or from /admin.
 -- The session page shows it at the top from the end of the meeting until community verification closes.
 CREATE TABLE IF NOT EXISTS dp_session_video (
@@ -832,6 +865,53 @@ CREATE TABLE IF NOT EXISTS dp_session_video (
   youtube_id TEXT NOT NULL,
   title TEXT,
   updated_by TEXT NOT NULL,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT clock_timestamp()
+);
+
+-- Member introductions (/people). The seed is src/data/introductions.json; a row here replaces the seed entry with the
+-- same slug (a correction, a hidden entry, an added update) or adds a person (box2's session-intros job).
+CREATE TABLE IF NOT EXISTS dp_intro_entry (
+  slug TEXT PRIMARY KEY,
+  entry JSONB NOT NULL,
+  updated_by TEXT NOT NULL,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT clock_timestamp()
+);
+
+-- Requests from /people to correct or remove an introduction. contact is never shown on the page.
+CREATE TABLE IF NOT EXISTS dp_intro_request (
+  id TEXT PRIMARY KEY,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT clock_timestamp(),
+  slug TEXT NOT NULL,
+  kind TEXT NOT NULL,
+  proposed TEXT NOT NULL DEFAULT '',
+  note TEXT NOT NULL DEFAULT '',
+  contact TEXT NOT NULL DEFAULT '',
+  address_key TEXT,
+  status TEXT NOT NULL DEFAULT 'new',
+  reviewed_by TEXT,
+  reviewed_at TIMESTAMPTZ
+);
+
+CREATE INDEX IF NOT EXISTS dp_intro_request_recent ON dp_intro_request (created_at DESC);
+
+-- A request is confirmed by a link mailed to the person's own registered address (never shown on the page).
+ALTER TABLE dp_intro_request ADD COLUMN IF NOT EXISTS token_hash TEXT;
+ALTER TABLE dp_intro_request ADD COLUMN IF NOT EXISTS token_expires_at TIMESTAMPTZ;
+ALTER TABLE dp_intro_request ADD COLUMN IF NOT EXISTS confirm_sent_at TIMESTAMPTZ;
+
+-- "For newcomers" notes on /people, added by box2 after each session (seed: src/data/newcomer-notes.json).
+CREATE TABLE IF NOT EXISTS dp_newcomer_note (
+  id TEXT PRIMARY KEY,
+  note JSONB NOT NULL,
+  updated_by TEXT NOT NULL,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT clock_timestamp()
+);
+
+-- The address a person registered for a session with (Zoom or Luma), used only to confirm their own requests.
+CREATE TABLE IF NOT EXISTS dp_intro_contact (
+  slug TEXT PRIMARY KEY,
+  email TEXT NOT NULL,
+  source TEXT NOT NULL,
   updated_at TIMESTAMPTZ NOT NULL DEFAULT clock_timestamp()
 );
 `;

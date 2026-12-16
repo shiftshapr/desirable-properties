@@ -1,0 +1,7 @@
+[Unit]
+Description=DP weekly cycle: report what box2's jobs did to /admin/cycle
+
+[Service]
+Type=oneshot
+EnvironmentFile=%h/.config/dp-session-jobs.env
+ExecStart=/usr/bin/env node %h/handoff/workflow-report/report.mjs

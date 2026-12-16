@@ -164,13 +164,14 @@ test('the ballot says what passing changes', () => {
   assert.equal(governsText({ kind: 'yes_no', options: [] }, PROCESS_SETTINGS), null);
 });
 
-// Owner, 9 Dec 2026: "Next time I'd like everything to be at the hour 8p." Sessions that open from 10 Dec start their
-// clock at the first 8 PM Pacific at or after the opening; earlier sessions keep counting from the opening.
+// Owner, 9 Dec 2026: "Next time I'd like everything to be at the hour 8p." 14 Dec: "we will not adjust even if things
+// start a couple hours late". Sessions that open from 10 Dec count from the 8 PM Pacific nearest the opening.
 test('phase clock: every close on the hour at 8 PM Pacific from 10 Dec, earlier sessions unchanged', () => {
   assert.equal(reviewTimes('2026-12-08T04:40:00.000Z').reviewCloses, '2026-12-10T04:40:00Z', '7 Dec session keeps 8:40 PM');
-  // Opened Mon 14 Dec 8:40 PM PT -> clock starts Tue 8 PM PT; Mon 14 Dec 3:10 PM PT -> clock starts Mon 8 PM PT.
+  // Opened Mon 14 Dec 8:40 PM PT, or 10:05 PM PT -> still counts from Mon 8 PM PT; Mon 3:10 PM PT -> Mon 8 PM PT.
   const late = reviewTimes('2026-12-15T04:40:00Z');
-  assert.deepEqual(late, { opens: '2026-12-15T04:40:00Z', reviewCloses: '2026-12-18T04:00:00Z', screeningCloses: '2026-12-19T04:00:00Z', votingCloses: '2026-12-22T04:00:00Z' });
+  assert.deepEqual(late, { opens: '2026-12-15T04:40:00Z', reviewCloses: '2026-12-17T04:00:00Z', screeningCloses: '2026-12-18T04:00:00Z', votingCloses: '2026-12-21T04:00:00Z' });
+  assert.equal(reviewTimes('2026-12-15T06:05:00Z').reviewCloses, '2026-12-17T04:00:00Z', 'two hours late: no shift');
   const early = reviewTimes('2026-12-14T23:10:00Z');
   assert.deepEqual(early, { opens: '2026-12-14T23:10:00Z', reviewCloses: '2026-12-17T04:00:00Z', screeningCloses: '2026-12-18T04:00:00Z', votingCloses: '2026-12-21T04:00:00Z' });
   // Exactly 8 PM PT starts the clock at once; summer time (PDT) still lands on 8 PM local.
@@ -179,7 +180,6 @@ test('phase clock: every close on the hour at 8 PM Pacific from 10 Dec, earlier 
   for (const t of [late, early]) for (const k of ['reviewCloses', 'screeningCloses', 'votingCloses']) {
     const d = new Date(t[k]);
     assert.equal(new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', hour: 'numeric', minute: '2-digit' }).format(d), '8:00 PM', k);
-    assert.ok(Date.parse(t.reviewCloses) - Date.parse(t.opens) >= 48 * 3600e3, 'review never shorter than 48 hours');
   }
   assert.ok(canApply('phaseClock', { kind: 'daily', time: '20:00', timeZone: 'America/Los_Angeles' }));
   assert.ok(!canApply('phaseClock', { kind: 'daily', time: '8pm', timeZone: 'America/Los_Angeles' }));

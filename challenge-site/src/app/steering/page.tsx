@@ -52,6 +52,12 @@ export default async function SteeringPage() {
             <p className="mt-1 text-sm text-slate-400">Read Version 1.0 online, download the PDF, or ask Deepi about it.</p>
           </Link>
         </div>
+        <p className="mt-5 max-w-3xl rounded-xl border border-violet-800/60 bg-violet-950/20 px-4 py-3 text-sm text-slate-200">
+          <span className="font-semibold text-white">Version 1.1:</span> the council acts as the steering committee.{' '}
+          <Link href="/steering/v1-1" className="text-cyan-300 underline hover:text-cyan-200">
+            Review the front matter and Contents →
+          </Link>
+        </p>
         {ackRequests ? (
           <p className="mt-5 max-w-3xl rounded-xl border border-slate-800 bg-slate-900/50 px-4 py-3 text-sm text-slate-300">
             <span className="font-semibold text-white">Acknowledgements requests:</span>{' '}

@@ -10,6 +10,8 @@ import { isMeetingPadPublic, MEETING_PAD_STATUS_LABEL, meetingPadHref, type Meet
 import SessionCollapsible from '@/components/sessions/SessionCollapsible';
 import SessionInvite from '@/components/sessions/SessionInvite';
 import SessionPageShell from '@/components/sessions/SessionPageShell';
+import SendNoteToNextMeeting from '@/components/sessions/SendNoteToNextMeeting';
+import LeadASegmentSection from '@/components/sessions/LeadASegmentSection';
 import BallotResultsSummary from '@/components/sessions/BallotResultsSummary';
 import { ballotResultsFor } from '@/lib/sessions/previous-ballot-results';
 import BookClubStartsBlock from '@/components/sessions/BookClubStartsBlock';
@@ -187,6 +189,10 @@ function CommunitySessionPage({ event, ended, live }: { event: SessionEvent; end
       ) : null}
 
       <RaisedBetweenSessions slugs={event.raisedBetweenSessions} />
+
+      {ended ? null : <SendNoteToNextMeeting date={event.date} />}
+
+      {ended || event.kind === 'roundup' ? null : <LeadASegmentSection date={event.date} pagePath={`/roundups/${event.date}`} />}
 
       {bookClubStarts && ended ? <BookClubStartsBlock on="session" /> : null}
 

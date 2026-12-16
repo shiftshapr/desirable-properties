@@ -122,3 +122,22 @@ test('a Substack author claims a pad with a code (Canopi spec F)', () => {
   assert.equal(claimPostTarget(c), 'https://p.test/p/x');
   assert.equal(claimPostTarget({ ...c, commentUrl: 'https://p.test/p/x/comment/1' }), 'https://p.test/p/x/comment/1');
 });
+
+test('signed-out pad text works for Substack authors we never emailed (Tim Giardino, 9 Dec 2026)', async () => {
+  const { SIGN_IN_COPY, SIGN_IN_AGAIN_COPY } = await import('../src/lib/pads/proposer-pad-core.ts');
+  const all = Object.values(SIGN_IN_COPY).join(' ') + ' ' + SIGN_IN_AGAIN_COPY;
+  assert.doesNotMatch(all, /email address we wrote to/i);
+  assert.match(SIGN_IN_COPY.intro, /one-time code/);
+  assert.match(SIGN_IN_COPY.substack, /Substack/);
+  assert.match(SIGN_IN_COPY.substack, /any address/);
+  assert.match(SIGN_IN_COPY.substack, /claim code/);
+  assert.match(SIGN_IN_COPY.emailed, /emailed you/);
+});
+
+test('a signed-out reader is a read-only visitor, not a claimant (owner, 12 Dec 2026)', async () => {
+  const { isVisitor } = await import('../src/lib/pads/proposer-pad-core.ts');
+  assert.equal(isVisitor(['public']), true);
+  assert.equal(isVisitor(['claimant']), false);
+  assert.equal(isVisitor(['public', 'preparer']), false);
+  assert.equal(isVisitor([]), false);
+});

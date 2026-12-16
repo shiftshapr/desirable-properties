@@ -65,12 +65,20 @@ export function steeringTabCounts(items: Array<Pick<SteeringItem, 'state' | 'out
   return counts;
 }
 
-/** Front-matter documents steering decides like the DPs (spec, rule 8). */
-export const FRONT_MATTER: Array<{ ml: string; title: string }> = [
-  { ml: 'ML-Draft-026', title: 'Introduction' },
-  { ml: 'ML-Draft-031', title: 'About This Digital Monument' },
-  { ml: 'ML-Draft-032', title: 'Acknowledgements' },
-  { ml: 'ML-Draft-033', title: 'Cover' },
+/**
+ * Front-matter documents steering decides like the DPs (spec, rule 8), with their production ML numbers. Version 1.1
+ * (owner, 11 Dec 2026): the DP council is the steering committee and decides front matter at any time; the Foreword
+ * joined the list, and the Contents joins it once its Gov Hub document exists (BOOK_CONTENTS_ML).
+ */
+export const BOOK_CONTENTS_ML: string | null = null;
+
+export const FRONT_MATTER: Array<{ ml: string; title: string; rail: string | null }> = [
+  { ml: 'ML-Draft-033', title: 'Cover', rail: 'book_cover' },
+  { ml: 'ML-Draft-057', title: 'Foreword', rail: 'foreword' },
+  { ml: 'ML-Draft-031', title: 'About This Digital Monument', rail: 'about' },
+  { ml: 'ML-Draft-032', title: 'Acknowledgements', rail: 'acknowledgements' },
+  { ml: 'ML-Draft-026', title: 'Introduction', rail: 'ml-draft-026' },
+  ...(BOOK_CONTENTS_ML ? [{ ml: BOOK_CONTENTS_ML, title: 'Contents', rail: 'contents' }] : []),
 ];
 const FRONT_MATTER_TITLE: Record<string, string> = Object.fromEntries(FRONT_MATTER.map((f) => [f.ml, f.title]));
 

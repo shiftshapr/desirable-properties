@@ -30,9 +30,9 @@ export type SettingValues = {
   phaseClock: PhaseClock;
 };
 /**
- * When the phase clock of a session starts. 'opening': at the moment the host opens the review. 'daily': at the first
- * `time` in `timeZone` at or after the opening, so every close (review, screening, vote) lands on that hour
- * (owner, 9 Dec 2026: "Next time I'd like everything to be at the hour 8p").
+ * When the phase clock of a session starts. 'opening': at the moment the host opens the review. 'daily': at the
+ * `time` in `timeZone` nearest the opening, so every close (review, screening, vote) lands on that hour and a late
+ * start never moves the schedule (owner, 9 Dec 2026: "everything to be at the hour 8p"; 14 Dec: "we will not adjust").
  */
 export type PhaseClock = { kind: 'opening' } | { kind: 'daily'; time: string; timeZone: string };
 export type SettingId = keyof SettingValues;
