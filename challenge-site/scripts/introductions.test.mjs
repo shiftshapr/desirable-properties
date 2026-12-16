@@ -140,3 +140,38 @@ test('stored newcomer notes replace the seed note at the same moment; newest ses
   assert.equal(readOpsNewcomerNote({ note: { ...later, group: 'other' } }).ok, false);
   assert.equal(readOpsNewcomerNote({ note: { ...later, quote: 'too short' } }).ok, false);
 });
+
+test('Who comes: most frequent first, with the streak up to the latest session', async () => {
+  const { computeAttendance, mergeAttendance, readOpsAttendance } = await import('../src/lib/introductions-core.ts');
+  const sessions = [
+    { session: 'listening-2026-11-23', names: ['Ann', 'Bo', 'Deepi'] },
+    { session: 'listening-2026-11-30', names: ['Ann', 'Cy', 'Speaker unclear'] },
+    { session: 'listening-2026-12-07', names: ['Bo', 'Cy'] },
+    { session: 'listening-2026-12-14', names: ['Bo', 'Cy', 'Di'] },
+  ];
+  const rows = computeAttendance(sessions, [{ slug: 'cy', name: 'Cy' }]);
+  assert.deepEqual(
+    rows.map((r) => [r.name, r.count, r.streak, r.hasIntro]),
+    [['Cy', 3, 3, true], ['Bo', 3, 2, false], ['Ann', 2, 0, false], ['Di', 1, 1, false]],
+  );
+  assert.equal(rows[0].name, 'Cy', 'a tie on count goes to the longer streak');
+  assert.equal(rows.find((r) => r.name === 'Ann').last, 'listening-2026-11-30');
+  assert.ok(!rows.some((r) => /deepi|unclear/i.test(r.name)));
+  // A stored session replaces the seed's copy of it.
+  const merged = mergeAttendance(sessions, [{ session: 'listening-2026-12-14', names: ['Ann'] }]);
+  assert.deepEqual(merged.at(-1).names, ['Ann']);
+  assert.equal(readOpsAttendance({ session: 'listening-2026-12-21', names: ['Deepi'] }).ok, false);
+  assert.equal(readOpsAttendance({ session: 'bad', names: ['Ann'] }).ok, false);
+  const ok = readOpsAttendance({ session: 'listening-2026-12-21', names: ['Bo', 'Ann', 'Bo', 'a@b.co'] });
+  assert.deepEqual(ok.ok && ok.attendance.names, ['Ann', 'Bo']);
+});
+
+test('the attendance seed matches who spoke in each transcript in the repo', () => {
+  const file = JSON.parse(readFileSync(new URL('../src/data/session-attendance.json', import.meta.url), 'utf8'));
+  for (const s of file.sessions) {
+    const tr = JSON.parse(readFileSync(new URL(`../src/data/${s.session}-transcript.json`, import.meta.url), 'utf8'));
+    const speakers = new Set(tr.turns.map((t) => t.speaker));
+    for (const n of s.names) assert.ok(speakers.has(n), `${n} spoke in ${s.session}`);
+    assert.ok(!s.names.some((n) => /@/.test(n)));
+  }
+});

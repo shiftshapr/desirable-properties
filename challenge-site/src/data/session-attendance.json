@@ -1,0 +1,68 @@
+{
+  "_note": "Who came to each Monday listening session, counted from who spoke in its transcript (Zoom attendee lists are not available). New sessions are added by box2's session-intros job into dp_session_attendance; this file is the seed.",
+  "sessions": [
+    {
+      "session": "listening-2026-11-23",
+      "names": [
+        "Daveed Benjamin",
+        "Joel Okomoli",
+        "Laura Del Campo",
+        "Leandra Preston",
+        "Michelle Thuo",
+        "Phahsa",
+        "Renad Baomar",
+        "Rick Botelho",
+        "Salwa El Mais",
+        "Saramiris"
+      ],
+      "source": "transcript speakers"
+    },
+    {
+      "session": "listening-2026-11-30",
+      "names": [
+        "Allison Gustavson",
+        "Daveed Benjamin",
+        "Laura Del Campo",
+        "Leandra Preston",
+        "Lord M.E.G.A Zion",
+        "Micah Nyatindo",
+        "Phahsa",
+        "Renad Baomar",
+        "Rick Botelho"
+      ],
+      "source": "transcript speakers"
+    },
+    {
+      "session": "listening-2026-12-07",
+      "names": [
+        "Allison Gustavson",
+        "Daveed Benjamin",
+        "Gustavo Avina Cerecer",
+        "Joel Okomoli",
+        "John Paschoud",
+        "Leandra Preston",
+        "Lord M.E.G.A Zion",
+        "Micah Nyatindo",
+        "Phahsa",
+        "Rick Botelho",
+        "Stefan Berres"
+      ],
+      "source": "transcript speakers"
+    },
+    {
+      "session": "listening-2026-12-14",
+      "names": [
+        "Allison Gustavson",
+        "Daveed Benjamin",
+        "LaRahna Hughes",
+        "Lord M.E.G.A Zion",
+        "Nada El Mais",
+        "Phahsa",
+        "Renad Baomar",
+        "Rick Botelho",
+        "Stefan Berres"
+      ],
+      "source": "transcript speakers"
+    }
+  ]
+}
