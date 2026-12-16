@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useId, useRef, useState } from 'react';
 import NavDropdownMenu from '@/components/NavDropdownMenu';
+import { scrollToSamePageHash } from '@/lib/same-page-hash';
 import {
   DiscussPatchDesktopNav,
   DiscussPatchMobileNav,
@@ -60,7 +61,14 @@ function NavLink({
   }
 
   return (
-    <Link href={href} className={className} onClick={onNavigate}>
+    <Link
+      href={href}
+      className={className}
+      onClick={(event) => {
+        if (scrollToSamePageHash(href)) event.preventDefault();
+        onNavigate?.();
+      }}
+    >
       {label}
     </Link>
   );

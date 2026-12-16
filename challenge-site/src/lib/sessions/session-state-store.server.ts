@@ -10,6 +10,7 @@ import {
   type StateCheck,
 } from '@/lib/sessions/session-state-core';
 import { sessionStateSnapshot, setSessionStateSnapshot } from '@/lib/sessions/session-state';
+import { primeSessionSeconds } from '@/lib/sessions/session-seconds-store.server';
 
 /**
  * The session state store (table dp_session_state_event in the DP database). Readers call primeSessionState() before
@@ -59,6 +60,8 @@ export async function primeSessionState(force = false): Promise<readonly Session
       });
   }
   await loading;
+  // Seconds given during the review decide which waiting questions reach screening and the ballot.
+  await primeSessionSeconds();
   return sessionStateSnapshot();
 }
 

@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useId, useRef, useState } from 'react';
 import NavDropdownMenu from '@/components/NavDropdownMenu';
+import { scrollToSamePageHash } from '@/lib/same-page-hash';
 import DiscussPatchHelpModal from '@/components/DiscussPatchHelpModal';
 import { isDiscussPatchHelpDismissed } from '@/lib/discuss-patch-help';
 import { NAMED_TAB_TARGETS, openNamedTab } from '@/lib/named-tab';
@@ -37,7 +38,14 @@ function ChildNavLink({
   }
 
   return (
-    <Link href={href} className={className} onClick={onNavigate}>
+    <Link
+      href={href}
+      className={className}
+      onClick={(event) => {
+        if (scrollToSamePageHash(href)) event.preventDefault();
+        onNavigate?.();
+      }}
+    >
       {label}
     </Link>
   );
