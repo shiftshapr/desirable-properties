@@ -10,6 +10,7 @@ import {
   applyConfirmedRequest,
   mergeAttendance,
   mergeNewcomerNotes,
+  type AttendanceFixes,
   type SessionAttendance,
   newcomerNoteId,
   type NewcomerNote,
@@ -25,6 +26,7 @@ import {
 export const SEED_INTRODUCTIONS = seedFile.entries as Introduction[];
 export const SEED_NEWCOMER_NOTES = newcomerFile.notes as NewcomerNote[];
 export const SEED_ATTENDANCE = attendanceFile.sessions as SessionAttendance[];
+export const ATTENDANCE_FIXES = { aliases: attendanceFile.aliases, notPeople: attendanceFile.notPeople } as AttendanceFixes;
 
 /** Who came to each session, oldest first: the seed with stored sessions laid over it. Falls back to the seed. */
 export async function listAttendance(): Promise<SessionAttendance[]> {
