@@ -326,25 +326,40 @@ export function isAttendeeName(name: string): boolean {
   return n.length > 0 && n.length <= INTRO_LIMITS.name && !NOT_A_PERSON.test(n) && !hasEmail(n);
 }
 
-/** Seed sessions with stored ones laid over them (same session: stored wins), oldest first. */
+/**
+ * Seed sessions and stored ones, oldest first. For the same session the names are joined: the seed holds who spoke
+ * (transcript), the store adds Zoom's attendee list, and someone may appear under a different name in each.
+ */
 export function mergeAttendance(seed: SessionAttendance[], stored: SessionAttendance[]): SessionAttendance[] {
   const by = new Map<string, SessionAttendance>();
-  for (const s of seed) by.set(s.session, s);
-  for (const s of stored) by.set(s.session, s);
+  for (const s of [...seed, ...stored]) {
+    const had = by.get(s.session);
+    by.set(s.session, had ? { ...s, names: [...new Set([...had.names, ...s.names])].sort() } : { ...s, names: [...s.names] });
+  }
   return [...by.values()].sort((a, b) => (a.session < b.session ? -1 : a.session > b.session ? 1 : 0));
 }
+
+/** Hand-kept fixes to Zoom names: another name the same person joined under, and names that are not a person. */
+export type AttendanceFixes = { aliases?: Record<string, string>; notPeople?: string[] };
 
 /**
  * Everyone who came, most frequent first; ties go to the longer current streak, then the most recent, then the name.
  * People are matched across sessions and to their introduction by introSlug(name).
  */
-export function computeAttendance(sessions: SessionAttendance[], entries: Pick<Introduction, 'slug' | 'name'>[] = []): Attendee[] {
+export function computeAttendance(
+  sessions: SessionAttendance[],
+  entries: Pick<Introduction, 'slug' | 'name'>[] = [],
+  fixes: AttendanceFixes = {},
+): Attendee[] {
   const order = [...new Set(sessions.map((s) => s.session))].sort();
   const intro = new Map(entries.map((e) => [e.slug, e.name]));
+  const alias = new Map(Object.entries(fixes.aliases ?? {}).map(([from, to]) => [introSlug(from), to]));
+  const skip = new Set((fixes.notPeople ?? []).map(introSlug));
   const seen = new Map<string, { name: string; sessions: Set<string> }>();
   for (const s of sessions) {
-    for (const raw of s.names) {
-      if (!isAttendeeName(raw)) continue;
+    for (const given of s.names) {
+      if (!isAttendeeName(given) || skip.has(introSlug(given))) continue;
+      const raw = alias.get(introSlug(given)) ?? given;
       const slug = introSlug(raw);
       if (!slug) continue;
       const row = seen.get(slug) ?? { name: intro.get(slug) ?? raw.trim(), sessions: new Set<string>() };

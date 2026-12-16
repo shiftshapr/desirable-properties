@@ -3,7 +3,7 @@ import Link from 'next/link';
 import IntroCorrection from '@/components/people/IntroCorrection';
 import NewcomerNotes from '@/components/people/NewcomerNotes';
 import { clock, computeAttendance, lastSession, sessionDate, sessionHref, type Attendee, type Introduction } from '@/lib/introductions-core';
-import { listAttendance, listIntroductions, listNewcomerNotes } from '@/lib/introductions-store.server';
+import { ATTENDANCE_FIXES, listAttendance, listIntroductions, listNewcomerNotes } from '@/lib/introductions-store.server';
 import { pageOpenGraph } from '@/lib/site-metadata';
 
 const DESCRIPTION =
@@ -94,7 +94,7 @@ function Person({ e, a }: { e: Introduction; a?: Attendee }) {
 
 export default async function PeoplePage() {
   const [introductions, newcomerNotes, sessions] = await Promise.all([listIntroductions(), listNewcomerNotes(), listAttendance()]);
-  const attendees = computeAttendance(sessions, introductions);
+  const attendees = computeAttendance(sessions, introductions, ATTENDANCE_FIXES);
   const bySlug = new Map(attendees.map((a) => [a.slug, a]));
   const rank = new Map(attendees.map((a, i) => [a.slug, i]));
   // Most frequent first (the same order as the list above); anyone not yet counted keeps their place at the end.

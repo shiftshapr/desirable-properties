@@ -157,9 +157,12 @@ test('Who comes: most frequent first, with the streak up to the latest session',
   assert.equal(rows[0].name, 'Cy', 'a tie on count goes to the longer streak');
   assert.equal(rows.find((r) => r.name === 'Ann').last, 'listening-2026-11-30');
   assert.ok(!rows.some((r) => /deepi|unclear/i.test(r.name)));
-  // A stored session replaces the seed's copy of it.
-  const merged = mergeAttendance(sessions, [{ session: 'listening-2026-12-14', names: ['Ann'] }]);
-  assert.deepEqual(merged.at(-1).names, ['Ann']);
+  // A stored session (Zoom list) adds to the seed's speakers for that session.
+  const merged = mergeAttendance(sessions, [{ session: 'listening-2026-12-14', names: ['Ann', 'gac', 'Oman Salalah'] }]);
+  assert.deepEqual(merged.at(-1).names, ['Ann', 'Bo', 'Cy', 'Di', 'Oman Salalah', 'gac']);
+  const fixed = computeAttendance(merged, [], { aliases: { gac: 'Di' }, notPeople: ['Oman Salalah'] });
+  assert.equal(fixed.find((r) => r.name === 'Di').count, 1, 'an alias in the same session is one visit');
+  assert.ok(!fixed.some((r) => /gac|oman/i.test(r.name)));
   assert.equal(readOpsAttendance({ session: 'listening-2026-12-21', names: ['Deepi'] }).ok, false);
   assert.equal(readOpsAttendance({ session: 'bad', names: ['Ann'] }).ok, false);
   const ok = readOpsAttendance({ session: 'listening-2026-12-21', names: ['Bo', 'Ann', 'Bo', 'a@b.co'] });
