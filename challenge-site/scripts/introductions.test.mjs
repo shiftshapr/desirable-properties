@@ -100,7 +100,7 @@ test('the job may add a new person or an update, never a duplicate or an unsourc
   assert.equal(readOpsIntroInput({ action: 'update', slug: 'nobody', update: {} }, slugs).ok, false);
 });
 
-import { applyConfirmedRequest, cleanContactEmail } from '../src/lib/introductions-core.ts';
+import { applyConfirmedRequest, cleanContactEmail, mergeNewcomerNotes, readOpsNewcomerNote } from '../src/lib/introductions-core.ts';
 
 test('a confirmed removal hides the entry; a confirmed correction uses the person\'s own text', () => {
   assert.equal(applyConfirmedRequest(seed[0], { kind: 'remove', proposed: '' }).hidden, true);
@@ -116,7 +116,7 @@ test('only real addresses are kept as confirm addresses', () => {
 });
 
 test('every newcomer note quotes the speaker\'s own turn at its time', () => {
-  const notes = newcomerNotes.groups.flatMap((g) => g.notes);
+  const notes = newcomerNotes.notes;
   assert.ok(notes.length >= 5);
   for (const n of notes) {
     const turn = transcripts[n.session]?.turns.find((t) => t.t === n.t);
@@ -125,5 +125,18 @@ test('every newcomer note quotes the speaker\'s own turn at its time', () => {
     assert.ok(quoteFound(turn.text, n.quote), `${n.speaker} ${n.t}: quote not in their words: ${n.quote}`);
     assert.equal(/\u2014/.test(n.text), false, 'no em dash');
     assert.equal(/@/.test(n.text), false, 'no email');
+    assert.equal(readOpsNewcomerNote({ note: n }).ok, true, `${n.speaker} ${n.t}: the API would refuse it`);
   }
+});
+
+test('stored newcomer notes replace the seed note at the same moment; newest session first', () => {
+  const seedNotes = newcomerNotes.notes;
+  const later = { ...seedNotes[0], session: 'listening-2026-12-21', t: 100 };
+  const edited = { ...seedNotes[1], text: 'Edited.' };
+  const merged = mergeNewcomerNotes(seedNotes, [later, edited, { ...seedNotes[2], hidden: true }]);
+  assert.equal(merged[0].session, 'listening-2026-12-21');
+  assert.equal(merged.find((n) => n.t === seedNotes[1].t && n.session === seedNotes[1].session).text, 'Edited.');
+  assert.equal(merged.length, seedNotes.length);
+  assert.equal(readOpsNewcomerNote({ note: { ...later, group: 'other' } }).ok, false);
+  assert.equal(readOpsNewcomerNote({ note: { ...later, quote: 'too short' } }).ok, false);
 });

@@ -58,10 +58,10 @@ test('a withdrawal after the close does not undo a second; one second per person
   assert.deepEqual([...keysOnBallot(qs, rows, W, after)], ['q1', 'q2']);
 });
 
-test('before the review opens, waiting questions stay off', () => {
-  const r = resolveSession({ ...entry }, [], [row('q2', 'Renad Baomar', at(1))], after);
-  assert.equal(r.screening, null);
-  assert.equal(r.ballot, null);
+test('a second made before the review opened does not count (the session opens on its own at 8 PM PT)', () => {
+  const r = resolveSession({ ...entry }, [], [row('q2', 'Renad Baomar', at(-1))], after);
+  assert.equal(r.occurrence.draftVisibleAt && new Date(r.occurrence.draftVisibleAt).toISOString(), OPEN);
+  assert.deepEqual(keys(r), ['q1']);
 });
 
 test('view: names, the viewer\'s own second, the proposer cannot second their own', () => {

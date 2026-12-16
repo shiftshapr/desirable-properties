@@ -1,11 +1,5 @@
 import Link from 'next/link';
-import notesFile from '@/data/newcomer-notes.json';
-import { sessionHref } from '@/lib/introductions-core';
-
-type Note = { session: string; t: number; speaker: string; text: string; quote: string; link?: { label: string; href: string } };
-type Group = { id: string; heading: string; notes: Note[] };
-
-const GROUPS = notesFile.groups as Group[];
+import { NEWCOMER_GROUPS, sessionHref, type NewcomerNote } from '@/lib/introductions-core';
 
 function day(session: string): string {
   const d = new Date(`${session.replace(/^listening-/, '')}T12:00:00Z`);
@@ -13,7 +7,8 @@ function day(session: string): string {
 }
 
 /** "For newcomers": what people said in the sessions that someone new should know, each with their own words. */
-export default function NewcomerNotes() {
+export default function NewcomerNotes({ notes }: { notes: NewcomerNote[] }) {
+  const groups = NEWCOMER_GROUPS.map((g) => ({ ...g, notes: notes.filter((n) => n.group === g.id) })).filter((g) => g.notes.length);
   return (
     <section id="newcomers" className="mt-10 scroll-mt-24 rounded-xl border border-cyan-900/60 bg-cyan-950/10 p-5 sm:p-6">
       <p className="text-xs font-medium uppercase tracking-[0.15em] text-cyan-300">For newcomers</p>
@@ -21,7 +16,7 @@ export default function NewcomerNotes() {
       <p className="mt-2 text-sm text-slate-400">
         In their own words, with a link to the moment in the session. Updated as the sessions go on.
       </p>
-      {GROUPS.map((g) => (
+      {groups.map((g) => (
         <div key={g.id} className="mt-6">
           <h3 className="text-lg font-semibold text-white">{g.heading}</h3>
           <ul className="mt-3 space-y-4">

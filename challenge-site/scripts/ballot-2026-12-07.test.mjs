@@ -41,15 +41,14 @@ test('quorum: 25% of the voting body (23 Nov ballot, question 1), stated in the 
   assert.ok(DEF.rules.some((r) => r.includes('72 hours')));
 });
 
-test('pending host approval: no draftVisibleAt, no times, no screening, no ballot', () => {
+test('no opening in code: with no host action the review opens by itself at 8 PM PT on the meeting day', () => {
   assert.equal(SESSION.draftVisibleAt, undefined);
   assert.equal(DEF.opensAt, undefined);
   assert.equal(DEF.closesAt, undefined);
   assert.deepEqual(SESSION.phaseHistory.map((p) => [p.phase, p.by]), [['Preparing the draft', 'Claude']]);
   const s = resolvedSession(SESSION.slug, []);
-  assert.equal(s.screening, null);
-  assert.equal(s.ballot, null);
-  assert.equal(s.openedFrom, null);
+  assert.equal(s.openedFrom, 'auto');
+  assert.equal(s.occurrence.draftVisibleAt, '2026-12-08T04:00:00Z');
 });
 
 test('once the review opens (store), screening and ballot follow the clock and the definition is valid', () => {

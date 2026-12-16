@@ -3,7 +3,7 @@ import Link from 'next/link';
 import IntroCorrection from '@/components/people/IntroCorrection';
 import NewcomerNotes from '@/components/people/NewcomerNotes';
 import { clock, lastSession, sessionDate, sessionHref, type Introduction } from '@/lib/introductions-core';
-import { listIntroductions } from '@/lib/introductions-store.server';
+import { listIntroductions, listNewcomerNotes } from '@/lib/introductions-store.server';
 import { pageOpenGraph } from '@/lib/site-metadata';
 
 const DESCRIPTION =
@@ -65,7 +65,7 @@ function Person({ e }: { e: Introduction }) {
 }
 
 export default async function PeoplePage() {
-  const entries = await listIntroductions();
+  const [entries, newcomerNotes] = await Promise.all([listIntroductions(), listNewcomerNotes()]);
   const latest = entries.reduce((m, e) => (lastSession(e) > m ? lastSession(e) : m), '');
   return (
     <main className="mx-auto w-full min-w-0 max-w-4xl px-4 py-10 sm:px-6 sm:py-14">
@@ -116,7 +116,7 @@ export default async function PeoplePage() {
         <p className="mt-8 text-slate-400">No introductions yet.</p>
       )}
 
-      <NewcomerNotes />
+      <NewcomerNotes notes={newcomerNotes} />
 
       <p className="mt-10 text-sm text-slate-400">
         Sessions are on Mondays at 10:00 a.m. Pacific.{' '}

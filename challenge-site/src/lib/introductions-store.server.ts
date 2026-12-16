@@ -1,11 +1,15 @@
 import 'server-only';
 import crypto from 'crypto';
 import seedFile from '@/data/introductions.json';
+import newcomerFile from '@/data/newcomer-notes.json';
 import { ensureDpSchema } from '@/lib/dp-db';
 import { publicBase, resendConfigured, sendPadEmail } from '@/lib/pads/pad-email.server';
 import {
   INTRO_REQUEST_STATUSES,
   applyConfirmedRequest,
+  mergeNewcomerNotes,
+  newcomerNoteId,
+  type NewcomerNote,
   mergeIntroductions,
   withUpdate,
   type IntroRequestInput,
@@ -16,6 +20,29 @@ import {
 } from '@/lib/introductions-core';
 
 export const SEED_INTRODUCTIONS = seedFile.entries as Introduction[];
+export const SEED_NEWCOMER_NOTES = newcomerFile.notes as NewcomerNote[];
+
+/** The "For newcomers" notes: the seed with stored ones laid over it. Falls back to the seed without a database. */
+export async function listNewcomerNotes(opts: { includeHidden?: boolean } = {}): Promise<NewcomerNote[]> {
+  const stored = await (async () => {
+    const pool = await ensureDpSchema();
+    if (!pool) return [];
+    const r = await pool.query(`SELECT note FROM dp_newcomer_note`);
+    return r.rows.map((row) => row.note as NewcomerNote);
+  })().catch(() => []);
+  return mergeNewcomerNotes(SEED_NEWCOMER_NOTES, stored, opts);
+}
+
+export async function saveNewcomerNote(note: NewcomerNote, by: string): Promise<NewcomerNote | null> {
+  const pool = await ensureDpSchema();
+  if (!pool) return null;
+  await pool.query(
+    `INSERT INTO dp_newcomer_note (id, note, updated_by, updated_at) VALUES ($1, $2::jsonb, $3, clock_timestamp())
+     ON CONFLICT (id) DO UPDATE SET note = EXCLUDED.note, updated_by = EXCLUDED.updated_by, updated_at = clock_timestamp()`,
+    [newcomerNoteId(note), JSON.stringify(note), by],
+  );
+  return note;
+}
 
 export type IntroRequestRow = IntroRequestInput & {
   id: string;

@@ -235,3 +235,60 @@ export function applyConfirmedRequest(e: Introduction, r: { kind: IntroRequestKi
   if (!text || hasEmail(text) || /—/.test(text)) return null;
   return { ...e, intro: text };
 }
+
+// ---------- "For newcomers" notes (/people#newcomers) ----------
+
+export const NEWCOMER_GROUPS = [
+  { id: 'now', heading: 'What you can do now' },
+  { id: 'asked', heading: 'What newcomers asked for' },
+  { id: 'building', heading: 'What is being built for newcomers' },
+] as const;
+export type NewcomerGroupId = (typeof NEWCOMER_GROUPS)[number]['id'];
+
+export type NewcomerNote = {
+  group: NewcomerGroupId;
+  session: string;
+  t: number;
+  speaker: string;
+  /** One or two plain sentences: what the person said that a newcomer should know. */
+  text: string;
+  /** Their own words, found verbatim in their turn at t. */
+  quote: string;
+  link?: { label: string; href: string };
+  hidden?: boolean;
+};
+
+export const newcomerNoteId = (n: Pick<NewcomerNote, 'session' | 't'>) => `${n.session}-${Math.floor(n.t)}`;
+
+/** Seed notes with stored ones laid over them (same session and time: stored wins), hidden dropped, newest session first. */
+export function mergeNewcomerNotes(seed: NewcomerNote[], stored: NewcomerNote[], opts: { includeHidden?: boolean } = {}): NewcomerNote[] {
+  const byId = new Map<string, NewcomerNote>();
+  for (const n of seed) byId.set(newcomerNoteId(n), n);
+  for (const n of stored) byId.set(newcomerNoteId(n), n);
+  return [...byId.values()]
+    .filter((n) => opts.includeHidden || !n.hidden)
+    .sort((a, b) => (a.session === b.session ? a.t - b.t : a.session < b.session ? 1 : -1));
+}
+
+/** Body of { action: "newcomer", note } from box2's job: shape and rules (the job checks the quote first). */
+export function readOpsNewcomerNote(body: unknown): { ok: true; note: NewcomerNote } | { ok: false; problems: string[] } {
+  const o = (body && typeof body === 'object' ? (body as Record<string, unknown>).note : null) as Record<string, unknown> | null;
+  const r = o && typeof o === 'object' ? o : {};
+  const note: NewcomerNote = {
+    group: String(r.group ?? '') as NewcomerGroupId,
+    session: clean(r.session, 40),
+    t: Number(r.t),
+    speaker: clean(r.speaker, INTRO_LIMITS.name),
+    text: clean(r.text, INTRO_LIMITS.update),
+    quote: clean(r.quote, INTRO_LIMITS.quote),
+  };
+  const problems: string[] = [];
+  if (!NEWCOMER_GROUPS.some((g) => g.id === note.group)) problems.push('Bad group.');
+  if (!/^listening-\d{4}-\d{2}-\d{2}$/.test(note.session)) problems.push('Bad session.');
+  if (!Number.isFinite(note.t) || note.t < 0) problems.push('Bad time.');
+  if (!note.speaker || !note.text) problems.push('Speaker and text are required.');
+  if (normalizeForQuote(note.quote).split(' ').length < 4) problems.push('A note needs the speaker\'s own words (4+ words).');
+  if (hasEmail(note.text) || hasEmail(note.quote)) problems.push('Contains an email address.');
+  if (/—/.test(note.text)) problems.push('Em dash.');
+  return problems.length ? { ok: false, problems } : { ok: true, note };
+}
