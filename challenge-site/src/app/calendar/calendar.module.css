@@ -162,3 +162,21 @@
 .planRow { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; }
 .planWho { display: block; font-size: .85rem; color: var(--muted); }
 @media (max-width: 640px) { .numRow .leadChip { font-size: .6rem; padding: 1px 5px; } }
+
+/* The whole session as one stack: host around it, parts sized by their minutes, claim buttons (Daveed, 15 Dec 2026). */
+.stackWrap { display: grid; gap: 8px; }
+.stack { border: 2px solid var(--c); border-radius: 14px; overflow: hidden; background: var(--surface); }
+.stackHost { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; background: color-mix(in srgb, var(--c) 14%, var(--surface)); border-bottom: 1px solid var(--line); }
+.stackHost > span:first-child { display: grid; gap: 2px; }
+.stackParts { list-style: none; margin: 0; padding: 6px; display: grid; gap: 6px; }
+.stackPart { display: grid; grid-template-columns: 4.6rem minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 10px; border: 1px solid var(--line); border-left: 6px solid var(--c); border-radius: 10px; background: var(--surface); }
+.stackRun { opacity: .75; padding-block: 4px; border-left-width: 3px; }
+.stackAct { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; text-align: right; }
+.stackMine { font-family: var(--display); font-weight: 700; font-size: .8rem; color: var(--leaf); }
+.claimBtn, .claimBtn2 { min-height: 40px; padding: 0 14px; border-radius: 999px; font-family: var(--display); font-weight: 800; font-size: .85rem; cursor: pointer; white-space: nowrap; }
+.claimBtn { border: 0; background: var(--leaf); color: #fff; }
+.claimBtn2 { border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+.claimBtn:disabled, .claimBtn2:disabled, .stepBack:disabled { opacity: .5; cursor: default; }
+.stepBack { border: 0; background: transparent; color: var(--tomato); text-decoration: underline; font-size: .8rem; cursor: pointer; padding: 0; }
+.stackErr { margin: 0; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--tomato); color: var(--tomato); font-size: .9rem; }
+@media (max-width: 560px) { .stackPart { grid-template-columns: 1fr; } .stackAct { align-items: flex-start; text-align: left; } }

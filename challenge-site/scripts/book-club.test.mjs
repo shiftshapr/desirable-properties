@@ -61,3 +61,10 @@ test('7 December reads the Rights chapter; the Metaweb Charter is 14 December (o
   assert.equal(currentBookClubMeeting(BOOK_CLUB.meetings, at('2026-12-06T12:00:00Z')).id, '2026-12-07');
   assert.equal(currentBookClubMeeting(BOOK_CLUB.meetings, at('2026-12-08T12:00:00Z')).id, '2026-12-14');
 });
+
+test('every book club meeting starts at 11 AM Pacific (Daveed, 15 Dec 2026)', () => {
+  for (const meeting of BOOK_CLUB.meetings) {
+    const hm = new Intl.DateTimeFormat('en-GB', { timeZone: 'America/Los_Angeles', hour: '2-digit', minute: '2-digit' }).format(new Date(meeting.startsAt));
+    assert.equal(hm, '11:00', meeting.id);
+  }
+});

@@ -17,6 +17,7 @@ import type { ScreeningDefinition } from '@/lib/screening/screening-core';
 import type { SessionOccurrence } from '@/lib/sessions/session-phases';
 import { resolveSession, type ResolvedSession, type SessionEntry, type SessionStateEvent } from '@/lib/sessions/session-state-core';
 import { sessionStateSnapshot } from '@/lib/sessions/session-state';
+import { sessionSecondsSnapshot } from '@/lib/sessions/session-seconds';
 
 /**
  * Every listening-session occurrence, in date order. Add a new session here when its page ships: give its
@@ -39,12 +40,13 @@ export function sessionEntry(slug: string): SessionEntry | undefined {
 
 /** Every session with the store's state applied (the last loaded snapshot unless `events` is given). */
 export function resolvedSessions(events: readonly SessionStateEvent[] = sessionStateSnapshot()): ResolvedSession[] {
-  return SESSION_ENTRIES.map((e) => resolveSession(e, events));
+  const seconds = sessionSecondsSnapshot();
+  return SESSION_ENTRIES.map((e) => resolveSession(e, events, seconds[e.occurrence.slug]));
 }
 
 export function resolvedSession(slug: string, events: readonly SessionStateEvent[] = sessionStateSnapshot()): ResolvedSession | null {
   const entry = sessionEntry(slug);
-  return entry ? resolveSession(entry, events) : null;
+  return entry ? resolveSession(entry, events, sessionSecondsSnapshot()[slug]) : null;
 }
 
 export function sessionOccurrences(events?: readonly SessionStateEvent[]): SessionOccurrence[] {
