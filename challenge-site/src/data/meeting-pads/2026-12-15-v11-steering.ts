@@ -84,7 +84,7 @@ export const MEETING_PAD_2026_12_15_V11_STEERING: MeetingPad = {
           n: 4,
           at: '',
           raised: 'Write options for each of the roughly 20 conflicted items, using consent wording and qualifications so a middle option is possible.',
-          response: 'Daveed drafts the options. Items 8, 11 to 14, 16 and 17 below are the candidates.',
+          response: 'Daveed drafts the options. Items 8, 11 to 14, 16, 17 and 27 below are the candidates.',
           status: 'planned',
           statusDate: HELD,
         },
@@ -145,10 +145,18 @@ export const MEETING_PAD_2026_12_15_V11_STEERING: MeetingPad = {
         {
           n: 10,
           at: '',
-          raised: 'About 24 proposals filed on 14 Dec (22 across the chapters and 2 in DP1) are still waiting for their authors to approve them.',
+          raised: '21 proposals filed for their authors at the Version 1.1 deadline are still waiting for those authors to approve the wording.',
           response: 'Suggested: leave them out of Version 1.1 unless the author approves before the freeze.',
           status: 'to_decide',
           statusDate: HELD,
+        },
+        {
+          n: 27,
+          at: '',
+          raised: 'On 14 Dec, the researcher whose comments two of those proposals came from (one in DP1, one in DP11) asked that both be held until he and Daveed have talked, and asked for attribution to his published paper.',
+          response: 'Suggested: hold both out of Version 1.1 until Daveed has answered him.',
+          status: 'to_decide',
+          statusDate: '2026-12-16',
         },
         {
           n: 11,
@@ -308,7 +316,7 @@ export const MEETING_PAD_2026_12_15_V11_STEERING: MeetingPad = {
         text: 'Write proposal options for the roughly 20 conflicted items.',
         owner: 'Daveed Benjamin',
         status: 'open',
-        note: 'Candidates are items 8, 11 to 14, 16 and 17 on this pad.',
+        note: 'Candidates are items 8, 11 to 14, 16, 17 and 27 on this pad.',
       },
       {
         text: 'Send the Overweb Instagram account details again.',
