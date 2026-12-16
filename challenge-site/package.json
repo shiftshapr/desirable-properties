@@ -57,6 +57,7 @@
     "generate:session-record": "node --experimental-strip-types --import ./scripts/ts-alias-hooks.mjs scripts/generate-session-record.mjs",
     "test:session-plan": "node --experimental-strip-types --import ./scripts/ts-alias-hooks.mjs --test scripts/session-plan.test.mjs",
     "test:previous-ballot-results": "node --experimental-strip-types --import ./scripts/ts-alias-hooks.mjs --test scripts/previous-ballot-results.test.mjs",
+    "test:nav-progress": "node --experimental-strip-types --test scripts/nav-progress.test.mjs",
     "test:current-session": "node --experimental-strip-types --import ./scripts/ts-alias-hooks.mjs --test scripts/current-session.test.mjs",
     "test:mail-prefs": "node --experimental-strip-types --test scripts/mail-prefs.test.mjs",
     "test:broadcast-unsubscribe": "node --experimental-strip-types --test scripts/broadcast-unsubscribe.test.mjs",

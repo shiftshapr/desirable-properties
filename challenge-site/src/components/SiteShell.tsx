@@ -1,6 +1,7 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
+import NavigationProgress from '@/components/NavigationProgress';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import SiteModalsBanner from '@/components/SiteModalsBanner';
@@ -39,6 +40,7 @@ export default function SiteShell({
         {isAgentPage ? null : <SiteFooter />}
         {isAgentPage ? null : <SiteModalsBanner />}
         <SignInHelp />
+        <NavigationProgress />
       </div>
     </AuthProvider>
   );
