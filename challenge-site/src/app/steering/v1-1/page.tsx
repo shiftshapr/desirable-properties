@@ -97,7 +97,7 @@ export default async function SteeringV11Page() {
   return (
     <main className="mx-auto w-full min-w-0 max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
       <Link href="/steering" className="text-sm text-cyan-300 hover:text-cyan-200">
-        ← How Version 1.0 was decided
+        ← Everything left for Version 1.1
       </Link>
       <header className="mt-4 border-b border-slate-800 pb-6">
         <p className="text-sm font-medium uppercase tracking-[0.15em] text-violet-300">Version 1.1 · steering committee</p>

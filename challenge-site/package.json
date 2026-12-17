@@ -75,7 +75,8 @@
     "test:idea-pads": "node --experimental-strip-types --test scripts/idea-pads.test.mjs",
     "test:learning-pads": "node --experimental-strip-types --test scripts/learning-pads.test.mjs",
     "test:review-feed": "node --experimental-strip-types --import ./scripts/ts-alias-hooks.mjs --test scripts/review-feed.test.mjs",
-    "test:seconding": "node --experimental-strip-types --import ./scripts/ts-alias-hooks.mjs --test scripts/seconding.test.mjs"
+    "test:seconding": "node --experimental-strip-types --import ./scripts/ts-alias-hooks.mjs --test scripts/seconding.test.mjs",
+    "test:v11-steering": "node --experimental-strip-types --test scripts/v11-steering.test.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.3.0",

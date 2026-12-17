@@ -15,7 +15,7 @@ export default async function SteeringIssuesPage() {
   const session = await readSession();
   return (
     <main className="mx-auto w-full min-w-0 max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
-      <Link href="/steering" className="text-sm text-cyan-300 hover:text-cyan-200">
+      <Link href="/steering?version=1.0" className="text-sm text-cyan-300 hover:text-cyan-200">
         ← All documents
       </Link>
       {session?.userId ? (

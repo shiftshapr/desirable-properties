@@ -47,7 +47,7 @@ const LINKS: Array<{ label: string; href: string; note: string }> = [
   { label: 'Read online', href: 'https://book.desirableproperties.org', note: 'book.desirableproperties.org' },
   { label: 'Book + PDF', href: '/v1', note: 'desirableproperties.org/v1' },
   { label: 'Help shape 1.1', href: '/improve', note: 'desirableproperties.org/improve' },
-  { label: 'How 1.0 was decided', href: '/steering', note: 'desirableproperties.org/steering' },
+  { label: 'How 1.0 was decided', href: '/steering?version=1.0', note: 'desirableproperties.org/steering' },
 ];
 
 const SPEAKERS: Array<[string, string]> = [
@@ -322,7 +322,7 @@ export default function V1LaunchEventPage() {
             <li>
               Every decision can be traced on the site: who submitted what, who approved it, and what made the book,
               was deferred or was declined.{' '}
-              <Link href="/steering" className="text-cyan-300 hover:text-cyan-200">
+              <Link href="/steering?version=1.0" className="text-cyan-300 hover:text-cyan-200">
                 See how 1.0 was decided
               </Link>
               .
