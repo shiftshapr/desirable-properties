@@ -80,7 +80,7 @@ function Quote({ q, person, words }: { q: IdeaQuote; person: string; words?: str
     <blockquote className="border-l-4 border-emerald-700 pl-3 text-slate-200">
       <p className="italic">&ldquo;{words || q.text}&rdquo;</p>
       <p className="mt-1 text-xs text-slate-400">
-        {person}
+        {q.by || person}
         {q.at ? `, ${q.at}` : ''}
         {q.href ? (
           <>
@@ -180,14 +180,14 @@ export default function IdeaPadClient({ slug }: { slug: string }) {
     }
   }
 
-  if (state.kind === 'loading') return <main className="mx-auto max-w-3xl px-4 py-12 text-slate-300">Loading the idea…</main>;
+  if (state.kind === 'loading') return <main className="mx-auto max-w-3xl px-4 py-12 text-slate-300">Loading the pad…</main>;
   if (state.kind === 'error') return <main className="mx-auto max-w-3xl px-4 py-12 text-red-300">{state.text}</main>;
   if (state.kind === 'private') {
     return (
       <main className="mx-auto max-w-2xl px-4 py-12 text-slate-200">
-        <h1 className="text-2xl font-bold text-white">An idea pad</h1>
+        <h1 className="text-2xl font-bold text-white">A private pad</h1>
         <p className="mt-3">
-          This idea is still private. Only the person whose idea it is, and the people they invited, can open it.
+          This pad is still private. Only the person it belongs to, and the people they invited, can open it.
         </p>
         {user ? (
           <p className="mt-3 text-sm text-slate-400">
@@ -218,6 +218,7 @@ export default function IdeaPadClient({ slug }: { slug: string }) {
   const host = me.host;
   const live = pad.status !== 'proposed';
   const quotes: Record<string, IdeaQuote> = Object.fromEntries(c.quotes.map((q) => [q.id, q]));
+  const opp = c.variant === 'opportunity';
   const offered = (pad.suggestions || []).filter((s) => s.status === 'offered');
   const held = (pad.suggestions || []).filter((s) => s.status === 'held');
   const queued = (pad.suggestions || []).some((s) => s.status === 'queued');
@@ -346,10 +347,10 @@ export default function IdeaPadClient({ slug }: { slug: string }) {
   return (
     <main className="mx-auto max-w-3xl space-y-8 px-4 py-10 text-slate-200">
       <header>
-        <p className="text-sm uppercase tracking-wide text-emerald-400">Idea pad</p>
+        <p className="text-sm uppercase tracking-wide text-emerald-400">{opp ? 'Opportunity pad' : 'Idea pad'}</p>
         <h1 className="mt-1 text-3xl font-bold text-white">{pad.title}</h1>
         <p className="mt-2 text-sm text-slate-400">
-          {c.person}&apos;s idea · {STATUS_LABEL[pad.status]} · {pad.open ? 'open to the public' : 'private: only you, the hosts and the people invited'}
+          {c.person}&apos;s {opp ? 'opportunity' : 'idea'} · {STATUS_LABEL[pad.status]} · {pad.open ? 'open to the public' : 'private: only you, the hosts and the people invited'}
           {pad.version > 1 ? ` · version ${pad.version}` : ''}
         </p>
         {c.intro && owner ? <p className="mt-3">{c.intro}</p> : null}
@@ -375,7 +376,7 @@ export default function IdeaPadClient({ slug }: { slug: string }) {
         </div>
       ) : null}
 
-      <Section title={owner ? 'In your words' : `In ${c.person}'s words`}>
+      <Section title={opp ? 'In their words' : owner ? 'In your words' : `In ${c.person}'s words`}>
         {c.source.title ? (
           <p className="text-sm text-slate-400">
             {c.source.href ? (
@@ -392,7 +393,7 @@ export default function IdeaPadClient({ slug }: { slug: string }) {
         ))}
       </Section>
 
-      <Section title="The proposal so far" id="proposal">
+      <Section title={opp ? 'The opportunity so far' : 'The proposal so far'} id="proposal">
         {owner && live ? <p className="text-sm text-slate-400">Only you change it. Every version is kept.</p> : null}
         {queued ? <p className="text-sm text-slate-400">Writing a new wording from your answer. This takes about a minute.</p> : null}
         {offered.map(suggestionBlock)}

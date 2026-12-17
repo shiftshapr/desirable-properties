@@ -102,7 +102,7 @@ export default function V1Page() {
                 Every page of the online book has a discussion layer. Ask, challenge and annotate in place.
               </p>
             </a>
-            <Link href="/steering" className="rounded-xl border border-slate-800 bg-slate-900/40 p-5 hover:border-cyan-600">
+            <Link href="/steering?version=1.0" className="rounded-xl border border-slate-800 bg-slate-900/40 p-5 hover:border-cyan-600">
               <p className="font-semibold text-white">See how it was decided →</p>
               <p className="mt-2 text-sm text-slate-400">
                 Every proposal, who decided it and why, and the final text of all 28 documents. Proposals for

@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-"""Upload a rendered .pptx to a Google shared drive as an editable Google Slides deck.
+"""Upload a rendered .pptx to Google Drive as an editable Google Slides deck.
 
-Runs on box2 with the existing service account key (dp-tracker@canopi-dp-tracker.iam.gserviceaccount.com). A service
-account has no Drive storage of its own, so the target must be a shared drive (or a folder inside one) where that
-account is a Content manager. Daveed chose this route on 7 Dec 2026.
+Default route (11 Dec 2026): box2's own OAuth sign-in to Drive (scope drive.file, made with
+~/handoff/dp-google/auth.py --scope drive). That scope only sees files box2 created itself, so the deck goes into a
+folder box2 makes and owns, "DP decks" by default; Daveed can share or move that folder. The older service account
+route (--key) stays for a shared drive, but a service account has no storage of its own, so it can't write to My Drive.
 
-Usage: upload_deck.py --key KEY.json --parent SHARED_DRIVE_OR_FOLDER_ID --name "DP Listening Session Dec 14 (draft)" deck.pptx
+Usage: upload_deck.py --token ~/.config/dp-google/token-drive.json --client ~/.config/dp-google/oauth-client.json \
+                      [--folder-name "DP decks" | --parent FOLDER_ID] --name "DP Listening Session Dec 14 (draft)" deck.pptx
+       upload_deck.py --key SA.json --parent SHARED_DRIVE_OR_FOLDER_ID --name ... deck.pptx
 Prints the new file's id and URL. Never deletes or overwrites: if a file of that name already exists in the parent,
 the new one gets " (rebuilt <UTC time>)" appended and both are kept for Daveed to compare.
 """
@@ -19,6 +22,9 @@ import sys
 PPTX = 'application/vnd.openxmlformats-officedocument.presentationml.presentation'
 SLIDES = 'application/vnd.google-apps.presentation'
 SCOPES = ['https://www.googleapis.com/auth/drive']
+OAUTH_SCOPES = ['https://www.googleapis.com/auth/drive.file']
+FOLDER = 'application/vnd.google-apps.folder'
+TOKEN_URI = 'https://oauth2.googleapis.com/token'
 API = 'https://www.googleapis.com/drive/v3/files'
 UPLOAD = 'https://www.googleapis.com/upload/drive/v3/files'
 
@@ -30,8 +36,56 @@ def session(key_path):
     return AuthorizedSession(creds)
 
 
+def client_fields(client):
+    """Client id and secret from a Google client file ({"installed": {...}}, {"web": {...}} or flat)."""
+    c = client.get('installed') or client.get('web') or client
+    return {'client_id': c.get('client_id'), 'client_secret': c.get('client_secret'),
+            'token_uri': c.get('token_uri') or TOKEN_URI}
+
+
+def oauth_info(token, client):
+    """Merge a saved device-flow token with the client file into google-auth's authorized-user shape."""
+    info = client_fields(client or {})
+    for k in ('client_id', 'client_secret', 'token_uri'):
+        if token.get(k):
+            info[k] = token[k]
+    info['refresh_token'] = token.get('refresh_token')
+    if not info['refresh_token']:
+        raise SystemExit('token file has no refresh_token; run auth.py --scope drive again')
+    if not info.get('client_id') or not info.get('client_secret'):
+        raise SystemExit('no client_id/client_secret in the token or the client file')
+    return info
+
+
+def oauth_session(token_path, client_path=None):
+    from google.auth.transport.requests import AuthorizedSession, Request
+    from google.oauth2.credentials import Credentials
+    token = json.load(open(token_path))
+    client = json.load(open(client_path)) if client_path else {}
+    creds = Credentials.from_authorized_user_info(oauth_info(token, client), scopes=token.get('scope', '').split() or OAUTH_SCOPES)
+    creds.refresh(Request())
+    return AuthorizedSession(creds)
+
+
+def quote(name):
+    return name.replace('\\', '\\\\').replace("'", "\\'")
+
+
+def ensure_folder(s, name):
+    """The id of box2's own folder of that name in My Drive, made once. drive.file only lists box2's own files."""
+    q = f"name = '{quote(name)}' and mimeType = '{FOLDER}' and 'root' in parents and trashed = false"
+    r = s.get(API, params={'q': q, 'fields': 'files(id,name)', 'spaces': 'drive'})
+    r.raise_for_status()
+    found = r.json().get('files', [])
+    if found:
+        return found[0]['id']
+    r = s.post(API, params={'fields': 'id'}, json={'name': name, 'mimeType': FOLDER})
+    r.raise_for_status()
+    return r.json()['id']
+
+
 def existing_names(s, parent, name):
-    q = f"name = '{name.replace(chr(39), chr(92) + chr(39))}' and '{parent}' in parents and trashed = false"
+    q = f"name = '{quote(name)}' and '{parent}' in parents and trashed = false"
     r = s.get(API, params={'q': q, 'fields': 'files(id,name)', 'supportsAllDrives': 'true',
                            'includeItemsFromAllDrives': 'true', 'corpora': 'allDrives'})
     r.raise_for_status()
@@ -59,13 +113,22 @@ def upload(s, path, parent, name):
 
 def main(argv):
     ap = argparse.ArgumentParser()
-    ap.add_argument('--key', required=True)
-    ap.add_argument('--parent', required=True)
+    ap.add_argument('--key', help='service account key (shared drive only)')
+    ap.add_argument('--token', help='OAuth token from auth.py --scope drive')
+    ap.add_argument('--client', help='OAuth client file (if the token lacks client_id/secret)')
+    ap.add_argument('--parent', help='folder id; default: box2\'s own --folder-name folder')
+    ap.add_argument('--folder-name', default='DP decks')
     ap.add_argument('--name', required=True)
     ap.add_argument('--dry-run', action='store_true')
     ap.add_argument('pptx')
     a = ap.parse_args(argv)
-    s = session(a.key)
+    if bool(a.key) == bool(a.token):
+        ap.error('give exactly one of --key or --token')
+    if a.key and not a.parent:
+        ap.error('--key needs --parent (a shared drive or a folder in one)')
+    s = session(a.key) if a.key else oauth_session(a.token, a.client)
+    if not a.parent:
+        a.parent = ensure_folder(s, a.folder_name)
     name = final_name(a.name, existing_names(s, a.parent, a.name))
     if a.dry_run:
         print(json.dumps({'would_upload': a.pptx, 'as': name, 'parent': a.parent}))
