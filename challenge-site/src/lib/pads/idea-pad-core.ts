@@ -80,6 +80,11 @@ export const EXISTS_STATUS_LABEL: Record<IdeaExistsStatus, string> = {
 };
 
 /** Items grouped live, then built, then planned, each group keeping the pad's order. */
+/** A link that points at a picture (http(s) or same-site path); shown as the picture itself on the pad. */
+export function isPictureLink(href: string): boolean {
+  return /^(https?:\/\/|\/(?!\/))/i.test(href) && /\.(png|jpe?g|gif|webp)(\?.*)?$/i.test(href);
+}
+
 export function existsGroups(ex: IdeaExists | null | undefined): { status: IdeaExistsStatus; items: IdeaExistsItem[] }[] {
   if (!ex || !Array.isArray(ex.items)) return [];
   return (['live', 'built', 'planned'] as const)
