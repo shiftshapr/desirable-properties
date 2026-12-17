@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import V11ApproveButton from '@/components/steering/V11ApproveButton';
+import V11EditGlossaryTerm from '@/components/steering/V11EditGlossaryTerm';
 import { parseTerm } from '@/lib/dp-glossary';
 import { padHref } from '@/lib/pads/proposal-pad-core';
 import {
@@ -104,6 +105,9 @@ function ItemRow({ todo, doc, item, title }: { todo: V11Todo; doc: V11Doc; item:
           </Link>
         ) : null}
         {item.viewerCanAct ? <V11ApproveButton ml={doc.mlNumber} proposalId={item.id} label={approveLabel(todo, item)} /> : null}
+        {item.kind === 'glossary' && item.decidedBy === 'co_editors' && todo.viewerIsSteering && !item.viewerHasActed && item.proposedText ? (
+          <V11EditGlossaryTerm ml={doc.mlNumber} proposalId={item.id} text={item.proposedText} />
+        ) : null}
       </span>
     </li>
   );
