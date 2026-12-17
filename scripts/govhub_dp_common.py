@@ -15,6 +15,12 @@ GOVHUB_SYNC_MARKER = 'govhub-sync:'
 FRONT_MATTER_RAIL_KEYS = frozenset({'book_cover', 'foreword', 'about', 'acknowledgements', 'ml-draft-026'})
 FRONT_MATTER_ORDER = ('book_cover', 'foreword', 'about', 'acknowledgements', 'ml-draft-026')
 
+# Version 1.1: chapters that are neither front matter nor a DP. Rights (ML-Draft-058) comes before DP1; the
+# applications chapter closes the book after DP24 and has no Gov Hub document yet (no mlNumber: the sync skips it).
+CHAPTERS_BEFORE_DPS = ('rights',)
+CHAPTERS_AFTER_DPS = ('applications',)
+CHAPTER_RAIL_KEYS = frozenset(CHAPTERS_BEFORE_DPS + CHAPTERS_AFTER_DPS)
+
 HUB_URLS: dict[str, str] = {
     'dev': 'https://dev.interfacehub.net',
     'main': 'https://interfacehub.net',
@@ -139,6 +145,11 @@ def _parse_rail_entry(src: dict[str, Any]) -> dict[str, Any]:
             'kind': 'front_matter',
             'display_key': rail,
         })
+    elif rail in CHAPTER_RAIL_KEYS:
+        entry.update({
+            'kind': 'chapter',
+            'display_key': rail,
+        })
     else:
         entry['kind'] = 'other'
     return entry
@@ -171,9 +182,19 @@ def load_front_matter_manifest(sources_sat: Path) -> list[dict[str, Any]]:
     return rails
 
 
+def load_chapter_manifest(sources_sat: Path, keys: tuple[str, ...]) -> list[dict[str, Any]]:
+    """Chapter rails that are not DPs (rights, applications) from sources-sat.json, in the order of ``keys``."""
+    data = json.loads(sources_sat.read_text(encoding='utf-8'))
+    by_key = {src.get('railKey'): src for src in data.get('sources', []) if src.get('railKey') in keys}
+    return [_parse_rail_entry(by_key[key]) for key in keys if key in by_key]
+
+
 def load_sync_rails_manifest(sources_sat: Path) -> list[dict[str, Any]]:
-    """All synced rails: front matter first, then DP chapters."""
-    return load_front_matter_manifest(sources_sat) + load_dp_manifest(sources_sat)
+    """All synced rails in book order: front matter, chapters before the DPs, the DPs, chapters after them."""
+    return (load_front_matter_manifest(sources_sat)
+            + load_chapter_manifest(sources_sat, CHAPTERS_BEFORE_DPS)
+            + load_dp_manifest(sources_sat)
+            + load_chapter_manifest(sources_sat, CHAPTERS_AFTER_DPS))
 
 
 def filter_rails_by_only(rails: list[dict[str, Any]], only: str) -> list[dict[str, Any]]:
@@ -200,7 +221,7 @@ def local_rail_filename(rail: dict[str, Any]) -> str:
         name = Path(override.lstrip('/')).name
         if name:
             return name
-    if rail.get('kind') == 'front_matter':
+    if rail.get('kind') in ('front_matter', 'chapter'):
         return f"{rail['railKey']}.md"
     return f"dp{rail['dp_number']}.md"
 

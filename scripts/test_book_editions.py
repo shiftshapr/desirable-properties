@@ -148,6 +148,18 @@ class ValidationTests(EditionsTestCase):
         r['editions'][2]['rails'] = r['editions'][2]['rails'][:2]
         self.assertTrue(any('rails missing' in e for e in ed.validate_response(r, self.book.sat)))
 
+    def test_rail_pending_on_the_list_is_not_missing(self):
+        # A new chapter (Rights, the applications chapter) is in the book before Gov Hub's list names it.
+        sat = copy.deepcopy(self.book.sat)
+        sat['articleRails'].insert(2, 'rights')
+        sat['sources'].append({'railKey': 'rights', 'mlNumber': 'ML-Draft-058',
+                               'localOverride': '/content/local/rights.md'})
+        errs = ed.validate_response(self.book.response(), sat)
+        self.assertTrue(any('rails missing' in e and 'rights' in e for e in errs), errs)
+        sat['sources'][-1]['editionListPending'] = True
+        self.assertEqual(ed.validate_response(self.book.response(), sat), [])
+        self.assertEqual(ed.list_pending_rails(sat), {'rights'})
+
     def test_released_edition_may_omit_rails(self):
         self.assertEqual(ed.validate_response(self.book.response(), self.book.sat), [])
 
@@ -275,6 +287,23 @@ class AgreementTests(EditionsTestCase):
         self.book.generate()
         rep = self.check()
         self.assertEqual(rep.errors, [])
+
+    def test_rail_pending_on_the_list_is_a_gap(self):
+        sat = copy.deepcopy(self.book.sat)
+        sat['articleRails'].append('applications')
+        sat['sources'].append({'railKey': 'applications', 'localOverride': '/content/local/applications.md',
+                               'editionListPending': True})
+        self.book.write('json/sources-sat.json', ed.dump_json(sat))
+        self.book.write('content/local/applications.md', '# What Becomes Possible\n')
+        self.book.generate()
+        rep = self.check()
+        self.assertEqual(rep.errors, [])
+        self.assertTrue(any('applications is in the book but not on the list yet' in g for g in rep.gaps), rep.gaps)
+        # Without the flag the same book is a disagreement.
+        del sat['sources'][-1]['editionListPending']
+        self.book.write('json/sources-sat.json', ed.dump_json(sat))
+        rep = ed.check_agreement(self.tmp, book_root=self.book.root)
+        self.assertTrue(any('rails missing from the list: applications' in e for e in rep.errors), rep.errors)
 
     def test_rail_changed_without_sync(self):
         self.book.generate()

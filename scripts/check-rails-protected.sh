@@ -20,6 +20,7 @@ RAIL_PATHS=(
   'desirableproperties-book/content/local/acknowledgements.md'
   'desirableproperties-book/content/local/cover.md'
   'desirableproperties-book/content/local/introduction.md'
+  'desirableproperties-book/content/local/rights.md'
 )
 MODE="${1:-}"
 

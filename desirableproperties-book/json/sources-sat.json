@@ -16,6 +16,7 @@
     "about",
     "acknowledgements",
     "ml-draft-026",
+    "rights",
     "dp01",
     "dp02",
     "dp03",
@@ -39,7 +40,8 @@
     "dp21",
     "dp22",
     "dp23",
-    "dp24"
+    "dp24",
+    "applications"
   ],
   "sources": [
     {
@@ -105,6 +107,17 @@
       "status": "active",
       "reinscribable": true,
       "reason": "Introduction – Gov Hub synced local rail (Live); ordinal fallback (Onchain)"
+    },
+    {
+      "railKey": "rights",
+      "label": "Rights: The Why Beneath the Properties",
+      "kicker": "Rights",
+      "mlNumber": "ML-Draft-058",
+      "localOverride": "/content/local/rights.md",
+      "status": "draft",
+      "reinscribable": true,
+      "editionListPending": true,
+      "reason": "Chapter before DP1, adopted for Version 1.1 by the 30 Nov 2026 ballot (21 to 0); Gov Hub synced local rail"
     },
     {
       "railKey": "dp01",
@@ -587,6 +600,16 @@
       "status": "draft",
       "reinscribable": true,
       "reason": "Gov Hub synced local rail – DP24 added to the book 2026-11-05"
+    },
+    {
+      "railKey": "applications",
+      "label": "What Becomes Possible: Applications Across the Properties",
+      "kicker": "Applications",
+      "localOverride": "/content/local/applications.md",
+      "status": "draft",
+      "reinscribable": true,
+      "editionListPending": true,
+      "reason": "Closing chapter, after DP24; not filed on Gov Hub yet, so no mlNumber and no rail sync until it is"
     }
   ]
 }

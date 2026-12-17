@@ -87,7 +87,8 @@ jobs:
           git config user.name "github-actions[bot]"
 
           # Every rail the sync script writes: each sources-sat.json source with an mlNumber
-          # (cover, foreword, about, acknowledgements, introduction, dp1-dp24; edition once it gets one).
+          # (cover, foreword, about, acknowledgements, introduction, rights, dp1-dp24; edition and applications
+          # once they get one).
           shopt -s nullglob
           files=()
           while IFS= read -r rail; do
