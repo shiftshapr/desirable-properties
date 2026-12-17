@@ -23,10 +23,9 @@
       "body": "Stefan Berres suggested we practise what we learn (00:51:06): one picture, questions to check understanding, practice, homework and a one-pager, repeated so new groups can learn it too. This learning pad does that for bridges, from this session.",
       "links": [
         {
-          "label": "Open the bridges learning pad (Gov Hub)",
-          "href": "https://interfacehub.net/pads/the-overweb/bridges/",
-          "style": "primary",
-          "external": true
+          "label": "Open the bridges learning pad",
+          "href": "/pads/learn/bridges",
+          "style": "primary"
         }
       ]
     },
