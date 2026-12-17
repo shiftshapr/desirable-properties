@@ -8,6 +8,7 @@ import {
   currentText,
   EXISTS_STATUS_LABEL,
   existsGroups,
+  isPictureLink,
   ideaMailLine,
   ideaPadApiPath,
   isIdeaSlug,
@@ -53,4 +54,12 @@ test('what already exists: grouped live, built, planned, and labelled plainly', 
   assert.deepEqual(existsGroups(undefined), []);
   assert.equal(EXISTS_STATUS_LABEL.planned, 'Planned, not built');
   assert.equal(EXISTS_STATUS_LABEL.built, 'Built, not released yet');
+});
+
+test('picture links on what-exists items show as pictures; others stay links', () => {
+  assert.equal(isPictureLink('https://interfacehub.net/static/images/idea-pads/deepi-in-zoom/1-meeting-hand.png'), true);
+  assert.equal(isPictureLink('/static/x.JPG?v=2'), true);
+  assert.equal(isPictureLink('https://desirableproperties.org/lead'), false);
+  assert.equal(isPictureLink('javascript:alert(1).png'), false);
+  assert.equal(isPictureLink('//evil.example/x.png'), false);
 });

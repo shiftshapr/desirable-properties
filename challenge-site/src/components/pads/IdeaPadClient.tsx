@@ -8,6 +8,7 @@ import {
   changedFields,
   currentText,
   EXISTS_STATUS_LABEL,
+  isPictureLink,
   existsGroups,
   STATUS_LABEL,
   type IdeaField,
@@ -420,9 +421,22 @@ export default function IdeaPadClient({ slug }: { slug: string }) {
                   </p>
                   {it.since ? <p className="mt-0.5 text-xs text-slate-400">{it.since}</p> : null}
                   <p className="mt-2 text-sm text-slate-200">{it.text}</p>
-                  {it.links.length ? (
+                  {it.links.some((l) => isPictureLink(l.href)) ? (
+                    <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                      {it.links.filter((l) => isPictureLink(l.href)).map((l) => (
+                        <figure key={l.href} className="m-0">
+                          <a href={l.href} target="_blank" rel="noopener noreferrer">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img src={l.href} alt={l.label} loading="lazy" className="w-full rounded border border-slate-700" />
+                          </a>
+                          <figcaption className="mt-1 text-xs text-slate-400">{l.label}</figcaption>
+                        </figure>
+                      ))}
+                    </div>
+                  ) : null}
+                  {it.links.some((l) => !isPictureLink(l.href)) ? (
                     <p className="mt-2 text-sm">
-                      {it.links.map((l, i) => (
+                      {it.links.filter((l) => !isPictureLink(l.href)).map((l, i) => (
                         <span key={l.href}>
                           {i ? ' · ' : ''}
                           <a className="underline" href={l.href}>
