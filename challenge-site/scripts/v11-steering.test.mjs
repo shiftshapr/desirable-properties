@@ -1,0 +1,81 @@
+// Version 1.1 steering to-do list (owner, 17 Dec 2026): Gov Hub's /api/doc/steering/v11/ answer, normalised and
+// filtered for /steering. Glossary terms are told apart; "one approval from done" includes the steering stand-in.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  countFor,
+  decideHref,
+  filterTodo,
+  isOneFromDone,
+  normalizeV11Todo,
+  parseFilter,
+  progressText,
+} from '../src/lib/v11-steering-core.ts';
+
+const RAW = {
+  frozen: false,
+  freeze_at: '2026-12-22T20:00:00Z',
+  votes_needed: 2,
+  members: [{ name: 'Leandra Preston' }, { name: '' }],
+  source: 'council',
+  viewer_is_steering: true,
+  documents: [
+    {
+      key: 'DP1', ml_number: 'ML-Draft-008', title: 'Federated Auth', kind: 'dp', workgroup_slug: 'dp1-wg',
+      decided_by: 'co_editors', co_editor_count: 2,
+      items: [
+        { id: 'aaaaaaaa-1', kind: 'text', decided_by: 'co_editors', proposed_text: 'New text', co_editor_approvals: 1,
+          co_editor_approvals_needed: 2, steering_can_complete: true, viewer_can_act: true },
+        { id: 'bbbbbbbb-2', kind: 'glossary', decided_by: 'co_editors', original_text: '## Glossary',
+          proposed_text: '**Overlay**: A layer.', co_editor_approvals: 0, co_editor_approvals_needed: 2 },
+        { id: 'cccccccc-3', kind: 'mtp', decided_by: 'steering', steering_votes: 1, steering_votes_needed: 2,
+          steering_state: 'one' },
+        { kind: 'text' },
+      ],
+    },
+    {
+      key: 'Introduction', ml_number: 'ML-Draft-026', title: 'Introduction', kind: 'front_matter',
+      decided_by: 'steering',
+      items: [{ id: 'dddddddd-4', kind: 'weird', decided_by: 'steering', steering_state: 'none', steering_votes_needed: 2 }],
+    },
+    { key: 'Broken' },
+  ],
+  totals: { open: 4, kinds: { glossary: 1, mtp: 1, title: 0, text: 2 }, steering: 2, co_editors: 2, viewer_to_act: 1 },
+};
+
+test('normalises documents, items and totals; bad rows dropped, unknown kinds become text', () => {
+  const todo = normalizeV11Todo(RAW);
+  assert.equal(todo.documents.length, 2);
+  assert.equal(todo.documents[0].items.length, 3);
+  assert.equal(todo.documents[1].items[0].kind, 'text');
+  assert.deepEqual(todo.members, ['Leandra Preston']);
+  assert.equal(todo.viewerIsSteering, true);
+  assert.equal(todo.totals.kinds.glossary, 1);
+  assert.equal(normalizeV11Todo(null).documents.length, 0);
+});
+
+test('filters: glossary, one from done, front matter, waiting on me', () => {
+  const todo = normalizeV11Todo(RAW);
+  assert.deepEqual(filterTodo(todo, 'glossary').flatMap((d) => d.items.map((i) => i.id)), ['bbbbbbbb-2']);
+  assert.deepEqual(filterTodo(todo, 'second').flatMap((d) => d.items.map((i) => i.id)), ['aaaaaaaa-1', 'cccccccc-3']);
+  assert.deepEqual(filterTodo(todo, 'front').map((d) => d.key), ['Introduction']);
+  assert.equal(countFor(todo, 'mine'), 1);
+  assert.equal(countFor(todo, 'all'), 4);
+  // glossary terms sort after the text changes in a document
+  assert.equal(filterTodo(todo, 'all')[0].items.at(-1).kind, 'glossary');
+  assert.equal(parseFilter('glossary'), 'glossary');
+  assert.equal(parseFilter(['nope']), 'all');
+});
+
+test('links and progress text', () => {
+  const todo = normalizeV11Todo(RAW);
+  const [dp1, intro] = todo.documents;
+  const [text, mtp, glossary] = [dp1.items[0], dp1.items[2], dp1.items[1]];
+  assert.equal(decideHref(dp1, text), '/workgroups/dp1-wg?tab=review&proposal=aaaaaaaa-1');
+  assert.equal(decideHref(dp1, glossary), '/workgroups/dp1-wg?tab=glossary&proposal=bbbbbbbb-2');
+  assert.equal(decideHref(dp1, mtp), '/steering/ML-Draft-008');
+  assert.equal(decideHref(intro, intro.items[0]), '/steering/ML-Draft-026');
+  assert.equal(progressText(text), '1 of 2 co-editor approvals');
+  assert.equal(progressText(mtp), '1 of 2 steering votes');
+  assert.equal(isOneFromDone(glossary), false);
+});

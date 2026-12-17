@@ -207,6 +207,19 @@ def check_newcomer_notes(notes, turns, existing_notes, session):
 
 # ---------- confirm addresses ----------
 
+# ---------- Who comes: who spoke in this session ----------
+
+NOT_A_PERSON = re.compile(r'^(deepi\b|speaker unclear|\(unknown\)|unknown\b)', re.I)
+
+
+def attendance_post(turns, session):
+    """Body for {action: attendance}: everyone who spoke, by name (Zoom's attendee list is not available to us).
+    Deepi, unnamed speakers and anything that looks like an address are left out."""
+    names = sorted({(t.get('speaker') or '').strip() for t in turns})
+    names = [n for n in names if n and len(n) <= 120 and '@' not in n and not NOT_A_PERSON.match(n)]
+    return {'action': 'attendance', 'session': session, 'names': names, 'source': 'transcript speakers'} if names else None
+
+
 def zoom_participants(date):
     """[{name, email}] for the session on `date` from Zoom's past-meeting participants (S2S app creds in env:
     ZOOM_ACCOUNT_ID, ZOOM_CLIENT_ID, ZOOM_CLIENT_SECRET; meeting DP_ZOOM_MEETING, default Daveed's room)."""
@@ -369,6 +382,9 @@ def main(argv):
     nposts, nrejected = check_newcomer_notes(newcomer_items, turns, existing_notes, session)
     posts += nposts
     rejected += nrejected
+    att = attendance_post(turns, session)
+    if att:
+        posts.insert(0, att)
     report = {'date': a.date, 'posts': posts, 'rejected': rejected, 'model_items': len(items) + len(newcomer_items)}
     os.makedirs(os.path.join(STATE, 'out'), exist_ok=True)
     json.dump(report, open(os.path.join(STATE, 'out', f'{a.date}{"-dry" if a.dry_run else ""}.json'), 'w'), indent=1)
@@ -382,7 +398,7 @@ def main(argv):
     failures = 0
     for p in posts:
         status, body = http('POST', f'{a.site}/api/internal/introductions', p, secret)
-        who = p.get('slug') or (p['entry']['slug'] if 'entry' in p else f"{p['note']['speaker']} {p['note']['t']}")
+        who = p.get('slug') or (p['entry']['slug'] if 'entry' in p else f"{p['note']['speaker']} {p['note']['t']}" if 'note' in p else f"{len(p.get('names', []))} names")
         if status == 200 or (status == 400 and any('already on the page' in x for x in body.get('problems', []))):
             log(f"{a.date}: {p['action']} {who} ok")
         else:

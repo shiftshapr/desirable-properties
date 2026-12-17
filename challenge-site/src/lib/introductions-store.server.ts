@@ -2,12 +2,16 @@ import 'server-only';
 import crypto from 'crypto';
 import seedFile from '@/data/introductions.json';
 import newcomerFile from '@/data/newcomer-notes.json';
+import attendanceFile from '@/data/session-attendance.json';
 import { ensureDpSchema } from '@/lib/dp-db';
 import { publicBase, resendConfigured, sendPadEmail } from '@/lib/pads/pad-email.server';
 import {
   INTRO_REQUEST_STATUSES,
   applyConfirmedRequest,
+  mergeAttendance,
   mergeNewcomerNotes,
+  type AttendanceFixes,
+  type SessionAttendance,
   newcomerNoteId,
   type NewcomerNote,
   mergeIntroductions,
@@ -21,6 +25,30 @@ import {
 
 export const SEED_INTRODUCTIONS = seedFile.entries as Introduction[];
 export const SEED_NEWCOMER_NOTES = newcomerFile.notes as NewcomerNote[];
+export const SEED_ATTENDANCE = attendanceFile.sessions as SessionAttendance[];
+export const ATTENDANCE_FIXES = { aliases: attendanceFile.aliases, notPeople: attendanceFile.notPeople } as AttendanceFixes;
+
+/** Who came to each session, oldest first: the seed with stored sessions laid over it. Falls back to the seed. */
+export async function listAttendance(): Promise<SessionAttendance[]> {
+  const stored = await (async () => {
+    const pool = await ensureDpSchema();
+    if (!pool) return [];
+    const r = await pool.query(`SELECT session, names, source FROM dp_session_attendance`);
+    return r.rows.map((row) => ({ session: row.session as string, names: row.names as string[], source: row.source as string }));
+  })().catch(() => []);
+  return mergeAttendance(SEED_ATTENDANCE, stored);
+}
+
+export async function saveAttendance(a: SessionAttendance, by: string): Promise<SessionAttendance | null> {
+  const pool = await ensureDpSchema();
+  if (!pool) return null;
+  await pool.query(
+    `INSERT INTO dp_session_attendance (session, names, source, updated_by, updated_at) VALUES ($1, $2::jsonb, $3, $4, clock_timestamp())
+     ON CONFLICT (session) DO UPDATE SET names = EXCLUDED.names, source = EXCLUDED.source, updated_by = EXCLUDED.updated_by, updated_at = clock_timestamp()`,
+    [a.session, JSON.stringify(a.names), a.source || 'transcript speakers', by],
+  );
+  return a;
+}
 
 /** The "For newcomers" notes: the seed with stored ones laid over it. Falls back to the seed without a database. */
 export async function listNewcomerNotes(opts: { includeHidden?: boolean } = {}): Promise<NewcomerNote[]> {

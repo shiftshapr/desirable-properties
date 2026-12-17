@@ -40,3 +40,10 @@ past-meeting participants scope.
 Log: `~/handoff/session-intros/run.log` (`FAILED <date>` lines). Re-run a date: `--date <d> --force`.
 
 Tests: `python3 -m unittest discover -s ops/session-intros/tests`.
+
+## Who comes (attendance)
+
+Each run also posts `{action: "attendance", session, names}`: everyone who spoke in that session's transcript
+(Deepi and unnamed speakers left out). /people counts meetings attended and the current streak from these.
+`zoom_attendance.py --since YYYY-01-01 [--dry-run]` backfills from Zoom's attendee lists (Monday ~10 AM PT
+instances of DP_ZOOM_MEETING, 30+ minutes). It needs the S2S app scope `meeting:read:list_past_participants:admin`.
