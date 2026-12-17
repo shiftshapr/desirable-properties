@@ -38,6 +38,9 @@ import { SESSION_OCCURRENCES } from '@/data/sessions/occurrences';
 import { ballotResultsFor } from '@/lib/sessions/previous-ballot-results';
 import { SESSION_RECORDS, type SessionRecordEntry } from '@/data/sessions/records';
 import { resolvedSession } from '@/data/sessions/registry';
+import { learningPadHref } from '@/data/learning-pads';
+import { learningPadsFor } from '@/lib/pads/listed-pads-core';
+import { learningPads } from '@/lib/pads/listed-pads.server';
 import { primeSessionState } from '@/lib/sessions/session-state-store.server';
 import { DP_ROUNDUP_EVENTS } from '@/lib/dp-roundups';
 import { effectiveStatus } from '@/lib/ballots/ballot-core';
@@ -293,7 +296,34 @@ export default async function SessionPage({ params, searchParams }: Props) {
           },
         ]
       : record.lead;
-  const leads = leadList.map((l) => leadBlock(l, turns));
+  // Learning pads for this session: listed in Gov Hub for its date (interface-gov-hub docs/PAD-LISTING.md), so they
+  // show here by themselves, no PR (owner, 17 Dec 2026). A pad the record already links is not added again.
+  const linked = new Set(leadList.flatMap((l) => (l.kind === 'callout' ? l.links.map((k) => k.href) : [])));
+  const sessionPads = learningPadsFor(await learningPads(), SESSION.date).filter(
+    (p) => !linked.has(learningPadHref(p.slug)) && ![...linked].some((h) => h.includes(`/pads/${p.layer}/${p.slug}/`)),
+  );
+  const leadsWithPads: SessionRecordLead[] = sessionPads.length
+    ? [
+        {
+          kind: 'callout',
+          id: 'learning-pads',
+          navLabel: sessionPads.length === 1 ? 'Learning pad' : 'Learning pads',
+          eyebrow: sessionPads.length === 1 ? 'Learning pad' : 'Learning pads',
+          heading: sessionPads.length === 1 ? `Learn it at your own pace: ${sessionPads[0].title}` : 'Learn it at your own pace',
+          body:
+            sessionPads.length === 1
+              ? sessionPads[0].description
+              : 'One idea at a time: a picture lesson, the talk itself, check questions, practice, homework and a one-pager.',
+          links: sessionPads.map((p, i) => ({
+            label: sessionPads.length === 1 ? 'Open the learning pad →' : `${p.title} →`,
+            href: learningPadHref(p.slug),
+            style: i === 0 ? ('primary' as const) : ('secondary' as const),
+          })),
+        },
+        ...leadList,
+      ]
+    : leadList;
+  const leads = leadsWithPads.map((l) => leadBlock(l, turns));
 
   return (
     <SessionPageShell

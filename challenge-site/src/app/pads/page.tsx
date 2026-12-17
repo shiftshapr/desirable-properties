@@ -11,7 +11,8 @@ import { loadSessionPads } from '@/lib/pads/session-pads.server';
 import { pageOpenGraph } from '@/lib/site-metadata';
 import { BALLOT_OPTIONS_HREF } from '@/lib/siteNav';
 import { BOOK_CLUB, BOOK_CLUB_PATH } from '@/data/book-club';
-import { LEARNING_PADS, learningPadHref } from '@/data/learning-pads';
+import { learningPadHref, type LearningPad } from '@/data/learning-pads';
+import { learningPads } from '@/lib/pads/listed-pads.server';
 import { FEATURE_PADS, featurePadHref } from '@/data/feature-pads';
 
 // Rendered on request, not at build time: the Gov Hub sweep (28 lists, 4 at a time, one retry) can pass Next's
@@ -189,19 +190,19 @@ function ProposalPadsSection({ docs, storedTitle }: { docs: OpenItemsDoc[]; stor
  * nothing extra to fetch), then proposal pads; other pad types add their own section
  * component to this page in the same shape (an id for the #anchor, a heading, a list of links to their pads).
  */
-function LearningPadsSection() {
+function LearningPadsSection({ pads }: { pads: readonly LearningPad[] }) {
   return (
     <section id="learning" aria-labelledby="learning-heading" className="scroll-mt-24">
       <h2 id="learning-heading" className="border-b border-slate-800 pb-2 text-2xl font-bold text-white">
         Learning pads
-        <span className="ml-2 text-base font-normal text-slate-400">{LEARNING_PADS.length}</span>
+        <span className="ml-2 text-base font-normal text-slate-400">{pads.length}</span>
       </h2>
       <p className="mt-3 max-w-3xl text-sm text-slate-400">
         Learn one idea at your own pace: a picture lesson, the talk itself, check questions, practice, homework and a
         one-pager.
       </p>
       <ul className="mt-4 space-y-3">
-        {LEARNING_PADS.map((p) => (
+        {pads.map((p) => (
           <li key={p.slug} className="rounded-xl border border-slate-800 bg-slate-900/40 p-4">
             <Link href={learningPadHref(p.slug)} className="text-lg font-semibold text-cyan-300 hover:text-cyan-200">
               {p.title}
@@ -240,7 +241,7 @@ function FeaturePadsSection() {
 }
 
 export default async function PadsIndexPage() {
-  const [sessions, docs, storedTitle] = await Promise.all([loadSessionPads(), loadOpenItems(), storedTitles()]);
+  const [sessions, docs, storedTitle, learnPads] = await Promise.all([loadSessionPads(), loadOpenItems(), storedTitles(), learningPads()]);
   const meetings = publicMeetingPads();
   return (
     <main className="mx-auto w-full min-w-0 max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
@@ -281,7 +282,7 @@ export default async function PadsIndexPage() {
         <SessionPadsSection pads={sessions} />
         {meetings.length ? <MeetingPadsSection pads={meetings} /> : null}
         <ProposalPadsSection docs={docs} storedTitle={storedTitle} />
-        <LearningPadsSection />
+        <LearningPadsSection pads={learnPads} />
         <FeaturePadsSection />
       </div>
     </main>

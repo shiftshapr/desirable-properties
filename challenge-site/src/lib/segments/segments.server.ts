@@ -55,7 +55,7 @@ export const segmentDeps: SegmentDeps = {
 
 /** What the prep kit needs for one date: the subject from the session plan, learning pads, the last session, the reading. */
 export async function prepInputsFor(dates: readonly string[]): Promise<Record<string, import('@/lib/segments/segments-core').PrepInput>> {
-  const [{ listSessionPlan }, planSeed, { LEARNING_PADS, learningPadHref }, { BOOK_CLUB, BOOK_CLUB_PATH }, { DP_ROUNDUP_EVENTS }, { DP_BOOK_ORIGIN }, core] = await Promise.all([
+  const [{ listSessionPlan }, planSeed, { learningPadHref }, { BOOK_CLUB, BOOK_CLUB_PATH }, { DP_ROUNDUP_EVENTS }, { DP_BOOK_ORIGIN }, core] = await Promise.all([
     import('@/lib/sessions/session-plan-store.server'),
     import('@/data/session-plan.json'),
     import('@/data/learning-pads'),
@@ -64,6 +64,7 @@ export async function prepInputsFor(dates: readonly string[]): Promise<Record<st
     import('@/lib/govhub'),
     import('@/lib/segments/segments-core'),
   ]);
+  const LEARNING_PADS = await (await import('@/lib/pads/listed-pads.server')).learningPads();
   const rows = (await listSessionPlan().catch(() => null)) ?? (planSeed.default as { sessions?: { date: string; subject: string; status: string; notes?: string }[] }).sessions?.map((s) => ({ ...s, notes: s.notes ?? null })) ?? [];
   const out: Record<string, import('@/lib/segments/segments-core').PrepInput> = {};
   for (const date of dates) {
