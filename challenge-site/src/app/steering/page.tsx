@@ -6,29 +6,94 @@ import Link from 'next/link';
 import { readSession } from '@/lib/auth-session';
 import { viewerIsSteering } from '@/lib/steering-notes.server';
 import { fetchAckRequestSummary } from '@/lib/ack-request.server';
+import V11SteeringTodo from '@/components/steering/V11SteeringTodo';
+import { storedTitles } from '@/lib/pads/proposal-pad.server';
+import { parseFilter } from '@/lib/v11-steering-core';
+import { loadV11Todo } from '@/lib/v11-steering.server';
 
 export const metadata: Metadata = {
-  title: 'How Version 1.0 was decided – Desirable Properties',
+  title: 'Steering – Desirable Properties',
   description:
-    'The open record of how The Layered Web, Version 1.0 was decided: every proposal, every steering decision and the final text of each document.',
+    'What is still open for Version 1.1 of The Layered Web, and the open record of how Version 1.0 was decided.',
   openGraph: pageOpenGraph({
-    title: 'How Version 1.0 was decided',
+    title: 'Steering the Desirable Properties',
     description:
-      'The open record of how The Layered Web, Version 1.0 was decided: every proposal, every steering decision and the final text of each document.',
+      'What is still open for Version 1.1 of The Layered Web, and the open record of how Version 1.0 was decided.',
     path: '/steering',
   }),
 };
 
+type SearchParams = Promise<{ version?: string; stage?: string; show?: string | string[] }>;
+
+/** Version 1.1 by default (owner, 17 Dec 2026); ?version=1.0, or a ?stage= link into the record, opens Version 1.0. */
+function VersionSwitch({ version }: { version: '1.1' | '1.0' }) {
+  const tab = (v: '1.1' | '1.0', label: string) => (
+    <Link
+      href={v === '1.1' ? '/steering' : '/steering?version=1.0'}
+      aria-current={version === v ? 'page' : undefined}
+      className={`rounded-md px-3 py-1.5 text-sm font-medium ${
+        version === v ? 'bg-violet-600 text-white' : 'text-slate-300 hover:text-white'
+      }`}
+    >
+      {label}
+    </Link>
+  );
+  return (
+    <div className="inline-flex rounded-lg border border-slate-700 bg-slate-900/60 p-1" role="navigation" aria-label="Version">
+      {tab('1.1', 'Version 1.1 · in progress')}
+      {tab('1.0', 'Version 1.0 · decided')}
+    </div>
+  );
+}
+
+async function V11Page({ show }: { show: string | string[] | undefined }) {
+  const session = await readSession();
+  const [todo, titleOf] = await Promise.all([
+    loadV11Todo(session?.idToken ?? null),
+    storedTitles().catch(() => () => null),
+  ]);
+  return (
+    <main className="mx-auto w-full min-w-0 max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+      <VersionSwitch version="1.1" />
+      <header className="mt-6 border-b border-slate-800 pb-6">
+        <p className="text-sm font-medium uppercase tracking-[0.15em] text-violet-300">Version 1.1 · steering</p>
+        <h1 className="mt-3 text-3xl font-bold text-white sm:text-4xl">What is left for Version 1.1</h1>
+        <p className="mt-4 max-w-3xl text-base text-slate-300">
+          Every proposal still open on the 24 Desirable Properties and the front matter, in one list. Each one says
+          what kind of change it is, who decides it, and how close it is to done. Glossary terms are marked in teal.
+        </p>
+        {session?.userId ? null : (
+          <p className="mt-4 text-sm text-slate-400">
+            <Link href="/login?next=%2Fsteering" className="text-cyan-300 underline hover:text-cyan-200">
+              Sign in
+            </Link>{' '}
+            to see what is waiting on you and approve from this page.
+          </p>
+        )}
+        <p className="mt-4 text-sm">
+          <Link href="/steering/v1-1" className="text-cyan-300 underline hover:text-cyan-200">
+            Front matter and Contents review →
+          </Link>
+        </p>
+      </header>
+      <V11SteeringTodo todo={todo} filter={parseFilter(show)} signedIn={Boolean(session?.userId)} titleOf={titleOf} />
+    </main>
+  );
+}
+
 export const dynamic = 'force-dynamic';
 
-export default async function SteeringPage() {
+export default async function SteeringPage({ searchParams }: { searchParams: SearchParams }) {
+  const params = await searchParams;
+  if (params.version !== '1.0' && !params.stage) return <V11Page show={params.show} />;
   const session = await readSession();
   const [steering, ackRequests] = session?.idToken
     ? await Promise.all([viewerIsSteering(session.idToken), fetchAckRequestSummary(session.idToken)])
     : [false, null];
   return (
     <main className="mx-auto w-full min-w-0 max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
-      <header className="border-b border-slate-800 pb-6">
+      <VersionSwitch version="1.0" />
+      <header className="mt-6 border-b border-slate-800 pb-6">
         <p className="text-sm font-medium uppercase tracking-[0.15em] text-violet-300">Version 1.0 · the steering record</p>
         <h1 className="mt-3 text-3xl font-bold text-white sm:text-4xl">How Version 1.0 was decided</h1>
         <p className="mt-4 max-w-3xl text-base text-slate-300 sm:text-lg">
@@ -54,8 +119,8 @@ export default async function SteeringPage() {
         </div>
         <p className="mt-5 max-w-3xl rounded-xl border border-violet-800/60 bg-violet-950/20 px-4 py-3 text-sm text-slate-200">
           <span className="font-semibold text-white">Version 1.1:</span> the council acts as the steering committee.{' '}
-          <Link href="/steering/v1-1" className="text-cyan-300 underline hover:text-cyan-200">
-            Review the front matter and Contents →
+          <Link href="/steering" className="text-cyan-300 underline hover:text-cyan-200">
+            See what is left for Version 1.1 →
           </Link>
         </p>
         {ackRequests ? (
