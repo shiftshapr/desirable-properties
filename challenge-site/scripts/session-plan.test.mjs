@@ -17,7 +17,7 @@ test('session plan entries are well formed, one per date', () => {
   for (const i of plan.ideas ?? []) assert.ok(i.subject);
 });
 
-import { checkPlanInput, nextSessionSubject, seedRows, sortPlan } from '../src/lib/sessions/session-plan-core.ts';
+import { checkPlanInput, missingSeedRows, nextSessionSubject, seedRows, sortPlan } from '../src/lib/sessions/session-plan-core.ts';
 
 test('checkPlanInput: dated subjects default to proposed, undated to idea; a confirmed one needs a date', () => {
   assert.equal(checkPlanInput({ subject: 'Bridges', date: '2026-12-14' }).value.status, 'proposed');
@@ -35,5 +35,13 @@ test('nextSessionSubject asks only when the next session has no confirmed subjec
   assert.equal(n.confirmed, false);
   const confirmed = rows.map((r) => (r.date === '2026-12-14' ? { ...r, status: 'confirmed' } : r));
   assert.equal(nextSessionSubject(confirmed, ['2026-12-14'], '2026-12-08').confirmed, true);
-  assert.equal(nextSessionSubject(rows, ['2027-03-01'], '2026-12-08').row, null);
+  assert.equal(nextSessionSubject(rows, ['2099-01-05'], '2026-12-08').row, null);
+});
+
+test('missingSeedRows adds only dated JSON rows whose date the table lacks', () => {
+  const seed = seedRows(plan);
+  const add = missingSeedRows(seed, ['2026-12-07', '2026-12-14', '2026-12-21', null]);
+  assert.ok(add.every((r) => r.date && !['2026-12-07', '2026-12-14', '2026-12-21'].includes(r.date)));
+  assert.ok(add.some((r) => r.date === '2026-12-28'));
+  assert.equal(missingSeedRows(seed, seed.map((r) => r.date)).length, 0);
 });

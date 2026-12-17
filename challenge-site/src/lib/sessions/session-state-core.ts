@@ -1,6 +1,7 @@
 import type { BallotDefinition } from '@/lib/ballots/ballot-core';
 import { screeningDefinition, type ScreeningDefinition } from '@/lib/screening/screening-core';
-import { reviewSchedule, reviewTimes } from '@/lib/sessions/review-schedule';
+import { keysOnBallot, needingSecond, type SecondableQuestion, type SecondRow } from '@/lib/sessions/seconding-core';
+import { pacificWallTimeToIso, reviewSchedule, reviewTimes } from '@/lib/sessions/review-schedule';
 import type { PhaseEntry, SessionOccurrence } from '@/lib/sessions/session-phases';
 import { SCREENING_HOURS, VOTING_PERIOD_HOURS } from '@/lib/sessions/session-rules';
 
@@ -40,7 +41,8 @@ export type BallotTemplate = Omit<BallotDefinition, 'opensAt' | 'closesAt'> & { 
 export type SessionEntry = {
   occurrence: SessionOccurrence;
   screening?: ScreeningDefinition;
-  draftQuestions?: ReadonlyArray<{ n: number; question: string }>;
+  /** A question with `needsSecond` goes to screening and the ballot only once seconded in the review (seconding-core.ts). */
+  draftQuestions?: ReadonlyArray<SecondableQuestion>;
   ballot?: BallotTemplate;
 };
 
@@ -50,13 +52,31 @@ export type ResolvedSession = {
   screening: ScreeningDefinition | null;
   /** Null until its times are known: a ballot is never offered before the review has opened. */
   ballot: BallotDefinition | null;
-  /** Where the opening time came from. */
-  openedFrom: 'code' | 'store' | null;
+  /** Where the opening time came from: code, the admin store, or the automatic default (AUTO_OPEN_PT). */
+  openedFrom: 'code' | 'store' | 'auto' | null;
 };
 
 const H = 3_600_000;
 const t = (iso: string) => new Date(iso).getTime();
 const latestFirst = (a: SessionStateEvent, b: SessionStateEvent) => t(b.createdAt) - t(a.createdAt);
+
+/**
+ * Owner, 6 Dec 2026: the review opens by itself. A session registered with its draft questions and no opening in code
+ * or in the store opens at AUTO_OPEN_PT (Pacific) on the meeting day, the time every review so far has opened. The
+ * host can still move it or cancel it from /admin before that time; a cancel stops the automatic opening.
+ */
+export const AUTO_OPEN_PT = '20:00'; // owner 10 Dec 2026: every phase on the hour at 8 PM PT
+
+/** The automatic opening for a meeting date (yyyy-mm-dd, Pacific). */
+export function autoOpeningAt(date: string): string {
+  return pacificWallTimeToIso(date, AUTO_OPEN_PT);
+}
+
+/** Whether the host's latest open/cancel action is a cancel (that also stops the automatic opening). */
+export function openingCancelled(events: readonly SessionStateEvent[]): boolean {
+  const last = [...events].filter((e) => e.action === 'open_review' || e.action === 'cancel_review_open').sort(latestFirst)[0];
+  return last?.action === 'cancel_review_open';
+}
 
 /** The opening in force: the latest open_review written after the latest cancel. */
 export function effectiveOpening(events: readonly SessionStateEvent[]): SessionStateEvent | null {
@@ -72,10 +92,13 @@ function latest(events: readonly SessionStateEvent[], action: SessionStateAction
   return [...events].filter((e) => e.action === action).sort(latestFirst)[0] ?? null;
 }
 
-/** The occurrence with the store's state applied. Code values win. */
-export function applySessionState(occurrence: SessionOccurrence, events: readonly SessionStateEvent[]): SessionOccurrence {
+/**
+ * The occurrence with the store's state applied. Code values win. With `autoOpen` (a session that has its draft
+ * questions), a session with no opening in code or the store, and no cancel, opens at autoOpeningAt(date).
+ */
+export function applySessionState(occurrence: SessionOccurrence, events: readonly SessionStateEvent[], autoOpen = false): SessionOccurrence {
   const mine = events.filter((e) => e.slug === occurrence.slug);
-  if (!mine.length) return occurrence;
+  if (!mine.length && !autoOpen) return occurrence;
   let { draftVisibleAt, phaseHistory } = occurrence;
   const has = (phase: PhaseEntry['phase']) => phaseHistory.some((e) => e.phase === phase);
 
@@ -83,6 +106,9 @@ export function applySessionState(occurrence: SessionOccurrence, events: readonl
   if (!draftVisibleAt && opening && !has('Community verification open')) {
     draftVisibleAt = opening.at;
     phaseHistory = [...phaseHistory, ...reviewSchedule(opening.at, opening.by)];
+  } else if (!draftVisibleAt && autoOpen && !opening && !openingCancelled(mine) && !has('Community verification open')) {
+    draftVisibleAt = autoOpeningAt(occurrence.date);
+    phaseHistory = [...phaseHistory, ...reviewSchedule(draftVisibleAt, 'Automatic', true)];
   }
   const decision = latest(mine, 'decision');
   if (decision && !has('Decision recorded')) {
@@ -95,28 +121,58 @@ export function applySessionState(occurrence: SessionOccurrence, events: readonl
   return { ...occurrence, draftVisibleAt, phaseHistory };
 }
 
-/** Session, screening and ballot with the store applied. Pure: the same events always give the same result. */
-export function resolveSession(entry: SessionEntry, events: readonly SessionStateEvent[]): ResolvedSession {
-  const occurrence = applySessionState(entry.occurrence, events);
-  const openedFrom = entry.occurrence.draftVisibleAt ? 'code' : occurrence.draftVisibleAt ? 'store' : null;
+/** A session opens by itself only once its draft questions are registered (so there is something to review). */
+export function autoOpens(entry: SessionEntry): boolean {
+  return !entry.occurrence.draftVisibleAt && Boolean(entry.draftQuestions?.length);
+}
+
+/**
+ * Session, screening and ballot with the store applied. Pure: the same events, seconds and time always give the same
+ * result. `seconds` are the seconds given on the page during the review (undefined = not read yet: questions that wait
+ * for a second are left out).
+ */
+export function resolveSession(
+  entry: SessionEntry,
+  events: readonly SessionStateEvent[],
+  seconds?: readonly SecondRow[],
+  now: Date = new Date(),
+): ResolvedSession {
+  const occurrence = applySessionState(entry.occurrence, events, autoOpens(entry));
+  const mine = events.filter((e) => e.slug === entry.occurrence.slug);
+  const openedFrom = entry.occurrence.draftVisibleAt ? 'code' : !occurrence.draftVisibleAt ? null : effectiveOpening(mine) ? 'store' : 'auto';
   let screening: ScreeningDefinition | null = entry.screening ?? null;
+  // Questions that waited for a second and did not get one stay off screening and the ballot.
+  let dropped = new Set<string>();
+  if (occurrence.draftVisibleAt && needingSecond(entry.draftQuestions).length) {
+    const qs = entry.draftQuestions ?? [];
+    const w = { opensAt: occurrence.draftVisibleAt, closesAt: reviewTimes(occurrence.draftVisibleAt).reviewCloses };
+    const keep = keysOnBallot(qs, seconds ?? [], w, now);
+    dropped = new Set(qs.map((q) => `q${q.n}`).filter((k) => !keep.has(k)));
+  } else if (needingSecond(entry.draftQuestions).length) {
+    dropped = new Set(needingSecond(entry.draftQuestions).map((q) => `q${q.n}`));
+  }
   if (!screening && occurrence.draftVisibleAt && entry.draftQuestions) {
     screening = screeningDefinition({
       slug: occurrence.slug,
       draftVisibleAt: occurrence.draftVisibleAt,
       reviewClosesAt: reviewTimes(occurrence.draftVisibleAt).reviewCloses,
       hours: SCREENING_HOURS,
-      questions: entry.draftQuestions,
+      questions: entry.draftQuestions.filter((q) => !dropped.has(`q${q.n}`)),
     });
   }
   let ballot: BallotDefinition | null = null;
   if (entry.ballot) {
     const { opensAt, closesAt } = entry.ballot;
-    if (opensAt && closesAt) ballot = entry.ballot as BallotDefinition;
+    if (opensAt && closesAt) {
+      ballot = dropped.size
+        ? ({ ...entry.ballot, questions: entry.ballot.questions.filter((q) => !dropped.has(q.key)) } as BallotDefinition)
+        : (entry.ballot as BallotDefinition);
+    }
     else if (screening) {
       // As with the literal times: the ballot opens at the screening close and runs VOTING_PERIOD_HOURS.
       ballot = {
         ...entry.ballot,
+        questions: entry.ballot.questions.filter((q) => !dropped.has(q.key)),
         opensAt: screening.closesAt,
         closesAt: new Date(t(screening.closesAt) + VOTING_PERIOD_HOURS * H).toISOString(),
       };
@@ -143,8 +199,9 @@ export function checkAction(
   now: Date,
 ): StateCheck {
   const mine = events.filter((e) => e.slug === entry.occurrence.slug);
-  const resolved = applySessionState(entry.occurrence, mine);
-  const opening = effectiveOpening(mine);
+  const resolved = applySessionState(entry.occurrence, mine, autoOpens(entry));
+  // The opening in force, store or automatic (the automatic one counts until the host cancels it).
+  const openingAt = effectiveOpening(mine)?.at ?? (resolved.draftVisibleAt && !entry.occurrence.draftVisibleAt ? resolved.draftVisibleAt : null);
   const atMs = t(at);
   if (Number.isNaN(atMs)) return { ok: false, code: 'bad_time', message: 'That time could not be read.' };
   switch (action) {
@@ -152,7 +209,7 @@ export function checkAction(
       if (entry.occurrence.draftVisibleAt) {
         return { ok: false, code: 'set_in_code', message: 'This session’s opening is set in code (draftVisibleAt), so it cannot be changed here.' };
       }
-      if (opening && t(opening.at) <= now.getTime()) {
+      if (openingAt && t(openingAt) <= now.getTime()) {
         return { ok: false, code: 'already_open', message: 'The review is already open. Its opening, and so the whole schedule, can no longer be moved.' };
       }
       if (atMs < now.getTime() - OPEN_BACKDATE_MS) {
@@ -160,8 +217,8 @@ export function checkAction(
       }
       return { ok: true };
     case 'cancel_review_open':
-      if (!opening) return { ok: false, code: 'not_scheduled', message: 'No opening is scheduled.' };
-      if (t(opening.at) <= now.getTime()) return { ok: false, code: 'already_open', message: 'The review is already open; it cannot be cancelled.' };
+      if (!openingAt) return { ok: false, code: 'not_scheduled', message: 'No opening is scheduled.' };
+      if (t(openingAt) <= now.getTime()) return { ok: false, code: 'already_open', message: 'The review is already open; it cannot be cancelled.' };
       return { ok: true };
     case 'decision':
       if (!resolved.draftVisibleAt) return { ok: false, code: 'not_open', message: 'The review has not opened yet.' };

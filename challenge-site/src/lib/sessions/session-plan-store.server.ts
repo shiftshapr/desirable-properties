@@ -2,7 +2,7 @@ import 'server-only';
 import { randomUUID } from 'crypto';
 import { ensureDpSchema } from '@/lib/dp-db';
 import planSeed from '@/data/session-plan.json';
-import { seedRows, sortPlan, type SessionPlanInput, type SessionPlanRow, type SessionPlanStatus } from '@/lib/sessions/session-plan-core';
+import { missingSeedRows, seedRows, sortPlan, type SessionPlanInput, type SessionPlanRow, type SessionPlanStatus } from '@/lib/sessions/session-plan-core';
 
 const iso = (v: unknown): string => (v instanceof Date ? v.toISOString() : new Date(String(v)).toISOString());
 
@@ -26,7 +26,10 @@ async function insert(pool: NonNullable<Awaited<ReturnType<typeof ensureDpSchema
   );
 }
 
-/** Every plan row, dated first. Seeds the table from session-plan.json the first time it is empty. */
+/**
+ * Every plan row, dated first. Seeds the table from session-plan.json the first time it is empty, and afterwards adds
+ * any dated JSON row whose date the table lacks (never overwriting a row edited at /admin).
+ */
 export async function listSessionPlan(): Promise<SessionPlanRow[] | null> {
   const pool = await ensureDpSchema();
   if (!pool) return null;
@@ -34,6 +37,12 @@ export async function listSessionPlan(): Promise<SessionPlanRow[] | null> {
   if (!r.rows.length) {
     for (const row of seedRows(planSeed)) await insert(pool, row, 'seed (session-plan.json)').catch(() => {});
     r = await pool.query(`SELECT * FROM dp_session_plan`);
+  } else {
+    const add = missingSeedRows(seedRows(planSeed), r.rows.map((x: Record<string, unknown>) => (x.date == null ? null : String(x.date))));
+    if (add.length) {
+      for (const row of add) await insert(pool, row, 'seed (session-plan.json)').catch(() => {});
+      r = await pool.query(`SELECT * FROM dp_session_plan`);
+    }
   }
   return sortPlan(r.rows.map(toRow));
 }

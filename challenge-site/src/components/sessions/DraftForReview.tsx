@@ -5,6 +5,8 @@ import type { SessionDraft } from '@/lib/sessions/session-draft';
 import CouncilScreeningNote from './CouncilScreeningNote';
 import DraftBallot from './DraftBallot';
 import DraftDecisions from './DraftDecisions';
+import NeedsSecond from './NeedsSecond';
+import type { SecondingView } from '@/lib/sessions/seconding-core';
 import { Inline } from './DraftText';
 import InterimProposal from './InterimProposal';
 import ProcessTextDraft from './ProcessTextDraft';
@@ -48,6 +50,10 @@ export default function DraftForReview(
         provenanceSession?: string;
         /** The draft ballot's banner for the current phase (draftBallotBanner); else the draft file's header. */
         ballotBanner?: string | null;
+        /** Proposals waiting for a second during the review (seconding-core.ts). */
+        seconding?: { view: SecondingView; signInHref: string } | null;
+        /** The seconds block is at the top of the page (review open): the draft ballot links there. */
+        secondingAtTop?: boolean;
       }
   ),
 ) {
@@ -93,6 +99,9 @@ export default function DraftForReview(
           ) : (
             <ReviewActions channels={props.reviewChannels} />
           )}
+          {props.seconding && !props.secondingAtTop ? (
+            <NeedsSecond view={props.seconding.view} draft={props.draft} turns={props.turns} signInHref={props.seconding.signInHref} />
+          ) : null}
           <DraftDecisions decisions={props.draft.decisions} turns={props.turns} title={labels.origins} />
           {props.screening && props.screeningAtTop ? (
             <p id="council-screening-pointer" className="scroll-mt-24 rounded-xl border border-slate-700 bg-slate-900/50 px-4 py-3 text-sm text-slate-300">
@@ -108,6 +117,7 @@ export default function DraftForReview(
             screening={props.screening && !props.screeningAtTop ? { slug: props.screening.slug, view: props.screening.view } : undefined}
             session={props.provenanceSession}
             header={props.ballotBanner}
+            seconding={props.seconding?.view}
           />
           {props.draft.interimProposal ? <InterimProposal proposal={props.draft.interimProposal} turns={props.turns} /> : null}
           {props.draft.processText ? (

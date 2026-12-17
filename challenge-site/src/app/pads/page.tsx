@@ -11,6 +11,8 @@ import { loadSessionPads } from '@/lib/pads/session-pads.server';
 import { pageOpenGraph } from '@/lib/site-metadata';
 import { BALLOT_OPTIONS_HREF } from '@/lib/siteNav';
 import { BOOK_CLUB, BOOK_CLUB_PATH } from '@/data/book-club';
+import { LEARNING_PADS, learningPadHref } from '@/data/learning-pads';
+import { FEATURE_PADS, featurePadHref } from '@/data/feature-pads';
 
 // Rendered on request, not at build time: the Gov Hub sweep (28 lists, 4 at a time, one retry) can pass Next's
 // 60-second static build limit when Gov Hub is slow, which failed the 22 Nov 2026 production deploy. The Gov Hub
@@ -187,6 +189,56 @@ function ProposalPadsSection({ docs, storedTitle }: { docs: OpenItemsDoc[]; stor
  * nothing extra to fetch), then proposal pads; other pad types add their own section
  * component to this page in the same shape (an id for the #anchor, a heading, a list of links to their pads).
  */
+function LearningPadsSection() {
+  return (
+    <section id="learning" aria-labelledby="learning-heading" className="scroll-mt-24">
+      <h2 id="learning-heading" className="border-b border-slate-800 pb-2 text-2xl font-bold text-white">
+        Learning pads
+        <span className="ml-2 text-base font-normal text-slate-400">{LEARNING_PADS.length}</span>
+      </h2>
+      <p className="mt-3 max-w-3xl text-sm text-slate-400">
+        Learn one idea at your own pace: a picture lesson, the talk itself, check questions, practice, homework and a
+        one-pager.
+      </p>
+      <ul className="mt-4 space-y-3">
+        {LEARNING_PADS.map((p) => (
+          <li key={p.slug} className="rounded-xl border border-slate-800 bg-slate-900/40 p-4">
+            <Link href={learningPadHref(p.slug)} className="text-lg font-semibold text-cyan-300 hover:text-cyan-200">
+              {p.title}
+            </Link>
+            <p className="mt-1 text-sm text-slate-400">{p.description}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function FeaturePadsSection() {
+  return (
+    <section id="features" aria-labelledby="features-heading" className="scroll-mt-24">
+      <h2 id="features-heading" className="border-b border-slate-800 pb-2 text-2xl font-bold text-white">
+        Feature pads
+        <span className="ml-2 text-base font-normal text-slate-400">{FEATURE_PADS.length}</span>
+      </h2>
+      <p className="mt-3 max-w-3xl text-sm text-slate-400">
+        One idea or feature: what it is, what exists and what does not, requirements anyone can propose or support, and
+        the discussion.
+      </p>
+      <ul className="mt-4 space-y-3">
+        {FEATURE_PADS.map((p) => (
+          <li key={p.slug} className="rounded-xl border border-slate-800 bg-slate-900/40 p-4">
+            <Link href={featurePadHref(p.slug)} className="text-lg font-semibold text-cyan-300 hover:text-cyan-200">
+              {p.title}
+            </Link>
+            <p className="mt-1 text-sm text-slate-400">{p.description}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 export default async function PadsIndexPage() {
   const [sessions, docs, storedTitle] = await Promise.all([loadSessionPads(), loadOpenItems(), storedTitles()]);
   const meetings = publicMeetingPads();
@@ -211,6 +263,12 @@ export default async function PadsIndexPage() {
           <a href="#proposals" className="rounded-full border border-slate-700 px-3 py-1 text-slate-200 hover:border-cyan-500">
             Proposals
           </a>
+          <a href="#learning" className="rounded-full border border-slate-700 px-3 py-1 text-slate-200 hover:border-cyan-500">
+            Learning
+          </a>
+          <a href="#features" className="rounded-full border border-slate-700 px-3 py-1 text-slate-200 hover:border-cyan-500">
+            Features
+          </a>
           <Link href={BALLOT_OPTIONS_HREF} className="rounded-full border border-slate-700 px-3 py-1 text-slate-200 hover:border-cyan-500">
             Ballot options: who proposed what
           </Link>
@@ -223,6 +281,8 @@ export default async function PadsIndexPage() {
         <SessionPadsSection pads={sessions} />
         {meetings.length ? <MeetingPadsSection pads={meetings} /> : null}
         <ProposalPadsSection docs={docs} storedTitle={storedTitle} />
+        <LearningPadsSection />
+        <FeaturePadsSection />
       </div>
     </main>
   );

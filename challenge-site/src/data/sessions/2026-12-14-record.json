@@ -1,0 +1,147 @@
+{
+  "slug": "listening-2026-12-14",
+  "date": "2026-12-14",
+  "description": "DP Listening Experiment 4/4, December 14–20, 2026: bridges (the context bridge and collective intelligence), the 7 December results, orientation and community agreements, a replicable learning cycle, and the Metaweb Charter. The record, the draft ballot, the community review, council screening and the vote, all on one page.",
+  "dateLabel": "Monday 14 December 2026",
+  "timeLabel": "10:00–11:30 a.m. Pacific Time",
+  "lumaUrl": "https://luma.com/pt5uhcqz",
+  "transcriptSource": "Transcript from Zoom’s own meeting transcript, lightly cleaned. Speakers as Zoom named them (one, who joined under a place name, from the host calling on them and from their own lines in the Zoom chat).",
+  "transcriptNote": "From Zoom’s meeting transcript (about 93 minutes; times are the timeline of Zoom’s meeting transcript, from the start of the meeting). One entry per speaker turn, with the host’s longer turns split where the topic changes; small talk before the start, a check-in about the weather, Deepi’s welcome messages, screen-sharing and floor-passing lines, exchanges telling Deepi when to speak and one aside left out; misheard names corrected; section titles added; “[partly unclear]” marks passages Zoom did not catch well. The breakout rooms (00:29 to 00:39) are not in Zoom’s transcript; Deepi’s summary of them is at 00:43:29.",
+  "reviewDocTitle": "DP listening session, 14 December",
+  "open": {
+    "summary": true,
+    "decided": true,
+    "transcript": true
+  },
+  "lead": [
+    {
+      "kind": "callout",
+      "id": "newcomers",
+      "navLabel": "For newcomers",
+      "eyebrow": "For newcomers",
+      "heading": "New here? What people said you should know",
+      "body": "In this session people said what newcomers need: an orientation on what the project is and what a commitment means, how we choose to be with each other (conflict, harm and repair), and a welcome team, a monthly orientation session and a learning journey others can repeat. We gathered it, in their own words, with who is in the sessions.",
+      "links": [
+        {
+          "label": "For newcomers, and who's here →",
+          "href": "/people#newcomers",
+          "style": "primary"
+        },
+        {
+          "label": "Read the Metaweb Charter (Gov Hub)",
+          "href": "https://interfacehub.net/doc/draft/ML-Draft-029/read/",
+          "style": "secondary",
+          "external": true
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "id": "link-vs-bridge",
+      "afterSummary": 2,
+      "eyebrow": "The opening",
+      "heading": "A link points; a bridge says how",
+      "caption": "The host’s opening (00:13:32): an ordinary link points at a whole page; a bridge joins two passages, names how they relate and carries its context with it.",
+      "alt": "Two panels. An ordinary link: points at a whole page, goes one way, chosen by the page's author, says nothing about why, breaks silently. A bridge: two anchored passages, a named relationship such as supports or contradicts, who authored and verified it, and the version it was judged on.",
+      "figure": {
+        "form": "contrast",
+        "left": {
+          "title": "An ordinary link",
+          "items": [
+            "Points at a whole page",
+            "Goes one way, chosen by the page’s author",
+            "Says nothing about why",
+            "Breaks without anyone knowing"
+          ]
+        },
+        "right": {
+          "title": "A bridge",
+          "items": [
+            "Two ends, each a URL plus a quoted passage",
+            "A named relationship: supports, contradicts, extends…",
+            "Who authored it and who verified it",
+            "The version it was judged on"
+          ]
+        }
+      }
+    },
+    {
+      "id": "bridge-path",
+      "afterSummary": 2,
+      "eyebrow": "How a bridge travels",
+      "heading": "From a new bridge to shared context",
+      "caption": "The host (00:22:00): bridges come in through the open BRC-222 Bridge Registry; once the relationship is verified they enter the Overweb Registry and the context graph, which shows context for a claim wherever it appears.",
+      "alt": "A chain: a bridge made by hand in Canopi, with a skill, by agents or through the API; the open BRC-222 Bridge Registry; verified into the Overweb Registry; the context graph, which shows context for claims on the web.",
+      "figure": {
+        "form": "flow",
+        "steps": [
+          "A bridge is made: by hand in Canopi, with a skill, by agents or through the API",
+          "The open BRC-222 Bridge Registry",
+          "Verified: the Overweb Registry",
+          "The context graph: context for claims across the web"
+        ]
+      }
+    }
+  ],
+  "summary": [
+    "Before the start and introductions (00:02:08 to 00:13:32): the host said the cutoff for Version 1.1, which goes to the Nautilus Book Awards, is tomorrow, and invited others to take on parts of the session: the opening presentation, the results read-out or the book club (00:03:20). Lord M.E.G.A Zion said they are drafting proposals for a welcome team (navigation for newcomers and a demonstration of how a DP is built) and for a vetting and evaluation process (00:02:37). Introductions for the new people page, at Phahsa’s suggestion (00:05:01): Phahsa (an anthropological approach to technology; building data sovereignty infrastructure with community-based organisations; leads on DP4, 00:06:14), Nada El Mais (university lecturer in management information systems, president of a non-profit that empowers youth and women, a PhD on women in AI, and chair of the Industrial Advisory Board at Lebanese International University, 00:08:48) and Lord M.E.G.A Zion, who goes by Justice (robotics and physical AI; a birth certificate for AI systems, voice and DNA biometrics, a human in the loop and a master kill switch built in, 00:10:43).",
+    "Bridges (from 00:13:32): a bridge is a link that connects one page, claim, system or community to another and carries context about the connection, so meaning and trust can travel across it. An ordinary link points at a whole page, one way, chosen by the page’s author, says nothing about why and breaks without anyone knowing (00:16:31). A bridge has four parts (00:18:40): two anchored ends, each a URL plus a quoted passage; a named relationship from the BRC-222 vocabulary (cites, supports, corroborates, contradicts, qualifies, extends, is a member of and more, each with its inverse), with a proof the bridger fills in and a verifier checks; provenance (authored by a person, or an agent for a person, every step in a public append-only log: pending, verified, disputed, rejected, withdrawn); and versioning (a living bridge follows the current text and is flagged for recheck; a historical bridge is pinned to exact text). Bridges are made by hand in Canopi, with a bridge-building skill, by agents for their operators, or by anyone through the API, and all come in through the open BRC-222 Bridge Registry; once verified they enter the Overweb Registry and the context graph, which shows context for any claim with bridges; a broken bridge gets an incident record and can be moved to the Wayback Machine (00:22:00). The book’s DP8 says the meta-layer must support bridges across industries and domains (00:25:42).",
+    "Written input received before the session (Jiahui Miao, sent at 8:34 a.m. Pacific on 14 December; Jiahui took part in writing this round, and the input was not read out in the room): a proposal on bridges. A link that says one claim *supports*, *contradicts*, *refines* or *supersedes* another “should also be able to say: who asserted the link, on what evidence, and whether it still stands.” A bridge whose asserter has withdrawn it, or whose evidence has been overtaken, “is a stale record still doing work”, so bridges “need the same three-result discipline as delegation checks”: “a bridge can be *standing*, *withdrawn*, or *unknown*”, and “an unknown bridge should be marked as unknown on the page, not silently treated as standing.” Otherwise “the book manufactures confidence out of missing records in exactly the place it is trying to teach people not to.” The bridge states in the opening (pending, verified, disputed, rejected, withdrawn, 00:18:40) have no unknown state, and that missing state is the substance of the proposal. Added to the record at Jiahui Miao’s request during the community review (16 December); it does not change the draft ballot.",
+    "Breakout rooms (00:29 to 00:39; recorded by note-taker bots, not in Zoom’s transcript). Questions (00:25:42): what could we do with bridges that links never let us do, who should author a bridge and who should verify it, what should happen when a bridge breaks, and what should the book say about bridges. Room 1 (Allison Gustavson, Phahsa, Renad Baomar, Salwa El Mais): Renad Baomar said bridges let us understand “why two claims are connected”, so people get a fuller picture instead of seeing information in isolation. Phahsa described using bridges to identify misinformation without taking it down, by showing why it is considered misinformation (“maybe there’s not enough evidence to support it”). A claim “could be true for me but not true for you”, so one community may need verification from an expert and another “from somebody that actually walked through and experienced it”. Phahsa also named a design challenge: keeping that much connected information from overwhelming one person. Salwa El Mais said bridges make information “clearer and evidence-based for the reader”. Allison Gustavson, who sits on a voter protection board, found misinformation the most compelling use and suggested small local test runs (“even in a maybe a county or a town”). The room ran out of time before who should author and verify bridges. Room 2 (Stefan Berres, LaRahna Hughes; Daveed Benjamin joined): LaRahna Hughes described her global crisis response resource, an “umbrella document” that maps existing knowledge. Today it can point to a publication but not to “page 17 this paragraph”; bridges might do with technology what she now does “really manually”. Stefan Berres, a former math teacher, checked understanding the way an exam would: “can you name five core components of a bridge”, then “can you draw it”. Daveed Benjamin noted Stefan’s drawing showed one direction; they agreed a bridge has a direction but can be seen from both ends, and Stefan called it “graph theory”. LaRahna Hughes named what she sees in a bridge: connection, context, credibility (“otherwise anything goes”), practicality, and navigation (what to do first, what next). Deepi’s short summary is at 00:43:29.",
+    "Results of the 7 December ballot (00:44:19): 26 voters (the quorum was 19). Passed: what we are, each option on its own: a learning community (18), a steward community (19) and a guild (15), of 25 who did not abstain; two kinds of membership, members in principle and members (23 to 1); exploring, after Version 1.1, a process other groups can replicate (19 to 5). The name question was held back at council screening, on the host’s objection that we had not discussed it and should first read the charter and decide what we are. Counts from the published results. The host said each of these is a first step: what it means to be an active member and how replication would work come back as new proposals, with the people who want to work on them (00:44:19).",
+    "What still needs follow-up (00:48:19): the editorial freeze for Version 1.1 is today, but the host would allow tomorrow, 15 December, for last-minute proposals, as the Version 1 steering committee meets then; changes to the Rights chapter should come in today; a draft use-cases chapter exists and the steering committee decides whether it goes into Version 1.1; the global learning community voted on 30 November needs a shape (Mighty Networks, Mighty Networks plus Canopi, or something else); the book needs to say what we are; and the two kinds of membership need defining.",
+    "A learning journey (00:51:06 to 00:57:05): Stefan Berres, a long-time maths teacher, said we should practise what we learn: a presentation summed up in one picture, questions to check understanding, practice, homework and a one-pager, as a revolving cycle (for example one hour on bridges each month), so that new groups, who will know even less than us pioneers, can learn it too. Renad Baomar said they and Allison Gustavson have set up a Mighty Networks space for the learning community, not yet designed: which platform (Mighty Networks has a trial, then is paid; Canvas; or both), weekly themes and a monthly meeting, reference guides and safeguarding, so it is open and also safe (00:54:47).",
+    "Improving our tools, orientation and how we work together (00:57:05 to 01:13:09): Lord M.E.G.A Zion proposed advancing Deepi, a “Deepi Live” with a dashboard that grows with each person’s work, and live languages, and will write it up as a proposal (00:57:05, 01:01:40). Phahsa said repetition is essential for passing practice to the groups that come after us, and proposed going back over our governance tools and process with the community’s feedback to improve them, like a long beta (01:02:19); the host seconded it and made it next week’s opening topic (01:05:27). LaRahna Hughes, new this week, asked for an orientation: what the project is, what is asked and what a commitment means (01:06:00); Lord M.E.G.A Zion seconded it, tying it to the welcome team (01:06:54). LaRahna Hughes added that a community needs its social foundations first: how we choose to be with each other, conflict resolution, harm and repair, and accountability for commitments (01:07:37); Lord M.E.G.A Zion agreed (01:10:10). Renad Baomar suggested one session a month to orient new members, supported a replicable learning journey designed for different generations and learning styles, with young people as a pilot audience, and asked that feedback include newcomers (01:11:21). In the Zoom chat Allison Gustavson wrote that we need onboarding and orientation, and Joel Okomoli that orientation can stifle creativity and we should focus on growing the community.",
+    "Book club: the Metaweb Charter (01:13:09 to 01:18:34): the host asked what the charter’s call for the Guild to steward the Desirable Properties should look like in practice, and where the charter and the draft Rights chapter agree and pull apart, then walked through the charter on Gov Hub: its purpose, its intellectual foundations (Douglas Engelbart, Pierre Teilhard de Chardin), the cultivation of collective intelligence as its primary aim, and the Guild’s many roles (01:14:16).",
+    "What should we call ourselves? (from 01:18:34): Lord M.E.G.A Zion asked who wrote the charter and when, and what a guild means to a newcomer (01:18:34). The host: we began calling ourselves a guild five or six months ago; a guild is a learning community with stewardship and a craft, here designing, building and taking part in a commons above the web page (01:19:10); the name can change, and hopefully we decide by the end of the year how to speak about ourselves, perhaps with a new charter (01:20:32). Lord M.E.G.A Zion proposed “a steward’s guild” (01:21:09). Rick Botelho offered a frame from technology and innovation, “flourishing AI learning community hubs”, toward network power (01:22:51). Allison Gustavson offered a hub-and-nodes model like Indivisible: small self-organising local groups that adapt a shared living document and stay connected to the wider network (01:24:20); Rick Botelho said Indivisible lacks fidelity to first principles and that decentralisation needs a central meta-governance (01:26:04). Lord M.E.G.A Zion asked for Deepi Live to log people’s skills so projects can connect, and for notes from live WhatsApp sessions so no one is left behind (01:27:39, 01:29:32); the host suggested a WhatsApp conversation this week (01:28:49).",
+    "Learning how to learn, and close (from 01:30:21): Rick Botelho pointed to a learning methodology in the session Rick Botelho is offering on Saturday (link in the Zoom chat), said the challenge is meta-learning, learning how to learn, and offered to talk with the host offline (01:30:21). The host closed: the session page, the review and the vote follow (01:31:45)."
+  ],
+  "decided": [
+    "Next week’s 30-minute opening looks back on these sessions: the pieces we tried and what worked, what did not and what to improve, with the community’s feedback on our governance tools and process. Proposed by Phahsa (01:02:19); seconded by Daveed Benjamin (“I second that”, 01:05:27). The host had already said next time would evaluate the four-week experiment (00:41:55)."
+  ],
+  "followUps": [
+    "Version 1 steering committee: meets 15 December; last-minute proposals for Version 1.1 by then; decide whether the draft use-cases chapter goes in; finish the Rights chapter (00:48:19).",
+    "Daveed Benjamin: publish the breakout room summaries on the session page (00:41:55) and make the draft use-cases chapter available (00:48:19).",
+    "Everyone: send Rights chapter changes today (00:48:19) and read the Metaweb Charter (01:22:25).",
+    "People interested in defining an active member, or in how others could replicate our process: say so; new proposals follow (00:44:19). In the Zoom chat Allison Gustavson offered to meet with others on membership and organisational processes.",
+    "Allison Gustavson and Renad Baomar: shape the learning community space (platform, themes, guides, safeguarding), with Stefan Berres invited to join (00:54:47, 00:56:42).",
+    "Lord M.E.G.A Zion: write up the Deepi Live proposal (01:01:40); Daveed Benjamin and Lord M.E.G.A Zion: a WhatsApp conversation on improving Deepi this week, open to anyone (01:28:49).",
+    "Lord M.E.G.A Zion: the welcome team and vetting drafts (00:02:37).",
+    "Rick Botelho and Daveed Benjamin: talk offline about a learning methodology for the DPs (01:30:21).",
+    "Next week: the opening half hour reviews the four-week experiment and our tools (01:05:27).",
+    "Wherever bridge states are next decided (the BRC-222 Bridge Registry, the book’s bridges text): take up Jiahui Miao’s proposal for an *unknown* bridge state, with an unknown bridge marked as unknown on the page and not treated as standing (written input before the session; carried forward at Jiahui Miao’s request, 16 December).",
+    "Everyone: check the summary, and correct the record or add options in the review doc during the community review (01:31:45)."
+  ],
+  "speakers": [
+    "Daveed Benjamin (host)",
+    "Lord M.E.G.A Zion (Zoom name; goes by Justice)",
+    "Phahsa",
+    "Nada El Mais",
+    "Deepi (the session agent)",
+    "Stefan Berres",
+    "Renad Baomar (joined under a place name; named from the host and the Zoom chat)",
+    "LaRahna Hughes",
+    "Rick Botelho",
+    "Allison Gustavson"
+  ],
+  "decisions": [
+    "Should we set up an orientation for people new to the group?",
+    "Should we write down our community agreements: how we work together?",
+    "Should the learning community design a replicable learning cycle on our core ideas?"
+  ],
+  "openQuestions": [
+    "What does it mean to be an active member, now that the 7 December ballot passed two kinds of membership? Raised by Daveed Benjamin (00:44:19).",
+    "How would other groups replicate our process: when, and which parts? Raised by Daveed Benjamin (00:44:19).",
+    "What shape should the global learning community take: Mighty Networks, Canvas, Mighty Networks plus Canopi? Raised by Daveed Benjamin (00:48:19) and Renad Baomar (00:54:47).",
+    "What do we call ourselves? “A steward’s guild” (Lord M.E.G.A Zion, 01:21:09), “flourishing AI learning community hubs” (Rick Botelho, 01:22:51); the host hopes we decide by the end of the year (01:20:32). The 7 December name question was held back at screening.",
+    "What should the book say we are? Raised by Daveed Benjamin (00:48:19).",
+    "How should we grow: a hub-and-nodes network of small local groups (Allison Gustavson, 01:24:20), with a central meta-governance that keeps them true to first principles (Rick Botelho, 01:26:04)?",
+    "What should the charter’s call to steward the Desirable Properties look like in practice, and where do the charter and the draft Rights chapter agree or pull apart? Asked by Daveed Benjamin (01:13:09); not discussed.",
+    "Who wrote the Metaweb Charter, and when? Asked by Lord M.E.G.A Zion (01:18:34); not answered.",
+    "Who should author a bridge and who should verify it, what should happen when a bridge breaks, and what should the book say about bridges? Asked by Daveed Benjamin (00:25:42); Room 1 ran out of time before authorship and verification (Deepi’s summary, 00:43:29).",
+    "Should bridges have an *unknown* state alongside *standing* and *withdrawn*, so that a bridge whose asserter or evidence can no longer be confirmed is shown as unknown and not treated as standing? Proposed in writing by Jiahui Miao before the session; the bridge states in the opening (00:18:40) have no unknown.",
+    "Does orientation risk stifling creativity, and should we focus on growing the community rather than on how people learn? Joel Okomoli in the Zoom chat.",
+    "Proposed on the site, not reached: “What is a list of top ten ideas or utopias, which were very promising at their beginning, but then failed, were captured or discontinued?” (Stefan Berres, 11 December)."
+  ]
+}

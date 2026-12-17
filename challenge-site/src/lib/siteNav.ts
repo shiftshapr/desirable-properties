@@ -61,6 +61,7 @@ export function buildSiteNavLinks(
         .filter((event) => event.href !== current)
         .map((event) => ({ href: event.href, label: event.label, external: event.external })),
       { href: EVENTS_INDEX_HREF, label: 'All events' },
+      { href: '/calendar', label: 'Calendar and transcript search' },
       { href: PADS_INDEX_HREF, label: PADS_NAV_LABEL },
       { href: BALLOT_OPTIONS_HREF, label: BALLOT_OPTIONS_NAV_LABEL },
     ],
@@ -113,6 +114,7 @@ export const SITE_NAV_LINKS: SiteNavLink[] = [
     href: WORKGROUPS_JOIN_HREF,
     children: [
       { href: '/roundups', label: 'DP Roundups' },
+      { href: '/people', label: "Who comes (introductions)" },
       { href: '/v1-readiness', label: 'V1 readiness board' },
       { href: WORKGROUPS_LIST_HREF, label: 'Collaborate pages' },
       { href: WORKGROUPS_JOIN_HREF, label: 'About workgroups' },

@@ -51,6 +51,15 @@ export function nextSessionSubject(rows: readonly SessionPlanRow[], sessionDates
   return { date, row, confirmed: row?.status === 'confirmed' };
 }
 
+/**
+ * Dated seed rows whose date the table does not have yet. The JSON is edited by PR after the table was first seeded,
+ * so new dates must still reach the live table; a date already in the table (perhaps edited at /admin) is never touched.
+ */
+export function missingSeedRows(seed: SessionPlanInput[], existingDates: Iterable<string | null>): SessionPlanInput[] {
+  const have = new Set([...existingDates].filter(Boolean));
+  return seed.filter((r) => r.date && !have.has(r.date));
+}
+
 /** Seed rows from src/data/session-plan.json. */
 export function seedRows(json: { sessions?: { date: string; subject: string; status: string; source: string; notes?: string }[]; ideas?: { subject: string; raisedBy?: string; raisedOn?: string; notes?: string }[] }): SessionPlanInput[] {
   return [
