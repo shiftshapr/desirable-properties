@@ -104,6 +104,13 @@ function Section({ title, children, id }: { title: string; children: React.React
   );
 }
 
+
+// A host's link to a picture (a mockup, a screenshot) shows as the picture, with its label as the caption (owner,
+// 17 Dec 2026: "I don't see the mockup"). Other links stay links.
+function isImageLink(l: { href: string }): boolean {
+  return /\.(png|jpe?g|gif|webp|svg)(\?|#|$)/i.test(l.href);
+}
+
 export default function IdeaPadClient({ slug }: { slug: string }) {
   const { user, checked, login, loginBusy } = useAuth();
   const [state, setState] = useState<LoadState>({ kind: 'loading' });
@@ -420,9 +427,22 @@ export default function IdeaPadClient({ slug }: { slug: string }) {
                   </p>
                   {it.since ? <p className="mt-0.5 text-xs text-slate-400">{it.since}</p> : null}
                   <p className="mt-2 text-sm text-slate-200">{it.text}</p>
-                  {it.links.length ? (
+                  {it.links.some(isImageLink) ? (
+                    <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                      {it.links.filter(isImageLink).map((l) => (
+                        <figure key={l.href} className="m-0">
+                          <a href={l.href} target="_blank" rel="noopener noreferrer" title="Open full size">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img src={l.href} alt={l.label} loading="lazy" className="w-full rounded border border-slate-700" />
+                          </a>
+                          <figcaption className="mt-1 text-xs text-slate-400">{l.label}</figcaption>
+                        </figure>
+                      ))}
+                    </div>
+                  ) : null}
+                  {it.links.some((l) => !isImageLink(l)) ? (
                     <p className="mt-2 text-sm">
-                      {it.links.map((l, i) => (
+                      {it.links.filter((l) => !isImageLink(l)).map((l, i) => (
                         <span key={l.href}>
                           {i ? ' · ' : ''}
                           <a className="underline" href={l.href}>
