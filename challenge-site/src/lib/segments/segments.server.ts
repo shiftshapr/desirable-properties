@@ -55,16 +55,18 @@ export const segmentDeps: SegmentDeps = {
 
 /** What the prep kit needs for one date: the subject from the session plan, learning pads, the last session, the reading. */
 export async function prepInputsFor(dates: readonly string[]): Promise<Record<string, import('@/lib/segments/segments-core').PrepInput>> {
-  const [{ listSessionPlan }, planSeed, { LEARNING_PADS, learningPadHref }, { BOOK_CLUB, BOOK_CLUB_PATH }, { DP_ROUNDUP_EVENTS }, { DP_BOOK_ORIGIN }, core] = await Promise.all([
+  const [{ listSessionPlan }, planSeed, { learningPadHref }, { listLearningPads }, { BOOK_CLUB, BOOK_CLUB_PATH }, { DP_ROUNDUP_EVENTS }, { DP_BOOK_ORIGIN }, core] = await Promise.all([
     import('@/lib/sessions/session-plan-store.server'),
     import('@/data/session-plan.json'),
     import('@/data/learning-pads'),
+    import('@/lib/pads/site-pads.server'),
     import('@/data/book-club'),
     import('@/lib/dp-roundups'),
     import('@/lib/govhub'),
     import('@/lib/segments/segments-core'),
   ]);
   const rows = (await listSessionPlan().catch(() => null)) ?? (planSeed.default as { sessions?: { date: string; subject: string; status: string; notes?: string }[] }).sessions?.map((s) => ({ ...s, notes: s.notes ?? null })) ?? [];
+  const learningPads = await listLearningPads();
   const out: Record<string, import('@/lib/segments/segments-core').PrepInput> = {};
   for (const date of dates) {
     const plan = rows.find((r) => r.date === date);
@@ -75,7 +77,7 @@ export async function prepInputsFor(dates: readonly string[]): Promise<Record<st
       date,
       subject: plan?.subject ?? null,
       subjectNotes: plan ? `${plan.status === 'confirmed' ? 'Confirmed' : 'Not confirmed yet'}${plan.notes ? `. ${plan.notes}` : ''}` : null,
-      learningPads: LEARNING_PADS.filter((p) => p.forSessions?.includes(date)).map((p) => ({ title: p.title, href: learningPadHref(p.slug) })),
+      learningPads: learningPads.filter((p) => p.forSessions?.includes(date)).map((p) => ({ title: p.title, href: learningPadHref(p.slug) })),
       previousSession: { date: prevDate, href: prev?.pageHref ?? null },
       bookClub: club ? { chapter: club.chapter, href: `${BOOK_CLUB_PATH}?m=${club.id}` } : null,
       bookContentsHref: `${DP_BOOK_ORIGIN}/viewer/contents`,

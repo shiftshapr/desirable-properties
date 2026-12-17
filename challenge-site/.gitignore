@@ -41,6 +41,8 @@ yarn-error.log*
 
 # Hermes onboarding session files (used when DP_DATABASE_URL is unset)
 /data/hermes-onboard/*
+# Last good copy of Gov Hub's pad lists (src/lib/pads/site-pads.server.ts).
+/data/govhub-site-pads/
 !/data/hermes-onboard/.gitkeep
 
 # vercel
