@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import V11ApproveButton from '@/components/steering/V11ApproveButton';
+import V11DeclineButton from '@/components/steering/V11DeclineButton';
 import V11EditGlossaryTerm from '@/components/steering/V11EditGlossaryTerm';
 import { parseTerm } from '@/lib/dp-glossary';
 import { padHref } from '@/lib/pads/proposal-pad-core';
@@ -105,8 +106,11 @@ function ItemRow({ todo, doc, item, title }: { todo: V11Todo; doc: V11Doc; item:
           </Link>
         ) : null}
         {item.viewerCanAct ? <V11ApproveButton ml={doc.mlNumber} proposalId={item.id} label={approveLabel(todo, item)} /> : null}
-        {item.kind === 'glossary' && item.decidedBy === 'co_editors' && todo.viewerIsSteering && !item.viewerHasActed && item.proposedText ? (
+        {item.decidedBy === 'co_editors' && todo.viewerIsSteering && !item.viewerHasActed && item.proposedText ? (
           <V11EditGlossaryTerm ml={doc.mlNumber} proposalId={item.id} text={item.proposedText} />
+        ) : null}
+        {item.decidedBy === 'co_editors' && todo.viewerIsSteering && !item.viewerHasActed ? (
+          <V11DeclineButton ml={doc.mlNumber} proposalId={item.id} />
         ) : null}
       </span>
     </li>
@@ -184,8 +188,9 @@ export default function V11SteeringTodo({
             {freezeText && !todo.frozen ? `, until the freeze on ${freezeText}` : ''}.
           </li>
           <li>
-            <span className="text-white">Steering approvals</span>: steering members can give any of a chapter
-            item&apos;s approvals, so two steering members can clear an item without waiting for its co-editors.
+            <span className="text-white">Steering acts as co-editor</span>: steering members have taken on the
+            co-editor role on every DP. They can approve, reword or decline any chapter item, and two steering
+            approvals clear an item without waiting for its co-editors.
           </li>
           <li>
             <span className="text-white">Front matter and MTPs</span>: the steering committee (the council) decides.{' '}
