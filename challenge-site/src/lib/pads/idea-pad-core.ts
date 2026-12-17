@@ -42,11 +42,14 @@ export function isId(v: unknown): v is string {
   return typeof v === 'string' && ID_RE.test(v);
 }
 
-export type IdeaQuote = { id: string; text: string; at: string | null; href: string | null };
+/** ``by``: who said it, when it is not the person (an opportunity pad quotes everyone in the conversation). */
+export type IdeaQuote = { id: string; text: string; at: string | null; href: string | null; by?: string | null };
 export type IdeaField = { id: string; label: string; hint: string | null; text: string; from: string[] };
 export type IdeaQuestion = { id: string; text: string; quote: { id: string; words: string | null }; affects: string[] };
 export type IdeaContent = {
   person: string;
+  /** Owner, 16 Dec 2026: "an opportunity pad" is the same pad under another name. Missing means an idea pad. */
+  variant?: 'idea' | 'opportunity' | null;
   intro: string | null;
   next: string | null;
   siteUrl: string | null;
