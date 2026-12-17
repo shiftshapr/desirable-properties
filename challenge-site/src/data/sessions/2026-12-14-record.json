@@ -16,6 +16,22 @@
   "lead": [
     {
       "kind": "callout",
+      "id": "learn-bridges",
+      "navLabel": "Learn bridges",
+      "eyebrow": "Learning pad",
+      "heading": "Learn bridges at your own pace",
+      "body": "Stefan Berres suggested we practise what we learn (00:51:06): one picture, questions to check understanding, practice, homework and a one-pager, repeated so new groups can learn it too. This learning pad does that for bridges, from this session.",
+      "links": [
+        {
+          "label": "Open the bridges learning pad (Gov Hub)",
+          "href": "https://interfacehub.net/pads/the-overweb/bridges/",
+          "style": "primary",
+          "external": true
+        }
+      ]
+    },
+    {
+      "kind": "callout",
       "id": "newcomers",
       "navLabel": "For newcomers",
       "eyebrow": "For newcomers",
