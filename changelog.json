@@ -3,7 +3,11 @@
   "project": "desirable-properties",
   "site": "desirableproperties.org",
   "entries": [
+<<<<<<< HEAD
     {"id": "pii-invite-org-hides-2026-12-17", "date": "2026-12-17", "status": "open", "title": "Invite org-hide list no longer lives in the public repo", "summary": "The reviewed org and non-person email hide list for admin invite filters is removed from the repository. Production loads it from server env (DP_INVITE_PROPOSED_ORG_HIDES_PATH or DP_INVITE_PROPOSED_ORG_HIDE_EMAILS). Signed-in admins fetch it over an admin API when using invite pathways; if nothing is configured, the hide toggle is a no-op."},
+=======
+    {"id": "pads-from-govhub-2026-12-17", "date": "2026-12-17", "status": "open", "title": "Learning pads appear here without a pull request", "summary": "The learning pad list, each pad page, session pages and the prep kit now read which pads to show from Gov Hub, where a pad's creator ticks Show on desirableproperties.org and sets its session dates. Staging shows it first; the creator then promotes it to production with one button. The site keeps the last list it read, so a Gov Hub outage does not empty the pages."},
+>>>>>>> origin/staging
     {"id": "steering-glossary-edit-2026-12-17", "date": "2026-12-17", "status": "open", "title": "Steering members can reword glossary terms", "summary": "On the Version 1.1 steering page, steering members can now edit the wording of a pending glossary term and approve the new wording in one step. The author sees a note saying what changed and why."},
     {"id": "steering-glossary-approvals-2026-12-17", "date": "2026-12-17", "status": "open", "title": "Steering members can approve glossary terms", "summary": "On the Version 1.1 steering page, steering members can now approve a glossary term without waiting for a co-editor to approve it first. A term still needs two approvals, but either or both can come from the steering committee. Text changes still need a co-editor to approve first."},
     {"id": "bridges-box-dp-link-2026-12-17", "date": "2026-12-17", "status": "open", "title": "The 14 December page links the bridges learning pad on this site", "summary": "The Learn bridges box on the 14 December session page now opens the learning pad at /pads/learn/bridges here, instead of the Gov Hub copy."},
