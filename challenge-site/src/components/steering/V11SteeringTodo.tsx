@@ -42,7 +42,9 @@ function shortDate(iso: string | null): string {
 
 function approveLabel(todo: V11Todo, item: V11Item): string {
   if (item.decidedBy === 'steering') return 'Vote to accept';
-  if (todo.viewerIsSteering && item.steeringCanComplete) return 'Give the second approval';
+  if (todo.viewerIsSteering && item.steeringCanComplete) {
+    return item.coEditorApprovals > 0 ? 'Give the second approval' : 'Approve as steering';
+  }
   return 'Approve';
 }
 
@@ -70,7 +72,9 @@ function ItemRow({ todo, doc, item, title }: { todo: V11Todo; doc: V11Doc; item:
         </span>
         {item.steeringCanComplete ? (
           <span className="rounded border border-emerald-600/80 bg-emerald-500/10 px-1.5 py-0.5 text-emerald-200">
-            Any steering member can give the second approval
+            {item.kind === 'glossary' && item.coEditorApprovals === 0
+              ? 'Steering members can approve'
+              : 'Any steering member can give the second approval'}
           </span>
         ) : null}
         {item.viewerHasActed ? <span className="text-slate-400">You have acted on this</span> : null}
@@ -185,8 +189,9 @@ export default function V11SteeringTodo({
             {todo.votesNeeded} members must agree on the same decision, and on the same wording for an edit.
           </li>
           <li>
-            <span className="text-white">Glossary terms</span> are one term each. They are marked in teal so they can be
-            cleared quickly, apart from changes to the chapter text.
+            <span className="text-white">Glossary terms</span> are one term each, marked in teal. They need the same
+            number of approvals, but steering members can give any of them, so the steering committee can clear a term
+            without waiting for a co-editor.
           </li>
         </ul>
         {todo.members.length ? (
