@@ -1,0 +1,27 @@
+import { NextResponse } from 'next/server';
+import { mlOr400, requireSteeringSession } from '@/lib/dp-steering-govhub.server';
+import { reviseGovHubProposal } from '@/lib/workgroup-review-govhub';
+
+/**
+ * Reword a pending glossary term from the Version 1.1 to-do list (owner, 17 Dec 2026). Gov Hub files the new wording
+ * with the reviser's approval and closes the original; it lets steering members do this on glossary terms only.
+ * Body: { ml, proposal_id, proposed_text, note }.
+ */
+export async function POST(request: Request) {
+  const auth = await requireSteeringSession();
+  if ('response' in auth) return auth.response;
+  const body = (await request.json().catch(() => ({}))) as Record<string, unknown>;
+  const parsed = mlOr400(String(body.ml || ''));
+  if ('response' in parsed) return parsed.response;
+  const proposalId = String(body.proposal_id || '').trim();
+  const proposedText = String(body.proposed_text || '').trim().slice(0, 4000);
+  const note = String(body.note || '').trim().slice(0, 4000);
+  if (!/^[0-9a-f-]{8,40}$/i.test(proposalId) || !proposedText || !note) {
+    return NextResponse.json({ error: 'proposal_id, the new wording and a note are required' }, { status: 400 });
+  }
+  const result = await reviseGovHubProposal(parsed.ml, proposalId, auth.idToken, { proposedText, note });
+  return NextResponse.json(
+    result.ok ? result.data : { ...result.data, error: result.error },
+    { status: result.ok ? result.status || 200 : result.status || 502, headers: { 'Cache-Control': 'no-store' } },
+  );
+}
