@@ -16,6 +16,21 @@
   "lead": [
     {
       "kind": "callout",
+      "id": "learn-bridges",
+      "navLabel": "Learn bridges",
+      "eyebrow": "Learning pad",
+      "heading": "Learn bridges at your own pace",
+      "body": "Stefan Berres proposed that we practise what we learn: a presentation summed up in one picture, questions to check understanding, practice, homework and a one-pager (00:51:06). Here is the first one, on this session’s subject, bridges. Renad Baomar asked that a learning journey suit different generations and learning styles (01:11:21), so it has a picture lesson you can read or play, the talk itself, check questions, practice, homework, a glossary and a printable one-pager.",
+      "links": [
+        {
+          "label": "Open the bridges learning pad →",
+          "href": "/pads/learn/bridges",
+          "style": "primary"
+        }
+      ]
+    },
+    {
+      "kind": "callout",
       "id": "newcomers",
       "navLabel": "For newcomers",
       "eyebrow": "For newcomers",
