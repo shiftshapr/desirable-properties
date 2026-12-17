@@ -586,3 +586,20 @@ export async function adminInviteDispatchRetryFailed(): Promise<LongGapSendAllJo
   });
   return parseJson(res);
 }
+
+export type ProposedOrgHideApiEntry = { email: string; reason?: string };
+
+export type ProposedOrgHideApiResponse = {
+  ok: boolean;
+  generated_at: string | null;
+  count: number;
+  entries: ProposedOrgHideApiEntry[];
+};
+
+export async function adminInviteProposedOrgHides(): Promise<ProposedOrgHideApiResponse> {
+  const res = await fetch('/api/admin/invite-ai/proposed-org-hides', {
+    credentials: 'include',
+    cache: 'no-store',
+  });
+  return parseJson(res);
+}

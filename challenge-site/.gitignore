@@ -35,6 +35,9 @@ yarn-error.log*
 # env files (can opt-in for committing if needed)
 .env*
 
+# Admin invite org-hide list (PII — use DP_INVITE_PROPOSED_ORG_HIDES_PATH on server)
+/dp-invite-proposed-org-hides.local.json
+
 # support ticket queue (runtime data)
 /data/support-tickets/*
 !/data/support-tickets/.gitkeep

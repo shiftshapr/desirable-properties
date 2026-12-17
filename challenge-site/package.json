@@ -17,7 +17,7 @@
     "test:dp-broadcast-image-optimize": "node --test scripts/dp-broadcast-image-optimize.test.mjs",
     "test:dp-broadcast-draft": "node --test scripts/dp-broadcast-draft.test.mjs",
     "test:dp-broadcast-audience-filter": "node --test scripts/dp-broadcast-audience-filter.test.mjs",
-    "test:dp-invite-content": "node --test scripts/dp-invite-event-catalog.test.mjs",
+    "test:dp-invite-content": "node --test scripts/dp-invite-event-catalog.test.mjs scripts/dp-invite-contact-filters.test.mjs",
     "test:hermes-onboard": "node --test scripts/hermes-onboard-directory.test.mjs scripts/hermes-person-pad.test.mjs",
     "test:encoded-insert": "node --experimental-strip-types --test scripts/encoded-insert.test.mjs",
     "test:dp-v11-marker": "node --experimental-strip-types --test scripts/dp-v11-marker.test.mjs",
