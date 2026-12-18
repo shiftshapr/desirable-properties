@@ -60,8 +60,8 @@ Useful flags:
 | `--report /tmp/sync.json` | JSON run report |
 
 Two chapters sit outside the front matter and the DPs: `rights` (ML-Draft-058, before DP1) and `applications`
-(after DP24). Both are synced like the others once they have an ML number. A rail with no `mlNumber` (the
-applications chapter until it is filed on Gov Hub) is skipped with `SKIP  no Gov Hub document yet` and does not
+(ML-Draft-060, after DP24). Both are synced like the others. A chapter rail with no `mlNumber` (one not filed on
+Gov Hub yet) is skipped with `SKIP  no Gov Hub document yet` and does not
 fail the run; a DP rail with no `mlNumber` is still an error.
 
 ### HTTP API (default)

@@ -605,11 +605,12 @@
       "railKey": "applications",
       "label": "What Becomes Possible: Applications Across the Properties",
       "kicker": "Applications",
+      "mlNumber": "ML-Draft-060",
       "localOverride": "/content/local/applications.md",
       "status": "draft",
       "reinscribable": true,
       "editionListPending": true,
-      "reason": "Closing chapter, after DP24; not filed on Gov Hub yet, so no mlNumber and no rail sync until it is"
+      "reason": "Closing chapter, after DP24; filed on Gov Hub as ML-Draft-060 on 18 Dec 2026, front matter by title, so steering decides its proposals"
     }
   ]
 }

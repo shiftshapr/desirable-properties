@@ -215,7 +215,7 @@ def main() -> int:
                 results.append(entry)
                 print(f'{display:<18} SKIP  no ML number in sources-sat.json')
                 continue
-            # A chapter not filed on Gov Hub yet (the applications chapter): the book repo holds its text.
+            # A chapter not filed on Gov Hub yet: the book repo holds its text until it has an mlNumber.
             entry.update(status='skipped', reason='no Gov Hub document yet (no mlNumber in sources-sat.json)')
             results.append(entry)
             print(f'{display:<18} SKIP  no Gov Hub document yet (no ML number in sources-sat.json)')

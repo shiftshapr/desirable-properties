@@ -16,7 +16,7 @@ FRONT_MATTER_RAIL_KEYS = frozenset({'book_cover', 'foreword', 'about', 'acknowle
 FRONT_MATTER_ORDER = ('book_cover', 'foreword', 'about', 'acknowledgements', 'ml-draft-026')
 
 # Version 1.1: chapters that are neither front matter nor a DP. Rights (ML-Draft-058) comes before DP1; the
-# applications chapter closes the book after DP24 and has no Gov Hub document yet (no mlNumber: the sync skips it).
+# applications chapter (ML-Draft-060, filed 18 Dec 2026) closes the book after DP24.
 CHAPTERS_BEFORE_DPS = ('rights',)
 CHAPTERS_AFTER_DPS = ('applications',)
 CHAPTER_RAIL_KEYS = frozenset(CHAPTERS_BEFORE_DPS + CHAPTERS_AFTER_DPS)
