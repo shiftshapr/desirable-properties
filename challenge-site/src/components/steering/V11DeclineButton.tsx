@@ -2,6 +2,7 @@
 
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
+import { fetchWithFreshSignIn } from '@/lib/fetch-fresh-signin';
 
 /** Decline a pending chapter proposal with a note for its author (steering members, owner 17 Dec 2026). */
 export default function V11DeclineButton({ ml, proposalId }: { ml: string; proposalId: string }) {
@@ -15,7 +16,7 @@ export default function V11DeclineButton({ ml, proposalId }: { ml: string; propo
     setBusy(true);
     setMessage(null);
     try {
-      const res = await fetch('/api/steering/v11/decline', {
+      const res = await fetchWithFreshSignIn('/api/steering/v11/decline', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ml, proposal_id: proposalId, note }),
