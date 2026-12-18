@@ -2,6 +2,7 @@
 
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
+import { fetchWithFreshSignIn } from '@/lib/fetch-fresh-signin';
 
 /** Reword a pending chapter item (glossary term or text change) and approve the new wording in one step (steering members, owner 17 Dec 2026). */
 export default function V11EditGlossaryTerm({ ml, proposalId, text }: { ml: string; proposalId: string; text: string }) {
@@ -16,7 +17,7 @@ export default function V11EditGlossaryTerm({ ml, proposalId, text }: { ml: stri
     setBusy(true);
     setMessage(null);
     try {
-      const res = await fetch('/api/steering/v11/revise', {
+      const res = await fetchWithFreshSignIn('/api/steering/v11/revise', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ml, proposal_id: proposalId, proposed_text: value, note }),

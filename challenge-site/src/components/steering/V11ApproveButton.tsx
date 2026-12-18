@@ -2,6 +2,7 @@
 
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
+import { fetchWithFreshSignIn } from '@/lib/fetch-fresh-signin';
 
 /**
  * One-click approval on the Version 1.1 to-do list. label says what Gov Hub will record (a second approval as a
@@ -16,7 +17,7 @@ export default function V11ApproveButton({ ml, proposalId, label }: { ml: string
     setBusy(true);
     setMessage(null);
     try {
-      const res = await fetch('/api/steering/v11/approve', {
+      const res = await fetchWithFreshSignIn('/api/steering/v11/approve', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ml, proposal_id: proposalId }),
