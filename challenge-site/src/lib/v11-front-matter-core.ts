@@ -29,10 +29,12 @@ const RAIL_BY_KEY: Record<string, string> = {
   Acknowledgements: 'acknowledgements',
   Introduction: 'ml-draft-026',
   Contents: 'contents',
+  // Gov Hub's steering key for the closing chapter (What Becomes Possible), the book's last rail.
+  Applications: 'applications',
 };
 
-/** Book order: cover, foreword, about, acknowledgements, introduction, then the Contents page. */
-const ORDER = ['Cover', 'Foreword', 'About', 'Acknowledgements', 'Introduction', 'Contents'];
+/** Book order: cover, foreword, about, acknowledgements, introduction, the Contents page, then the closing chapter. */
+const ORDER = ['Cover', 'Foreword', 'About', 'Acknowledgements', 'Introduction', 'Contents', 'Applications'];
 
 export function railForKey(key: string): string | null {
   return RAIL_BY_KEY[key] ?? null;

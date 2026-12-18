@@ -180,6 +180,14 @@ def govhub_manifest_sha256(rails: list[dict]) -> str:
     return canonical_sha256([{k: r.get(k) for k in MANIFEST_SHA_KEYS} for r in rails])
 
 
+def list_pending_rails(sources_sat: dict) -> set[str]:
+    """Rails the book shows that Gov Hub's edition in progress may not list yet: sources-sat.json marks them
+    "editionListPending": true (a new chapter, e.g. Rights before Gov Hub's 1.1 list names it, or the
+    applications chapter before it is filed on Gov Hub). Their absence from that list is a gap, not an error."""
+    return {s['railKey'] for s in sources_sat.get('sources', [])
+            if isinstance(s, dict) and s.get('railKey') and s.get('editionListPending')}
+
+
 def is_book_repo_entry(rail: dict) -> bool:
     """A list entry Gov Hub cannot fill (no document in this database): the book repo fills it."""
     return not (rail.get('submissionId') or rail.get('mlNumber') or rail.get('sha256'))
@@ -307,7 +315,8 @@ def validate_response(data: Any, sources_sat: dict, *, work: str = WORK_ID) -> l
         if ed['status'] == 'released' and ed.get('manifestSha256'):
             if govhub_manifest_sha256(ed['rails']) != ed['manifestSha256']:
                 errs.append(f'edition {eid}: manifestSha256 does not match its rails (contract method)')
-        missing = [k for k in article_rails if k not in seen]
+        pending = list_pending_rails(sources_sat)
+        missing = [k for k in article_rails if k not in seen and k not in pending]
         if missing and ed['status'] == 'in_progress':
             # A released edition may predate a rail added later (the Rights chapter in 1.1).
             errs.append(f'edition {eid}: rails missing from the list: {", ".join(missing)}')
@@ -900,9 +909,19 @@ def check_agreement(repo_root: Path, *, book_root: Path | None = None) -> Report
     for ed in eds:
         eid = ed.get('editionId')
         keys = [r.get('railKey') for r in ed.get('rails', [])]
-        missing = [k for k in article if k not in keys]
+        pending = list_pending_rails(sat)
+        missing = [k for k in article if k not in keys and k not in pending]
         if missing and ed.get('status') == 'in_progress':
             rep.errors.append(f'edition {eid}: rails missing from the list: {", ".join(missing)}')
+        if ed.get('status') == 'in_progress':
+            for k in article:
+                if k in pending and k not in keys:
+                    rep.gaps.append(f'edition {eid}: {k} is in the book but not on the list yet '
+                                    f'(editionListPending in sources-sat.json); the rail sync records it once '
+                                    f'Gov Hub lists it')
+                elif k in pending:
+                    rep.info.append(f'edition {eid}: {k} is on the list now; its editionListPending flag in '
+                                    f'sources-sat.json can go')
         for r in ed.get('rails', []):
             key = r.get('railKey')
             local = r.get('localPath')

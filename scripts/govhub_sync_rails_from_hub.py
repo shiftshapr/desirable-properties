@@ -210,9 +210,15 @@ def main() -> int:
             entry['dp'] = rail['dp']
 
         if not ml:
-            entry.update(status='error', error='missing mlNumber in sources-sat.json')
+            if rail.get('kind') == 'dp':
+                entry.update(status='error', error='missing mlNumber in sources-sat.json')
+                results.append(entry)
+                print(f'{display:<18} SKIP  no ML number in sources-sat.json')
+                continue
+            # A chapter not filed on Gov Hub yet: the book repo holds its text until it has an mlNumber.
+            entry.update(status='skipped', reason='no Gov Hub document yet (no mlNumber in sources-sat.json)')
             results.append(entry)
-            print(f'{display:<18} SKIP  no ML number in sources-sat.json')
+            print(f'{display:<18} SKIP  no Gov Hub document yet (no ML number in sources-sat.json)')
             continue
 
         try:

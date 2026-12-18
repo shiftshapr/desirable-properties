@@ -34,6 +34,12 @@ is `GET /api/doc/editions/?work=desirableproperties-book` (contract: `~/handoff/
 The Edition page has no Gov Hub document: Gov Hub lists it with nulls and the book repo fills its `sha256`
 from `content/local/edition.md`. A released edition's entry for it is frozen at the text it had.
 
+A new chapter can join the book before Gov Hub's edition in progress lists it: Rights (ML-Draft-058, adopted for
+1.1) and the applications chapter (ML-Draft-060, filed 18 Dec 2026). Their `sources-sat.json` entries
+carry `"editionListPending": true`, so their absence from the list in progress is a gap, not an error, in the rail
+sync and in the agreement check. Once Gov Hub lists such a rail, it is checked like any other and the check says the
+flag can go. Every other rail must still be on the list in progress.
+
 The cover image belongs to the edition whose cover it is: `bookCoverInscriptionId` (the 2026 *Layered Web*
 art inscribed on 14 Nov 2026) is recorded as Version 1.0's `coverImageInscriptionId`.
 
