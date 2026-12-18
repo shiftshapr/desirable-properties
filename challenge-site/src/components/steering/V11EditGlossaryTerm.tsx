@@ -3,7 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 
-/** Reword a pending glossary term and approve the new wording in one step (steering members, owner 17 Dec 2026). */
+/** Reword a pending chapter item (glossary term or text change) and approve the new wording in one step (steering members, owner 17 Dec 2026). */
 export default function V11EditGlossaryTerm({ ml, proposalId, text }: { ml: string; proposalId: string; text: string }) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
@@ -59,7 +59,7 @@ export default function V11EditGlossaryTerm({ ml, proposalId, text }: { ml: stri
         onChange={(e) => setValue(e.target.value)}
         rows={3}
         className="w-full rounded-md border border-slate-700 bg-slate-950 p-2 text-sm text-slate-100"
-        aria-label="New wording, as **Term**: Definition."
+        aria-label="New wording"
       />
       <input
         value={note}

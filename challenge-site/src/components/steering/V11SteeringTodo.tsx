@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import V11ApproveButton from '@/components/steering/V11ApproveButton';
+import V11DeclineButton from '@/components/steering/V11DeclineButton';
 import V11EditGlossaryTerm from '@/components/steering/V11EditGlossaryTerm';
 import { parseTerm } from '@/lib/dp-glossary';
 import { padHref } from '@/lib/pads/proposal-pad-core';
@@ -44,7 +45,9 @@ function shortDate(iso: string | null): string {
 function approveLabel(todo: V11Todo, item: V11Item): string {
   if (item.decidedBy === 'steering') return 'Vote to accept';
   if (todo.viewerIsSteering && item.steeringCanComplete) {
-    return item.coEditorApprovals > 0 ? 'Give the second approval' : 'Approve as steering';
+    return item.coEditorApprovals > 0 && item.coEditorApprovalsNeeded - item.coEditorApprovals === 1
+      ? 'Give the second approval'
+      : 'Approve as steering';
   }
   return 'Approve';
 }
@@ -73,9 +76,7 @@ function ItemRow({ todo, doc, item, title }: { todo: V11Todo; doc: V11Doc; item:
         </span>
         {item.steeringCanComplete ? (
           <span className="rounded border border-emerald-600/80 bg-emerald-500/10 px-1.5 py-0.5 text-emerald-200">
-            {item.kind === 'glossary' && item.coEditorApprovals === 0
-              ? 'Steering members can approve'
-              : 'Any steering member can give the second approval'}
+            {item.coEditorApprovals === 0 ? 'Steering members can approve' : 'Any steering member can give the next approval'}
           </span>
         ) : null}
         {item.viewerHasActed ? <span className="text-slate-400">You have acted on this</span> : null}
@@ -105,8 +106,11 @@ function ItemRow({ todo, doc, item, title }: { todo: V11Todo; doc: V11Doc; item:
           </Link>
         ) : null}
         {item.viewerCanAct ? <V11ApproveButton ml={doc.mlNumber} proposalId={item.id} label={approveLabel(todo, item)} /> : null}
-        {item.kind === 'glossary' && item.decidedBy === 'co_editors' && todo.viewerIsSteering && !item.viewerHasActed && item.proposedText ? (
+        {item.decidedBy === 'co_editors' && todo.viewerIsSteering && !item.viewerHasActed && item.proposedText ? (
           <V11EditGlossaryTerm ml={doc.mlNumber} proposalId={item.id} text={item.proposedText} />
+        ) : null}
+        {item.decidedBy === 'co_editors' && todo.viewerIsSteering && !item.viewerHasActed ? (
+          <V11DeclineButton ml={doc.mlNumber} proposalId={item.id} />
         ) : null}
       </span>
     </li>
@@ -184,18 +188,17 @@ export default function V11SteeringTodo({
             {freezeText && !todo.frozen ? `, until the freeze on ${freezeText}` : ''}.
           </li>
           <li>
-            <span className="text-white">Steering stand-in</span>: once one co-editor has approved and only one
-            approval is missing, any steering member can give that last approval. The steering committee never gives
-            the first one.
+            <span className="text-white">Steering acts as co-editor</span>: steering members have taken on the
+            co-editor role on every DP. They can approve, reword or decline any chapter item, and two steering
+            approvals clear an item without waiting for its co-editors.
           </li>
           <li>
             <span className="text-white">Front matter and MTPs</span>: the steering committee (the council) decides.{' '}
             {todo.votesNeeded} members must agree on the same decision, and on the same wording for an edit.
           </li>
           <li>
-            <span className="text-white">Glossary terms</span> are one term each, marked in teal. They need the same
-            number of approvals, but steering members can give any of them, so the steering committee can clear a term
-            without waiting for a co-editor.
+            <span className="text-white">Glossary terms</span> are one term each, marked in teal, and need the same
+            number of approvals.
           </li>
         </ul>
         {todo.members.length ? (
