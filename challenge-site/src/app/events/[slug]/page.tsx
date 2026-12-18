@@ -64,6 +64,7 @@ import {
 } from '@/lib/sessions/session-phases';
 import { SITE_NAME } from '@/lib/site-metadata';
 import { LocalRange, LocalTime } from '@/components/time/LocalTime';
+import SessionLearningPads from '@/components/pads/SessionLearningPads';
 
 /**
  * One page for every listening session: /events/<slug>. What it shows comes from the session's record
@@ -387,6 +388,8 @@ export default async function SessionPage({ params, searchParams }: Props) {
         </div>
       ) : null}
       {leads.map((l) => l.node)}
+
+      <SessionLearningPads date={MEETING.date} alreadyLinked={JSON.stringify(record)} />
 
       <ProposeForNextSession pagePath={PATH} />
 

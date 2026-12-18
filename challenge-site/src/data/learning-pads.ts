@@ -2,8 +2,12 @@
  * Learning pads shown on this site. A learning pad is a Gov Hub pad of kind `learning` (interface-gov-hub
  * docs/LEARNING-PADS.md): a lesson with pictures and a video, check questions, practice, homework, a glossary and a
  * one-pager. Its content lives in Gov Hub (seeded from interface-gov-hub scripts/learning_pads/<slug>.json); this site
- * renders it with Gov Hub's own pad script, so the two never drift. Add an entry here once the pad is published on the
- * Gov Hub this environment reads (GOVHUB_BASE_URL).
+ * renders it with Gov Hub's own pad script, so the two never drift.
+ *
+ * Do not add pads here any more (17 Dec 2026). Tick "Show on desirableproperties.org" in the Gov Hub pad builder and
+ * set the session dates there: the site reads that list (src/lib/pads/site-pads.server.ts), staging from the staging
+ * Gov Hub, production after the pad is promoted. This list only keeps pads from before then on the site until their
+ * switch is on in production Gov Hub; Gov Hub's entry wins for a pad in both.
  */
 export type LearningPad = {
   slug: string;
