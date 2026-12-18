@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -78,6 +79,40 @@ class GovhubSyncCommonTests(unittest.TestCase):
             path.write_text(json.dumps(payload), encoding='utf-8')
             rails = load_sync_rails_manifest(path)
         self.assertEqual([r['railKey'] for r in rails], ['about', 'dp01'])
+
+    def test_load_sync_rails_manifest_places_chapters_around_the_dps(self):
+        payload = {
+            'sources': [
+                {'railKey': 'applications', 'label': 'What Becomes Possible',
+                 'localOverride': '/content/local/applications.md'},
+                {'railKey': 'dp01', 'dp': 'DP1', 'mlNumber': 'ML-Draft-008',
+                 'localOverride': '/content/local/dp1.md'},
+                {'railKey': 'rights', 'label': 'Rights: The Why Beneath the Properties',
+                 'mlNumber': 'ML-Draft-058', 'localOverride': '/content/local/rights.md'},
+                {'railKey': 'ml-draft-026', 'label': 'Introduction', 'mlNumber': 'ML-Draft-026',
+                 'localOverride': '/content/local/introduction.md'},
+            ],
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'sources-sat.json'
+            path.write_text(json.dumps(payload), encoding='utf-8')
+            rails = load_sync_rails_manifest(path)
+        self.assertEqual([r['railKey'] for r in rails], ['ml-draft-026', 'rights', 'dp01', 'applications'])
+        rights, apps = rails[1], rails[3]
+        self.assertEqual((rights['kind'], rights['ml_number']), ('chapter', 'ML-Draft-058'))
+        self.assertEqual((apps['kind'], apps['ml_number']), ('chapter', ''))
+        self.assertEqual(local_rail_filename(rights), 'rights.md')
+        self.assertEqual(local_rail_filename(dict(apps, local_override='')), 'applications.md')
+
+    def test_real_book_manifest_has_rights_and_applications(self):
+        sat = SCRIPTS.parent / 'desirableproperties-book' / 'json' / 'sources-sat.json'
+        keys = [r['railKey'] for r in load_sync_rails_manifest(sat)]
+        self.assertEqual(keys.index('rights'), keys.index('ml-draft-026') + 1)
+        self.assertEqual(keys[keys.index('rights') + 1], 'dp01')
+        self.assertEqual(keys[-1], 'applications')
+        order = json.loads(sat.read_text(encoding='utf-8'))['articleRails']
+        self.assertEqual(order[order.index('ml-draft-026') + 1], 'rights')
+        self.assertEqual(order[order.index('dp24') + 1], 'applications')
 
     def test_local_rail_path_resolution(self):
         rail = {
@@ -206,6 +241,36 @@ class GovhubSyncCommonTests(unittest.TestCase):
             )
             self.assertFalse(summary_again.assets_changed)
             self.assertEqual(summary_again.results[0].status, 'unchanged')
+
+
+class SyncRunTests(unittest.TestCase):
+    """The sync script itself, with no network: a rail with no ML number."""
+
+    def run_sync(self, sources: list[dict], only: str) -> subprocess.CompletedProcess:
+        with tempfile.TemporaryDirectory() as tmp:
+            book = Path(tmp) / 'book'
+            (book / 'content' / 'local').mkdir(parents=True)
+            (book / 'json').mkdir()
+            sat = book / 'json' / 'sources-sat.json'
+            sat.write_text(json.dumps({'articleRails': [s['railKey'] for s in sources], 'sources': sources}),
+                           encoding='utf-8')
+            return subprocess.run(
+                [sys.executable, str(SCRIPTS / 'govhub_sync_rails_from_hub.py'), '--skip-editions', '--dry-run',
+                 '--book-root', str(book), '--content-dir', str(book / 'content' / 'local'),
+                 '--sources-sat', str(sat), '--only', only],
+                capture_output=True, text=True)
+
+    def test_chapter_without_ml_number_is_skipped_cleanly(self):
+        res = self.run_sync([{'railKey': 'applications', 'label': 'What Becomes Possible',
+                              'localOverride': '/content/local/applications.md'}], 'applications')
+        self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+        self.assertIn('SKIP  no Gov Hub document yet', res.stdout)
+        self.assertIn('Rails target : 1', res.stdout)
+
+    def test_dp_without_ml_number_is_still_an_error(self):
+        res = self.run_sync([{'railKey': 'dp01', 'dp': 'DP1', 'localOverride': '/content/local/dp1.md'}], 'DP1')
+        self.assertEqual(res.returncode, 1, res.stdout + res.stderr)
+        self.assertIn('missing mlNumber', res.stdout)
 
 
 if __name__ == '__main__':
