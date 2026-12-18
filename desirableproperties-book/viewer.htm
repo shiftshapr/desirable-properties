@@ -1076,7 +1076,7 @@
    *
    * Pattern: fetch /json/sources-sat.json at init → TOC built from
    * manifest.sources filtered by manifest.articleRails order.
-   * URL routing: /viewer/<railKey> (book_cover, intro, dp01..dp24).
+   * URL routing: /viewer/<railKey> (book_cover, intro, rights, dp01..dp24, applications).
    * Mode toggle: Live (default; uses src.localOverride if present)
    *              Onchain (fetches /content/<inscriptionId> from ordinals.com
    *              proxy at /content/, so it works on book.desirableproperties.org).
@@ -1342,6 +1342,8 @@
       if (railKey === 'about') return 'About';
       if (railKey === 'acknowledgements') return 'Acknowledgements';
       if (railKey === 'ml-draft-026') return 'Introduction';
+      if (railKey === 'rights') return 'Rights';
+      if (railKey === 'applications') return 'Applications';
       return r.dp || r.label || railKey;
     }
 

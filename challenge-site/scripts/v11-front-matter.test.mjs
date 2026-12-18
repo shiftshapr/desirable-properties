@@ -39,8 +39,10 @@ test('an empty or unknown answer is safe', () => {
 
 test('rails and order', () => {
   assert.equal(railForKey('Introduction'), 'ml-draft-026');
+  assert.equal(railForKey('Applications'), 'applications');
   assert.equal(railForKey('Nope'), null);
   assert.deepEqual(sortFrontMatter([{ key: 'X' }, { key: 'Contents' }, { key: 'Cover' }]).map((d) => d.key), ['Cover', 'Contents', 'X']);
+  assert.deepEqual(sortFrontMatter([{ key: 'Applications' }, { key: 'Contents' }, { key: 'Introduction' }]).map((d) => d.key), ['Introduction', 'Contents', 'Applications']);
 });
 
 test('static fallback includes the Foreword with its rail', () => {
