@@ -3,8 +3,8 @@ import { mlOr400, requireSteeringSession } from '@/lib/dp-steering-govhub.server
 import { reviseGovHubProposal } from '@/lib/workgroup-review-govhub';
 
 /**
- * Reword a pending glossary term from the Version 1.1 to-do list (owner, 17 Dec 2026). Gov Hub files the new wording
- * with the reviser's approval and closes the original; it lets steering members do this on glossary terms only.
+ * Reword a pending chapter item from the Version 1.1 to-do list (owner, 17 Dec 2026). Gov Hub files the new wording
+ * with the reviser's approval and closes the original; steering members act as co-editors, so it allows any chapter item.
  * Body: { ml, proposal_id, proposed_text, note }.
  */
 export async function POST(request: Request) {
