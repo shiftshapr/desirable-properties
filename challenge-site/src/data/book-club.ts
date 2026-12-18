@@ -43,6 +43,8 @@ export type BookClubMeeting = {
 };
 
 const BOOK = 'https://book.desirableproperties.org/viewer';
+/** The applications chapter, published on this site for the 21 December book club. */
+const WHAT_BECOMES_POSSIBLE_PATH = '/chapters/what-becomes-possible';
 /** Gov Hub drafts read by the club. */
 export const RIGHTS_CHAPTER_DRAFT_URL = 'https://interfacehub.net/doc/draft/ML-Draft-058/read/';
 export const METAWEB_CHARTER_URL = 'https://interfacehub.net/doc/draft/ML-Draft-029/read/';
@@ -147,6 +149,28 @@ export const BOOK_CLUB = {
       prompts: [
         'The charter asks the Guild to steward the desirable properties. What should that stewardship look like in practice?',
         'Where do the charter and the draft Rights chapter agree, and where do they pull apart?',
+      ],
+    },
+    {
+      // Picked by the owner on 18 Dec 2026 for the retrospective session: the proposed closing chapter of Version 1.1.
+      id: '2026-12-21',
+      chapter: 'What Becomes Possible: the applications chapter',
+      startsAt: '2026-12-21T11:00:00-08:00',
+      durationMin: 20,
+      featured: [
+        {
+          label: 'What Becomes Possible: Applications Across the Properties',
+          href: WHAT_BECOMES_POSSIBLE_PATH,
+          note: 'Proposed closing chapter for Version 1.1, approved 24 to 0 by the 30 November ballot: the Overweb substrate and three applications on it.',
+        },
+      ],
+      badgeActivities: [
+        { label: 'Read the applications chapter', href: WHAT_BECOMES_POSSIBLE_PATH, prompt: 'One application, and the property it makes real for you' },
+        { label: 'Your question or insight for the group', prompt: 'What would you bring to the meeting?' },
+      ],
+      prompts: [
+        'Which application makes the properties feel real to you, and which property does it bring to life?',
+        'What application from your own work or community should join this chapter next?',
       ],
     },
   ] satisfies BookClubMeeting[] as BookClubMeeting[],
