@@ -255,7 +255,7 @@ def f_flow(f):
     bw = (W - 112 - gap * (per_row - 1)) / per_row
     hs = []
     for lab, sub in steps:
-        h = 26 + len(wrap(lab, 19, bw - 32, 800)) * 23 + (len(wrap(sub, 14, bw - 32, 600)) * 18.2 + 8 if sub else 0) + 14
+        h = 26 + len(wrap(lab, 19, bw - 32, 800)) * 23 + (len(wrap(sub, 15.5, bw - 32, 600)) * 20.2 + 8 if sub else 0) + 14
         hs.append(h)
     bh = max(hs)
     rows = math.ceil(n / per_row)
@@ -272,7 +272,7 @@ def f_flow(f):
         t, h = T(x + 16, y + oy + 36, lab, 19, col if edge else C['ink'], 800, width=bw - 32, lh=1.2)
         b += t
         if sub:
-            b += T(x + 16, y + oy + 36 + h + 2, sub, 14, C['muted'], 600, width=bw - 32, lh=1.3)[0]
+            b += T(x + 16, y + oy + 36 + h + 2, sub, 15.5, C['muted'], 600, width=bw - 32, lh=1.3)[0]
         if i < n - 1:
             r2, c2 = divmod(i + 1, per_row)
             if r2 % 2 == 1:
@@ -416,7 +416,7 @@ def f_spec(f):
             x = 76 + c * (cw + 24)
             t, h = T(x + 16, y + 4, fd['name'], 17, C['ink'], 800, width=cw - 24)
             if fd.get('desc'):
-                t2, h2 = T(x + 16, y + 4 + h, fd['desc'], 14.5, C['muted'], 600, width=cw - 24, lh=1.3)
+                t2, h2 = T(x + 16, y + 4 + h, fd['desc'], 15.5, C['muted'], 600, width=cw - 24, lh=1.3)
                 t += t2
                 h += h2
             b += box(x, y - 14, 4, h + 2, col, r=2) + t
@@ -551,6 +551,16 @@ def card(spec):
             f'{box(0, 0, W, H, C["surface"], r=28)}{eb}{hd}<g transform="translate(0,{by:.0f})">{body}</g>'
             f'<line x1="56" x2="{W - 56}" y1="{by + body_h + 14:.0f}" y2="{by + body_h + 14:.0f}" '
             f'stroke="{C["line"]}" stroke-width="2"/>{cap}</svg>')
+
+
+def body_svg(spec, pad=24):
+    """Only the figure, no eyebrow, heading or caption, for hosts that set those as HTML (Gov Hub pad sections).
+    The viewBox is cropped to the drawn area so the figure fills the column it sits in."""
+    body, body_h = FORMS[spec['figure']['form']](spec['figure'])
+    x0, w, h = 56 - pad, W - 112 + 2 * pad, body_h + 2 * pad
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{x0} {-pad} {w} {h:.0f}" role="img" '
+            f'aria-label="{esc(spec["alt"])}" font-family="{esc(FONT)}"><desc>{esc(spec["alt"])}</desc>{markers()}'
+            f'<rect x="{x0}" y="{-pad}" width="{w}" height="{h:.0f}" rx="20" fill="{C["surface"]}"/>{body}</svg>')
 
 
 def main(argv):
