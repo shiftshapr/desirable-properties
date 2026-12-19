@@ -4,10 +4,20 @@ import CouncilMarkdown from '@/components/council/CouncilMarkdown';
 import ElectionStepper from '@/components/council/ElectionStepper';
 import KeyDates from '@/components/council/KeyDates';
 import LocalTime from '@/components/council/LocalTime';
+import RunForCouncilForm from '@/components/council/RunForCouncilForm';
 import { readSession } from '@/lib/auth-session';
-import { PHASE_LABELS, isLive, type CouncilDetail, type ElectionSummary } from '@/lib/council';
+import {
+  PHASE_LABELS,
+  isLive,
+  longDate,
+  seatingDecision,
+  type CouncilDecision,
+  type CouncilDetail,
+  type ElectionSummary,
+} from '@/lib/council';
 import { fetchCouncil } from '@/lib/council.server';
 import { pageOpenGraph } from '@/lib/site-metadata';
+import { getGovHubBaseUrl } from '@/lib/web3auth-config';
 
 const DESCRIPTION =
   'The Desirable Properties Council stewards the living book and the Desirable Properties over time. Its members are elected in open elections.';
@@ -28,7 +38,64 @@ function currentElection(elections: ElectionSummary[]): ElectionSummary | null {
   return visible.find((e) => isLive(e.phase)) ?? null;
 }
 
-function FirstElectionPending() {
+function RunForCouncil({ joinUrl }: { joinUrl: string | null }) {
+  if (!joinUrl) return null;
+  return (
+    <div id="run-for-council" className="mt-6 scroll-mt-24 rounded-xl border border-cyan-900/60 bg-slate-950/40 p-5">
+      <h3 className="text-lg font-semibold text-white">Interested in running for council?</h3>
+      <p className="mt-1 max-w-2xl text-sm text-slate-300">
+        Leave your email and we will tell you when nominations open for the next election. It does not commit you
+        to anything, and you still stand in the usual way once nominations open.
+      </p>
+      <RunForCouncilForm joinUrl={joinUrl} />
+    </div>
+  );
+}
+
+function InterimNotice({ decision, hasForm }: { decision: CouncilDecision | null; hasForm: boolean }) {
+  const counted = longDate(decision?.decided_on);
+  const voters = decision?.counts?.voters;
+  return (
+    <section className="mt-6 rounded-xl border border-amber-800/60 bg-amber-950/20 p-5">
+      <p className="text-xs font-medium uppercase tracking-[0.15em] text-amber-300">Interim council</p>
+      <p className="mt-2 text-slate-100">
+        This is the <strong>interim council</strong>. It serves until the first council is elected, and prepares
+        that election.
+      </p>
+      {decision ? (
+        <>
+          <p className="mt-2 text-sm text-slate-300">
+            Seated by community vote{counted ? `, counted on ${counted}` : ''}
+            {decision.outcome ? ` (${decision.outcome}${voters ? `; ${voters} voters` : ''})` : ''}.
+          </p>
+          {decision.source_label ? (
+            <p className="mt-1 text-sm text-slate-400">
+              Ballot:{' '}
+              {decision.source_url ? (
+                <a href={decision.source_url} className="text-cyan-300 underline hover:text-cyan-200">
+                  {decision.source_label}
+                </a>
+              ) : (
+                decision.source_label
+              )}
+            </p>
+          ) : null}
+        </>
+      ) : null}
+      {hasForm ? (
+        <p className="mt-2 text-sm text-slate-300">
+          Want to run when elections are held?{' '}
+          <a href="#run-for-council" className="text-cyan-300 underline hover:text-cyan-200">
+            Tell us you are interested
+          </a>
+          .
+        </p>
+      ) : null}
+    </section>
+  );
+}
+
+function FirstElectionPending({ joinUrl }: { joinUrl: string | null }) {
   return (
     <section className="rounded-xl border border-violet-900/50 bg-violet-950/20 p-6 sm:p-8">
       <p className="text-xs font-medium uppercase tracking-[0.15em] text-violet-300">Elections</p>
@@ -52,6 +119,7 @@ function FirstElectionPending() {
           </li>
         ))}
       </ol>
+      <RunForCouncil joinUrl={joinUrl} />
       <p className="mt-6 text-sm text-slate-300">Until then, the best way to take part is to help shape the next version:</p>
       <div className="mt-3 flex flex-wrap gap-3">
         <Link
@@ -71,11 +139,12 @@ function FirstElectionPending() {
   );
 }
 
-function NoElectionOpen() {
+function NoElectionOpen({ joinUrl }: { joinUrl: string | null }) {
   return (
     <section className="rounded-xl border border-slate-800 bg-slate-900/40 p-6">
       <h2 className="text-xl font-semibold text-white">No election is open right now</h2>
       <p className="mt-2 text-slate-300">The next election will be announced here.</p>
+      <RunForCouncil joinUrl={joinUrl} />
       <div className="mt-4 flex flex-wrap gap-3 text-sm">
         <Link href="/improve" className="text-cyan-300 hover:text-cyan-200">
           Help shape Version 1.1 →
@@ -129,13 +198,25 @@ export default async function CouncilPage() {
   const current = currentElection(elections);
   const past = elections.filter((e) => e !== current && (e.phase === 'published' || e.phase === 'cancelled'));
   const members = council?.current_members ?? [];
+  const interim = Boolean(council?.interim);
+  const seating = interim ? seatingDecision(council) : null;
+  const interest = council?.interest_list;
+  const joinUrl = interest?.open && !current ? `${getGovHubBaseUrl()}${interest.join_path}` : null;
 
   return (
     <main className="mx-auto w-full min-w-0 max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
       <header className="border-b border-slate-800 pb-8">
         <p className="text-sm font-medium uppercase tracking-[0.15em] text-violet-300">Desirable Properties</p>
-        <h1 className="mt-3 text-3xl font-bold text-white sm:text-4xl">{council?.name || 'Desirable Properties Council'}</h1>
+        <h1 className="mt-3 text-3xl font-bold text-white sm:text-4xl">
+          {council?.name || 'Desirable Properties Council'}
+          {interim ? (
+            <span className="ml-3 inline-block -translate-y-1 rounded-full border border-amber-700 bg-amber-950/40 px-3 py-0.5 align-middle text-sm font-medium text-amber-200">
+              Interim
+            </span>
+          ) : null}
+        </h1>
         <CouncilMarkdown text={council?.purpose_md || FALLBACK_PURPOSE} className="mt-4 max-w-3xl text-base sm:text-lg" />
+        {interim ? <InterimNotice decision={seating} hasForm={Boolean(joinUrl)} /> : null}
         {council?.responsibilities?.length ? (
           <div className="mt-6 rounded-xl border border-slate-800 bg-slate-900/40 p-5">
             <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-400">What the council does</h2>
@@ -146,7 +227,8 @@ export default async function CouncilPage() {
             </ul>
             {council.term_months ? (
               <p className="mt-4 text-sm text-slate-400">
-                Members are elected for {council.term_months} months
+                {interim ? 'Once elections are held, members are elected for ' : 'Members are elected for '}
+                {council.term_months} months
                 {council.default_seats ? `; the council usually has ${council.default_seats} seats` : ''}.
               </p>
             ) : null}
@@ -168,7 +250,7 @@ export default async function CouncilPage() {
       ) : null}
 
       <section className="mt-10">
-        <h2 className="text-xl font-semibold text-white">Members</h2>
+        <h2 className="text-xl font-semibold text-white">{interim ? 'Interim members' : 'Members'}</h2>
         {members.length ? (
           <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {members.map((m) => (
@@ -187,6 +269,10 @@ export default async function CouncilPage() {
                     <p className="text-xs text-slate-400">
                       Term ends {new Date(m.term_ends_at).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' })}
                     </p>
+                  ) : interim && m.seated_at ? (
+                    <p className="text-xs text-slate-400">
+                      Seated {longDate(m.seated_at)}
+                    </p>
                   ) : null}
                 </div>
               </li>
@@ -201,9 +287,9 @@ export default async function CouncilPage() {
         {current ? (
           <CurrentElectionCard election={current} />
         ) : !council ? null : past.some((e) => e.phase === 'published') ? (
-          <NoElectionOpen />
+          <NoElectionOpen joinUrl={joinUrl} />
         ) : (
-          <FirstElectionPending />
+          <FirstElectionPending joinUrl={joinUrl} />
         )}
       </div>
 
