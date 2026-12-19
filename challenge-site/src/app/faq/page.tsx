@@ -63,8 +63,8 @@ export default async function FaqPage() {
                   }
                   during={
                     <>
-                      Version 1.0 was published on November 13, 2026. Next comes Version 1.1, an open
-                      revision, then Version 1.2 with images.{' '}
+                      Version 1.0 was published on November 13, 2026. Version 1.1 froze on December 14 and is in
+                      final review; proposals now go into Version 1.2.{' '}
                       <Link href="/participate">How to contribute →</Link>
                     </>
                   }

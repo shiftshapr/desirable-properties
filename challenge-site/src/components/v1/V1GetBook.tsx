@@ -38,7 +38,7 @@ export default function V1GetBook() {
                   Read it online
                 </a>
                 , where every page has a discussion layer for questions and
-                proposals toward Version 1.1.
+                proposals toward Version 1.2.
               </li>
             </>
           ) : (

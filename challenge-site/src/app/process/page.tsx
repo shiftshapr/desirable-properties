@@ -60,7 +60,7 @@ export default function ProcessPage() {
                 Version 1.0 is finished. Every DP workgroup took its chapter from the open working draft to Version 1.0,
                 with an editorial freeze on Monday, November 9. This page records how that worked: the principles that
                 decided close calls, the route a change took, who decided, and the checklist every chapter was reviewed
-                against. Version 1.1 is the next open revision; see{' '}
+                against. Version 1.1 is in final review and Version 1.2 is the next open revision; see{' '}
                 <Link href="/participate" className="text-cyan-300 hover:text-cyan-200">
                   how to contribute
                 </Link>

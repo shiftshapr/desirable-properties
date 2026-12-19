@@ -79,7 +79,7 @@ const FAQ_ITEMS: FaqItem[] = [
     a: (
       <V1PhaseText
         before="We want at least three people in every workgroup for the Version 1.0 push (November 13, 2026). If a group has fewer, join it and invite others who care about that property."
-        during="We want at least three people in every workgroup as work on Version 1.1 begins. If a group has fewer, join it and invite others who care about that property."
+        during="We want at least three people in every workgroup as work on Version 1.2 begins. If a group has fewer, join it and invite others who care about that property."
       />
     ),
   },
@@ -185,8 +185,8 @@ export default async function JoinWorkgroupPage({ searchParams }: PageProps) {
             Discovery for gaps the current set may have missed.{' '}
             <V1PhaseText
               before="Help take the Community Review Draft to Version 1.0. V1.0 releases Friday, November 13, 2026, 10–11 AM PT."
-              during="Version 1.0 is live. Help shape Version 1.1, the next open revision."
-              after="Version 1.0 is finished. Help shape Version 1.1, the next open revision."
+              during="Version 1.1 is in final review. Help shape Version 1.2, the next open revision."
+              after="Version 1.1 is in final review. Help shape Version 1.2, the next open revision."
             />{' '}
             Each DP needs two co-editors, who decide which proposals go in. If a group has an open seat, join it and
             become a co-editor.
@@ -248,7 +248,7 @@ export default async function JoinWorkgroupPage({ searchParams }: PageProps) {
             Desirable Property forward:{' '}
             <V1PhaseText
               before="from the Community Review Draft to Version 1.0."
-              during="it helped take its property to Version 1.0 and now shapes Version 1.1."
+              during="it helped take its property to Version 1.0 and now shapes Version 1.2."
             />{' '}
             On the Collaborate
             page, members review Astra, propose passage changes on book Discuss (PATCH/INSERT) or

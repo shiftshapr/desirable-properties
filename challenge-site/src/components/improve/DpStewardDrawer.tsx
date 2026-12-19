@@ -218,11 +218,11 @@ export default function DpStewardDrawer({ dp, proposals, proposalsError, onClose
               <Link href="/co-editors" className="mt-3 text-xs text-cyan-300 hover:text-cyan-200">What co-editors do →</Link>
             </section>
 
-            <section aria-label="Steer Version 1.1" className={`${CARD} border-slate-800 bg-slate-900/50 sm:col-span-2`}>
-              <p className="font-semibold text-white">Steer Version 1.1</p>
+            <section aria-label="Steer the book" className={`${CARD} border-slate-800 bg-slate-900/50 sm:col-span-2`}>
+              <p className="font-semibold text-white">Steer the book</p>
               <p className="mt-1 text-sm text-slate-300">
                 The steering committee reads across all 24 chapters, settles what co-editors cannot, and signs off each
-                document on its exact text. See how Version 1.0 was steered, then volunteer for 1.1. {STEERING_INTEREST.hint}
+                document on its exact text. See how Version 1.0 was steered, then volunteer for the next version. {STEERING_INTEREST.hint}
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
                 <Link href={STEERING_INTEREST.href} className={PRIMARY}>{STEERING_INTEREST.label}</Link>
