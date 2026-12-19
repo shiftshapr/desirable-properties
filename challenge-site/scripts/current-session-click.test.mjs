@@ -1,5 +1,5 @@
 /**
- * Headless check: clicking "Current session" in the header shows a loading sign at once, on desktop (Events menu,
+ * Headless check: clicking "Current session" in the header shows a loading sign at once, on desktop (This week menu,
  * with and without the Canopi push sidebar) and on a phone (mobile menu), even when the session page is slow.
  *
  * Bug (15 Dec 2026): the session page is rendered per request; the click left the old page on screen for seconds
@@ -52,10 +52,10 @@ try {
     await page.goto(`${BASE_URL}/about`, { waitUntil: 'networkidle', timeout: 120000 });
     if (sidebar) await page.evaluate(() => document.documentElement.classList.add('canopi-embed-push-open'));
     await slowSessionPages(page);
-    await page.click('nav[aria-label=Main] button[aria-label="Events menu"]');
+    await page.click('nav[aria-label=Main] button[aria-label="This week menu"]');
     await page.waitForSelector('ul[role=menu] a', { timeout: 5000 });
     const href = await currentSessionHref(page);
-    assert.ok(href, `${label}: no Current session link in the Events menu`);
+    assert.ok(href, `${label}: no Current session link in the This week menu`);
     await page.click('ul[role=menu] a:text-is("Current session")');
     await expectLoadingThenPage(page, href, label);
     await page.close();

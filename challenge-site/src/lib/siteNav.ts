@@ -1,9 +1,5 @@
-import { bookDiscussHref, GOVHUB_DP_PATCHES_URL } from '@/lib/govhub';
-import {
-  WORKGROUPS_JOIN_HREF,
-  WORKGROUPS_LIST_HREF,
-  WORKGROUPS_SIGNUPS_HREF,
-} from '@/lib/routes';
+import { HUB_ORDER, HUBS, type HubKey } from '@/lib/hubs';
+import type { ThisWeekTone } from '@/lib/this-week-tones';
 
 export type SiteNavLink = {
   href?: string;
@@ -16,6 +12,12 @@ export type SiteNavLink = {
   highlight?: boolean;
   /** Dropdown child shown on mobile even while its group is collapsed (Current session). */
   featured?: boolean;
+  /** Under the label in the phone menu. */
+  description?: string;
+  /** Live tag beside the label ("Vote open · 2 days"). */
+  badge?: NavBadge;
+  /** The last entry of a short menu, linking to the hub page. */
+  seeAll?: boolean;
 };
 
 export const EVENTS_INDEX_HREF = '/events';
@@ -27,109 +29,55 @@ export const PADS_NAV_LABEL = 'Pads: sessions, meetings, proposals';
 export const BALLOT_OPTIONS_HREF = '/pads/ballot-options';
 export const BALLOT_OPTIONS_NAV_LABEL = 'Ballot options: who proposed what';
 
-export type UpcomingEventNavItem = {
-  href: string;
-  label: string;
-  external?: boolean;
-};
-
-/** Nav dropdown shows title only; dates appear on /events and series pages. */
-export function upcomingEventNavLabel(_dateLabel: string, title: string): string {
-  return title;
-}
-
 /** About-menu entry for DP Studio landing pads; added only when landingPadsEnabled() (never on production). */
 export const LANDING_PADS_NAV_LINK: SiteNavLink = { href: '/pad', label: 'Landing pads' };
 
-/**
- * Insert Events nav after About. Its menu always starts with "Current session" (`currentSessionHref`, from
- * currentSession() in src/lib/current-session.ts), then any upcoming entries, then "All events", "Pads" and "Ballot options".
- * `landingPads` (from the server-side landingPadsEnabled()) appends the Landing pads entry to the About
- * menu; it is off by default.
- */
-export function buildSiteNavLinks(
-  upcomingEvents: UpcomingEventNavItem[] = [],
-  options: { landingPads?: boolean; currentSessionHref?: string } = {},
-): SiteNavLink[] {
-  const current = options.currentSessionHref;
-  const eventsNav: SiteNavLink = {
-    label: 'Events',
-    href: EVENTS_INDEX_HREF,
-    children: [
-      ...(current ? [{ href: current, label: CURRENT_SESSION_NAV_LABEL, featured: true }] : []),
-      ...upcomingEvents
-        .filter((event) => event.href !== current)
-        .map((event) => ({ href: event.href, label: event.label, external: event.external })),
-      { href: EVENTS_INDEX_HREF, label: 'All events' },
-      { href: '/calendar', label: 'Calendar and transcript search' },
-      { href: PADS_INDEX_HREF, label: PADS_NAV_LABEL },
-      { href: BALLOT_OPTIONS_HREF, label: BALLOT_OPTIONS_NAV_LABEL },
-    ],
-  };
+/** The header tag beside "This week" (src/lib/this-week.ts). */
+export type NavBadge = { label: string; tone: ThisWeekTone };
 
-  const links = SITE_NAV_LINKS.map((link) =>
-    options.landingPads && link.label === 'About' && link.children
-      ? { ...link, children: [...link.children, LANDING_PADS_NAV_LINK] }
-      : link,
-  );
-  const aboutIndex = links.findIndex((link) => link.label === 'About');
-  if (aboutIndex >= 0) {
-    links.splice(aboutIndex + 1, 0, eventsNav);
-  } else {
-    links.unshift(eventsNav);
-  }
-  return links;
+function hubLink(key: HubKey): SiteNavLink {
+  const hub = HUBS[key];
+  const menu = hub.options.filter((o) => o.inMenu).slice(0, 4);
+  return {
+    label: hub.label,
+    href: hub.href,
+    description: hub.short,
+    children: menu.length
+      ? [
+          ...menu.map((o) => ({ href: o.href, label: o.title, external: o.external })),
+          { href: hub.href, label: `See all: ${hub.label}`, seeAll: true },
+        ]
+      : undefined,
+  };
 }
 
-export const SITE_NAV_LINKS: SiteNavLink[] = [
-  { href: '/start-here', label: 'Start Here', highlight: true },
-  {
-    label: 'Version 1.0',
-    href: '/v1',
-    children: [
-      { href: '/v1', label: 'About Version 1.0' },
-      { href: '/improve', label: 'Help shape Version 1.1' },
-      { href: 'https://book.desirableproperties.org/', label: 'Read the book', external: true },
-      { href: '/steering', label: 'Steering and proposals' },
-      { href: '/council', label: 'Council' },
-      { href: '/press', label: 'Press release' },
-    ],
-  },
-  {
-    label: 'About',
-    href: '/about',
-    children: [
-      { href: '/challenge', label: 'The Challenge' },
-      { href: '/process', label: 'How V1 was made' },
-      { href: '/style-guide', label: 'Style guide' },
-      { href: '/format-guide', label: 'Format guide' },
-      { href: '/kickoff', label: 'Kickoff meeting' },
-      { href: '/faq', label: 'FAQ' },
-      { href: '/participate', label: 'More contribution paths' },
-      // Landing pads: appended by buildSiteNavLinks only when landingPadsEnabled() (hidden on production).
-    ],
-  },
-  {
-    label: 'Workgroups',
-    href: WORKGROUPS_JOIN_HREF,
-    children: [
-      { href: '/roundups', label: 'DP Roundups' },
-      { href: '/people', label: "Who comes (introductions)" },
-      { href: '/v1-readiness', label: 'V1 readiness board' },
-      { href: WORKGROUPS_LIST_HREF, label: 'Collaborate pages' },
-      { href: WORKGROUPS_JOIN_HREF, label: 'About workgroups' },
-      { href: WORKGROUPS_SIGNUPS_HREF, label: 'Signups' },
-    ],
-  },
-  {
-    label: 'Discuss & Patch',
-    href: bookDiscussHref(),
-    discussPatchModal: true,
-    children: [
-      { href: '/contribution-activity', label: 'Contribution activity' },
-      { href: GOVHUB_DP_PATCHES_URL, label: 'Patch on Gov Hub', external: true },
-    ],
-  },
-  { href: '/badges', label: 'Badges' },
-  { href: '/onchain', label: 'On-Chain' },
-];
+/**
+ * The header: five places, each opening a hub page of option cards (Daveed, 19 Dec 2026). The "This week" menu
+ * always starts with "Current session" (`currentSessionHref`, from currentSession() in src/lib/current-session.ts).
+ * `thisWeek` adds the live tag ("Vote open · 2 days"). `landingPads` (server-side landingPadsEnabled(), off on
+ * production) appends Landing pads to the About menu.
+ */
+export function buildSiteNavLinks(
+  options: { landingPads?: boolean; currentSessionHref?: string; thisWeek?: NavBadge } = {},
+): SiteNavLink[] {
+  return HUB_ORDER.map((key) => {
+    const link = hubLink(key);
+    if (key === 'start') return { ...link, highlight: true };
+    if (key === 'thisWeek') {
+      const current = options.currentSessionHref;
+      const rest = (link.children ?? []).filter((c) => c.href !== '/current_session');
+      return {
+        ...link,
+        badge: options.thisWeek,
+        children: [...(current ? [{ href: current, label: CURRENT_SESSION_NAV_LABEL, featured: true }] : []), ...rest],
+      };
+    }
+    if (key === 'about' && options.landingPads && link.children) {
+      const seeAll = link.children[link.children.length - 1];
+      return { ...link, children: [...link.children.slice(0, -1), LANDING_PADS_NAV_LINK, seeAll] };
+    }
+    return link;
+  });
+}
+
+export const SITE_NAV_LINKS: SiteNavLink[] = buildSiteNavLinks();

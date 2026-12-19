@@ -20,13 +20,13 @@ export default function SiteHeader({ navLinks = SITE_NAV_LINKS, accountSettings 
           >
             <Image
               src="/images/dp-challenge-logo.webp"
-              alt="Desirable Properties Challenge"
+              alt="Desirable Properties"
               width={36}
               height={36}
               className="h-9 w-9 shrink-0"
               priority
             />
-            <span className="sr-only sm:not-sr-only">DP Challenge</span>
+            <span className="sr-only sm:not-sr-only">Desirable Properties</span>
           </Link>
           <div className="flex min-w-0 items-center gap-3 sm:gap-4">
             <div className="order-2 min-w-0 lg:order-1">

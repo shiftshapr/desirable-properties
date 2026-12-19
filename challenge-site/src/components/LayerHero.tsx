@@ -2,8 +2,6 @@
 
 import Image from 'next/image';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import DiscussPatchLink from '@/components/DiscussPatchLink';
-import { bookDiscussHref } from '@/lib/govhub';
 
 type Frame = 'today' | 'wip' | 'coordination';
 
@@ -36,10 +34,11 @@ const AFTER_LABELS_WIP_DELAY_MS = 700;
 const CROSSFADE_MS = 1400;
 
 type Props = {
-  workgroupHref: string;
+  /** The launch event page (the 57-second short plays there). */
+  launchHref: string;
 };
 
-export default function LayerHero({ workgroupHref }: Props) {
+export default function LayerHero({ launchHref }: Props) {
   const [visibleLabels, setVisibleLabels] = useState(0);
   const [frame, setFrame] = useState<Frame>('today');
   const [showMetaLabel, setShowMetaLabel] = useState(false);
@@ -200,35 +199,33 @@ export default function LayerHero({ workgroupHref }: Props) {
         style={{ position: 'absolute', zIndex: 10, left: 0, right: 0, top: 0 }}
       >
         <div className="max-w-xl lg:max-w-2xl">
-          <h1 className="text-3xl font-bold leading-tight text-white drop-shadow-sm sm:text-5xl lg:text-6xl">
-            The Desirable Properties Challenge
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300 drop-shadow-sm sm:text-sm">
+            Version 1.0 is out · Version 1.1 is open
+          </p>
+          <h1 className="mt-3 text-3xl font-bold leading-tight text-white drop-shadow-sm sm:text-5xl lg:text-6xl">
+            What a trustworthy layer above the web must do
           </h1>
           <p className="mt-6 text-xl leading-relaxed text-slate-100 drop-shadow-sm">
-            Help define the foundational properties of a trustworthy Meta-Layer for the Internet.
+            Twenty-four Desirable Properties, written in the open by hundreds of people. Every Monday we meet, discuss
+            one idea, and vote on what goes into the next version.
           </p>
-          <p className="mt-4 text-lg leading-relaxed text-slate-300">
-            A global collaboration to build a human-aligned, decentralized, AI-assisted coordination
-            layer that supports trust, agency, accountability, and human flourishing.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
             <a
               href="/start-here"
-              className="rounded-lg border-2 border-cyan-300 bg-cyan-700 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-cyan-950/40 hover:bg-cyan-600"
+              className="rounded-lg border-2 border-cyan-300 bg-cyan-600 px-6 py-3 text-base font-semibold text-white shadow-lg shadow-cyan-950/40 hover:bg-cyan-500"
             >
-              Start Here →
+              Start here →
             </a>
             <a
-              href={workgroupHref}
-              className="rounded-lg bg-gradient-to-r from-violet-600 to-blue-600 px-5 py-3 text-sm font-medium text-white shadow-lg shadow-violet-950/40 hover:from-violet-500 hover:to-blue-500"
+              href={launchHref}
+              className="inline-flex items-center gap-2 text-sm font-medium text-slate-100 drop-shadow-sm hover:text-white"
             >
-              Collaborate →
+              <svg viewBox="0 0 22 22" className="h-5 w-5" aria-hidden>
+                <circle cx="11" cy="11" r="10" fill="none" stroke="currentColor" strokeOpacity="0.6" />
+                <path d="M9 7l6 4-6 4z" fill="currentColor" />
+              </svg>
+              Watch the 57-second launch
             </a>
-            <DiscussPatchLink
-              href={bookDiscussHref()}
-              className="rounded-lg border border-white/25 bg-black/30 px-5 py-3 text-sm font-medium text-white backdrop-blur-sm hover:border-white/40 hover:bg-black/45"
-            >
-              Discuss &amp; Patch
-            </DiscussPatchLink>
           </div>
           <p
             aria-live="polite"
