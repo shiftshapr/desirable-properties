@@ -204,7 +204,7 @@
       var href = abs(s.href);
       if (!href || !ICONS[s.key]) continue;
       if (s.key === 'substack') href = tag(href, site);
-      items += '<li><a href="' + esc(href) + '" target="_blank" rel="noopener" style="--b:' + (BRAND[s.key] || '#334155') + '" title="' + esc(s.name) + '">' +
+      items += '<li><a href="' + esc(href) + '" target="_blank" rel="noopener" style="--b:' + (BRAND[s.key] || '#334155') + '" title="' + esc(s.name + (s.handle && s.key !== 'substack' ? ' \u00b7 ' + s.handle : '')) + '">' +
         '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="' + ICONS[s.key] + '"/></svg>' +
         '<span class="sr">' + esc(s.name) + '</span></a></li>';
     }

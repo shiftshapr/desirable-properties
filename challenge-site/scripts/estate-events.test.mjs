@@ -2,7 +2,10 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { estateEvents, featuredEvents, nextMonday, pacificOffset, splitSubject } from '../src/lib/estate-events.ts';
-import { ESTATE_SOCIALS, estateSocialsFor } from '../src/lib/estate-social.ts';
+import { readFileSync } from 'node:fs';
+import { estateSocialsFor } from '../src/lib/estate-social.ts';
+
+const CANON = JSON.parse(readFileSync(new URL('../src/data/estate-socials.json', import.meta.url), 'utf8')).accounts;
 
 const SAT = new Date('2026-12-19T16:00:00Z'); // Saturday 19 Dec 2026, 8 AM PT
 
@@ -89,11 +92,28 @@ test('carousel: Monday first, then featured events soonest first', () => {
   assert.equal(estateEvents({ mondays: [], plan: [], featured: [], now: SAT }).length, 0);
 });
 
-test('socials: ordered for engagement, empty accounts hidden, Substack points at the site publication', () => {
-  assert.equal(ESTATE_SOCIALS[0].key, 'substack');
-  assert.equal(ESTATE_SOCIALS[1].key, 'youtube');
-  const s = estateSocialsFor('https://bridgit.substack.com');
-  assert.ok(s.every((x) => x.href));
-  assert.equal(s[0].href, 'https://bridgit.substack.com');
-  assert.equal(ESTATE_SOCIALS[0].href, 'https://gometa.substack.com');
+test('socials: Meta-Layer sites get the estate brands, newest canon, one per platform in engagement order', () => {
+  const s = estateSocialsFor({ accounts: CANON, pub: 'gometa', substackHome: 'https://gometa.substack.com', site: 'themetalayer.org' });
+  assert.deepEqual(s.map((x) => x.key), ['substack', 'youtube', 'linkedin', 'x', 'instagram', 'tiktok', 'facebook']);
+  const by = Object.fromEntries(s.map((x) => [x.key, x.href]));
+  assert.equal(by.substack, 'https://gometa.substack.com');
+  assert.equal(by.youtube, 'https://www.youtube.com/@meta-layer');
+  assert.equal(by.linkedin, 'https://www.linkedin.com/company/the-meta-layer/');
+  assert.equal(by.x, 'https://x.com/bridgitdao');
+  assert.equal(by.tiktok, 'https://www.tiktok.com/@bridgitdao');
+});
+
+test('socials: unverified accounts stay out; site brand first; personal sites get personal accounts', () => {
+  const s = estateSocialsFor({ accounts: CANON, pub: 'gometa', substackHome: 'https://gometa.substack.com' });
+  assert.ok(!s.some((x) => x.key === 'bluesky'));
+  const ow = estateSocialsFor({ accounts: CANON, pub: 'layers', substackHome: 'https://bridgit.substack.com', site: 'www.theoverweb.org' });
+  assert.equal(ow.find((x) => x.key === 'instagram').href, 'https://www.instagram.com/theoverweb/');
+  assert.equal(ow[0].href, 'https://bridgit.substack.com');
+  const dbn = estateSocialsFor({ accounts: CANON, pub: 'livethestory', substackHome: 'https://livethestory.substack.com', site: 'daveedbenjamin.com' });
+  assert.equal(dbn.find((x) => x.key === 'x').href, 'https://x.com/shiftshapr');
+  assert.equal(dbn.find((x) => x.key === 'linkedin').href, 'https://www.linkedin.com/in/daveedbenjamin');
+  const dia = estateSocialsFor({ accounts: CANON, pub: 'dia', substackHome: 'https://deintelligencia.substack.com' });
+  assert.equal(dia.find((x) => x.key === 'tiktok').href, 'https://www.tiktok.com/@decentralizedintel');
+  const bad = estateSocialsFor({ accounts: [{ platform: 'x', handle: 'h', url: 'javascript:1', owner: 'meta-layer', kind: 'brand', status: 'active' }], pub: 'gometa' });
+  assert.equal(bad.length, 0);
 });
