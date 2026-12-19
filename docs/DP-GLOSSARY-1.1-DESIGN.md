@@ -66,7 +66,7 @@ The Glossary tab is a new tab next to MTP, Review and Co-editing on `desirablepr
 
 Every glossary item is its own proposal on the chapter, so each term keeps its own author, discussion and history. The pending items for a chapter are grouped into **one glossary bundle** shown on that chapter's Glossary tab. Co-editors can approve the whole bundle in one action, or approve, edit or decline single items first and then approve the rest together. Approving the bundle inserts each accepted term at its alphabetical place in the `## Glossary` section.
 
-**As built (6 Dec):** Gov Hub has a patch mode `glossary_term` (`services/dp_glossary.py`). An add has `## Glossary` as its original text, an edit the term's current passage, a removal an empty proposed text. Applying one re-sorts the section, so the order of approvals doesn't matter. The bundle is simply the chapter's pending `glossary_term` proposals (no new table); "Approve all" on the tab sends the normal approval for each one, so the usual gate applies to every term (both co-editors, or two agreeing steering votes after the freeze). Glossary proposals are left out of the Review tab, which links to the Glossary tab instead. Seeding: Gov Hub `scripts/create_glossary_bundles.py <this folder>` (dry run by default; `--create --author bridgitdao`) files one proposal per term from the `dpN-glossary-block.md` files, skipping terms already in the chapter or already proposed.
+**As built (6 Dec):** Gov Hub has a patch mode `glossary_term` (`services/dp_glossary.py`). An add has `## Glossary` as its original text, an edit the term's current passage, a removal an empty proposed text. Applying one re-sorts the section, so the order of approvals doesn't matter. The bundle is simply the chapter's pending `glossary_term` proposals (no new table); "Approve all" on the tab sends the normal approval for each one, so the usual gate applies to every term (both co-editors, or two agreeing steering votes after the freeze). Glossary proposals are left out of the Review tab, which links to the Glossary tab instead. Seeding: Gov Hub `scripts/create_glossary_bundles.py <this folder>` (dry run by default; `--create --author bridgitdao`) files one proposal per term from the `dpN-glossary-block.md` files, skipping terms already in the chapter or already proposed. **Blocks are candidates, not definitions.** Every entry is a machine-extracted candidate, not reviewed: it needs a co-editor's wording, and a person must review the block before anything is filed. The 6 Dec filing skipped that step and about 300 of its 444 chapter entries were wrong (step names, example labels, schema fields, action items, "X vs. Y" pairs, questions, cut-off definitions, definitions that restate the term, MUST/SHOULD requirements). The seeding script now refuses entries that fail the form check unless it is run with `--allow-unreviewed`, and its proposals say "Machine-extracted candidate, not reviewed" instead of calling the text a verbatim definition.
 
 The tab also shows **pending glossary proposals** (as the MTP tab shows its history) and a **"Defined elsewhere"** hint. When a term the workgroup adds already exists in another chapter's glossary, the tab shows that wording, so the two chapters can agree on it or clearly mark how their meanings differ.
 
@@ -89,8 +89,8 @@ The tab is `challenge-site/src/components/workgroup/WorkgroupGlossaryPanel.tsx`.
 
 Candidates are ranked by how explicit the definition is, how often the chapter uses the term, and how many other chapters use it. The top 30 are kept, with at most 4 from any one section.
 
-**Definitions (human).** Drafts are **lifted from the chapter text, with section references, not invented**. The generator writes two files per chapter:
-- `dpN-glossary-block.md`: the explicitly defined terms as a ready-to-propose `## Glossary` section, in alphabetical order. These are what "Seed from draft" imports.
+**Definitions (human).** Drafts are **lifted from the chapter text, with section references, not invented**. Lifted text is evidence of how the chapter uses a term, not a definition: verbatim does not mean correct. The generator writes two files per chapter:
+- `dpN-glossary-block.md`: machine-extracted candidates for the `## Glossary` section, in alphabetical order. An entry goes in only if the chapter defines it explicitly, it was not lifted from a list item, table row, numbered step, section heading or a list of mechanisms, measures or questions, and it passes the form check in `scripts/glossary_form.py` (no step or action names, example labels, schema fields, "vs." pairs, questions, cut-off or term-restating definitions, MUST/SHOULD requirements, sentences in place of a noun phrase, or title-case headwords). None of it is reviewed: "Seed from draft" imports these only after a person has reviewed and reworded them.
 - `dpN-glossary.md`: a review sheet listing every candidate with its source section and the other chapters that use it. *Usage in context* entries have no definition yet and need a co-editor to write one before they can be proposed. Once the chapter has a glossary, the sheet lists only candidates not already in it.
 
 Co-editors rewrite each lifted sentence into a plain-language definition: one or two sentences that need no other glossary term to understand (DP10 §2 warns against glossaries that explain jargon with more jargon). An optional assisted pass, where an LLM drafts plain-language wording labelled as machine-drafted, is possible but needs the owner's approval and isn't in the prototype.
@@ -110,7 +110,7 @@ The composite is merge-only: nothing it does writes back to a chapter. If two ch
 
 ## 5. What the prototype found (run of 2026-11-09, all 24 chapters, drafts only)
 
-*Rerun 2026-12-05 on the text synced 21 Nov: 542 terms, 447 ready-to-propose definitions across the 24 blocks, 5 divergent, 104 used but never defined (23 in 3+ chapters). See `docs/glossary-1.1-draft/README.md`.*
+*Rerun 2026-12-05 on the text synced 21 Nov: 542 terms, 447 block entries across the 24 blocks, 5 divergent, 104 used but never defined (23 in 3+ chapters). Most of those 447 entries fail the form check added after the 6 Dec filing; see `docs/glossary-1.1-draft/README.md`.*
 
 - **533 candidate terms** across the book (154 used in 2+ chapters, 102 in 3+). A reviewed composite should land around 150–250 terms.
 - **Defined differently in two chapters:** *Extraction loops* (DP17, DP20), *Interoperability* (DP7, DP8), *Policy–execution gap* (DP13, DP15), *Semantic drift* (DP1, DP5), *Steward capture* (DP8, DP23), *Provenance* (DP10, DP11). The *Provenance* one is a false positive from DP10's list of term-object fields.
@@ -120,7 +120,7 @@ The composite is merge-only: nothing it does writes back to a chapter. If two ch
 ## 6. Running the prototype
 
 ```bash
-# all chapters: review sheets, ready-to-propose blocks, and the composite
+# all chapters: review sheets, candidate blocks (form-checked, not reviewed), and the composite
 python3 scripts/dp_glossary_draft.py --out docs/glossary-1.1-draft --cache /tmp/dp-glossary-cache
 
 # a few chapters (the composite is still built from all 24)
