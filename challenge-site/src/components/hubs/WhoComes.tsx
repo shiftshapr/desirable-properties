@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { listIntroductions } from '@/lib/introductions-store.server';
+import { computeAttendance, repeatAttendees } from '@/lib/introductions-core';
+import { ATTENDANCE_FIXES, listAttendance, listIntroductions } from '@/lib/introductions-store.server';
 
 function initials(name: string): string {
   const parts = name.trim().split(/\s+/).filter(Boolean);
@@ -7,12 +8,16 @@ function initials(name: string): string {
 }
 
 /**
- * "Who comes on Mondays": a few people from /people (their introductions, newest first), linking to each one.
- * Hidden introductions never show (listIntroductions leaves them out). Renders nothing if the store can't be read.
+ * "Who comes on Mondays": people who have come to two or more sessions (the attendance on /people), most frequent
+ * first. A chip links to the person's introduction when they have one, otherwise to /people. One-time visitors never
+ * show. Renders nothing if no one qualifies or the stores can't be read.
  */
 export default async function WhoComes({ limit = 12 }: { limit?: number }) {
-  const people = await listIntroductions().catch(() => []);
-  const shown = [...people].reverse().slice(0, limit);
+  const [introductions, sessions] = await Promise.all([
+    listIntroductions().catch(() => []),
+    listAttendance().catch(() => []),
+  ]);
+  const shown = repeatAttendees(computeAttendance(sessions, introductions, ATTENDANCE_FIXES), limit);
   if (!shown.length) return null;
   return (
     <section aria-labelledby="who-comes-heading" className="md:flex md:items-center md:gap-10">
@@ -21,7 +26,7 @@ export default async function WhoComes({ limit = 12 }: { limit?: number }) {
           Who comes on Mondays
         </h2>
         <p className="mt-3 text-base leading-relaxed text-slate-400">
-          Builders, researchers, community stewards and curious newcomers. Read a few introductions, then add yours.
+          The people who keep coming back: builders, researchers and community stewards. Meet them before your first call.
         </p>
         <Link
           href="/people"
@@ -34,7 +39,7 @@ export default async function WhoComes({ limit = 12 }: { limit?: number }) {
         {shown.map((person) => (
           <li key={person.slug}>
             <Link
-              href={`/people#${person.slug}`}
+              href={person.hasIntro ? `/people#${person.slug}` : '/people'}
               className="flex items-center gap-2 rounded-full border border-slate-800 bg-slate-900/70 py-1.5 pl-1.5 pr-4 text-sm text-slate-200 no-underline hover:border-slate-600 hover:text-white"
             >
               <span
