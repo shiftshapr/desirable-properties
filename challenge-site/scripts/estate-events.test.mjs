@@ -117,3 +117,18 @@ test('socials: unverified accounts stay out; site brand first; personal sites ge
   const bad = estateSocialsFor({ accounts: [{ platform: 'x', handle: 'h', url: 'javascript:1', owner: 'meta-layer', kind: 'brand', status: 'active' }], pub: 'gometa' });
   assert.equal(bad.length, 0);
 });
+
+test('featured: an all-day tentative save-the-date lasts the whole day and shows from its lead time', () => {
+  const featured = JSON.parse(readFileSync(new URL('../src/data/estate-events.json', import.meta.url), 'utf8')).events;
+  const summit = featured.find((e) => e.id === 'coordination-summit-2027');
+  assert.ok(summit, 'the Coordination Summit save-the-date is listed');
+  const [ev] = featuredEvents([summit], SAT, 'themetalayer.org', 'gometa');
+  assert.equal(ev.allDay, true);
+  assert.equal(ev.tentative, true);
+  assert.equal(ev.startsAt, '2027-03-18T07:00:00.000Z');
+  assert.equal(ev.endsAt, '2027-03-19T07:00:00.000Z');
+  assert.equal(featuredEvents([summit], new Date('2027-03-18T23:00:00Z'), null, null).length, 1);
+  assert.equal(featuredEvents([summit], new Date('2027-03-19T07:01:00Z'), null, null).length, 0);
+  const list = estateEvents({ mondays: [], plan: PLAN, featured, now: SAT, site: 'themetalayer.org', pub: 'gometa' });
+  assert.deepEqual(list.map((e) => e.id), ['monday-2026-12-21', 'featured-coordination-summit-2027']);
+});

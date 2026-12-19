@@ -31,6 +31,10 @@ export type EstateEvent = {
   cta: string;
   /** Optional cover image (https, or a path on the API's own site). */
   image: string | null;
+  /** A day with no set hours yet (a save-the-date): shown as a date, without times. */
+  allDay?: boolean;
+  /** Date not final: shown as "Tentative". */
+  tentative?: boolean;
 };
 
 /** A Monday that has its own entry (dp-roundups.ts). */
@@ -61,6 +65,9 @@ export type FeaturedInput = {
   sites?: string[];
   /** Days before it starts that it enters the carousel. Default 60. */
   showDaysBefore?: number;
+  /** A day with no set hours yet: give startsAt as that day's midnight (with offset) and leave endsAt out. */
+  allDay?: boolean;
+  tentative?: boolean;
 };
 
 export const MONDAY_LABEL = 'Meta-Layer Monday';
@@ -180,7 +187,7 @@ export function featuredEvents(list: readonly FeaturedInput[], now: Date, site: 
   const out: EstateEvent[] = [];
   for (const f of list) {
     const start = time(f.startsAt);
-    const end = f.endsAt ? time(f.endsAt) : start + 60 * 60_000;
+    const end = f.endsAt ? time(f.endsAt) : start + (f.allDay ? 24 * 60 : 60) * 60_000;
     const url = safeUrl(f.url);
     if (!f.id || !f.title || !Number.isFinite(start) || !Number.isFinite(end) || !url) continue;
     if (end <= at) continue;
@@ -197,6 +204,8 @@ export function featuredEvents(list: readonly FeaturedInput[], now: Date, site: 
       url,
       cta: f.cta || 'Learn more',
       image: safeUrl(f.image ?? null),
+      ...(f.allDay ? { allDay: true } : {}),
+      ...(f.tentative ? { tentative: true } : {}),
     });
   }
   return out.sort((a, b) => time(a.startsAt) - time(b.startsAt));

@@ -38,3 +38,10 @@ Socials now come from Bridgit-DAO/meta-console `estate-canon/socials.yaml` (stag
 `npm run test:estate-substack` → 17 pass, 0 fail. For themetalayer.org the strip shows, in order: Substack (gometa),
 YouTube @meta-layer, LinkedIn The Meta-Layer, X @bridgitdao, Instagram @daveedbenjamin, TikTok @bridgitdao,
 Facebook daveedbenjamin333 (`proof/estate-panel/desktop.png`). Bluesky stays out until the canon marks it active.
+
+## Coordination Summit save-the-date (2026-12-19, third PR)
+
+`src/data/estate-events.json`: Coordination Summit, Thursday 18 March 2027, all day, tentative (owner, 19 Dec 2026),
+shown from 120 days before. Events gain `allDay` (date only, no hours) and `tentative` ("· Tentative").
+`npm run test:estate-substack` → 18 pass, 0 fail. Carousel: Monday 21 Dec first, Next → "Save the date · Coordination
+Summit · Thursday, March 18, 2027 · Tentative" (`proof/estate-panel/desktop-carousel-next.png`).
