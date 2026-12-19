@@ -114,7 +114,7 @@ export default function V1ReportHero() {
           <p className="mt-4 max-w-xl leading-relaxed text-slate-300">
             The first step from principle to working system: properties become requirements, requirements become
             architecture decisions, and decisions build the Overweb. A living book: discuss every page online, propose
-            changes for Version 1.1, and find its chapters preserved on Bitcoin.
+            changes for Version 1.2, and find its chapters preserved on Bitcoin.
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <a

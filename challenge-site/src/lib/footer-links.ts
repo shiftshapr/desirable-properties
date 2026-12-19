@@ -1,5 +1,5 @@
 import { GOVHUB_DP_PATCHES_URL } from '@/lib/govhub';
-import { READ_BOOK_HREF, THIS_WEEK_HREF, COMMUNITY_HREF } from '@/lib/hubs';
+import { COMMUNITY_HREF, FOLLOW_V1_1_HREF, READ_BOOK_HREF, THIS_WEEK_HREF } from '@/lib/hubs';
 import { WORKGROUPS_LIST_HREF, WORKGROUPS_SIGNUPS_HREF } from '@/lib/routes';
 
 export type FooterLink = { label: string; href: string; external?: boolean; namedTab?: boolean };
@@ -12,7 +12,8 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     links: [
       { label: 'Start here', href: '/start-here' },
       { label: 'This week', href: THIS_WEEK_HREF },
-      { label: 'Help shape Version 1.1', href: '/improve' },
+      { label: 'Help shape Version 1.2', href: '/improve' },
+      { label: 'Follow Version 1.1', href: FOLLOW_V1_1_HREF },
       { label: 'Send a note to the meeting', href: '/send-a-note' },
       { label: 'Lead a segment', href: '/lead' },
       { label: 'Workgroups', href: WORKGROUPS_LIST_HREF },

@@ -36,6 +36,8 @@ export type Hub = {
 export const THIS_WEEK_HREF = '/this-week';
 export const COMMUNITY_HREF = '/community';
 export const READ_BOOK_HREF = 'https://book.desirableproperties.org/';
+/** Where Version 1.1 stands, from the freeze to publication (src/app/v1-1/page.tsx). */
+export const FOLLOW_V1_1_HREF = '/v1-1';
 
 export const HUBS: Record<HubKey, Hub> = {
   start: {
@@ -65,14 +67,15 @@ export const HUBS: Record<HubKey, Hub> = {
     key: 'book',
     label: 'The book',
     href: '/v1',
-    blurb: 'Version 1.0 of The Layered Web is out. Version 1.1 is being written now, in the open.',
-    short: 'Read 1.0, help shape 1.1',
+    blurb: 'Version 1.0 of The Layered Web is out and Version 1.1 is in final review. Proposals made now go into Version 1.2.',
+    short: 'Follow 1.1, help shape 1.2',
     options: [
-      { title: 'Read Version 1.0', text: 'Twenty-four properties, online with a discussion on every page, or as a PDF.', href: READ_BOOK_HREF, cta: 'Read the book', external: true, inMenu: true, onHome: true },
-      { title: 'Help shape Version 1.1', text: 'What is open for change, and how a proposal becomes part of the book.', href: '/improve', cta: 'See what’s open', inMenu: true, onHome: true },
+      { title: 'Follow Version 1.1', text: 'Frozen on 14 December, in final review, published by 31 December. See where it stands.', href: FOLLOW_V1_1_HREF, cta: 'Follow Version 1.1', inMenu: true, onHome: true },
+      { title: 'Read Version 1.0', text: 'Twenty-four properties, online with a discussion on every page, or as a PDF.', href: READ_BOOK_HREF, cta: 'Read the book', external: true, inMenu: true },
+      { title: 'Help shape Version 1.2', text: 'Proposals made now go into Version 1.2. What is open, and how a proposal becomes part of the book.', href: '/improve', cta: 'See what’s open', inMenu: true, onHome: true },
       { title: 'Comment or patch a passage', text: 'Select text on any page of the book to comment on it or propose new wording.', href: bookDiscussHref(), cta: 'Open the book', discussPatch: true },
-      { title: 'Proposals and pads', text: 'Every proposal toward 1.1, and who proposed and seconded each ballot option.', href: '/pads', cta: 'Browse proposals', inMenu: true },
-      { title: 'Steering committee and council', text: 'Who signs off on each version and how they are chosen.', href: '/steering', cta: 'Meet the steering committee', inMenu: true },
+      { title: 'Proposals and pads', text: 'Every proposal, and who proposed and seconded each ballot option.', href: '/pads', cta: 'Browse proposals', inMenu: true },
+      { title: 'Steering committee and council', text: 'Who signs off on each version and how they are chosen.', href: '/steering', cta: 'Meet the steering committee' },
       { title: 'Suggest a missing property', text: 'The 24 are not assumed complete. Propose a candidate property on Gov Hub.', href: govhubUrl('/submit/?layer=the-metaweb'), cta: 'Submit a candidate', external: true },
       { title: 'Patch on Gov Hub', text: 'Line-by-line proposals and reviews for the chapters.', href: GOVHUB_DP_PATCHES_URL, cta: 'Open Gov Hub', external: true },
     ],

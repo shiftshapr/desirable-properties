@@ -106,3 +106,13 @@ test('timeLeft words', () => {
   assert.equal(timeLeft('2026-12-20T05:00:00Z', now), '5 hours');
   assert.equal(timeLeft('2026-12-20T00:30:00Z', now), '30 minutes');
 });
+
+test('Follow Version 1.1: first in The book menu, freeze done after 14 Dec, final review current until publication', async () => {
+  const { v11StepStates, V1_1_STEPS } = await import('../src/lib/v1-1-timeline.ts');
+  const book = buildSiteNavLinks().find((l) => l.label === 'The book');
+  assert.equal(book.children[0].href, '/v1-1');
+  assert.deepEqual(v11StepStates(new Date('2026-12-10T00:00:00Z')), ['current', 'upcoming', 'upcoming', 'upcoming']);
+  assert.deepEqual(v11StepStates(new Date('2026-12-19T00:00:00Z')), ['done', 'current', 'upcoming', 'upcoming']);
+  const published = V1_1_STEPS.map((s) => (s.key === 'review' || s.key === 'publish' ? { ...s, doneAt: '2026-12-30T00:00:00Z' } : s));
+  assert.deepEqual(v11StepStates(new Date('2026-12-31T00:00:00Z'), published), ['done', 'done', 'done', 'current']);
+});

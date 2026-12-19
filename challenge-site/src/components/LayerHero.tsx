@@ -200,7 +200,7 @@ export default function LayerHero({ launchHref }: Props) {
       >
         <div className="max-w-xl lg:max-w-2xl">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300 drop-shadow-sm sm:text-sm">
-            Version 1.0 is out · Version 1.1 is open
+            Version 1.1 is in final review · Version 1.2 is open
           </p>
           <h1 className="mt-3 text-3xl font-bold leading-tight text-white drop-shadow-sm sm:text-5xl lg:text-6xl">
             What a trustworthy layer above the web must do

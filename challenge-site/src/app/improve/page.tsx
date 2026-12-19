@@ -17,11 +17,11 @@ export const dynamic = 'force-dynamic';
 const BOOK = 'https://book.desirableproperties.org/';
 
 export const metadata: Metadata = {
-  title: 'Help shape Version 1.1 | Desirable Properties',
+  title: 'Help shape Version 1.2 | Desirable Properties',
   description:
     'Version 1.0 of The Layered Web is out. Help shape Version 1.1: propose changes to any of the 24 Desirable Properties, take a co-editor seat, or join the steering committee.',
   openGraph: pageOpenGraph({
-    title: 'Help shape Version 1.1',
+    title: 'Help shape Version 1.2',
     description: 'Propose, co-edit or steer the next revision of The Layered Web: The Desirable Properties of a Meta-Layer.',
     path: '/improve',
   }),
@@ -166,7 +166,7 @@ export default async function ImprovePage({ searchParams }: PageProps) {
           <h2 id="priorities-heading" className="sr-only">
             Priorities
           </h2>
-          <h3 className="mt-2 text-3xl font-bold text-white">Priorities for Version 1.1</h3>
+          <h3 className="mt-2 text-3xl font-bold text-white">Priorities for Version 1.2</h3>
           <p className="mt-3 max-w-3xl text-slate-300">{PRIORITIES_V1_1.intro}</p>
           <PriorityList items={PRIORITIES_V1_1.items} />
 

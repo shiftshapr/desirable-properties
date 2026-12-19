@@ -144,8 +144,8 @@ export default async function StartHerePage() {
               during={
                 <>
                   <strong className="font-semibold text-white">Version 1.0 is finished</strong> and published. The
-                  next milestone is <strong className="font-semibold text-white">Version 1.1</strong>, an open
-                  revision.
+                  next milestone is <strong className="font-semibold text-white">Version 1.1</strong>, now in final
+                  review. Proposals made now go into Version 1.2.
                 </>
               }
             />
@@ -239,7 +239,7 @@ export default async function StartHerePage() {
           <h2 className="text-3xl font-bold text-white">Ways to contribute</h2>
           <p className="mt-3 max-w-3xl text-lg text-slate-400">
             Pick one. Co-editors carry a DP{' '}
-            <V1PhaseText before="to Version 1.0" during="toward Version 1.1" />; members and readers bring
+            <V1PhaseText before="to Version 1.0" during="toward Version 1.2" />; members and readers bring
             proposals and comments for them to decide.
           </p>
           <ul className="mt-10 grid gap-5">
@@ -550,7 +550,7 @@ export default async function StartHerePage() {
               improve{' '}
               <V1PhaseText
                 before="living drafts on the path toward Version 1.0 and substrate work."
-                during="the published properties, from Version 1.0 toward Version 1.1 and substrate work."
+                during="the published properties, from Version 1.0 toward Version 1.2 and substrate work."
               />
             </p>
           </Section>
@@ -648,7 +648,7 @@ export default async function StartHerePage() {
             <p>
               <V1PhaseText
                 before="Public review is open. Workgroup synthesis now aims at Version 1.0, then candidate requirements, architecture decisions, and implementation evidence."
-                during="Version 1.0 is finished. Next comes Version 1.1, an open revision, then candidate requirements, architecture decisions, and implementation evidence."
+                during="Version 1.0 is finished. Version 1.1 is in final review and Version 1.2 is open. After that come candidate requirements, architecture decisions, and implementation evidence."
               />
             </p>
             <ol className="space-y-4 border-l-2 border-slate-800 pl-6">
@@ -694,7 +694,7 @@ export default async function StartHerePage() {
                   <V1PhaseText
                     before={<>V1.0 releases Friday, November 13, 2026, 10–11 AM PT ({challengeMeta.v1_release_title}).</>}
                     during={<>Version 1.0 is live ({challengeMeta.v1_release_title}). The launch gathering is on now, 10–11 AM PT.</>}
-                    after={<>Version 1.0 is finished ({challengeMeta.v1_release_title}). Version 1.1, an open revision, comes next, then Version 1.2 with images.</>}
+                    after={<>Version 1.0 is finished ({challengeMeta.v1_release_title}). Version 1.1 is in final review; proposals now go into Version 1.2.</>}
                   />
                 </p>
               </li>
@@ -718,7 +718,7 @@ export default async function StartHerePage() {
                 <V1PhaseText
                   before="V1.0 releases Friday, November 13, 2026, 10–11 AM PT."
                   during="Version 1.0 is live."
-                  after="Version 1.0 is finished. Proposals toward Version 1.1 are open."
+                  after="Version 1.1 is in final review. Proposals toward Version 1.2 are open."
                 />
               </p>
             </blockquote>
