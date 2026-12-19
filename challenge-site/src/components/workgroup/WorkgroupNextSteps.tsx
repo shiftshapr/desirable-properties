@@ -124,7 +124,7 @@ export default function WorkgroupNextSteps({
             ? 'DP Discovery looks for properties the current 23 may have missed. Propose one on the book, and discuss it with the group in Chat.'
             : v1Phase === 'before'
               ? `This workgroup takes ${dp} from the Community Review Draft to Version 1.0. Anyone can propose a change; the two co-editors decide which go in.`
-              : `Version 1.0 is finished. This workgroup now shapes ${dp} for Version 1.1. Anyone can propose a change; the co-editors decide which go in.`}
+              : `Version 1.1 is in final review. This workgroup now shapes ${dp} for Version 1.2. Anyone can propose a change; the co-editors decide which go in.`}
         </p>
       </div>
 

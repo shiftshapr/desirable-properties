@@ -19,10 +19,10 @@ export type ImprovePriority = {
 };
 
 export const IMPROVE_HERO = {
-  eyebrow: 'Version 1.0 is out · Version 1.1 is open',
-  title: 'Help shape Version 1.1',
+  eyebrow: 'Version 1.1 is in final review · Version 1.2 is open',
+  title: 'Help shape Version 1.2',
   lead:
-    'The Layered Web: The Desirable Properties of a Meta-Layer is a living book. Version 1.0 sets out 24 properties a trustworthy layer above the web must have, decided in the open across 1,635 proposals. Version 1.1 starts now, and it is written the same way: by the people who read it.',
+    'The Layered Web: The Desirable Properties of a Meta-Layer is a living book. Version 1.0 sets out 24 properties a trustworthy layer above the web must have, decided in the open across 1,635 proposals. Version 1.1 froze on 14 December and is in final review. Proposals made now go into Version 1.2, written the same way: by the people who read it.',
   ways: [
     {
       key: 'contribute',
@@ -36,8 +36,8 @@ export const IMPROVE_HERO = {
     },
     {
       key: 'steer',
-      title: 'Steer Version 1.1',
-      body: 'The steering committee keeps the 24 chapters consistent and signs off each document. Volunteer for 1.1.',
+      title: 'Steer the book',
+      body: 'The steering committee keeps the 24 chapters consistent and signs off each document. For Version 1.1 the council is the steering committee.',
     },
   ],
 } as const;
@@ -51,7 +51,7 @@ export const IMPROVE_STATS: Array<[string, string]> = [
 
 export const PRIORITIES_V1_1: { intro: string; items: ImprovePriority[] } = {
   intro:
-    'Version 1.1 is an open revision. These are the places where help goes furthest. None of them is closed: if you see something more important, propose it.',
+    'Version 1.1 froze on 14 December; proposals now go into Version 1.2. These are the places where help goes furthest. None of them is closed: if you see something more important, propose it.',
   items: [
     {
       title: 'Pick up what 1.0 held back',
@@ -64,7 +64,7 @@ export const PRIORITIES_V1_1: { intro: string; items: ImprovePriority[] } = {
     },
     {
       title: 'Revisit what was deferred or considered',
-      body: 'Some proposals were marked Considered, and items still open when a steering stage closed were deferred to 1.1 with their votes kept. Filter the explorer below by status to find them.',
+      body: 'Some proposals were marked Considered, and items still open when a steering stage closed were deferred to a later version with their votes kept. Filter the explorer below by status to find them.',
     },
     {
       title: 'Make each property testable',

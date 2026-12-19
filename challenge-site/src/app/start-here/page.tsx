@@ -17,6 +17,7 @@ import { WORKGROUPS_LIST_HREF } from '@/lib/routes';
 import { workgroupPrimaryHref } from '@/lib/workgroup-links';
 import type { Metadata } from 'next';
 import V1PhaseText from '@/components/v1/V1PhaseText';
+import { V1_LAUNCH_EVENT_PATH } from '@/lib/v1-launch-event';
 
 export const dynamic = 'force-dynamic';
 
@@ -143,8 +144,8 @@ export default async function StartHerePage() {
               during={
                 <>
                   <strong className="font-semibold text-white">Version 1.0 is finished</strong> and published. The
-                  next milestone is <strong className="font-semibold text-white">Version 1.1</strong>, an open
-                  revision.
+                  next milestone is <strong className="font-semibold text-white">Version 1.1</strong>, now in final
+                  review. Proposals made now go into Version 1.2.
                 </>
               }
             />
@@ -187,12 +188,58 @@ export default async function StartHerePage() {
         </div>
       </section>
 
+      {/* Three small steps for a first week (Daveed, 19 Dec 2026: make it less daunting for someone new). */}
+      <section id="first-week" aria-labelledby="first-week-heading" className="scroll-mt-20 border-b border-slate-800 bg-slate-950">
+        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+          <h2 id="first-week-heading" className="text-3xl font-bold text-white">Your first week, in three steps</h2>
+          <p className="mt-3 max-w-3xl text-lg text-slate-400">No sign-up needed to begin. Each step takes a few minutes.</p>
+          <ol className="mt-8 grid gap-4 md:grid-cols-3">
+            <li className="flex flex-col gap-2 rounded-xl border border-slate-800 bg-slate-900/60 p-6">
+              <span className="text-sm font-semibold text-cyan-300">Step 1</span>
+              <h3 className="text-xl font-semibold text-white">Get the idea</h3>
+              <p className="flex-1 text-sm leading-relaxed text-slate-400">
+                Watch the 57-second launch, then skim what a Desirable Property is.
+              </p>
+              <div className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+                <Link href={V1_LAUNCH_EVENT_PATH} className="text-cyan-300 hover:text-cyan-200">Watch the launch →</Link>
+                <Link href="/about" className="text-cyan-300 hover:text-cyan-200">What DPs are →</Link>
+              </div>
+            </li>
+            <li className="flex flex-col gap-2 rounded-xl border border-slate-800 bg-slate-900/60 p-6">
+              <span className="text-sm font-semibold text-cyan-300">Step 2</span>
+              <h3 className="text-xl font-semibold text-white">Come on Monday</h3>
+              <p className="flex-1 text-sm leading-relaxed text-slate-400">
+                One idea, discussed together, then a vote. First-timers are welcome to just listen.
+              </p>
+              <div className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+                <Link href="/this-week" className="text-cyan-300 hover:text-cyan-200">This week →</Link>
+                <Link href="/people" className="text-cyan-300 hover:text-cyan-200">Who comes →</Link>
+              </div>
+            </li>
+            <li className="flex flex-col gap-2 rounded-xl border border-slate-800 bg-slate-900/60 p-6">
+              <span className="text-sm font-semibold text-cyan-300">Step 3</span>
+              <h3 className="text-xl font-semibold text-white">Say one small yes</h3>
+              <p className="flex-1 text-sm leading-relaxed text-slate-400">
+                Send a note to the meeting, vote on this week&apos;s ballot, or comment on a chapter.
+              </p>
+              <div className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+                <Link href="/send-a-note" className="text-cyan-300 hover:text-cyan-200">Send a note →</Link>
+                <Link href="/ballots" className="text-cyan-300 hover:text-cyan-200">Ballots →</Link>
+                <DiscussPatchLink href={bookDiscussHref()} className="text-cyan-300 hover:text-cyan-200">
+                  Comment on the book →
+                </DiscussPatchLink>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
       <section id="tracks" className="scroll-mt-20 border-b border-slate-800">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
           <h2 className="text-3xl font-bold text-white">Ways to contribute</h2>
           <p className="mt-3 max-w-3xl text-lg text-slate-400">
             Pick one. Co-editors carry a DP{' '}
-            <V1PhaseText before="to Version 1.0" during="toward Version 1.1" />; members and readers bring
+            <V1PhaseText before="to Version 1.0" during="toward Version 1.2" />; members and readers bring
             proposals and comments for them to decide.
           </p>
           <ul className="mt-10 grid gap-5">
@@ -503,7 +550,7 @@ export default async function StartHerePage() {
               improve{' '}
               <V1PhaseText
                 before="living drafts on the path toward Version 1.0 and substrate work."
-                during="the published properties, from Version 1.0 toward Version 1.1 and substrate work."
+                during="the published properties, from Version 1.0 toward Version 1.2 and substrate work."
               />
             </p>
           </Section>
@@ -601,7 +648,7 @@ export default async function StartHerePage() {
             <p>
               <V1PhaseText
                 before="Public review is open. Workgroup synthesis now aims at Version 1.0, then candidate requirements, architecture decisions, and implementation evidence."
-                during="Version 1.0 is finished. Next comes Version 1.1, an open revision, then candidate requirements, architecture decisions, and implementation evidence."
+                during="Version 1.0 is finished. Version 1.1 is in final review and Version 1.2 is open. After that come candidate requirements, architecture decisions, and implementation evidence."
               />
             </p>
             <ol className="space-y-4 border-l-2 border-slate-800 pl-6">
@@ -647,7 +694,7 @@ export default async function StartHerePage() {
                   <V1PhaseText
                     before={<>V1.0 releases Friday, November 13, 2026, 10–11 AM PT ({challengeMeta.v1_release_title}).</>}
                     during={<>Version 1.0 is live ({challengeMeta.v1_release_title}). The launch gathering is on now, 10–11 AM PT.</>}
-                    after={<>Version 1.0 is finished ({challengeMeta.v1_release_title}). Version 1.1, an open revision, comes next, then Version 1.2 with images.</>}
+                    after={<>Version 1.0 is finished ({challengeMeta.v1_release_title}). Version 1.1 is in final review; proposals now go into Version 1.2.</>}
                   />
                 </p>
               </li>
@@ -671,7 +718,7 @@ export default async function StartHerePage() {
                 <V1PhaseText
                   before="V1.0 releases Friday, November 13, 2026, 10–11 AM PT."
                   during="Version 1.0 is live."
-                  after="Version 1.0 is finished. Proposals toward Version 1.1 are open."
+                  after="Version 1.1 is in final review. Proposals toward Version 1.2 are open."
                 />
               </p>
             </blockquote>

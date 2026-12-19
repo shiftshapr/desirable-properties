@@ -7,9 +7,8 @@ import Web3AuthConfigScript from '@/components/Web3AuthConfigScript';
 import { refreshSessionFromCanopi } from '@/lib/auth-profile';
 import { readSession, sessionToAuthUser, setSessionCookies } from '@/lib/auth-session';
 import { cookies } from 'next/headers';
-import { listUpcomingEventEntries } from '@/lib/dp-event-series-store';
-import { currentSession } from '@/lib/current-session';
-import { buildSiteNavLinks, upcomingEventNavLabel } from '@/lib/siteNav';
+import { buildSiteNavLinks } from '@/lib/siteNav';
+import { thisWeekNow } from '@/lib/this-week.server';
 import { landingPadsEnabled } from '@/lib/landing-pads/flag';
 import { SHARE_IMAGE, SITE_NAME, SITE_ORIGIN } from '@/lib/site-metadata';
 import './globals.css';
@@ -79,15 +78,13 @@ export default async function RootLayout({
       }
     }
   }
-  const upcoming = await listUpcomingEventEntries();
-  const navLinks = buildSiteNavLinks(
-    upcoming.map((event) => ({
-      href: event.href,
-      label: upcomingEventNavLabel(event.dateLabel, event.title),
-      external: event.external,
-    })),
-    { landingPads: landingPadsEnabled(), currentSessionHref: currentSession().href },
-  );
+  // The header's "This week" tag reads the session store (vote and review times set from the admin).
+  const week = await thisWeekNow();
+  const navLinks = buildSiteNavLinks({
+    landingPads: landingPadsEnabled(),
+    currentSessionHref: week.session.href,
+    thisWeek: { label: week.tag, tone: week.tone },
+  });
 
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full`}>

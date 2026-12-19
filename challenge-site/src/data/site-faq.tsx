@@ -203,9 +203,8 @@ export const SITE_FAQ_SECTIONS: FaqSection[] = [
               before={null}
               during={
                 <p>
-                  <strong className="font-semibold text-white">Version 1.1</strong> comes next: an
-                  open revision that picks up the MTPs, glossaries, and everything deferred from
-                  1.0. Version 1.2 adds images. <Link href="/participate">How to contribute →</Link>
+                  <strong className="font-semibold text-white">Version 1.1</strong> froze on December 14 and is in
+                  final review. Proposals made now go into Version 1.2. <Link href="/participate">How to contribute →</Link>
                 </p>
               }
             />

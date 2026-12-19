@@ -28,7 +28,7 @@ export default function ChallengeCountdown({ initialNow }: Props) {
             ? 'The launch gathering is Friday, November 13, 2026, 10–11 AM PT, live on Zoom.'
             : phase === 'before'
               ? 'Explore the Community Review Draft and Version 1.0 release below.'
-              : 'Version 1.0 is finished. Proposals toward Version 1.1 are open.'}
+              : 'Version 1.1 is in final review. Proposals toward Version 1.2 are open.'}
         </p>
       </div>
     );
