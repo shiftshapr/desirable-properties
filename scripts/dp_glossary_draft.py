@@ -7,8 +7,13 @@ review. It never writes to Gov Hub and never publishes anything.
 
 Definitions are *extractive*: each one is a sentence or gloss lifted from the
 chapter, with its section reference, so reviewers can see exactly where it came
-from. Co-editors then rewrite, accept or drop each entry (see
-docs/DP-GLOSSARY-1.1-DESIGN.md).
+from. Lifted text is a candidate, not a definition: most of it is not in
+glossary form. Only candidates that pass glossary_form.glossary_entry_problems()
+and were not lifted from a list item, table row, numbered step or section
+heading go in dpN-glossary-block.md, and even those are machine-extracted
+candidates that a co-editor must reword and review before anything is filed
+(see docs/DP-GLOSSARY-1.1-DESIGN.md). Everything else stays on the review sheet
+as "needs a definition".
 
 Usage:
   python3 scripts/dp_glossary_draft.py --out docs/glossary-1.1-draft
@@ -32,6 +37,9 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from glossary_form import glossary_entry_problems  # noqa: E402
 
 API = "https://interfacehub.net/api"
 
@@ -113,6 +121,8 @@ class Hit:
     section: str
     source: str  # gloss | label | acronym | defsentence | heading | inline | shared
     strength: int
+    # where the text was lifted from: para | list | step | table | heading
+    context: str = "para"
 
 
 @dataclass
@@ -133,12 +143,57 @@ class Entry:
     note: str = ""  # reviewer note on a machine-drafted definition
     senses: bool = False  # drafted book-wide wording over chapter senses
 
+    def candidate(self) -> tuple[Hit, list[str]]:
+        """The hit to show as this entry's candidate definition, and why it can't go in a block.
+
+        The first explicitly defined hit (strongest first) that passes block_problems() wins;
+        if none does, the best hit is returned with its problems.
+        """
+        ranked = sorted(self.hits, key=lambda h: (h.strength, len(h.definition) > 40), reverse=True)
+        for h in ranked:
+            if not hit_problems(self.term, h):
+                return h, []
+        return self.best, hit_problems(self.term, self.best)
+
     @property
     def score(self) -> float:
         # explicit definitions first, then terms the chapter leans on, then
         # terms readers will meet elsewhere in the book
         return (self.best.strength * 5 + 3 * min(self.count, 8)
                 + 2 * min(self.spread, 6) + 2 * len({h.source for h in self.hits}))
+
+
+# Every block entry is only this: a machine-extracted candidate. Gov Hub proposals seeded from a
+# block must say so rather than present lifted chapter text as a finished definition.
+CANDIDATE_NOTE = "Machine-extracted candidate, not reviewed: needs a co-editor's wording."
+
+# Top-level chapter sections whose labelled lines are mechanisms, measures, patterns, steps or
+# questions rather than defined terms.
+MECHANISM_SECTIONS = re.compile(
+    r"\b(mechanisms?|structural conditions?|evaluation|criteria|measures?|metrics?|implementation|"
+    r"patterns?|path toward|open questions?|future work|minimum|non-goals?|incentives and power|"
+    r"community signals?|governance, accountability|agency surfaces?|foresight|relationship to|"
+    r"relationship between|conformance|reference implementations?|system layer)\b",
+    re.I,
+)
+
+CONTEXT_PROBLEM = {
+    "mechanism": "lifted from a list of mechanisms, measures, patterns or questions (a feature, not a defined term)",
+    "list": "lifted from a list item",
+    "table": "lifted from a table row",
+    "step": "lifted from a numbered step",
+    "heading": "lifted from a section heading and the sentence under it",
+}
+
+
+def hit_problems(term: str, hit: Hit) -> list[str]:
+    """Why a lifted hit can't go in a dpN-glossary-block.md (empty list: it may, as a candidate)."""
+    out = []
+    if hit.strength < 3:
+        out.append("used in context only; the chapter never defines it")
+    if hit.context in CONTEXT_PROBLEM:
+        out.append(CONTEXT_PROBLEM[hit.context])
+    return out + glossary_entry_problems(term, hit.definition)
 
 
 # --------------------------------------------------------------------------
@@ -212,20 +267,47 @@ def first_sentence(s: str, limit: int = 320) -> str:
     return out if len(out) <= limit else out[: limit - 1].rsplit(" ", 1)[0] + "…"
 
 
-def sentence_containing(text: str, needle: str) -> str:
-    """First complete declarative sentence (not a list fragment or question)."""
+def line_context(line: str) -> str:
+    """Where a line of chapter markdown sits: list item, numbered step, table row or paragraph."""
+    line = line.strip()
+    if line.startswith("|"):
+        return "table"
+    if re.match(r"^\d+[.)]\s", line):
+        return "step"
+    if re.match(r"^[-*+]\s", line):
+        return "list"
+    if line.startswith("#"):
+        return "heading"
+    return "para"
+
+
+def context_at(text: str, pos: int) -> str:
+    """line_context() of the line holding character `pos` of `text`."""
+    start = text.rfind("\n", 0, pos) + 1
+    end = text.find("\n", pos)
+    return line_context(text[start:end if end != -1 else len(text)])
+
+
+def sentence_with_context(text: str, needle: str) -> tuple[str, str]:
+    """First complete declarative sentence (not a question) holding `needle`, and its line's context."""
     for line in text.split("\n"):
         line = line.strip()
         if not line or line.startswith(("|", "#", ">")):
             continue
+        ctx = line_context(line)
         plain = clean_inline(re.sub(r"^[-*]\s+|^\d+\.\s+", "", line))
         for sent in re.split(r"(?<=[.!?])\s+", plain):
             if (needle.lower() in sent.lower() and 25 <= len(sent) <= 400
                     and sent.endswith(".") and sent[0].isupper()
                     and not re.match(r"^(Example|Failure|Verification|Without this)\b", sent)
                     and not sent.endswith(":.")):
-                return sent
-    return ""
+                return sent, ctx
+    return "", "para"
+
+
+def sentence_containing(text: str, needle: str) -> str:
+    """First complete declarative sentence (not a list fragment or question)."""
+    return sentence_with_context(text, needle)[0]
 
 
 def tidy(defn: str) -> str:
@@ -358,6 +440,13 @@ def extract(dp: str, passages: list[str]) -> dict[str, Entry]:
             parent = head
         # named failure modes under "Threats and Failure Modes" are core vocabulary
         head_strength = 3 if re.search(r"threat|failure mode", parent, re.I) else 2
+        # Under mechanism, measure, pattern or question sections, a labelled line names a feature
+        # the chapter asks for (or a metric, step or question), not a term it defines.
+        in_list_section = bool(MECHANISM_SECTIONS.search(parent) or MECHANISM_SECTIONS.search(head))
+
+        def ctx(c: str) -> str:
+            return "mechanism" if in_list_section and c == "para" else c
+
         # A. headings (with or without a one-line gloss beneath)
         h = re.sub(r"\s*\(.*?\)\s*$", "", head).strip()
         h = re.sub(r"^\d+\.\s*", "", h)
@@ -365,25 +454,27 @@ def extract(dp: str, passages: list[str]) -> dict[str, Entry]:
         if dm and is_termlike(dm.group(1)):
             first = next((b for b in body if b and not b.startswith(("-", "|", "#"))), "")
             if first:
-                add(dm.group(1), Hit(dm.group(1), first_sentence(first), ref, "defheading", 4))
+                add(dm.group(1), Hit(dm.group(1), first_sentence(first), ref, "defheading", 4,
+                                     line_context(first)))
         elif sec and "." in sec and is_termlike(h) and not STRUCTURAL_HEADINGS.match(h):
             if gloss and not gloss.startswith(("*", "-")):
-                add(h, Hit(h, first_sentence(gloss), ref, "gloss", 4))
+                add(h, Hit(h, first_sentence(gloss), ref, "gloss", 4, ctx(line_context(gloss))))
             else:
                 first = next((b for b in body if b and not b.startswith(("-", "|", "#", "*Example"))), "")
                 if first:
-                    add(h, Hit(h, first_sentence(first), ref, "heading", head_strength))
+                    # a heading with the first sentence under it: a name for a section, not a defined term
+                    add(h, Hit(h, first_sentence(first), ref, "heading", head_strength, "heading"))
         # B. **Label:** definition   /   - **Label**: definition
         for m in re.finditer(r"(?m)^\s*(?:[-*]\s+)?\*\*([^*\n]{2,60}?)\*\*\s*[:—–]\s*(.+)$", body_text):
             t, d = m.group(1).rstrip(":"), m.group(2)
             if not d.strip():
                 continue
             if is_termlike(t, 5):
-                add(t, Hit(t, first_sentence(d), ref, "label", 4))
+                add(t, Hit(t, first_sentence(d), ref, "label", 4, ctx(context_at(body_text, m.start(1)))))
         for m in re.finditer(r"(?m)^\s*(?:[-*]\s+)?\*\*([^*\n]{2,60}?):\*\*\s*(.+)$", body_text):
             t, d = m.group(1), m.group(2)
             if is_termlike(t, 5):
-                add(t, Hit(t, first_sentence(d), ref, "label", 4))
+                add(t, Hit(t, first_sentence(d), ref, "label", 4, ctx(context_at(body_text, m.start(1)))))
         # C. Acronym expansions: Conflict of Interest (COI)
         for m in re.finditer(r"((?:[A-Z][\w-]*\s+(?:of\s+|and\s+|for\s+|the\s+)?){1,6})\(([A-Z][A-Z0-9-]{1,9}s?)\)", clean_inline(body_text + " " + head)):
             words, acr = m.group(1).strip(), m.group(2).rstrip("s")
@@ -393,31 +484,36 @@ def extract(dp: str, passages: list[str]) -> dict[str, Entry]:
             tail = "".join(caps)[-len(acr):]
             if tail == acr.replace("-", ""):
                 term = " ".join(words.split()[-max(len(acr), 1):]) if len(words.split()) > len(acr) else words
-                d = sentence_containing(body_text, acr) or sentence_containing(body_text, term)
-                add(f"{term} ({acr})", Hit(term, d, ref, "acronym", 3), acronym=acr)
+                d, ctx = sentence_with_context(body_text, acr)
+                if not d:
+                    d, ctx = sentence_with_context(body_text, term)
+                add(f"{term} ({acr})", Hit(term, d, ref, "acronym", 3, ctx), acronym=acr)
         # B2. mid-sentence "**term**: definition"
         for m in re.finditer(r"\*\*([^*\n]{3,50}?)\*\*\s*:\s+([^\n]+)", body_text):
             t = m.group(1)
             if is_termlike(t, 5) and not m.group(0).lstrip().startswith(("- **", "* **")):
                 d = re.split(r"(?<=[.!?])\s", clean_inline(m.group(2)))[0]
                 if len(d) >= 20:
-                    add(t, Hit(t, d, ref, "label", 3))
+                    add(t, Hit(t, d, ref, "label", 3, ctx(context_at(body_text, m.start(1)))))
         # D. definitional sentences
-        for sent in re.split(r"(?<=[.!?])\s+", clean_inline(body_text)):
-            m = re.match(r"^(?:An?\s+|The\s+)?([A-Za-z][\w -]{2,50}?)\s+(?:is defined as|refers to|means|is the term for|denotes)\s+(.{20,})", sent)
-            if not m:
-                # generic "A reality anchor is an enduring digital artifact ..."
-                m = re.match(r"^(?:An?)\s+([a-z][\w -]{2,40}?)\s+is\s+(?:an?|the)\s+(.{20,})", sent)
-            if m and is_termlike(m.group(1), 5):
-                add(m.group(1), Hit(m.group(1), sent, ref, "defsentence", 3))
+        for line in body_text.split("\n"):
+            ctx = line_context(line)
+            plain = clean_inline(re.sub(r"^\s*(?:[-*+]|\d+[.)])\s+", "", line))
+            for sent in re.split(r"(?<=[.!?])\s+", plain):
+                m = re.match(r"^(?:An?\s+|The\s+)?([A-Za-z][\w -]{2,50}?)\s+(?:is defined as|refers to|means|is the term for|denotes)\s+(.{20,})", sent)
+                if not m:
+                    # generic "A reality anchor is an enduring digital artifact ..."
+                    m = re.match(r"^(?:An?)\s+([a-z][\w -]{2,40}?)\s+is\s+(?:an?|the)\s+(.{20,})", sent)
+                if m and is_termlike(m.group(1), 5):
+                    add(m.group(1), Hit(m.group(1), sent, ref, "defsentence", 3, ctx))
         # E. inline bold noun phrases
         for m in re.finditer(r"\*\*([^*\n]{3,40})\*\*", body_text):
             t = m.group(1).strip()
             if t.endswith(":") or not is_termlike(t, 4) or t[0].isdigit():
                 continue
-            d = sentence_containing(body_text, t)
+            d, ctx = sentence_with_context(body_text, t)
             if d:
-                add(t, Hit(t, d, ref, "inline", 1))
+                add(t, Hit(t, d, ref, "inline", 1, ctx))
 
     # F. shared book-wide seeds
     for seed in SHARED_SEED:
@@ -426,9 +522,9 @@ def extract(dp: str, passages: list[str]) -> dict[str, Entry]:
             key = norm_key(seed)
             if key not in entries:
                 for sec, head, gloss, body in parse_sections(passages):
-                    d = sentence_containing("\n".join(body), seed)
+                    d, ctx = sentence_with_context("\n".join(body), seed)
                     if d:
-                        add(seed, Hit(seed, d, f"§{sec}" if sec else head[:40], "shared", 2))
+                        add(seed, Hit(seed, d, f"§{sec}" if sec else head[:40], "shared", 2, ctx))
                         break
 
     for e in entries.values():
@@ -527,19 +623,34 @@ SOURCE_LABEL = {
 }
 
 
-def render_block(ents: list[Entry]) -> str:
-    """The chapter's `## Glossary` section, ready to propose term by term.
+def block_entries(ents: list[Entry]) -> list[tuple[Entry, Hit]]:
+    """Entries whose candidate passed every check, with the hit to use, in alphabetical order."""
+    out = []
+    for e in ents:
+        hit, problems = e.candidate()
+        if not problems:
+            out.append((e, hit))
+    return sorted(out, key=lambda eh: alpha_key(eh[0].term))
 
-    Only explicitly defined terms go in; usage-only candidates stay on the
-    review sheet until a co-editor writes a definition.
+
+def render_block(ents: list[Entry]) -> str:
+    """Machine-extracted candidates for the chapter's `## Glossary` section, term by term.
+
+    Only entries that pass hit_problems() go in: an explicit definition, not lifted from a list
+    item, table row, numbered step or heading, in glossary form. Everything else stays on the
+    review sheet as "needs a definition". Nothing here is reviewed: a co-editor rewords and
+    approves each entry before it is filed (the file opens with a comment saying so, which Gov
+    Hub's parse_block skips because it is not a term passage).
     """
-    defined = sorted((e for e in ents if e.best.strength >= 3), key=lambda e: alpha_key(e.term))
-    keys = {e.key: e.term for e in defined}
-    parts = ["## Glossary"]
-    for e in defined:
+    defined = block_entries(ents)
+    keys = {e.key: e.term for e, _ in defined}
+    parts = [f"<!-- {CANDIDATE_NOTE} Generated by scripts/dp_glossary_draft.py from chapter text. "
+             "Do not file these as they stand: a person reviews and rewords each entry first. -->",
+             "## Glossary"]
+    for e, hit in defined:
         see = e.see_also or [t for k, t in keys.items() if k != e.key and (
             re.search(r"(^|\s)" + re.escape(e.key) + r"($|\s)", k) or re.search(r"(^|\s)" + re.escape(k) + r"($|\s)", e.key))]
-        line = f"**{e.term}**: {e.best.definition}"
+        line = f"**{e.term}**: {hit.definition}"
         if see:
             line += " *See also:* " + ", ".join(sorted(see, key=alpha_key)) + "."
         parts.append(line)
@@ -554,15 +665,17 @@ def render_chapter(dp: str, meta: dict, ents: list[Entry], texts: dict[str, str]
         "",
         f"> **Status:** machine draft for Version 1.1 co-editor review. Not part of Version 1.0.  ",
         f"> **Source:** {meta.get('label', dp)} (draft `{meta.get('draft_id', '?')}`), text fetched {meta.get('fetched_at', stamp)}.  ",
-        f"> **Method:** definitions are lifted from the chapter itself, with section references. "
-        f"Co-editors rewrite each into a plain-language definition, then mark it accept, edit or drop.",
+        f"> **Method:** candidates are lifted from the chapter itself, with section references. "
+        f"{CANDIDATE_NOTE} Co-editors rewrite each into a plain-language definition, "
+        f"then mark it accept, edit or drop.",
         "",
     ]
     if approved is None:
         lines += [
             f"The chapter has no `## Glossary` section yet. `{dp.lower()}-glossary-block.md` holds the "
-            f"{sum(1 for e in ents if e.best.strength >= 3)} explicitly defined terms below as a ready-to-propose "
-            "section, in alphabetical order. Entries marked *usage in context* need a definition written first.",
+            f"{len(block_entries(ents))} candidates below that passed the form check, in alphabetical order. "
+            "They are not reviewed: each needs a co-editor's wording before it is filed. Entries marked "
+            "*Needs a definition* say why they were kept out of the block.",
             "",
         ]
     else:
@@ -575,9 +688,13 @@ def render_chapter(dp: str, meta: dict, ents: list[Entry], texts: dict[str, str]
         ]
     lines += [f"{len(ents)} candidate terms.", ""]
     for e in ents:
-        h = e.best
+        h, problems = e.candidate()
         others = [d for d, t in texts.items() if d != dp and re.search(r"\b" + re.escape(re.sub(r"\s*\(.*?\)", "", e.term).lower()), t)]
-        label = "Draft definition" if h.strength >= 3 else "Usage in context (no explicit definition found)"
+        if problems:
+            label = ("Needs a definition; text lifted" if h.strength >= 3
+                     else "Needs a definition; usage in context")
+        else:
+            label = "Candidate definition (machine-extracted, not reviewed)"
         lines += [
             f"### {e.term}",
             "",
@@ -585,6 +702,10 @@ def render_chapter(dp: str, meta: dict, ents: list[Entry], texts: dict[str, str]
             "",
             f"- Source: {SOURCE_LABEL[h.source]} · used {e.count}× in {dp}"
             + (f" · also appears in {', '.join(sorted(others, key=dp_num))}" if others else ""),
+        ]
+        if problems:
+            lines.append("- Kept out of the block: " + "; ".join(problems))
+        lines += [
             "- Plain-language definition: _to be written by co-editors_",
             "- Review: [ ] accept  [ ] edit  [ ] drop",
             "",
@@ -706,6 +827,9 @@ def to_json(merged: list[dict], stamp: str) -> list[dict]:
             "version": "0.1.0",
             "status": "active" if home.best.source == "approved" else "draft",
             "machine_drafted": home.best.source == "machine",
+            # what a proposal seeded from this term must say about it (never "verbatim" = correct)
+            "review_note": None if home.best.source == "approved" else CANDIDATE_NOTE,
+            "form_problems": [] if home.best.source == "approved" else home.candidate()[1],
             "provenance": {
                 "home_chapter": m["home"],
                 "sources": [{"dp": e.dp, "section": e.best.section,

@@ -68,3 +68,11 @@ test('every book club meeting starts at 11 AM Pacific (Daveed, 15 Dec 2026)', ()
     assert.equal(hm, '11:00', meeting.id);
   }
 });
+
+test('21 December reads the applications chapter in the book (owner, 18 Dec 2026)', () => {
+  const dec21 = findBookClubMeeting(BOOK_CLUB.meetings, '2026-12-21');
+  assert.ok(dec21);
+  assert.ok(dec21.featured.some((f) => f.href === 'https://book.desirableproperties.org/viewer/applications'));
+  assert.ok(![...dec21.featured, ...dec21.badgeActivities].some((l) => /github\.com/i.test(l.href ?? '')), 'no GitHub links');
+  assert.equal(currentBookClubMeeting(BOOK_CLUB.meetings, at('2026-12-18T20:00:00Z')).id, '2026-12-21');
+});
