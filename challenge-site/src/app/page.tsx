@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { Suspense } from 'react';
 import Link from 'next/link';
 import ActivityToastHost from '@/components/ActivityToastHost';
 import ChallengeActivity from '@/components/ChallengeActivity';
@@ -115,10 +114,8 @@ export default async function Home() {
           <V1BookPanel />
         </div>
 
-        {/* Latest post from the gometa Substack (src/lib/estate-substack.ts); streams in, never holds up the page. */}
-        <Suspense fallback={null}>
-          <SubstackLatestPanel />
-        </Suspense>
+        {/* Estate panel: next Monday + events, latest gometa post, socials (public/estate/substack-panel.js). */}
+        <SubstackLatestPanel />
 
         {/* The Layered Web videos (src/data/layered-web-videos.ts) */}
         <section aria-labelledby="layered-web-videos-heading" className="border-b border-slate-800">

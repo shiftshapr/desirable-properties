@@ -1,0 +1,99 @@
+// Estate panel: next Meta-Layer Monday, featured-event carousel, and the "Follow us at" socials.
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { estateEvents, featuredEvents, nextMonday, pacificOffset, splitSubject } from '../src/lib/estate-events.ts';
+import { ESTATE_SOCIALS, estateSocialsFor } from '../src/lib/estate-social.ts';
+
+const SAT = new Date('2026-12-19T16:00:00Z'); // Saturday 19 Dec 2026, 8 AM PT
+
+const MONDAY_1214 = {
+  date: '2026-12-14',
+  title: 'Bridges',
+  subtitle: 'Bridges: the (context) bridge.',
+  startsAt: '2026-12-14T10:00:00-08:00',
+  endsAt: '2026-12-14T11:30:00-08:00',
+  lumaUrl: 'https://luma.com/pt5uhcqz',
+  pageHref: '/events/listening-2026-12-14',
+};
+const PLAN = [
+  { date: '2026-12-14', subject: 'Bridges: the (context) bridge', status: 'confirmed' },
+  { date: '2026-12-21', subject: 'Retrospective on the experiment: did it work? Keep, change or stop', status: 'confirmed' },
+  { date: '2026-12-28', subject: 'Year in retrospect', status: 'confirmed' },
+  { date: '2027-01-25', subject: 'What an agent can never do', status: 'proposed' },
+];
+
+test('Pacific offset follows US daylight time', () => {
+  assert.equal(pacificOffset('2026-12-21'), '-08:00');
+  assert.equal(pacificOffset('2026-07-06'), '-07:00');
+  assert.equal(pacificOffset('2027-03-08'), '-08:00'); // before the 2nd Sunday (14 Mar 2027)
+  assert.equal(pacificOffset('2027-03-15'), '-07:00');
+  assert.equal(pacificOffset('2026-11-02'), '-08:00'); // after the 1st Sunday (1 Nov 2026)
+});
+
+test('splits a plan subject at its first colon', () => {
+  assert.deepEqual(splitSubject('Year in retrospect'), { title: 'Year in retrospect', subtitle: '' });
+  assert.deepEqual(splitSubject('A: b: c'), { title: 'A', subtitle: 'B: c' });
+});
+
+test('next Monday: a confirmed plan subject when the last entry has passed', () => {
+  const ev = nextMonday([MONDAY_1214], PLAN, SAT);
+  assert.equal(ev.id, 'monday-2026-12-21');
+  assert.equal(ev.title, 'Retrospective on the experiment');
+  assert.equal(ev.startsAt, '2026-12-21T18:00:00.000Z');
+  assert.equal(ev.endsAt, '2026-12-21T19:30:00.000Z');
+  assert.equal(ev.url, '/calendar#planned-2026-12-21');
+  assert.equal(ev.label, 'Meta-Layer Monday');
+});
+
+test('next Monday: its own entry (with Luma) wins over the plan', () => {
+  const entry = { ...MONDAY_1214, date: '2026-12-21', title: 'Retro', startsAt: '2026-12-21T10:00:00-08:00', endsAt: '2026-12-21T11:30:00-08:00', lumaUrl: 'https://luma.com/abc' };
+  const ev = nextMonday([MONDAY_1214, entry], PLAN, SAT);
+  assert.equal(ev.title, 'Retro');
+  assert.equal(ev.url, 'https://luma.com/abc');
+  assert.equal(ev.cta, 'RSVP on Luma');
+});
+
+test('next Monday: stays on until it ends, then moves on; proposed subjects never show', () => {
+  const during = new Date('2026-12-21T19:00:00Z');
+  assert.equal(nextMonday([], PLAN, during).id, 'monday-2026-12-21');
+  const after = new Date('2026-12-21T19:31:00Z');
+  assert.equal(nextMonday([], PLAN, after).id, 'monday-2026-12-28');
+  assert.equal(nextMonday([], PLAN, new Date('2027-01-20T00:00:00Z')), null);
+});
+
+const SUMMIT = {
+  id: 'coordination-summit',
+  label: 'Coordination Summit',
+  title: 'Coordination Summit',
+  startsAt: '2027-01-15T09:00:00-08:00',
+  endsAt: '2027-01-15T17:00:00-08:00',
+  url: 'https://luma.com/summit',
+};
+
+test('featured events: lead time, end, bad URLs and site limits', () => {
+  assert.equal(featuredEvents([SUMMIT], SAT, 'themetalayer.org', 'gometa').length, 1);
+  assert.equal(featuredEvents([{ ...SUMMIT, showDaysBefore: 7 }], SAT, null, null).length, 0);
+  assert.equal(featuredEvents([SUMMIT], new Date('2027-01-16T02:00:00Z'), null, null).length, 0);
+  assert.equal(featuredEvents([{ ...SUMMIT, url: 'javascript:alert(1)' }], SAT, null, null).length, 0);
+  assert.equal(featuredEvents([{ ...SUMMIT, url: 'http://x.test' }], SAT, null, null).length, 0);
+  const limited = { ...SUMMIT, sites: ['layers'] };
+  assert.equal(featuredEvents([limited], SAT, 'themetalayer.org', 'gometa').length, 0);
+  assert.equal(featuredEvents([limited], SAT, 'canopi.live', 'layers').length, 1);
+  assert.equal(featuredEvents([{ ...SUMMIT, sites: ['themetalayer.org'] }], SAT, 'hub.themetalayer.org', 'gometa').length, 1);
+});
+
+test('carousel: Monday first, then featured events soonest first', () => {
+  const later = { ...SUMMIT, id: 'later', title: 'Later', startsAt: '2027-02-01T09:00:00-08:00', endsAt: '2027-02-01T10:00:00-08:00' };
+  const list = estateEvents({ mondays: [MONDAY_1214], plan: PLAN, featured: [later, SUMMIT], now: SAT, site: 'themetalayer.org', pub: 'gometa' });
+  assert.deepEqual(list.map((e) => e.id), ['monday-2026-12-21', 'featured-coordination-summit', 'featured-later']);
+  assert.equal(estateEvents({ mondays: [], plan: [], featured: [], now: SAT }).length, 0);
+});
+
+test('socials: ordered for engagement, empty accounts hidden, Substack points at the site publication', () => {
+  assert.equal(ESTATE_SOCIALS[0].key, 'substack');
+  assert.equal(ESTATE_SOCIALS[1].key, 'youtube');
+  const s = estateSocialsFor('https://bridgit.substack.com');
+  assert.ok(s.every((x) => x.href));
+  assert.equal(s[0].href, 'https://bridgit.substack.com');
+  assert.equal(ESTATE_SOCIALS[0].href, 'https://gometa.substack.com');
+});
