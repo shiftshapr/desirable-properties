@@ -30,3 +30,11 @@ Screenshots: `proof/estate-panel/desktop.png`, `desktop-carousel.png`, `desktop-
 ## Not yet proved
 
 Live on staging after merge: `curl -s 'https://staging.desirableproperties.org/api/estate/panel?site=themetalayer.org' | jq '.substack.post.title, .events[].title, [.socials[].name]'`.
+
+## Follow strip from the social canon (2026-12-19, second PR)
+
+Socials now come from Bridgit-DAO/meta-console `estate-canon/socials.yaml` (staging, 29548d7), copied by
+`challenge-site/scripts/sync-estate-socials.mjs` into `src/data/estate-socials.json` (public fields only).
+`npm run test:estate-substack` → 17 pass, 0 fail. For themetalayer.org the strip shows, in order: Substack (gometa),
+YouTube @meta-layer, LinkedIn The Meta-Layer, X @bridgitdao, Instagram @daveedbenjamin, TikTok @bridgitdao,
+Facebook daveedbenjamin333 (`proof/estate-panel/desktop.png`). Bluesky stays out until the canon marks it active.
