@@ -13,8 +13,11 @@ Rules (owner, 14 Dec 2026):
         (store or site down, ballot missing from the list, publish refused);
       * the job's own crash is alerted on that run, and `--watchdog` (its own cron line) alerts when the job has not
         finished a run for WATCHDOG_MIN minutes or a closed ballot is still unpublished at ALERT_MIN.
+    One alert per unpublished ballot (kind "not-published", whatever the cause, shared with the watchdog: if the job
+    alerted, the watchdog stays quiet) and one per job outage (a crash alert silences the watchdog's "not running").
+    "Published" means the public API shows ballot.publishedAt and the totals.
     Alerts go by the Zoho Mail API straight from box #2 (no box #1 hop); if Zoho fails, the box #1 notify relay is
-    tried, and a problem whose alert did not go out is retried on the next run. Each problem is alerted once.
+    tried, and an alert that did not go out is retried on the next run.
 
 For each session ballot (from `ballot-admin.mjs list --json`, which reads the session registry):
   - asks production Gov Hub for the ballot's state (ballot-admin status, on box #1);
@@ -194,12 +197,14 @@ def summary(res):
     return '\n'.join(lines)
 
 def verify(slug, tries=None):
-    """Public totals, retried: the site can lag the store by a few seconds after a publish."""
+    """The public API's totals, once it shows the ballot as published (ballot.publishedAt set and results present);
+    retried, since the site can lag the store by a few seconds after a publish. None until then."""
     tries = VERIFY_TRIES if tries is None else tries
     for i in range(tries):
         try:
-            res = api_results(slug)
-            if res: return res
+            d = api_get(slug)
+            res, pub = d.get('results'), d.get('ballot') or {}
+            if res and pub.get('publishedAt'): return res
         except Exception as e: log(slug, 'api check failed', e)
         if i < tries - 1: SLEEP(VERIFY_WAIT)
     return None
@@ -220,9 +225,11 @@ def send_results(slug, close, res, late=False):
     if late: text += "\n\n(Sent late: the publish went through, but the first check of the public page ran before the totals showed.)"
     return notify(f'DP ballot results published: {slug}', text)
 
-def not_published(state, slug, close, kind, problem):
+NOT_PUBLISHED = 'not-published'  # one alert per ballot, whatever the cause; the watchdog uses the same kind
+
+def not_published(state, slug, close, problem):
     log(slug, 'problem:', problem)
-    return alert(state, slug, kind, f'DP ballot NOT published: {slug}',
+    return alert(state, slug, NOT_PUBLISHED, f'DP ballot NOT published: {slug}',
                  f'The {slug} ballot closed {pacific(close)} but its results are not published: {problem}.\n\n'
                  f'The close-out job on box #2 keeps retrying every 5 minutes (log: ~/handoff/dp-ballot-closeout/job.log).\n'
                  f'Publish by hand on box #1: {ADMIN} publish --store govhub --slug {slug} --prod\n{SITE}/events/{slug}')
@@ -361,7 +368,7 @@ def main(now=None):
                     settings_after_publish(slug)
                     continue
                 if res: log(slug, 'published', published_at, '- results email not sent; retrying next run'); continue
-                if late: not_published(state, slug, close, 'not-visible', f'published at {published_at} but the public page still shows no results')
+                if late: not_published(state, slug, close, f'published at {published_at} but the public page still shows no results')
                 else: log(slug, 'published', published_at, '- totals not visible yet')
                 continue
             if now < close + dt.timedelta(minutes=GRACE_MIN):
@@ -370,7 +377,7 @@ def main(now=None):
             if st is None:
                 why = ('neither the vote store (production Gov Hub) nor the public site answered' if pub is None
                        else 'the vote store (production Gov Hub) did not answer and the public page shows no published results')
-                if late: not_published(state, slug, close, 'store-down', why)
+                if late: not_published(state, slug, close, why)
                 else: log(slug, why, '- retrying next run')
                 continue
             log(slug, 'closed at', iso(close), 'with', st.get('voters'), 'voters: publishing')
@@ -380,7 +387,7 @@ def main(now=None):
             log(slug, 'publish exit', code, out.strip().splitlines()[-1:])
             if code != 0:
                 # A failed attempt is alerted on this run, not after a wait.
-                not_published(state, slug, close, 'publish-failed', f'publishing failed (exit {code}): {(out or err).strip()[-300:]}')
+                not_published(state, slug, close, f'publishing failed (exit {code}): {(out or err).strip()[-300:]}')
                 continue
             done[slug] = iso(now)  # published; finished only once the email below has gone
             res = verify(slug)
@@ -392,8 +399,20 @@ def main(now=None):
                 log(slug, 'published_unverified: public totals not visible yet' if not res else 'results email not sent',
                     '- next run re-checks')
         state['_last_ok'] = iso(utcnow())
+        state.setdefault('_alerted', {}).pop('_job', None)  # a full run: a later crash is alerted afresh
     finally:
         if not DRY: save(state)
+
+def crashed(e):
+    """The job's own crash: alerted once until a run finishes again (not every 5 minutes)."""
+    try:
+        state = load(STATE)
+    except ValueError:
+        state = {}
+    if alert(state, '_job', 'crash', 'DP ballot close-out job failed',
+             f'The close-out job on box #2 stopped with: {e}\nIt retries every 5 minutes; you will not get this again '
+             'until it has finished a run.\nLog: ~/handoff/dp-ballot-closeout/job.log') and not DRY:
+        save(state)
 
 def load(path):
     if not os.path.exists(path): return {}
@@ -422,7 +441,10 @@ def watchdog(now=None):
     mine = load(WATCHDOG_STATE)
     last = state.get('_last_ok')
     stale = last is None or now - t(last) > dt.timedelta(minutes=WATCHDOG_MIN)
-    if stale:
+    job_alerted = (state.get('_alerted') or {})
+    if stale and job_alerted.get('_job'):
+        pass  # the job already sent its own crash alert for this outage: one alert, not two
+    elif stale:
         alert(mine, '_job', f'stale:{last}', 'DP ballot close-out job is not running',
               f"The ballot close-out job on box #2 has not finished a run since {last or 'ever'} "
               f'(it runs every 5 minutes). Ballots that close now will not be published.\n'
@@ -432,8 +454,9 @@ def watchdog(now=None):
     emailed = state.get('_emailed', {})
     for slug, c in (state.get('_close') or {}).items():
         close = t(c)
+        if NOT_PUBLISHED in (job_alerted.get(slug) or []): continue  # the job already alerted this ballot
         if slug in emailed or not (close + dt.timedelta(minutes=ALERT_MIN) <= now < close + dt.timedelta(days=7)): continue
-        alert(mine, slug, 'watchdog-unpublished', f'DP ballot NOT published: {slug}',
+        alert(mine, slug, NOT_PUBLISHED, f'DP ballot NOT published: {slug}',
               f'The {slug} ballot closed {pacific(close)} and no results email has gone out yet (watchdog).\n'
               f'Log: ~/handoff/dp-ballot-closeout/job.log\n{SITE}/events/{slug}')
     if not DRY: save(mine, WATCHDOG_STATE)
@@ -450,5 +473,5 @@ if __name__ == '__main__':
     try: main()
     except Exception as e:
         log('error:', e)
-        notify('DP ballot close-out job failed', f'The close-out job on box #2 stopped with: {e}\nLog: ~/handoff/dp-ballot-closeout/job.log')
+        crashed(e)
         sys.exit(1)
