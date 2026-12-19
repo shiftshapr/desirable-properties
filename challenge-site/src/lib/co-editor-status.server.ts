@@ -1,3 +1,4 @@
+import { swr } from '@/lib/swr-cache';
 import { fetchReadinessBoard } from '@/lib/v1-readiness.server';
 import { openProposalCountsByDp } from '@/lib/open-proposals.server';
 import { coEditorCountFromDetail } from '@/lib/workgroup-roster-nudge';
@@ -13,34 +14,12 @@ export type CoEditorStatus = {
   openByDp: Map<string, number>;
 };
 
-const FRESH_MS = 2 * 60_000;
-let last: { at: number; value: CoEditorStatus | null } | null = null;
-let refreshing: Promise<CoEditorStatus | null> | null = null;
-
-function refresh(): Promise<CoEditorStatus | null> {
-  refreshing ??= readCoEditorStatus()
-    .then((value) => {
-      // Keep the last good answer when Gov Hub is down, rather than blanking the numbers.
-      if (value || !last?.value) last = { at: Date.now(), value };
-      return value ?? last?.value ?? null;
-    })
-    .finally(() => {
-      refreshing = null;
-    });
-  return refreshing;
-}
-
 /**
- * Live co-editor seats and open proposals, cached in memory. Gov Hub readiness plus one read per DP can take seconds,
- * so after the first read a page gets the last answer at once and a stale one is refreshed in the background.
+ * Live co-editor seats and open proposals, cached in memory (fresh 2 min, then stale while one refresh runs; a failed
+ * read keeps the last good answer). Pages show it inside <Suspense> so a cold read never holds them up.
  */
 export async function coEditorStatus(): Promise<CoEditorStatus | null> {
-  if (last && Date.now() - last.at < FRESH_MS) return last.value;
-  if (last?.value) {
-    void refresh().catch(() => null);
-    return last.value;
-  }
-  return refresh();
+  return swr('co-editor-status', readCoEditorStatus, { freshMs: 2 * 60_000, isBad: (v) => v === null });
 }
 
 /** Live co-editor seats (Gov Hub readiness) and open proposals (Gov Hub pending + unfiled book posts). */

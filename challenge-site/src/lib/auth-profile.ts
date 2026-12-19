@@ -1,3 +1,4 @@
+import { swr } from '@/lib/swr-cache';
 import type { HermesSession } from '@/lib/auth-session';
 import { isSyntheticAvatarUrl, normalizeProfileImageForSession } from '@/lib/avatar';
 import {
@@ -77,12 +78,23 @@ async function fetchCanopiUserProfileByHandle(
   }
 }
 
+/**
+ * The layout calls this on every page for a signed-in visitor (to keep the avatar and Canopi id current). The Canopi
+ * lookup can make up to three calls of 8 s each, so it is cached per user (fresh 10 min) and a page waits at most
+ * 1 s for it when nothing is cached; the lookup then finishes for the next page.
+ */
 export async function refreshSessionFromCanopi(session: HermesSession): Promise<{
   profileImage: string | null;
   canopiUserId: string | null;
   changed: boolean;
 } | null> {
-  const canopiUser = await resolveCanopiUser(session);
+  const key = `canopi-user:${session.canopiUserId || session.userId || session.username}`;
+  const canopiUser = await swr(key, () => resolveCanopiUser(session), {
+    freshMs: 10 * 60_000,
+    waitMs: 1000,
+    fallback: null,
+    isBad: (u) => !u?.id,
+  });
   if (!canopiUser?.id) return null;
 
   const profileImage = pickProfileImage(canopiUser.avatarUrl, session.profileImage);
