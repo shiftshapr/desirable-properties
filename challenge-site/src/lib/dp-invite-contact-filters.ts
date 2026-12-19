@@ -1,28 +1,39 @@
 import type { AdminInviteSendRecord } from '@/lib/admin-invite-api';
-import proposedOrgHidesData from '@/data/dp-invite-proposed-org-hides.json';
 
-export type ProposedOrgHideEntry = {
-  name: string;
-  email: string;
-  reason: string;
-};
-
-export type ProposedOrgHidesBundle = {
-  generated_at: string;
+export type ProposedOrgHideCatalog = {
+  generatedAt: string | null;
   count: number;
-  entries: ProposedOrgHideEntry[];
+  emails: ReadonlySet<string>;
+  reasonsByEmail: ReadonlyMap<string, string>;
 };
 
-const proposedBundle = proposedOrgHidesData as ProposedOrgHidesBundle;
+export const EMPTY_PROPOSED_ORG_HIDE_CATALOG: ProposedOrgHideCatalog = {
+  generatedAt: null,
+  count: 0,
+  emails: new Set(),
+  reasonsByEmail: new Map(),
+};
 
-/** Lowercased emails from the reviewed proposed-hide list (see meta-console/docs/EMAIL-INVITES-PROPOSED-HIDES.md). */
-export const PROPOSED_ORG_HIDE_EMAILS: ReadonlySet<string> = new Set(
-  proposedBundle.entries.map((row) => row.email.trim().toLowerCase()),
-);
-
-export const PROPOSED_ORG_HIDE_COUNT = proposedBundle.count;
-
-export const PROPOSED_ORG_HIDE_GENERATED_AT = proposedBundle.generated_at;
+export function proposedOrgHideCatalogFromEntries(
+  generatedAt: string | null | undefined,
+  entries: Array<{ email: string; reason?: string | null }>,
+): ProposedOrgHideCatalog {
+  const emails = new Set<string>();
+  const reasonsByEmail = new Map<string, string>();
+  for (const row of entries) {
+    const email = (row.email || '').trim().toLowerCase();
+    if (!email.includes('@')) continue;
+    emails.add(email);
+    const reason = (row.reason || '').trim();
+    if (reason) reasonsByEmail.set(email, reason);
+  }
+  return {
+    generatedAt: generatedAt?.trim() || null,
+    count: emails.size,
+    emails,
+    reasonsByEmail,
+  };
+}
 
 const RECENT_SEND_STATUSES = new Set(['sent', 'client_prepared']);
 
@@ -62,16 +73,21 @@ export function wasSentWithinDays(
   return nowMs - sentAt < windowMs;
 }
 
-export function isProposedOrgHide(email: string | null | undefined): boolean {
+export function isProposedOrgHide(
+  email: string | null | undefined,
+  catalog: ProposedOrgHideCatalog,
+): boolean {
   const normalized = normalizeInviteEmail(email);
-  return Boolean(normalized && PROPOSED_ORG_HIDE_EMAILS.has(normalized));
+  return Boolean(normalized && catalog.emails.has(normalized));
 }
 
-export function proposedOrgHideReason(email: string | null | undefined): string | null {
+export function proposedOrgHideReason(
+  email: string | null | undefined,
+  catalog: ProposedOrgHideCatalog,
+): string | null {
   const normalized = normalizeInviteEmail(email);
   if (!normalized) return null;
-  const entry = proposedBundle.entries.find((row) => row.email === normalized);
-  return entry?.reason ?? null;
+  return catalog.reasonsByEmail.get(normalized) ?? null;
 }
 
 export type InviteListFilterOptions = {
@@ -79,13 +95,14 @@ export type InviteListFilterOptions = {
   recentSendDays: number;
   hideOrgAddresses: boolean;
   sendIndex: Map<string, number>;
+  proposedOrgHides: ProposedOrgHideCatalog;
 };
 
 export function passesInviteListFilters(
   email: string | null | undefined,
   opts: InviteListFilterOptions,
 ): boolean {
-  if (opts.hideOrgAddresses && isProposedOrgHide(email)) return false;
+  if (opts.hideOrgAddresses && isProposedOrgHide(email, opts.proposedOrgHides)) return false;
   if (opts.excludeRecentSends && wasSentWithinDays(email, opts.sendIndex, opts.recentSendDays)) {
     return false;
   }
