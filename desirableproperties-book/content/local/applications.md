@@ -1,4 +1,4 @@
-<!-- Not on Gov Hub yet: copied from docs/applications-chapter/APPLICATIONS-CHAPTER-DRAFT.md on 2026-12-17, with the figures pointed at /content/local/assets/apps/. Once the chapter is filed, its ML number goes in sources-sat.json and the rail sync takes this file over. -->
+<!-- govhub-sync: ml=ML-Draft-060 revision=00 submission=cb34f7aa-7da3-49fa-b291-59d6e2a319ad hash=cd9af4e86e6bdffa synced=2026-12-19T11:14:03Z -->
 # **What Becomes Possible: Applications Across the Properties**
 
 *Proposed chapter for Version 1.1 of The Layered Web, approved by the 30 November 2026 ballot (24 to 0; results read out on 7 December). Placement proposed: after DP24, as the closing chapter of the book. Draft r00, open for community review.*
@@ -11,7 +11,7 @@ This chapter shows that meeting point. It describes the Overweb substrate, the c
 
 Like the Introduction, it is non-normative. It adds no property and no requirement, and it does not certify any application. An application described here is an example of the properties working together, not a statement that it satisfies them.
 
-![Three applications, one commons](/content/local/assets/apps/apps-four-on-one-layer.png)
+![Three applications, one commons](/content/local/assets/dp/apps-four-on-one-layer.png)
 
 *Figure: The Overweb substrate is the commons above the page, an overlay application environment. Canopi is an application above the page, to be re-engineered onto the substrate. Early Warning and a community-governed civic AI prototype are uses that bring the properties to a concrete problem.*
 
@@ -59,7 +59,7 @@ The Overweb is one of those layers. What sets it apart is its intent: it is the 
 
 The substrate is also not one application. It is meant to host many applications of every kind, including many applications like Canopi, built by different builders and chosen by the people who use them. Those applications draw on the substrate's shared services, such as identity, provenance and governance, rather than each building its own. No one of them is the Overweb, and none controls it.
 
-![The Overweb among the layers of the Metaweb](/content/local/assets/apps/apps-layers-of-the-metaweb.png)
+![The Overweb among the layers of the Metaweb](/content/local/assets/dp/apps-layers-of-the-metaweb.png)
 
 *Figure: The Metaweb can hold many layers above the page. The Overweb is the one that sets out to afford basic human digital rights, and it hosts many applications.*
 
@@ -74,7 +74,7 @@ The Overweb substrate is shaped by a circuit that runs from the Desirable Proper
 
 The circuit keeps running. When a property is revised, the requirements derived from it are revisited, and the decisions and code that depend on them follow. A property is never turned straight into code: it passes through requirements the community can read, contest and set.
 
-![From properties to code](/content/local/assets/apps/apps-dp-to-code.png)
+![From properties to code](/content/local/assets/dp/apps-dp-to-code.png)
 
 *Figure: The DP-to-code circuit (section 2.3). Each step is published, and the community is in the loop at every one.*
 
@@ -149,7 +149,7 @@ Each alert is a card with context. It shows the alert level, the source, the loc
 
 Micah has proposed a small pilot: one live public source per country, clearly labelled as testing, with a small group.
 
-![Alerts that carry their proof](/content/local/assets/apps/apps-early-warning-card.png)
+![Alerts that carry their proof](/content/local/assets/dp/apps-early-warning-card.png)
 
 *Figure: One alert card. Each field answers a question a person asks before acting: what level, from whom, where, when, and how it was checked.*
 
@@ -194,7 +194,7 @@ AI would help "summarize evidence, explain proposals, translate information, ide
 
 A city would begin with one clearly defined challenge. Residents and experts identify the problem, set safeguards, decide what to test and define measurable outcomes. The work follows a transparent cycle: **Listen → Deliberate → Prototype → Test → Measure → Improve.** "Participation should be voluntary, accessible, and welcoming to people with different backgrounds, beliefs, abilities, and levels of technological understanding." Findings, disagreements, limitations and lessons are documented so the community can evaluate results and revise its approach.
 
-![The civic prototype cycle](/content/local/assets/apps/apps-civic-branch-cycle.png)
+![The civic prototype cycle](/content/local/assets/dp/apps-civic-branch-cycle.png)
 
 *Figure: The cycle from Laura Del Campo's proposal. People govern every step; AI assists with understanding and coordination.*
 
