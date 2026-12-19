@@ -17,6 +17,7 @@ import { WORKGROUPS_LIST_HREF } from '@/lib/routes';
 import { workgroupPrimaryHref } from '@/lib/workgroup-links';
 import type { Metadata } from 'next';
 import V1PhaseText from '@/components/v1/V1PhaseText';
+import { V1_LAUNCH_EVENT_PATH } from '@/lib/v1-launch-event';
 
 export const dynamic = 'force-dynamic';
 
@@ -184,6 +185,52 @@ export default async function StartHerePage() {
               Why this exists
             </a>
           </div>
+        </div>
+      </section>
+
+      {/* Three small steps for a first week (Daveed, 19 Dec 2026: make it less daunting for someone new). */}
+      <section id="first-week" aria-labelledby="first-week-heading" className="scroll-mt-20 border-b border-slate-800 bg-slate-950">
+        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+          <h2 id="first-week-heading" className="text-3xl font-bold text-white">Your first week, in three steps</h2>
+          <p className="mt-3 max-w-3xl text-lg text-slate-400">No sign-up needed to begin. Each step takes a few minutes.</p>
+          <ol className="mt-8 grid gap-4 md:grid-cols-3">
+            <li className="flex flex-col gap-2 rounded-xl border border-slate-800 bg-slate-900/60 p-6">
+              <span className="text-sm font-semibold text-cyan-300">Step 1</span>
+              <h3 className="text-xl font-semibold text-white">Get the idea</h3>
+              <p className="flex-1 text-sm leading-relaxed text-slate-400">
+                Watch the 57-second launch, then skim what a Desirable Property is.
+              </p>
+              <div className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+                <Link href={V1_LAUNCH_EVENT_PATH} className="text-cyan-300 hover:text-cyan-200">Watch the launch →</Link>
+                <Link href="/about" className="text-cyan-300 hover:text-cyan-200">What DPs are →</Link>
+              </div>
+            </li>
+            <li className="flex flex-col gap-2 rounded-xl border border-slate-800 bg-slate-900/60 p-6">
+              <span className="text-sm font-semibold text-cyan-300">Step 2</span>
+              <h3 className="text-xl font-semibold text-white">Come on Monday</h3>
+              <p className="flex-1 text-sm leading-relaxed text-slate-400">
+                One idea, discussed together, then a vote. First-timers are welcome to just listen.
+              </p>
+              <div className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+                <Link href="/this-week" className="text-cyan-300 hover:text-cyan-200">This week →</Link>
+                <Link href="/people" className="text-cyan-300 hover:text-cyan-200">Who comes →</Link>
+              </div>
+            </li>
+            <li className="flex flex-col gap-2 rounded-xl border border-slate-800 bg-slate-900/60 p-6">
+              <span className="text-sm font-semibold text-cyan-300">Step 3</span>
+              <h3 className="text-xl font-semibold text-white">Say one small yes</h3>
+              <p className="flex-1 text-sm leading-relaxed text-slate-400">
+                Send a note to the meeting, vote on this week&apos;s ballot, or comment on a chapter.
+              </p>
+              <div className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+                <Link href="/send-a-note" className="text-cyan-300 hover:text-cyan-200">Send a note →</Link>
+                <Link href="/ballots" className="text-cyan-300 hover:text-cyan-200">Ballots →</Link>
+                <DiscussPatchLink href={bookDiscussHref()} className="text-cyan-300 hover:text-cyan-200">
+                  Comment on the book →
+                </DiscussPatchLink>
+              </div>
+            </li>
+          </ol>
         </div>
       </section>
 

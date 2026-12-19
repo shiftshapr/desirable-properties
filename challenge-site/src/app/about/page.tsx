@@ -1,5 +1,8 @@
 import Link from 'next/link';
 import DiscussPatchLink from '@/components/DiscussPatchLink';
+import HubCards from '@/components/hubs/HubCards';
+import NorthStarServicesPanel from '@/components/NorthStarServicesPanel';
+import { HUBS } from '@/lib/hubs';
 import {
   bookIntroDiscussHref,
   DESIRABLE_PROPERTIES_BOOK_HOST,
@@ -39,7 +42,7 @@ export default function AboutPage() {
   return (
     <main className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
         <Link href="/" className="text-sm text-cyan-300 hover:text-cyan-200">
-          ← Back to the Challenge
+          ← Home
         </Link>
 
         <header className="mt-8 border-b border-slate-800 pb-10">
@@ -66,6 +69,16 @@ export default function AboutPage() {
             Read the full chapter on Gov Hub
           </a>
         </header>
+
+        {/* The About hub's options (src/lib/hubs.ts): the header's "About" lands here. */}
+        <nav aria-labelledby="about-hub-heading" className="mt-10 border-b border-slate-800 pb-10">
+          <h2 id="about-hub-heading" className="text-2xl font-bold text-white">
+            Find your way
+          </h2>
+          <div className="mt-6">
+            <HubCards options={HUBS.about.options.filter((o) => o.href !== '/about')} headingLevel="h3" />
+          </div>
+        </nav>
 
         <div className="mt-12 space-y-14">
           <Section id="relationships" title="Related programs">
@@ -289,6 +302,10 @@ export default function AboutPage() {
             </Link>
           </div>
         </footer>
+        {/* "Use this method for your field" (moved here from the home page, 19 Dec 2026). */}
+        <div className="mt-14 overflow-hidden rounded-xl border border-slate-800">
+          <NorthStarServicesPanel />
+        </div>
     </main>
   );
 }

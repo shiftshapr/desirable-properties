@@ -2,37 +2,27 @@ import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import Link from 'next/link';
 import ActivityToastHost from '@/components/ActivityToastHost';
-import ChallengeActivity from '@/components/ChallengeActivity';
-import DiscussPatchLink from '@/components/DiscussPatchLink';
-import CurrentSessionHomePanel from '@/components/CurrentSessionHomePanel';
 import DPCardGrid from '@/components/DPCardGrid';
 import LayerHero from '@/components/LayerHero';
-import StartHereHomePanel from '@/components/StartHereHomePanel';
-import LayeredWebVideoCarousel from '@/components/LayeredWebVideoCarousel';
 import V1BookPanel from '@/components/V1BookPanel';
 import SubstackLatestPanel from '@/components/SubstackLatestPanel';
-import NorthStarServicesPanel from '@/components/NorthStarServicesPanel';
-import { layeredWebVideosAt } from '@/data/layered-web-videos';
-import { V1_LAUNCH_EVENT_PATH, V1_LAUNCH_SHORT } from '@/lib/v1-launch-event';
+import ThisWeekCard from '@/components/hubs/ThisWeekCard';
+import WhoComes from '@/components/hubs/WhoComes';
+import DiscussPatchLink from '@/components/DiscussPatchLink';
+import { V1_LAUNCH_EVENT_PATH } from '@/lib/v1-launch-event';
 import WorkgroupCountdownOverlay from '@/components/WorkgroupCountdownOverlay';
 import RevealOnScroll from '@/components/motion/RevealOnScroll';
 import MetaLayerWaitlistPopup from '@/components/MetaLayerWaitlistPopup';
 import { fetchUnifiedActivity } from '@/lib/activity-feed';
-import {
-  fetchChallengeWorkgroups,
-  fetchMetaLayerWaitlist,
-  govhubUrl,
-  bookDiscussHref,
-  DESIRABLE_PROPERTIES_BOOK_HOST,
-} from '@/lib/govhub';
-import { WORKGROUPS_LIST_HREF } from '@/lib/routes';
+import { fetchChallengeWorkgroups, fetchMetaLayerWaitlist } from '@/lib/govhub';
+import { HUB_ORDER, HUBS, type HubOption } from '@/lib/hubs';
 import { pageOpenGraph } from '@/lib/site-metadata';
+import { thisWeekNow } from '@/lib/this-week.server';
 import localData from '../data/desirable-properties.json';
-import V1PhaseText from '@/components/v1/V1PhaseText';
 
 export const revalidate = 0;
 
-// Visible copy and <title> unchanged; link previews announce the released Version 1.0.
+// Link previews announce the released Version 1.0.
 export const metadata: Metadata = {
   openGraph: pageOpenGraph({
     title: 'The Layered Web, Version 1.0 | Desirable Properties',
@@ -42,15 +32,31 @@ export const metadata: Metadata = {
   }),
 };
 
-const MISSING_ITEMS = [
-  'Candidate DPs',
-  'Missing requirements',
-  'Emerging challenges',
-  'New implementation opportunities',
+/** How many property cards show before "See all 24". */
+const DP_PREVIEW = 6;
+
+function TileLink({ option, sessionHref }: { option: HubOption; sessionHref: string }) {
+  const href = option.href === '/current_session' ? sessionHref : option.href;
+  const className = 'text-sm text-cyan-300 hover:text-cyan-100';
+  if (option.discussPatch) return <DiscussPatchLink href={href} className={className}>{option.title}</DiscussPatchLink>;
+  if (option.external) {
+    return (
+      <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
+        {option.title}
+      </a>
+    );
+  }
+  return <Link href={href} className={className}>{option.title}</Link>;
+}
+
+const START_TILE_LINKS: HubOption[] = [
+  { title: 'What this is, in 2 minutes', text: '', href: '/start-here', cta: '' },
+  { title: 'Come to a Monday session', text: '', href: '/this-week', cta: '' },
 ];
 
 export default async function Home() {
   const now = new Date();
+  const week = await thisWeekNow();
   const [activity, workgroups, metaLayerWaitlist] = await Promise.all([
     fetchUnifiedActivity(12).catch(() => [] as Awaited<ReturnType<typeof fetchUnifiedActivity>>),
     fetchChallengeWorkgroups().catch(() => [] as Awaited<ReturnType<typeof fetchChallengeWorkgroups>>),
@@ -58,7 +64,6 @@ export default async function Home() {
   ]);
 
   const dps = localData.desirable_properties;
-  const activeWorkgroups = workgroups.filter((wg) => wg.status === 'active').length;
 
   return (
     <main>
@@ -70,46 +75,62 @@ export default async function Home() {
           <WorkgroupCountdownOverlay initialNow={now.toISOString()} />
         </div>
 
-        <LayerHero workgroupHref={WORKGROUPS_LIST_HREF} />
+        <LayerHero launchHref={V1_LAUNCH_EVENT_PATH} />
 
-        {/* The current community session (src/lib/current-session.ts). */}
-        <CurrentSessionHomePanel now={now} />
-
-        {/* Version 1.0 launch: the 57-second short (click to play, captions burned in) and the launch event page. */}
-        <section aria-labelledby="v1-launch-short-heading" className="border-b border-slate-800 bg-slate-900/60">
-          <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6" data-reveal>
-            <div className="grid gap-5 rounded-xl border border-amber-400/40 bg-amber-950/20 p-4 sm:p-5 md:grid-cols-[3fr_2fr] md:items-center md:gap-8">
-              <video
-                className="aspect-video w-full rounded-lg border border-slate-800 bg-black"
-                controls
-                preload="none"
-                playsInline
-                poster={V1_LAUNCH_SHORT.poster}
-                aria-label={V1_LAUNCH_SHORT.title}
-              >
-                <source src={V1_LAUNCH_SHORT.src} type="video/mp4" />
-                <a href={V1_LAUNCH_SHORT.src}>Download the launch short (MP4)</a>
-              </video>
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-300">
-                  Version 1.0 launch · 13 November 2026
-                </p>
-                <h2 id="v1-launch-short-heading" className="mt-2 text-xl font-semibold text-white sm:text-2xl">
-                  The launch in {V1_LAUNCH_SHORT.seconds} seconds
-                </h2>
-                <p className="mt-2 text-sm text-slate-300">
-                  Watch the full video, read the summary and transcript on the launch event page.
-                </p>
-                <Link
-                  href={V1_LAUNCH_EVENT_PATH}
-                  className="mt-4 inline-block rounded-lg border border-amber-400/50 px-4 py-2 text-sm font-medium text-amber-200 no-underline hover:border-amber-300/80 hover:text-amber-100"
-                >
-                  Launch event →
-                </Link>
-              </div>
-            </div>
+        {/* Where the weekly loop stands (src/lib/this-week.ts): meeting, record, screening, vote, results. */}
+        <section aria-label="This week" className="border-b border-slate-800 bg-slate-950">
+          <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+            <ThisWeekCard status={week} now={now} />
           </div>
         </section>
+
+        {/* The same five places as the header (src/lib/hubs.ts), so the home page teaches the menu. */}
+        <section aria-labelledby="ways-in-heading" className="border-b border-slate-800 bg-slate-900/40">
+          <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+            <div data-reveal>
+              <h2 id="ways-in-heading" className="text-3xl font-bold text-white">Choose your way in</h2>
+              <p className="mt-3 max-w-2xl text-slate-400">
+                The same five places as the menu at the top. Each one opens a page of options.
+              </p>
+            </div>
+            <ul data-reveal-stagger className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+              {HUB_ORDER.map((key) => {
+                const hub = HUBS[key];
+                const start = key === 'start';
+                const links = start ? START_TILE_LINKS : hub.options.filter((o) => o.onHome).slice(0, 2);
+                return (
+                  <li
+                    key={key}
+                    className={`flex flex-col gap-2 rounded-xl p-5 ${
+                      start ? 'border-2 border-cyan-400 bg-cyan-950/50' : 'border border-slate-800 bg-slate-900/70'
+                    }`}
+                  >
+                    <h3 className="text-lg font-semibold text-white">
+                      <Link href={hub.href} className="hover:text-cyan-100">
+                        {hub.label}
+                      </Link>
+                    </h3>
+                    <p className="text-sm leading-relaxed text-slate-400">{hub.short}.</p>
+                    <ul className="mt-auto space-y-1.5 pt-2">
+                      {links.map((option) => (
+                        <li key={option.title}>
+                          <TileLink option={option} sessionHref={week.session.href} />
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </section>
+
+        {/* A few of the people who come (from /people). */}
+        <div className="border-b border-slate-800">
+          <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6" data-reveal>
+            <WhoComes />
+          </div>
+        </div>
 
         <div data-reveal>
           <V1BookPanel />
@@ -120,219 +141,26 @@ export default async function Home() {
           <SubstackLatestPanel />
         </Suspense>
 
-        {/* The Layered Web videos (src/data/layered-web-videos.ts) */}
-        <section aria-labelledby="layered-web-videos-heading" className="border-b border-slate-800">
-          <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-            <div data-reveal>
-              <h2 id="layered-web-videos-heading" className="text-3xl font-bold text-white">The Layered Web</h2>
-              <p className="mt-3 max-w-2xl text-slate-400">
-                Short videos on why the web needs a layer above the page, and what the 24 properties are for.
-              </p>
-            </div>
-            <div className="mt-6" data-reveal>
-              <LayeredWebVideoCarousel videos={layeredWebVideosAt(now)} />
-            </div>
-          </div>
-        </section>
-
-        <div data-reveal>
-          <NorthStarServicesPanel />
-        </div>
-
-        <div data-reveal>
-          <StartHereHomePanel />
-        </div>
-
-        {/* What Are Desirable Properties? */}
-        <section className="border-b border-slate-800 bg-slate-900/40">
+        {/* Browse the DPs: the first few, the rest one click away (other pages link to /#dps). */}
+        <section id="dps" className="scroll-mt-20 border-b border-slate-800 bg-slate-900/40">
           <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-            <h2 data-reveal className="text-3xl font-bold text-white">What Are Desirable Properties?</h2>
-            <div data-reveal className="mt-6 max-w-3xl space-y-4 text-lg leading-relaxed text-slate-300">
-              <p>
-                Desirable Properties provide the shared design criteria for a Meta-Layer that
-                supports trust, agency, safety, accountability, contextual integrity, collective
-                intelligence, and human flourishing.
-              </p>
-              <p>
-                The challenge is to continually refine, test, and operationalize these properties
-                through governance, implementation, and real-world experimentation.{' '}
-                <Link href="/about" className="text-cyan-300 hover:text-cyan-200">
-                  Read the full framing on About
-                </Link>
-                .
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* Current DP Challenge */}
-        <section id="challenge" className="border-b border-slate-800">
-          <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-            <div data-reveal className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <h2 className="text-3xl font-bold text-white">Current DP Challenge</h2>
-                <p className="mt-3 max-w-2xl text-slate-400">
-                  <V1PhaseText
-                    before="Version 0.77 remains the working draft through Thursday. V1.0 releases Friday, November 13, 2026, 10–11 AM PT."
-                    during="Version 1.0 is live. The 0.77 working draft is the record that led here."
-                  />{' '}
-                  <Link href="/challenge#timeline" className="text-cyan-300 hover:text-cyan-200">
-                    View full timeline →
-                  </Link>
-                </p>
-              </div>
-              <div className="flex gap-6 text-sm text-slate-400">
-                <p>
-                  <span className="block text-2xl font-semibold text-white">{dps.length}</span>
-                  canonical DPs
-                </p>
-                <p>
-                  <span className="block text-2xl font-semibold text-white">{activeWorkgroups}</span>
-                  active workgroups
-                </p>
-              </div>
-            </div>
-            <div className="mt-10" data-reveal>
-              <h3 className="text-lg font-semibold text-white">Recent activity</h3>
-              <div className="mt-4">
-                <ChallengeActivity items={activity} />
-              </div>
-              <p className="mt-4 text-sm text-slate-500">
-                <Link href="/activity" className="text-cyan-300 hover:text-cyan-200">
-                  View full activity feed →
-                </Link>
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* Browse the DPs */}
-        <section id="dps" className="border-b border-slate-800 bg-slate-900/40">
-          <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-            <h2 data-reveal className="text-3xl font-bold text-white">Browse the DPs</h2>
-            <div className="mt-10">
-              <DPCardGrid localDps={dps} workgroups={workgroups} />
-            </div>
-          </div>
-        </section>
-
-        {/* Missing Something? */}
-        <section id="missing" className="border-b border-slate-800">
-          <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-            <div data-reveal>
-              <h2 className="text-3xl font-bold text-white">Missing Something?</h2>
-              <p className="mt-4 max-w-2xl text-lg text-slate-300">
-                The current DPs are not assumed to be complete.
-              </p>
-              <p className="mt-2 max-w-2xl text-lg font-medium text-white">
-                Have we missed a property?
-              </p>
-              <p className="mt-4 text-slate-400">Help identify:</p>
-            </div>
-            <ul data-reveal-stagger className="mt-4 grid gap-3 sm:grid-cols-2">
-              {MISSING_ITEMS.map((item) => (
-                <li
-                  key={item}
-                  className="rounded-lg border border-amber-900/40 bg-amber-950/20 px-4 py-3 text-amber-100/90"
-                >
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a
-                href={govhubUrl('/submit/?layer=the-metaweb')}
-                className="rounded-lg bg-cyan-700 px-5 py-3 text-sm font-medium text-white hover:bg-cyan-600"
-              >
-                Submit Candidate DP
-              </a>
-              <Link
-                href="/workgroups/dp-discovery"
-                className="rounded-lg border border-slate-700 px-5 py-3 text-sm font-medium text-slate-200 hover:border-slate-500"
-              >
-                DP Discovery workgroup
-              </Link>
-            </div>
-          </div>
-        </section>
-
-        {/* Two primary journeys, plus optional AI assist */}
-        <section>
-          <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-            <div data-reveal>
-              <h2 className="text-3xl font-bold text-white">Two Ways to Get Involved</h2>
-              <p className="mt-3 max-w-2xl text-slate-400">
-                New? Start on <Link href="/start-here" className="text-cyan-300 hover:text-cyan-200">Start Here</Link>.
-                Pick a path, or do both.
-              </p>
-            </div>
-            <ul data-reveal-stagger className="mt-10 grid gap-5 sm:grid-cols-3">
-              <li className="flex h-full flex-col rounded-xl border-2 border-violet-500/70 bg-violet-950/30 p-6">
-                <span className="text-2xl" aria-hidden>
-                  🤝
-                </span>
-                <h3 className="mt-3 text-lg font-semibold text-white">Collaborate page</h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-400">
-                  Join a DP workgroup workspace: Astra, Review (promote, then publish), and Canopi
-                  toward Version 1.0.
-                </p>
-                <Link
-                  href={WORKGROUPS_LIST_HREF}
-                  className="mt-5 inline-flex w-fit items-center rounded-lg bg-violet-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-violet-500"
-                >
-                  Browse Collaborate pages →
-                </Link>
-              </li>
-              <li className="flex h-full flex-col rounded-xl border border-slate-800 bg-slate-900/50 p-6">
-                <span className="text-2xl" aria-hidden>
-                  💬
-                </span>
-                <h3 className="mt-3 text-lg font-semibold text-white">Discuss &amp; Patch</h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-400">
-                  Chapter comments are live on {DESIRABLE_PROPERTIES_BOOK_HOST}. Passage-level patching
-                  on the book is coming soon.
-                </p>
-                <DiscussPatchLink
-                  href={bookDiscussHref()}
-                  className="mt-5 inline-flex w-fit items-center rounded-lg border border-slate-700 px-4 py-2.5 text-sm font-medium text-slate-200 hover:border-slate-500"
-                >
-                  Open the book →
-                </DiscussPatchLink>
-              </li>
-              <li className="flex h-full flex-col rounded-xl border border-slate-800 bg-slate-900/50 p-6">
-                <span className="text-2xl" aria-hidden>
-                  ✎
-                </span>
-                <h3 className="mt-3 text-lg font-semibold text-white">Optional: Deepi</h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-400">
-                  Compare your notes or papers with the current DPs in about ten minutes.
-                </p>
-                <Link
-                  href="/agent"
-                  className="mt-5 inline-flex w-fit items-center rounded-lg border border-slate-700 px-4 py-2.5 text-sm font-medium text-slate-200 hover:border-slate-500"
-                >
-                  Open Deepi →
-                </Link>
-              </li>
-            </ul>
-
-            <p className="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-500">
-              <Link href="/start-here" className="text-cyan-300 hover:text-cyan-200">
-                Start Here
-              </Link>
-              <Link href="/participate" className="text-slate-500 hover:text-slate-300">
-                More contribution paths
-              </Link>
-              <Link href="/challenge#timeline" className="hover:text-slate-300">
-                Challenge timeline
-              </Link>
-              <Link href="/about" className="hover:text-slate-300">
-                About the Challenge
-              </Link>
-              <Link href="/onchain" className="hover:text-slate-300">
-                On-chain provenance
+            <h2 data-reveal className="text-3xl font-bold text-white">The 24 properties</h2>
+            <p className="mt-3 max-w-2xl text-slate-400">
+              Shared design criteria for a layer above the web that supports trust, agency, safety and accountability.{' '}
+              <Link href="/about" className="text-cyan-300 hover:text-cyan-200">
+                What Desirable Properties are
               </Link>
             </p>
+            <div className="mt-10">
+              <DPCardGrid localDps={dps.slice(0, DP_PREVIEW)} workgroups={workgroups} />
+            </div>
+            <details className="group mt-8">
+              <summary className="inline-flex cursor-pointer list-none rounded-lg border border-slate-700 px-5 py-3 text-sm font-medium text-slate-100 hover:border-slate-500 group-open:mb-8">
+                <span className="group-open:hidden">See all {dps.length} properties</span>
+                <span className="hidden group-open:inline">Show fewer</span>
+              </summary>
+              <DPCardGrid localDps={dps.slice(DP_PREVIEW)} workgroups={workgroups} />
+            </details>
           </div>
         </section>
       </main>

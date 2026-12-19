@@ -53,19 +53,19 @@ async function main() {
     await page.click('ul[role=menu] a');
     await page.waitForURL((url) => url.pathname === href.split('#')[0], { timeout: 30_000 });
 
-    // Workgroups > "Collaborate pages" (/workgroups#workgroups) must scroll even when the address
+    // Community > "Workgroups" (/workgroups#workgroups) must scroll even when the address
     // already ends in that hash; the router treats that click as no change (15 Dec 2026).
     await page.goto(`${BASE_URL}/workgroups#workgroups`, { waitUntil: 'networkidle', timeout: 90_000 });
     await page.evaluate(() => window.scrollTo(0, 0));
-    await page.click('nav[aria-label=Main] button[aria-label="Workgroups menu"]');
-    await page.locator('ul[role=menu] a', { hasText: 'Collaborate pages' }).click();
+    await page.click('nav[aria-label=Main] button[aria-label="Community menu"]');
+    await page.locator('ul[role=menu] a', { hasText: /^Workgroups$/ }).click();
     await page.waitForFunction(
       () => Math.abs(document.getElementById('workgroups').getBoundingClientRect().top) < 120,
       null,
       { timeout: 5000 },
     );
 
-    console.log(`ok: ${plain} dropdowns with sidebar closed, ${pushed} with sidebar open; About > ${href} navigates; Collaborate pages scrolls on /workgroups#workgroups`);
+    console.log(`ok: ${plain} dropdowns with sidebar closed, ${pushed} with sidebar open; About > ${href} navigates; Community > Workgroups scrolls on /workgroups#workgroups`);
   } finally {
     await browser.close();
   }
