@@ -21,7 +21,14 @@ JOBS_NAME = "Claude (jobs)"
 # SHA-256 of the token in box2/box1 ~/.config/owner-replies/env (the token itself never leaves the boxes).
 JOBS_TOKEN_SHA256 = "47aedde5889642a28544c19e7cb83d1d627ba681d528e32fce6879c8c77aa791"
 
-# Secrets (wrangler secret put): SEND_TOKEN, ROUTINE_TOKEN, JOBS_TOKEN (box jobs)
+# Ops route /ops/* -> box2 dp-ops-agent (127.0.0.1:8787) through the private tunnel dp-ops-box2
+# (8e50e34d-98ff-488c-a5f7-fa18750b4bdb) and Workers VPC service dp-ops-agent. No public hostname.
+[[vpc_services]]
+binding = "OPS_VPC"
+service_id = "01a27649-d363-7653-a44f-e14e1f81bae0"
+
+# Secrets (wrangler secret put): SEND_TOKEN, ROUTINE_TOKEN, JOBS_TOKEN (box jobs),
+# OPS_AGENT_TOKEN (ops route)
 # Route: Email Routing rule "substack@reply.shiftshapr.com -> Worker substack-mail-relay" (dashboard).
 # HTTP: Custom domain relay.shiftshapr.com (or the workers.dev URL) for POST /send.
 
