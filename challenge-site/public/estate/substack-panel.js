@@ -81,11 +81,22 @@
     // "10:00 AM–11:30 AM PST" → "10:00–11:30 AM PST" when both share AM/PM.
     var m1 = t1.match(/ (AM|PM)$/);
     if (m1 && t2.indexOf(' ' + m1[1] + ' ') > 0) t1 = t1.replace(/ (AM|PM)$/, '');
+    if (ev.allDay) {
+      // A save-the-date: the day as the organisers set it (Pacific), no hours.
+      var pt = { timeZone: 'America/Los_Angeles' };
+      var g = function (o) { o.timeZone = pt.timeZone; return f(s, o); };
+      return {
+        wd: g({ weekday: 'short' }),
+        dd: g({ day: 'numeric' }),
+        mo: g({ month: 'short' }),
+        line: g({ weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }) + (ev.tentative ? ' \u00b7 Tentative' : ''),
+      };
+    }
     return {
       wd: f(s, { weekday: 'short' }),
       dd: f(s, { day: 'numeric' }),
       mo: f(s, { month: 'short' }),
-      line: f(s, { weekday: 'short', month: 'short', day: 'numeric' }) + ' \u00b7 ' + t1 + (t2 ? '\u2013' + t2 : ''),
+      line: f(s, { weekday: 'short', month: 'short', day: 'numeric' }) + ' \u00b7 ' + t1 + (t2 ? '\u2013' + t2 : '') + (ev.tentative ? ' \u00b7 Tentative' : ''),
     };
   }
 
