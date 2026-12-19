@@ -178,3 +178,15 @@ test('the attendance seed matches who spoke in each transcript in the repo', () 
     assert.ok(!s.names.some((n) => /@/.test(n)));
   }
 });
+
+test('Who comes shows only people who came to two or more sessions, most frequent first', async () => {
+  const { computeAttendance, repeatAttendees } = await import('../src/lib/introductions-core.ts');
+  const sessions = [
+    { session: 'listening-2026-11-30', names: ['Ada Lovelace', 'Once Only'], source: 't' },
+    { session: 'listening-2026-12-07', names: ['Ada Lovelace', 'Grace Hopper'], source: 't' },
+    { session: 'listening-2026-12-14', names: ['Ada Lovelace', 'Grace Hopper', 'New Person'], source: 't' },
+  ];
+  const shown = repeatAttendees(computeAttendance(sessions, []));
+  assert.deepEqual(shown.map((a) => a.name), ['Ada Lovelace', 'Grace Hopper']);
+  assert.equal(repeatAttendees(computeAttendance(sessions, []), 1).length, 1);
+});
