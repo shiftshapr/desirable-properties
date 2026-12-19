@@ -152,7 +152,8 @@ class Canvas:
         self.s = slide
 
     def text(self, x, y, w, h, t, size=24, color='ink', bold=False, font=BODY, align=PP_ALIGN.LEFT,
-             anchor=MSO_ANCHOR.TOP, upper=False, spacing=None, lines=None):
+             anchor=MSO_ANCHOR.TOP, upper=False, lines=None):
+        # No letter spacing: Google Slides collapses it on import (Daveed, 7 Dec 2026).
         tb = self.s.shapes.add_textbox(e(x), e(y), e(w), e(h))
         tf = tb.text_frame
         tf.word_wrap = True
@@ -167,8 +168,6 @@ class Canvas:
             r.font.color.rgb = rgb(C.get(color, color))
             r.font.bold = bold
             r.font.name = font
-            if spacing:
-                r._r.get_or_add_rPr().set('spc', str(spacing))
         return tb
 
     def shape(self, kind, x, y, w, h, fill=None, line=None, lw=2, txt=None, size=22, tcolor='ink', bold=True,
@@ -228,7 +227,7 @@ def background(slide):
 
 def header(cv, kicker, title, top=56):
     if kicker:
-        cv.text(80, top, 1440, 30, kicker, size=20, color='leaf', bold=True, upper=True, spacing=300)
+        cv.text(80, top, 1440, 30, kicker, size=20, color='leaf', bold=True, upper=True)
     cv.text(80, top + 38, 1440, 90, title, size=48, color='ink', bold=True, font=DISPLAY)
 
 
@@ -353,7 +352,7 @@ def fig_timeline(cv, f, box):
                  line='seed' if state == 'next' else 'line', lw=3, txt=mark[state] or str(i + 1), size=24,
                  tcolor='dark_ink' if state in ('done', 'now') else 'ink')
         cv.text(cx - col / 2 + 10, ly + 50, col - 20, 30, st['when'], size=18, color='seed', bold=True,
-                align=PP_ALIGN.CENTER, upper=True, spacing=100)
+                align=PP_ALIGN.CENTER, upper=True)
         cv.text(cx - col / 2 + 10, ly + 84, col - 20, 70, st['title'], size=24, bold=True, font=DISPLAY,
                 align=PP_ALIGN.CENTER)
         if st.get('text'):
@@ -382,7 +381,7 @@ FIGS = {'flow': fig_flow, 'rings': fig_rings, 'growth': fig_growth, 'ladder': fi
 # ---------------------------------------------------------------------------------------------------- slides
 def slide_title(cv, s):
     cv.shape(MSO_SHAPE.RECTANGLE, 0, 0, 24, H, fill='leaf')
-    cv.text(110, 220, 1400, 34, s.get('kicker', ''), size=24, color='leaf', bold=True, upper=True, spacing=300)
+    cv.text(110, 220, 1400, 34, s.get('kicker', ''), size=24, color='leaf', bold=True, upper=True)
     cv.text(110, 270, 1380, 260, s['title'], size=72, bold=True, font=DISPLAY)
     if s.get('subtitle'):
         cv.text(110, 560, 1380, 120, s['subtitle'], size=30, color='muted')
@@ -392,7 +391,7 @@ def slide_title(cv, s):
 def slide_section(cv, s):
     cv.shape(MSO_SHAPE.OVAL, 1000, 190, 520, 520, fill='leaf_soft')
     cv.shape(MSO_SHAPE.OVAL, 1140, 330, 240, 240, fill='leaf')
-    cv.text(110, 300, 1000, 34, s.get('kicker', ''), size=24, color='seed', bold=True, upper=True, spacing=300)
+    cv.text(110, 300, 1000, 34, s.get('kicker', ''), size=24, color='seed', bold=True, upper=True)
     cv.text(110, 350, 860, 200, s['title'], size=64, bold=True, font=DISPLAY)
     footer(cv, s)
 
@@ -427,7 +426,7 @@ def slide_agenda(cv, s):
 def slide_statement(cv, s):
     cv.text(110, 150, 160, 200, '“', size=220, color='seed', bold=True, font=DISPLAY)
     if s.get('kicker'):
-        cv.text(300, 170, 1200, 34, s['kicker'], size=22, color='leaf', bold=True, upper=True, spacing=300)
+        cv.text(300, 170, 1200, 34, s['kicker'], size=22, color='leaf', bold=True, upper=True)
     cv.text(300, 220, 1200, 420, s['quote'], size=44, bold=True, font=DISPLAY)
     if s.get('attribution'):
         cv.text(300, 680, 1200, 40, s['attribution'], size=24, color='muted')
