@@ -1,0 +1,4 @@
+{
+  "$comment": "Featured events for the estate panel's events carousel (public/estate/substack-panel.js), next to the next Meta-Layer Monday, which comes from src/lib/dp-roundups.ts and the session plan by itself. One entry per event: id (letters, digits, hyphens), title, startsAt (ISO with offset), url (https) are required; label (eyebrow, default 'Coming up'), subtitle, endsAt (default one hour), cta (button text, default 'Learn more'), image (https or a path on desirableproperties.org), sites (host suffixes or publication keys such as gometa or layers; omit for every estate site) and showDaysBefore (default 60) are optional. An event drops off once it ends. Edit by PR into staging.",
+  "events": []
+}

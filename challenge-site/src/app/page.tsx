@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { Suspense } from 'react';
 import Link from 'next/link';
 import ActivityToastHost from '@/components/ActivityToastHost';
 import DPCardGrid from '@/components/DPCardGrid';
@@ -136,10 +135,8 @@ export default async function Home() {
           <V1BookPanel />
         </div>
 
-        {/* Latest post from the gometa Substack (src/lib/estate-substack.ts); streams in, never holds up the page. */}
-        <Suspense fallback={null}>
-          <SubstackLatestPanel />
-        </Suspense>
+        {/* Estate panel: next Monday + events, latest gometa post, socials (public/estate/substack-panel.js). */}
+        <SubstackLatestPanel />
 
         {/* Browse the DPs: the first few, the rest one click away (other pages link to /#dps). */}
         <section id="dps" className="scroll-mt-20 border-b border-slate-800 bg-slate-900/40">
