@@ -64,7 +64,7 @@ const lastGood = new Map<string, { items: OpenItem[]; fetchedAt: string }>();
 
 async function fetchDocItems(mlNumber: string, timeoutMs: number): Promise<OpenItem[] | null> {
   try {
-    const res = await fetch(`${GOVHUB_PUBLIC_BASE_URL}/api/doc/draft/${encodeURIComponent(mlNumber)}/proposals/`, {
+    const res = await fetch(`${GOVHUB_PUBLIC_BASE_URL}/api/doc/draft/${encodeURIComponent(mlNumber)}/proposals/?status=pending`, {
       headers: { Accept: 'application/json' },
       next: { revalidate: 120 },
       signal: AbortSignal.timeout(timeoutMs),
