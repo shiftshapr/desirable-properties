@@ -5,26 +5,19 @@ Every listening-session pad (`/events/<slug>`, also reached from `/roundups/<dat
 record notes after a meeting, **add a concept visual wherever a picture helps people understand an important concept
 or idea from the meeting.** This is the default, not an extra.
 
-The default visual style is the visual lexicon of the RegenWorld *Catalysis 1: Food Systems* page (the food-1 mockup
-of Don Tipping's session, Draft 1, 2 Dec 2026): one simple, labelled figure per idea, on a field-green card, in leaf,
-seed (ochre), soil, tomato and sky, with heavy rounded display labels (Bricolage Grotesque). The renderer
+This page is the session-pad medium of the **meta-layer visuals** skill
+(`.claude/skills/meta-layer-visuals/SKILL.md`). The skill owns the method (which ideas to draw and which form fits),
+the rules (never invent labels, numbers, steps or people; captions with sources; alt text that carries the idea) and
+the styles. The default style is style 1, food-1 (`.claude/skills/meta-layer-visuals/styles/food-1.md`), from the
+RegenWorld *Catalysis 1: Food Systems* page. The renderer
 (`challenge-site/src/components/sessions/ConceptVisual.tsx`) owns the look; the record only says which form and what
-it holds, so every pad stays in the same lexicon.
+it holds, so every pad stays in the same lexicon. The same figure JSON also renders in the Monday deck and as a
+stand-alone card, so a pad visual can be reused without rewriting it.
 
 ## When to add one
 
-Add a visual when an item in the summary carries an idea that is easier to see than to read:
-
-- something that multiplies or compounds (one seed becomes a hundred, then ten thousand),
-- something that widens from the self outward (you, family, community, city),
-- a path with an easy start and harder steps (the grower's ladder),
-- a chain of steps or a pipeline (right → property → requirement → decision record → code),
-- dates that matter (freeze, publish, enter),
-- a before / after or today / proposed contrast that is the point of the item.
-
-Skip it when the item is a list of who said what, a result already shown elsewhere on the pad (ballot results have
-their own component), or the picture would only repeat the sentence. As a guide, a 90-minute session has three to
-six visuals; never more than one per summary item.
+Follow section 1 of the skill. On a pad: three to six visuals for a 90-minute session, never more than one per
+summary item, and none for ballot results (they have their own component).
 
 ## The forms
 

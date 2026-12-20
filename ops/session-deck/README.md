@@ -5,7 +5,8 @@ Builds the Monday DP listening-session deck as an editable Google Slides deck, w
 1. `build_spec.py` reads public site data (session plan, previous ballot results) and an optional topic file, and
    writes a deck spec. It waits (exit 3) until the session's subject is confirmed.
 2. `render_deck.py` turns the spec into a .pptx made only of native shapes, text boxes and connectors, in the food-1
-   lexicon of the session pads, with speaker notes on every slide. It refuses a spec with a slide without notes, an
+   lexicon of the session pads (style 1 of the meta-layer visuals skill, `.claude/skills/meta-layer-visuals/`), with
+   speaker notes on every slide. It refuses a spec with a slide without notes, an
    em dash, placeholder text or a malformed figure.
 3. `upload_deck.py` uploads it, converted to Google Slides, with box2's own Drive sign-in
    (`~/handoff/dp-google/auth.py --scope drive`, scope drive.file) into a folder box2 creates, "DP decks". That scope
