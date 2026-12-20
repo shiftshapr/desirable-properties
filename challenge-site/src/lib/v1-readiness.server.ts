@@ -77,8 +77,13 @@ function canopiFiledCheck(dp: string, report: FilingReport | null): ReadinessChe
  * call is uncached and can take up to 15 s, and /workgroups, /start-here, /roundups and /v1-readiness all read it.
  * A board Gov Hub could not produce never replaces a good one.
  */
-export async function fetchReadinessBoard(): Promise<ReadinessBoard> {
-  return swr('readiness-board', readReadinessBoard, { freshMs: 60_000, isBad: (b) => !b.dps.length });
+export async function fetchReadinessBoard(opts: { waitMs?: number } = {}): Promise<ReadinessBoard> {
+  return swr('readiness-board', readReadinessBoard, {
+    freshMs: 60_000,
+    isBad: (b) => !b.dps.length,
+    waitMs: opts.waitMs,
+    fallback: { generatedAt: new Date().toISOString(), filingReportAt: null, items: [...READINESS_ITEMS], dps: [], error: 'Gov Hub readiness data is still loading.' },
+  });
 }
 
 async function readReadinessBoard(): Promise<ReadinessBoard> {
