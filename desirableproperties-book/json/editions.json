@@ -3,11 +3,11 @@
   "work": "desirableproperties-book",
   "description": "Edition record of The Layered Web, generated from Gov Hub by the rail sync. Do not edit: see docs/EDITIONS.md.",
   "generatedBy": "scripts/govhub_sync_rails_from_hub.py",
-  "generatedAt": "2026-12-19T11:14:03Z",
+  "generatedAt": "2026-12-20T11:23:25Z",
   "source": {
     "kind": "govhub-api",
     "url": "https://interfacehub.net/api/doc/editions/?work=desirableproperties-book",
-    "fetchedAt": "2026-12-19T11:14:03Z",
+    "fetchedAt": "2026-12-20T11:23:25Z",
     "responseSha256": "13c023a1cfc369cc274ce759c53dc8688e8b69de216b9ed7b184d2953267b670"
   },
   "currentEdition": "1.1",
