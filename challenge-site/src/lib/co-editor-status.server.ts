@@ -1,3 +1,4 @@
+import { swr } from '@/lib/swr-cache';
 import { fetchReadinessBoard } from '@/lib/v1-readiness.server';
 import { openProposalCountsByDp } from '@/lib/open-proposals.server';
 import { coEditorCountFromDetail } from '@/lib/workgroup-roster-nudge';
@@ -13,8 +14,16 @@ export type CoEditorStatus = {
   openByDp: Map<string, number>;
 };
 
-/** Live co-editor seats (Gov Hub readiness) and open proposals (Gov Hub pending + unfiled book posts). */
+/**
+ * Live co-editor seats and open proposals, cached in memory (fresh 2 min, then stale while one refresh runs; a failed
+ * read keeps the last good answer). Pages show it inside <Suspense> so a cold read never holds them up.
+ */
 export async function coEditorStatus(): Promise<CoEditorStatus | null> {
+  return swr('co-editor-status', readCoEditorStatus, { freshMs: 2 * 60_000, isBad: (v) => v === null });
+}
+
+/** Live co-editor seats (Gov Hub readiness) and open proposals (Gov Hub pending + unfiled book posts). */
+async function readCoEditorStatus(): Promise<CoEditorStatus | null> {
   const board = await fetchReadinessBoard();
   if (!board.dps.length) return null;
   const rows = board.dps.map((dp) => ({

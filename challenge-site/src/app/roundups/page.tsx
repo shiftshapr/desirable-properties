@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { Suspense } from 'react';
 import { DP_ROUNDUP_EVENTS, ROUNDUP_AGENDA, ROUNDUP_TIME_LABEL, gatheringTimeLabel, roundupDateLabel, nextRoundup } from '@/lib/dp-roundups';
 import { coEditorStatus, SEATS_PER_DP } from '@/lib/co-editor-status.server';
 import { DP_WORKGROUP_SLUGS } from '@/lib/dp-workgroup-slugs';
@@ -12,10 +13,26 @@ export const metadata: Metadata = {
   description: 'Find your workgroup, get direction, and help bring the Desirable Properties to Version 1.0. Mondays September 28–November 9, with the V1 launch November 13, 2026.',
 };
 
-export default async function RoundupsPage() {
+/** Live seats and open proposals. Streams in after the page so a slow Gov Hub read never holds /roundups up. */
+async function WorkStatus() {
+  const status = await coEditorStatus().catch(() => null);
+  return <>{status ? <>
+        <dl className="mt-5 grid gap-4 sm:grid-cols-2">
+          <div className="rounded-xl border border-slate-700 p-4"><dt className="text-sm text-slate-400">Co-editor seats filled</dt><dd className="mt-1 text-3xl font-bold text-white">{status.seatsFilled} / {status.seatsTotal}</dd></div>
+          <div className="rounded-xl border border-slate-700 p-4"><dt className="text-sm text-slate-400">Open proposals waiting for co-editors</dt><dd className="mt-1 text-3xl font-bold text-white">{status.openProposals ?? '—'}</dd></div>
+        </dl>
+        <p className="mt-4">A proposal goes into a chapter only when both of its DP&apos;s co-editors approve it, so open seats are what hold the work back. {status.needsCoEditor.length ? 'These DPs have an open co-editor seat:' : 'Every co-editor seat is filled.'}</p>
+        {status.needsCoEditor.length ? <ul className="mt-3 flex flex-wrap gap-2">{status.needsCoEditor.map((r) => {
+          const slug = DP_WORKGROUP_SLUGS[r.dp];
+          const waiting = status.openByDp.get(r.dp);
+          return <li key={r.dp}><Link href={slug ? `/workgroups/${slug}` : '/workgroups'} className="inline-flex rounded-lg border border-cyan-800 px-3 py-1.5 text-sm text-cyan-200 hover:bg-cyan-950">{r.dp} · {SEATS_PER_DP - r.seats} open{waiting ? ` · ${waiting} waiting` : ''}</Link></li>;
+        })}</ul> : null}
+      </> : <p className="mt-3">Live co-editor and proposal numbers are unavailable right now; see the <Link href="/v1-readiness" className="text-cyan-300 underline">readiness board</Link>.</p>}</>;
+}
+
+export default function RoundupsPage() {
   const next = nextRoundup();
   const session = currentSession();
-  const status = await coEditorStatus().catch(() => null);
   return <main className="mx-auto max-w-5xl px-4 py-12 text-slate-300 sm:px-6">
     <p className="text-sm font-medium uppercase tracking-widest text-cyan-400">Meta-Layer Monday</p>
     <h1 className="mt-3 text-4xl font-bold text-white sm:text-5xl">DP Roundups</h1>
@@ -35,18 +52,7 @@ export default async function RoundupsPage() {
     </section> : <p className="mt-8">The 2026 Roundup series has concluded. Browse the session calendar below.</p>}
     <div className="mt-6 flex flex-wrap gap-5 text-cyan-300"><Link href="/start-here" className="underline">Start Here</Link><Link href="/workgroups" className="underline">Find a workgroup</Link><a href="#calendar" className="underline">Series calendar</a></div>
     <section className="mt-12" aria-labelledby="progress"><h2 id="progress" className="text-2xl font-bold text-white">Where the work stands</h2>
-      {status ? <>
-        <dl className="mt-5 grid gap-4 sm:grid-cols-2">
-          <div className="rounded-xl border border-slate-700 p-4"><dt className="text-sm text-slate-400">Co-editor seats filled</dt><dd className="mt-1 text-3xl font-bold text-white">{status.seatsFilled} / {status.seatsTotal}</dd></div>
-          <div className="rounded-xl border border-slate-700 p-4"><dt className="text-sm text-slate-400">Open proposals waiting for co-editors</dt><dd className="mt-1 text-3xl font-bold text-white">{status.openProposals ?? '—'}</dd></div>
-        </dl>
-        <p className="mt-4">A proposal goes into a chapter only when both of its DP&apos;s co-editors approve it, so open seats are what hold the work back. {status.needsCoEditor.length ? 'These DPs have an open co-editor seat:' : 'Every co-editor seat is filled.'}</p>
-        {status.needsCoEditor.length ? <ul className="mt-3 flex flex-wrap gap-2">{status.needsCoEditor.map((r) => {
-          const slug = DP_WORKGROUP_SLUGS[r.dp];
-          const waiting = status.openByDp.get(r.dp);
-          return <li key={r.dp}><Link href={slug ? `/workgroups/${slug}` : '/workgroups'} className="inline-flex rounded-lg border border-cyan-800 px-3 py-1.5 text-sm text-cyan-200 hover:bg-cyan-950">{r.dp} · {SEATS_PER_DP - r.seats} open{waiting ? ` · ${waiting} waiting` : ''}</Link></li>;
-        })}</ul> : null}
-      </> : <p className="mt-3">Live co-editor and proposal numbers are unavailable right now; see the <Link href="/v1-readiness" className="text-cyan-300 underline">readiness board</Link>.</p>}
+      <Suspense fallback={<p className="mt-3 text-slate-400">Loading the live numbers…</p>}><WorkStatus /></Suspense>
       <p className="mt-4"><Link href="/v1-readiness" className="text-cyan-300 underline">Readiness board</Link> · <Link href="/workgroups" className="text-cyan-300 underline">All workgroups</Link> · <Link href="/process" className="text-cyan-300 underline">How co-editing works</Link></p>
     </section>
     <section className="mt-12"><h2 className="text-2xl font-bold text-white">How you can participate</h2><dl className="mt-5 grid gap-6 sm:grid-cols-2">

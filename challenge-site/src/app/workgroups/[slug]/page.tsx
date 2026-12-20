@@ -102,34 +102,34 @@ export default async function WorkgroupCollabPage({ params, searchParams }: Page
     redirect(workgroupGovHubHref(slug));
   }
 
-  const session = await readSession();
-  const cookieStore = await cookies();
+  const [session, cookieStore] = await Promise.all([readSession(), cookies()]);
   const isDpAdmin = Boolean(await resolveAdminEmail(cookieStore));
 
   const workgroup = await fetchWorkgroup(slug, session?.idToken);
   if (!workgroup) notFound();
 
-  const teaserMessages = await fetchTeaserMessages(workgroup.id);
-  const membership = await fetchWorkgroupMembershipSnapshot(workgroup.id, {
-    teaserMessages,
-  });
-  const initialMessages = membership.messages;
   const joinHref = workgroupGovHubHref(workgroup.slug, 'join');
   const dpId = extractDpId(workgroup.name);
   const dpDetailHrefValue = dpId ? dpDetailHref(dpId, `/workgroups/${workgroup.slug}`) : null;
-  const initialActivity = await fetchWorkgroupDpActivity({
-    workgroupId: workgroup.id,
-    workgroupSlug: workgroup.slug,
-    workgroupName: workgroup.name,
-    dpId,
-    draftRef: workgroup.document_draft_ref || null,
-    draftLabel: workgroup.document_label || null,
-    limit: 40,
-  });
-  const [roster, readiness] = await Promise.all([
+  // These Gov Hub / Canopi reads don't depend on each other, so they run together (they used to run one after
+  // another, adding up their waits; Daveed, 19 Dec 2026: no page should wait on slow live reads in a row).
+  const [membership, initialActivity, roster, readiness] = await Promise.all([
+    fetchTeaserMessages(workgroup.id).then((teaserMessages) =>
+      fetchWorkgroupMembershipSnapshot(workgroup.id, { teaserMessages }),
+    ),
+    fetchWorkgroupDpActivity({
+      workgroupId: workgroup.id,
+      workgroupSlug: workgroup.slug,
+      workgroupName: workgroup.name,
+      dpId,
+      draftRef: workgroup.document_draft_ref || null,
+      draftLabel: workgroup.document_label || null,
+      limit: 40,
+    }),
     fetchWorkgroupRoster(workgroup.id).then(enrichWorkgroupRosterWithCanopi),
     fetchOpenReadiness(dpId),
   ]);
+  const initialMessages = membership.messages;
 
   return (
     <main className="border-b border-slate-800">

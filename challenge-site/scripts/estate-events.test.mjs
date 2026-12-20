@@ -2,7 +2,10 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { estateEvents, featuredEvents, nextMonday, pacificOffset, splitSubject } from '../src/lib/estate-events.ts';
-import { ESTATE_SOCIALS, estateSocialsFor } from '../src/lib/estate-social.ts';
+import { readFileSync } from 'node:fs';
+import { estateSocialsFor } from '../src/lib/estate-social.ts';
+
+const CANON = JSON.parse(readFileSync(new URL('../src/data/estate-socials.json', import.meta.url), 'utf8')).accounts;
 
 const SAT = new Date('2026-12-19T16:00:00Z'); // Saturday 19 Dec 2026, 8 AM PT
 
@@ -89,11 +92,39 @@ test('carousel: Monday first, then featured events soonest first', () => {
   assert.equal(estateEvents({ mondays: [], plan: [], featured: [], now: SAT }).length, 0);
 });
 
-test('socials: ordered for engagement, empty accounts hidden, Substack points at the site publication', () => {
-  assert.equal(ESTATE_SOCIALS[0].key, 'substack');
-  assert.equal(ESTATE_SOCIALS[1].key, 'youtube');
-  const s = estateSocialsFor('https://bridgit.substack.com');
-  assert.ok(s.every((x) => x.href));
-  assert.equal(s[0].href, 'https://bridgit.substack.com');
-  assert.equal(ESTATE_SOCIALS[0].href, 'https://gometa.substack.com');
+test('socials: every site shows the Meta-Layer brand accounts only, one per platform in engagement order', () => {
+  for (const [pub, home, site] of [
+    ['gometa', 'https://gometa.substack.com', 'themetalayer.org'],
+    ['layers', 'https://bridgit.substack.com', 'www.theoverweb.org'],
+    ['livethestory', 'https://livethestory.substack.com', 'daveedbenjamin.com'],
+    ['dia', 'https://deintelligencia.substack.com', 'decentralizedintel.agency'],
+  ]) {
+    const s = estateSocialsFor({ accounts: CANON, pub, substackHome: home, site });
+    assert.deepEqual(s.map((x) => x.key), ['substack', 'youtube', 'linkedin', 'x', 'instagram', 'tiktok'], pub);
+    const by = Object.fromEntries(s.map((x) => [x.key, x.href]));
+    assert.equal(by.substack, home);
+    assert.equal(by.youtube, 'https://www.youtube.com/@meta-layer');
+    assert.equal(by.linkedin, 'https://www.linkedin.com/company/the-meta-layer/');
+    assert.equal(by.x, 'https://x.com/themetalayer');
+    assert.equal(by.instagram, 'https://www.instagram.com/theoverweb/');
+    assert.equal(by.tiktok, 'https://www.tiktok.com/@theoverweb');
+    assert.ok(!s.some((x) => /daveedbenjamin|shiftshapr/.test(x.href)), 'no personal accounts');
+  }
+  const bad = estateSocialsFor({ accounts: [{ platform: 'x', handle: 'h', url: 'javascript:1', owner: 'meta-layer', kind: 'brand', status: 'active' }], pub: 'gometa' });
+  assert.equal(bad.length, 0);
+});
+
+test('featured: an all-day tentative save-the-date lasts the whole day and shows from its lead time', () => {
+  const featured = JSON.parse(readFileSync(new URL('../src/data/estate-events.json', import.meta.url), 'utf8')).events;
+  const summit = featured.find((e) => e.id === 'coordination-summit-2027');
+  assert.ok(summit, 'the Coordination Summit save-the-date is listed');
+  const [ev] = featuredEvents([summit], SAT, 'themetalayer.org', 'gometa');
+  assert.equal(ev.allDay, true);
+  assert.equal(ev.tentative, true);
+  assert.equal(ev.startsAt, '2027-03-18T07:00:00.000Z');
+  assert.equal(ev.endsAt, '2027-03-19T07:00:00.000Z');
+  assert.equal(featuredEvents([summit], new Date('2027-03-18T23:00:00Z'), null, null).length, 1);
+  assert.equal(featuredEvents([summit], new Date('2027-03-19T07:01:00Z'), null, null).length, 0);
+  const list = estateEvents({ mondays: [], plan: PLAN, featured, now: SAT, site: 'themetalayer.org', pub: 'gometa' });
+  assert.deepEqual(list.map((e) => e.id), ['monday-2026-12-21', 'featured-coordination-summit-2027']);
 });

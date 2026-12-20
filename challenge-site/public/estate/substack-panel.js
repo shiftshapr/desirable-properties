@@ -81,11 +81,22 @@
     // "10:00 AM–11:30 AM PST" → "10:00–11:30 AM PST" when both share AM/PM.
     var m1 = t1.match(/ (AM|PM)$/);
     if (m1 && t2.indexOf(' ' + m1[1] + ' ') > 0) t1 = t1.replace(/ (AM|PM)$/, '');
+    if (ev.allDay) {
+      // A save-the-date: the day as the organisers set it (Pacific), no hours.
+      var pt = { timeZone: 'America/Los_Angeles' };
+      var g = function (o) { o.timeZone = pt.timeZone; return f(s, o); };
+      return {
+        wd: g({ weekday: 'short' }),
+        dd: g({ day: 'numeric' }),
+        mo: g({ month: 'short' }),
+        line: g({ weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }) + (ev.tentative ? ' \u00b7 Tentative' : ''),
+      };
+    }
     return {
       wd: f(s, { weekday: 'short' }),
       dd: f(s, { day: 'numeric' }),
       mo: f(s, { month: 'short' }),
-      line: f(s, { weekday: 'short', month: 'short', day: 'numeric' }) + ' \u00b7 ' + t1 + (t2 ? '\u2013' + t2 : ''),
+      line: f(s, { weekday: 'short', month: 'short', day: 'numeric' }) + ' \u00b7 ' + t1 + (t2 ? '\u2013' + t2 : '') + (ev.tentative ? ' \u00b7 Tentative' : ''),
     };
   }
 
@@ -204,7 +215,7 @@
       var href = abs(s.href);
       if (!href || !ICONS[s.key]) continue;
       if (s.key === 'substack') href = tag(href, site);
-      items += '<li><a href="' + esc(href) + '" target="_blank" rel="noopener" style="--b:' + (BRAND[s.key] || '#334155') + '" title="' + esc(s.name) + '">' +
+      items += '<li><a href="' + esc(href) + '" target="_blank" rel="noopener" style="--b:' + (BRAND[s.key] || '#334155') + '" title="' + esc(s.name + (s.handle && s.key !== 'substack' ? ' \u00b7 ' + s.handle : '')) + '">' +
         '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="' + ICONS[s.key] + '"/></svg>' +
         '<span class="sr">' + esc(s.name) + '</span></a></li>';
     }

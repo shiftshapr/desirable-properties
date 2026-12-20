@@ -144,9 +144,14 @@ export default async function JoinWorkgroupPage({ searchParams }: PageProps) {
   }
 
   const dps = localData.desirable_properties;
-  const collabEnabled = await isWorkgroupCollabEnabled();
-  // Always load live Metaweb DP workgroups (incl. Discovery) for ids + Discovery blurb.
-  const liveWorkgroups = await fetchChallengeWorkgroups();
+  // Independent reads run together. Readiness and open-proposal counts are cached (swr-cache); a cold count read
+  // waits at most 2.5 s and the cards then show without counts until it lands.
+  const [collabEnabled, liveWorkgroups, readiness] = await Promise.all([
+    isWorkgroupCollabEnabled(),
+    // Always load live Metaweb DP workgroups (incl. Discovery) for ids + Discovery blurb.
+    fetchChallengeWorkgroups(),
+    fetchReadinessBoard(),
+  ]);
   const idBySlug = new Map(liveWorkgroups.map((wg) => [wg.slug, wg.id]));
   const discoveryLive = liveWorkgroups.find(
     (wg) => (wg.slug || '').toLowerCase() === DP_DISCOVERY_SLUG,
@@ -154,9 +159,10 @@ export default async function JoinWorkgroupPage({ searchParams }: PageProps) {
   const discoveryDescription = shortDescription({
     description: discoveryLive?.description || DP_DISCOVERY_FALLBACK_DESCRIPTION,
   });
-  const memberWorkgroupIds = collabEnabled ? await readSessionMemberWorkgroupIds() : new Set<string>();
-  const readiness = await fetchReadinessBoard();
-  const openByDp = await openProposalCountsByDp(readiness.dps);
+  const [memberWorkgroupIds, openByDp] = await Promise.all([
+    collabEnabled ? readSessionMemberWorkgroupIds() : Promise.resolve(new Set<string>()),
+    openProposalCountsByDp(readiness.dps, { waitMs: 2500 }),
+  ]);
   const readinessByDp = new Map(readiness.dps.map((r) => [r.dp, r.passed]));
   const readinessTotal = readiness.items.length;
   const coEditorsByDp = new Map(
