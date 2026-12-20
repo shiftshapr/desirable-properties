@@ -41,14 +41,23 @@ export async function workgroupCanEdit(
   }
 }
 
+/**
+ * `light` skips Gov Hub's applicability check (1-5 s per document; rows then carry applicability null): for callers
+ * that only count or match proposals. `status` keeps only those statuses. Older Gov Hubs ignore both.
+ */
 export async function fetchDraftProposalsFresh(
   draftRef: string,
+  opts: { light?: boolean; status?: string } = {},
 ): Promise<GovHubDraftProposal[]> {
   const ref = String(draftRef || '').trim();
   if (!ref) return [];
+  const q = new URLSearchParams();
+  if (opts.light) q.set('light', '1');
+  if (opts.status) q.set('status', opts.status);
+  const qs = q.toString() ? `?${q}` : '';
   try {
     const res = await fetch(
-      `${GOVHUB_PUBLIC_BASE_URL}/api/doc/draft/${encodeURIComponent(ref)}/proposals/`,
+      `${GOVHUB_PUBLIC_BASE_URL}/api/doc/draft/${encodeURIComponent(ref)}/proposals/${qs}`,
       { cache: 'no-store', headers: { Accept: 'application/json' } },
     );
     if (!res.ok) return [];

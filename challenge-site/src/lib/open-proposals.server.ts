@@ -14,7 +14,7 @@ const TTL_MS = 5 * 60_000;
 
 async function openForDp(dpId: string, draftRef: string | null): Promise<number> {
   const [proposals, canopi] = await Promise.all([
-    draftRef ? fetchDraftProposalsFresh(draftRef) : Promise.resolve([]),
+    draftRef ? fetchDraftProposalsFresh(draftRef, { light: true }) : Promise.resolve([]),
     searchCanopiPosts({
       pageIds: canopiBookPageIdsForDp(dpId),
       communityIds: DP_BOOK_COMMUNITY_IDS,
