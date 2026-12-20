@@ -100,13 +100,14 @@ test('socials: every site shows the Meta-Layer brand accounts only, one per plat
     ['dia', 'https://deintelligencia.substack.com', 'decentralizedintel.agency'],
   ]) {
     const s = estateSocialsFor({ accounts: CANON, pub, substackHome: home, site });
-    assert.deepEqual(s.map((x) => x.key), ['substack', 'youtube', 'linkedin', 'x', 'instagram'], pub);
+    assert.deepEqual(s.map((x) => x.key), ['substack', 'youtube', 'linkedin', 'x', 'instagram', 'tiktok'], pub);
     const by = Object.fromEntries(s.map((x) => [x.key, x.href]));
     assert.equal(by.substack, home);
     assert.equal(by.youtube, 'https://www.youtube.com/@meta-layer');
     assert.equal(by.linkedin, 'https://www.linkedin.com/company/the-meta-layer/');
     assert.equal(by.x, 'https://x.com/themetalayer');
     assert.equal(by.instagram, 'https://www.instagram.com/theoverweb/');
+    assert.equal(by.tiktok, 'https://www.tiktok.com/@theoverweb');
     assert.ok(!s.some((x) => /daveedbenjamin|shiftshapr/.test(x.href)), 'no personal accounts');
   }
   const bad = estateSocialsFor({ accounts: [{ platform: 'x', handle: 'h', url: 'javascript:1', owner: 'meta-layer', kind: 'brand', status: 'active' }], pub: 'gometa' });

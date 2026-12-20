@@ -64,7 +64,7 @@ export type CanonAccount = { platform: string; handle: string; url: string; owne
  * different per site, but for now we center them on the meta-layer social accounts"). Give a publication its own
  * order here when its sites get their own accounts.
  */
-// The Overweb's accounts fill platforms where the Meta-Layer has none (owner, 19 Dec 2026: Instagram @theoverweb).
+// The Overweb's accounts fill platforms where the Meta-Layer has none (owner, 19 Dec 2026: Instagram and TikTok @theoverweb).
 const META_LAYER_ONLY = ['meta-layer', 'go-meta', 'overweb'] as const;
 export const OWNER_ORDER: Record<string, readonly string[]> = {
   gometa: META_LAYER_ONLY,
