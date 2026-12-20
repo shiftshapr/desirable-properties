@@ -28,8 +28,8 @@ export const ESTATE_SOCIAL_FOLLOW_LINKS: readonly EstateSocialLink[] = [
  * audience: it reaches inboxes), then video (YouTube), then the feeds where posts travel furthest (LinkedIn, X), then
  * short video (Instagram, TikTok), then the rest. Substack is always the site's own publication.
  *
- * Per platform the strip picks the first active account whose owner comes first in the site's owner order: the
- * site's own brand, then the estate brands, then Daveed's personal account. Accounts not marked active are left out.
+ * Per platform the strip picks the first active account whose owner comes first in the site's owner order (see
+ * OWNER_ORDER). Accounts not marked active are left out.
  */
 export type EstateSocialKey = 'substack' | 'youtube' | 'linkedin' | 'x' | 'instagram' | 'tiktok' | 'bluesky' | 'facebook';
 
@@ -58,16 +58,23 @@ export const SOCIAL_NAMES: Record<EstateSocialKey, string> = {
 /** One account from estate-socials.json. */
 export type CanonAccount = { platform: string; handle: string; url: string; owner: string; kind: string; status: string };
 
-/** Owner order per publication (keys as in estate-substack.ts; owners as in the canon's `entities`). */
+/**
+ * Owner order per publication (keys as in estate-substack.ts; owners as in the canon's `entities`). For now every site
+ * shows the Meta-Layer brand accounts only, never personal ones (owner, 19 Dec 2026: "the socials will ultimately be
+ * different per site, but for now we center them on the meta-layer social accounts"). Give a publication its own
+ * order here when its sites get their own accounts.
+ */
+// The Overweb's accounts fill platforms where the Meta-Layer has none (owner, 19 Dec 2026: Instagram and TikTok @theoverweb).
+const META_LAYER_ONLY = ['meta-layer', 'go-meta', 'overweb'] as const;
 export const OWNER_ORDER: Record<string, readonly string[]> = {
-  gometa: ['meta-layer', 'go-meta', 'bridgit', 'daveed'],
-  layers: ['bridgit', 'overweb', 'meta-layer', 'go-meta', 'daveed'],
-  livethestory: ['daveed'],
-  dia: ['dia', 'daveed'],
+  gometa: META_LAYER_ONLY,
+  layers: META_LAYER_ONLY,
+  livethestory: META_LAYER_ONLY,
+  dia: META_LAYER_ONLY,
 };
 
-/** Site hosts whose own brand goes first (canon entity). */
-export const SITE_OWNER: Array<[suffix: string, owner: string]> = [['theoverweb.org', 'overweb']];
+/** Site hosts whose own brand goes first (canon entity). None while every site centres on the Meta-Layer. */
+export const SITE_OWNER: Array<[suffix: string, owner: string]> = [];
 
 export type EstateSocial = { key: EstateSocialKey; name: string; handle: string; href: string };
 
