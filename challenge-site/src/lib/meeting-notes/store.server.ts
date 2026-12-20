@@ -9,7 +9,7 @@ import { clientIpFromHeaders } from '@/lib/ack-request';
 import { allowHit } from '@/lib/listening/rate-limit.server';
 import { isAdminEmail } from '@/lib/onchainAdminAuth';
 import { councilSeats, primeCouncilSeats } from '@/lib/pad-votes/govhub.server';
-import { nextNoteTarget, NOTE_LIMITS, notesView, type NoteDeps, type NoteRow, type NotesView, type NoteTarget } from '@/lib/meeting-notes/core';
+import { nextNoteTarget, NOTE_LIMITS, notesView, type NoteDeps, type NoteRow, type NotesView, type NoteTarget, type ReplyRow } from '@/lib/meeting-notes/core';
 import { MEETING_NOTES_SCHEMA_SQL } from '@/lib/meeting-notes/schema';
 
 const iso = (v: unknown): string | null => (v == null ? null : v instanceof Date ? v.toISOString() : String(v));
@@ -93,6 +93,29 @@ async function rows(date: string): Promise<NoteRow[]> {
   }));
 }
 
+async function replyRows(date: string): Promise<ReplyRow[]> {
+  const p = getDpPool();
+  if (!p) return [];
+  const exists = await p.query(`SELECT to_regclass('public.dp_meeting_note_reply') IS NOT NULL AS ok`);
+  if (!exists.rows[0]?.ok) return [];
+  const r = await p.query(
+    `SELECT id, note_id, name, body, created_at, removed_at, hidden_at, hidden_by_name, hidden_reason
+       FROM dp_meeting_note_reply WHERE session_date = $1 ORDER BY created_at`,
+    [date],
+  );
+  return r.rows.map((x) => ({
+    id: String(x.id),
+    note_id: String(x.note_id),
+    name: x.name == null ? null : String(x.name),
+    body: String(x.body),
+    created_at: iso(x.created_at) || '',
+    removed_at: iso(x.removed_at),
+    hidden_at: iso(x.hidden_at),
+    hidden_by_name: x.hidden_by_name == null ? null : String(x.hidden_by_name),
+    hidden_reason: x.hidden_reason == null ? null : String(x.hidden_reason),
+  }));
+}
+
 const UUID_RE = /^[0-9a-f-]{36}$/i;
 /** The target session has not ended, on the database clock ($1 is its endsAt). */
 const OPEN = `now() < $1::timestamptz`;
@@ -159,6 +182,57 @@ const hide: NoteDeps['hide'] = async (s, h, id, reason) => {
   return { ok: true };
 };
 
+/** Replies are open after the meeting too: the note must belong to this session and be neither removed nor hidden. */
+const addReply: NonNullable<NoteDeps['addReply']> = async (s, noteId, n) => {
+  if (!UUID_RE.test(noteId)) return { ok: false, code: 'not_found' };
+  const db = await pool();
+  const id = randomUUID();
+  const token = randomBytes(24).toString('hex');
+  const r = await db.query(
+    `INSERT INTO dp_meeting_note_reply (id, note_id, session_date, name, body, user_id, address_key, fingerprint, remove_token_hash)
+     SELECT $1, $2, $3, $4, $5, $6, $7, $8, $9
+      WHERE EXISTS (SELECT 1 FROM dp_meeting_note WHERE id = $2 AND session_date = $3 AND removed_at IS NULL AND hidden_at IS NULL)
+        AND (SELECT count(*) FROM dp_meeting_note_reply WHERE note_id = $2 AND removed_at IS NULL) < $10
+        AND NOT EXISTS (SELECT 1 FROM dp_meeting_note_reply WHERE note_id = $2 AND fingerprint = $8 AND removed_at IS NULL)`,
+    [id, noteId, s.date, n.name, n.text, n.userId, n.addressKey, n.fingerprint, sha(token), NOTE_LIMITS.repliesPerNote],
+  );
+  if (r.rowCount) return { ok: true, id, removeToken: token };
+  const why = await db.query(
+    `SELECT EXISTS (SELECT 1 FROM dp_meeting_note WHERE id = $1 AND session_date = $2 AND removed_at IS NULL AND hidden_at IS NULL) AS note,
+            EXISTS (SELECT 1 FROM dp_meeting_note_reply WHERE note_id = $1 AND fingerprint = $3 AND removed_at IS NULL) AS dup`,
+    [noteId, s.date, n.fingerprint],
+  );
+  if (!why.rows[0]?.note) return { ok: false, code: 'not_found' };
+  return { ok: false, code: why.rows[0]?.dup ? 'duplicate' : 'reply_full' };
+};
+
+async function replyTarget(db: pg.Pool, s: NoteTarget, id: string) {
+  if (!UUID_RE.test(id)) return null;
+  const r = await db.query(`SELECT remove_token_hash, removed_at, hidden_at FROM dp_meeting_note_reply WHERE id = $1 AND session_date = $2`, [id, s.date]);
+  return r.rows[0] ?? null;
+}
+
+const removeReply: NonNullable<NoteDeps['removeReply']> = async (s, id, token) => {
+  const db = await pool();
+  const row = await replyTarget(db, s, id);
+  if (!row || row.removed_at) return { ok: false, code: 'not_found' };
+  if (String(row.remove_token_hash) !== sha(token)) return { ok: false, code: 'bad_token' };
+  await db.query(`UPDATE dp_meeting_note_reply SET removed_at = now() WHERE id = $1 AND removed_at IS NULL`, [id]);
+  return { ok: true };
+};
+
+const hideReply: NonNullable<NoteDeps['hideReply']> = async (s, h, id, reason) => {
+  const db = await pool();
+  const row = await replyTarget(db, s, id);
+  if (!row || row.removed_at) return { ok: false, code: 'not_found' };
+  if (row.hidden_at) return { ok: false, code: 'already' };
+  await db.query(
+    `UPDATE dp_meeting_note_reply SET hidden_at = now(), hidden_by_user_id = $2, hidden_by_name = $3, hidden_reason = $4 WHERE id = $1 AND hidden_at IS NULL`,
+    [id, h.userId, h.name, reason],
+  );
+  return { ok: true };
+};
+
 const SALT = () => process.env.AUTH_SESSION_SECRET || process.env.HERMES_SESSION_SECRET || 'dp-meeting-notes';
 
 export const noteDeps: NoteDeps = {
@@ -178,6 +252,10 @@ export const noteDeps: NoteDeps = {
   remove,
   markDone,
   hide,
+  replyRows,
+  addReply,
+  removeReply,
+  hideReply,
   allowHit: (key, max, windowMs) => allowHit(key, max, windowMs),
   addressKey: (request) => sha(`${SALT()}|${clientIpFromHeaders(request.headers) || 'unknown'}`).slice(0, 32),
   log: (msg) => console.warn(msg),
@@ -200,5 +278,5 @@ export async function readNotesView(date: string): Promise<NotesView | null> {
   if (!session) return null;
   const deps = await activeNoteDeps();
   const viewer = await deps.readSession().catch(() => null);
-  return notesView(session, { ...deps, rows: (d) => deps.rows(d).catch(() => []) }, viewer);
+  return notesView(session, { ...deps, rows: (d) => deps.rows(d).catch(() => []), replyRows: (d) => replyRows(d).catch(() => []) }, viewer);
 }

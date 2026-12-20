@@ -11,6 +11,11 @@
  *
  * Notes are accepted until the target session ENDS, so someone can still send one during the meeting.
  *
+ * Replies (Daveed, 20 Dec 2026: "They also need to go into the corresponding session pad, with the ability for people
+ * to reply to them"): each note shows on the page of the session it was sent to, for good, and anyone can reply to it,
+ * named or anonymous, with the same light filtering. Replies stay open after the meeting ends. A reply's author takes
+ * it back with their browser's token; the host hides spam replies with a public reason.
+ *
  * Pure (no runtime imports), so scripts/meeting-notes.test.mjs drives the handlers with fake deps.
  */
 
@@ -34,6 +39,18 @@ export type NoteRow = {
   done_by_name: string | null;
 };
 
+export type ReplyRow = {
+  id: string;
+  note_id: string;
+  name: string | null;
+  body: string;
+  created_at: string;
+  removed_at: string | null;
+  hidden_at: string | null;
+  hidden_by_name: string | null;
+  hidden_reason: string | null;
+};
+
 export const NOTE_LIMITS = {
   bodyMin: 5,
   bodyMax: 1500,
@@ -47,6 +64,9 @@ export const NOTE_LIMITS = {
   perAddressPerDay: 10,
   perSession: 300,
   readsPerMinute: 60,
+  replyMin: 2,
+  replyMax: 1000,
+  repliesPerNote: 100,
   hostWritesPerMinute: 60,
 };
 
@@ -94,6 +114,16 @@ export function parseNote(body: Record<string, unknown>):
   return { ok: true, name: name.name, text, mode };
 }
 
+/** A reply: text and an optional name (empty = anonymous). */
+export function parseReply(body: Record<string, unknown>): { ok: true; name: string | null; text: string } | { ok: false; error: string } {
+  const text = clean(body.body, NOTE_LIMITS.replyMax);
+  if (text.length < NOTE_LIMITS.replyMin) return { ok: false, error: 'Write your reply first.' };
+  if (text.length > NOTE_LIMITS.replyMax) return { ok: false, error: `Keep the reply under ${NOTE_LIMITS.replyMax} characters.` };
+  const name = parseNoteName(body.name);
+  if (!name.ok) return name;
+  return { ok: true, name: name.name, text };
+}
+
 export function parseReason(raw: unknown): { ok: true; reason: string } | { ok: false; error: string } {
   const reason = clean(raw, NOTE_LIMITS.reasonMax).replace(/\s+/g, ' ');
   if (reason.length < NOTE_LIMITS.reasonMin) return { ok: false, error: `Give a reason of at least ${NOTE_LIMITS.reasonMin} characters.` };
@@ -112,6 +142,14 @@ export const acceptsNotes = (s: NoteTarget, now: Date) => now.getTime() < Date.p
 /** Squash case, spacing and punctuation, so a resent copy of the same note counts as a repeat. */
 export const noteFingerprint = (text: string) => text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 
+export type PublicReply = {
+  id: string;
+  name: string | null;
+  body: string;
+  createdAt: string;
+  hidden: { by: string; reason: string; at: string } | null;
+};
+
 export type PublicNote = {
   id: string;
   name: string | null;
@@ -121,6 +159,7 @@ export type PublicNote = {
   status: 'waiting' | 'done' | 'hidden';
   done: { by: string; at: string } | null;
   hidden: { by: string; reason: string; at: string } | null;
+  replies: PublicReply[];
 };
 
 export type NotesView = {
@@ -132,8 +171,22 @@ export type NotesView = {
   notes: PublicNote[];
 };
 
-/** Removed notes (by their author) leave the list; hidden ones keep a line with the reason. */
-export function toPublicNotes(rows: readonly NoteRow[]): PublicNote[] {
+/** Removed replies leave the list; hidden ones keep their place with the reason instead of the text. */
+export function toPublicReplies(rows: readonly ReplyRow[]): PublicReply[] {
+  return [...rows]
+    .filter((r) => !r.removed_at)
+    .sort((a, b) => Date.parse(a.created_at) - Date.parse(b.created_at))
+    .map((r) => ({
+      id: r.id,
+      name: r.hidden_at ? null : r.name,
+      body: r.hidden_at ? '' : r.body,
+      createdAt: r.created_at,
+      hidden: r.hidden_at ? { by: r.hidden_by_name || 'Host', reason: r.hidden_reason || '', at: r.hidden_at } : null,
+    }));
+}
+
+/** Removed notes (by their author) leave the list; hidden ones keep a line with the reason (and lose their replies). */
+export function toPublicNotes(rows: readonly NoteRow[], replyRows: readonly ReplyRow[] = []): PublicNote[] {
   return [...rows]
     .filter((r) => !r.removed_at)
     .sort((a, b) => Date.parse(a.created_at) - Date.parse(b.created_at))
@@ -148,6 +201,7 @@ export function toPublicNotes(rows: readonly NoteRow[]): PublicNote[] {
         status: hidden ? 'hidden' : r.done_at ? 'done' : 'waiting',
         done: r.done_at && !hidden ? { by: r.done_by_name || 'Host', at: r.done_at } : null,
         hidden: hidden ? { by: r.hidden_by_name || 'Host', reason: r.hidden_reason || '', at: hidden } : null,
+        replies: hidden ? [] : toPublicReplies(replyRows.filter((x) => x.note_id === r.id)),
       } satisfies PublicNote;
     });
 }
@@ -159,7 +213,7 @@ export type NoteHost = { userId: string; name: string };
 
 export type NoteWriteResult =
   | { ok: true; id?: string; removeToken?: string }
-  | { ok: false; code: 'closed' | 'not_found' | 'already' | 'duplicate' | 'full' | 'bad_token' };
+  | { ok: false; code: 'closed' | 'not_found' | 'already' | 'duplicate' | 'full' | 'bad_token' | 'reply_full' };
 
 export type NoteDeps = {
   readSession: () => Promise<NoteViewer | null>;
@@ -172,6 +226,12 @@ export type NoteDeps = {
   remove: (s: NoteTarget, id: string, token: string) => Promise<NoteWriteResult>;
   markDone: (s: NoteTarget, h: NoteHost, id: string, on: boolean) => Promise<NoteWriteResult>;
   hide: (s: NoteTarget, h: NoteHost, id: string, reason: string) => Promise<NoteWriteResult>;
+  /** Replies to the notes of one session date. Optional so older callers (and a missing table) mean "no replies". */
+  replyRows?: (date: string) => Promise<ReplyRow[]>;
+  /** A reply to a note of this session that is neither removed nor hidden. Open after the meeting too. */
+  addReply?: (s: NoteTarget, noteId: string, reply: { name: string | null; text: string; userId: string | null; addressKey: string; fingerprint: string }) => Promise<NoteWriteResult>;
+  removeReply?: (s: NoteTarget, id: string, token: string) => Promise<NoteWriteResult>;
+  hideReply?: (s: NoteTarget, h: NoteHost, id: string, reason: string) => Promise<NoteWriteResult>;
   allowHit: (key: string, max: number, windowMs: number) => boolean;
   /** A stable, private key for the sender's address (a hash, never the address itself). */
   addressKey: (request: Request) => string;
@@ -203,7 +263,7 @@ export async function notesView(session: NoteTarget, deps: NoteDeps, viewer: Not
     open: acceptsNotes(session, now),
     live: now.getTime() >= Date.parse(session.startsAt) && acceptsNotes(session, now),
     viewer: { host: Boolean(viewer && deps.hostFor(viewer)), suggestedName: suggested(viewer) },
-    notes: toPublicNotes(await deps.rows(session.date)),
+    notes: toPublicNotes(await deps.rows(session.date), deps.replyRows ? await deps.replyRows(session.date).catch(() => []) : []),
   };
 }
 
@@ -221,14 +281,17 @@ const ERRORS: Record<Exclude<NoteWriteResult, { ok: true }>['code'], [number, st
   closed: [409, 'This meeting has ended. Send your note to the next one.'],
   not_found: [404, 'Note not found.'],
   already: [409, 'That was already done.'],
-  duplicate: [409, 'This note is already on the list.'],
+  duplicate: [409, 'This is already on the list.'],
   full: [409, 'This meeting has as many notes as the host can read. Post in the session chat instead.'],
-  bad_token: [403, 'Only the browser that sent this note can take it back.'],
+  bad_token: [403, 'Only the browser that sent this can take it back.'],
+  reply_full: [409, 'This note has as many replies as it can hold.'],
 };
 
 /**
  * POST { action: "add", name?, body, mode: "read"|"chat", website (honeypot, empty), elapsedMs }
- *    | { action: "remove", id, token } (the sender) | { action: "done"|"undone", id } | { action: "hide", id, reason } (host).
+ *    | { action: "remove", id, token } (the sender) | { action: "done"|"undone", id } | { action: "hide", id, reason } (host)
+ *    | { action: "reply", id (the note), name?, body, website, elapsedMs } | { action: "unreply", id (the reply), token }
+ *    | { action: "hide-reply", id (the reply), reason } (host). Replies stay open after the meeting ends.
  */
 export async function handleNotesPost(request: Request, date: string, deps: NoteDeps): Promise<Response> {
   const session = findNoteTarget(deps, date);
@@ -236,8 +299,9 @@ export async function handleNotesPost(request: Request, date: string, deps: Note
   const ctype = (request.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
   if (ctype !== 'application/json') return json({ ok: false, error: 'Send JSON.' }, 415);
   const now = deps.now ? deps.now() : new Date();
-  if (!acceptsNotes(session, now)) return json({ ok: false, code: 'closed', error: ERRORS.closed[1] }, 409);
   const body = ((await request.json().catch(() => null)) ?? {}) as Record<string, unknown>;
+  const replyAction = body.action === 'reply' || body.action === 'unreply' || body.action === 'hide-reply';
+  if (!replyAction && !acceptsNotes(session, now)) return json({ ok: false, code: 'closed', error: ERRORS.closed[1] }, 409);
   const viewer = await deps.readSession().catch(() => null);
   const addr = deps.addressKey(request);
   const id = typeof body.id === 'string' ? body.id.slice(0, 64) : '';
@@ -279,6 +343,41 @@ export async function handleNotesPost(request: Request, date: string, deps: Note
     } else {
       result = await deps.markDone(session, host, id, body.action === 'done');
     }
+  } else if (body.action === 'reply') {
+    if (!deps.addReply) return json({ ok: false, error: 'Replies are not available yet.' }, 503);
+    if (!id) return json({ ok: false, error: 'Which note?' }, 400);
+    const p = parseReply(body);
+    if (!p.ok) return json({ ok: false, code: 'invalid', error: p.error }, 400);
+    const spam = spamReason(p.text, { honeypot: body.website, elapsedMs: body.elapsedMs });
+    if (spam === 'honeypot' || spam === 'too_fast') {
+      deps.log?.(`meeting-notes: reply dropped (${spam}) for ${session.date}`);
+      return json({ ...(await notesView(session, deps, viewer)), sentReply: { id: null, removeToken: null } });
+    }
+    if (spam) return json({ ok: false, code: 'spam', error: spam === 'links' ? `At most ${NOTE_LIMITS.maxLinks} links in a reply.` : 'That does not look like a reply. Write it in plain words.' }, 400);
+    if (!deps.allowHit(`meeting-notes-add10:${addr}`, NOTE_LIMITS.perAddressPer10Min * 2, 600_000) || !deps.allowHit(`meeting-notes-addday:${addr}`, NOTE_LIMITS.perAddressPerDay * 3, 86_400_000)) {
+      return json({ ok: false, error: 'You have sent several replies just now. Wait a little and try again.' }, 429);
+    }
+    result = await deps.addReply(session, id, { name: p.name, text: p.text, userId: viewer?.userId || null, addressKey: addr, fingerprint: noteFingerprint(p.text) });
+    if (result.ok) return json({ ...(await notesView(session, deps, viewer)), sentReply: { id: result.id ?? null, removeToken: result.removeToken ?? null } });
+  } else if (body.action === 'unreply') {
+    const token = typeof body.token === 'string' ? body.token.slice(0, 128) : '';
+    if (!deps.removeReply) return json({ ok: false, error: 'Replies are not available yet.' }, 503);
+    if (!id || !token) return json({ ok: false, error: 'Which reply?' }, 400);
+    if (!deps.allowHit(`meeting-notes-add10:${addr}`, NOTE_LIMITS.perAddressPer10Min * 3, 600_000)) {
+      return json({ ok: false, error: 'Too many changes. Wait a minute and try again.' }, 429);
+    }
+    result = await deps.removeReply(session, id, token);
+  } else if (body.action === 'hide-reply') {
+    const host = viewer ? deps.hostFor(viewer) : null;
+    if (!host) return json({ ok: false, code: 'not_host', error: 'Only the host or an interim council member can do that.' }, 403);
+    if (!deps.hideReply) return json({ ok: false, error: 'Replies are not available yet.' }, 503);
+    if (!deps.allowHit(`meeting-notes-host:${host.userId}`, NOTE_LIMITS.hostWritesPerMinute, 60_000)) {
+      return json({ ok: false, error: 'Too many changes. Wait a minute and try again.' }, 429);
+    }
+    if (!id) return json({ ok: false, error: 'Which reply?' }, 400);
+    const r = parseReason(body.reason);
+    if (!r.ok) return json({ ok: false, code: 'invalid', error: r.error }, 400);
+    result = await deps.hideReply(session, host, id, r.reason);
   } else {
     return json({ ok: false, error: 'Unknown action.' }, 400);
   }
