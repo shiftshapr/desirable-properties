@@ -236,7 +236,10 @@ export default function StartHerePage() {
       <section id="first-week" aria-labelledby="first-week-heading" className="scroll-mt-20 border-b border-slate-800 bg-slate-950">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
           <h2 id="first-week-heading" className="text-3xl font-bold text-white">Your first week, in three steps</h2>
-          <p className="mt-3 max-w-3xl text-lg text-slate-400">No sign-up needed to begin. Each step takes a few minutes.</p>
+          <p className="mt-3 max-w-3xl text-lg text-slate-400">
+            No sign-up needed to begin. Each step takes a few minutes. Not sure where you fit?{' '}
+            <Link href="/find-your-role" className="text-cyan-300 hover:text-cyan-200">Find your role →</Link>
+          </p>
           <ol className="mt-8 grid gap-4 md:grid-cols-3">
             <li className="group flex flex-col gap-2 rounded-xl border border-slate-800 bg-slate-900/60 p-6 transition-colors hover:border-slate-600">
               <Link href={V1_LAUNCH_EVENT_PATH} aria-label="Watch the 57-second launch" className="-mx-1 mb-2 block overflow-hidden rounded-xl">

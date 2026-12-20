@@ -31,6 +31,7 @@
     "test:canopi-feed-cache": "node --experimental-strip-types --test scripts/canopi-feed-cache.test.mjs",
     "test:estate-substack": "node --experimental-strip-types --test scripts/estate-substack.test.mjs scripts/estate-events.test.mjs",
     "test:workgroup-relay": "node --experimental-strip-types --test scripts/workgroup-message-permalink.test.mjs scripts/workgroup-relay-message.test.mjs scripts/workgroup-public-teaser.test.mjs",
+    "test:find-your-role": "node --experimental-strip-types --import ./scripts/ts-alias-hooks.mjs --test scripts/find-your-role.test.mjs",
     "test:auth-session-cookie": "tsx --test scripts/auth-session-cookie.test.mjs",
     "test:canonical-account": "node --experimental-strip-types --test scripts/canonical-account.test.mjs",
     "test:web3auth-client-id": "node --experimental-strip-types --test scripts/web3auth-client-id.test.mjs",
