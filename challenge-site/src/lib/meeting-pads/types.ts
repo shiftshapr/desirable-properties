@@ -26,7 +26,7 @@ export type MeetingPadTranscript = { note: string; turns: MeetingPadTranscriptTu
 export type MeetingPadItem = {
   /** Stable number within the pad (matches the meeting's findings list). */
   n: number;
-  /** Position in the recording, "mm:ss" or "mm:ss–mm:ss". */
+  /** Position in the recording, "mm:ss" or "mm:ss–mm:ss"; "" when the time is unknown or the item was added after the call. */
   at: string;
   /** What was raised, paraphrased. Never a quote from a participant who has not consented. */
   raised: string;
