@@ -28,6 +28,13 @@ class RenderDeck(unittest.TestCase):
                 self.assertNotEqual(sh.shape_type, MSO_SHAPE_TYPE.PICTURE)
             self.assertGreater(len(slide.shapes), 0)
 
+    def test_no_letter_spacing(self):
+        # Google Slides collapses letter spacing on import, so no run may carry it.
+        prs = self.render(SPEC)
+        for slide in prs.slides:
+            xml = slide.shapes._spTree.xml
+            self.assertNotIn(' spc="', xml)
+
     def test_all_six_forms_render(self):
         forms = {s['figure']['form'] for s in SPEC['slides'] if s['type'] == 'visual'}
         self.assertEqual(forms, render_deck.FORMS)
