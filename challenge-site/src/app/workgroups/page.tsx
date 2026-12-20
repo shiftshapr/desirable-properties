@@ -150,7 +150,7 @@ export default async function JoinWorkgroupPage({ searchParams }: PageProps) {
     isWorkgroupCollabEnabled(),
     // Always load live Metaweb DP workgroups (incl. Discovery) for ids + Discovery blurb.
     fetchChallengeWorkgroups(),
-    fetchReadinessBoard(),
+    fetchReadinessBoard({ waitMs: 2500 }),
   ]);
   const idBySlug = new Map(liveWorkgroups.map((wg) => [wg.slug, wg.id]));
   const discoveryLive = liveWorkgroups.find(

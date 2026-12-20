@@ -53,3 +53,14 @@ test('one load at a time per key', async () => {
   await Promise.all([swr('e', loader, { freshMs: 1000 }), swr('e', loader, { freshMs: 1000 })]);
   assert.equal(calls, 1);
 });
+
+test('a bad first answer is served but retried on the next visit', async () => {
+  __resetSwr();
+  let n = 0;
+  const loader = async () => (++n === 1 ? [] : ['wg']);
+  const opts = { freshMs: 60_000, isBad: (v) => !v.length };
+  assert.deepEqual(await swr('f', loader, opts), []);
+  assert.deepEqual(await swr('f', loader, opts), []);
+  await sleep(5);
+  assert.deepEqual(await swr('f', loader, opts), ['wg']);
+});

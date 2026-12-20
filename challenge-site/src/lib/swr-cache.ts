@@ -12,8 +12,42 @@
  */
 type Entry<T> = { at: number; value: T };
 
-const entries = new Map<string, Entry<unknown>>();
-const inflight = new Map<string, Promise<unknown>>();
+// Kept on globalThis so every route bundle in the process (pages, route handlers, instrumentation) shares one cache.
+type Store = { entries: Map<string, Entry<unknown>>; inflight: Map<string, Promise<unknown>>; stats: Map<string, SwrStat> };
+const G = globalThis as typeof globalThis & { __dpSwrCache?: Store };
+const store: Store = (G.__dpSwrCache ??= { entries: new Map(), inflight: new Map(), stats: new Map() });
+const entries = store.entries;
+const inflight = store.inflight;
+
+/** Timing per key, for GET /api/perf/cache: how long loads take on this server and how often a visitor had to wait. */
+export type SwrStat = {
+  loads: number;
+  failures: number;
+  lastLoadMs: number | null;
+  maxLoadMs: number;
+  lastLoadAt: string | null;
+  /** Visits that found nothing cached and had to wait for (or give up on) a load. */
+  coldWaits: number;
+  /** Of those, how many gave up at waitMs and got the fallback. */
+  cappedWaits: number;
+};
+const stats = store.stats;
+function stat(key: string): SwrStat {
+  let s = stats.get(key);
+  if (!s) {
+    s = { loads: 0, failures: 0, lastLoadMs: null, maxLoadMs: 0, lastLoadAt: null, coldWaits: 0, cappedWaits: 0 };
+    stats.set(key, s);
+  }
+  return s;
+}
+
+/** Stats for every key, plus the age of its cached value. */
+export function swrStats(): Array<{ key: string; ageMs: number | null } & SwrStat> {
+  return [...stats.entries()].map(([key, s]) => {
+    const e = entries.get(key);
+    return { key, ageMs: e ? Date.now() - e.at : null, ...s };
+  });
+}
 
 export type SwrOptions<T> = {
   /** How long a value counts as fresh. */
@@ -28,14 +62,28 @@ export type SwrOptions<T> = {
 function load<T>(key: string, loader: () => Promise<T>, isBad?: (v: T) => boolean): Promise<T> {
   const running = inflight.get(key) as Promise<T> | undefined;
   if (running) return running;
+  const started = Date.now();
+  const st = stat(key);
+  const done = (ok: boolean) => {
+    const ms = Date.now() - started;
+    st.loads++;
+    if (!ok) st.failures++;
+    st.lastLoadMs = ms;
+    st.maxLoadMs = Math.max(st.maxLoadMs, ms);
+    st.lastLoadAt = new Date().toISOString();
+  };
   const p = loader()
     .then((value) => {
+      done(!isBad?.(value));
       const had = entries.get(key) as Entry<T> | undefined;
-      if (isBad?.(value) && had) return had.value;
-      entries.set(key, { at: Date.now(), value });
+      const bad = Boolean(isBad?.(value));
+      if (bad && had) return had.value;
+      // A bad first answer is kept (something to show) but counts as stale, so the next visit tries again.
+      entries.set(key, { at: bad ? 0 : Date.now(), value });
       return value;
     })
     .catch((err) => {
+      done(false);
       const had = entries.get(key) as Entry<T> | undefined;
       if (had) return had.value;
       throw err;
@@ -52,11 +100,15 @@ export async function swr<T>(key: string, loader: () => Promise<T>, opts: SwrOpt
     return had.value;
   }
   const p = load(key, loader, opts.isBad);
+  stat(key).coldWaits++;
   if (opts.waitMs === undefined) return p;
   p.catch(() => undefined);
   let timer: ReturnType<typeof setTimeout> | undefined;
   const late = new Promise<T>((resolve) => {
-    timer = setTimeout(() => resolve(opts.fallback as T), opts.waitMs);
+    timer = setTimeout(() => {
+      stat(key).cappedWaits++;
+      resolve(opts.fallback as T);
+    }, opts.waitMs);
   });
   try {
     return await Promise.race([p, late]);
@@ -68,5 +120,6 @@ export async function swr<T>(key: string, loader: () => Promise<T>, opts: SwrOpt
 /** For tests. */
 export function __resetSwr() {
   entries.clear();
+  stats.clear();
   inflight.clear();
 }
