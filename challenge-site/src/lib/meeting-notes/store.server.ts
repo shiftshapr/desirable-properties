@@ -10,6 +10,8 @@ import { allowHit } from '@/lib/listening/rate-limit.server';
 import { isAdminEmail } from '@/lib/onchainAdminAuth';
 import { isEmailOptedOut } from '@/lib/dp-broadcast-preferences-store';
 import { publicBase, sendPadEmail } from '@/lib/pads/pad-email.server';
+import { fetchGovHubUserEmails, isGovHubUserId } from '@/lib/dp-govhub-user';
+import { fetchCanopiUserEmail } from '@/lib/dp-canopi-user';
 import { councilSeats, primeCouncilSeats } from '@/lib/pad-votes/govhub.server';
 import { nextNoteTarget, NOTE_LIMITS, notesView, type NoteDeps, type NoteRow, type NotesView, type NoteTarget, type ReplyRow } from '@/lib/meeting-notes/core';
 import { MEETING_NOTES_SCHEMA_SQL } from '@/lib/meeting-notes/schema';
@@ -240,17 +242,37 @@ const hideReply: NoteDeps['hideReply'] = async (s, h, id, reason) => {
 
 const esc = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c] as string);
 
-/** Email a new reply to the note's sender (only if they left an address, are not opted out, and under the daily cap). */
+/** A signed-in sender's account email (Gov Hub id first, then Canopi), or null. */
+async function accountEmail(userId: string): Promise<string | null> {
+  if (isGovHubUserId(userId)) {
+    const m = await fetchGovHubUserEmails([userId]).catch(() => new Map<string, string>());
+    const e = m.get(userId);
+    if (e) return e;
+  }
+  return fetchCanopiUserEmail(userId).catch(() => null);
+}
+
+/**
+ * Email a new reply to the note's sender: the address they left, else (signed-in senders, Daveed 20 Dec 2026) their
+ * account email. Skipped after the note's stop link, for DP opt-outs, and past the daily cap.
+ */
 const notifyReply: NonNullable<NoteDeps['notifyReply']> = async (s, noteId, reply) => {
   const db = await pool();
   const r = await db.query(
-    `SELECT body, notify_email, notify_token, removed_at, hidden_at FROM dp_meeting_note WHERE id = $1 AND session_date = $2`,
+    `SELECT body, notify_email, notify_token, notify_off, user_id, removed_at, hidden_at FROM dp_meeting_note WHERE id = $1 AND session_date = $2`,
     [noteId, s.date],
   );
   const note = r.rows[0];
-  if (!note?.notify_email || !note.notify_token || note.removed_at || note.hidden_at) return;
-  const to = String(note.notify_email);
+  if (!note || note.notify_off || note.removed_at || note.hidden_at) return;
+  const to = note.notify_email ? String(note.notify_email) : note.user_id ? await accountEmail(String(note.user_id)) : null;
+  if (!to) return;
   if (await isEmailOptedOut(to)) return;
+  if (!note.notify_token) {
+    note.notify_token = randomBytes(24).toString('hex');
+    await db.query(`UPDATE dp_meeting_note SET notify_token = $2 WHERE id = $1 AND notify_token IS NULL`, [noteId, note.notify_token]);
+    const t = await db.query(`SELECT notify_token FROM dp_meeting_note WHERE id = $1`, [noteId]);
+    note.notify_token = t.rows[0]?.notify_token ?? note.notify_token;
+  }
   if (!allowHit(`meeting-notes-reply-email:${noteId}`, NOTE_LIMITS.replyEmailsPerNotePerDay, 86_400_000)) return;
   const base = publicBase();
   const page = `${base}${s.href.startsWith('/') ? s.href : `/${s.href}`}#notes`;
@@ -274,7 +296,7 @@ const notifyReply: NonNullable<NoteDeps['notifyReply']> = async (s, noteId, repl
 export async function stopReplyEmails(token: string): Promise<boolean> {
   if (!/^[0-9a-f]{48}$/.test(token)) return false;
   const db = await pool();
-  const r = await db.query(`UPDATE dp_meeting_note SET notify_email = NULL WHERE notify_token = $1`, [token]);
+  const r = await db.query(`UPDATE dp_meeting_note SET notify_email = NULL, notify_off = true WHERE notify_token = $1`, [token]);
   return Boolean(r.rowCount);
 }
 

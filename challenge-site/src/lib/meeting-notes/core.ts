@@ -16,8 +16,8 @@
  * people who were there. The replier can take a reply back with their browser's token; the host can hide one.
  *
  * Reply emails (Daveed, 20 Dec 2026: "If I reply, can Hilda get the reply via email?"): a sender can leave an email
- * address, optional and never shown, to be emailed each reply to their note, with a link that stops them. The DP
- * email opt-out list is respected.
+ * address, optional and never shown, to be emailed each reply to their note, with a link that stops them. A
+ * signed-in sender who leaves none gets them at their account email. The DP email opt-out list is respected.
  *
  * Pure (no runtime imports), so scripts/meeting-notes.test.mjs drives the handlers with fake deps.
  */
@@ -188,7 +188,7 @@ export type NotesView = {
   session: NoteTarget;
   open: boolean;
   live: boolean;
-  viewer: { host: boolean; suggestedName: string | null };
+  viewer: { host: boolean; signedIn: boolean; suggestedName: string | null };
   notes: PublicNote[];
 };
 
@@ -286,7 +286,7 @@ export async function notesView(session: NoteTarget, deps: NoteDeps, viewer: Not
     session,
     open: acceptsNotes(session, now),
     live: now.getTime() >= Date.parse(session.startsAt) && acceptsNotes(session, now),
-    viewer: { host: Boolean(viewer && deps.hostFor(viewer)), suggestedName: suggested(viewer) },
+    viewer: { host: Boolean(viewer && deps.hostFor(viewer)), signedIn: Boolean(viewer?.userId), suggestedName: suggested(viewer) },
     // A failed reply read must not empty the notes feed (the Monday deck reads it): show the notes without replies.
     notes: toPublicNotes(await deps.rows(session.date), await deps.replyRows(session.date).catch(() => [])),
   };

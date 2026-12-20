@@ -32,6 +32,8 @@ CREATE INDEX IF NOT EXISTS dp_meeting_note_date ON dp_meeting_note (session_date
 -- Optional address for reply emails (never shown), and the token in each email's stop link.
 ALTER TABLE dp_meeting_note ADD COLUMN IF NOT EXISTS notify_email TEXT;
 ALTER TABLE dp_meeting_note ADD COLUMN IF NOT EXISTS notify_token TEXT;
+-- Set by the stop link: no reply emails for this note, neither to notify_email nor to the signed-in sender's account.
+ALTER TABLE dp_meeting_note ADD COLUMN IF NOT EXISTS notify_off BOOLEAN NOT NULL DEFAULT false;
 CREATE UNIQUE INDEX IF NOT EXISTS dp_meeting_note_notify_token ON dp_meeting_note (notify_token) WHERE notify_token IS NOT NULL;
 CREATE TABLE IF NOT EXISTS dp_meeting_note_reply (
   id UUID PRIMARY KEY,

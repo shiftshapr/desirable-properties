@@ -299,6 +299,9 @@ export default function MeetingNotes({ date, sessionLabel, initial }: Props) {
             <label className="block text-sm text-slate-300" htmlFor="note-email">
               Email me when someone replies (optional, never shown)
             </label>
+            {viewer.signedIn ? (
+              <p className="text-xs text-slate-400">You are signed in, so replies also come to your account email unless you give another address here.</p>
+            ) : null}
             <input
               id="note-email"
               type="email"

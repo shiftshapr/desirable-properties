@@ -334,3 +334,10 @@ test('each new reply is passed to notifyReply; a failing email never fails the r
   await handleNotesPost(post(rep(sent.id, { body: 'Bot reply', website: 'x' })), 'next', deps);
   assert.equal(calls.length, 1, 'dropped bot replies send nothing');
 });
+
+test('the view says whether the viewer is signed in (their replies then go to their account email)', async () => {
+  const out = await (await handleNotesGet(get(), '2026-12-21', fakeDeps(() => null))).json();
+  assert.equal(out.viewer.signedIn, false);
+  const inn = await (await handleNotesGet(get(), '2026-12-21', fakeDeps(() => READER))).json();
+  assert.equal(inn.viewer.signedIn, true);
+});
