@@ -11,6 +11,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     title: 'Take part',
     links: [
       { label: 'Start here', href: '/start-here' },
+      { label: 'Find your role', href: '/find-your-role' },
       { label: 'This week', href: THIS_WEEK_HREF },
       { label: 'Help shape Version 1.2', href: '/improve' },
       { label: 'Follow Version 1.1', href: FOLLOW_V1_1_HREF },

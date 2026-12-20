@@ -2,6 +2,7 @@
 import { isWorkgroupCollabEnabledFromEnv, workgroupActivityHref } from '@/lib/workgroup-links';
 import { workgroupMessageEventHref } from '@/lib/workgroup-message-permalink';
 import { WORKGROUPS_JOIN_HREF } from '@/lib/routes';
+import { swr } from '@/lib/swr-cache';
 
 export const GOVHUB_PUBLIC_BASE_URL =
   process.env.GOVHUB_BASE_URL ?? 'https://interfacehub.net';
@@ -458,7 +459,16 @@ function formatActivityEvent(
   };
 }
 
+/**
+ * The DP workgroups from Gov Hub. Six pages (the home page among them) await this, and after every deploy Next's
+ * fetch cache starts empty, so a visitor could wait the full 10 s timeout. Cached in memory (fresh 5 min, then stale
+ * while one refresh runs; an empty answer never replaces a good one) and warmed at server start (instrumentation-node).
+ */
 export async function fetchChallengeWorkgroups(): Promise<GovHubWorkgroup[]> {
+  return swr('challenge-workgroups', readChallengeWorkgroups, { freshMs: 5 * 60_000, isBad: (list) => !list.length });
+}
+
+async function readChallengeWorkgroups(): Promise<GovHubWorkgroup[]> {
   const data = await fetchGovHub<WorkgroupsResponse>(
     `/api/layers/${METAWEB_LAYER_ID}/workgroups/`,
   );

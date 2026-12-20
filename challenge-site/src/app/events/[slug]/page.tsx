@@ -16,6 +16,7 @@ import HowThisWorks from '@/components/sessions/HowThisWorks';
 import PhaseTracker from '@/components/sessions/PhaseTracker';
 import ProposeForNextSession from '@/components/sessions/ProposeForNextSession';
 import SendNoteToNextMeeting from '@/components/sessions/SendNoteToNextMeeting';
+import SessionNotes from '@/components/sessions/SessionNotes';
 import LeadASegmentSection from '@/components/sessions/LeadASegmentSection';
 import SessionBallot from '@/components/sessions/SessionBallot';
 import SessionVideo from '@/components/sessions/SessionVideo';
@@ -391,9 +392,11 @@ export default async function SessionPage({ params, searchParams }: Props) {
 
       <SessionLearningPads date={MEETING.date} alreadyLinked={JSON.stringify(record)} />
 
+      <SessionNotes date={MEETING.date} />
+
       <ProposeForNextSession pagePath={PATH} />
 
-      <SendNoteToNextMeeting />
+      <SendNoteToNextMeeting skipDate={MEETING.date} />
 
       <LeadASegmentSection pagePath={PATH} />
 
@@ -406,6 +409,7 @@ export default async function SessionPage({ params, searchParams }: Props) {
           <a key={l.id} href={`#${l.id}`} className={linkClass}>{l.navLabel}</a>
         ))}
         <a href="#propose-next" className={linkClass}>Propose for next session</a>
+        <a href="#notes" className={linkClass}>Notes to this meeting</a>
         <a href="#send-a-note" className={linkClass}>Send a note to the next meeting</a>
         {video ? <a href="#video" className={linkClass}>Meeting video</a> : null}
         <a href="#phase" className={linkClass}>Where this session is</a>

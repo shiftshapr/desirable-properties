@@ -87,6 +87,7 @@ export const HUBS: Record<HubKey, Hub> = {
     blurb: 'The people, workgroups and sessions behind the book.',
     short: 'People, workgroups, past sessions',
     options: [
+      { title: 'Find your role', text: 'Steward, co-creator, curious or somewhere between? Pick the role that fits today and see your next steps.', href: '/find-your-role', cta: 'Find your role' },
       { title: 'Who comes', text: 'Introductions of the people who come to the sessions. Add yours.', href: '/people', cta: 'Meet everyone', inMenu: true, onHome: true },
       { title: 'Past sessions and events', text: 'Every DP Roundup and session, with recordings and records.', href: '/events', cta: 'See all events', inMenu: true },
       { title: 'Workgroups', text: 'A workspace per property, where co-editors and members draft changes.', href: WORKGROUPS_LIST_HREF, cta: 'Browse workgroups', inMenu: true, onHome: true },

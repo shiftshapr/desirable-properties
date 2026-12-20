@@ -24,6 +24,7 @@ const READER = { userId: 'u-reader', displayName: 'Ana Reader', email: 'ana@exam
 
 function fakeDeps(viewer = () => null, now = BEFORE) {
   const rows = [];
+  const replies = [];
   let n = 0;
   const hits = new Map();
   const open = (s) => now().getTime() < Date.parse(s.endsAt);
@@ -35,6 +36,34 @@ function fakeDeps(viewer = () => null, now = BEFORE) {
     targets: () => [S14, S21],
     hostFor: (v) => (v.userId === DAVEED.userId ? { userId: v.userId, name: 'Daveed Benjamin' } : null),
     rows: async (date) => rows.filter((r) => r.session_date === date),
+    replies,
+    replyRows: async (date) => replies.filter((r) => r.session_date === date),
+    addReply: async (s, noteId, rep) => {
+      const note = find(s, noteId);
+      if (!note) return { ok: false, code: 'not_found' };
+      if (note.removed_at || note.hidden_at) return { ok: false, code: 'note_gone' };
+      if (replies.some((r) => r.note_id === noteId && !r.removed_at && r.fingerprint === rep.fingerprint)) return { ok: false, code: 'duplicate' };
+      const id = `10000000-0000-0000-0000-${String(++n).padStart(12, '0')}`;
+      replies.push({ id, note_id: noteId, session_date: s.date, name: rep.name, body: rep.text, user_id: rep.userId, fingerprint: rep.fingerprint,
+        token: `rtok-${n}`, created_at: new Date(Date.parse('2026-12-15T12:00:00Z') + n * 1000).toISOString(),
+        removed_at: null, hidden_at: null, hidden_by_name: null, hidden_reason: null });
+      return { ok: true, id, removeToken: `rtok-${n}` };
+    },
+    removeReply: async (s, id, token) => {
+      const r = replies.find((x) => x.id === id && x.session_date === s.date);
+      if (!r || r.removed_at) return { ok: false, code: 'not_found' };
+      if (r.token !== token) return { ok: false, code: 'bad_token' };
+      r.removed_at = now().toISOString();
+      return { ok: true };
+    },
+    hideReply: async (s, h, id, reason) => {
+      const r = replies.find((x) => x.id === id && x.session_date === s.date);
+      if (!r) return { ok: false, code: 'not_found' };
+      r.hidden_at = now().toISOString();
+      r.hidden_by_name = h.name;
+      r.hidden_reason = reason;
+      return { ok: true };
+    },
     add: async (s, note) => {
       if (!open(s)) return { ok: false, code: 'closed' };
       if (rows.some((r) => r.session_date === s.date && !r.removed_at && r.fingerprint === note.fingerprint)) return { ok: false, code: 'duplicate' };
@@ -210,4 +239,69 @@ test('fingerprint and public view helpers', () => {
   assert.equal(noteFingerprint('Hello,   World!'), noteFingerprint('hello world'));
   const v = toPublicNotes([{ id: 'a', session_date: 'd', name: null, body: 'b', mode: 'read', user_id: null, created_at: '2026-12-15T00:00:00Z', removed_at: '2026-12-15T01:00:00Z', hidden_at: null, hidden_by_name: null, hidden_reason: null, done_at: null, done_by_name: null }]);
   assert.equal(v.length, 0);
+});
+
+const rep = (id, over = {}) => ({ action: 'reply', id, body: 'Agreed, an orientation map would help me too.', name: '', website: '', elapsedMs: 6000, ...over });
+
+test('anyone can reply under a note, named or anonymous; replies show under their note', async () => {
+  const deps = fakeDeps();
+  const { sent } = await (await handleNotesPost(post(note({ name: 'Hilda Campbell' })), 'next', deps)).json();
+  const a = await (await handleNotesPost(post(rep(sent.id)), 'next', deps)).json();
+  assert.equal(a.notes[0].replies.length, 1);
+  assert.equal(a.notes[0].replies[0].name, null, 'anonymous reply');
+  assert.ok(a.sent.removeToken, 'the replier can take it back');
+  const b = await (await handleNotesPost(post(rep(sent.id, { body: 'Thanks Hilda, we will read it out.', name: 'Ana Reader' })), 'next', deps)).json();
+  assert.deepEqual(b.notes[0].replies.map((r) => r.name), [null, 'Ana Reader']);
+});
+
+test('replies stay open after the meeting ends (new notes do not)', async () => {
+  const before = fakeDeps();
+  const { sent } = await (await handleNotesPost(post(note()), 'next', before)).json();
+  before.now = AFTER;
+  assert.equal((await handleNotesPost(post(note({ body: 'A new note after the end' })), '2026-12-21', before)).status, 409);
+  const r = await handleNotesPost(post(rep(sent.id)), '2026-12-21', before);
+  assert.equal(r.status, 200);
+  assert.equal((await r.json()).notes[0].replies.length, 1);
+});
+
+test('reply spam: bots dropped silently, links refused, repeats refused, unknown note 404', async () => {
+  const deps = fakeDeps();
+  const { sent } = await (await handleNotesPost(post(note()), 'next', deps)).json();
+  assert.equal((await (await handleNotesPost(post(rep(sent.id, { website: 'x' })), 'next', deps)).json()).sent.id, null);
+  assert.equal((await handleNotesPost(post(rep(sent.id, { elapsedMs: 100 })), 'next', deps)).status, 200);
+  assert.equal(deps.replies.length, 0);
+  assert.equal((await handleNotesPost(post(rep(sent.id, { body: 'x http://a.b http://c.d http://e.f' })), 'next', deps)).status, 400);
+  assert.equal((await handleNotesPost(post(rep(sent.id)), 'next', deps)).status, 200);
+  assert.equal((await handleNotesPost(post(rep(sent.id)), 'next', deps)).status, 409);
+  assert.equal((await handleNotesPost(post(rep('00000000-0000-0000-0000-000000000999')), 'next', deps)).status, 404);
+  assert.equal((await handleNotesPost(post({ action: 'reply', id: sent.id, body: 'x' }), 'next', deps)).status, 400, 'too short');
+});
+
+test('the replier takes a reply back with its token; the host hides a reply; a hidden note drops its thread', async () => {
+  let who = null;
+  const deps = fakeDeps(() => who);
+  const { sent } = await (await handleNotesPost(post(note()), 'next', deps)).json();
+  const r1 = (await (await handleNotesPost(post(rep(sent.id)), 'next', deps)).json()).sent;
+  assert.equal((await handleNotesPost(post({ action: 'remove-reply', id: r1.id, token: 'nope' }), 'next', deps)).status, 403);
+  const gone = await (await handleNotesPost(post({ action: 'remove-reply', id: r1.id, token: r1.removeToken }), 'next', deps)).json();
+  assert.equal(gone.notes[0].replies.length, 0);
+  const r2 = (await (await handleNotesPost(post(rep(sent.id, { body: 'Cheap pills here, click now' })), 'next', deps)).json()).sent;
+  who = READER;
+  assert.equal((await handleNotesPost(post({ action: 'hide-reply', id: r2.id, reason: 'Advertising' }), 'next', deps)).status, 403);
+  who = DAVEED;
+  const hid = await (await handleNotesPost(post({ action: 'hide-reply', id: r2.id, reason: 'Advertising' }), 'next', deps)).json();
+  assert.equal(hid.notes[0].replies[0].status, 'hidden');
+  assert.equal(hid.notes[0].replies[0].body, '');
+  const hidNote = await (await handleNotesPost(post({ action: 'hide', id: sent.id, reason: 'Spam note itself' }), 'next', deps)).json();
+  assert.deepEqual(hidNote.notes[0].replies, []);
+  assert.equal((await handleNotesPost(post(rep(sent.id, { body: 'Replying to a hidden note' })), 'next', deps)).status, 409);
+});
+
+test('a failed reply read still serves the notes (the deck reads this feed)', async () => {
+  const deps = fakeDeps();
+  await handleNotesPost(post(note()), 'next', deps);
+  deps.replyRows = async () => { throw new Error('db down'); };
+  const j = await (await handleNotesGet(get(), '2026-12-21', deps)).json();
+  assert.equal(j.notes.length, 1);
+  assert.deepEqual(j.notes[0].replies, []);
 });
