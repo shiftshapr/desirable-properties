@@ -296,3 +296,12 @@ test('the replier takes a reply back with its token; the host hides a reply; a h
   assert.deepEqual(hidNote.notes[0].replies, []);
   assert.equal((await handleNotesPost(post(rep(sent.id, { body: 'Replying to a hidden note' })), 'next', deps)).status, 409);
 });
+
+test('a failed reply read still serves the notes (the deck reads this feed)', async () => {
+  const deps = fakeDeps();
+  await handleNotesPost(post(note()), 'next', deps);
+  deps.replyRows = async () => { throw new Error('db down'); };
+  const j = await (await handleNotesGet(get(), '2026-12-21', deps)).json();
+  assert.equal(j.notes.length, 1);
+  assert.deepEqual(j.notes[0].replies, []);
+});

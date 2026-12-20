@@ -266,7 +266,8 @@ export async function notesView(session: NoteTarget, deps: NoteDeps, viewer: Not
     open: acceptsNotes(session, now),
     live: now.getTime() >= Date.parse(session.startsAt) && acceptsNotes(session, now),
     viewer: { host: Boolean(viewer && deps.hostFor(viewer)), suggestedName: suggested(viewer) },
-    notes: toPublicNotes(await deps.rows(session.date), await deps.replyRows(session.date)),
+    // A failed reply read must not empty the notes feed (the Monday deck reads it): show the notes without replies.
+    notes: toPublicNotes(await deps.rows(session.date), await deps.replyRows(session.date).catch(() => [])),
   };
 }
 
