@@ -10,6 +10,7 @@ import {
   noteFingerprint,
   parseNote,
   parseNoteName,
+  parseNotifyEmail,
   spamReason,
   toPublicNotes,
 } from '../src/lib/meeting-notes/core.ts';
@@ -70,7 +71,7 @@ function fakeDeps(viewer = () => null, now = BEFORE) {
       const id = `00000000-0000-0000-0000-${String(++n).padStart(12, '0')}`;
       rows.push({
         id, session_date: s.date, name: note.name, body: note.text, mode: note.mode, user_id: note.userId, fingerprint: note.fingerprint,
-        token: `tok-${n}`, created_at: new Date(Date.parse('2026-12-15T12:00:00Z') + n * 1000).toISOString(),
+        notify_email: note.notifyEmail, token: `tok-${n}`, created_at: new Date(Date.parse('2026-12-15T12:00:00Z') + n * 1000).toISOString(),
         removed_at: null, hidden_at: null, hidden_by_name: null, hidden_reason: null, done_at: null, done_by_name: null,
       });
       return { ok: true, id, removeToken: `tok-${n}` };
@@ -132,7 +133,7 @@ test('a note needs text and a choice of read aloud or post in chat', () => {
   assert.equal(parseNote({ body: 'A real note here', mode: 'shout' }).ok, false);
   assert.equal(parseNote({ body: 'x'.repeat(1501), mode: 'chat' }).ok, false);
   const ok = parseNote({ body: 'A real note here', mode: 'chat', name: '' });
-  assert.deepEqual(ok, { ok: true, name: null, text: 'A real note here', mode: 'chat' });
+  assert.deepEqual(ok, { ok: true, name: null, text: 'A real note here', mode: 'chat', email: null });
 });
 
 test('spam filter: honeypot, too fast, too many links, markup, no words; a plain note passes', () => {
@@ -304,4 +305,32 @@ test('a failed reply read still serves the notes (the deck reads this feed)', as
   const j = await (await handleNotesGet(get(), '2026-12-21', deps)).json();
   assert.equal(j.notes.length, 1);
   assert.deepEqual(j.notes[0].replies, []);
+});
+
+test('optional reply-email address: validated, stored privately, never in the public view', async () => {
+  assert.deepEqual(parseNotifyEmail(''), { ok: true, email: null });
+  assert.deepEqual(parseNotifyEmail(' Hilda@Example.org '), { ok: true, email: 'hilda@example.org' });
+  for (const bad of ['hilda', 'a@b', 'a b@c.org', '<x@y.org>']) assert.equal(parseNotifyEmail(bad).ok, false, bad);
+  const deps = fakeDeps();
+  assert.equal((await handleNotesPost(post(note({ email: 'not-an-email' })), 'next', deps)).status, 400);
+  const j = await (await handleNotesPost(post(note({ email: 'hilda@example.org' })), 'next', deps)).json();
+  assert.equal(deps.store[0].notify_email, 'hilda@example.org');
+  assert.ok(!JSON.stringify(j).includes('hilda@example.org'), 'the address never reaches the page');
+});
+
+test('each new reply is passed to notifyReply; a failing email never fails the reply', async () => {
+  const deps = fakeDeps();
+  const calls = [];
+  deps.notifyReply = async (s, noteId, r) => { calls.push({ date: s.date, noteId, ...r }); };
+  const { sent } = await (await handleNotesPost(post(note({ email: 'hilda@example.org' })), 'next', deps)).json();
+  await handleNotesPost(post(rep(sent.id, { name: 'Daveed Benjamin' })), 'next', deps);
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].noteId, sent.id);
+  assert.equal(calls[0].name, 'Daveed Benjamin');
+  deps.notifyReply = async () => { throw new Error('resend down'); };
+  const r = await handleNotesPost(post(rep(sent.id, { body: 'A second reply here' })), 'next', deps);
+  assert.equal(r.status, 200);
+  assert.ok(deps.logs.some((l) => l.includes('reply email failed')));
+  await handleNotesPost(post(rep(sent.id, { body: 'Bot reply', website: 'x' })), 'next', deps);
+  assert.equal(calls.length, 1, 'dropped bot replies send nothing');
 });

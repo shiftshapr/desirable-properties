@@ -15,6 +15,10 @@
  * named or anonymous, with the same spam filter. Replies stay open after the meeting, so a note can be answered by
  * people who were there. The replier can take a reply back with their browser's token; the host can hide one.
  *
+ * Reply emails (Daveed, 20 Dec 2026: "If I reply, can Hilda get the reply via email?"): a sender can leave an email
+ * address, optional and never shown, to be emailed each reply to their note, with a link that stops them. The DP
+ * email opt-out list is respected.
+ *
  * Pure (no runtime imports), so scripts/meeting-notes.test.mjs drives the handlers with fake deps.
  */
 
@@ -41,6 +45,9 @@ export type NoteRow = {
 export const NOTE_LIMITS = {
   bodyMin: 5,
   bodyMax: 1500,
+  emailMax: 200,
+  /** Reply emails to one note's sender per day, so a burst of replies (or spam) can't flood them. */
+  replyEmailsPerNotePerDay: 10,
   replyMin: 2,
   replyMax: 1000,
   repliesPerNote: 100,
@@ -101,8 +108,18 @@ export function spamReason(body: string, extra: { honeypot?: unknown; elapsedMs?
   return null;
 }
 
+/** Optional email for reply notices: empty means none. */
+export function parseNotifyEmail(raw: unknown): { ok: true; email: string | null } | { ok: false; error: string } {
+  const e = typeof raw === 'string' ? raw.trim().toLowerCase() : '';
+  if (!e) return { ok: true, email: null };
+  if (e.length > NOTE_LIMITS.emailMax || !/^[^\s@<>",;]+@[^\s@<>",;]+\.[a-z]{2,}$/i.test(e)) {
+    return { ok: false, error: 'That email address does not look right. Leave it empty if you do not want reply emails.' };
+  }
+  return { ok: true, email: e };
+}
+
 export function parseNote(body: Record<string, unknown>):
-  | { ok: true; name: string | null; text: string; mode: NoteMode }
+  | { ok: true; name: string | null; text: string; mode: NoteMode; email: string | null }
   | { ok: false; error: string } {
   const text = clean(body.body, NOTE_LIMITS.bodyMax);
   if (text.length < NOTE_LIMITS.bodyMin) return { ok: false, error: 'Write your note first.' };
@@ -111,7 +128,9 @@ export function parseNote(body: Record<string, unknown>):
   if (!mode) return { ok: false, error: 'Choose "read aloud" or "post in chat".' };
   const name = parseNoteName(body.name);
   if (!name.ok) return name;
-  return { ok: true, name: name.name, text, mode };
+  const email = parseNotifyEmail(body.email);
+  if (!email.ok) return email;
+  return { ok: true, name: name.name, text, mode, email: email.email };
 }
 
 export function parseReply(body: Record<string, unknown>):
@@ -231,7 +250,9 @@ export type NoteDeps = {
   removeReply: (s: NoteTarget, id: string, token: string) => Promise<NoteWriteResult>;
   hideReply: (s: NoteTarget, h: NoteHost, id: string, reason: string) => Promise<NoteWriteResult>;
   /** Writes re-check the target's end on the database clock. */
-  add: (s: NoteTarget, note: { name: string | null; text: string; mode: NoteMode; userId: string | null; addressKey: string; fingerprint: string }) => Promise<NoteWriteResult>;
+  add: (s: NoteTarget, note: { name: string | null; text: string; mode: NoteMode; userId: string | null; addressKey: string; fingerprint: string; notifyEmail: string | null }) => Promise<NoteWriteResult>;
+  /** Email a new reply to the note's sender, if they left an address. Never throws; failures are only logged. */
+  notifyReply?: (s: NoteTarget, noteId: string, reply: { name: string | null; text: string }) => Promise<void>;
   remove: (s: NoteTarget, id: string, token: string) => Promise<NoteWriteResult>;
   markDone: (s: NoteTarget, h: NoteHost, id: string, on: boolean) => Promise<NoteWriteResult>;
   hide: (s: NoteTarget, h: NoteHost, id: string, reason: string) => Promise<NoteWriteResult>;
@@ -326,7 +347,7 @@ export async function handleNotesPost(request: Request, date: string, deps: Note
     if (!deps.allowHit(`meeting-notes-add10:${addr}`, NOTE_LIMITS.perAddressPer10Min, 600_000) || !deps.allowHit(`meeting-notes-addday:${addr}`, NOTE_LIMITS.perAddressPerDay, 86_400_000)) {
       return json({ ok: false, error: 'You have sent several notes just now. Wait a little and try again.' }, 429);
     }
-    result = await deps.add(session, { name: p.name, text: p.text, mode: p.mode, userId: viewer?.userId || null, addressKey: addr, fingerprint: noteFingerprint(p.text) });
+    result = await deps.add(session, { name: p.name, text: p.text, mode: p.mode, userId: viewer?.userId || null, addressKey: addr, fingerprint: noteFingerprint(p.text), notifyEmail: p.email });
     if (result.ok) return json({ ...(await notesView(session, deps, viewer)), sent: { id: result.id ?? null, removeToken: result.removeToken ?? null } });
   } else if (body.action === 'remove') {
     const token = typeof body.token === 'string' ? body.token.slice(0, 128) : '';
@@ -349,6 +370,9 @@ export async function handleNotesPost(request: Request, date: string, deps: Note
       return json({ ok: false, error: 'You have sent several replies just now. Wait a little and try again.' }, 429);
     }
     result = await deps.addReply(session, id, { name: p.name, text: p.text, userId: viewer?.userId || null, addressKey: addr, fingerprint: noteFingerprint(p.text) });
+    if (result.ok && deps.notifyReply) {
+      await deps.notifyReply(session, id, { name: p.name, text: p.text }).catch((err) => deps.log?.(`meeting-notes: reply email failed: ${String(err)}`));
+    }
     if (result.ok) return json({ ...(await notesView(session, deps, viewer)), sent: { id: result.id ?? null, removeToken: result.removeToken ?? null } });
   } else if (body.action === 'remove-reply') {
     const token = typeof body.token === 'string' ? body.token.slice(0, 128) : '';

@@ -37,6 +37,7 @@ export default function MeetingNotes({ date, sessionLabel, initial }: Props) {
   const [name, setName] = useState('');
   const [body, setBody] = useState('');
   const [mode, setMode] = useState<NoteMode>('read');
+  const [email, setEmail] = useState('');
   const [website, setWebsite] = useState('');
   const [sent, setSent] = useState<Sent[]>([]);
   const [hideFor, setHideFor] = useState<string | null>(null);
@@ -255,10 +256,13 @@ export default function MeetingNotes({ date, sessionLabel, initial }: Props) {
           onSubmit={async (e) => {
             e.preventDefault();
             const ok = await send(
-              { action: 'add', name, body, mode, website, elapsedMs: Date.now() - shownAt.current },
+              { action: 'add', name, body, mode, email, website, elapsedMs: Date.now() - shownAt.current },
               mode === 'read' ? `Sent. The host will read it aloud at ${sessionLabel}.` : `Sent. The host will post it in the chat at ${sessionLabel}.`,
             );
-            if (ok) setBody('');
+            if (ok) {
+              setBody('');
+              setEmail('');
+            }
           }}
         >
           <div>
@@ -289,6 +293,21 @@ export default function MeetingNotes({ date, sessionLabel, initial }: Props) {
               value={name}
               placeholder={viewer.suggestedName ? `For example ${viewer.suggestedName}` : 'Anonymous'}
               onChange={(e) => setName(e.target.value)}
+            />
+          </div>
+          <div>
+            <label className="block text-sm text-slate-300" htmlFor="note-email">
+              Email me when someone replies (optional, never shown)
+            </label>
+            <input
+              id="note-email"
+              type="email"
+              autoComplete="email"
+              className={field}
+              maxLength={NOTE_LIMITS.emailMax}
+              value={email}
+              placeholder="you@example.org"
+              onChange={(e) => setEmail(e.target.value)}
             />
           </div>
           {/* Honeypot: hidden from people and screen readers; bots fill it in. */}

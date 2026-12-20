@@ -8,6 +8,8 @@ import { getDpPool } from '@/lib/dp-db';
 import { clientIpFromHeaders } from '@/lib/ack-request';
 import { allowHit } from '@/lib/listening/rate-limit.server';
 import { isAdminEmail } from '@/lib/onchainAdminAuth';
+import { isEmailOptedOut } from '@/lib/dp-broadcast-preferences-store';
+import { publicBase, sendPadEmail } from '@/lib/pads/pad-email.server';
 import { councilSeats, primeCouncilSeats } from '@/lib/pad-votes/govhub.server';
 import { nextNoteTarget, NOTE_LIMITS, notesView, type NoteDeps, type NoteRow, type NotesView, type NoteTarget, type ReplyRow } from '@/lib/meeting-notes/core';
 import { MEETING_NOTES_SCHEMA_SQL } from '@/lib/meeting-notes/schema';
@@ -127,11 +129,12 @@ const add: NoteDeps['add'] = async (s, n) => {
   const id = randomUUID();
   const token = randomBytes(24).toString('hex');
   const r = await db.query(
-    `INSERT INTO dp_meeting_note (id, session_date, name, body, mode, user_id, address_key, fingerprint, remove_token_hash)
-     SELECT $2, $3, $4, $5, $6, $7, $8, $9, $10 WHERE ${OPEN}
+    `INSERT INTO dp_meeting_note (id, session_date, name, body, mode, user_id, address_key, fingerprint, remove_token_hash, notify_email, notify_token)
+     SELECT $2, $3, $4, $5, $6, $7, $8, $9, $10, $12, $13 WHERE ${OPEN}
        AND (SELECT count(*) FROM dp_meeting_note WHERE session_date = $3 AND removed_at IS NULL) < $11
        AND NOT EXISTS (SELECT 1 FROM dp_meeting_note WHERE session_date = $3 AND fingerprint = $9 AND removed_at IS NULL)`,
-    [s.endsAt, id, s.date, n.name, n.text, n.mode, n.userId, n.addressKey, n.fingerprint, sha(token), NOTE_LIMITS.perSession],
+    [s.endsAt, id, s.date, n.name, n.text, n.mode, n.userId, n.addressKey, n.fingerprint, sha(token), NOTE_LIMITS.perSession,
+      n.notifyEmail, n.notifyEmail ? randomBytes(24).toString('hex') : null],
   );
   if (r.rowCount) return { ok: true, id, removeToken: token };
   const why = await db.query(
@@ -235,6 +238,46 @@ const hideReply: NoteDeps['hideReply'] = async (s, h, id, reason) => {
   return { ok: true };
 };
 
+const esc = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c] as string);
+
+/** Email a new reply to the note's sender (only if they left an address, are not opted out, and under the daily cap). */
+const notifyReply: NonNullable<NoteDeps['notifyReply']> = async (s, noteId, reply) => {
+  const db = await pool();
+  const r = await db.query(
+    `SELECT body, notify_email, notify_token, removed_at, hidden_at FROM dp_meeting_note WHERE id = $1 AND session_date = $2`,
+    [noteId, s.date],
+  );
+  const note = r.rows[0];
+  if (!note?.notify_email || !note.notify_token || note.removed_at || note.hidden_at) return;
+  const to = String(note.notify_email);
+  if (await isEmailOptedOut(to)) return;
+  if (!allowHit(`meeting-notes-reply-email:${noteId}`, NOTE_LIMITS.replyEmailsPerNotePerDay, 86_400_000)) return;
+  const base = publicBase();
+  const page = `${base}${s.href.startsWith('/') ? s.href : `/${s.href}`}#notes`;
+  const stop = `${base}/api/sessions/notes/stop-emails?t=${encodeURIComponent(String(note.notify_token))}`;
+  const who = reply.name ?? 'Someone';
+  const day = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${s.date}T12:00:00Z`));
+  const yours = String(note.body).length > 300 ? `${String(note.body).slice(0, 297)}...` : String(note.body);
+  const text = `${who} replied to the note you sent to the ${day} Desirable Properties session.\n\n"${reply.text}"\n\nYour note: "${yours}"\n\nRead the thread and reply: ${page}\n\nStop emails about this note: ${stop}\n`;
+  const html = `<div style="color:#000000;font-family:sans-serif;line-height:1.5">
+<p>${esc(who)} replied to the note you sent to the ${esc(day)} Desirable Properties session.</p>
+<blockquote style="border-left:3px solid #8b5cf6;margin:0;padding:4px 12px;white-space:pre-line">${esc(reply.text)}</blockquote>
+<p style="color:#555">Your note: &ldquo;${esc(yours)}&rdquo;</p>
+<p><a href="${esc(page)}">Read the thread and reply</a></p>
+<p style="font-size:12px;color:#777"><a href="${esc(stop)}">Stop emails about this note</a></p>
+</div>`;
+  const sent = await sendPadEmail({ to, subject: `${who} replied to your note to the ${day} session`, html, text, unsubscribeUrl: stop, kind: 'meeting_note_reply' });
+  if (!sent.ok) console.warn(`meeting-notes: reply email to note ${noteId} failed: ${sent.error}`);
+};
+
+/** The stop link in a reply email: forget the address. True when a note matched. */
+export async function stopReplyEmails(token: string): Promise<boolean> {
+  if (!/^[0-9a-f]{48}$/.test(token)) return false;
+  const db = await pool();
+  const r = await db.query(`UPDATE dp_meeting_note SET notify_email = NULL WHERE notify_token = $1`, [token]);
+  return Boolean(r.rowCount);
+}
+
 const SALT = () => process.env.AUTH_SESSION_SECRET || process.env.HERMES_SESSION_SECRET || 'dp-meeting-notes';
 
 export const noteDeps: NoteDeps = {
@@ -254,6 +297,7 @@ export const noteDeps: NoteDeps = {
   add,
   remove,
   addReply,
+  notifyReply,
   removeReply,
   hideReply,
   markDone,
