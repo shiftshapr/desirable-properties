@@ -3,6 +3,9 @@ import Link from 'next/link';
 import NextSessionProposals from '@/components/sessions/NextSessionProposals';
 import { sessionDayLabel } from '@/components/sessions/ProposeForNextSession';
 import { notFound, redirect } from 'next/navigation';
+import lumaEvents from '@/data/sessions/luma-events.json';
+import sessionPlan from '@/data/session-plan.json';
+import { SESSION_ENTRIES } from '@/data/sessions/registry';
 import { DP_ROUNDUP_EVENTS, gatheringKindLabel, gatheringTimeLabel, roundupDateLabel } from '@/lib/dp-roundups';
 import { tasksForWeek } from '@/data/dp-process';
 import { getMeetingPad } from '@/data/meeting-pads';
@@ -20,7 +23,21 @@ import { meetingLongDate, sessionWeekLabel, type MeetingRef } from '@/lib/sessio
 import type { PhaseTone } from '@/lib/sessions/session-phases';
 
 type Props = { params: Promise<{ date: string }> };
-/** Hourly, so a session's RSVP link drops once it has ended. */
+
+/**
+ * A planned weekly session that is not a /roundups event (21 Dec 2026: Deepi posted /roundups/2026-12-21 in the Zoom
+ * chat and it was a 404). Its session page once the site has it, else its Luma page; null if the date is not planned.
+ */
+function plannedSessionHref(date: string): string | null {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
+  const entry = SESSION_ENTRIES.find((e) => e.occurrence.date === date);
+  if (entry) return `/events/${entry.occurrence.slug}`;
+  const luma = (lumaEvents as Array<{ date: string; url: string }>).find((e) => e.date === date);
+  if (luma) return luma.url;
+  const planned = ((sessionPlan as { sessions?: Array<{ date: string }> }).sessions ?? []).some((r) => r.date === date);
+  return planned ? '/calendar' : null;
+}
+
 export const revalidate = 3600;
 export function generateStaticParams() { return DP_ROUNDUP_EVENTS.map(({ date }) => ({ date })); }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -35,7 +52,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function RoundupEventPage({ params }: Props) {
   const { date } = await params;
   const event = DP_ROUNDUP_EVENTS.find(e => e.date === date);
-  if (!event) notFound();
+  if (!event) {
+    const href = plannedSessionHref(date);
+    if (href) redirect(href);
+    notFound();
+  }
   const tasks = event.kind === 'roundup' ? tasksForWeek(event.date) : [];
   const isRoundup = event.kind === 'roundup';
   // Community sessions (not V1 Roundups or the launch) point to their own session page and /events, not /roundups.
