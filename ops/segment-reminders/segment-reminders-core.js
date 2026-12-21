@@ -90,7 +90,7 @@ function compose({ stage, day, seg, person, title, tz, site = SITE_DEFAULT }) {
   lines.push('');
   if (!host) {
     lines.push(others.length ? `Your co-leads: ${names(others)}.` : 'You are the only co-lead so far.');
-    if (seg.detail_label) lines.push(seg.detail ? `${seg.detail_label}: ${seg.detail}.` : `${seg.detail_label}: not named yet. Please name it on the page below so the book club page shows it.`);
+    if (seg.detail_label) lines.push(seg.detail ? `${seg.detail_label}: ${seg.detail}${seg.detail_source === 'schedule' ? " (this week's book club reading; you can name another on the page below)" : ''}.` : `${seg.detail_label}: not named yet. Please name it on the page below so the book club page shows it.`);
     lines.push('');
   }
   if (host) {
@@ -112,6 +112,33 @@ function compose({ stage, day, seg, person, title, tz, site = SITE_DEFAULT }) {
   lines.push(`Your prep kit (links, learning pads and the run of the session): ${url}`, '',
     `Can't make it after all? Step back on the same page and the host is told.`, '', 'Thank you,', 'Daveed');
   return { subject, body: lines.join('\n') };
+}
+
+/**
+ * Daveed's own summary (21 Dec 2026: the per-seat "[Your reminder]" read like a volunteer's mail, signed by himself,
+ * asking him for slide content). One note per day and stage naming every part he leads, the chapter and the gaps.
+ */
+function composeOwner({ stage, day, segs, title, tz, site = SITE_DEFAULT }) {
+  const dayW = dayWords(day.starts_at, tz);
+  const labels = segs.map((s) => (isHost(s) ? 'host' : s.label));
+  const subject = `${stage === 'sunday' ? 'Tomorrow' : dayW}: you lead ${labels.join(', ')}`;
+  const lines = [`${title}, ${dayW}, starts at ${when(day.starts_at, tz)}. You are down for: ${labels.join(', ')}.`, ''];
+  const bc = segs.find((s) => s.detail_label && s.detail);
+  if (bc) lines.push(`${bc.detail_label}: ${bc.detail}${bc.detail_source === 'schedule' ? " (this week's book club reading)" : ''}.`, '');
+  lines.push('The run of the session:', ...runLines(day, tz), '');
+  const open = uncovered(day);
+  if (open.length) lines.push(`Still no lead: ${open.map((s) => s.label).join(', ')}.`, '');
+  lines.push(`Page (seats and admin settings): ${leadUrl(site, day.date)}`);
+  return { subject, body: lines.join('\n') };
+}
+
+/** An empty chapter takes the scheduled book club reading (book-club.ts), as the site shows it. */
+function fillScheduled(day, scheduled) {
+  if (!scheduled) return day;
+  for (const s of day.segments || []) {
+    if (s.detail_label && !s.detail) { const d = scheduled(day.date, s.key); if (d) { s.detail = d; s.detail_source = 'schedule'; } }
+  }
+  return day;
 }
 
 const FOOTER = 'You get this because you signed up to lead part of this session. To stop these reminders, step back on the page above.';
@@ -222,4 +249,4 @@ function uncoveredText(day, { site = SITE_DEFAULT, tz = 'America/Los_Angeles', t
   };
 }
 
-module.exports = { STAGES, SITE_DEFAULT, FOOTER, norm, stageDue, compose, recipients, snapshot, changes, noticeText, uncoveredText, uncovered, runLines, leadUrl, dayWords };
+module.exports = { STAGES, SITE_DEFAULT, FOOTER, norm, stageDue, compose, composeOwner, fillScheduled, recipients, snapshot, changes, noticeText, uncoveredText, uncovered, runLines, leadUrl, dayWords };

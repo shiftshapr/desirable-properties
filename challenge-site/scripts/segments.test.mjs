@@ -2,7 +2,7 @@
 // actions, host notice when someone steps back late, chips, dates and the prep kit.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { chipLabel, handleSegmentsGet, handleSegmentsPost, prepKit, upcomingMondays } from '../src/lib/segments/segments-core.ts';
+import { chipLabel, handleSegmentsGet, handleSegmentsPost, prepKit, upcomingMondays, withScheduledDetails } from '../src/lib/segments/segments-core.ts';
 
 const ANA = { email: 'ana@example.org', name: 'Ana Reader', host: false };
 const HOST = { email: 'host@example.org', name: 'Host', host: true };
@@ -101,4 +101,18 @@ test('run of show: host apart, parts in order with who runs them', async () => {
   assert.deepEqual(r.segments.map((s) => [s.id, s.kind, s.run_by, s.leads]), [['welcome', 'opening', 'Deepi', []], ['ballot', 'segment', null, ['Ana', 'Ben']], ['linger', 'linger', 'Deepi', []]]);
   const res = await handleRunOfShow('2027-01-11', { day: async () => ({ status: 200, body: { ok: true, day } }) });
   assert.equal((await res.json()).host.name, 'Hana');
+});
+
+test('an empty book club chapter shows the scheduled reading; a chapter the co-leads named wins', () => {
+  const sched = (date, key) => (key === 'book_club' && date === '2026-12-21' ? 'What Becomes Possible' : null);
+  const body = { days: [{ date: '2026-12-21', segments: [
+    { key: 'book_club', detail_label: 'Chapter', detail: null },
+    { key: 'ballot', detail_label: null, detail: null },
+  ] }], day: { date: '2026-12-28', segments: [{ key: 'book_club', detail_label: 'Chapter', detail: 'DP7' }] } };
+  withScheduledDetails(body, sched);
+  assert.equal(body.days[0].segments[0].detail, 'What Becomes Possible');
+  assert.equal(body.days[0].segments[0].detail_source, 'schedule');
+  assert.equal(body.days[0].segments[1].detail, null);
+  assert.equal(body.day.segments[0].detail, 'DP7');
+  assert.equal(body.day.segments[0].detail_source, undefined);
 });
