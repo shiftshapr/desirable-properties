@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { checkWorkflowEvent, coveredSteps, cycleSummary, dueTime, evaluateCycle } from '../src/lib/workflows/cycle-core.ts';
+import { checkWorkflowEvent, coveredSteps, cycleDateList, cycleSummary, dueTime, evaluateCycle } from '../src/lib/workflows/cycle-core.ts';
 
 const DEF = JSON.parse(readFileSync(new URL('../src/data/workflows/dp-weekly-cycle.json', import.meta.url), 'utf8'));
 const TZ = 'America/Los_Angeles';
@@ -109,4 +109,12 @@ test('a step done by a person instead of its job shows as done by hand', () => {
   });
   assert.equal(row(rows, 'prev-results-published').status, 'manual');
   assert.equal(cycleSummary(rows).manual, 1);
+});
+
+test('cycle dates: a new week appears on its own, up to next Monday (21 Dec 2026)', () => {
+  const known = ['2026-11-16', '2026-11-23', '2026-11-30', '2026-12-07', '2026-12-14'];
+  assert.deepEqual(cycleDateList(known, '2026-12-21').slice(-3), ['2026-12-14', '2026-12-21', '2026-12-28']);
+  assert.deepEqual(cycleDateList(known, '2026-12-20').slice(-2), ['2026-12-14', '2026-12-21']);
+  assert.deepEqual(cycleDateList(known, '2026-12-10'), known);
+  assert.deepEqual(cycleDateList([], '2026-12-21'), []);
 });

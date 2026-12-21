@@ -1,5 +1,6 @@
 import 'server-only';
 import workflowJson from '@/data/workflows/dp-weekly-cycle.json';
+import lumaEventsJson from '@/data/sessions/luma-events.json';
 import { SESSION_ENTRIES, resolvedSessions } from '@/data/sessions/registry';
 import { DP_ROUNDUP_EVENTS } from '@/lib/dp-roundups';
 import { loadBallotHistory } from '@/lib/ballots/ballot-history.server';
@@ -10,6 +11,7 @@ import { getSessionVideo } from '@/lib/sessions/session-video-store.server';
 import {
   atZoned,
   coveredSteps,
+  cycleDateList,
   cycleSummary,
   evaluateCycle,
   type SiteFact,
@@ -22,26 +24,52 @@ export const DP_WEEKLY_CYCLE = workflowJson as unknown as WorkflowDefinition;
 
 const MIN = 60_000;
 
+/** Luma pages of upcoming sessions (copied from the project's Luma events list; extend when new events are made). */
+const LUMA_EVENTS = lumaEventsJson as Array<{ date: string; title: string; url: string }>;
+
+function lumaUrl(date: string): string | null {
+  const ev = LUMA_EVENTS.find((e) => e.date === date);
+  if (ev) return ev.url;
+  const r = DP_ROUNDUP_EVENTS.find((e) => e.date === date) as { lumaUrl?: string } | undefined;
+  return r?.lumaUrl || null;
+}
+
+export type CycleLink = { label: string; href: string };
+
+/** Last https link a step's run events carry (e.g. the Google Slides deck), if any. */
+function eventLink(evs: ReadonlyArray<{ step: string; at: string; detail?: string | null }>, step: string): string | null {
+  const hits = evs
+    .filter((e) => e.step === step && e.detail && /https?:\/\//.test(e.detail))
+    .sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
+  const m = hits.length ? /https?:\/\/[^\s,;)]+/.exec(hits[hits.length - 1].detail as string) : null;
+  return m ? m[0] : null;
+}
+
 function addDays(date: string, days: number): string {
   const d = new Date(`${date}T12:00:00Z`);
   d.setUTCDate(d.getUTCDate() + days);
   return d.toISOString().slice(0, 10);
 }
 
-/** Every community-session Monday the site knows (sessions in the registry and gatherings on the schedule). */
-export function cycleDates(): string[] {
-  const dates = new Set<string>([
+function pacificToday(now = new Date()): string {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(now);
+}
+
+/** Every community-session Monday the site knows, plus each later week up to next Monday. */
+export function cycleDates(now = new Date()): string[] {
+  const known = [
     ...SESSION_ENTRIES.map((e) => e.occurrence.date),
     ...DP_ROUNDUP_EVENTS.filter((e) => e.kind === 'gathering').map((e) => e.date),
-  ]);
-  return [...dates].sort();
+  ];
+  return cycleDateList(known, pacificToday(now));
 }
 
 /** The cycle running now: the latest meeting date on or before today (Pacific). */
 export function currentCycleDate(now = new Date()): string {
-  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(now);
-  const past = cycleDates().filter((d) => d <= today);
-  return past[past.length - 1] ?? cycleDates()[0];
+  const today = pacificToday(now);
+  const all = cycleDates(now);
+  const past = all.filter((d) => d <= today);
+  return past[past.length - 1] ?? all[0];
 }
 
 function meetingTimes(date: string, heldFrom?: string, heldTo?: string) {
@@ -125,7 +153,22 @@ export async function loadDpCycle(date: string, now = new Date()) {
   const reporters = [...new Set(evs.map((e) => e.source))];
   const lastReport = evs.length ? evs.reduce((a, e) => (Date.parse(e.at) > Date.parse(a) ? e.at : a), evs[0].at) : null;
 
+  const slug = here?.occurrence.slug ?? `listening-${date}`;
+  const links: CycleLink[] = [];
+  const add = (label: string, href: string | null | undefined) => {
+    if (href) links.push({ label, href });
+  };
+  add('Session page', `/events/${slug}`);
+  add('Luma (this session)', lumaUrl(date));
+  add(`Luma (next session, ${nextDate.slice(5)})`, lumaUrl(nextDate));
+  add('Deck', eventLink(evs, 'deck-built'));
+  add('Session video', video ? `https://youtu.be/${video.youtubeId}` : null);
+  add('Book club pad', `/pads/book-club?m=${date}`);
+  add('Next deck', eventLink(evs, 'next-deck-built'));
+  add('Session phases (admin)', '/admin?tab=sessions');
+
   return {
+    links,
     workflow: { id: DP_WEEKLY_CYCLE.id, title: DP_WEEKLY_CYCLE.title, phases: DP_WEEKLY_CYCLE.phases, anchorLabels: DP_WEEKLY_CYCLE.anchors },
     cycle: date,
     now: now.toISOString(),

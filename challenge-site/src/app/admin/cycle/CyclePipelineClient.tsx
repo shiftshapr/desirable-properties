@@ -18,6 +18,7 @@ type CycleJson = {
   summary: { failed: number; missed: number; blind: number; manual: number; late: number; done: number; open: number; next: { label: string; dueAt: string | null } | null };
   reporting: { events: number | null; reporters: string[]; lastReport: string | null };
   cycles: string[];
+  links?: Array<{ label: string; href: string }>;
 };
 
 const STATUS: Record<StepStatus, { label: string; cls: string; dot: string }> = {
@@ -38,6 +39,35 @@ const RUNNER: Record<StepRow['runner'], string> = {
   person: 'Needs Daveed',
   site: 'Site',
 };
+
+const URL_RE = /(https?:\/\/[^\s,;)]+|(?:desirableproperties\.org|interfacehub\.net|luma\.com|youtu\.be)(?:\/[^\s,;)]*)?|\/(?:events|pads|admin|api)\/[^\s,;)"]+)/g;
+
+/** Text with every URL or site path as a live link (Daveed, 21 Dec 2026: "the links should be active"). */
+function Linkify({ text }: { text: string }) {
+  const parts = text.split(URL_RE);
+  return (
+    <>
+      {parts.map((part, i) => {
+        if (i % 2 === 0 || !part) return part;
+        const core = part.replace(/[.]+$/, '');
+        const href = /^https?:/.test(core) ? core : core.startsWith('/') ? core : `https://${core}`;
+        const external = /^https?:/.test(href);
+        return (
+          <span key={i}>
+            <a
+              href={href}
+              className="text-cyan-300 underline underline-offset-2 hover:text-cyan-200"
+              {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+            >
+              {core}
+            </a>
+            {part.slice(core.length)}
+          </span>
+        );
+      })}
+    </>
+  );
+}
 
 /** Times in the reader's own time zone (project rule). */
 function when(iso: string | null): string {
@@ -145,6 +175,25 @@ export default function CyclePipelineClient({ date }: { date: string }) {
               </p>
             </div>
 
+            {data.links?.length ? (
+              <nav className="mt-4 flex flex-wrap gap-2 text-sm" aria-label="Links for this cycle">
+                {data.links.map((l) => {
+                  const external = /^https?:/.test(l.href);
+                  return (
+                    <a
+                      key={l.label}
+                      href={l.href}
+                      className="rounded border border-cyan-800 bg-cyan-950/30 px-2.5 py-1 text-cyan-200 hover:border-cyan-500 hover:text-white"
+                      {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                    >
+                      {l.label}
+                      {external ? ' ↗' : ''}
+                    </a>
+                  );
+                })}
+              </nav>
+            ) : null}
+
             <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-1 text-sm text-slate-300 sm:grid-cols-4">
               {Object.entries(data.workflow.anchorLabels).map(([k, label]) => (
                 <div key={k}>
@@ -184,7 +233,7 @@ export default function CyclePipelineClient({ date }: { date: string }) {
                               </span>
                               <span className="opacity-75">{r.job}</span>
                             </div>
-                            {r.detail ? <p className="mt-1 text-sm">{r.detail}</p> : null}
+                            {r.detail ? <p className="mt-1 text-sm"><Linkify text={r.detail} /></p> : null}
                             {r.events.length ? (
                               <details className="mt-1 text-xs opacity-80">
                                 <summary className="cursor-pointer">{r.events.length} run event{r.events.length === 1 ? '' : 's'}</summary>
@@ -192,7 +241,7 @@ export default function CyclePipelineClient({ date }: { date: string }) {
                                   {r.events.map((e, i) => (
                                     <li key={i}>
                                       {when(e.at)} · {e.status} · {e.source}
-                                      {e.detail ? `: ${e.detail}` : ''}
+                                      {e.detail ? <>: <Linkify text={e.detail} /></> : null}
                                     </li>
                                   ))}
                                 </ul>
