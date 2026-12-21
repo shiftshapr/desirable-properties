@@ -34,6 +34,7 @@ const MAX_TRIES = Number(process.env.MAX_TRIES || 4);
 const READ_ALERT_TRIES = 8; // about 2 hours of a Gov Hub that can't be read
 const DELAY_MS = 3000;
 const SSH = ['-o', 'BatchMode=yes', '-o', 'ConnectTimeout=20', 'box1'];
+const REPO = process.env.DP_REPO || path.join(HOME, 'repos/desirable-properties');
 
 const keyOf = (email, seg) => crypto.createHash('sha256').update(`dp-segment-reminder:${core.norm(email)}:${seg}`).digest('hex').slice(0, 32);
 
@@ -53,6 +54,16 @@ function realDeps() {
     html(body, footer) {
       const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
       return render(body).replace(/<\/div>$/, `<p style="margin:22px 0 0;font-size:12px;color:#777">${esc(footer)}</p></div>`);
+    },
+    scheduled() { // book club chapters by date from the site's book-club.ts (origin/main), as the site shows them
+      const src = execFileSync('git', ['-C', REPO, 'show', 'origin/main:challenge-site/src/data/book-club.ts'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+      const tmp = path.join(os.tmpdir(), `segrem-book-club-${process.pid}-${Date.now()}.ts`);
+      fs.writeFileSync(tmp, src);
+      try {
+        const out = execFileSync(process.execPath, ['--no-warnings', '--input-type=module', '-e', `const m = await import(${JSON.stringify(`file://${tmp}`)}); console.log(JSON.stringify(m.BOOK_CLUB.meetings.map((x) => [x.id, x.chapter])));`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], timeout: 30000 });
+        const map = new Map(JSON.parse(out.trim().split('\n').pop()));
+        return (date, key) => (key === 'book_club' ? map.get(date) || null : null);
+      } finally { try { fs.unlinkSync(tmp); } catch { /* gone */ } }
     },
     read() {
       const py = `PARAMS = ${JSON.stringify({ group: GROUP, days: 63 })}\n` + fs.readFileSync(path.join(__dirname, 'segments-remote.py'), 'utf8');
@@ -111,6 +122,9 @@ async function tick(deps, st, opts = {}) {
   }
   if (st.told('read')) { try { fs.unlinkSync(path.join(DIR, 'told', 'read')); } catch { /* gone */ } }
   if (!data.live) { say(`Gov Hub (${GOVHUB}) has no segment sign-ups yet (${data.why || 'not live'}); waiting`); return { ...result, live: false }; }
+  let scheduled = null;
+  if (deps.scheduled) { try { scheduled = deps.scheduled(); } catch (e) { say(`book club schedule not readable (${String(e.message).split('\n')[0]}); chapters only as the co-leads named them`); } }
+  for (const d of data.days || []) core.fillScheduled(d, scheduled);
   const days = (data.days || []).filter((d) => !opts.only || d.date === opts.only);
   const ctx = { site: SITE, tz: data.tz, title: data.title };
 
@@ -180,10 +194,11 @@ async function tick(deps, st, opts = {}) {
       }
       if (i < todo.length - 1) await deps.sleep(DELAY_MS);
     }
-    for (const p of rc.ownerItems) { // the owner is the sender: his own reminder goes to his inbox through notify
-      const msg = core.compose({ stage, day, seg: p.seg, person: p, title: data.title, tz: data.tz, site: SITE });
-      if (notify(`[Your reminder] ${msg.subject}`, msg.body) && !opts.dry) { sent[p.key] = { name: p.name, seg: p.seg.key, at: new Date().toISOString(), via: 'notify' }; st.saveSent(day.date, stage, sent); }
-      dr.sent.push(p.name);
+    const ownerKey = keyOf(OWNER, 'owner-summary');
+    if (rc.ownerItems.length && !sent[ownerKey]) { // the owner gets one summary per day and stage, not a volunteer's reminder per seat
+      const msg = core.composeOwner({ stage, day, segs: rc.ownerItems.map((p) => p.seg), title: data.title, tz: data.tz, site: SITE });
+      if (notify(msg.subject, msg.body) && !opts.dry) { sent[ownerKey] = { name: 'owner summary', segs: rc.ownerItems.map((p) => p.seg.key), at: new Date().toISOString(), via: 'notify' }; st.saveSent(day.date, stage, sent); }
+      dr.sent.push('owner summary');
     }
     if (dr.failed.length && !opts.dry) {
       const n = st.tries(id) + 1; st.setTries(id, n);

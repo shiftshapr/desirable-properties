@@ -109,7 +109,8 @@ test('tick: sends Thursday once per person, owner via notify, uncovered note onc
   };
   await tick(deps, st, {});
   assert.deepStrictEqual(sends.map((s) => s[0]), ['ana@example.org', 'cara@example.org', 'dan@example.org']);
-  assert.ok(notes.some((n) => /^\[Your reminder\] You're co-leading Ballot/.test(n)));
+  assert.ok(notes.some((n) => /^Monday, December 21: you lead Ballot results and listening$/.test(n)));
+  assert.ok(!notes.some((n) => /\[Your reminder\]/.test(n)));
   assert.ok(notes.some((n) => /still needs? a lead/.test(n)));
   const n1 = notes.length;
   await tick(deps, st, {});
@@ -148,4 +149,18 @@ test('tick: holds when the do-not-email lists cannot be read, and waits quietly 
   assert.deepStrictEqual(notes, ['DP segment reminders held: sunday reminder for 2026-12-21']);
   const r = await tick({ ...deps, read: () => ({ live: false, why: 'no segment service' }) }, store(fs.mkdtempSync(path.join(os.tmpdir(), 'segrem-'))), {});
   assert.strictEqual(r.live, false);
+});
+
+test('book club chapter from the schedule; the owner gets one summary, not a volunteer reminder', () => {
+  const d = day();
+  core.fillScheduled(d, (date, key) => (key === 'book_club' ? 'What Becomes Possible: the applications chapter' : null));
+  const bc = d.segments.find((s) => s.key === 'book_club');
+  assert.strictEqual(bc.detail, 'What Becomes Possible: the applications chapter');
+  const m = core.compose({ stage: 'sunday', day: d, seg: bc, person: { email: 'x@example.org', name: 'Eve' }, title: 'Meta-Layer Monday', tz: 'America/Los_Angeles' });
+  assert.match(m.body, /Chapter: What Becomes Possible: the applications chapter \(this week's book club reading/);
+  assert.doesNotMatch(m.body, /not named yet/);
+  const o = core.composeOwner({ stage: 'sunday', day: d, segs: [d.segments[2], d.segments[3], bc], title: 'Meta-Layer Monday', tz: 'America/Los_Angeles' });
+  assert.strictEqual(o.subject, 'Tomorrow: you lead Meta-layer opening, Ballot results and listening, Book club');
+  assert.match(o.body, /Chapter: What Becomes Possible/);
+  assert.doesNotMatch(o.body, /Hi |Thank you|slide content|Daveed$/);
 });

@@ -35,6 +35,8 @@ export type SegmentView = {
   waitlist: number;
   detail_label: string | null;
   detail: string | null;
+  /** 'schedule' when the detail came from the book club schedule rather than a co-lead. */
+  detail_source?: 'schedule';
   note: string | null;
   can_sign_up: boolean;
   me: { id: number; state: 'confirmed' | 'requested' | 'waitlist' | 'declined' } | null;
@@ -89,9 +91,31 @@ export type SegmentDeps = {
   range: (from: string, to: string, email: string | null) => Promise<{ status: number; body: unknown }>;
   /** POST Gov Hub /api/v1/segments/dp/<date>/<key>/. */
   act: (date: string, key: string, body: Record<string, unknown>) => Promise<{ status: number; body: unknown }>;
+  /** The scheduled book club chapter for a date (book-club.ts), shown until the co-leads name one (Daveed, 21 Dec 2026). */
+  scheduledDetail?: (date: string, key: string) => string | null;
   /** Tell the host when a co-lead steps back late or a segment is left with no co-lead. Best effort. */
   notifyHost?: (info: { date: string; key: string; name: string; late: boolean; uncovered: boolean }) => Promise<void>;
 };
+
+/**
+ * Fills an empty segment detail (the book club chapter) from the schedule, so the page, the calendar and the run of
+ * show name this week's reading even before a co-lead types one. Marks it detail_source 'schedule'.
+ */
+export function withScheduledDetails<T>(body: T, scheduled: SegmentDeps['scheduledDetail']): T {
+  if (!scheduled || !body || typeof body !== 'object') return body;
+  const fill = (day: { date?: string; segments?: { key: string; detail_label?: string | null; detail?: string | null; detail_source?: string }[] } | undefined) => {
+    if (!day?.date || !Array.isArray(day.segments)) return;
+    for (const s of day.segments) {
+      if (!s.detail_label || s.detail) continue;
+      const d = scheduled(day.date, s.key);
+      if (d) { s.detail = d; s.detail_source = 'schedule'; }
+    }
+  };
+  const b = body as { day?: Parameters<typeof fill>[0]; days?: Parameters<typeof fill>[0][] };
+  fill(b.day);
+  for (const d of b.days ?? []) fill(d);
+  return body;
+}
 
 function json(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
@@ -108,14 +132,14 @@ export async function handleSegmentsRange(request: Request, deps: SegmentDeps): 
   if (!DATE_RE.test(from) || !DATE_RE.test(to)) return json({ ok: false, error: 'bad_range' }, 400);
   const v = await deps.viewer().catch(() => null);
   const r = await deps.range(from, to, v?.email ?? null);
-  return json({ ...(r.body as object), viewer: viewerOut(v) }, r.status);
+  return json({ ...(withScheduledDetails(r.body, deps.scheduledDetail) as object), viewer: viewerOut(v) }, r.status);
 }
 
 export async function handleSegmentsGet(date: string, deps: SegmentDeps): Promise<Response> {
   if (!DATE_RE.test(date)) return json({ ok: false, error: 'bad_date' }, 400);
   const v = await deps.viewer().catch(() => null);
   const r = await deps.day(date, v?.email ?? null, Boolean(v?.host));
-  return json({ ...(r.body as object), viewer: viewerOut(v) }, r.status);
+  return json({ ...(withScheduledDetails(r.body, deps.scheduledDetail) as object), viewer: viewerOut(v) }, r.status);
 }
 
 export async function handleSegmentsPost(request: Request, date: string, deps: SegmentDeps): Promise<Response> {
@@ -154,7 +178,7 @@ export async function handleSegmentsPost(request: Request, date: string, deps: S
   if (out?.ok) {
     // Re-read so a host gets the admin view (claims with emails) back.
     const fresh = await deps.day(date, v.email, v.host);
-    return json({ ...(fresh.body as object), result: out, viewer: viewerOut(v) }, fresh.status);
+    return json({ ...(withScheduledDetails(fresh.body, deps.scheduledDetail) as object), result: out, viewer: viewerOut(v) }, fresh.status);
   }
   return json({ ok: false, error: errorText((out as { error?: string })?.error) }, r.status);
 }
@@ -265,9 +289,10 @@ export function runOfShow(day: DayView): RunOfShow {
   };
 }
 
-export async function handleRunOfShow(date: string, deps: Pick<SegmentDeps, 'day'>): Promise<Response> {
+export async function handleRunOfShow(date: string, deps: Pick<SegmentDeps, 'day' | 'scheduledDetail'>): Promise<Response> {
   if (!DATE_RE.test(date)) return json({ ok: false, error: 'bad_date' }, 400);
   const r = await deps.day(date, null, false);
+  withScheduledDetails(r.body, deps.scheduledDetail);
   const b = r.body as { ok?: boolean; day?: DayView; error?: string };
   if (!b?.ok || !b.day) return json({ ok: false, error: b?.error || 'unavailable' }, r.status === 200 ? 502 : r.status);
   return json({ ok: true, ...runOfShow(b.day) });

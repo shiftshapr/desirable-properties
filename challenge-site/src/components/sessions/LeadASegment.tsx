@@ -206,7 +206,7 @@ function SegmentCard({ s, day, viewer, busy, kit, act }: { s: SegmentView; day: 
         {host ? 'The whole session' : <><LocalTime iso={s.starts_at} weekday={false} /> · about {s.minutes} min</>}
         {s.blurb ? <><br />{s.blurb}</> : null}
       </p>
-      {s.detail_label ? <p className="text-sm text-slate-300">{s.detail_label}: {s.detail || <span className="text-slate-500">chosen by the co-leads</span>}</p> : null}
+      {s.detail_label ? <p className="text-sm text-slate-300">{s.detail_label}: {s.detail || <span className="text-slate-500">chosen by the co-leads</span>}{s.detail && s.detail_source === 'schedule' ? <span className="text-slate-500"> (this week&rsquo;s book club reading)</span> : null}</p> : null}
       <p className="text-sm text-slate-200">
         {host ? 'Host' : 'Co-leads'}: {s.co_leads.length ? s.co_leads.map((c) => c.name).join(', ') : <span className="text-slate-500">none yet</span>}
         <span className="text-slate-400"> · {s.free} of {s.seats} {s.seats === 1 ? 'seat' : 'seats'} free</span>

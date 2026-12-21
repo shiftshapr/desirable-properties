@@ -17,10 +17,16 @@ Every 15 minutes it reads the sign-ups from production Gov Hub (box1 `~/gov-hub-
    - a new request to host or to co-lead a gated part (an admin approves or declines on the page);
    - once per session, at the Thursday reminder, the parts that still have no lead.
 
+The book club chapter is the one the co-leads named on the page or, until they do, that week's reading from
+`challenge-site/src/data/book-club.ts` (origin/main), marked as such; the site shows it the same way.
+
+Daveed is the sender, so he gets no volunteer reminder: one summary per session and stage ("Tomorrow: you lead ...")
+with the parts he leads, the chapter, the run of the session and the gaps, through notify (21 Dec 2026).
+
 Each person gets each reminder once per seat (sent records keyed by a hash of address and segment). A reminder is
 about a seat the person took, so mail levels don't apply, but the shared do-not-email lists do (Gov Hub unsubscribe,
 DP opt-outs, `suppress/bounced.json`, dead domains). If those lists can't be read the job holds and tells Daveed
-after four ticks; it never sends without them. Daveed's own reminders go to his inbox as "[Your reminder] ...".
+after four ticks; it never sends without them.
 Admin notices that fail to send stay in `notice-queue.json` and are retried.
 
 Until Gov Hub on production has the segment service (release of PR 297), `segments-remote.py` answers
@@ -35,6 +41,9 @@ Until Gov Hub on production has the segment service (release of PR 297), `segmen
 
 It uses the box2 session jobs' send, notify and suppression code from `~/handoff/session-drafts/lib`
 (`council-notice.js`, `council-notice-core.js`, `suppress.js`); override with `SESSION_DRAFTS_LIB`.
+
+After the first install the job keeps itself current: `segment-reminders.sh` copies `ops/segment-reminders` from
+`origin/main` before each run, so a released fix needs no reinstall (keep the systemd units unchanged, or copy them again).
 
 ## By hand
 
