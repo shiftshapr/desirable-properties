@@ -7,6 +7,25 @@
   "lumaUrl": "https://luma.com/pt5uhcqz",
   "transcriptSource": "Transcript from Zoom’s own meeting transcript, lightly cleaned. Speakers as Zoom named them (one, who joined under a place name, from the host calling on them and from their own lines in the Zoom chat).",
   "transcriptNote": "From Zoom’s meeting transcript (about 93 minutes; times are the timeline of Zoom’s meeting transcript, from the start of the meeting). One entry per speaker turn, with the host’s longer turns split where the topic changes; small talk before the start, a check-in about the weather, Deepi’s welcome messages, screen-sharing and floor-passing lines, exchanges telling Deepi when to speak and one aside left out; misheard names corrected; section titles added; “[partly unclear]” marks passages Zoom did not catch well. The breakout rooms (00:29 to 00:39) are not in Zoom’s transcript; Deepi’s summary of them is at 00:43:29.",
+  "builtFrom": [
+    {
+      "channel": "Zoom’s meeting transcript",
+      "status": "read"
+    },
+    {
+      "channel": "the Zoom chat",
+      "status": "read"
+    },
+    {
+      "channel": "the breakout room notes (Room 1 and Room 2, from the note-taker bots)",
+      "status": "read"
+    },
+    {
+      "channel": "Jiahui Miao’s written input",
+      "status": "added-later",
+      "note": "sent before the session, added on 16 December at Jiahui Miao’s request"
+    }
+  ],
   "reviewDocTitle": "DP listening session, 14 December",
   "open": {
     "summary": true,

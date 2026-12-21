@@ -58,6 +58,19 @@ export type SessionRecordVisual = {
   figure: ConceptFigure;
 };
 
+/**
+ * One channel a session record was built from: the Zoom transcript, the Zoom chat, written inputs sent in, each
+ * breakout room's notes. `read`: used for the record. `not-read`: open during the session but not used, so a reader
+ * knows what the record leaves out. `added-later`: not in the first draft, added afterwards (say when in `note`).
+ * Proposed by Jiahui Miao for the 21 December retrospective; adopted by the owner, 21 Dec 2026.
+ */
+export type SessionRecordChannel = { channel: string; status: 'read' | 'not-read' | 'added-later'; note?: string };
+
+export const CHANNEL_STATUSES = ['read', 'not-read', 'added-later'] as const;
+
+/** Records from this date on must say which channels they were built from (the generator refuses an empty list). */
+export const BUILT_FROM_REQUIRED_FROM = '2026-12-21';
+
 export type SessionRecord = {
   /** Page slug, the same as the occurrence's (src/data/sessions/<date>.ts): the page lives at /events/<slug>. */
   slug: string;
@@ -74,6 +87,8 @@ export type SessionRecord = {
   transcriptSource: string;
   /** The note above the transcript. */
   transcriptNote: string;
+  /** Which channels this record was built from, and any that were open but not read (shown under the header). */
+  builtFrom?: SessionRecordChannel[];
   /** Name of this session in the review-doc share text, e.g. "DP listening session, 30 November". */
   reviewDocTitle: string;
   /** Which record sections start open. The transcript also shows every turn when open. */
@@ -103,6 +118,7 @@ export const AUTHORED_FIELDS = [
   'description',
   'transcriptSource',
   'transcriptNote',
+  'builtFrom',
   'summary',
   'decided',
   'followUps',
@@ -166,6 +182,7 @@ const SECTION_FIELDS: Record<string, keyof SessionRecord> = {
   followups: 'followUps',
   speakers: 'speakers',
   'open questions': 'openQuestions',
+  'built from': 'builtFrom',
 };
 
 const SCALAR_FIELDS: Record<string, keyof SessionRecord> = {
@@ -197,6 +214,7 @@ const SCALAR_FIELDS: Record<string, keyof SessionRecord> = {
  *   ## Follow-ups
  *   ## Speakers            (optional: derived from the transcript when left out)
  *   ## Open questions
+ *   ## Built from          (one bullet per channel: "Zoom chat | read", "Written input (name) | added-later | note")
  *   ## Visuals             (optional: concept figures, one ```json fenced array of SessionRecordVisual)
  *
  * A bullet continues onto following indented lines. Lead blocks (callouts) are JSON only: pass a .json notes file,
@@ -263,7 +281,41 @@ export function parseRecordNotes(md: string): RecordNotes {
     if (!field) throw new Error(`notes: unknown key "${kv[1]}"`);
     (notes as Record<string, unknown>)[field] = kv[2].trim();
   }
+  if (notes.builtFrom) notes.builtFrom = (notes.builtFrom as unknown as string[]).map(parseChannelLine);
   return notes;
+}
+
+/** "Zoom chat | read" or "Written input (Jiahui Miao) | added-later | added 16 December at their request". */
+export function parseChannelLine(line: string): SessionRecordChannel {
+  const [channel, status, ...rest] = line.split('|').map((p) => p.trim());
+  const c: SessionRecordChannel = { channel, status: status as SessionRecordChannel['status'] };
+  if (rest.length && rest.join(' | ')) c.note = rest.join(' | ');
+  const problems = channelProblems(c);
+  if (problems.length) throw new Error(`notes: Built from: ${problems.join('; ')}`);
+  return c;
+}
+
+/** What is wrong with one channel entry (empty when it is fine). */
+export function channelProblems(c: SessionRecordChannel): string[] {
+  const out: string[] = [];
+  if (!c?.channel?.trim()) out.push('a channel needs a name');
+  if (!CHANNEL_STATUSES.includes(c?.status)) out.push(`${c?.channel ?? '?'}: status must be ${CHANNEL_STATUSES.join(', ')}`);
+  for (const v of [c?.channel, c?.note]) if (String(v ?? '').includes('\u2014')) out.push(`${c.channel}: em dash`);
+  return out;
+}
+
+/** "Zoom transcript, Zoom chat and Room 1 notes. Open but not read: written inputs. Added later: …" */
+export function builtFromLine(channels: readonly SessionRecordChannel[]): string {
+  const list = (xs: string[]) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
+  const label = (c: SessionRecordChannel) => (c.note ? `${c.channel} (${c.note})` : c.channel);
+  const parts: string[] = [];
+  const read = channels.filter((c) => c.status === 'read').map(label);
+  const notRead = channels.filter((c) => c.status === 'not-read').map(label);
+  const later = channels.filter((c) => c.status === 'added-later').map(label);
+  if (read.length) parts.push(`Built from ${list(read)}.`);
+  if (notRead.length) parts.push(`Open but not read: ${list(notRead)}.`);
+  if (later.length) parts.push(`Added after the first draft: ${list(later)}.`);
+  return parts.join(' ');
 }
 
 export type BuildInputs = {
@@ -301,6 +353,7 @@ export function buildSessionRecord(inputs: BuildInputs): SessionRecord {
       'transcriptNote',
       `From the meeting recording${minutes ? ` (${minutes} minutes)` : ''}: speech recognition, lightly cleaned. One entry per speaker turn; personal check-ins and a few asides left out; section titles added.`,
     ),
+    builtFrom: pick('builtFrom', []),
     reviewDocTitle: pick('reviewDocTitle', `DP listening session, ${dayMonthLabel(date)}`),
     open: pick('open', { summary: true, decided: true, transcript: true }),
     lead: pick('lead', []),
@@ -318,6 +371,10 @@ export function buildSessionRecord(inputs: BuildInputs): SessionRecord {
   for (const l of record.lead) {
     if (l.kind === 'callout' && !/^[a-z][a-z0-9-]*$/.test(l.id)) throw new Error(`lead callout id must be a slug: ${l.id}`);
   }
+  const channelErrors = (record.builtFrom ?? []).flatMap(channelProblems);
+  if (channelErrors.length) throw new Error(`built from: ${channelErrors.join('; ')}`);
+  if (date >= BUILT_FROM_REQUIRED_FROM && !record.builtFrom?.length)
+    throw new Error('built from: say which channels this record was built from (## Built from in the notes)');
   const visualProblems = record.visuals.flatMap((v) => conceptVisualProblems(v, record.summary.length));
   if (visualProblems.length) throw new Error(`visuals: ${visualProblems.join('; ')}`);
   const captions = record.visuals.flatMap((v) => danglingTimestamps(v.caption, transcript.turns));
