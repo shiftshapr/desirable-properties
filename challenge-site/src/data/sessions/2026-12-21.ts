@@ -4,7 +4,7 @@ import type { SessionOccurrence } from '@/lib/sessions/session-phases';
  * DP Listening Session, Monday 21 December 2026 (Zoom), "Retrospective on the experiment". Durable page:
  * /events/listening-2026-12-21.
  *
- * Draft pending host approval: no draftVisibleAt. The review opens from the session state (automatically at 8:40 PM PT
+ * Draft pending host approval: no draftVisibleAt. The review opens from the session state (automatically at 8 PM PT
  * on the meeting day, or as the host sets it in /admin → Sessions), never in code; the review close, council screening
  * (derived from the draft questions in registry.ts) and the vote follow the opening time through review-schedule.ts.
  */
