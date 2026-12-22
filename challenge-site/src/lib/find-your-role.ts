@@ -11,6 +11,9 @@ import { WORKGROUPS_LIST_HREF, WORKGROUPS_SIGNUPS_HREF } from '@/lib/routes';
 export const ROLE_SOURCE = {
   title: 'Which role best reflects where you are at this moment in time?',
   pdf: 'https://static1.squarespace.com/static/665edd6c7dea1d09062c84f9/t/6679909d7d25422189b688ff/1719242911243/What+role+best+describes+you+at+this+moment.pdf',
+  author: 'Hilda Campbell',
+  /** Her LinkedIn once she sends it; the charity's site is closing (her reply, 22 Dec 2026). */
+  authorUrl: null as string | null,
   producer: 'COPE Scotland',
   producerUrl: 'https://www.cope-scotland.org/',
   programme: 'Nurturing Network Weaving in Scotland',

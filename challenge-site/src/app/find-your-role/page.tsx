@@ -38,7 +38,15 @@ export default function FindYourRolePage() {
             <a href={ROLE_SOURCE.pdf} target="_blank" rel="noopener noreferrer" className="text-cyan-300 underline hover:text-cyan-200">
               “{ROLE_SOURCE.title}”
             </a>
-            , produced by{' '}
+            , by{' '}
+            {ROLE_SOURCE.authorUrl ? (
+              <a href={ROLE_SOURCE.authorUrl} target="_blank" rel="noopener noreferrer" className="text-cyan-300 underline hover:text-cyan-200">
+                {ROLE_SOURCE.author}
+              </a>
+            ) : (
+              <span className="text-slate-200">{ROLE_SOURCE.author}</span>
+            )}{' '}
+            of{' '}
             <a href={ROLE_SOURCE.producerUrl} target="_blank" rel="noopener noreferrer" className="text-cyan-300 underline hover:text-cyan-200">
               {ROLE_SOURCE.producer}
             </a>{' '}
