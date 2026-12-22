@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { MODE_LABEL, NOTE_LIMITS, type NoteMode, type NotesView, type PublicNote, type PublicReply } from '@/lib/meeting-notes/core';
 import { LocalTime } from '@/components/time/LocalTime';
+import { linkifyText } from '@/lib/linkify-text';
 
 type Props = {
   /** The target session's date (YYYY-MM-DD), or "next". Fetched on mount, so cached pages still show it live. */
@@ -127,7 +128,7 @@ export default function MeetingNotes({ date, sessionLabel, initial }: Props) {
         <p className="text-xs text-slate-400">
           <span className="text-slate-200">{r.name ?? 'Anonymous'}</span> replied (<LocalTime iso={r.createdAt} />)
         </p>
-        <p className="mt-1 whitespace-pre-line text-slate-100">{r.body}</p>
+        <p className="mt-1 whitespace-pre-line text-slate-100">{linkifyText(r.body)}</p>
         <div className="mt-1 flex flex-wrap gap-3 text-xs">
           {own ? (
             <button type="button" className="text-cyan-300 underline disabled:opacity-50" disabled={busy} onClick={() => void send({ action: 'remove-reply', id: r.id, token: own.token }, 'Your reply was taken back.')}>
@@ -177,7 +178,7 @@ export default function MeetingNotes({ date, sessionLabel, initial }: Props) {
           From <span className="text-slate-200">{n.name ?? 'Anonymous'}</span> (<LocalTime iso={n.createdAt} />)
           {n.done ? <> · {n.mode === 'read' ? 'Read' : 'Posted'} by {n.done.by}</> : null}
         </p>
-        <p className="mt-2 whitespace-pre-line text-slate-100">{n.body}</p>
+        <p className="mt-2 whitespace-pre-line text-slate-100">{linkifyText(n.body)}</p>
         <div className="mt-2 flex flex-wrap items-center gap-3 text-sm">
           {viewer.host ? (
             <>

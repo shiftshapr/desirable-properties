@@ -1,6 +1,11 @@
 import { GOVHUB_PUBLIC_BASE_URL } from '@/lib/govhub';
 import type { GovHubDraftProposal } from '@/lib/govhub';
-import type { ReviewWorkingRevision } from '@/lib/workgroup-review-types';
+import type {
+  ReviewHistory,
+  ReviewQuestion,
+  ReviewSectionChange,
+  ReviewWorkingRevision,
+} from '@/lib/workgroup-review-types';
 
 export function draftRefFromDocumentHref(href?: string | null): string | null {
   const raw = String(href || '').trim();
@@ -436,5 +441,108 @@ export async function emailWorkingRevision(
     error: result.ok ? undefined : String(result.data.error || `Email failed (${result.status})`),
     sent: Number(result.data.sent || 0),
     failed: Number(result.data.failed || 0),
+  };
+}
+
+const strOrNull = (v: unknown): string | null => (typeof v === 'string' && v ? v : null);
+const rows = (v: unknown): GovHubJson[] =>
+  Array.isArray(v) ? v.filter((x): x is GovHubJson => Boolean(x) && typeof x === 'object') : [];
+
+/**
+ * Which proposals had their section change after an approval, and which have unanswered questions. null when Gov Hub
+ * is slow or older than this endpoint: the tab then simply shows neither.
+ */
+export async function fetchProposalChanges(
+  draftRef: string,
+): Promise<{ changes: Map<string, ReviewSectionChange>; openQuestions: Map<string, number> } | null> {
+  try {
+    const res = await fetch(`${GOVHUB_PUBLIC_BASE_URL}/api/doc/draft/${encodeURIComponent(draftRef)}/proposals/changes/`, {
+      headers: { Accept: 'application/json' },
+      cache: 'no-store',
+      signal: AbortSignal.timeout(8_000),
+    });
+    if (!res.ok) return null;
+    const data = (await res.json()) as {
+      changes?: Record<string, { changed_after?: string[]; missing?: boolean }>;
+      open_questions?: Record<string, number>;
+    };
+    return {
+      changes: new Map(
+        Object.entries(data.changes || {}).map(([id, c]) => [
+          id,
+          { changedAfter: c.changed_after || [], missing: Boolean(c.missing) },
+        ]),
+      ),
+      openQuestions: new Map(Object.entries(data.open_questions || {})),
+    };
+  } catch {
+    return null;
+  }
+}
+
+function normalizeQuestion(q: GovHubJson): ReviewQuestion {
+  return {
+    id: String(q.id || ''),
+    userName: strOrNull(q.user_name) || 'A member',
+    text: String(q.text || ''),
+    createdAt: strOrNull(q.created_at),
+    answer: strOrNull(q.answer),
+    answeredBy: strOrNull(q.answered_by),
+    answeredAt: strOrNull(q.answered_at),
+  };
+}
+
+/** One proposal's versions, approvals (the section then and now), earlier wordings and questions. */
+export async function fetchProposalHistory(draftRef: string, proposalId: string): Promise<ReviewHistory | null> {
+  const res = await fetch(
+    `${GOVHUB_PUBLIC_BASE_URL}/api/doc/draft/${encodeURIComponent(draftRef)}/proposals/${encodeURIComponent(proposalId)}/history/`,
+    { headers: { Accept: 'application/json' }, cache: 'no-store', signal: AbortSignal.timeout(20_000) },
+  );
+  if (!res.ok) return null;
+  const data = (await res.json()) as GovHubJson;
+  return {
+    writtenAgainst: strOrNull(data.written_against),
+    currentVersion: strOrNull(data.current_version),
+    approvals: rows(data.approvals).map((a) => ({
+      userName: strOrNull(a.user_name) || 'A co-editor',
+      createdAt: strOrNull(a.created_at),
+      version: strOrNull(a.version),
+      basis: a.basis === 'saved' ? 'saved' : 'approval_date',
+      state: (['same', 'changed', 'missing', 'not_compared'] as const).find((s) => s === a.state) || 'unknown',
+      sectionHeading: strOrNull(a.section_heading),
+      diff: rows(a.diff).map((d) => ({
+        op: d.op === 'del' || d.op === 'ins' ? d.op : 'same',
+        text: String(d.text || ''),
+      })),
+    })),
+    earlierWordings: rows(data.earlier_wordings).map((w) => ({
+      id: String(w.id || ''),
+      proposedText: String(w.proposed_text || ''),
+      rewordedBy: strOrNull(w.reworded_by),
+      rewordedAt: strOrNull(w.reworded_at),
+      note: strOrNull(w.note),
+    })),
+    questions: rows(data.questions).map(normalizeQuestion),
+  };
+}
+
+/** Ask a question about a decision, or (with questionId) answer one. Gov Hub checks who may. */
+export async function postProposalQuestion(
+  draftRef: string,
+  proposalId: string,
+  idToken: string,
+  text: string,
+  questionId?: string,
+): Promise<{ ok: boolean; status: number; error?: string; question: ReviewQuestion | null }> {
+  const base = `/api/doc/draft/${encodeURIComponent(draftRef)}/proposals/${encodeURIComponent(proposalId)}/questions/`;
+  const result = await govHubAuthed(questionId ? `${base}${encodeURIComponent(questionId)}/answer/` : base, idToken, {
+    method: 'POST',
+    body: JSON.stringify({ text }),
+  });
+  return {
+    ok: result.ok,
+    status: result.status,
+    error: result.ok ? undefined : String(result.data.error || `Could not save it (${result.status})`),
+    question: result.ok && result.data.question ? normalizeQuestion(result.data.question as GovHubJson) : null,
   };
 }

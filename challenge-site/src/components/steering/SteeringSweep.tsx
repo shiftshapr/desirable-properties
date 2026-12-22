@@ -276,6 +276,12 @@ export default function SteeringSweep({ ml, stageKey = null }: { ml: string; sta
         ? [{ heading: looseHeading, items: loose }]
         : [];
 
+  // What needs this member comes first and open; what they voted on is folded under it (owner, 22 Dec 2026).
+  const votedByMe = (i: SteeringItem) => i.votes.some((v) => v.mine);
+  const openItems = readOnly ? [] : (doc?.items || []).filter((i) => steeringTab(i) === 'open');
+  const needMe = openItems.filter((i) => !votedByMe(i)).length;
+  const votedOpen = openItems.length - needMe;
+
   const counts = (doc?.items || []).reduce(
     (c, i) => ({ ...c, [i.state]: (c[i.state] || 0) + 1, stale: c.stale + (i.stale ? 1 : 0) }),
     { none: 0, one: 0, split: 0, ready: 0, done: 0, stale: 0 } as Record<string, number>,
@@ -351,6 +357,24 @@ export default function SteeringSweep({ ml, stageKey = null }: { ml: string; sta
 
       {doc?.signoff ? <FinalText ml={ml} version={doc.final?.check?.runLabel || null} /> : null}
 
+      {doc?.viewerUserId && !readOnly && tab === 'open' && openItems.length ? (
+        <section
+          className={`rounded-xl border p-4 ${needMe ? 'border-cyan-600/70 bg-cyan-950/30' : 'border-emerald-800/70 bg-emerald-950/20'}`}
+        >
+          <h2 className="text-xl font-semibold text-white">
+            {needMe ? `${needMe} ${needMe === 1 ? 'item needs' : 'items need'} your vote` : 'You have voted on everything here'}
+          </h2>
+          <p className="mt-1 text-sm text-slate-300">
+            {votedOpen
+              ? `${votedOpen} you voted on ${votedOpen === 1 ? 'is' : 'are'} waiting for another member. `
+              : ''}
+            <Link href="/steering?show=mine" className="text-cyan-300 underline hover:text-cyan-200">
+              See what else needs you
+            </Link>
+          </p>
+        </section>
+      ) : null}
+
       {doc ? <StatusTabs tab={tab} counts={tabCounts} onSelect={setTab} /> : null}
 
       {shownCarried.length ? (
@@ -395,7 +419,7 @@ export default function SteeringSweep({ ml, stageKey = null }: { ml: string; sta
         <section key={group.heading} className="space-y-3">
           <h2 className="text-sm font-semibold uppercase tracking-[0.15em] text-slate-400">{group.heading}</h2>
           <ul className="space-y-4">
-            {group.items.map((item) => (
+            {(tab === 'open' ? [...group.items].sort((a, b) => Number(votedByMe(a)) - Number(votedByMe(b))) : group.items).map((item) => (
               <ItemCard
                 key={item.proposalId}
                 ml={ml}

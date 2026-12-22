@@ -1,43 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import ReactMarkdown from 'react-markdown';
-import remarkGfm from 'remark-gfm';
-import type { Components } from 'react-markdown';
-
-/** Chapter images use paths relative to the book site, where the files live (BRC333 book repo). */
-const BOOK_ORIGIN = 'https://book.desirableproperties.org';
-const bookAsset = (src: string) => (src.startsWith('/') && !src.startsWith('//') ? `${BOOK_ORIGIN}${src}` : src);
-
-const MD: Components = {
-  h1: ({ children }) => <h1 className="mb-4 mt-2 text-2xl font-semibold text-white">{children}</h1>,
-  h2: ({ children }) => <h2 className="mb-3 mt-8 text-xl font-semibold text-white">{children}</h2>,
-  h3: ({ children }) => <h3 className="mb-2 mt-6 text-lg font-semibold text-slate-100">{children}</h3>,
-  h4: ({ children }) => <h4 className="mb-2 mt-5 font-semibold text-slate-100">{children}</h4>,
-  p: ({ children }) => <p className="my-3 leading-7 text-slate-200">{children}</p>,
-  ul: ({ children }) => <ul className="my-3 list-disc space-y-1 pl-6 text-slate-200">{children}</ul>,
-  ol: ({ children }) => <ol className="my-3 list-decimal space-y-1 pl-6 text-slate-200">{children}</ol>,
-  li: ({ children }) => <li className="leading-7">{children}</li>,
-  strong: ({ children }) => <strong className="font-semibold text-white">{children}</strong>,
-  em: ({ children }) => <em className="italic">{children}</em>,
-  hr: () => <hr className="my-6 border-slate-700" />,
-  blockquote: ({ children }) => <blockquote className="my-4 border-l-2 border-slate-600 pl-4 text-slate-300">{children}</blockquote>,
-  a: ({ href, children }) => (
-    <a href={href} target="_blank" rel="noreferrer" className="text-cyan-300 underline hover:text-cyan-200">
-      {children}
-    </a>
-  ),
-  table: ({ children }) => (
-    <div className="my-4 overflow-x-auto">
-      <table className="min-w-full border-collapse text-sm text-slate-200">{children}</table>
-    </div>
-  ),
-  th: ({ children }) => <th className="border border-slate-700 px-2 py-1 text-left font-semibold">{children}</th>,
-  td: ({ children }) => <td className="border border-slate-700 px-2 py-1 align-top">{children}</td>,
-  code: ({ children }) => <code className="rounded bg-slate-800 px-1 text-sm">{children}</code>,
-  img: ({ src, alt }) =>
-    typeof src === 'string' ? <img src={bookAsset(src)} alt={alt || ''} className="my-4 max-w-full rounded" /> : null,
-};
+import { BookMarkdown } from '@/components/BookMarkdown';
 
 /**
  * The document's current text, exactly as Gov Hub holds it now (every accepted change applied): the text a
@@ -106,9 +70,7 @@ export default function FinalText({ ml, version }: { ml: string; version: string
           ) : null}
           {!source && text ? (
             <article className="max-w-3xl">
-              <ReactMarkdown remarkPlugins={[remarkGfm]} components={MD}>
-                {text}
-              </ReactMarkdown>
+              <BookMarkdown>{text}</BookMarkdown>
             </article>
           ) : null}
         </div>
