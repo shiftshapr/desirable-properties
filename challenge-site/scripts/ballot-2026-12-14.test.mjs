@@ -54,8 +54,8 @@ test('no times in the file: no draftVisibleAt, no opensAt/closesAt, one phase en
   assert.ok(!/^\s*(opensAt|closesAt|draftVisibleAt)\s*:|OPENED_AT|reviewSchedule\(|\d{4}-\d{2}-\d{2}T(?!18:00|19:33|20:05)/m.test(src), 'no times or opening in code');
 });
 
-test('registered: last in SESSION_ENTRIES with its draft questions, chat slug, roundup page', () => {
-  const last = SESSION_ENTRIES.at(-1);
+test('registered in SESSION_ENTRIES with its draft questions, chat slug, roundup page', () => {
+  const last = SESSION_ENTRIES.find((e) => e.occurrence.slug === SESSION.slug);
   assert.equal(last.occurrence, SESSION);
   assert.equal(last.ballot, DEF);
   assert.deepEqual(last.draftQuestions, draft.ballot.questions);

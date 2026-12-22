@@ -14,6 +14,9 @@ import transcript_2026_12_07 from '@/data/listening-2026-12-07-transcript.json';
 import record_2026_12_14 from '@/data/sessions/2026-12-14-record.json';
 import draft_2026_12_14 from '@/data/sessions/2026-12-14-draft.json';
 import transcript_2026_12_14 from '@/data/listening-2026-12-14-transcript.json';
+import record_2026_12_21 from '@/data/sessions/2026-12-21-record.json';
+import draft_2026_12_21 from '@/data/sessions/2026-12-21-draft.json';
+import transcript_2026_12_21 from '@/data/listening-2026-12-21-transcript.json';
 
 export type SessionRecordEntry = { record: SessionRecord; transcript: TranscriptFile; draft: SessionDraft | null };
 
@@ -23,4 +26,5 @@ export const SESSION_RECORDS: Readonly<Record<string, SessionRecordEntry>> = {
   'listening-2026-11-30': { record: record_2026_11_30 as SessionRecord, transcript: transcript_2026_11_30 as TranscriptFile, draft: draft_2026_11_30 as unknown as SessionDraft },
   'listening-2026-12-07': { record: record_2026_12_07 as SessionRecord, transcript: transcript_2026_12_07 as TranscriptFile, draft: draft_2026_12_07 as unknown as SessionDraft },
   'listening-2026-12-14': { record: record_2026_12_14 as SessionRecord, transcript: transcript_2026_12_14 as TranscriptFile, draft: draft_2026_12_14 as unknown as SessionDraft },
+  'listening-2026-12-21': { record: record_2026_12_21 as SessionRecord, transcript: transcript_2026_12_21 as TranscriptFile, draft: draft_2026_12_21 as unknown as SessionDraft },
 };

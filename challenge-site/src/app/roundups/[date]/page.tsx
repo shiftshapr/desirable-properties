@@ -217,7 +217,7 @@ function CommunitySessionPage({ event, ended, live }: { event: SessionEvent; end
 
       {bookClubStarts && ended ? <BookClubStartsBlock on="session" /> : null}
 
-      {event.focus.startsWith('DP Listening Experiment') ? (
+      {event.focus.startsWith('DP Listening') ? (
         <section id="also-open" className="mt-8 scroll-mt-24">
           <h2 className="border-b border-slate-700 pb-2 text-2xl font-semibold text-white">Also open</h2>
           <ul className="mt-3 list-disc space-y-2 pl-6">

@@ -8,6 +8,7 @@ import { BALLOT_2026_11_16 } from '../src/data/sessions/2026-11-16-ballot.ts';
 import { BALLOT_2026_11_23 } from '../src/data/sessions/2026-11-23-ballot.ts';
 import { BALLOT_2026_11_30 } from '../src/data/sessions/2026-11-30-ballot.ts';
 import { BALLOT_2026_12_07 } from '../src/data/sessions/2026-12-07-ballot.ts';
+import { BALLOT_2026_12_14 } from '../src/data/sessions/2026-12-14-ballot.ts';
 import { OPTION_PROVENANCE as R } from '../src/data/sessions/option-provenance.ts';
 import { draftOptionKey, evidenceHref, evidenceLabel, namesOn, outcomeText, publicProvenance, seconds, withScreening } from '../src/lib/sessions/option-provenance-core.ts';
 
@@ -20,12 +21,15 @@ const results30 = JSON.parse(read('src/data/sessions/2026-11-30-results.json')).
 const draft07 = JSON.parse(read('src/data/sessions/2026-12-07-draft.json'));
 const results07 = JSON.parse(read('src/data/sessions/2026-12-07-results.json')).results;
 const draft14 = JSON.parse(read('src/data/sessions/2026-12-14-draft.json'));
+const results14 = JSON.parse(read('src/data/sessions/2026-12-14-results.json')).results;
+const draft21 = JSON.parse(read('src/data/sessions/2026-12-21-draft.json'));
 const TX = {
   'meta-governance-2026-11-16': JSON.parse(read('src/data/meta-governance-2026-11-16-transcript.json')),
   'listening-2026-11-23': JSON.parse(read('src/data/listening-2026-11-23-transcript.json')),
   'listening-2026-11-30': JSON.parse(read('src/data/listening-2026-11-30-transcript.json')),
   'listening-2026-12-07': JSON.parse(read('src/data/listening-2026-12-07-transcript.json')),
   'listening-2026-12-14': JSON.parse(read('src/data/listening-2026-12-14-transcript.json')),
+  'listening-2026-12-21': JSON.parse(read('src/data/listening-2026-12-21-transcript.json')),
 };
 const speakers = new Set(Object.values(TX).flatMap((t) => t.turns.map((x) => x.speaker)));
 /** Named without speaking in a transcript: Markabadi (20 Nov walk-through, consented), Mike McGuire (by email). */
@@ -181,7 +185,7 @@ test('no seconder or supporter without evidence; "seconded" status needs a secon
 
 test('ids are unique, and council screening moves a draft option on or off the ballot', () => {
   assert.equal(new Set(R.map((r) => r.id)).size, R.length);
-  const r = R.find((x) => x.id === 'listening-2026-12-14/q3/yes');
+  const r = R.find((x) => x.id === 'listening-2026-12-21/q2/yes');
   assert.equal(withScreening(r, 'pending').status, 'on_draft_ballot');
   assert.equal(withScreening(r, 'goes_to_ballot').status, 'on_ballot');
   assert.equal(withScreening(r, 'held_back').status, 'screened_out');
@@ -267,32 +271,63 @@ test('every 7 Dec ballot option has its record with the published outcome (resul
   assert.equal(outcomeText(R.find((r) => r.id === 'listening-2026-12-07/q1/b')), 'Approved · 19 of 26 votes');
 });
 
-test('every 14 Dec draft ballot option has a record on the draft ballot (pending host approval)', () => {
-  for (const q of draft14.ballot.questions)
-    q.options.forEach((label, i) => {
-      const key = draftOptionKey(label, i);
-      if (!key) return;
-      const r = R.find((x) => x.id === `listening-2026-12-14/q${q.n}/${key}`);
-      assert.ok(r, `q${q.n}/${key}`);
-      assert.equal(r.status, 'on_draft_ballot', r.id);
-      assert.equal(r.optionLabel, label);
-      assert.equal(r.questionText, q.question, r.id);
-      assert.equal(r.outcome, null, r.id);
-    });
-  // The one second on a 14 Dec option: Lord M.E.G.A Zion's "Absolutely" to the host's "Anyone second that?" (01:06:51).
+test('every 14 Dec ballot option has its record with the published outcome (results published 21 Dec)', () => {
+  for (const q of BALLOT_2026_12_14.questions) {
+    const res = results14.questions.find((x) => x.key === q.key);
+    for (const o of q.options.filter((x) => x.key !== 'abstain')) {
+      const r = R.find((x) => x.id === `${BALLOT_2026_12_14.slug}/${q.key}/${o.key}`);
+      assert.ok(r, `${q.key}/${o.key} missing`);
+      assert.equal(r.optionLabel, o.label, r.id);
+      assert.equal(r.questionText, draft14.ballot.questions.find((d) => d.n === q.n).question, r.id);
+      assert.equal(r.status, publishedStatus(q, o, res), r.id);
+      assert.equal(r.outcome.votes, res.options.find((x) => x.key === o.key).votes, r.id);
+      assert.equal(r.outcome.ballots, res.ballots, r.id);
+      assert.equal(r.outcome.abstain, res.abstain, r.id);
+      assert.equal(r.outcome.result, res.outcome.result, r.id);
+    }
+  }
+  assert.equal(results14.voters, 25);
+  // The one second in the room on a 14 Dec option: Lord M.E.G.A Zion's "Absolutely" to the host's "Anyone second that?" (01:06:51).
   assert.deepEqual(
     R.filter((r) => r.session === 'listening-2026-12-14' && /^q\d+$/.test(r.question)).flatMap((r) => r.seconders.filter((s) => s.kind === 'second').map((s) => [r.id, s.name])),
     [['listening-2026-12-14/q1/yes', 'Lord M.E.G.A Zion']],
   );
   assert.equal(R.find((r) => r.id === 'listening-2026-12-14/q1/yes').proposer, 'LaRahna Hughes');
   assert.equal(R.find((r) => r.id === 'listening-2026-12-14/q3/yes').proposer, 'Stefan Berres');
+  assert.equal(outcomeText(R.find((r) => r.id === 'listening-2026-12-14/q1/yes')), 'Approved · 24 of 25 votes');
   const decided = R.find((r) => r.id === 'listening-2026-12-14/decided/next-week-review');
   assert.equal(decided.status, 'decided_in_meeting');
   assert.equal(decided.proposer, 'Phahsa');
   assert.deepEqual(decided.seconders.map((s) => [s.name, s.kind]), [['Daveed Benjamin', 'second']]);
   assert.equal(evidenceHref(decided.proposerEvidence), '/events/listening-2026-12-14#t-3739');
   assert.equal(evidenceLabel(decided.proposerEvidence), '14 Dec 01:02:19');
-  const hidden = publicProvenance(R, (session) => session === 'listening-2026-12-14');
-  assert.ok(!hidden.some((r) => r.session === 'listening-2026-12-14' && /^q\d+$/.test(r.question)));
-  assert.ok(hidden.some((r) => r.id === 'listening-2026-12-14/raised/deepi-live'));
+});
+
+test('every 21 Dec draft ballot option has a record on the draft ballot (pending host approval)', () => {
+  for (const q of draft21.ballot.questions)
+    q.options.forEach((label, i) => {
+      const key = draftOptionKey(label, i);
+      if (!key) return;
+      const r = R.find((x) => x.id === `listening-2026-12-21/q${q.n}/${key}`);
+      assert.ok(r, `q${q.n}/${key}`);
+      assert.equal(r.status, 'on_draft_ballot', r.id);
+      assert.equal(r.optionLabel, label);
+      assert.equal(r.questionText, q.question, r.id);
+      assert.equal(r.outcome, null, r.id);
+    });
+  // The one second in the room: Stefan Berres, when the host asked "Does anyone wanna second it?" (01:25:25).
+  assert.deepEqual(
+    R.filter((r) => r.session === 'listening-2026-12-21' && /^q\d+$/.test(r.question)).flatMap((r) => r.seconders.filter((s) => s.kind === 'second').map((s) => [r.id, s.name])),
+    [['listening-2026-12-21/q1/yes', 'Stefan Berres']],
+  );
+  assert.equal(R.find((r) => r.id === 'listening-2026-12-21/q1/yes').proposer, 'Daveed Benjamin');
+  assert.equal(R.find((r) => r.id === 'listening-2026-12-21/q2/yes').proposer, 'Phahsa');
+  assert.equal(draft21.ballot.questions.find((q) => q.n === 2).needsSecond, true);
+  assert.equal(draft21.ballot.questions.find((q) => q.n === 2).proposer, 'Phahsa');
+  const decided = R.find((r) => r.id === 'listening-2026-12-21/decided/book-club-next-week');
+  assert.equal(decided.status, 'decided_in_meeting');
+  assert.equal(evidenceHref(decided.proposerEvidence), '/events/listening-2026-12-21#t-1867');
+  const hidden = publicProvenance(R, (session) => session === 'listening-2026-12-21');
+  assert.ok(!hidden.some((r) => r.session === 'listening-2026-12-21' && /^q\d+$/.test(r.question)));
+  assert.ok(hidden.some((r) => r.id === 'listening-2026-12-21/raised/budget'));
 });
