@@ -11,9 +11,9 @@ const item = (over = {}) => ({
   steering: null, sectionChange: null, openQuestions: 0, ...over,
 });
 const by = (userId, userName) => ({ userId, userName, note: null, createdAt: '2026-12-02T10:00:00Z' });
-const editor = { decides: true, isSteering: false, steeringVotes: false, canSignoffTitles: false, isMember: true, govhubUserId: 'me', approvalsNeeded: 2 };
+const editor = { decides: true, isSteering: false, steeringVotes: false, canSignoffTitles: false, isMember: true, govhubUserId: 'me', approvalsNeeded: 2, frozen: false };
 const member = { ...editor, decides: false };
-const frozen = { ...editor, isSteering: true, steeringVotes: true };
+const frozen = { ...editor, isSteering: true, steeringVotes: true, frozen: true };
 const votes = (state, ...v) => ({ state, votes: v.map(([voterName, decision, mine]) => ({ voterName, decision, mine: Boolean(mine) })) });
 
 test('a co-editor sees what waits on them; decided, elsewhere and finished are apart', () => {
@@ -75,4 +75,11 @@ test('changed notice only when something changed', () => {
   assert.equal(joinNames(['A', 'B', 'C', 'A']), 'A, B and C');
   assert.equal(reviewHeadline(1, editor), '1 proposal needs you');
   assert.equal(reviewHeadline(0, editor), 'You’re all caught up here');
+});
+
+test('on a frozen chapter, people who do not decide are told that steering does', () => {
+  const visitor = { ...member, isMember: false, frozen: true };
+  assert.equal(reviewHeadline(0, visitor), 'The steering committee decides these proposals');
+  assert.equal(waitingFor(item(), visitor), 'the steering committee to decide');
+  assert.equal(reviewHeadline(0, { ...visitor, frozen: false }), 'The co-editors decide these proposals');
 });

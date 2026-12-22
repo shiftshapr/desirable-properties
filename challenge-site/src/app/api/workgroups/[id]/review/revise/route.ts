@@ -86,7 +86,9 @@ export async function POST(request: Request, ctx: RouteContext) {
     eventType: 'review_revise',
     actorUserId: session.userId,
     actorName,
-    summary: `${actorName} revised a Review proposal and approved the new version (waiting for the other co-editor)`,
+    summary: result.data.steering_vote
+      ? `${actorName} revised a Review proposal and voted to accept the new version (waiting for a second steering member)`
+      : `${actorName} revised a Review proposal and approved the new version (waiting for the other co-editor)`,
     detail: { proposalId, draftRef, href: `/workgroups/${workgroupId}?tab=review` },
   });
 

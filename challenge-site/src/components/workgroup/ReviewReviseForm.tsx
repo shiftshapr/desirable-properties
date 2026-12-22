@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import PassagePicker from '@/components/workgroup/PassagePicker';
+import { plainSnippet } from '@/lib/note-markdown';
 import SectionLabel from '@/components/workgroup/SectionLabel';
 import { sectionTrail } from '@/lib/chapter-sections';
 import type { ReviewAnchorEval, ReviewQueueItem } from '@/lib/workgroup-review-types';
@@ -12,6 +13,8 @@ type Mode = 'replace' | 'insert' | 'insert_after';
 type Props = {
   workgroupId: string;
   item: ReviewQueueItem;
+  /** After the freeze: saving records the member's steering vote for this version instead of an approval. */
+  steering?: boolean;
   /** Claude's suggested anchor: the form starts on it, with a note the co-editor can edit. */
   suggestion?: ReviewAnchorEval | null;
   /** Deepi's revised proposal from Ask Deepi: the form starts on its place, text and note. */
@@ -32,7 +35,7 @@ const MODE_LABEL: Record<Mode, string> = {
  * Gov Hub files the result as a new version credited to the author, with this co-editor's approval,
  * and closes the original as considered with the note.
  */
-export default function ReviewReviseForm({ workgroupId, item, suggestion, deepi, onDone, onCancel }: Props) {
+export default function ReviewReviseForm({ workgroupId, item, steering = false, suggestion, deepi, onDone, onCancel }: Props) {
   const [text, setText] = useState(deepi?.text ?? item.proposedText);
   const deepiMoves = Boolean(deepi && deepi.passageIndex >= 0 && deepi.passage.trim() !== item.originalText.trim());
   const [placement, setPlacement] = useState<Placement>((suggestion && suggestion.kind !== 'covered') || deepiMoves ? 'elsewhere' : 'same');
@@ -120,20 +123,46 @@ export default function ReviewReviseForm({ workgroupId, item, suggestion, deepi,
     }
   }
 
+  const saveButton = (
+    <button
+      type="submit"
+      disabled={!canSubmit}
+      className="rounded-lg bg-violet-700 px-3 py-1.5 text-sm font-medium text-white hover:bg-violet-600 disabled:opacity-50"
+    >
+      {busy ? 'Saving…' : steering ? 'Save changes and vote accept' : 'Save changes and approve'}
+    </button>
+  );
+
   return (
     <form
       onSubmit={(e) => void submit(e)}
       className="mt-3 space-y-4 rounded-lg border border-violet-800/50 bg-violet-950/15 p-4"
     >
       <div>
-        <h4 className="text-sm font-semibold text-white">Approve with changes</h4>
+        <h4 className="text-sm font-semibold text-white">{steering ? 'Change it and vote to accept' : 'Approve with changes'}</h4>
         <p className="mt-1 text-xs text-slate-400">
-          Your version is filed under {item.authorName}&apos;s name, with your approval. The original closes with your
-          note, so the author sees what changed. It goes in when the other co-editors approve your version.
+          Your version is filed under {item.authorName}&apos;s name, {steering ? 'with your vote to accept it' : 'with your approval'}. The
+          original closes with your note, so the author sees what changed.{' '}
+          {steering
+            ? 'It goes in when a second steering member votes for your version. Votes on the original do not carry over.'
+            : 'It goes in when the other co-editors approve your version.'}
         </p>
       </div>
 
-      {changesTitle ? (
+      {suggestion && picked !== null && passages && placement === 'elsewhere' ? (
+        <div className="rounded-lg border border-amber-800/60 bg-amber-950/20 px-3 py-2 text-sm">
+          <p className="text-slate-200">
+            {MODE_LABEL[mode].replace(/ (this passage|it)$/, '')}: “{plainSnippet(passages[picked], 160)}”
+          </p>
+          <SectionLabel section={sectionTrail(passages, picked).join(' › ') || null} className="mt-1" />
+          <div className="mt-2 flex flex-wrap items-center gap-3">
+            {saveButton}
+            <span className="text-xs text-slate-400">Or change the text, place or note below first.</span>
+          </div>
+        </div>
+      ) : null}
+
+      {changesTitle && !steering ? (
         <p className="rounded-lg border border-amber-700/70 bg-amber-950/30 px-3 py-2 text-sm text-amber-100">
           This changes the chapter&apos;s title. Besides every co-editor, a steering committee member must agree before
           it goes in.
@@ -207,13 +236,7 @@ export default function ReviewReviseForm({ workgroupId, item, suggestion, deepi,
 
       {error ? <p className="text-sm text-rose-200">{error}</p> : null}
       <div className="flex flex-wrap gap-2">
-        <button
-          type="submit"
-          disabled={!canSubmit}
-          className="rounded-lg bg-violet-700 px-3 py-1.5 text-sm font-medium text-white hover:bg-violet-600 disabled:opacity-50"
-        >
-          {busy ? 'Saving…' : 'Save changes and approve'}
-        </button>
+        {saveButton}
         <button type="button" onClick={onCancel} className="rounded-lg px-3 py-1.5 text-sm text-slate-400 hover:text-slate-200">
           Cancel
         </button>

@@ -1,3 +1,5 @@
+import { PassageMarkdown } from '@/components/BookMarkdown';
+
 type Props = {
   removed?: string | null;
   added?: string | null;
@@ -33,9 +35,7 @@ export default function ActivityUpdatedText({ removed, added, mode, insertPositi
             : 'Replacement text (anchored passage not recorded)'}
       </p>
       {result ? (
-        <div className="whitespace-pre-wrap break-words rounded border border-slate-700 bg-slate-900/80 px-3 py-2 text-sm leading-relaxed text-slate-100">
-          {result}
-        </div>
+        <PassageMarkdown className="rounded border border-slate-700 bg-slate-900/80 px-3 py-2">{result}</PassageMarkdown>
       ) : null}
     </div>
   );

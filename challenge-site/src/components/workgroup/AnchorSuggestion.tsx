@@ -21,11 +21,14 @@ export default function AnchorSuggestion({
   canAct,
   onMove,
   onKeep,
+  steering = false,
 }: {
   flag: ReviewAnchorEval;
   canAct: boolean;
   onMove: () => void;
   onKeep: () => void;
+  /** The steering committee decides here (editorial freeze). */
+  steering?: boolean;
 }) {
   const covered = flag.kind === 'covered';
   const heading = covered
@@ -65,11 +68,11 @@ export default function AnchorSuggestion({
           <p className="mt-1 text-xs text-slate-500">
             {covered
               ? 'If you agree, Decline it with a note pointing to the passage that covers it.'
-              : 'This opens the revise form set to that passage. Nothing moves until you file it there.'}
+              : 'This opens the revise form set to that passage. Nothing moves until you save it there.'}
           </p>
         </>
       ) : (
-        <p className="mt-1 text-xs text-slate-500">Co-editors decide.</p>
+        <p className="mt-1 text-xs text-slate-500">{steering ? 'The steering committee decides.' : 'Co-editors decide.'}</p>
       )}
     </div>
   );
