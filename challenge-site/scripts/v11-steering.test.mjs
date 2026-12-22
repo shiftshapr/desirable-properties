@@ -3,6 +3,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  actedItems,
+  openingFilter,
+  waitingOn,
+  whatYouDid,
+  yourCall,
   countFor,
   decideHref,
   filterTodo,
@@ -78,4 +83,24 @@ test('links and progress text', () => {
   assert.equal(progressText(text), '1 of 2 co-editor approvals');
   assert.equal(progressText(mtp), '1 of 2 steering votes');
   assert.equal(isOneFromDone(glossary), false);
+});
+
+test('opens on what waits on somebody who decides; what they did is apart and says what it waits for', () => {
+  const raw = structuredClone(RAW);
+  Object.assign(raw.documents[0].items[1], { viewer_has_acted: true, viewer_decision: 'approve', co_editor_approvals: 1 });
+  raw.documents[0].items[0].approved_by = ['Laura'];
+  raw.viewer_finished = [{ id: 'eeeeeeee-5', ml_number: 'ML-Draft-008', document_title: 'Federated Auth', kind: 'text',
+    proposed_text: 'Done text', viewer_decision: 'decline', status: 'declined' }, {}];
+  const todo = normalizeV11Todo(raw);
+  assert.equal(openingFilter(todo, undefined), 'mine');
+  assert.equal(openingFilter(todo, 'all'), 'all');
+  assert.equal(openingFilter(normalizeV11Todo({}), undefined), 'all'); // signed out, or decides nothing
+  assert.equal(openingFilter(null, undefined), 'all');
+  assert.deepEqual(actedItems(todo).map((x) => x.item.id), ['bbbbbbbb-2']);
+  assert.equal(whatYouDid('approve'), 'You approved');
+  assert.equal(waitingOn(actedItems(todo)[0].item), 'waiting for 1 more approval');
+  assert.equal(yourCall(todo.documents[0].items[0]), 'Laura already approved. Yours is the last approval it needs.');
+  assert.match(yourCall(todo.documents[0].items[2]), /One member has voted/);
+  assert.equal(todo.viewerFinished.length, 1);
+  assert.equal(todo.viewerFinished[0].text, 'Done text');
 });
