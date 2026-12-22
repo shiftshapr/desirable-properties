@@ -20,6 +20,7 @@ import type { Metadata } from 'next';
 import V1PhaseText from '@/components/v1/V1PhaseText';
 import { V1_LAUNCH_EVENT_PATH } from '@/lib/v1-launch-event';
 import TrustLayerVisual from '@/components/start-here/TrustLayerVisual';
+import RoleRingsTeaser from '@/components/find-your-role/RoleRingsTeaser';
 import { IdeaArt, MondayArt, YesArt } from '@/components/start-here/StepArt';
 import { dpBadgeImageSrc } from '@/lib/dp-images';
 
@@ -236,10 +237,7 @@ export default function StartHerePage() {
       <section id="first-week" aria-labelledby="first-week-heading" className="scroll-mt-20 border-b border-slate-800 bg-slate-950">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
           <h2 id="first-week-heading" className="text-3xl font-bold text-white">Your first week, in three steps</h2>
-          <p className="mt-3 max-w-3xl text-lg text-slate-400">
-            No sign-up needed to begin. Each step takes a few minutes. Not sure where you fit?{' '}
-            <Link href="/find-your-role" className="text-cyan-300 hover:text-cyan-200">Find your role →</Link>
-          </p>
+          <p className="mt-3 max-w-3xl text-lg text-slate-400">No sign-up needed to begin. Each step takes a few minutes.</p>
           <ol className="mt-8 grid gap-4 md:grid-cols-3">
             <li className="group flex flex-col gap-2 rounded-xl border border-slate-800 bg-slate-900/60 p-6 transition-colors hover:border-slate-600">
               <Link href={V1_LAUNCH_EVENT_PATH} aria-label="Watch the 57-second launch" className="-mx-1 mb-2 block overflow-hidden rounded-xl">
@@ -289,6 +287,8 @@ export default function StartHerePage() {
           </ol>
         </div>
       </section>
+
+      <RoleRingsTeaser />
 
       <section id="tracks" className="scroll-mt-20 border-b border-slate-800">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
