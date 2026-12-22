@@ -8,7 +8,7 @@ import { viewerIsSteering } from '@/lib/steering-notes.server';
 import { fetchAckRequestSummary } from '@/lib/ack-request.server';
 import V11SteeringTodo from '@/components/steering/V11SteeringTodo';
 import { storedTitles } from '@/lib/pads/proposal-pad.server';
-import { parseFilter } from '@/lib/v11-steering-core';
+import { openingFilter } from '@/lib/v11-steering-core';
 import { loadV11Todo } from '@/lib/v11-steering.server';
 import V11SignInRefresh from '@/components/steering/V11SignInRefresh';
 import { decodeJwt } from 'jose';
@@ -73,7 +73,8 @@ async function V11Page({ show }: { show: string | string[] | undefined }) {
         <h1 className="mt-3 text-3xl font-bold text-white sm:text-4xl">What is left for Version 1.1</h1>
         <p className="mt-4 max-w-3xl text-base text-slate-300">
           Every proposal still open on the 24 Desirable Properties and the front matter, in one list. Each one says
-          what kind of change it is, who decides it, and how close it is to done. Glossary terms are marked in teal.
+          what kind of change it is, who decides it, and how close it is to done. If you decide, you see what is
+          waiting on you first. Glossary terms are marked in teal.
         </p>
         {session?.userId ? null : (
           <p className="mt-4 text-sm text-slate-400">
@@ -90,7 +91,7 @@ async function V11Page({ show }: { show: string | string[] | undefined }) {
         </p>
       </header>
       {session?.userId && signInTokenStale(session.idToken) ? <V11SignInRefresh /> : null}
-      <V11SteeringTodo todo={todo} filter={parseFilter(show)} signedIn={Boolean(session?.userId)} titleOf={titleOf} />
+      <V11SteeringTodo todo={todo} filter={openingFilter(todo, show)} signedIn={Boolean(session?.userId)} titleOf={titleOf} />
     </main>
   );
 }

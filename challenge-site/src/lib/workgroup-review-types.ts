@@ -50,6 +50,9 @@ export type ReviewAnchorEval = {
   model: string | null;
 };
 
+/** Gov Hub: the section around this proposal is not what these people approved. */
+export type ReviewSectionChange = { changedAfter: string[]; missing: boolean };
+
 export type ReviewQueueItem = {
   key: string;
   sources: ReviewSource[];
@@ -110,6 +113,46 @@ export type ReviewQueueItem = {
   promoteBlockReason: string | null;
   /** After the editorial freeze, for steering members: the analysis's recommendation and the steering votes. */
   steering?: ReviewSteeringInfo | null;
+  /** Set only when the section changed, or can no longer be found, after somebody approved. */
+  sectionChange?: ReviewSectionChange | null;
+  /** Questions about this proposal's decision that nobody has answered. */
+  openQuestions?: number;
+};
+
+export type ReviewDiffPart = { op: 'same' | 'del' | 'ins'; text: string };
+
+/** One proposal's record, read from Gov Hub when "More information" is opened. */
+export type ReviewHistory = {
+  writtenAgainst: string | null;
+  currentVersion: string | null;
+  approvals: Array<{
+    userName: string;
+    createdAt: string | null;
+    version: string | null;
+    /** saved: kept at the moment of approval. approval_date: worked out from the date. */
+    basis: 'saved' | 'approval_date';
+    state: 'same' | 'changed' | 'missing' | 'unknown' | 'not_compared';
+    sectionHeading: string | null;
+    diff: ReviewDiffPart[];
+  }>;
+  earlierWordings: Array<{
+    id: string;
+    proposedText: string;
+    rewordedBy: string | null;
+    rewordedAt: string | null;
+    note: string | null;
+  }>;
+  questions: ReviewQuestion[];
+};
+
+export type ReviewQuestion = {
+  id: string;
+  userName: string;
+  text: string;
+  createdAt: string | null;
+  answer: string | null;
+  answeredBy: string | null;
+  answeredAt: string | null;
 };
 
 /** One proposal's steering-sweep record, as the Review tab shows it (Gov Hub steering API). */
@@ -159,6 +202,8 @@ export type ReviewQueueResponse = {
   canSignoffTitles?: boolean;
   /** After the freeze, for steering members: this document's steering sweep page (/steering/<ml>). */
   steeringHref?: string | null;
+  /** Gov Hub keeps each proposal's history ("More information", questions). False on an older Gov Hub. */
+  historyEnabled?: boolean;
   /** Set when the steering record could not be loaded (the buttons still record votes). */
   steeringError?: string | null;
 };

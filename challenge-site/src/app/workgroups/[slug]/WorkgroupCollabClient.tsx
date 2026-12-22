@@ -125,7 +125,9 @@ export default function WorkgroupCollabClient({
   }, [searchParams]);
 
   useEffect(() => {
-    if (deepLinkChangeId || deepLinkProposalId) {
+    // A link that names its tab keeps it (?tab=review&proposal=, from the steering page and the pads).
+    const named = searchParams.get('tab');
+    if (deepLinkChangeId || (deepLinkProposalId && (!named || named === 'astra' || named === 'edit'))) {
       setTab('astra');
       const url = new URL(window.location.href);
       if (url.searchParams.get('tab') !== 'astra') {
@@ -133,7 +135,7 @@ export default function WorkgroupCollabClient({
         window.history.replaceState(null, '', url.toString());
       }
     }
-  }, [deepLinkChangeId, deepLinkProposalId]);
+  }, [deepLinkChangeId, deepLinkProposalId, searchParams]);
 
   // Co-editors land on Review unless the link named a tab.
   const tabChosen = useRef(
@@ -418,6 +420,7 @@ export default function WorkgroupCollabClient({
               canEdit={Boolean(workgroup.can_edit || initialCanEdit)}
               isMember={isMember}
               signedIn={signedIn}
+              focusProposalId={deepLinkProposalId}
             />
           ) : null}
 
