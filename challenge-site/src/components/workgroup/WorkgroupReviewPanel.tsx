@@ -327,6 +327,7 @@ export default function WorkgroupReviewPanel({
     decides: Boolean(data?.isCoEditor),
     isSteering: Boolean(data?.isSteering),
     steeringVotes,
+    frozen: Boolean(data?.editorialFreeze),
     canSignoffTitles: Boolean(data?.canSignoffTitles),
     isMember: Boolean(signedIn && isMember),
     govhubUserId: data?.viewerGovhubUserId || null,
@@ -1376,7 +1377,7 @@ function rowStatus(item: ReviewQueueItem): string {
 /** The groups in reading order; "needs" has the banner above it instead of a heading. */
 const SECTIONS: Array<{ group: ReviewGroup; title: string; help: string }> = [
   { group: 'needs', title: 'Needs you', help: '' },
-  { group: 'open', title: 'Open for your view', help: 'Say whether you support each one, and why. The co-editors decide.' },
+  { group: 'open', title: 'Open for your view', help: 'Say whether you support each one, and why.' },
   { group: 'acted', title: 'You’ve done your part', help: 'Nothing more is needed from you on these. Each line says what it is waiting for.' },
   { group: 'elsewhere', title: 'Open, but not decided here', help: 'Somebody else decides these, or they are not filed yet. Open one to see why.' },
   { group: 'finished', title: 'Finished', help: 'Already decided. Open one to see the decision and who made it.' },

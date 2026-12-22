@@ -9,7 +9,7 @@ import type { ReviewQueueItem } from '@/lib/workgroup-review-types';
 export type ReviewGroup =
   /** Waiting on this person: a decision, a title sign-off, or an answer to a question. */
   | 'needs'
-  /** Open for a member's support and comments; the co-editors decide. */
+  /** Open for a member's support and comments; the co-editors (or, after a freeze, steering) decide. */
   | 'open'
   /** This person has acted; others still have to. */
   | 'acted'
@@ -23,6 +23,8 @@ export type ReviewViewer = {
   isSteering: boolean;
   /** After the freeze: Approve and Decline are steering votes. */
   steeringVotes: boolean;
+  /** The chapter is in an editorial freeze, so the steering committee decides. */
+  frozen: boolean;
   canSignoffTitles: boolean;
   isMember: boolean;
   govhubUserId: string | null;
@@ -30,6 +32,11 @@ export type ReviewViewer = {
 };
 
 const statusOf = (item: ReviewQueueItem) => String(item.status).toLowerCase();
+
+/** Who decides this chapter's proposals now. */
+export function deciders(viewer: Pick<ReviewViewer, 'frozen'>): string {
+  return viewer.frozen ? 'the steering committee' : 'the co-editors';
+}
 
 export function decidesItem(item: ReviewQueueItem, viewer: ReviewViewer): boolean {
   return isMtpItem(item) ? viewer.isSteering : viewer.decides;
@@ -128,7 +135,7 @@ export function yourCall(item: ReviewQueueItem, viewer: ReviewViewer): string {
 
 /** What an item this person already acted on is still waiting for. */
 export function waitingFor(item: ReviewQueueItem, viewer: ReviewViewer): string {
-  if (!decidesItem(item, viewer)) return 'the co-editors to decide';
+  if (!decidesItem(item, viewer)) return `${isMtpItem(item) ? 'the steering committee' : deciders(viewer)} to decide`;
   if (viewer.steeringVotes) {
     if (item.steering?.state === 'split') return 'another steering member, because the votes differ';
     if (item.steering?.state === 'ready') return 'nothing: agreed, being carried out';
@@ -169,5 +176,5 @@ export function changedNotice(item: ReviewQueueItem): string | null {
 /** The headline at the top of the tab. */
 export function reviewHeadline(count: number, viewer: ReviewViewer): string {
   if (viewer.decides || count) return count ? `${plural(count, 'proposal needs', 'proposals need')} you` : 'You’re all caught up here';
-  return 'The co-editors decide these proposals';
+  return viewer.frozen ? 'The steering committee decides these proposals' : 'The co-editors decide these proposals';
 }
