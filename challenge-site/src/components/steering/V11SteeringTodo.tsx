@@ -1,3 +1,4 @@
+import { plainSnippet } from '@/lib/note-markdown';
 import Link from 'next/link';
 import V11ApproveButton from '@/components/steering/V11ApproveButton';
 import V11DeclineButton from '@/components/steering/V11DeclineButton';
@@ -36,10 +37,7 @@ const KIND_STYLE: Record<string, string> = {
   text: 'border-slate-600 bg-slate-800/60 text-slate-200',
 };
 
-function snippet(text: string, max = 240): string {
-  const flat = (text || '').replace(/\s+/g, ' ').trim();
-  return flat.length > max ? `${flat.slice(0, max - 1)}…` : flat;
-}
+const snippet = (text: string, max = 240) => plainSnippet(text, max);
 
 function shortDate(iso: string | null): string {
   if (!iso) return '';

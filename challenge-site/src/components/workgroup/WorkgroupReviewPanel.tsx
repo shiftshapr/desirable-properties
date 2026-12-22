@@ -8,6 +8,8 @@ import ReviewCommentsSection from '@/components/workgroup/ReviewCommentsSection'
 import PrepublishCheck from '@/components/workgroup/PrepublishCheck';
 import ReviewAskDeepi from '@/components/workgroup/ReviewAskDeepi';
 import AnchorSuggestion from '@/components/workgroup/AnchorSuggestion';
+import { InlineMarkdown, PassageMarkdown } from '@/components/BookMarkdown';
+import { plainSnippet } from '@/lib/note-markdown';
 import ReviewReviseForm from '@/components/workgroup/ReviewReviseForm';
 import { isMtpItem } from '@/lib/dp-mtp';
 import ReviewMoreInfo from '@/components/workgroup/ReviewMoreInfo';
@@ -517,7 +519,8 @@ export default function WorkgroupReviewPanel({
       {item.anchorEval && item.status === 'pending' ? (
         <AnchorFlag
           item={item}
-          canAct={Boolean(data?.isCoEditor) && !steeringVotes && !busyKey}
+          canAct={Boolean(data?.isCoEditor && item.govhubProposalId) && !busyKey}
+          steering={viewer.frozen}
           onMove={() => {
             setMoveKey(item.key);
             setMoveTick((n) => n + 1);
@@ -755,13 +758,14 @@ export default function WorkgroupReviewPanel({
               </button>
             ) : null}
           </div>
-          {revisingKey === item.key && !steeringVotes ? (
+          {revisingKey === item.key ? (
             <div id={`revise-${item.key}`} className="scroll-mt-24">
             <ReviewReviseForm
               // A new key when Move is used, so a form that was already open restarts at the suggested passage.
               key={moveKey === item.key ? `move:${item.key}` : item.key}
               workgroupId={workgroupId}
               item={item}
+              steering={steeringVotes}
               suggestion={moveKey === item.key ? item.anchorEval : null}
               onCancel={() => setRevisingKey(null)}
               onDone={(message) => {
@@ -1146,14 +1150,16 @@ function AnchorFlag({
   canAct,
   onMove,
   onKeep,
+  steering,
 }: {
   item: ReviewQueueItem;
   canAct: boolean;
+  steering: boolean;
   onMove: () => void;
   onKeep: () => void;
 }) {
   const flag = item.anchorEval!;
-  return <AnchorSuggestion flag={flag} canAct={canAct} onMove={onMove} onKeep={onKeep} />;
+  return <AnchorSuggestion flag={flag} canAct={canAct} onMove={onMove} onKeep={onKeep} steering={steering} />;
 }
 
 function kindLabel(item: ReviewQueueItem): string {
@@ -1285,7 +1291,9 @@ function StyleNotes({
       <p className="text-xs uppercase tracking-wide text-slate-500">
         Style notes · AI, advisory{check.model ? ` · ${check.model}` : ''}
       </p>
-      <p className={`mt-1 ${check.verdict === 'ok' ? 'text-emerald-200' : 'text-slate-200'}`}>{check.summary}</p>
+      <p className={`mt-1 ${check.verdict === 'ok' ? 'text-emerald-200' : 'text-slate-200'}`}>
+        <InlineMarkdown>{check.summary}</InlineMarkdown>
+      </p>
       {check.notes.length ? (
         <ul className="mt-2 space-y-1.5">
           {check.notes.map((n, i) => (
@@ -1298,7 +1306,10 @@ function StyleNotes({
               >
                 {SECTION_TITLES[n.section] || n.section}
               </a>
-              {n.issue} <span className="text-slate-400">→ {n.fix}</span>
+              <InlineMarkdown>{n.issue}</InlineMarkdown>{' '}
+              <span className="text-slate-400">
+                → <InlineMarkdown>{n.fix}</InlineMarkdown>
+              </span>
             </li>
           ))}
         </ul>
@@ -1306,9 +1317,7 @@ function StyleNotes({
       {check.suggestedText ? (
         <details className="mt-2">
           <summary className="cursor-pointer text-xs text-slate-400">Suggested wording</summary>
-          <p className="mt-1 whitespace-pre-wrap rounded bg-emerald-950/30 px-2 py-1 text-emerald-100">
-            {check.suggestedText}
-          </p>
+          <PassageMarkdown className="mt-1 rounded bg-emerald-950/30 px-2 py-1">{check.suggestedText}</PassageMarkdown>
         </details>
       ) : null}
       {canAct ? (
@@ -1356,10 +1365,7 @@ function closedLabel(item: ReviewQueueItem): string {
   return CLOSED_LABEL[String(item.status).toLowerCase()] || item.status;
 }
 
-function snippet(text: string, max = 140): string {
-  const flat = (text || '').replace(/\s+/g, ' ').trim();
-  return flat.length > max ? `${flat.slice(0, max - 1)}…` : flat;
-}
+const snippet = (text: string, max = 140) => plainSnippet(text, max);
 
 const OPEN_LABEL: Record<string, string> = {
   pending: 'Open',
