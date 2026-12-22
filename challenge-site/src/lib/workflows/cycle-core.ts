@@ -214,6 +214,24 @@ export function cycleSummary(rows: readonly StepRow[]) {
  * A reporter posts one event with this step id and `detail` = the step ids it watches, comma-separated. Without it,
  * a past-due step with no events shows as "blind" rather than "missed": we cannot tell silence from not running.
  */
+/**
+ * Cycle dates for the date picker: the known session dates, plus every week after the last one up to `today`
+ * (Pacific, YYYY-MM-DD) + `aheadDays`, so a new week shows up on its own even before its session is in the
+ * site's registry (Daveed, 21 Dec 2026: 12-21 was missing from the 12-14 page).
+ */
+export function cycleDateList(known: readonly string[], today: string, aheadDays = 7): string[] {
+  const dates = new Set(known);
+  const sorted = [...dates].sort();
+  const last = sorted[sorted.length - 1];
+  if (last) {
+    const limit = Date.parse(`${today}T12:00:00Z`) + aheadDays * 86_400_000;
+    for (let t = Date.parse(`${last}T12:00:00Z`) + 7 * 86_400_000; t <= limit; t += 7 * 86_400_000) {
+      dates.add(new Date(t).toISOString().slice(0, 10));
+    }
+  }
+  return [...dates].sort();
+}
+
 export const COVERAGE_STEP = '_coverage';
 
 /** The steps covered by the latest coverage event of each source, for one cycle. */
