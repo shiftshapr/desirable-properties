@@ -9,7 +9,7 @@ export type ProvenanceEvidence =
   | {
       kind: 'transcript';
       /** Session whose transcript holds the turn. */
-      session: 'meta-governance-2026-11-16' | 'listening-2026-11-23' | 'listening-2026-11-30' | 'listening-2026-12-07' | 'listening-2026-12-14';
+      session: 'meta-governance-2026-11-16' | 'listening-2026-11-23' | 'listening-2026-11-30' | 'listening-2026-12-07' | 'listening-2026-12-14' | 'listening-2026-12-21';
       /** Start time of the speaker turn, hh:mm:ss on the recording. */
       at: string;
       quote?: string;
@@ -167,6 +167,7 @@ const SESSION_PAGE: Record<string, string> = {
   'listening-2026-11-30': '/events/listening-2026-11-30',
   'listening-2026-12-07': '/events/listening-2026-12-07',
   'listening-2026-12-14': '/events/listening-2026-12-14',
+  'listening-2026-12-21': '/events/listening-2026-12-21',
 };
 
 /** Link to the evidence: the transcript turn on its session page, or the source's public page. */

@@ -21,6 +21,7 @@ export const SESSION_CHAT_SLUGS: readonly string[] = [
   'listening-2026-11-30',
   'listening-2026-12-07',
   'listening-2026-12-14',
+  'listening-2026-12-21',
 ];
 
 /** Overweb Book Club: one thread per meeting, book-club-<YYYY-MM-DD> (src/data/book-club.ts, /pads/book-club). */

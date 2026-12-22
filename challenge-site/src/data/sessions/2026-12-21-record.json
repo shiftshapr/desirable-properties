@@ -1,0 +1,97 @@
+{
+  "slug": "listening-2026-12-21",
+  "date": "2026-12-21",
+  "description": "DP Listening Session, December 21–27, 2026: a retrospective on the four-week experiment (what worked, what did not, what to change), the 14 December results, bringing our cycle to other communities, measurable goals, and what is still open. The record, the draft ballot, the community review, council screening and the vote, all on one page.",
+  "dateLabel": "Monday 21 December 2026",
+  "timeLabel": "10:00–11:30 a.m. Pacific Time",
+  "lumaUrl": "https://luma.com/h67gfdko",
+  "transcriptSource": "Transcript from Zoom’s own meeting transcript, lightly cleaned. Speakers as Zoom named them.",
+  "transcriptNote": "From Zoom’s meeting transcript (about 100 minutes; times are the timeline of Zoom’s meeting transcript, from the start of the meeting). One entry per speaker turn, with the host’s longer turns split where the topic changes; small talk before the start, personal check-ins (illness, family, holidays), Deepi’s short replies to a question meant for the room, breakout-room logistics, a note about someone’s health and two email account names left out; misheard names corrected; section titles added; “[partly unclear]” marks passages Zoom did not catch well. The breakout rooms (about 01:01 to 01:11) are not in Zoom’s transcript; the summary gives Deepi’s notes of Rooms 1 and 2.",
+  "reviewDocTitle": "DP listening session, 21 December",
+  "open": {
+    "summary": true,
+    "decided": true,
+    "transcript": true
+  },
+  "lead": [],
+  "visuals": [
+    {
+      "id": "weekly-cycle",
+      "afterSummary": 3,
+      "eyebrow": "The retrospective",
+      "heading": "One week of the cycle, in seven phases",
+      "caption": "The host (00:33:08): the phases of each weekly cycle we ran for four weeks. 19 of the 26 steps now run by themselves.",
+      "alt": "A chain of seven phases: before the meeting; the meeting; the session page with the record and the draft ballot; the community review; council screening; the vote; processing and hand-over to the next meeting.",
+      "figure": {
+        "form": "flow",
+        "steps": [
+          "Before the meeting: last week’s results and the Monday deck",
+          "The meeting: recorded and transcribed, with Deepi taking notes",
+          "The session page: record, summary and draft ballot",
+          "Community review: correct the record, add options, second proposals",
+          "Council screening: the council can hold a question back",
+          "The vote, with reminders",
+          "Processing: close, tally, publish, hand over to the next meeting"
+        ]
+      }
+    }
+  ],
+  "summary": [
+    "Before the start (00:08:16 to 00:27:09): turnout was low so close to the holidays, so the host waited for more people and asked for feedback on the pads (00:08:16). Leandra Preston is holding outreach emails at UCF until after the break, and will bring a Metaweb assignment into a gender and technology class (00:11:10, 00:11:35). The host mentioned reports of a backlash against Anthropic over limits on using its new model’s output to train other models (00:12:28). People compared the AI tools they use: Leandra Preston prefers Claude, also uses ChatGPT and, at UCF, Copilot, and finds it hard to remember which assistant holds which memory (00:14:14); Joel Okomoli uses ChatGPT and Copilot (00:16:33); the host uses Claude, ChatGPT and Grok and has the same problem (00:17:22). Lord M.E.G.A Zion spoke about the partnerships behind the AI companies, holding them accountable, and memory and data that people must now buy by subscription (00:17:46). Rick Botelho showed a music video Manus made from a song’s lyrics with a single prompt (00:22:29, 00:24:41); Lord M.E.G.A Zion offered to help share it, and people were invited to connect on LinkedIn (00:25:59, 00:27:09).",
+    "Today’s agenda (00:27:09 to 00:31:39): three sections were planned: introductions and the retrospective on the four-week experiment; the 14 December results, follow-ups and input for this week’s ballot; and the book club on the Applications chapter. Starting late, the host proposed doing the retrospective and the ballot items and moving the book club to next week, as few had read the chapter (00:30:16, 00:31:07). Leandra Preston had skimmed it and was happy to have another week (00:30:55); Phahsa: “Sounds good” (00:31:38).",
+    "Did the experiment work? (from 00:31:39): the host asked whether the four weekly cycles (from 23 November: gates, superintelligence, Superintelligently Wrong part two, bridges) gave us continuity, let us make decisions and helped us learn. A cycle has seven phases (00:33:08): before the meeting; the meeting; the session page with the transcript; a 48-hour verification where people correct what they said and add options; council screening, where the steering committee or council can object to a question going forward (the host used it on 7 December to hold back the name question until we decide on the charter and what we are); a 72-hour vote with reminders; and processing (close, tally, hand over to the next meeting). 19 of the 26 steps now run by themselves; the rest need the host’s input or the host’s laptop, such as merging a release, and the host hopes to reduce them. It has not been seamless behind the scenes (00:42:50).",
+    "What we tried (00:37:00): Zoom recording and transcript; Deepi as note-taker and helper; the 30-minute book club; seconding in the room and, now, on the session page during the review (Allison Gustavson seconded two proposals there last week); session pads with the record, the video, the ballot, the community review, ideas for the next meeting, notes for people who cannot come, and sign-ups to lead or co-lead parts of the meeting, so hosting can be shared; council screening; learning pads and idea pads; videos on YouTube; for the vote, emails when it opens, three reminders and a last call, an active list and a wider observers list, text messages, WhatsApp and Signal, and vote streaks; and ballot questions that change a process setting now apply it automatically.",
+    "Automation, receipts and the vote emails (00:45:11 to 00:56:08): Lord M.E.G.A Zion asked where the authenticated receipts are that show the automated steps are reliable, and offered frameworks Lord M.E.G.A Zion has built (Spool, for memory and threads; agents checked by a code reviewer on a trusted system) for the council to review, with a partial proposal for the DPs (00:45:11). Reminder emails during the vote left Lord M.E.G.A Zion unsure whether the vote had gone in, with two email accounts (00:47:40). The host said the system showed no vote, asked for a screenshot, suggested one email per person, and was open to an easy way to see who has voted; Lord M.E.G.A Zion suggested also recognising people who vote early (00:48:26, 00:50:21, 00:51:35). The host offered access to the repository to contribute through pull requests (00:51:35). Lord M.E.G.A Zion offered a recorded 45-minute presentation (00:53:24); the host suggested they talk first, then put up a page others can read (00:55:45).",
+    "Attracting and onboarding people (00:56:20 to 00:59:00): Rick Botelho sees much potential and two stumbling blocks: how to attract people, and how to orient and onboard them to the governance process, including what it takes to become a full member; self-organising, self-governing learning systems need design, and Rick Botelho asked for a follow-up discussion, not now (00:56:20). The host: we are all newbies at this (00:57:27). Lord M.E.G.A Zion said we should review our alignment with government agencies and the law, and that education about digital governance should start at every grade level (00:58:07).",
+    "Breakout rooms (about 01:01 to 01:11; from Deepi’s notes, not in Zoom’s transcript), on what worked, what did not and what to change (00:59:00). Room 1 (Leandra Preston, Joel Okomoli, Aldo Velázquez): Leandra Preston found the process user friendly, voting especially, and liked having everything in one place on the pads, but as a steering committee member and co-editor cannot always tell what has already been weighed in on; Joel Okomoli agreed about the co-editor interface, and said a coordinator sign-up weeks ago brought no notification and was gone on return; voting makes most sense if you keep up with the meetings; Aldo Velázquez said the process is very good, but time and heavy reading keep Aldo Velázquez behind. Room 2 (Phahsa, Lord M.E.G.A Zion, Stefan Berres): Phahsa said the experiment worked, and that getting good at voting takes many repetitions (perhaps 40 or 50) and practice on what matters most; Lord M.E.G.A Zion suggested group sessions with a focus question and timing so every question gets answered, and said what can be reproduced is valid and could scale to education; Stefan Berres said the method should be replicated in other communities, each of us perhaps leading one we know. Room 3 recorded too little to summarise; Room 4 has no record.",
+    "Back from the rooms (01:12:46 to 01:18:57): Deepi had stopped recording in the rooms, so the host asked for the main points out loud. Lord M.E.G.A Zion reported Room 2: curriculum and reproduction, Phahsa’s repetitions as muscle memory for voting, and optimising workflows: a dashboard that brings each person’s workflows together for agents to use (01:13:09). Joel Okomoli reported Room 1 (01:14:44): the interface is hard to use; you are not told when a waiting period is over or what to do next; what you have already done keeps showing (Leandra Preston), so some sense of progression is needed, as with the vote emails; voting itself is easy, a minute from the email link; to vote informed you need to have followed the meetings (Aldo Velázquez); the pads give a record and the recordings help when you miss a meeting; the week feels short; and Luma reminders by email and WhatsApp help people not miss the meeting. The host noted these were from the steering and co-editing side (01:17:40).",
+    "Ideas for change (01:18:57 to 01:23:52): Lord M.E.G.A Zion suggested a game-style profile with completed stages, credits, certificates and badges, which could also help newcomers, and a vault where anyone can leave work that is not yet approved for the meta-layer (01:18:59); the host said the session pad takes uploads but they are not indexed, and invited a mock-up (01:20:21). Phahsa said knowing what works depends on knowing whether we reached our goals: set specific goals, measure them (what does reaching 75% of a goal mean?), benchmark, practise with many repetitions and even simulated votes, and list what we need AI for and what we need people for, since this is community-based participatory research (01:20:59, 01:22:04). The host said it could be a proposal and invited a second, in the meeting or on the session page (01:23:34).",
+    "Bringing the cycle to other communities (01:23:52 to 01:27:56): Phahsa asked whether members could bring the tool into a community they belong to and practise voting with it there (01:23:52). Lord M.E.G.A Zion called it a stress test: measure the outcomes and show receipts, because what cannot be reproduced does not hold (01:24:28). The host said this is slightly different from Stefan Berres’s replicable learning cycle, passed on 14 December: we could put out an open-source repository other groups can use, as a proposal for this week’s ballot, and asked for a second (01:25:25). Stefan Berres seconded it (01:26:44).",
+    "The 14 December results and what is still open (01:26:48 to 01:32:14): the host read back what we decided: an orientation for people new to the group, and writing down our community agreements; people are invited to audit the newcomer side of the site, the host will ask LaRahna Hughes for input, and Lord M.E.G.A Zion will give input on orientation (01:26:48, 01:27:56). Published results: 25 voters (the quorum was 19); orientation passed 24 to 1, community agreements 22 to 2, and a replicable learning cycle 22 to 2 (one abstention each on the last two). Counts from the published results. Still open (01:29:14): Version 1.1, which the steering committee hopes to finish by 31 December (follow it at desirableproperties.org/steering); ambassadors, which someone needs to start; the draft Applications chapter, for next week’s book club; the draft Rights chapter; the shape of the global learning community (Renad Baomar and Allison Gustavson have been meeting on it); saying in the book what we are, and committing to the Metaweb Charter; and the process that makes someone a member, now that we have members and members in principle.",
+    "The IGF, and IOD Nations (01:32:37 to 01:34:56): Joel Okomoli said the Internet Governance Forum has just ended, with a discussion of online trust on day 3; once its report is out we could look at the sections on safety and online trust (01:32:37, 01:33:08). The host said International Online Democratic Nations, who are thinking of becoming international citizen-led democracies, are interested in our work on how people can unite online and have set up Canopi on their site, and invited people to say hello there (01:33:15).",
+    "Security, vetting and a budget (01:35:03 to 01:37:57): Lord M.E.G.A Zion put forward two proposals: our security, tied to vetting (what would “prospect” or “volunteer” mean for us, and how would we organise that?), including guarding against people who come in with capital to position themselves and lobby through the Desirable Properties; and a budget for assistance and finance, with ambassadors and strategic events to add the people power our digital tools lack, and proof by results (01:35:03). The host wants economic opportunities for the project, would be fine with someone being paid to implement our open-source tools with another group, and asked Lord M.E.G.A Zion to bring a budget proposal to the next meeting (01:36:52).",
+    "Close (from 01:37:57): Suzanne Sincavage thanked the host for pioneering and championing the group through the year (01:38:39). The host said next week is a look back at the year, and thanked everyone for an amazing discovery process (01:38:47)."
+  ],
+  "decided": [
+    "Today’s time went to the retrospective and the ballot items, and the book club on the Applications chapter moved to next week so more people can read it. Proposed by Daveed Benjamin, who asked for objections (00:31:07); none were raised. Phahsa: “Sounds good” (00:31:38); Leandra Preston had said another week would be fine (00:30:55)."
+  ],
+  "followUps": [
+    "Everyone: read the Applications chapter for next week’s book club (00:31:07).",
+    "Daveed Benjamin: look at how people can tell whether they have voted, and check Lord M.E.G.A Zion’s votes; Lord M.E.G.A Zion: send a screenshot and move to one email (00:48:26, 00:51:35). A public list of who has voted (participation only) is on the ballot options pad.",
+    "Daveed Benjamin and Lord M.E.G.A Zion: talk through Lord M.E.G.A Zion’s frameworks, then put up a page others can read (00:55:45); repository access for pull requests (00:51:35).",
+    "Lord M.E.G.A Zion: a budget proposal for the next meeting (01:36:52), and a mock-up of a shared vault (01:20:21).",
+    "Daveed Benjamin and Rick Botelho: a follow-up discussion on attracting and onboarding people (00:56:20, 00:57:27).",
+    "Daveed Benjamin: ask LaRahna Hughes for input on orientation; everyone: audit how the site orients newcomers; Lord M.E.G.A Zion: input on orientation (01:26:48, 01:27:56).",
+    "Take Room 1’s feedback into the tools: say when a waiting period is over and what comes next, and stop showing what someone has already done (01:14:44, 01:17:40).",
+    "Joel Okomoli: when the IGF report is out, point us to its sections on safety and online trust (01:32:37).",
+    "Everyone: say hello to International Online Democratic Nations on their site (01:33:15).",
+    "Next week: a look back at the year (01:38:47), and the book club on the Applications chapter.",
+    "Everyone: check the summary, and correct the record or add options in the review doc during the community review."
+  ],
+  "speakers": [
+    "Daveed Benjamin (host)",
+    "Leandra Preston",
+    "Joel Okomoli",
+    "Phahsa",
+    "Aldo Velázquez",
+    "Lord M.E.G.A Zion (Zoom name; goes by Justice)",
+    "Rick Botelho",
+    "Stefan Berres",
+    "Suzanne Sincavage"
+  ],
+  "decisions": [
+    "Should we make our weekly session cycle available as open source, for members to bring to other communities?",
+    "Should we set measurable goals and benchmarks for the weekly cycle?"
+  ],
+  "openQuestions": [
+    "How do we attract people, orient and onboard them to the governance process, and what does it take to become a full member? Raised by Rick Botelho (00:56:20); a follow-up discussion is planned.",
+    "Security and vetting: what would “prospect” and “volunteer” mean for us, and how do we keep people who come in with capital from lobbying through the Desirable Properties? Raised by Lord M.E.G.A Zion (01:35:03).",
+    "A budget for the project: for what, and how would it be used? Raised by Lord M.E.G.A Zion (01:35:03); the host asked for a proposal for the next meeting (01:36:52).",
+    "How do people know when a step is done, what comes next, and when a waiting period has ended? Room 1, reported by Joel Okomoli (01:14:44).",
+    "How can people who miss meetings, or are short of time, still vote informed? Aldo Velázquez in Room 1, reported by Joel Okomoli (01:14:44).",
+    "How can we verify that the automated steps of the cycle are reliable (“authenticated receipts”)? Raised by Lord M.E.G.A Zion (00:45:11).",
+    "Should we have a shared, indexed vault for work in progress, and a progress profile with stages, credits and badges? Raised by Lord M.E.G.A Zion (01:18:59).",
+    "Should we practise the cycle, including simulated votes, to get better at it? Raised by Phahsa (01:20:59).",
+    "Who starts the ambassadors? When do we commit to the Metaweb Charter and say in the book what we are, and what process makes someone a member? Raised by Daveed Benjamin (01:29:14)."
+  ]
+}

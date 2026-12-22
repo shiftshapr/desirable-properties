@@ -188,6 +188,20 @@ const sessions: readonly SessionInput[] = [
     pageHref: '/events/listening-2026-12-14', chatAnchor: 'session-chat',
     pageContents: 'The record, the draft for review and the session chat.',
   },
+  {
+    // Planned only in src/data/session-plan.json (subject confirmed 7 Dec); added with its session page on 22 Dec.
+    reviewDocUrl: 'https://docs.google.com/document/d/1Uw9TFIiJc0OHvHXZ1jO9bl7UENR3QpjyUS9C__l5HLo/edit',
+    kind: 'gathering', date: '2026-12-21', focus: 'DP Listening Session',
+    // Same as SESSION_2026_12_21 (src/data/sessions/2026-12-21.ts); the test checks they match.
+    meetingTitle: 'Retrospective on the experiment',
+    objective: 'Retrospective on the experiment: did it work? Keep, change or stop the weekly cycle.',
+    lumaUrl: 'https://luma.com/h67gfdko',
+    startsAt: '2026-12-21T10:00:00-08:00', endsAt: '2026-12-21T11:30:00-08:00',
+    timeLabel: META_GOVERNANCE_TIME_LABEL, clockShort: META_GOVERNANCE_CLOCK_SHORT,
+    pageHref: '/events/listening-2026-12-21', chatAnchor: 'session-chat',
+    pageContents: 'The record, the draft for review and the session chat.',
+    ballotResults: { slug: 'listening-2026-12-14', pageHref: '/events/listening-2026-12-14', heading: 'Results of the 14 December ballot' },
+  },
 ];
 
 function pacificOffset(date: string) {

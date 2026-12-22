@@ -40,7 +40,7 @@ test('16 Nov stays current while its ballot is open, then 23 Nov takes over', ()
   assert.equal(sameDay.href, NOV23);
   assert.equal(sameDay.upcoming, false);
   const end = currentSession(new Date('2027-01-01T00:00:00Z'));
-  assert.equal(end.href, '/events/listening-2026-12-14');
+  assert.equal(end.href, '/events/listening-2026-12-21');
   assert.equal(end.upcoming, false);
 });
 
