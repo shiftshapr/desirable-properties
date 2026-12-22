@@ -35,22 +35,6 @@ export type V11Item = {
   steeringCanComplete: boolean;
   viewerHasActed: boolean;
   viewerCanAct: boolean;
-  /** What this person already did on it (approve, or their vote), and when. */
-  viewerDecision: string | null;
-  viewerDecidedAt: string | null;
-  approvedBy: string[];
-};
-
-/** A proposal this person decided on for Version 1.1 that is no longer open. */
-export type V11Finished = {
-  id: string;
-  mlNumber: string;
-  documentTitle: string;
-  kind: V11Kind;
-  text: string;
-  decision: string;
-  decidedAt: string | null;
-  status: string;
 };
 
 export type V11Doc = {
@@ -84,7 +68,6 @@ export type V11Todo = {
   members: string[];
   source: string | null;
   viewerIsSteering: boolean;
-  viewerFinished: V11Finished[];
   documents: V11Doc[];
   totals: V11Totals;
 };
@@ -122,9 +105,6 @@ function normalizeItem(raw: unknown): V11Item | null {
     steeringCanComplete: r.steering_can_complete === true,
     viewerHasActed: r.viewer_has_acted === true,
     viewerCanAct: r.viewer_can_act === true,
-    viewerDecision: str(r.viewer_decision) || null,
-    viewerDecidedAt: str(r.viewer_decided_at) || null,
-    approvedBy: arr(r.approved_by).map(str).filter(Boolean),
   };
 }
 
@@ -158,19 +138,6 @@ export function normalizeV11Todo(raw: unknown): V11Todo {
     members: arr(r.members).map((m) => str(obj(m).name)).filter(Boolean),
     source: str(r.source) || null,
     viewerIsSteering: r.viewer_is_steering === true,
-    viewerFinished: arr(r.viewer_finished)
-      .map(obj)
-      .filter((f) => str(f.id))
-      .map((f) => ({
-        id: str(f.id),
-        mlNumber: str(f.ml_number),
-        documentTitle: str(f.document_title),
-        kind: kindOf(f.kind),
-        text: str(f.proposed_text) || str(f.original_text),
-        decision: str(f.viewer_decision),
-        decidedAt: str(f.viewer_decided_at) || null,
-        status: str(f.status),
-      })),
     documents,
     totals: {
       open: num(t.open),
@@ -201,17 +168,6 @@ export const FILTERS: Array<{ key: V11Filter; label: string; steeringOnly?: bool
 export function parseFilter(raw: string | string[] | undefined | null): V11Filter {
   const v = Array.isArray(raw) ? raw[0] : raw;
   return FILTERS.some((f) => f.key === v) ? (v as V11Filter) : 'all';
-}
-
-/**
- * What /steering opens on (owner, 22 Dec 2026): somebody who decides sees what is waiting on them; anyone else sees
- * everything open. ?show= always wins.
- */
-export function openingFilter(todo: V11Todo | null, raw: string | string[] | undefined | null): V11Filter {
-  if (raw) return parseFilter(raw);
-  if (!todo) return 'all';
-  const decides = todo.viewerIsSteering || todo.documents.some((d) => d.items.some((i) => i.viewerCanAct || i.viewerHasActed));
-  return decides ? 'mine' : 'all';
 }
 
 /** One approval or vote away from being carried out. */
@@ -248,10 +204,7 @@ export function filterTodo(todo: V11Todo, filter: V11Filter): V11Doc[] {
   return todo.documents
     .map((doc) => {
       const items = doc.items.filter((i) => matchesFilter(doc, i, filter));
-      // Text before glossary terms; within each, what is waiting on the reader, quickest to finish first.
-      const rank = (i: V11Item) =>
-        Number(i.kind === 'glossary') * 4 + (i.viewerHasActed ? 2 : i.viewerCanAct && isOneFromDone(i) ? 0 : 1);
-      items.sort((a, b) => rank(a) - rank(b));
+      items.sort((a, b) => Number(a.kind === 'glossary') - Number(b.kind === 'glossary'));
       return { ...doc, items };
     })
     .filter((doc) => doc.items.length > 0);
@@ -276,57 +229,4 @@ export function progressText(item: V11Item): string {
     return `${item.steeringVotes} of ${item.steeringVotesNeeded || 2} steering votes`;
   }
   return `${item.coEditorApprovals} of ${item.coEditorApprovalsNeeded || 2} co-editor approvals`;
-}
-
-/** Open items this person already decided on, with their documents. */
-export function actedItems(todo: V11Todo): Array<{ doc: V11Doc; item: V11Item }> {
-  return todo.documents.flatMap((doc) => doc.items.filter((i) => i.viewerHasActed).map((item) => ({ doc, item })));
-}
-
-const DID: Record<string, string> = {
-  approve: 'You approved',
-  accept: 'You voted to accept',
-  accept_revised: 'You voted to accept with changes',
-  decline: 'You declined',
-  defer: 'You voted to defer',
-  reword: 'You reworded it',
-};
-
-export function whatYouDid(decision: string | null, bySteering = false): string {
-  if (decision === 'decline' && bySteering) return 'You voted to decline';
-  return DID[decision || ''] || 'You acted on this';
-}
-
-export const FINISHED_LABEL: Record<string, string> = {
-  accepted: 'approved, in the next draft',
-  incorporated: 'approved, in the published text',
-  declined: 'declined',
-  considered: 'replaced by a new wording',
-  withdrawn: 'withdrawn by its author',
-  orphaned: 'closed, its passage is gone',
-};
-
-const more = (n: number) => `${n} more ${n === 1 ? 'approval' : 'approvals'}`;
-
-/** What an item this person already acted on is waiting for. */
-export function waitingOn(item: V11Item): string {
-  if (item.decidedBy === 'steering') {
-    if (item.steeringState === 'ready') return 'agreed, being carried out';
-    if (item.steeringState === 'split') return 'waiting for another member, because the votes differ';
-    return 'waiting for a second steering member';
-  }
-  return `waiting for ${more(Math.max(1, (item.coEditorApprovalsNeeded || 2) - item.coEditorApprovals))}`;
-}
-
-/** What this person's decision would do, said before they decide. */
-export function yourCall(item: V11Item): string {
-  if (item.decidedBy === 'steering') {
-    if (item.steeringState === 'split') return 'The votes differ, so your vote settles it.';
-    if (item.steeringState === 'one') return 'One member has voted. If you agree, it is carried out.';
-    return `No votes yet. ${item.steeringVotesNeeded || 2} members have to agree.`;
-  }
-  const left = (item.coEditorApprovalsNeeded || 2) - item.coEditorApprovals;
-  const who = item.approvedBy.length ? item.approvedBy.join(' and ') : 'Somebody';
-  if (!item.coEditorApprovals) return `Nobody has approved it yet. After you, it needs ${more(Math.max(0, left - 1))}.`;
-  return left <= 1 ? `${who} already approved. Yours is the last approval it needs.` : `${who} already approved. After you, it needs ${more(left - 1)}.`;
 }

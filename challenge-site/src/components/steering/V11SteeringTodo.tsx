@@ -6,17 +6,12 @@ import { parseTerm } from '@/lib/dp-glossary';
 import { padHref } from '@/lib/pads/proposal-pad-core';
 import {
   FILTERS,
-  FINISHED_LABEL,
   KIND_LABEL,
-  actedItems,
   countFor,
   decideHref,
   filterTodo,
   isOneFromDone,
   progressText,
-  waitingOn,
-  whatYouDid,
-  yourCall,
   type V11Doc,
   type V11Filter,
   type V11Item,
@@ -69,29 +64,24 @@ function ItemRow({ todo, doc, item, title }: { todo: V11Todo; doc: V11Doc; item:
     >
       <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-xs">
         <span className={`rounded border px-1.5 py-0.5 font-medium ${KIND_STYLE[item.kind]}`}>{KIND_LABEL[item.kind]}</span>
-        {/* When it waits on the reader, the plain line below says all of this. */}
-        {item.viewerCanAct ? null : (
-          <>
-            <span
-              className={`rounded border px-1.5 py-0.5 ${
-                item.decidedBy === 'steering' ? 'border-violet-600/70 text-violet-200' : 'border-sky-700/70 text-sky-200'
-              }`}
-            >
-              {item.decidedBy === 'steering' ? 'Steering decides' : 'Co-editors decide'}
-            </span>
-            <span className={`rounded border px-1.5 py-0.5 ${isOneFromDone(item) ? 'border-emerald-600/80 text-emerald-200' : 'border-slate-700 text-slate-300'}`}>
-              {progressText(item)}
-            </span>
-            {item.steeringCanComplete ? (
-              <span className="rounded border border-emerald-600/80 bg-emerald-500/10 px-1.5 py-0.5 text-emerald-200">
-                {item.coEditorApprovals === 0 ? 'Steering members can approve' : 'Any steering member can give the next approval'}
-              </span>
-            ) : null}
-          </>
-        )}
+        <span
+          className={`rounded border px-1.5 py-0.5 ${
+            item.decidedBy === 'steering' ? 'border-violet-600/70 text-violet-200' : 'border-sky-700/70 text-sky-200'
+          }`}
+        >
+          {item.decidedBy === 'steering' ? 'Steering decides' : 'Co-editors decide'}
+        </span>
+        <span className={`rounded border px-1.5 py-0.5 ${isOneFromDone(item) ? 'border-emerald-600/80 text-emerald-200' : 'border-slate-700 text-slate-300'}`}>
+          {progressText(item)}
+        </span>
+        {item.steeringCanComplete ? (
+          <span className="rounded border border-emerald-600/80 bg-emerald-500/10 px-1.5 py-0.5 text-emerald-200">
+            {item.coEditorApprovals === 0 ? 'Steering members can approve' : 'Any steering member can give the next approval'}
+          </span>
+        ) : null}
+        {item.viewerHasActed ? <span className="text-slate-400">You have acted on this</span> : null}
         <span className="ml-auto shrink-0 text-slate-500">{shortDate(item.createdAt)}</span>
       </span>
-      {item.viewerCanAct ? <p className="mt-1.5 text-sm text-cyan-100">{yourCall(item)}</p> : null}
       <Link href={padHref(item.id)} className="mt-1 block text-sm text-slate-200 hover:text-white">
         {term ? (
           <>
@@ -127,67 +117,6 @@ function ItemRow({ todo, doc, item, title }: { todo: V11Todo; doc: V11Doc; item:
   );
 }
 
-function itemTitle(item: Pick<V11Item, 'kind' | 'proposedText' | 'originalText' | 'rationale'>): string {
-  const term = item.kind === 'glossary' ? parseTerm(item.proposedText) || parseTerm(item.originalText) : null;
-  return term ? term.term : snippet(item.proposedText || item.rationale || item.originalText, 110) || 'Proposal';
-}
-
-/** An open item this person has already decided on: one line, with what they did and what it waits for. */
-function ActedRow({ doc, item, title }: { doc: V11Doc; item: V11Item; title: string | null }) {
-  return (
-    <li className="rounded-lg border border-slate-800 bg-slate-900/30 px-3 py-2 text-sm">
-      <span className="text-emerald-200">
-        {whatYouDid(item.viewerDecision, item.decidedBy === 'steering')}
-        {item.viewerDecidedAt ? ` on ${shortDate(item.viewerDecidedAt)}` : ''}
-      </span>
-      <span className="text-slate-300">, {waitingOn(item)}.</span>{' '}
-      <Link href={padHref(item.id)} className="text-slate-400 hover:text-white">
-        {doc.key}: {title || itemTitle(item)}
-      </Link>
-    </li>
-  );
-}
-
-function Fold({ title, count, help, children }: { title: string; count: number; help: string; children: React.ReactNode }) {
-  if (!count) return null;
-  return (
-    <details className="rounded-xl border border-slate-800 bg-slate-900/40 px-4 py-3">
-      <summary className="cursor-pointer font-semibold text-white">
-        {title} <span className="font-normal text-slate-400">{count}</span>
-      </summary>
-      <p className="mt-2 text-sm text-slate-400">{help}</p>
-      <ul className="mt-3 space-y-2">{children}</ul>
-    </details>
-  );
-}
-
-/** Top of the page for whoever decides: how many things need them, or that nothing does. */
-function FocusBanner({ todo }: { todo: V11Todo }) {
-  const items = todo.documents.flatMap((d) => d.items.filter((i) => i.viewerCanAct));
-  const glossary = items.filter((i) => i.kind === 'glossary').length;
-  const last = items.filter(isOneFromDone).length;
-  const n = items.length;
-  const rest = n - glossary;
-  const parts = [
-    rest ? `${rest} ${rest === 1 ? 'proposal' : 'proposals'}` : '',
-    glossary ? `${glossary} glossary ${glossary === 1 ? 'term' : 'terms'}` : '',
-  ].filter(Boolean);
-  return (
-    <section
-      className={`mt-6 rounded-xl border p-4 sm:p-5 ${n ? 'border-cyan-600/70 bg-cyan-950/30' : 'border-emerald-800/70 bg-emerald-950/20'}`}
-    >
-      <h2 className="text-2xl font-semibold text-white">
-        {n ? `${n} ${n === 1 ? 'item needs' : 'items need'} you` : 'You’re all caught up'}
-      </h2>
-      <p className="mt-1 text-sm text-slate-300">
-        {n
-          ? `${parts.join(' and ')}. ${last ? (last === n ? (n === 1 ? 'Your approval is the last one it needs. ' : 'On each, your approval is the last one needed. ') : `On ${last} of them, your approval is the last one needed. `) : ''}Once you decide, an item moves out of this list.`
-          : 'Nothing for Version 1.1 is waiting for you right now. New proposals show up here.'}
-      </p>
-    </section>
-  );
-}
-
 function Stat({ label, value, href, tone }: { label: string; value: number; href: string; tone?: string }) {
   return (
     <Link href={href} className={`rounded-xl border bg-slate-900/50 p-4 hover:border-cyan-600 ${tone || 'border-slate-800'}`}>
@@ -198,7 +127,7 @@ function Stat({ label, value, href, tone }: { label: string; value: number; href
 }
 
 function filterHref(key: V11Filter): string {
-  return `/steering?show=${key}`;
+  return key === 'all' ? '/steering' : `/steering?show=${key}`;
 }
 
 export default function V11SteeringTodo({
@@ -224,12 +153,8 @@ export default function V11SteeringTodo({
     );
   }
   const docs = filterTodo(todo, filter);
-  const mine = filter === 'mine';
-  const acted = actedItems(todo);
-  const decides = signedIn && (todo.viewerIsSteering || acted.length > 0 || todo.totals.viewerToAct > 0);
   const shown = docs.reduce((n, d) => n + d.items.length, 0);
-  // On "waiting on me" the other filters are noise: only the way back to everything stays.
-  const filters = FILTERS.filter((f) => (mine ? f.key === 'mine' || f.key === 'all' : !f.signedIn || signedIn));
+  const filters = FILTERS.filter((f) => !f.signedIn || signedIn);
   const freeze = todo.freezeAt ? new Date(todo.freezeAt) : null;
   const freezeText =
     freeze && !Number.isNaN(freeze.getTime())
@@ -237,8 +162,6 @@ export default function V11SteeringTodo({
       : null;
   return (
     <div>
-      {decides ? <FocusBanner todo={todo} /> : null}
-      {mine ? null : (
       <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
         <Stat label="Open items" value={todo.totals.open} href={filterHref('all')} />
         <Stat
@@ -255,7 +178,6 @@ export default function V11SteeringTodo({
           <Stat label="Co-editors decide" value={todo.totals.coEditors} href={filterHref('co_editors')} />
         )}
       </div>
-      )}
 
       <details className="mt-5 max-w-4xl rounded-xl border border-slate-800 bg-slate-900/40 px-4 py-3 text-sm text-slate-300">
         <summary className="cursor-pointer font-semibold text-white">How an item gets approved in Version 1.1</summary>
@@ -331,64 +253,21 @@ export default function V11SteeringTodo({
                   </span>
                 </div>
                 <ul className="mt-3 space-y-2">
-                  {doc.items.map((item) =>
-                    item.viewerHasActed ? (
-                      <ActedRow key={item.id} doc={doc} item={item} title={titleOf(item.id)} />
-                    ) : (
-                      <ItemRow key={item.id} todo={todo} doc={doc} item={item} title={titleOf(item.id)} />
-                    ),
-                  )}
+                  {doc.items.map((item) => (
+                    <ItemRow key={item.id} todo={todo} doc={doc} item={item} title={titleOf(item.id)} />
+                  ))}
                 </ul>
               </section>
             );
           })}
         </div>
-      ) : mine && decides ? null : (
+      ) : (
         <p className="mt-8 text-slate-300">
           {filter === 'all' ? 'Nothing is open for Version 1.1.' : 'Nothing open matches this filter.'}
         </p>
       )}
-      {mine ? (
-        <div className="mt-8 space-y-3">
-          <Fold
-            title="You’ve done your part"
-            count={acted.length}
-            help="Nothing more is needed from you on these. Each line says what it is waiting for."
-          >
-            {acted.map(({ doc, item }) => (
-              <ActedRow key={item.id} doc={doc} item={item} title={titleOf(item.id)} />
-            ))}
-          </Fold>
-          <Fold
-            title="Finished"
-            count={todo.viewerFinished.length}
-            help="What you decided on for Version 1.1 that is now settled, newest first."
-          >
-            {todo.viewerFinished.map((f) => (
-              <li key={f.id} className="rounded-lg border border-slate-800 bg-slate-900/30 px-3 py-2 text-sm">
-                <span className="text-slate-200">
-                  {whatYouDid(f.decision)}
-                  {f.decidedAt ? ` on ${shortDate(f.decidedAt)}` : ''}
-                </span>
-                <span className="text-slate-300">
-                  {f.decision === 'decline' && f.status === 'declined' ? '.' : `. Now ${FINISHED_LABEL[f.status] || f.status}.`}
-                </span>{' '}
-                <Link href={padHref(f.id)} className="text-slate-400 hover:text-white">
-                  {f.documentTitle}: {titleOf(f.id) || itemTitle({ kind: f.kind, proposedText: f.text, originalText: '', rationale: '' })}
-                </Link>
-              </li>
-            ))}
-          </Fold>
-        </div>
-      ) : null}
       <p className="mt-8 text-xs text-slate-500">
-        {shown} of {todo.totals.open} open items shown.{' '}
-        {mine ? (
-          <Link href={filterHref('all')} className="text-cyan-300 underline hover:text-cyan-200">
-            Show everything open
-          </Link>
-        ) : null}{' '}
-        Live from Gov Hub.
+        {shown} of {todo.totals.open} open items shown. Live from Gov Hub.
       </p>
     </div>
   );
