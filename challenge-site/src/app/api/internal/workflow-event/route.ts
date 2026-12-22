@@ -2,7 +2,7 @@ import { timingSafeEqual } from 'crypto';
 import { NextResponse } from 'next/server';
 import { requireDpAdmin } from '@/lib/dp-admin-api';
 import { checkWorkflowEvent, type WorkflowEvent } from '@/lib/workflows/cycle-core';
-import { DP_WEEKLY_CYCLE } from '@/lib/workflows/dp-cycle.server';
+import { DP_WEEKLY_CYCLE, currentCycleDate, loadDpCycle } from '@/lib/workflows/dp-cycle.server';
 import { saveWorkflowEvents } from '@/lib/workflows/workflow-events-store.server';
 
 /**
@@ -45,4 +45,20 @@ export async function POST(request: Request) {
   const added = await saveWorkflowEvents(events);
   if (added === null) return NextResponse.json({ ok: false, message: 'The DP database is not configured.' }, { status: 503, headers: NO_STORE });
   return NextResponse.json({ ok: true, received: events.length, added }, { headers: NO_STORE });
+}
+
+/**
+ * GET ?cycle=yyyy-mm-dd (default: the current cycle): each step's evaluated status for the box2 missed-step alert
+ * (22 Dec 2026). Same authorization as POST. Returns only what the alert needs, not the run events.
+ */
+export async function GET(request: Request) {
+  if (!opsSecretOk(request)) {
+    const auth = await requireDpAdmin();
+    if (!auth.ok) return auth.response;
+  }
+  const asked = new URL(request.url).searchParams.get('cycle') || '';
+  const cycle = /^\d{4}-\d{2}-\d{2}$/.test(asked) ? asked : currentCycleDate();
+  const data = await loadDpCycle(cycle);
+  const steps = data.rows.map((r) => ({ id: r.id, label: r.label, runner: r.runner, job: r.job, dueAt: r.dueAt, status: r.status, doneAt: r.doneAt, detail: r.detail }));
+  return NextResponse.json({ ok: true, cycle, now: data.now, steps, pageHref: data.session?.pageHref ?? null }, { headers: NO_STORE });
 }
