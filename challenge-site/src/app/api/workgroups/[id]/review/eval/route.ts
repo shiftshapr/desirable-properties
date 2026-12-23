@@ -1,3 +1,4 @@
+import { publicName } from '@/lib/public-name';
 import { NextResponse } from 'next/server';
 import { readSession } from '@/lib/auth-session';
 import { resolveWorkgroupMembership } from '@/lib/workgroup-membership.server';
@@ -38,7 +39,7 @@ export async function POST(request: Request, ctx: RouteContext) {
     workgroupId,
     itemKey,
     userId: session.userId,
-    userName: session.displayName || session.username || 'Member',
+    userName: publicName([session.displayName, session.username], 'Member'),
     vote,
     comment: body.comment,
   });

@@ -1,3 +1,4 @@
+import { publicName } from '@/lib/public-name';
 import { NextResponse } from 'next/server';
 import { readSession } from '@/lib/auth-session';
 import { extractDpId, GOVHUB_PUBLIC_BASE_URL } from '@/lib/govhub';
@@ -85,7 +86,7 @@ export async function POST(request: Request, ctx: RouteContext) {
   }
 
   const published = (result.data.published || {}) as { revision_number?: string };
-  const actorName = session.displayName || session.username || 'Coordinator';
+  const actorName = publicName([session.displayName, session.username], 'Coordinator');
   await recordWorkgroupActivityEvent({
     workgroupId,
     dpKey: (() => {

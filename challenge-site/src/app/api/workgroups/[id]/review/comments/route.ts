@@ -1,3 +1,4 @@
+import { publicName } from '@/lib/public-name';
 import { NextResponse } from 'next/server';
 import { readSession } from '@/lib/auth-session';
 import { extractDpId } from '@/lib/govhub';
@@ -58,7 +59,7 @@ export async function POST(request: Request, ctx: RouteContext) {
   if (!c) return NextResponse.json({ error: 'Workgroup not found' }, { status: 404 });
   const comment = (await listReviewComments({ workgroupId, ...c })).find((x) => x.key === body.commentKey);
   if (!comment) return NextResponse.json({ error: 'Comment not found' }, { status: 404 });
-  const actor = { actorUserId: session.userId, actorName: session.displayName || session.username || 'A member' };
+  const actor = { actorUserId: session.userId, actorName: publicName([session.displayName, session.username], 'A member') };
 
   try {
     switch (body.action) {
