@@ -1,3 +1,4 @@
+import { publicName } from '@/lib/public-name';
 import { NextResponse } from 'next/server';
 import { readSession } from '@/lib/auth-session';
 import { extractDpId } from '@/lib/govhub';
@@ -45,7 +46,7 @@ export async function POST(request: Request, ctx: RouteContext) {
     return NextResponse.json({ error: result.error || 'Gov Hub update failed' }, { status: result.status || 502 });
   }
 
-  const actorName = session.displayName || session.username || 'Author';
+  const actorName = publicName([session.displayName, session.username], 'Author');
   const dpId = extractDpId(wg?.name || '');
   await recordWorkgroupActivityEvent({
     workgroupId,

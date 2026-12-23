@@ -1,3 +1,4 @@
+import { publicName } from '@/lib/public-name';
 import 'server-only';
 import { readSession } from '@/lib/auth-session';
 import { isEmailAdmin } from '@/lib/dp-admin-auth';
@@ -30,7 +31,7 @@ async function viewer(): Promise<Viewer> {
   const s = await readSession();
   if (!s?.userId) return null;
   const email = s.email?.trim().toLowerCase() || null;
-  const name = (s.displayName || s.username || '').trim() || 'Member';
+  const name = publicName([s.displayName, s.username]);
   return { email, name, host: email ? await isEmailAdmin(email).catch(() => false) : false };
 }
 

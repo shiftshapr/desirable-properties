@@ -1,3 +1,4 @@
+import { publicName } from '@/lib/public-name';
 import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
 import { readSessionFromCookies } from '@/lib/auth-session';
@@ -42,7 +43,7 @@ async function requireArchiveViewer() {
     ({
       key: session.userId,
       userId: session.userId,
-      userName: session.displayName || session.username || 'Participant',
+      userName: publicName([session.displayName, session.username], 'Participant'),
       email: session.email || null,
       workgroups: [],
       workgroupIds: [],
