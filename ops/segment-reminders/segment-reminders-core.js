@@ -110,7 +110,7 @@ function compose({ stage, day, seg, person, title, tz, site = SITE_DEFAULT }) {
       : "If you haven't sent your slide content yet, reply to this email today so it goes into the deck.", '');
   }
   lines.push(`Your prep kit (links, learning pads and the run of the session): ${url}`, '',
-    `Can't make it after all? Step back on the same page and the host is told.`, '', 'Thank you,', 'Claude, for the Meta-Layer Initiative');
+    `Can't make it after all? Step back on the same page and the host is told.`, '', 'Thank you,', 'Daveed');
   return { subject, body: lines.join('\n') };
 }
 
