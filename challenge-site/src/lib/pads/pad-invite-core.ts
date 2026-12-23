@@ -1,6 +1,6 @@
 /**
  * "Invite others" on every pad (owner, 21 Nov 2026: "The Pad should also enable someone to invite others via several
- * means incl email"). Pure (no runtime imports), so scripts/pad-invite.test.mjs drives it with fake dependencies;
+ * means incl email"). Pure (its only import is the public-name rule), so scripts/pad-invite.test.mjs drives it with fake dependencies;
  * src/lib/pads/pad-invite.server.ts wires in the session, the store, Resend and the pad lookup.
  *
  * What a pad gives the panel: an InviteContent (title, a short plain summary, the current call to action, the path).
@@ -17,6 +17,7 @@
  *   Opted-out addresses are skipped. Only an HMAC of each address is stored, for those limits; nobody is added to a
  *   list. Every email names the sender, says why it came and carries an opt-out link.
  */
+import { publicName } from '@/lib/public-name';
 
 export type PadInviteKind = 'proposal' | 'session' | 'meeting' | 'bookclub';
 
@@ -267,7 +268,7 @@ export function parseNote(raw: unknown): { ok: true; note: string | null } | { o
 }
 
 export function senderName(s: { displayName: string | null; username: string | null }): string | null {
-  const n = String(s.displayName || s.username || '').replace(/\s+/g, ' ').replace(/[<>]/g, '').trim();
+  const n = publicName([s.displayName, s.username], '').replace(/\s+/g, ' ').replace(/[<>]/g, '').trim();
   return n ? n.slice(0, 60) : null;
 }
 
