@@ -52,7 +52,7 @@
   "audiences": [
     {
       "id": "everyday-users",
-      "label": "Everyday users",
+      "label": "Everyday participants",
       "why": "Use agents without fear of silent overreach."
     },
     {

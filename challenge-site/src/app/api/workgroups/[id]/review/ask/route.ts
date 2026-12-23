@@ -1,3 +1,4 @@
+import { publicName } from '@/lib/public-name';
 import { NextResponse } from 'next/server';
 import { readSession } from '@/lib/auth-session';
 import { extractDpId } from '@/lib/govhub';
@@ -98,7 +99,7 @@ export async function POST(request: Request, ctx: RouteContext) {
       passages,
       question,
       userId: v.session.userId,
-      userName: v.session.displayName || v.session.username || null,
+      userName: publicName([v.session.displayName, v.session.username]),
     });
     const used = await asksToday(v.session.userId);
     return NextResponse.json(

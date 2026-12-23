@@ -1,3 +1,4 @@
+import { publicName } from '@/lib/public-name';
 import { NextResponse } from 'next/server';
 import { readSession } from '@/lib/auth-session';
 import {
@@ -32,7 +33,7 @@ export async function POST(request: Request, ctx: RouteContext) {
     (Array.isArray(v) ? v : []).map(Number).filter((n) => Number.isInteger(n) && n >= 0 && n < check.edits.length && !check.decisions[n]);
   const accept = [...new Set(ints(body.accept))];
   const skip = [...new Set(ints(body.skip))].filter((n) => !accept.includes(n));
-  const by = session.displayName || session.username || session.userId;
+  const by = publicName([session.displayName, session.username]);
   const at = new Date().toISOString();
   const decisions: Record<string, PrepublishDecision> = {};
   for (const n of skip) decisions[n] = { status: 'skipped', by, at };

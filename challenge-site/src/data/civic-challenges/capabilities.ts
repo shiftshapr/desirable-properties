@@ -98,7 +98,7 @@ export const CAPABILITY_DICTIONARY: Record<string, CapabilityDef> = {
   'attention-agency': {
     id: 'attention-agency',
     label: 'Attention Agency',
-    short: 'User control over feeds, filters, and AI',
+    short: 'Participant control over feeds, filters, and AI',
   },
 };
 

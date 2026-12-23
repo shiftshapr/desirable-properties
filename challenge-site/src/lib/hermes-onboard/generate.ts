@@ -179,7 +179,7 @@ function valuesMappings(org: AllianceOrg, session: OnboardSession | null): Value
   const catalog: Array<{ match: string; dp: string; mpa: string }> = [
     {
       match: 'agency',
-      dp: 'Portable human agency (user-controlled identity and data)',
+      dp: 'Portable human agency (participant-controlled identity and data)',
       mpa: 'Export identity and data the person created here, without a platform petition',
     },
     {

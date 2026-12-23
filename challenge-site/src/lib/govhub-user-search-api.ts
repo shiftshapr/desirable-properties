@@ -1,3 +1,4 @@
+import { publicName } from '@/lib/public-name';
 import type { GovHubSearchUser } from '@/lib/govhub-user-search-types';
 
 async function parseJson(res: Response): Promise<Record<string, unknown>> {
@@ -35,7 +36,7 @@ export async function searchGovHubUsers(query: string): Promise<GovHubSearchUser
       id,
       username: String(u.username || '').trim(),
       handle: u.handle != null ? String(u.handle) : null,
-      display_name: String(u.display_name || u.displayName || u.username || email).trim(),
+      display_name: publicName([u.display_name, u.displayName, u.username].map((n) => (n ? String(n) : null)), email),
       email,
     });
   }
@@ -61,7 +62,7 @@ export async function fetchConnectedGovHubUsers(): Promise<GovHubSearchUser[]> {
       id,
       username: String(u.username || '').trim(),
       handle: u.handle != null ? String(u.handle) : null,
-      display_name: String(u.display_name || u.displayName || u.username || email).trim(),
+      display_name: publicName([u.display_name, u.displayName, u.username].map((n) => (n ? String(n) : null)), email),
       email,
     });
   }

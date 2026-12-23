@@ -1,4 +1,5 @@
 import 'server-only';
+import { publicName } from '@/lib/public-name';
 import { readSession } from '@/lib/auth-session';
 import { SESSION_ENTRIES, resolvedSession, sessionEntry } from '@/data/sessions/registry';
 import { signalRows, writeSignal } from '@/lib/pad-votes/govhub.server';
@@ -75,7 +76,7 @@ export function secondingWindowFor(slug: string): SecondingWindow | null {
 
 async function viewer(): Promise<{ userId: string; name: string | null } | null> {
   const s = await readSession().catch(() => null);
-  return s && s.userId ? { userId: s.userId, name: s.displayName || s.username || null } : null;
+  return s && s.userId ? { userId: s.userId, name: publicName([s.displayName, s.username]) } : null;
 }
 
 /** The page's (and GET's) view, or null when the session has nothing waiting for a second or its review has not opened. */
