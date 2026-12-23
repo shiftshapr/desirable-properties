@@ -3,6 +3,7 @@
   "project": "desirable-properties",
   "site": "desirableproperties.org",
   "entries": [
+    {"id": "canopi-provenance-marks-2026-12-23", "date": "2026-12-23", "status": "open", "title": "Comments show where they stand", "summary": "In the Canopi sidebar on this site and in the book, each comment now carries a small word for its record: Recorded, Sealed, Signed by author or Witnessed. Click it to see the record. You can turn the words off in the sidebar's Settings. A comment that changed after it was sealed is always marked in red."},
     {"id": "find-your-role-hilda-canopi-2026-12-23", "date": "2026-12-23", "status": "open", "title": "Hilda Campbell's name links to her Canopi profile", "summary": "On Find your role, Hilda Campbell's name now opens her Canopi profile."},
     {"id": "seconded-leaves-waiting-list-2026-12-23", "date": "2026-12-23", "status": "open", "title": "Seconded proposals move to the draft ballot", "summary": "On session pages, a proposal leaves the Waiting for a second list as soon as someone seconds it. The draft ballot then shows who seconded it and when. A phone number is never shown as a person's name there."},
     {"id": "closeout-mail-from-claude-2026-12-23", "date": "2026-12-23", "status": "open", "title": "Ballot close-out emails come from Claude", "summary": "The job that publishes ballot results now emails the host from Claude, not from the host's own address, so a reply reaches Claude."},
