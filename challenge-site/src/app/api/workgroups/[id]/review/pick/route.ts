@@ -1,3 +1,4 @@
+import { publicName } from '@/lib/public-name';
 import { NextResponse } from 'next/server';
 import { readSession } from '@/lib/auth-session';
 import { extractDpId, GOVHUB_PUBLIC_BASE_URL } from '@/lib/govhub';
@@ -105,7 +106,7 @@ export async function POST(request: Request, ctx: RouteContext) {
     }
     const state = String(vote.data.state || '');
     const outcome = (vote.data.outcome || null) as { error?: string | null } | null;
-    const actor = session.displayName || session.username || 'Steering member';
+    const actor = publicName([session.displayName, session.username], 'Steering member');
     const steeringDpId = extractDpId(wg.name || '');
     await recordWorkgroupActivityEvent({
       workgroupId,
@@ -144,7 +145,7 @@ export async function POST(request: Request, ctx: RouteContext) {
     );
   }
 
-  const actorName = session.displayName || session.username || 'Co-editor';
+  const actorName = publicName([session.displayName, session.username], 'Co-editor');
   const dpId = extractDpId(wg.name || '');
   const dpKey = dpId ? `dp${dpId.replace(/^DP/i, '').padStart(2, '0')}` : null;
   await recordWorkgroupActivityEvent({
