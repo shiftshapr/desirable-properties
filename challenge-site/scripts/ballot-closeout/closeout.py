@@ -6,15 +6,16 @@ Rules (owner, 14 Dec 2026):
   - A ballot's close never moves. The close used here is the one first seen for the ballot (pinned in state.json
     under _close), which is the registered close. If Gov Hub or the definition later shows a different close, the
     owner is alerted at once ("close moved") and the pinned close still decides when to publish.
-  - A failed publish reaches the owner by Zoho mail within 15 minutes of the close:
+  - A failed publish reaches the owner by email within 15 minutes of the close:
       * this job runs every 5 minutes and tries to publish from GRACE_MIN after the close;
       * any failed publish attempt is alerted on that same run;
       * a ballot not published (or not showing its totals) ALERT_MIN after its close is alerted, whatever the cause
         (store or site down, ballot missing from the list, publish refused);
       * the job's own crash is alerted on that run, and `--watchdog` (its own cron line) alerts when the job has not
         finished a run for WATCHDOG_MIN minutes or a closed ballot is still unpublished at ALERT_MIN.
-    Alerts go by the Zoho Mail API straight from box #2 (no box #1 hop); if Zoho fails, the box #1 notify relay is
-    tried, and a problem whose alert did not go out is retried on the next run. Each problem is alerted once.
+    Mail comes from Claude (owner, 23 Dec 2026), so a reply reaches Claude: first box #2's owner-mail
+    (claude@reply.shiftshapr.com), then the box #1 notify relay, and only if both fail the Zoho Mail API, whose
+    sender is DP_ALERT_FROM. A problem whose alert did not go out is retried on the next run. Each problem is alerted once.
 
 For each session ballot (from `ballot-admin.mjs list --json`, which reads the session registry):
   - asks production Gov Hub for the ballot's state (ballot-admin status, on box #1);
@@ -27,7 +28,7 @@ For each session ballot (from `ballot-admin.mjs list --json`, which reads the se
 Configuration (box #2, never in this repo): ~/.config/dp-ballot-closeout.env with
   DP_ALERT_TO=<owner address>   DP_ALERT_FROM=<a sender the Zoho account may use>
   DP_ZOHO_ENV=~/.config/dp-batch/zoho.env (default; ZOHO_ACCOUNTS, ZOHO_API, ZOHO_ACCOUNT_ID, ZOHO_CLIENT_ID,
-  ZOHO_CLIENT_SECRET, ZOHO_REFRESH_TOKEN). Secrets are read, never printed.
+  ZOHO_CLIENT_SECRET, ZOHO_REFRESH_TOKEN). Used only by the last-resort Zoho send. Secrets are read, never printed.
 Idempotent. State in state.json next to the job (CLOSEOUT_HOME): _published, _emailed, _close (slug -> pinned close),
 _alerted (slug -> [problem kinds already alerted]), _last_ok (end of the last full run). Never prints votes per
 account (ballot-admin prints totals only)."""
@@ -87,6 +88,22 @@ def _post(url, data, headers, timeout=30):
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return json.load(r)
 
+OWNER_MAIL_JS = '''
+const { sendOwnerMail } = require(process.argv[1]);
+let s = ''; process.stdin.on('data', (c) => (s += c)).on('end', async () => {
+  const r = await sendOwnerMail(JSON.parse(s));
+  console.log(r.ok ? 'sent via ' + r.via : 'not sent: ' + r.error); process.exit(r.ok ? 0 : 4);
+});'''
+
+def claude_send(subject, text):
+    """Sends from Claude's address through box #2's owner-replies/owner-mail.js. Returns (ok, detail)."""
+    try:
+        r = subprocess.run(['node', '-e', OWNER_MAIL_JS, os.path.expanduser('~/owner-replies/owner-mail.js')],
+                           input=json.dumps({'subject': subject, 'text': text}).encode(), capture_output=True, timeout=90)
+        return r.returncode == 0, r.stdout.decode().strip()[-200:] or f'exit {r.returncode}'
+    except Exception as e:  # noqa: BLE001 - reported, then the box #1 relay is tried
+        return False, f'owner-mail error: {type(e).__name__}'
+
 def zoho_send(subject, text, cfg=None):
     """Sends one plain-text message by the Zoho Mail API. Returns (ok, detail); detail never holds a secret."""
     cfg = cfg if cfg is not None else config()
@@ -109,11 +126,11 @@ def zoho_send(subject, text, cfg=None):
             {'Authorization': f'Zoho-oauthtoken {access}', 'Content-Type': 'application/json'})
         code = (res.get('status') or {}).get('code')
         return (code == 200, f'zoho status {code}')
-    except Exception as e:  # noqa: BLE001 - reported, then the relay is tried
+    except Exception as e:  # noqa: BLE001 - reported, retried on the next run
         return False, f'zoho error: {type(e).__name__}'
 
 def relay_send(subject, text):
-    """The older path: box #1's notify-owner relay. Used only when Zoho fails."""
+    """Box #1's notify-owner relay. Used only when owner-mail on box #2 fails."""
     p = base64.b64encode(json.dumps({'subject': subject, 'text': text}).encode()).decode()
     try:
         with open(os.path.expanduser('~/handoff/session-drafts/lib/notify-owner-remote.js'), 'rb') as f:
@@ -126,14 +143,13 @@ def relay_send(subject, text):
         return False, f'relay error: {type(e).__name__}'
 
 def notify(subject, text):
-    """Emails the owner: Zoho first, the box #1 relay if Zoho fails. True only if one of them sent it."""
+    """Emails the owner, from Claude: owner-mail, then the box #1 relay, then Zoho. True only if one of them sent it."""
     if DRY: log('dry-run notify:', subject); return True
-    ok, detail = zoho_send(subject, text)
-    log('notify (zoho):', subject, '->', 'sent' if ok else detail)
-    if ok: return True
-    ok, detail = relay_send(subject, text + '\n\n(Sent by the fallback relay: the Zoho send failed.)')
-    log('notify (relay):', subject, '->', 'sent' if ok else detail)
-    return ok
+    for name, send in (('claude', claude_send), ('relay', relay_send), ('zoho', zoho_send)):
+        ok, detail = send(subject, text)
+        log(f'notify ({name}):', subject, '->', 'sent' if ok else detail)
+        if ok: return True
+    return False
 
 def alert(state, slug, kind, subject, text):
     """Alerts once per (slug, kind). If the mail did not go out, it is not recorded, so the next run retries."""
@@ -413,7 +429,7 @@ def watchdog(now=None):
     """Own cron line, every 5 minutes. Alerts when the close-out has not finished a run for WATCHDOG_MIN minutes
     (stopped cron, hung ssh, crash loop), and when a ballot whose pinned close is ALERT_MIN past still has no results
     email. Reads state.json, writes only watchdog-state.json, takes no lock (so a hung run cannot silence it), and
-    mails through Zoho (the relay as fallback)."""
+    mails like the job itself (notify)."""
     now = now or utcnow()
     try:
         state = load(STATE)
