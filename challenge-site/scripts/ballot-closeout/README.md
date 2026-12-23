@@ -10,7 +10,7 @@ process-setting decisions. It runs on box #2. Until 14 Dec 2026 it lived only th
   the definition later shows another close, the owner gets "DP ballot close moved" at once, and the pinned close
   still decides when to publish. Gov Hub no longer extends closes either (Bridgit-DAO/interface-gov-hub, "Pad votes:
   a ballot's close never moves").
-- **A failed publish reaches the owner by Zoho mail within 15 minutes of the close.**
+- **A failed publish reaches the owner by email within 15 minutes of the close.**
 
 | Minutes after the close | What happens |
 | --- | --- |
@@ -22,8 +22,8 @@ The job's own crash is alerted on the run where it happens. `--watchdog` runs fr
 and writes only `watchdog-state.json`. It alerts if the job has not finished a run in 15 minutes, or if a closed
 ballot has no results email 10 minutes after its close.
 
-Alerts go through the Zoho Mail API directly from box #2. If Zoho fails, the box #1 notify relay is tried. An alert
-that neither path delivered is not recorded, so the next run tries again. Each problem is alerted once.
+Mail comes from Claude (owner, 23 Dec 2026), so replies reach Claude: first box #2's `~/owner-replies/owner-mail.js`,
+then the box #1 notify relay, and only if both fail the Zoho Mail API, sent as `DP_ALERT_FROM`. An alert that no path delivered is not recorded, so the next run tries again. Each problem is alerted once.
 
 ## Install on box #2
 
@@ -51,7 +51,7 @@ that neither path delivered is not recorded, so the next run tries again. Each p
    ```
 
 4. Check that alerts can be delivered: `DP_ALERT_TO=... python3 closeout.py --dry-run` runs everything except
-   publishing and mail. To send one real test alert, run `python3 -c` and call `zoho_send()` from the module.
+   publishing and mail. To send one real test alert, run `python3 -c` and call `notify()` from the module.
 
 ## Tests
 
