@@ -30,14 +30,17 @@ class Harness(unittest.TestCase):
         spec.loader.exec_module(self.m)
         m = self.m
         self.mail = []          # (subject, text) actually delivered
-        self.zoho_ok = True
-        self.relay_ok = True
+        self.claude_ok = self.zoho_ok = self.relay_ok = True
         self.store = {'status': 'open', 'closes_at': z(T0), 'voters': 26}
         self.public = None
         self.publish_exit = 0
         self.results = {'voters': 26, 'questions': []}
         self.published = False
         self.listed = [{'slug': SLUG, 'closesAt': z(T0), 'title': 'Dec 7'}]
+
+        def claude(subject, text):
+            if self.claude_ok: self.mail.append(('claude', subject, text))
+            return self.claude_ok, 'test'
 
         def zoho(subject, text, cfg=None):
             if self.zoho_ok: self.mail.append(('zoho', subject, text))
@@ -53,6 +56,7 @@ class Harness(unittest.TestCase):
                 return self.publish_exit, 'publish output', ''
             raise AssertionError('unexpected box1 call ' + cmd)
 
+        m.claude_send = claude
         m.zoho_send = zoho
         m.relay_send = relay
         m.box1 = box1
@@ -140,18 +144,24 @@ class FixedClose(Harness):
 
 
 class Delivery(Harness):
-    def test_relay_used_when_zoho_fails(self):
-        self.zoho_ok = False
+    def test_mail_comes_from_claude(self):
         self.publish_exit = 1
         self.m.main(now=minutes(6))
-        self.assertEqual([k for k, _, _ in self.mail], ['relay'])
+        self.assertEqual([k for k, _, _ in self.mail], ['claude'])
+
+    def test_fallbacks_in_order(self):
+        self.claude_ok = False
+        self.assertTrue(self.m.notify('s', 't'))
+        self.relay_ok = False
+        self.assertTrue(self.m.notify('s', 't'))
+        self.assertEqual([k for k, _, _ in self.mail], ['relay', 'zoho'])
 
     def test_undelivered_alert_is_retried(self):
-        self.zoho_ok = self.relay_ok = False
+        self.claude_ok = self.zoho_ok = self.relay_ok = False
         self.publish_exit = 1
         self.m.main(now=minutes(6))
         self.assertEqual(self.mail, [])
-        self.zoho_ok = True
+        self.claude_ok = True
         self.m.main(now=minutes(11))
         self.assertEqual(self.subjects(), [f'DP ballot NOT published: {SLUG}'])
 
