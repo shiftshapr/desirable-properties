@@ -3,6 +3,7 @@ import crypto from 'crypto';
 import seedFile from '@/data/introductions.json';
 import newcomerFile from '@/data/newcomer-notes.json';
 import attendanceFile from '@/data/session-attendance.json';
+import { dropHiddenNames } from '@/lib/hidden-names';
 import { ensureDpSchema } from '@/lib/dp-db';
 import { publicBase, resendConfigured, sendPadEmail } from '@/lib/pads/pad-email.server';
 import {
@@ -36,7 +37,7 @@ export async function listAttendance(): Promise<SessionAttendance[]> {
     const r = await pool.query(`SELECT session, names, source FROM dp_session_attendance`);
     return r.rows.map((row) => ({ session: row.session as string, names: row.names as string[], source: row.source as string }));
   })().catch(() => []);
-  return mergeAttendance(SEED_ATTENDANCE, stored);
+  return dropHiddenNames(mergeAttendance(SEED_ATTENDANCE, stored), attendanceFile.hiddenNames);
 }
 
 export async function saveAttendance(a: SessionAttendance, by: string): Promise<SessionAttendance | null> {
