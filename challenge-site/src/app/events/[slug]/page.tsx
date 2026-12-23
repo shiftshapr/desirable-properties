@@ -49,6 +49,7 @@ import { REVIEW_WINDOW_HOURS, VOTING_PERIOD_HOURS } from '@/lib/sessions/session
 import { sessionDeepiContext } from '@/lib/sessions/session-deepi-context';
 import { meetingShortDate, sessionSectionLabels, sessionWeekLabel, type MeetingRef } from '@/lib/sessions/session-labels';
 import type { SessionRecordLead, SessionRecordLink } from '@/lib/sessions/session-record';
+import { builtFromLine } from '@/lib/sessions/session-record';
 import {
   draftBallotBanner,
   isDraftVisible,
@@ -356,6 +357,7 @@ export default async function SessionPage({ params, searchParams }: Props) {
             {record.transcriptSource} Corrections: post in the{' '}
             <a href="#session-chat" className={linkClass}>session chat</a>.
           </p>
+          {record.builtFrom?.length ? <p className="mt-1 text-sm text-slate-400">{builtFromLine(record.builtFrom)}</p> : null}
           {(SESSION.related ?? []).map((r) => (
             <p key={r.href} className="mt-1 text-sm">
               <Link href={r.href} className={linkClass}>

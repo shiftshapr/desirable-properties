@@ -7,6 +7,7 @@
   "lumaUrl": "https://luma.com/ihn1dfw9",
   "transcriptSource": "Transcript from Zoom’s own meeting transcript, lightly cleaned. Speakers as Zoom named them (one from their own line in the Zoom chat).",
   "transcriptNote": "From Zoom’s meeting transcript (about 102 minutes; times are the timeline of Zoom’s meeting transcript, from the start of the meeting). One entry per speaker turn, with the host’s longer turns split where the topic changes; small talk before the start, Deepi’s welcome messages, floor-passing lines and a private aside left out; misheard names corrected; section titles added; “[partly unclear]” marks passages Zoom did not catch well.",
+  "builtFrom": [],
   "reviewDocTitle": "DP listening session, 7 December",
   "open": {
     "summary": true,

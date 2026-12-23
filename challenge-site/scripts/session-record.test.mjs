@@ -7,6 +7,7 @@ import path from 'node:path';
 import { test } from 'node:test';
 import {
   buildSessionRecord,
+  builtFromLine,
   conceptVisualProblems,
   danglingTimestamps,
   longDateLabel,
@@ -200,4 +201,31 @@ test('visuals in Markdown notes: one fenced JSON array under "## Visuals"', () =
   assert.deepEqual(notes.openQuestions, ['Q?']);
   assert.throws(() => parseRecordNotes('## Visuals\n- not json'), /fenced array/);
   assert.throws(() => parseRecordNotes('## Visuals\n```json\n{"a":1}\n```'), /JSON array/);
+});
+
+// Built from (Jiahui Miao's proposal, adopted by the owner on 21 Dec 2026): each record says which channels it was
+// built from, and marks a channel that was open but not read.
+test('built from: notes parse, the header line reads well, and from 21 December an empty list is refused', () => {
+  const notes = parseRecordNotes(
+    ['## Built from', '- Zoom transcript | read', '- the Zoom chat | not-read', '- Ana’s written input | added-later | added on 22 December'].join('\n'),
+  );
+  assert.deepEqual(notes.builtFrom, [
+    { channel: 'Zoom transcript', status: 'read' },
+    { channel: 'the Zoom chat', status: 'not-read' },
+    { channel: 'Ana’s written input', status: 'added-later', note: 'added on 22 December' },
+  ]);
+  assert.equal(
+    builtFromLine(notes.builtFrom),
+    'Built from Zoom transcript. Open but not read: the Zoom chat. Added after the first draft: Ana’s written input (added on 22 December).',
+  );
+  assert.throws(() => parseRecordNotes('## Built from\n- Zoom chat | skimmed'), /status must be/);
+  assert.throws(() => buildSessionRecord({ slug: 's', date: '2026-12-21', transcript: T, draft: null }), /built from/);
+  assert.ok(buildSessionRecord({ slug: 's', date: '2026-12-21', transcript: T, draft: null, notes }).builtFrom.length === 3);
+  assert.deepEqual(buildSessionRecord({ slug: 's', date: '2026-12-14', transcript: T, draft: null }).builtFrom, []);
+});
+
+test('built from: the 14 December record names its channels, with the written input added later', () => {
+  const r = readJson('src/data/sessions/2026-12-14-record.json');
+  assert.deepEqual(r.builtFrom.map((c) => c.status), ['read', 'read', 'read', 'added-later']);
+  assert.match(builtFromLine(r.builtFrom), /Added after the first draft: Jiahui Miao’s written input/);
 });
