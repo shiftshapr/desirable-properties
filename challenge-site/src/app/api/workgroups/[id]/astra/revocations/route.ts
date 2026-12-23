@@ -1,3 +1,4 @@
+import { publicName } from '@/lib/public-name';
 import { NextResponse } from 'next/server';
 import { readSession } from '@/lib/auth-session';
 import { GOVHUB_PUBLIC_BASE_URL } from '@/lib/govhub';
@@ -98,7 +99,7 @@ export async function POST(request: Request, ctx: RouteContext) {
     return NextResponse.json({ error: 'Unable to update revocation' }, { status: 503 });
   }
 
-  const actorName = session.displayName || session.username || 'Coordinator';
+  const actorName = publicName([session.displayName, session.username], 'Coordinator');
   if (action === 'restore') {
     await recordWorkgroupActivityEvent({
       workgroupId,

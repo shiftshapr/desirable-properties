@@ -7,7 +7,8 @@ import { test } from 'node:test';
 import { SESSION_2026_12_14 } from '../src/data/sessions/2026-12-14.ts';
 import { BALLOT_2026_12_14 } from '../src/data/sessions/2026-12-14-ballot.ts';
 import draft from '../src/data/sessions/2026-12-14-draft.json' with { type: 'json' };
-import { countedSeconds, keysOnBallot, secondingView, shownName, splitBySecond } from '../src/lib/sessions/seconding-core.ts';
+import { countedSeconds, keysOnBallot, secondingView, splitBySecond } from '../src/lib/sessions/seconding-core.ts';
+import { publicName } from '../src/lib/public-name.ts';
 import { resolveSession } from '../src/lib/sessions/session-state-core.ts';
 import { reviewTimes } from '../src/lib/sessions/review-schedule.ts';
 
@@ -93,9 +94,12 @@ test('a seconded question leaves the waiting list and keeps who seconded it and 
   assert.deepEqual(s.seconded.map((q) => [q.key, q.seconders]), [['q2', [{ name: 'Leandra Preston', at: at(1) }]]]);
 });
 
-test('a phone number is never shown as a name', () => {
-  assert.deepEqual(['+1-2125550123', '(212) 555-0123', '2125550123', ' '].map(shownName), ['Member', 'Member', 'Member', 'Member']);
-  assert.deepEqual(['Leandra Preston', 'Agent 007', '1984'].map(shownName), ['Leandra Preston', 'Agent 007', '1984']);
-  const v = secondingView('x', qs, [row('q2', '+1-2125550123', at(1))], W, null, new Date(at(2)));
-  assert.equal(v.questions[0].seconders[0].name, 'Member');
+test('a phone number or an automatic account name is never shown as a name', () => {
+  const shown = (n) => publicName([n]);
+  for (const n of ['+1-2125550123', '(212) 555-0123', 'user3', 'User_12', 'user', 'wallet_0xab12', '0xAb12cd', 'a@b.org', ' ', null])
+    assert.equal(shown(n), 'Participant', String(n));
+  for (const n of ['Leandra Preston', 'Agent 007', '1984', 'Userland', 'Wallet Smith']) assert.equal(shown(n), n);
+  assert.equal(publicName(['user3', 'phahsa']), 'phahsa');
+  const v = secondingView('x', qs, [row('q2', 'user3', at(1))], W, null, new Date(at(2)));
+  assert.equal(v.questions[0].seconders[0].name, 'Participant');
 });

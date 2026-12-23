@@ -130,12 +130,13 @@ test('the thread is its own: workgroup and community threads never show, and onl
 test('messages carry the display name, never an email', async () => {
   assert.equal(publicAuthorName(ADA), 'Ada Lovelace');
   assert.equal(publicAuthorName({ displayName: 'ada@example.com', username: 'ada' }), 'ada');
-  assert.equal(publicAuthorName({ displayName: null, username: 'ada@example.com' }), 'Member');
-  assert.equal(publicAuthorName({ displayName: ' ', username: '' }), 'Member');
+  assert.equal(publicAuthorName({ displayName: null, username: 'ada@example.com' }), 'Participant');
+  assert.equal(publicAuthorName({ displayName: ' ', username: '' }), 'Participant');
+  assert.equal(publicAuthorName({ displayName: null, username: 'user3' }), 'Participant');
 
   const { deps, rows } = fakeDeps(() => ({ ...ADA, displayName: null }));
   const { message } = await (await handleSessionChatPost(post('hello'), SLUG, deps)).json();
-  assert.equal(message.author_name, 'Member');
+  assert.equal(message.author_name, 'Participant');
   // An older row stored with an email as the name is masked on the way out.
   rows.push({ ...rows[0], id: '00000000-0000-4000-8000-000000000099', community_thread_id: KEY, author_name: 'old@example.com' });
   const out = JSON.stringify(await (await handleSessionChatGet(SLUG, deps)).json());
