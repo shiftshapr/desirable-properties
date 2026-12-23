@@ -10,6 +10,7 @@
       "title": "Tidied the attendance name list",
       "summary": "A small clean-up of how Zoom names are matched to people. The Who comes list is unchanged."
     },
+    {"id": "neutral-names-2026-12-23", "date": "2026-12-23", "status": "open", "title": "Automatic account names are never shown", "summary": "Someone who has not set a name is shown as Participant, never under an automatic account name, a phone number, a wallet address or an email."},
     {"id": "find-your-role-hilda-canopi-2026-12-23", "date": "2026-12-23", "status": "open", "title": "Hilda Campbell's name links to her Canopi profile", "summary": "On Find your role, Hilda Campbell's name now opens her Canopi profile."},
     {"id": "seconded-leaves-waiting-list-2026-12-23", "date": "2026-12-23", "status": "open", "title": "Seconded proposals move to the draft ballot", "summary": "On session pages, a proposal leaves the Waiting for a second list as soon as someone seconds it. The draft ballot then shows who seconded it and when. A phone number is never shown as a person's name there."},
     {"id": "closeout-mail-from-claude-2026-12-23", "date": "2026-12-23", "status": "open", "title": "Ballot close-out emails come from Claude", "summary": "The job that publishes ballot results now emails the host from Claude, not from the host's own address, so a reply reaches Claude."},
