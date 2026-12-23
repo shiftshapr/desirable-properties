@@ -9,6 +9,7 @@ import CouncilScreeningTop from '@/components/sessions/CouncilScreeningTop';
 import BallotResultsSummary from '@/components/sessions/BallotResultsSummary';
 import BookClubStartsBlock from '@/components/sessions/BookClubStartsBlock';
 import DraftForReview from '@/components/sessions/DraftForReview';
+import { splitBySecond } from '@/lib/sessions/seconding-core';
 import NeedsSecond from '@/components/sessions/NeedsSecond';
 import { readSecondingView } from '@/lib/sessions/session-seconds-store.server';
 import { reviewDocChannels } from '@/components/sessions/ReviewActions';
@@ -265,7 +266,7 @@ export default async function SessionPage({ params, searchParams }: Props) {
       }
     : null;
   // Proposals nobody seconded in the meeting: secondable on the page while the review is open (Daveed, 14 Dec 2026).
-  // At the top of the page while seconds are open; inside the draft afterwards.
+  // Those still without a second are at the top of the page while seconds are open, inside the draft afterwards.
   const secondingView =
     draft && visible && !asOf
       ? await readSecondingView(SESSION.slug).catch((err) => {
@@ -374,10 +375,11 @@ export default async function SessionPage({ params, searchParams }: Props) {
             view={screening.view}
             signInHref={screening.signInHref}
             questions={draft.ballot.questions.filter((q) => screening.view.questions.some((x) => x.n === q.n))}
+            seconding={secondingView}
           />
         </div>
       ) : null}
-      {secondingAtTop && seconding && draft ? (
+      {secondingAtTop && seconding && draft && splitBySecond(seconding.view).waiting.length ? (
         <div className="mb-10 mt-6">
           <NeedsSecond view={seconding.view} draft={draft} turns={turns} signInHref={seconding.signInHref} />
         </div>
