@@ -13,7 +13,7 @@ import {
   type SecondingWindow,
   type SecondRow,
 } from '@/lib/sessions/seconding-core';
-import { sessionSecondsSnapshot, setSessionSecondsSnapshot } from '@/lib/sessions/session-seconds';
+import { secondsLoadedAt, sessionSecondsSnapshot, setSessionSecondsSnapshot } from '@/lib/sessions/session-seconds';
 
 /**
  * Seconds given on the session page during verification: Gov Hub signals (pad_kind session_second, pad_ref = the
@@ -21,7 +21,6 @@ import { sessionSecondsSnapshot, setSessionSecondsSnapshot } from '@/lib/session
  * site applies the rules (window, proposer, one per person) in seconding-core.ts.
  */
 const TTL_MS = 15_000;
-const loadedAt = new Map<string, number>();
 
 /** Sessions with a question that waits for a second. */
 function secondingSlugs(): string[] {
@@ -46,10 +45,10 @@ async function readRows(slug: string): Promise<SecondRow[]> {
 export async function primeSessionSeconds(force = false): Promise<void> {
   await Promise.all(
     secondingSlugs().map(async (slug) => {
-      if (!force && Date.now() - (loadedAt.get(slug) ?? 0) < TTL_MS) return;
+      if (!force && Date.now() - (secondsLoadedAt.get(slug) ?? 0) < TTL_MS) return;
       try {
         setSessionSecondsSnapshot(slug, await readRows(slug));
-        loadedAt.set(slug, Date.now());
+        secondsLoadedAt.set(slug, Date.now());
       } catch (err) {
         console.error('[seconds] Gov Hub unreadable; keeping the last read:', slug, err instanceof Error ? err.message : err);
       }
@@ -65,7 +64,7 @@ export function secondsFinal(slug: string): boolean {
   const entry = sessionEntry(slug);
   if (!entry || !needingSecond(entry.draftQuestions).length) return true;
   const w = secondingWindowFor(slug);
-  const at = loadedAt.get(slug);
+  const at = secondsLoadedAt.get(slug);
   return !!w && !!at && at >= new Date(w.closesAt).getTime() && sessionSecondsSnapshot()[slug] !== undefined;
 }
 
