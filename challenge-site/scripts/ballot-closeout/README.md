@@ -23,7 +23,12 @@ and writes only `watchdog-state.json`. It alerts if the job has not finished a r
 ballot has no results email 10 minutes after its close.
 
 Alerts go through the Zoho Mail API directly from box #2. If Zoho fails, the box #1 notify relay is tried. An alert
-that neither path delivered is not recorded, so the next run tries again. Each problem is alerted once.
+that neither path delivered is not recorded, so the next run tries again.
+
+**One alert, not several:** an unpublished ballot gets one "DP ballot NOT published" mail, whatever the cause and
+whichever of the job or the watchdog notices first. A job outage gets one mail too: a crash alert stays until a run
+finishes, and it keeps the watchdog's "not running" alert quiet. "Published" means the public API
+(`/api/ballots/<slug>`) shows `ballot.publishedAt` and the totals.
 
 ## Install on box #2
 

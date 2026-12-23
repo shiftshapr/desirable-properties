@@ -218,5 +218,41 @@ class Watchdog(Harness):
         self.assertEqual(self._read(self.m.STATE), before)
 
 
+class OneAlert(Harness):
+    def test_failed_publish_then_watchdog_sends_one_alert(self):
+        self.publish_exit = 1
+        self.m.main(now=minutes(6))
+        st = self.state(); st['_last_ok'] = z(minutes(11)); self.m.save(st)
+        self.m.watchdog(now=minutes(11))
+        self.m.main(now=minutes(11))
+        self.store = None  # later the store also goes down: still the same ballot, no second alert
+        self.m.main(now=minutes(16))
+        self.assertEqual(self.subjects(), [f'DP ballot NOT published: {SLUG}'])
+
+    def test_crash_alerted_once_until_a_run_finishes(self):
+        self.m.main(now=minutes(-120))
+        for _ in range(3):
+            self.m.crashed(RuntimeError('ssh refused'))
+        self.assertEqual(self.subjects(), ['DP ballot close-out job failed'])
+        st = self.state(); st['_last_ok'] = z(minutes(-120)); self.m.save(st)
+        self.m.watchdog(now=minutes(-100))  # stale, but the crash alert already covers this outage
+        self.assertEqual(len(self.mail), 1)
+        self.m.main(now=minutes(-90))  # a full run re-arms
+        self.m.crashed(RuntimeError('again'))
+        self.assertEqual(len(self.mail), 2)
+
+
+class Verify(Harness):
+    def test_needs_published_at_on_the_public_api(self):
+        spec = importlib.util.spec_from_file_location('closeout_raw3', os.path.join(HERE, 'closeout.py'))
+        raw = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(raw)
+        raw.SLEEP = lambda s: None
+        raw.api_get = lambda slug: {'ballot': {'status': 'closed', 'publishedAt': None}, 'results': {'voters': 3}}
+        self.assertIsNone(raw.verify(SLUG, tries=2))
+        raw.api_get = lambda slug: {'ballot': {'status': 'published', 'publishedAt': z(T0)}, 'results': {'voters': 3}}
+        self.assertEqual(raw.verify(SLUG, tries=1), {'voters': 3})
+
+
 if __name__ == '__main__':
     unittest.main()
