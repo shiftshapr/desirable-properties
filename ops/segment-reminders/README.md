@@ -6,8 +6,8 @@ People sign up on the session pages (`/lead`, `/events/<slug>`) to host a Monday
 Every 15 minutes it reads the sign-ups from production Gov Hub (box1 `~/gov-hub-prod`, read-only, through
 `segments-remote.py`) and:
 
-1. **Thursday reminder** (9 AM PT, four days before): one email to each confirmed host and co-lead, from Daveed's
-   address via Zoho. Co-leads get their part's time, their co-leads, the book club chapter if it has one, what to do
+1. **Thursday reminder** (9 AM PT, four days before): one email to each confirmed host and co-lead, from Claude
+   (claude@bridgit.io) via Zoho. Co-leads get their part's time, their co-leads, the book club chapter if it has one, what to do
    (outline this week, slide content by Sunday by replying to the email) and the link to their prep kit
    (`/lead?date=<date>`). The host gets the run of the session and the parts that still need a lead.
 2. **Sunday reminder** (9 AM PT, the day before): "tomorrow" with the whole run of the session.
@@ -20,7 +20,7 @@ Every 15 minutes it reads the sign-ups from production Gov Hub (box1 `~/gov-hub-
 The book club chapter is the one the co-leads named on the page or, until they do, that week's reading from
 `challenge-site/src/data/book-club.ts` (origin/main), marked as such; the site shows it the same way.
 
-Daveed is the sender, so he gets no volunteer reminder: one summary per session and stage ("Tomorrow: you lead ...")
+Daveed gets no volunteer reminder, but one summary per session and stage ("Tomorrow: you lead ...")
 with the parts he leads, the chapter, the run of the session and the gaps, through notify (21 Dec 2026).
 
 Each person gets each reminder once per seat (sent records keyed by a hash of address and segment). A reminder is

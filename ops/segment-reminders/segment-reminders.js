@@ -10,7 +10,7 @@
  *   2. compare with the last tick's snapshot and tell the owner (notify-owner-remote, same as every box2 job) about late
  *      step-backs and new requests for gated seats; notices that fail stay queued and are retried;
  *   3. for each day whose Thursday (9 AM local, 4 days before) or Sunday (9 AM, the day before) reminder is due, email
- *      every confirmed host and co-lead once per stage via Zoho from Daveed's address (council-notice send path),
+ *      every confirmed host and co-lead once per stage via Zoho from Claude (claude@bridgit.io, council-notice send path),
  *      skipping do-not-email lists, bounces and dead domains. If the lists can't be read, it holds and, after MAX_TRIES
  *      ticks, tells the owner. At the Thursday reminder the owner also gets one note per day listing parts with no lead.
  *
