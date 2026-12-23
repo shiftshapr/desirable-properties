@@ -7,7 +7,7 @@ import { test } from 'node:test';
 import { SESSION_2026_12_14 } from '../src/data/sessions/2026-12-14.ts';
 import { BALLOT_2026_12_14 } from '../src/data/sessions/2026-12-14-ballot.ts';
 import draft from '../src/data/sessions/2026-12-14-draft.json' with { type: 'json' };
-import { countedSeconds, keysOnBallot, secondingView } from '../src/lib/sessions/seconding-core.ts';
+import { countedSeconds, keysOnBallot, secondingView, shownName, splitBySecond } from '../src/lib/sessions/seconding-core.ts';
 import { resolveSession } from '../src/lib/sessions/session-state-core.ts';
 import { reviewTimes } from '../src/lib/sessions/review-schedule.ts';
 
@@ -81,4 +81,21 @@ test('sessions without waiting questions resolve as before', () => {
   const plain = { ...entry, draftQuestions: qs.map(({ needsSecond, proposer, ...q }) => q) };
   const r = resolveSession(plain, opening, undefined, after);
   assert.deepEqual(keys(r), ['q1', 'q2', 'q3']);
+});
+
+test('a seconded question leaves the waiting list and keeps who seconded it and when (21 Dec, question 2)', () => {
+  const now = new Date(at(2));
+  const none = splitBySecond(secondingView('x', qs, [], W, null, now));
+  assert.deepEqual([none.waiting.map((q) => q.key), none.seconded], [['q2', 'q3'], []]);
+  const v = secondingView('x', qs, [row('q2', 'Leandra Preston', at(1))], W, null, now);
+  const s = splitBySecond(v);
+  assert.deepEqual(s.waiting.map((q) => q.key), ['q3']);
+  assert.deepEqual(s.seconded.map((q) => [q.key, q.seconders]), [['q2', [{ name: 'Leandra Preston', at: at(1) }]]]);
+});
+
+test('a phone number is never shown as a name', () => {
+  assert.deepEqual(['+1-2125550123', '(212) 555-0123', '2125550123', ' '].map(shownName), ['Member', 'Member', 'Member', 'Member']);
+  assert.deepEqual(['Leandra Preston', 'Agent 007', '1984'].map(shownName), ['Leandra Preston', 'Agent 007', '1984']);
+  const v = secondingView('x', qs, [row('q2', '+1-2125550123', at(1))], W, null, new Date(at(2)));
+  assert.equal(v.questions[0].seconders[0].name, 'Member');
 });

@@ -1,5 +1,5 @@
 import type { ScreeningView } from "@/lib/screening/screening-core";
-import type { SecondingView } from "@/lib/sessions/seconding-core";
+import { questionKey, type SecondingView } from "@/lib/sessions/seconding-core";
 import { provenanceFor } from "@/lib/sessions/option-provenance";
 import {
   draftOptionKey,
@@ -7,9 +7,11 @@ import {
 } from "@/lib/sessions/option-provenance-core";
 import type { SessionDraft } from "@/lib/sessions/session-draft";
 import OptionProvenanceLine from "./OptionProvenanceLine";
+import SecondedBy from "./SecondedBy";
 import ScreeningQuestionPanel from "./ScreeningQuestionPanel";
 import SessionCollapsible from "./SessionCollapsible";
 import SessionLabel from "./SessionLabel";
+import WithdrawSecond from "./WithdrawSecond";
 import { LocalText } from '@/components/time/LocalTime';
 
 /** Draft ballot questions as sent for review; the corrected ballot is in SessionBallot. */
@@ -60,7 +62,8 @@ export default function DraftBallot({
           return (
             <li
               key={q.n}
-              className="rounded-xl border border-slate-800 bg-slate-900/40 px-4 py-3"
+              id={`draft-ballot-${questionKey(q.n)}`}
+              className="scroll-mt-24 rounded-xl border border-slate-800 bg-slate-900/40 px-4 py-3"
             >
               <p className="text-sm text-slate-400">
                 <em>Context: {q.context}</em>
@@ -112,14 +115,24 @@ export default function DraftBallot({
                 ? (() => {
                     const sv = seconding?.questions.find((x) => x.n === q.n);
                     const n = sv?.seconders.length ?? 0;
+                    if (sv && n)
+                      return (
+                        <div className="mt-2 text-sm text-emerald-300">
+                          <p>
+                            Not seconded in the meeting. Seconded during the
+                            review by <SecondedBy seconders={sv.seconders} />.
+                          </p>
+                          {sv.mine && seconding?.state === "open" ? (
+                            <WithdrawSecond slug={seconding.slug} questionKey={sv.key} />
+                          ) : null}
+                        </div>
+                      );
                     return (
                       <p className="mt-2 text-sm text-amber-200">
                         Not seconded in the meeting.{" "}
-                        {n
-                          ? `Seconded during the review by ${sv!.seconders.map((x) => x.name).join(", ")}.`
-                          : seconding?.state === "closed"
-                            ? "Not seconded during the review: it stays off the ballot."
-                            : "It goes on the ballot only if someone seconds it during the review."}{" "}
+                        {seconding?.state === "closed"
+                          ? "Not seconded during the review: it stays off the ballot."
+                          : "It goes on the ballot only if someone seconds it during the review."}{" "}
                         {seconding?.state === "open" ? (
                           <a href={`#needs-second-q${q.n}`} className="text-cyan-300 hover:text-cyan-200">
                             Second it

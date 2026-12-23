@@ -1,6 +1,8 @@
 import type { ScreeningView } from '@/lib/screening/screening-core';
 import type { SessionDraft } from '@/lib/sessions/session-draft';
+import type { SecondingView } from '@/lib/sessions/seconding-core';
 import CouncilScreeningNote from './CouncilScreeningNote';
+import SecondedBy from './SecondedBy';
 import ScreeningQuestionPanel from './ScreeningQuestionPanel';
 
 /**
@@ -13,11 +15,14 @@ export default function CouncilScreeningTop({
   view,
   signInHref,
   questions,
+  seconding,
 }: {
   slug: string;
   view: ScreeningView;
   signInHref: string;
   questions: SessionDraft['ballot']['questions'];
+  /** Who seconded a question during the review, for those nobody seconded in the meeting. */
+  seconding?: SecondingView | null;
 }) {
   return (
     <section id="council-screening" aria-labelledby="council-screening-heading" className="scroll-mt-24 space-y-4">
@@ -28,6 +33,7 @@ export default function CouncilScreeningTop({
       <ol className="space-y-4">
         {questions.map((q) => {
           const sq = view.questions.find((x) => x.n === q.n);
+          const seconders = seconding?.questions.find((x) => x.n === q.n)?.seconders ?? [];
           return (
             <li key={q.n} className="rounded-xl border border-slate-800 bg-slate-900/40 px-4 py-3">
               <p className="font-semibold text-white">
@@ -40,6 +46,11 @@ export default function CouncilScreeningTop({
                   </li>
                 ))}
               </ul>
+              {seconders.length ? (
+                <p className="mt-2 text-sm text-emerald-300">
+                  Seconded during the review by <SecondedBy seconders={seconders} />.
+                </p>
+              ) : null}
               {sq ? (
                 <ScreeningQuestionPanel slug={slug} initial={sq} status={view.screening.status} member={view.viewer.member} />
               ) : null}

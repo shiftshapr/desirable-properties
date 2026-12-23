@@ -95,6 +95,21 @@ export function keysOnBallot(
   );
 }
 
+/** A name safe to show: accounts made by phone sign-in can carry the number as their name, which is never shown. */
+export function shownName(name: string): string {
+  const s = name.trim();
+  const phoneLike = /^\+?[\d\s().-]+$/.test(s) && s.replace(/\D/g, '').length >= 7;
+  return !s || phoneLike ? 'Member' : s;
+}
+
+/** Split a view's questions: still waiting for a second (listed at the top of the page) and seconded (on the draft ballot). */
+export function splitBySecond(view: SecondingView): { waiting: SecondingView['questions']; seconded: SecondingView['questions'] } {
+  return {
+    waiting: view.questions.filter((q) => !q.seconders.length),
+    seconded: view.questions.filter((q) => q.seconders.length > 0),
+  };
+}
+
 /** Public view of one session's seconding, for the page and GET /api/sessions/<slug>/seconds. */
 export type SecondingView = {
   slug: string;
@@ -135,7 +150,7 @@ export function secondingView(
         n: q.n,
         question: q.question,
         proposer: q.proposer ?? null,
-        seconders: list.map(({ name, at }) => ({ name, at })),
+        seconders: list.map(({ name, at }) => ({ name: shownName(name), at })),
         mine: !!viewer && list.some((s) => s.userId === viewer.userId),
         ownProposal: !!viewer?.name && !!q.proposer && norm(viewer.name) === norm(q.proposer),
       };
