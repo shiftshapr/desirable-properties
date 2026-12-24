@@ -4,6 +4,20 @@
   "site": "desirableproperties.org",
   "entries": [
     {
+      "id": "estate-follow-row-2026-12-24",
+      "date": "2026-12-24",
+      "status": "open",
+      "title": "One follow row for every estate site, with the right accounts for each",
+      "summary": "Any estate site can now show the same follow row as this one with a single line of code. The accounts come from the shared list: the Meta-Layer accounts by default, while bridgit.io, metawebpunks.xyz and daveedbenjamin.com show their own first. The events and Substack panel on those sites changes the same way.",
+      "changes": [
+        "challenge-site/public/estate/follow-row.js",
+        "challenge-site/src/app/api/estate/socials/route.ts",
+        "challenge-site/src/lib/estate-social.ts",
+        "challenge-site/src/lib/estate-substack.ts",
+        "challenge-site/src/data/estate-socials.json"
+      ]
+    },
+    {
       "id": "register-builder-projects-2026-12-24",
       "date": "2026-12-24",
       "status": "open",

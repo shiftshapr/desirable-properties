@@ -4,6 +4,7 @@ import { test } from 'node:test';
 import { estateEvents, featuredEvents, nextMonday, pacificOffset, splitSubject } from '../src/lib/estate-events.ts';
 import { readFileSync } from 'node:fs';
 import { ESTATE_SOCIAL_ORDER, estateSocialsFor } from '../src/lib/estate-social.ts';
+import { followPublicationForSite, publicationForSite } from '../src/lib/estate-substack.ts';
 import { SOCIAL_ICON_PATHS } from '../src/lib/social-icons.ts';
 
 const CANON = JSON.parse(readFileSync(new URL('../src/data/estate-socials.json', import.meta.url), 'utf8')).accounts;
@@ -93,26 +94,75 @@ test('carousel: Monday first, then featured events soonest first', () => {
   assert.equal(estateEvents({ mondays: [], plan: [], featured: [], now: SAT }).length, 0);
 });
 
-test('socials: every site shows the Meta-Layer brand accounts only, one per platform in engagement order', () => {
-  for (const [pub, home, site] of [
-    ['gometa', 'https://gometa.substack.com', 'themetalayer.org'],
-    ['layers', 'https://bridgit.substack.com', 'www.theoverweb.org'],
-    ['livethestory', 'https://livethestory.substack.com', 'daveedbenjamin.com'],
-    ['dia', 'https://deintelligencia.substack.com', 'decentralizedintel.agency'],
+const PUB_HOME = {
+  gometa: 'https://gometa.substack.com',
+  layers: 'https://bridgit.substack.com',
+  livethestory: 'https://livethestory.substack.com',
+  dia: 'https://deintelligencia.substack.com',
+};
+const socialsOf = (site) => {
+  const pub = followPublicationForSite(site);
+  assert.ok(pub, `${site} has a publication`);
+  const s = estateSocialsFor({ accounts: CANON, pub, substackHome: PUB_HOME[pub], site });
+  return { pub, keys: s.map((x) => x.key), by: Object.fromEntries(s.map((x) => [x.key, x.href])) };
+};
+const SIX = ['substack', 'youtube', 'linkedin', 'x', 'instagram', 'tiktok'];
+const META_LAYER = {
+  youtube: 'https://www.youtube.com/@meta-layer',
+  linkedin: 'https://www.linkedin.com/company/the-meta-layer/',
+  x: 'https://x.com/themetalayer',
+  instagram: 'https://www.instagram.com/theoverweb/',
+  tiktok: 'https://www.tiktok.com/@theoverweb',
+};
+
+test('socials: a site without accounts of its own shows the Meta-Layer brand accounts, one per platform in engagement order', () => {
+  for (const [site, pub] of [
+    ['themetalayer.org', 'gometa'],
+    ['academy.themetalayer.org', 'gometa'],
+    ['interfacehub.net', 'gometa'],
+    ['webfour.foundation', 'gometa'],
+    ['metawebbook.com', 'gometa'],
+    ['teilhardtest.com', 'gometa'],
+    ['www.theoverweb.org', 'layers'],
+    ['app.canopi.live', 'layers'],
+    ['brc333.xyz', 'layers'],
+    ['brc222.org', 'layers'],
+    ['coordinationsummit.com', 'layers'],
+    ['decentralizedintel.agency', 'dia'],
+    ['breakthrough.travel', 'livethestory'],
   ]) {
-    const s = estateSocialsFor({ accounts: CANON, pub, substackHome: home, site });
-    assert.deepEqual(s.map((x) => x.key), ['substack', 'youtube', 'linkedin', 'x', 'instagram', 'tiktok'], pub);
-    const by = Object.fromEntries(s.map((x) => [x.key, x.href]));
-    assert.equal(by.substack, home);
-    assert.equal(by.youtube, 'https://www.youtube.com/@meta-layer');
-    assert.equal(by.linkedin, 'https://www.linkedin.com/company/the-meta-layer/');
-    assert.equal(by.x, 'https://x.com/themetalayer');
-    assert.equal(by.instagram, 'https://www.instagram.com/theoverweb/');
-    assert.equal(by.tiktok, 'https://www.tiktok.com/@theoverweb');
-    assert.ok(!s.some((x) => /daveedbenjamin|shiftshapr/.test(x.href)), 'no personal accounts');
+    const s = socialsOf(site);
+    assert.equal(s.pub, pub, site);
+    assert.deepEqual(s.keys, SIX, site);
+    assert.deepEqual(s.by, { substack: PUB_HOME[pub], ...META_LAYER }, site);
   }
   const bad = estateSocialsFor({ accounts: [{ platform: 'x', handle: 'h', url: 'javascript:1', owner: 'meta-layer', kind: 'brand', status: 'active' }], pub: 'gometa' });
   assert.equal(bad.length, 0);
+});
+
+test('socials: a site with its own accounts shows those first, and Meta-Layer accounts fill the gaps', () => {
+  assert.deepEqual(socialsOf('www.bridgit.io').by, {
+    substack: PUB_HOME.gometa, ...META_LAYER, x: 'https://x.com/bridgitdao', instagram: 'https://www.instagram.com/bridgitdao/',
+  });
+  assert.deepEqual(socialsOf('metawebpunks.xyz').by, { substack: PUB_HOME.layers, ...META_LAYER, x: 'https://x.com/metawebpunks' });
+  const own = socialsOf('daveedbenjamin.com');
+  assert.deepEqual(own.keys, [...SIX, 'facebook']);
+  assert.equal(own.by.x, 'https://x.com/shiftshapr');
+  assert.equal(own.by.linkedin, 'https://www.linkedin.com/in/daveedbenjamin');
+  assert.equal(own.by.instagram, 'https://www.instagram.com/daveedbenjamin/');
+  assert.equal(own.by.tiktok, META_LAYER.tiktok, 'an account marked dormant is left out');
+  assert.equal(followPublicationForSite('example.com'), null);
+  assert.equal(publicationForSite('metawebbook.com'), null, 'the follow-only list does not turn the panel on');
+});
+
+test('follow row script: same icons as the panel, reads the socials route', () => {
+  const read = (f) => readFileSync(new URL(`../public/estate/${f}`, import.meta.url), 'utf8');
+  const icons = (js) => JSON.parse(js.match(/var ICONS = (\{.*?\});/)[1]);
+  const row = read('follow-row.js');
+  const panel = icons(read('substack-panel.js'));
+  assert.deepEqual(Object.keys(icons(row)), [...ESTATE_SOCIAL_ORDER]);
+  for (const key of ESTATE_SOCIAL_ORDER) assert.equal(icons(row)[key], panel[key], key);
+  assert.match(row, /\/api\/estate\/socials\?site=/);
 });
 
 test('featured: an all-day tentative save-the-date lasts the whole day and shows from its lead time', () => {

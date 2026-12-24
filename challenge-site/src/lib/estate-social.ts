@@ -50,8 +50,17 @@ export const OWNER_ORDER: Record<string, readonly string[]> = {
   dia: META_LAYER_ONLY,
 };
 
-/** Site hosts whose own brand goes first (canon entity). None while every site centres on the Meta-Layer. */
-export const SITE_OWNER: Array<[suffix: string, owner: string]> = [];
+/**
+ * Site hosts whose own accounts go first (canon entity); the Meta-Layer accounts fill the platforms they lack.
+ * Every other site shows the Meta-Layer accounts (owner, 24 Dec 2026: every site promotes all of our socials, "and the
+ * right ones for the site"). Personal accounts appear only on Daveed's own site.
+ */
+export const SITE_OWNER: Array<[suffix: string, owner: string]> = [
+  ['bridgit.io', 'bridgit'],
+  ['theoverweb.org', 'overweb'],
+  ['metawebpunks.xyz', 'metaweb-punks'],
+  ['daveedbenjamin.com', 'daveed'],
+];
 
 export type EstateSocial = { key: EstateSocialKey; name: string; handle: string; href: string };
 
