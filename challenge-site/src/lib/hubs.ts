@@ -1,5 +1,6 @@
 import { bookDiscussHref, GOVHUB_DP_PATCHES_URL, govhubUrl } from '@/lib/govhub';
 import { WORKGROUPS_LIST_HREF, WORKGROUPS_SIGNUPS_HREF } from '@/lib/routes';
+import { BUILDERS_HREF, BUILDERS_PAGE_LIVE } from '@/lib/v1-1-launch';
 
 /**
  * The five places a visitor chooses between (Daveed, 19 Dec 2026: "make it less daunting for someone new").
@@ -73,6 +74,10 @@ export const HUBS: Record<HubKey, Hub> = {
       { title: 'Follow Version 1.1', text: 'Frozen on 14 December, in final review, published by 31 December. See where it stands.', href: FOLLOW_V1_1_HREF, cta: 'Follow Version 1.1', inMenu: true, onHome: true },
       { title: 'Read Version 1.0', text: 'Twenty-four properties, online with a discussion on every page, or as a PDF.', href: READ_BOOK_HREF, cta: 'Read the book', external: true, inMenu: true },
       { title: 'Help shape Version 1.2', text: 'Proposals made now go into Version 1.2. What is open, and how a proposal becomes part of the book.', href: '/improve', cta: 'See what’s open', inMenu: true, onHome: true },
+      // Joins the hub when the page goes live (src/lib/v1-1-launch.ts).
+      ...(BUILDERS_PAGE_LIVE
+        ? [{ title: 'For builders', text: 'What each property asks of a product, and two ways in: build to it, or build with us.', href: BUILDERS_HREF, cta: 'Start building' }]
+        : []),
       { title: 'Comment or patch a passage', text: 'Select text on any page of the book to comment on it or propose new wording.', href: bookDiscussHref(), cta: 'Open the book', discussPatch: true },
       { title: 'Proposals and pads', text: 'Every proposal, and who proposed and seconded each ballot option.', href: '/pads', cta: 'Browse proposals', inMenu: true },
       { title: 'Steering committee and council', text: 'Who signs off on each version and how they are chosen.', href: '/steering', cta: 'Meet the steering committee' },

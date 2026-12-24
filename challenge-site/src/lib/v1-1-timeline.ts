@@ -2,7 +2,8 @@
  * Version 1.1 from the freeze to publication (30 Nov 2026 ballot, question 1, passed 23 to 2): frozen 14 December,
  * published by 31 December (free online and PDF, print-on-demand paperback with an ISBN), entered for the 2027
  * Nautilus Book Awards (deadline 8 February). What missed the freeze goes into Version 1.2. Shown on /v1-1.
- * When 1.1 is out, set V1_1_PUBLISHED_AT to the publication time.
+ * When 1.1 is out, set V1_1_PUBLISHED_AT to the publication time: /v1-1 then becomes the landing page for the edition
+ * (see v1-1-launch.ts, where each "what's new" item is confirmed first).
  */
 export const V1_1_PUBLISHED_AT: string | null = null;
 

@@ -4,6 +4,20 @@
   "site": "desirableproperties.org",
   "entries": [
     {
+      "id": "v11-landing-and-builders-2026-12-23",
+      "date": "2026-12-23",
+      "status": "open",
+      "title": "Version 1.1 landing page and a page for builders, ready for review",
+      "summary": "Two pages are ready to look at on staging: a landing page for Version 1.1 of the book, and a page for builders that says what each of the 24 properties asks of a product and where to start. Neither shows on desirableproperties.org until it is switched on.",
+      "changes": [
+        "challenge-site/src/app/v1-1/page.tsx",
+        "challenge-site/src/app/builders/page.tsx",
+        "challenge-site/src/components/v1/V11Landing.tsx",
+        "challenge-site/src/data/builders.ts",
+        "challenge-site/src/lib/v1-1-launch.ts"
+      ]
+    },
+    {
       "id": "dp-status-case-workgroup-spacing-2026-12-23",
       "date": "2026-12-23",
       "status": "open",

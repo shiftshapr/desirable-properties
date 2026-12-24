@@ -116,3 +116,39 @@ test('Follow Version 1.1: first in The book menu, freeze done after 14 Dec, fina
   const published = V1_1_STEPS.map((s) => (s.key === 'review' || s.key === 'publish' ? { ...s, doneAt: '2026-12-30T00:00:00Z' } : s));
   assert.deepEqual(v11StepStates(new Date('2026-12-31T00:00:00Z'), published), ['done', 'done', 'done', 'current']);
 });
+
+test('Version 1.1 launch pages stay out of production until their switch is on', async () => {
+  const { showBuildersPage, showV11Landing, v11ChangesFor, V1_1_CHANGES } = await import('../src/lib/v1-1-launch.ts');
+  const now = new Date('2026-12-30T00:00:00Z');
+  const production = 'desirableproperties.org';
+  const staging = 'staging.desirableproperties.org';
+
+  assert.equal(showBuildersPage(production, false), false);
+  assert.equal(showBuildersPage(null, false), false);
+  assert.equal(showBuildersPage(staging, false), true);
+  assert.equal(showBuildersPage(production, true), true);
+
+  assert.equal(showV11Landing({ now, host: production, preview: 'landing', publishedAt: null }), false);
+  assert.equal(showV11Landing({ now, host: staging, publishedAt: null }), false);
+  assert.equal(showV11Landing({ now, host: staging, preview: 'landing', publishedAt: null }), true);
+  assert.equal(showV11Landing({ now, host: production, publishedAt: '2026-12-29T00:00:00Z' }), true);
+  assert.equal(showV11Landing({ now, host: production, publishedAt: '2026-12-31T00:00:00Z' }), false);
+
+  const some = V1_1_CHANGES.map((c, i) => ({ ...c, confirmed: i === 0 }));
+  assert.deepEqual(v11ChangesFor(false, some).map((c) => c.key), [some[0].key]);
+  assert.equal(v11ChangesFor(true, some).length, some.length);
+});
+
+test('the builders page covers all 24 properties once, and its suggestions point at real ones', async () => {
+  const { BUILDER_GROUPS, BUILDER_STARTS, MOST_RAISED, SUBMISSIONS_ON_FILE } = await import('../src/data/builders.ts');
+  const { default: submissions } = await import('../src/data/allstructured.json', { with: { type: 'json' } });
+  const dps = BUILDER_GROUPS.flatMap((g) => g.items.map((i) => i.dp)).sort((a, b) => a - b);
+  assert.deepEqual(dps, Array.from({ length: 24 }, (_, i) => i + 1));
+  for (const s of BUILDER_STARTS) for (const dp of s.dps) assert.ok(dps.includes(dp));
+
+  assert.equal(submissions.submissions.length, SUBMISSIONS_ON_FILE);
+  for (const { dp, count } of MOST_RAISED) {
+    const n = submissions.submissions.filter((s) => s.directly_addressed_dps.some((d) => new RegExp(`\\bDP0*${dp}\\b`).test(JSON.stringify(d.dp ?? d.id ?? d)))).length;
+    assert.equal(n, count, `DP${dp}`);
+  }
+});

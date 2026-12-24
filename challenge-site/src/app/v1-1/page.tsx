@@ -1,20 +1,31 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { headers } from 'next/headers';
+import V11Landing from '@/components/v1/V11Landing';
 import HubCards from '@/components/hubs/HubCards';
 import type { HubOption } from '@/lib/hubs';
 import { pageOpenGraph } from '@/lib/site-metadata';
-import { V1_1_STEPS, v11StepStates } from '@/lib/v1-1-timeline';
+import { showBuildersPage, showV11Landing, v11Published } from '@/lib/v1-1-launch';
+import { V1_1_PUBLISHED_AT, V1_1_STEPS, v11StepStates } from '@/lib/v1-1-timeline';
 
 export const dynamic = 'force-dynamic';
 
 const DESCRIPTION =
   'Version 1.1 of The Layered Web froze on 14 December 2026 and is in final review. Follow it to publication; proposals made now go into Version 1.2.';
 
-export const metadata: Metadata = {
-  title: 'Follow Version 1.1 | Desirable Properties',
-  description: DESCRIPTION,
-  openGraph: pageOpenGraph({ title: 'Follow Version 1.1', description: DESCRIPTION, path: '/v1-1' }),
-};
+const LANDING_DESCRIPTION =
+  'The Layered Web, Version 1.1: twenty-four Desirable Properties for a layer above the web that people can trust. Free to read online.';
+
+export function generateMetadata(): Metadata {
+  const published = v11Published(new Date());
+  const title = published ? 'The Layered Web, Version 1.1' : 'Follow Version 1.1';
+  const description = published ? LANDING_DESCRIPTION : DESCRIPTION;
+  return {
+    title: `${title} | Desirable Properties`,
+    description,
+    openGraph: pageOpenGraph({ title, description, path: '/v1-1' }),
+  };
+}
 
 const OPTIONS: HubOption[] = [
   {
@@ -43,8 +54,19 @@ const STATE_DOT: Record<string, string> = {
   upcoming: 'border border-slate-600 bg-slate-900 text-slate-400',
 };
 
+/** /v1-1: "Follow Version 1.1" until the edition is published, then its landing page (src/lib/v1-1-launch.ts). */
+export default async function V11Page({ searchParams }: { searchParams: Promise<{ preview?: string | string[] }> }) {
+  const [{ preview }, requestHeaders] = await Promise.all([searchParams, headers()]);
+  const now = new Date();
+  const host = requestHeaders.get('host');
+  if (showV11Landing({ now, host, preview })) {
+    return <V11Landing publishedAt={V1_1_PUBLISHED_AT} preview={!v11Published(now)} builders={showBuildersPage(host)} />;
+  }
+  return <FollowV11 />;
+}
+
 /** Where Version 1.1 stands, from the freeze to publication (src/lib/v1-1-timeline.ts). */
-export default function FollowV11Page() {
+function FollowV11() {
   const states = v11StepStates(new Date());
   return (
     <main className="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16">
