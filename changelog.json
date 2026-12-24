@@ -4,6 +4,18 @@
   "site": "desirableproperties.org",
   "entries": [
     {
+      "id": "home-panel-width-2026-12-24",
+      "date": "2026-12-24",
+      "status": "open",
+      "title": "Home page: the events and Substack panel is as wide as the rest of the page",
+      "summary": "The panel with upcoming events and the latest Substack post now lines up with the sections around it at every text size. The gold line above it is gone.",
+      "changes": [
+        "challenge-site/public/estate/substack-panel.js",
+        "challenge-site/src/components/SubstackLatestPanel.tsx",
+        "challenge-site/src/components/V1BookPanel.tsx"
+      ]
+    },
+    {
       "id": "builders-overweb-spec-2026-12-23",
       "date": "2026-12-23",
       "status": "open",

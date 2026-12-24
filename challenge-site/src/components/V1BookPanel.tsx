@@ -25,7 +25,7 @@ export default function V1BookPanel({
   return (
     <section
       aria-labelledby="v1-book-heading"
-      className="border-b-2 border-amber-400/60 bg-gradient-to-r from-slate-950 via-slate-900 to-amber-950/40"
+      className="bg-gradient-to-r from-slate-950 via-slate-900 to-amber-950/40"
     >
       <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-10 sm:flex-row sm:items-center sm:px-6 sm:py-12">
         <a href={V1_READ_ONLINE_HREF} className="shrink-0 self-center">
