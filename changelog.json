@@ -4,6 +4,18 @@
   "site": "desirableproperties.org",
   "entries": [
     {
+      "id": "follow-row-all-socials-2026-12-24",
+      "date": "2026-12-24",
+      "status": "open",
+      "title": "The follow row at the bottom of every page lists all six accounts",
+      "summary": "The follow row now has the same accounts as the events and Substack panel: Substack, YouTube, LinkedIn, X, Instagram and TikTok. It reads them from the same list, so the two stay in step.",
+      "changes": [
+        "challenge-site/src/components/EstateSocialStrip.tsx",
+        "challenge-site/src/lib/estate-social.ts",
+        "challenge-site/src/lib/social-icons.ts"
+      ]
+    },
+    {
       "id": "steering-show-more-2026-12-24",
       "date": "2026-12-24",
       "status": "open",

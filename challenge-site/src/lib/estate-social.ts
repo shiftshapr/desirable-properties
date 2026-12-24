@@ -1,28 +1,5 @@
-/** Canonical estate follow links (socials audit 25 Sep 2026). Org X/LinkedIn omitted — not site-canonical. */
-export const ESTATE_YOUTUBE_META_LAYER_URL = 'https://www.youtube.com/@meta-layer';
-export const ESTATE_GO_META_SUBSTACK_URL = 'https://gometa.substack.com';
-
-export type EstateSocialLink = {
-  href: string;
-  label: string;
-  shortLabel: string;
-};
-
-export const ESTATE_SOCIAL_FOLLOW_LINKS: readonly EstateSocialLink[] = [
-  {
-    href: ESTATE_YOUTUBE_META_LAYER_URL,
-    label: 'Meta-Layer on YouTube (@meta-layer)',
-    shortLabel: 'YouTube',
-  },
-  {
-    href: ESTATE_GO_META_SUBSTACK_URL,
-    label: 'Go Meta newsletter on Substack (Pro Human-Nature-AI)',
-    shortLabel: 'Go Meta',
-  },
-];
-
 /**
- * "Follow us at" strip on the estate panel (owner, 19 Dec 2026). The accounts come from the estate social canon
+ * "Follow us at" strip on the estate panel (owner, 19 Dec 2026), and the follow row in this site's footer (24 Dec 2026). The accounts come from the estate social canon
  * (Bridgit-DAO/meta-console estate-canon/socials.yaml), copied into src/data/estate-socials.json by
  * scripts/sync-estate-socials.mjs. One icon per platform, in order of engagement: the newsletter first (an owned
  * audience: it reaches inboxes), then video (YouTube), then the feeds where posts travel furthest (LinkedIn, X), then
