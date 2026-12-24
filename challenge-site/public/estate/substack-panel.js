@@ -14,6 +14,7 @@
  * Which publication: by this site's host (src/lib/estate-substack.ts, SITE_PUBLICATIONS), or the mount's
  * data-pub="gometa|layers|livethestory|dia". Optional on the mount:
  *   data-site="The Overweb"   names the host site in the utm_source parameter
+ * Width: at most 1120px. To let the panel fill its container instead, set --estate-panel-max:none on the mount.
  * Staging hosts and localhost can preview another publication with ?substackpub=layers.
  *
  * Everything comes from /api/estate/panel on the server this script was loaded from: feeds, the session plan and
@@ -104,7 +105,7 @@
     ':host{all:initial;display:block}' +
     '.p{box-sizing:border-box;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#e2e8f0;' +
     'background:linear-gradient(100deg,#020617,#0f172a 55%,rgba(124,45,18,.5));border:1px solid rgba(255,103,25,.45);' +
-    'border-radius:16px;max-width:1120px;margin:16px auto;overflow:hidden}' +
+    'border-radius:16px;max-width:var(--estate-panel-max,1120px);margin:16px auto;overflow:hidden}' +
     '.p *{box-sizing:border-box}' +
     '.g{display:grid;grid-template-columns:1fr 1fr}' +
     '.g.one{grid-template-columns:1fr}' +
