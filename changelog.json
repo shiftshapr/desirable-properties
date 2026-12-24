@@ -3,6 +3,17 @@
   "project": "desirable-properties",
   "site": "desirableproperties.org",
   "entries": [
+    {
+      "id": "dp-status-case-workgroup-spacing-2026-12-23",
+      "date": "2026-12-23",
+      "status": "open",
+      "title": "DP card status labels and the workgroup counter read correctly in page text",
+      "summary": "Every DP card's status on the homepage now reads the same way (\"Active\"); DP22 to DP24 had come through from Gov Hub in lowercase. The workgroup formation counter on the Challenge page gets the missing space before \"active workgroups\". Nothing changes on screen; screen readers, copied text and link previews now get the right words.",
+      "changes": [
+        "challenge-site/src/components/DPCardGrid.tsx",
+        "challenge-site/src/components/WorkgroupFormationStatus.tsx"
+      ]
+    },
     {"id": "participants-not-users-2026-12-23", "date": "2026-12-23", "status": "open", "title": "The site says participants", "summary": "Pages, the privacy and terms pages and the layered web picture now speak of participants. Quotes, transcripts and book text are unchanged."},
     {"id": "canopi-provenance-marks-2026-12-23", "date": "2026-12-23", "status": "open", "title": "Comments show where they stand", "summary": "In the Canopi sidebar on this site and in the book, each comment now carries a small word for its record: Recorded, Sealed, Signed by author or Witnessed. Click it to see the record. You can turn the words off in the sidebar's Settings. A comment that changed after it was sealed is always marked in red."},
     {"id": "neutral-names-2026-12-23", "date": "2026-12-23", "status": "open", "title": "Automatic account names are never shown", "summary": "Someone who has not set a name is shown as Participant, never under an automatic account name, a phone number, a wallet address or an email."},
