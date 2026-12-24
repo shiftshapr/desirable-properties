@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { estateEvents, featuredEvents, nextMonday, pacificOffset, splitSubject } from '../src/lib/estate-events.ts';
 import { readFileSync } from 'node:fs';
-import { estateSocialsFor } from '../src/lib/estate-social.ts';
+import { ESTATE_SOCIAL_ORDER, estateSocialsFor } from '../src/lib/estate-social.ts';
+import { SOCIAL_ICON_PATHS } from '../src/lib/social-icons.ts';
 
 const CANON = JSON.parse(readFileSync(new URL('../src/data/estate-socials.json', import.meta.url), 'utf8')).accounts;
 
@@ -127,4 +128,14 @@ test('featured: an all-day tentative save-the-date lasts the whole day and shows
   assert.equal(featuredEvents([summit], new Date('2027-03-19T07:01:00Z'), null, null).length, 0);
   const list = estateEvents({ mondays: [], plan: PLAN, featured, now: SAT, site: 'themetalayer.org', pub: 'gometa' });
   assert.deepEqual(list.map((e) => e.id), ['monday-2026-12-21', 'featured-coordination-summit-2027']);
+});
+
+test('footer follow row: same accounts and icons as the panel strip', () => {
+  const panel = readFileSync(new URL('../public/estate/substack-panel.js', import.meta.url), 'utf8');
+  const icons = JSON.parse(panel.match(/var ICONS = (\{.*?\});/)[1]);
+  for (const key of ESTATE_SOCIAL_ORDER) assert.equal(SOCIAL_ICON_PATHS[key], icons[key], key);
+  const row = estateSocialsFor({ accounts: CANON, pub: 'gometa', substackHome: 'https://gometa.substack.com', site: 'desirableproperties.org' });
+  assert.deepEqual(row.map((s) => s.key), ['substack', 'youtube', 'linkedin', 'x', 'instagram', 'tiktok']);
+  const strip = readFileSync(new URL('../src/components/EstateSocialStrip.tsx', import.meta.url), 'utf8');
+  assert.match(strip, /estateSocialsFor\(/);
 });
