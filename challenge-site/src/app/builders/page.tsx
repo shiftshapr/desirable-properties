@@ -74,16 +74,21 @@ const STEPS: Array<[string, string]> = [
   ['Tell us where it breaks', 'If a line can’t be built, or asks for the wrong thing, propose better wording. It goes into Version 1.2.'],
 ];
 
-/** What happens next, in Daveed's order (23 Dec 2026). Only the first step has a date. */
-const NEXT_STEPS: Array<{ title: string; text: string; when?: string }> = [
-  { title: 'Requirements', text: 'We generate the requirements for Version 1.1.', when: 'First quarter of 2027' },
-  { title: 'Community decision', text: 'The community goes through them and decides.' },
+/** What happens next, in Daveed's order and with Daveed's dates (23 Dec 2026). Plans, not promises. */
+const NEXT_STEPS: Array<{ title: string; text: string; when: string }> = [
+  { title: 'Requirements', text: 'We generate the requirements for Version 1.1.', when: 'Q1 2027' },
+  { title: 'Community decision', text: 'The community goes through them and decides.', when: 'Q1 2027' },
   {
     title: 'Architecture decisions',
     text: 'We generate the architecture decision records, or ADRs. Each one says how a part will be built, and why.',
+    when: 'Q1 2027',
   },
-  { title: 'Community review', text: 'The community goes through those too.' },
-  { title: 'Build', text: 'Then we build it.' },
+  { title: 'Community review', text: 'The community goes through those too.', when: 'Q1 2027' },
+  {
+    title: 'The Overweb substrate',
+    text: 'We build the shared ground that applications run on, so each one doesn’t have to build its own identity and security.',
+    when: 'Q2 2027',
+  },
 ];
 
 function StartLinks({ dps }: { dps: number[] }) {
@@ -231,13 +236,14 @@ export default async function BuildersPage() {
           <h3 id="next" className="mt-12 scroll-mt-24 text-2xl font-bold text-white">
             What happens next
           </h3>
+          <p className="mt-1 text-sm text-slate-400">This is the plan as it stands. Dates can move.</p>
           <ol className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {NEXT_STEPS.map((s, i) => (
               <li key={s.title} className="rounded-xl border border-slate-800 bg-slate-900/40 p-5">
                 <p className="text-sm font-semibold text-cyan-300">Step {i + 1}</p>
                 <p className="mt-1 font-semibold text-white">{s.title}</p>
                 <p className="mt-2 text-sm leading-relaxed text-slate-400">{s.text}</p>
-                {s.when ? <p className="mt-2 text-sm font-semibold text-amber-200">{s.when}</p> : null}
+                <p className="mt-3 text-sm font-semibold text-amber-200">Planned for {s.when}</p>
               </li>
             ))}
           </ol>
