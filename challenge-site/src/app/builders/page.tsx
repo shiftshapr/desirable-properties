@@ -60,7 +60,7 @@ const LAYERS: Array<{ title: string; text: string; href: string; cta: string; ex
   },
   {
     title: 'Working requirements',
-    text: `The same asks, broken into checks: ${WORKING_REQUIREMENTS.count} requirements as of ${WORKING_REQUIREMENTS.asOf}. They are a draft set and have not been approved as numbered requirements.`,
+    text: `The same asks, broken into checks: ${WORKING_REQUIREMENTS.count} requirements as of ${WORKING_REQUIREMENTS.asOf}. They are a draft set and have not been approved as numbered requirements. Most were drafted before Version 1.0 came out.`,
     href: REQS_HREF,
     cta: 'Open the requirements',
     external: true,
@@ -72,6 +72,18 @@ const STEPS: Array<[string, string]> = [
   ['Read their minimum alignment', 'Go line by line and mark what you do, what you don’t do yet and what doesn’t apply.'],
   ['Build the first missing line', 'Then say in public what you meet and what you don’t. That is what DP16 and DP19 ask for.'],
   ['Tell us where it breaks', 'If a line can’t be built, or asks for the wrong thing, propose better wording. It goes into Version 1.2.'],
+];
+
+/** What happens next, in Daveed's order (23 Dec 2026). Only the first step has a date. */
+const NEXT_STEPS: Array<{ title: string; text: string; when?: string }> = [
+  { title: 'Requirements', text: 'We generate the requirements for Version 1.1.', when: 'First quarter of 2027' },
+  { title: 'Community decision', text: 'The community goes through them and decides.' },
+  {
+    title: 'Architecture decisions',
+    text: 'We generate the architecture decision records, or ADRs. Each one says how a part will be built, and why.',
+  },
+  { title: 'Community review', text: 'The community goes through those too.' },
+  { title: 'Build', text: 'Then we build it.' },
 ];
 
 function StartLinks({ dps }: { dps: number[] }) {
@@ -202,8 +214,8 @@ export default async function BuildersPage() {
             How firm is it?
           </h2>
           <p className="mt-3 max-w-3xl text-lg text-slate-300">
-            Think of it as the Overweb’s spec in the making. The properties are settled enough to build to. The detailed
-            requirements under them are still being worked out, and you can help settle them.
+            This is the Overweb spec. The properties are settled enough to build to. The detailed requirements under them are
+            still a draft, and you can help settle them.
           </p>
           <ul className="mt-8 grid gap-4 md:grid-cols-3">
             {LAYERS.map((l) => (
@@ -216,7 +228,20 @@ export default async function BuildersPage() {
               </li>
             ))}
           </ul>
-          <p className="mt-6 max-w-3xl text-slate-300">
+          <h3 id="next" className="mt-12 scroll-mt-24 text-2xl font-bold text-white">
+            What happens next
+          </h3>
+          <ol className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {NEXT_STEPS.map((s, i) => (
+              <li key={s.title} className="rounded-xl border border-slate-800 bg-slate-900/40 p-5">
+                <p className="text-sm font-semibold text-cyan-300">Step {i + 1}</p>
+                <p className="mt-1 font-semibold text-white">{s.title}</p>
+                <p className="mt-2 text-sm leading-relaxed text-slate-400">{s.text}</p>
+                {s.when ? <p className="mt-2 text-sm font-semibold text-amber-200">{s.when}</p> : null}
+              </li>
+            ))}
+          </ol>
+          <p className="mt-8 max-w-3xl text-slate-300">
             There is no conformance test yet, so nobody can certify a product against the properties, and that includes us.
             Say which lines you meet and show how.
           </p>
@@ -295,7 +320,7 @@ export default async function BuildersPage() {
                 project.{' '}
                 {OVERWEB_REPO_HREF
                   ? 'The code is open now.'
-                  : 'The code isn’t open yet. Until it is, the place to be is Overweb Developers, and the draft requirements and design decisions are there to read and argue with.'}
+                  : 'The code isn’t open yet. Until it is, the place to be is Overweb Developers, and the draft requirements and first design decisions are there to read and argue with. The ones for Version 1.1 are still to come.'}
               </p>
               <div className="mt-2 flex flex-wrap gap-3">
                 {OVERWEB_REPO_HREF ? (
@@ -312,7 +337,7 @@ export default async function BuildersPage() {
                   Join Overweb Developers →
                 </a>
                 <a href={ADRS_HREF} target="_blank" rel="noopener noreferrer" className={SECONDARY}>
-                  Read the design decisions
+                  See the first design decisions
                 </a>
               </div>
               <p className="text-sm text-slate-400">Joining takes a Canopi account, which is where the community meets.</p>

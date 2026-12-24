@@ -4,6 +4,16 @@
   "site": "desirableproperties.org",
   "entries": [
     {
+      "id": "builders-overweb-spec-2026-12-23",
+      "date": "2026-12-23",
+      "status": "open",
+      "title": "Builders page: calls it the Overweb spec, and shows what happens next",
+      "summary": "The page for builders now calls the properties the Overweb spec. It also lists the five steps ahead: requirements for Version 1.1 in the first quarter of 2027, a community decision, architecture decision records, a community review, then building. The page is still only on staging.",
+      "changes": [
+        "challenge-site/src/app/builders/page.tsx"
+      ]
+    },
+    {
       "id": "v11-landing-and-builders-2026-12-23",
       "date": "2026-12-23",
       "status": "open",
