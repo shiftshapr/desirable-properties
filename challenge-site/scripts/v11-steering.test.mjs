@@ -4,6 +4,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   actedItems,
+  changeLabels,
+  fullTextFromList,
+  hasMore,
+  isClipped,
+  listHasWholeText,
   openingFilter,
   waitingOn,
   whatYouDid,
@@ -103,4 +108,25 @@ test('opens on what waits on somebody who decides; what they did is apart and sa
   assert.match(yourCall(todo.documents[0].items[2]), /One member has voted/);
   assert.equal(todo.viewerFinished.length, 1);
   assert.equal(todo.viewerFinished[0].text, 'Done text');
+});
+
+test('Show more: when it is offered, and when the text must be read in full first', () => {
+  const clipped = `${'a'.repeat(599)}…`;
+  assert.equal(isClipped(clipped), true);
+  assert.equal(isClipped('Ends with a pause…'), false);
+  const add = { kind: 'glossary', originalText: '## Glossary', proposedText: '**Overlay**: A layer.' };
+  const edit = { ...add, originalText: '**Overlay**: Old.' };
+  const removal = { ...edit, proposedText: '' };
+  const text = { kind: 'text', originalText: 'Old', proposedText: 'New' };
+  assert.deepEqual([add, edit, removal, text].map(hasMore), [false, true, false, true]);
+  assert.equal(hasMore({ ...add, proposedText: `**Overlay**: ${'b'.repeat(300)}` }), true);
+  assert.equal(listHasWholeText(edit), true);
+  assert.equal(listHasWholeText({ ...add, proposedText: clipped }), false);
+  assert.equal(listHasWholeText({ ...edit, rationale: 'Cut…' }), false);
+  assert.equal(fullTextFromList({ ...edit, rationale: 'Clearer' }).rationale, 'Clearer');
+  assert.equal(listHasWholeText(text), false); // its paragraphs may have been joined
+  assert.deepEqual(changeLabels(fullTextFromList(add).changes[0]), { was: null, now: 'New term' });
+  assert.deepEqual(changeLabels(fullTextFromList(edit).changes[0]), { was: 'Now', now: 'Proposed' });
+  assert.deepEqual(changeLabels(fullTextFromList(removal).changes[0]), { was: 'Removes', now: null });
+  assert.equal(changeLabels({ mode: 'insert_after', original: 'x', proposed: 'y' }).was, 'Goes in after this passage');
 });

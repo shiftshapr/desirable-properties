@@ -1,6 +1,7 @@
 import { plainSnippet } from '@/lib/note-markdown';
 import Link from 'next/link';
 import V11ApproveButton from '@/components/steering/V11ApproveButton';
+import V11ChangeText from '@/components/steering/V11ChangeText';
 import V11DeclineButton from '@/components/steering/V11DeclineButton';
 import V11EditGlossaryTerm from '@/components/steering/V11EditGlossaryTerm';
 import { parseTerm } from '@/lib/dp-glossary';
@@ -14,6 +15,7 @@ import {
   decideHref,
   filterTodo,
   isOneFromDone,
+  listHasWholeText,
   progressText,
   waitingOn,
   whatYouDid,
@@ -37,7 +39,7 @@ const KIND_STYLE: Record<string, string> = {
   text: 'border-slate-600 bg-slate-800/60 text-slate-200',
 };
 
-const snippet = (text: string, max = 240) => plainSnippet(text, max);
+const snippet = (text: string, max: number) => plainSnippet(text, max);
 
 function shortDate(iso: string | null): string {
   if (!iso) return '';
@@ -56,8 +58,6 @@ function approveLabel(todo: V11Todo, item: V11Item): string {
 }
 
 function ItemRow({ todo, doc, item, title }: { todo: V11Todo; doc: V11Doc; item: V11Item; title: string | null }) {
-  const term = item.kind === 'glossary' ? parseTerm(item.proposedText) || parseTerm(item.originalText) : null;
-  const removal = item.kind === 'glossary' && !item.proposedText.trim();
   const decide = decideHref(doc, item);
   return (
     <li
@@ -90,19 +90,7 @@ function ItemRow({ todo, doc, item, title }: { todo: V11Todo; doc: V11Doc; item:
         <span className="ml-auto shrink-0 text-slate-500">{shortDate(item.createdAt)}</span>
       </span>
       {item.viewerCanAct ? <p className="mt-1.5 text-sm text-cyan-100">{yourCall(item)}</p> : null}
-      <Link href={padHref(item.id)} className="mt-1 block text-sm text-slate-200 hover:text-white">
-        {term ? (
-          <>
-            <span className="font-semibold text-teal-100">{removal ? `Remove “${term.term}”` : term.term}</span>
-            {removal ? null : <span>: {snippet(term.definition)}</span>}
-          </>
-        ) : (
-          <>
-            {title ? <span className="font-medium text-white">{title}: </span> : null}
-            {snippet(item.proposedText || item.rationale) || 'Proposal'}
-          </>
-        )}
-      </Link>
+      <V11ChangeText ml={doc.mlNumber} item={item} title={title} />
       <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500">
         {item.authorName ? <span>{item.authorName}</span> : null}
         <Link href={padHref(item.id)} className="text-cyan-300 hover:text-cyan-200">
@@ -115,7 +103,7 @@ function ItemRow({ todo, doc, item, title }: { todo: V11Todo; doc: V11Doc; item:
         ) : null}
         {item.viewerCanAct ? <V11ApproveButton ml={doc.mlNumber} proposalId={item.id} label={approveLabel(todo, item)} /> : null}
         {item.decidedBy === 'co_editors' && todo.viewerIsSteering && !item.viewerHasActed && item.proposedText ? (
-          <V11EditGlossaryTerm ml={doc.mlNumber} proposalId={item.id} text={item.proposedText} />
+          <V11EditGlossaryTerm ml={doc.mlNumber} proposalId={item.id} text={listHasWholeText(item) ? item.proposedText : null} />
         ) : null}
         {item.decidedBy === 'co_editors' && todo.viewerIsSteering && !item.viewerHasActed ? (
           <V11DeclineButton ml={doc.mlNumber} proposalId={item.id} />

@@ -4,6 +4,18 @@
   "site": "desirableproperties.org",
   "entries": [
     {
+      "id": "steering-show-more-2026-12-24",
+      "date": "2026-12-24",
+      "status": "open",
+      "title": "Steering: read a whole proposal without leaving the page",
+      "summary": "Each open item on the steering page now has Show more. It opens the full proposed text or glossary definition in place, with the wording it replaces and the reason. Edit wording now starts from the full text; before, long proposals started from a shortened copy.",
+      "changes": [
+        "challenge-site/src/components/steering/V11ChangeText.tsx",
+        "challenge-site/src/components/steering/V11EditGlossaryTerm.tsx",
+        "challenge-site/src/app/api/steering/v11/text/route.ts"
+      ]
+    },
+    {
       "id": "home-panel-width-2026-12-24",
       "date": "2026-12-24",
       "status": "open",

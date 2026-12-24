@@ -330,3 +330,52 @@ export function yourCall(item: V11Item): string {
   if (!item.coEditorApprovals) return `Nobody has approved it yet. After you, it needs ${more(Math.max(0, left - 1))}.`;
   return left <= 1 ? `${who} already approved. Yours is the last approval it needs.` : `${who} already approved. After you, it needs ${more(left - 1)}.`;
 }
+
+/** Gov Hub's list sends at most this much of a text (services/dp_v11_steering.py SNIPPET_CHARS), on one line. */
+const GOVHUB_CLIP = 600;
+/** What a row shows before "Show more". */
+export const ROW_CHARS = 240;
+
+/** True when the list's copy of a text was cut short, so the rest has to be read from the proposal itself. */
+export function isClipped(text: string): boolean {
+  return text.length >= GOVHUB_CLIP - 1 && text.trimEnd().endsWith('…');
+}
+
+type Texts = Pick<V11Item, 'kind' | 'originalText' | 'proposedText'> & { rationale?: string };
+
+/**
+ * True when the list's copy is all there is. Glossary passages are one paragraph; any other text may have had its
+ * paragraphs joined on the way, so it is read again before anybody relies on it.
+ */
+export function listHasWholeText(item: Texts): boolean {
+  return item.kind === 'glossary' && !isClipped(item.proposedText) && !isClipped(item.originalText)
+    && !(item.rationale || '').trimEnd().endsWith('…');
+}
+
+/** Whether "Show more" would add anything to the row: a longer text, or the wording it replaces. */
+export function hasMore(item: Texts): boolean {
+  if (item.kind !== 'glossary') return true;
+  const isEdit = Boolean(item.proposedText.trim()) && !/^##\s/.test(item.originalText.trim());
+  return isEdit || (item.proposedText || item.originalText).length > ROW_CHARS;
+}
+
+export type FullChange = { mode: 'replace' | 'insert_before' | 'insert_after' | 'glossary_add'; original: string; proposed: string };
+export type FullText = { proposedText: string; rationale: string; changes: FullChange[] };
+
+/** Label for the existing passage and for the new text, in plain words. */
+export function changeLabels(c: FullChange): { was: string | null; now: string | null } {
+  if (c.mode === 'glossary_add') return { was: null, now: 'New term' };
+  if (c.mode === 'insert_after') return { was: 'Goes in after this passage', now: 'New text' };
+  if (c.mode === 'insert_before') return { was: 'Goes in before this passage', now: 'New text' };
+  return c.proposed.trim() ? { was: 'Now', now: 'Proposed' } : { was: 'Removes', now: null };
+}
+
+/** The full change from the list alone, for an item whose text is all there. */
+export function fullTextFromList(item: Texts): FullText {
+  const add = /^##\s/.test(item.originalText.trim());
+  return {
+    proposedText: item.proposedText,
+    rationale: item.rationale || '',
+    changes: [{ mode: add ? 'glossary_add' : 'replace', original: item.originalText, proposed: item.proposedText }],
+  };
+}
