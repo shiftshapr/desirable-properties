@@ -4,6 +4,23 @@
   "site": "desirableproperties.org",
   "entries": [
     {
+      "id": "register-builder-projects-2026-12-24",
+      "date": "2026-12-24",
+      "status": "open",
+      "title": "Builders can register a project on the builders page",
+      "summary": "A form on the builders page takes a project's name, what it does, the properties it focuses on and a link to its code or site. An admin approves each one before it shows. Like the page, it is only on staging until the builders page is switched on.",
+      "changes": [
+        "challenge-site/src/app/builders/page.tsx",
+        "challenge-site/src/components/builders/ProjectRegistration.tsx",
+        "challenge-site/src/lib/builder-projects.ts",
+        "challenge-site/src/lib/builder-projects.server.ts",
+        "challenge-site/src/lib/dp-db.ts",
+        "challenge-site/src/app/api/builders/projects/route.ts",
+        "challenge-site/src/app/api/admin/builder-projects/route.ts",
+        "challenge-site/src/app/admin/BuilderProjectsPanel.tsx"
+      ]
+    },
+    {
       "id": "follow-row-all-socials-2026-12-24",
       "date": "2026-12-24",
       "status": "open",

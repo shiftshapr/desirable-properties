@@ -16,6 +16,9 @@ import {
   WORKING_REQUIREMENTS,
   type BuilderAsk,
 } from '@/data/builders';
+import ProjectRegistration from '@/components/builders/ProjectRegistration';
+import { dpName, linkLabel, type BuilderProject } from '@/lib/builder-projects';
+import { listApprovedProjects } from '@/lib/builder-projects.server';
 import { bookViewerHref } from '@/lib/govhub';
 import { pageOpenGraph } from '@/lib/site-metadata';
 import { BUILDERS_HREF, BUILDERS_PAGE_LIVE, showBuildersPage } from '@/lib/v1-1-launch';
@@ -128,10 +131,37 @@ function PropertyCard({ item }: { item: BuilderAsk }) {
   );
 }
 
+function ProjectCard({ project: p }: { project: BuilderProject }) {
+  return (
+    <li className="flex flex-col gap-2 rounded-xl border border-slate-800 bg-slate-900/60 p-5">
+      <h3 className="break-words text-lg font-semibold leading-snug text-white">{p.name}</h3>
+      {p.builder ? <p className="break-words text-sm text-slate-400">By {p.builder}</p> : null}
+      <p className="flex-1 break-words text-sm leading-relaxed text-slate-300">{p.summary}</p>
+      <ul aria-label="Properties it focuses on" className="mt-1 flex flex-wrap gap-2">
+        {p.dps.map((dp) => (
+          <li key={dp}>
+            <a href={`#dp${dp}`} title={dpName(dp)} className="inline-flex rounded-lg border border-cyan-800 px-2.5 py-1 text-xs text-cyan-100 hover:bg-cyan-950">
+              DP{dp}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-2 flex flex-col gap-1 text-sm">
+        {[p.repoUrl, p.linkUrl].filter(Boolean).map((url) => (
+          <a key={url} href={url} target="_blank" rel="noopener noreferrer nofollow ugc" className={`break-all ${LINK}`}>
+            {linkLabel(url)} →
+          </a>
+        ))}
+      </p>
+    </li>
+  );
+}
+
 /** For builders: what the 24 properties ask, how to start, and the two ways in (Daveed, 23 Dec 2026). */
 export default async function BuildersPage() {
   if (!showBuildersPage((await headers()).get('host'))) notFound();
   const max = Math.max(...MOST_RAISED.map((r) => r.count));
+  const projects = await listApprovedProjects();
 
   return (
     <main>
@@ -310,12 +340,15 @@ export default async function BuildersPage() {
             <div className="flex flex-col gap-3 rounded-2xl border-2 border-amber-400/70 bg-amber-950/20 p-6 sm:p-8">
               <h3 className="text-2xl font-bold text-white">Build to it</h3>
               <p className="flex-1 leading-relaxed text-slate-200">
-                Make your own product, on your own stack, and follow the properties that matter for it. You don’t need our
-                permission. The book is free to use and adapt under CC BY 4.0, as long as you give credit.
+                Make your own product, on your own stack, and design it to meet the properties that matter for it. You don’t
+                need our permission. The book is free to use and adapt under CC BY 4.0, as long as you give credit.
               </p>
-              <div className="mt-2">
+              <div className="mt-2 flex flex-wrap gap-3">
                 <a href="#start" className={PRIMARY}>
                   Pick your first property →
+                </a>
+                <a href="#projects" className={SECONDARY}>
+                  Register your project
                 </a>
               </div>
             </div>
@@ -359,7 +392,39 @@ export default async function BuildersPage() {
         </div>
       </section>
 
-      <section aria-labelledby="change-heading">
+      <section id="projects" aria-labelledby="projects-heading" className={SECTION}>
+        <div className={INNER}>
+          <h2 id="projects-heading" className="text-3xl font-bold text-white">
+            Projects building on these
+          </h2>
+          <p className="mt-3 max-w-3xl text-lg text-slate-300">
+            Building on one or more of the properties? Tell people what you are making, which properties you focus on and
+            where to learn more.
+          </p>
+          {projects.length ? (
+            <ul className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {projects.map((p) => (
+                <ProjectCard key={p.id} project={p} />
+              ))}
+            </ul>
+          ) : (
+            <p className="mt-6 text-slate-400">No projects are listed yet. Yours could be the first.</p>
+          )}
+          <div className="mt-8">
+            <ProjectRegistration />
+          </div>
+          <p className="mt-6 max-w-3xl text-sm text-slate-400">
+            Builders describe their own projects. A listing doesn’t mean that we tested or endorse one. To change or remove
+            yours,{' '}
+            <Link href="/support" className={LINK}>
+              write to us
+            </Link>
+            .
+          </p>
+        </div>
+      </section>
+
+      <section aria-labelledby="change-heading" className="bg-slate-950">
         <div className={INNER}>
           <h2 id="change-heading" className="text-2xl font-bold text-white">
             Building teaches us things that writing can’t
