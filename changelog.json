@@ -8,7 +8,7 @@
       "date": "2026-12-24",
       "status": "open",
       "title": "One follow row for every estate site, with the right accounts for each",
-      "summary": "Any estate site can now show the same follow row as this one with a single line of code. The accounts come from the shared list: the Meta-Layer accounts by default, while bridgit.io, metawebpunks.xyz and daveedbenjamin.com show their own first. The events and Substack panel on those sites changes the same way.",
+      "summary": "Any estate site can now show the same follow row as this one with a single line of code. The estate's shared list now says which project shows which account: a project's own accounts first, the Meta-Layer accounts where it has none. A project can also be kept apart, so its row never shows another project's account. The events and Substack panel follows the same rules.",
       "changes": [
         "challenge-site/public/estate/follow-row.js",
         "challenge-site/src/app/api/estate/socials/route.ts",

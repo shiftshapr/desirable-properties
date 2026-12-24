@@ -36,6 +36,8 @@ export const SUBSTACK_PUBLICATIONS: Record<SubstackPubKey, SubstackPublication> 
 /**
  * Site → publication, by host suffix (owner, 2026-12-10). `www.`, `staging.` and other subdomains match their apex,
  * so hub.themetalayer.org and staging.desirableproperties.org follow their site. A mount can override with data-pub.
+ * This list decides where the panel shows. The follow row reads the newsletter from estate-socials.json; a test keeps
+ * the two the same.
  */
 export const SITE_PUBLICATIONS: Array<[suffix: string, pub: SubstackPubKey]> = [
   // gometa: the Meta-Layer Initiative, Bridgit, Desirable Properties, Gov Hub, Web4
@@ -54,35 +56,12 @@ export const SITE_PUBLICATIONS: Array<[suffix: string, pub: SubstackPubKey]> = [
   ['decentralizedintel.agency', 'dia'],
 ];
 
-/**
- * Sites that carry the follow row (public/estate/follow-row.js) but no Substack panel: which publication the row links.
- * Kept apart from SITE_PUBLICATIONS, which also decides where the panel shows.
- */
-export const FOLLOW_ONLY_PUBLICATIONS: Array<[suffix: string, pub: SubstackPubKey]> = [
-  ['metawebbook.com', 'gometa'],
-  ['prohumannatureai.com', 'gometa'],
-  ['teilhardtest.com', 'gometa'],
-  ['coordinationsummit.com', 'layers'],
-  ['brc222.org', 'layers'],
-  ['metawebpunks.xyz', 'layers'],
-  ['moltlayer.io', 'layers'],
-  ['breakthrough.travel', 'livethestory'],
-];
-
 export function isPubKey(v: unknown): v is SubstackPubKey {
   return typeof v === 'string' && Object.prototype.hasOwnProperty.call(SUBSTACK_PUBLICATIONS, v);
 }
 
-/** Publication the follow row links for a site host: the panel's, else FOLLOW_ONLY_PUBLICATIONS. Null for other sites. */
-export function followPublicationForSite(site: string | null | undefined): SubstackPubKey | null {
-  return publicationForSite(site) ?? publicationForSite(site, FOLLOW_ONLY_PUBLICATIONS);
-}
-
 /** Publication for a site host (or a full URL). Null when the site is not in the estate map. */
-export function publicationForSite(
-  site: string | null | undefined,
-  map: ReadonlyArray<readonly [suffix: string, pub: SubstackPubKey]> = SITE_PUBLICATIONS,
-): SubstackPubKey | null {
+export function publicationForSite(site: string | null | undefined): SubstackPubKey | null {
   if (!site) return null;
   let host = String(site).trim().toLowerCase();
   try {
@@ -91,7 +70,7 @@ export function publicationForSite(
     return null;
   }
   host = host.replace(/:\d+$/, '').replace(/\.$/, '');
-  for (const [suffix, pub] of map) {
+  for (const [suffix, pub] of SITE_PUBLICATIONS) {
     if (host === suffix || host.endsWith(`.${suffix}`)) return pub;
   }
   return null;

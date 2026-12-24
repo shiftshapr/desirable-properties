@@ -1,17 +1,11 @@
 import socialsFile from '@/data/estate-socials.json';
-import { estateSocialsFor, type CanonAccount } from '@/lib/estate-social';
-import { publicationForSite, SUBSTACK_PUBLICATIONS } from '@/lib/estate-substack';
+import { estateSocialsFor, projectForSite } from '@/lib/estate-social';
 import { SOCIAL_ICON_PATHS } from '@/lib/social-icons';
-
-const SITE = 'desirableproperties.org';
-const PUB = publicationForSite(SITE) ?? 'gometa';
 
 /** The same accounts, in the same order, as the "Follow us at" strip on the events and Substack panel. */
 const FOLLOW = estateSocialsFor({
-  accounts: socialsFile.accounts as CanonAccount[],
-  pub: PUB,
-  substackHome: SUBSTACK_PUBLICATIONS[PUB].url,
-  site: SITE,
+  canon: socialsFile,
+  project: projectForSite(socialsFile, 'desirableproperties.org'),
 });
 
 export default function EstateSocialStrip() {

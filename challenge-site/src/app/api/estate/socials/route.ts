@@ -1,11 +1,10 @@
 import { NextResponse } from 'next/server';
 import socialsFile from '@/data/estate-socials.json';
-import { estateSocialsFor, type CanonAccount } from '@/lib/estate-social';
-import { followPublicationForSite, SUBSTACK_PUBLICATIONS } from '@/lib/estate-substack';
+import { estateSocialsFor, projectForSite } from '@/lib/estate-social';
 
 /**
  * Public: the social accounts one estate site promotes, for the follow row (public/estate/follow-row.js).
- *   GET /api/estate/socials?site=bridgit.io → { ok, site, pub, socials: EstateSocial[] }
+ *   GET /api/estate/socials?site=bridgit.io → { ok, site, project, socials: EstateSocial[] }
  * The same accounts, in the same order, as the "Follow us at" strip on the estate panel. Reads no feeds, so it answers
  * even when Substack is down.
  */
@@ -19,21 +18,16 @@ export function OPTIONS() {
 
 export async function GET(request: Request) {
   const site = (new URL(request.url).searchParams.get('site') || '').trim().toLowerCase();
-  const pub = followPublicationForSite(site);
-  if (!pub) {
+  const project = projectForSite(socialsFile, site);
+  if (!project) {
     return NextResponse.json(
       { ok: false, error: 'unknown site' },
       { status: 404, headers: { ...CORS, 'Cache-Control': 'public, max-age=3600' } },
     );
   }
-  const socials = estateSocialsFor({
-    accounts: socialsFile.accounts as CanonAccount[],
-    pub,
-    substackHome: SUBSTACK_PUBLICATIONS[pub].url,
-    site,
-  });
+  const socials = estateSocialsFor({ canon: socialsFile, project });
   return NextResponse.json(
-    { ok: true, site, pub, socials },
+    { ok: true, site, project: project.key, socials },
     { headers: { ...CORS, 'Cache-Control': 'public, max-age=3600, stale-while-revalidate=86400' } },
   );
 }

@@ -3,11 +3,11 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { estateEvents, featuredEvents, nextMonday, pacificOffset, splitSubject } from '../src/lib/estate-events.ts';
 import { readFileSync } from 'node:fs';
-import { ESTATE_SOCIAL_ORDER, estateSocialsFor } from '../src/lib/estate-social.ts';
-import { followPublicationForSite, publicationForSite } from '../src/lib/estate-substack.ts';
+import { ESTATE_SOCIAL_ORDER, estateSocialsFor, projectForSite } from '../src/lib/estate-social.ts';
+import { SITE_PUBLICATIONS, SUBSTACK_PUBLICATIONS, publicationForSite } from '../src/lib/estate-substack.ts';
 import { SOCIAL_ICON_PATHS } from '../src/lib/social-icons.ts';
 
-const CANON = JSON.parse(readFileSync(new URL('../src/data/estate-socials.json', import.meta.url), 'utf8')).accounts;
+const CANON = JSON.parse(readFileSync(new URL('../src/data/estate-socials.json', import.meta.url), 'utf8'));
 
 const SAT = new Date('2026-12-19T16:00:00Z'); // Saturday 19 Dec 2026, 8 AM PT
 
@@ -101,10 +101,10 @@ const PUB_HOME = {
   dia: 'https://deintelligencia.substack.com',
 };
 const socialsOf = (site) => {
-  const pub = followPublicationForSite(site);
-  assert.ok(pub, `${site} has a publication`);
-  const s = estateSocialsFor({ accounts: CANON, pub, substackHome: PUB_HOME[pub], site });
-  return { pub, keys: s.map((x) => x.key), by: Object.fromEntries(s.map((x) => [x.key, x.href])) };
+  const project = projectForSite(CANON, site);
+  assert.ok(project, `${site} has a project`);
+  const s = estateSocialsFor({ canon: CANON, project });
+  return { keys: s.map((x) => x.key), by: Object.fromEntries(s.map((x) => [x.key, x.href])) };
 };
 const SIX = ['substack', 'youtube', 'linkedin', 'x', 'instagram', 'tiktok'];
 const META_LAYER = {
@@ -132,11 +132,13 @@ test('socials: a site without accounts of its own shows the Meta-Layer brand acc
     ['breakthrough.travel', 'livethestory'],
   ]) {
     const s = socialsOf(site);
-    assert.equal(s.pub, pub, site);
     assert.deepEqual(s.keys, SIX, site);
     assert.deepEqual(s.by, { substack: PUB_HOME[pub], ...META_LAYER }, site);
   }
-  const bad = estateSocialsFor({ accounts: [{ platform: 'x', handle: 'h', url: 'javascript:1', owner: 'meta-layer', kind: 'brand', status: 'active' }], pub: 'gometa' });
+  const bad = estateSocialsFor({
+    canon: { accounts: [{ platform: 'x', handle: 'h', url: 'javascript:1', owner: 'meta-layer', kind: 'brand', status: 'active' }], shared: ['meta-layer'], projects: [] },
+    project: null,
+  });
   assert.equal(bad.length, 0);
 });
 
@@ -151,8 +153,31 @@ test('socials: a site with its own accounts shows those first, and Meta-Layer ac
   assert.equal(own.by.linkedin, 'https://www.linkedin.com/in/daveedbenjamin');
   assert.equal(own.by.instagram, 'https://www.instagram.com/daveedbenjamin/');
   assert.equal(own.by.tiktok, META_LAYER.tiktok, 'an account marked dormant is left out');
-  assert.equal(followPublicationForSite('example.com'), null);
-  assert.equal(publicationForSite('metawebbook.com'), null, 'the follow-only list does not turn the panel on');
+  assert.equal(projectForSite(CANON, 'example.com'), null);
+  assert.equal(projectForSite(CANON, 'notbridgit.io'), null);
+  assert.equal(publicationForSite('metawebbook.com'), null, 'a site in the canon does not turn the panel on');
+});
+
+test('socials: Moltlayer shows only Moltlayer and Canopi accounts, never a shared one', () => {
+  assert.deepEqual(socialsOf('moltlayer.io').by, { substack: PUB_HOME.layers });
+  const project = projectForSite(CANON, 'staging.moltlayer.io');
+  assert.deepEqual(project.owners, ['moltlayer', 'canopi']);
+  const withOwn = {
+    ...CANON,
+    accounts: [
+      ...CANON.accounts.map((a) => ({ ...a, status: 'active' })),
+      { platform: 'x', handle: '@canopi', url: 'https://x.com/canopi-example', owner: 'canopi', kind: 'brand', status: 'active' },
+      { platform: 'x', handle: '@molt', url: 'https://x.com/molt-example', owner: 'moltlayer', kind: 'brand', status: 'active' },
+    ],
+  };
+  const row = estateSocialsFor({ canon: withOwn, project });
+  assert.deepEqual(row.map((s) => [s.key, s.handle]), [['substack', ''], ['x', '@molt']]);
+});
+
+test('socials: the panel and the follow row link the same newsletter for a site', () => {
+  for (const [site, pub] of SITE_PUBLICATIONS) {
+    assert.equal(projectForSite(CANON, site)?.newsletter, SUBSTACK_PUBLICATIONS[pub].url, site);
+  }
 });
 
 test('follow row script: same icons as the panel, reads the socials route', () => {
@@ -184,7 +209,7 @@ test('footer follow row: same accounts and icons as the panel strip', () => {
   const panel = readFileSync(new URL('../public/estate/substack-panel.js', import.meta.url), 'utf8');
   const icons = JSON.parse(panel.match(/var ICONS = (\{.*?\});/)[1]);
   for (const key of ESTATE_SOCIAL_ORDER) assert.equal(SOCIAL_ICON_PATHS[key], icons[key], key);
-  const row = estateSocialsFor({ accounts: CANON, pub: 'gometa', substackHome: 'https://gometa.substack.com', site: 'desirableproperties.org' });
+  const row = estateSocialsFor({ canon: CANON, project: projectForSite(CANON, 'desirableproperties.org') });
   assert.deepEqual(row.map((s) => s.key), ['substack', 'youtube', 'linkedin', 'x', 'instagram', 'tiktok']);
   const strip = readFileSync(new URL('../src/components/EstateSocialStrip.tsx', import.meta.url), 'utf8');
   assert.match(strip, /estateSocialsFor\(/);
