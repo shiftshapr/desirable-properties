@@ -1,3 +1,4 @@
+import { publicName } from '@/lib/public-name';
 import { NextResponse } from 'next/server';
 import { readSession } from '@/lib/auth-session';
 import { extractDpId } from '@/lib/govhub';
@@ -69,7 +70,7 @@ export async function POST(_request: Request, ctx: RouteContext) {
     revisionNumber: working.revisionNumber,
     publishedText: published,
     workingText: working.body,
-    by: p.session.displayName || p.session.username || p.session.userId,
+    by: publicName([p.session.displayName, p.session.username]),
   });
   return NextResponse.json({ ok: !check.error, check, current: !check.error }, { status: check.error ? 502 : 200 });
 }

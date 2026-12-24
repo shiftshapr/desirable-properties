@@ -11,7 +11,7 @@
   "summary": "Participants control presence, filters, feeds, AI assistance, and attention so platforms optimize for human choice rather than extraction.",
   "humanIssue": "Algorithms controlling what you see",
   "webProblem": "Platforms optimize for engagement over user choice",
-  "opportunity": "Users control filters, feeds, AI, and attention",
+  "opportunity": "Participants control filters, feeds, AI, and attention",
   "hero": {
     "headline": "Your attention should belong to you.",
     "text": "Feeds, recommendations, and AI assistants increasingly decide what you notice. Participant agency means you set the terms: what reaches you, who can interact with you, and how assistance works on your behalf.",
@@ -34,7 +34,7 @@
     "Engagement-maximizing feeds",
     "Opaque ranking",
     "Dark patterns",
-    "AI assistants without user control",
+    "AI assistants without participant control",
     "One-size-fits-all moderation",
     "No portable preference profiles"
   ],
@@ -76,7 +76,7 @@
     {
       "id": "developers",
       "label": "Developers",
-      "why": "Ship products that honor user-controlled preference layers."
+      "why": "Ship products that honor participant-controlled preference layers."
     }
   ],
   "capabilities": [
@@ -90,7 +90,7 @@
   "exampleDomains": [
     {
       "label": "Social media",
-      "text": "User-authored feed policies."
+      "text": "Participant-authored feed policies."
     },
     {
       "label": "Education",

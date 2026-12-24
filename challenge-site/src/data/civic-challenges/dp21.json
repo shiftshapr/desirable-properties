@@ -22,7 +22,7 @@
   },
   "problemStory": {
     "title": "Why this matters",
-    "scenario": "A blind user cannot access a critical video update. A meeting recording never links back to the decision thread. Each medium is a dead end.",
+    "scenario": "A blind person cannot access a critical video update. A meeting recording never links back to the decision thread. Each medium is a dead end.",
     "stakes": [
       "Accessibility gaps",
       "Lost cross-media context",

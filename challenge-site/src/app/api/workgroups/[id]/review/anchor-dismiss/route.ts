@@ -1,3 +1,4 @@
+import { publicName } from '@/lib/public-name';
 import { NextResponse } from 'next/server';
 import { readSession } from '@/lib/auth-session';
 import { dismissAnchorEval } from '@/lib/anchor-eval.server';
@@ -19,6 +20,6 @@ export async function POST(request: Request, ctx: RouteContext) {
   const body = (await request.json().catch(() => ({}))) as { govhubProposalId?: string };
   const proposalId = String(body.govhubProposalId || '').trim();
   if (!proposalId) return NextResponse.json({ error: 'govhubProposalId required' }, { status: 400 });
-  const by = session.displayName || session.username || session.userId;
+  const by = publicName([session.displayName, session.username]);
   return NextResponse.json({ ok: await dismissAnchorEval(proposalId, by) });
 }

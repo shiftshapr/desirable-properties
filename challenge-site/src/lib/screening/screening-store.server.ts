@@ -1,4 +1,5 @@
 import 'server-only';
+import { publicName } from '@/lib/public-name';
 import { readSession } from '@/lib/auth-session';
 import { sessionScreenings } from '@/data/sessions/registry';
 import { primeSessionState } from '@/lib/sessions/session-state-store.server';
@@ -65,7 +66,7 @@ async function govhubWithdrawObjection(def: ScreeningDefinition, member: Council
 export const screeningDeps: ScreeningDeps = {
   readSession: async () => {
     const s = await readSession();
-    return s && s.userId ? { userId: s.userId, name: s.displayName || s.username || null } : null;
+    return s && s.userId ? { userId: s.userId, name: publicName([s.displayName, s.username]) } : null;
   },
   getDefinition: (slug) => sessionScreenings()[slug] ?? null,
   members: councilSeats,

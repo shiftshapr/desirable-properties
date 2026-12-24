@@ -3243,7 +3243,7 @@ export const OPTION_PROVENANCE: readonly OptionProvenance[] = [
       "abstain": 0,
       "result": "passed"
     },
-    "notes": "The host asked “Anyone second that?” (01:06:51) and Lord M.E.G.A Zion answered “Absolutely”, tying it to the welcome team in Lord M.E.G.A Zion’s drafts (00:02:37); counted as a second. Renad Baomar suggested one session a month for orienting new members. In the Zoom chat Joel Okomoli wrote that orientation sometimes kills innovation; not counted as support. Renad Baomar spoke under the Zoom name “Oman Salalah” (host to confirm)."
+    "notes": "The host asked “Anyone second that?” (01:06:51) and Lord M.E.G.A Zion answered “Absolutely”, tying it to the welcome team in Lord M.E.G.A Zion’s drafts (00:02:37); counted as a second. Renad Baomar suggested one session a month for orienting new members. In the Zoom chat Joel Okomoli wrote that orientation sometimes kills innovation; not counted as support."
   },
   {
     "id": "listening-2026-12-14/q1/no",

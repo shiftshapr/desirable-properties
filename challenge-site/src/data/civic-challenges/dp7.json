@@ -53,7 +53,7 @@
   "audiences": [
     {
       "id": "everyday-users",
-      "label": "Everyday users",
+      "label": "Everyday participants",
       "why": "Less juggling, more continuity."
     },
     {

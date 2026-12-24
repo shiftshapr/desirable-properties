@@ -3,10 +3,48 @@
   "project": "desirable-properties",
   "site": "desirableproperties.org",
   "entries": [
+    {
+      "id": "builders-overweb-spec-2026-12-23",
+      "date": "2026-12-23",
+      "status": "open",
+      "title": "Builders page: calls it the Overweb spec, and shows what happens next",
+      "summary": "The page for builders now calls the properties the Overweb spec. It also lists the five steps ahead: requirements for Version 1.1, a community decision, architecture decision records and a community review, planned for Q1 2027, then building the Overweb substrate, planned for Q2 2027. The page is still only on staging.",
+      "changes": [
+        "challenge-site/src/app/builders/page.tsx"
+      ]
+    },
+    {
+      "id": "v11-landing-and-builders-2026-12-23",
+      "date": "2026-12-23",
+      "status": "open",
+      "title": "Version 1.1 landing page and a page for builders, ready for review",
+      "summary": "Two pages are ready to look at on staging: a landing page for Version 1.1 of the book, and a page for builders that says what each of the 24 properties asks of a product and where to start. Neither shows on desirableproperties.org until it is switched on.",
+      "changes": [
+        "challenge-site/src/app/v1-1/page.tsx",
+        "challenge-site/src/app/builders/page.tsx",
+        "challenge-site/src/components/v1/V11Landing.tsx",
+        "challenge-site/src/data/builders.ts",
+        "challenge-site/src/lib/v1-1-launch.ts"
+      ]
+    },
+    {
+      "id": "dp-status-case-workgroup-spacing-2026-12-23",
+      "date": "2026-12-23",
+      "status": "open",
+      "title": "DP card status labels and the workgroup counter read correctly in page text",
+      "summary": "Every DP card's status on the homepage now reads the same way (\"Active\"); DP22 to DP24 had come through from Gov Hub in lowercase. The workgroup formation counter on the Challenge page gets the missing space before \"active workgroups\". Nothing changes on screen; screen readers, copied text and link previews now get the right words.",
+      "changes": [
+        "challenge-site/src/components/DPCardGrid.tsx",
+        "challenge-site/src/components/WorkgroupFormationStatus.tsx"
+      ]
+    },
+    {"id": "participants-not-users-2026-12-23", "date": "2026-12-23", "status": "open", "title": "The site says participants", "summary": "Pages, the privacy and terms pages and the layered web picture now speak of participants. Quotes, transcripts and book text are unchanged."},
+    {"id": "canopi-provenance-marks-2026-12-23", "date": "2026-12-23", "status": "open", "title": "Comments show where they stand", "summary": "In the Canopi sidebar on this site and in the book, each comment now carries a small word for its record: Recorded, Sealed, Signed by author or Witnessed. Click it to see the record. You can turn the words off in the sidebar's Settings. A comment that changed after it was sealed is always marked in red."},
     {"id": "neutral-names-2026-12-23", "date": "2026-12-23", "status": "open", "title": "Automatic account names are never shown", "summary": "Someone who has not set a name is shown as Participant, never under an automatic account name, a phone number, a wallet address or an email."},
     {"id": "find-your-role-hilda-canopi-2026-12-23", "date": "2026-12-23", "status": "open", "title": "Hilda Campbell's name links to her Canopi profile", "summary": "On Find your role, Hilda Campbell's name now opens her Canopi profile."},
     {"id": "seconded-leaves-waiting-list-2026-12-23", "date": "2026-12-23", "status": "open", "title": "Seconded proposals move to the draft ballot", "summary": "On session pages, a proposal leaves the Waiting for a second list as soon as someone seconds it. The draft ballot then shows who seconded it and when. A phone number is never shown as a person's name there."},
     {"id": "closeout-mail-from-claude-2026-12-23", "date": "2026-12-23", "status": "open", "title": "Ballot close-out emails come from Claude", "summary": "The job that publishes ballot results now emails the host from Claude, not from the host's own address, so a reply reaches Claude."},
+    {"id": "attendance-private-names-2026-12-23", "date": "2026-12-23", "status": "open", "title": "Tidied the attendance name list", "summary": "A small clean-up of how Zoom names are matched to people. The Who comes list is unchanged."},
     {"id": "find-your-role-hilda-credit-2026-12-22", "date": "2026-12-22", "status": "open", "title": "Find your role credits Hilda Campbell", "summary": "The role rings on Find your role are now credited to Hilda Campbell of COPE Scotland, who made them and asked to be named."},
     {"id": "cadence-missed-step-read-2026-12-22", "date": "2026-12-22", "status": "open", "title": "Cadence: box jobs can read each step's status", "summary": "The weekly cycle's steps can now be read by the server jobs, so a step that is missed or fails can be emailed to the host an hour after it was due, instead of waiting for someone to open the cycle page."},
     {"id": "note-links-clickable-2026-12-22", "date": "2026-12-22", "status": "open", "title": "Links in meeting notes and replies are clickable", "summary": "Web links in notes sent to a meeting, and in replies to them, now show as links that open in a new tab."},

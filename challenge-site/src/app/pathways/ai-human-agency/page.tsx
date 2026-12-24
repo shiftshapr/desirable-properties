@@ -39,7 +39,7 @@ export default function AiHumanAgencyPathwayPage() {
         body={[
           'Artificial intelligence could give humanity unprecedented access to knowledge while also becoming the primary intermediary through which people experience the digital world. Meanwhile, beneath that interface, the Internet may fill with trillions of agents, models, services, devices, and computational environments.',
           'The question is whether humans will also be able to inhabit that emerging plurality.',
-          'A human-centered layered Web would preserve Web resources as a shared substrate while allowing multiple independent computational environments to exist above and around them, with user-controlled identity and data, interoperable communities, shared human–AI contextual spaces, and protocols that allow those layers to discover, coexist, and interact.',
+          'A human-centered layered Web would preserve Web resources as a shared substrate while allowing multiple independent computational environments to exist above and around them, with participant-controlled identity and data, interoperable communities, shared human–AI contextual spaces, and protocols that allow those layers to discover, coexist, and interact.',
         ]}
         highlight="The question is not only how to make AI safe. What properties must this emerging digital environment possess to remain meaningfully human-centered?"
         ctas={[
@@ -133,7 +133,7 @@ export default function AiHumanAgencyPathwayPage() {
               <p>
                 In a human-centered layered Web, AI can be ubiquitous. It can summarize, translate,
                 recommend, coordinate, protect, discover, analyze, and act. But the architecture
-                should also support persistent human communities, user-controlled identity and data,
+                should also support persistent human communities, participant-controlled identity and data,
                 independent applications, public and private contextual environments, and direct
                 human-to-human presence.
               </p>
