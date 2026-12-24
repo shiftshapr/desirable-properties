@@ -340,8 +340,8 @@ export default async function BuildersPage() {
             <div className="flex flex-col gap-3 rounded-2xl border-2 border-amber-400/70 bg-amber-950/20 p-6 sm:p-8">
               <h3 className="text-2xl font-bold text-white">Build to it</h3>
               <p className="flex-1 leading-relaxed text-slate-200">
-                Make your own product, on your own stack, and design it to meet the properties that matter for it. You don’t
-                need our permission. The book is free to use and adapt under CC BY 4.0, as long as you give credit.
+                Make your own product, on your own stack, and design the properties that matter into it. You don’t need our
+                permission. The book is free to use and adapt under CC BY 4.0, as long as you give credit.
               </p>
               <div className="mt-2 flex flex-wrap gap-3">
                 <a href="#start" className={PRIMARY}>
