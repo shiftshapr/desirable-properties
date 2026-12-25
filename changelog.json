@@ -4,6 +4,64 @@
   "site": "desirableproperties.org",
   "entries": [
     {
+      "id": "admin-panel-data-2026-12-24",
+      "date": "2026-12-24",
+      "status": "open",
+      "title": "Admin panels load their data after sign-in",
+      "summary": "The broadcast and invite panels on the admin page now get their data from the server once it has checked that the visitor is a site admin. The page itself no longer carries it. The panels work as before for a signed-in admin.",
+      "changes": [
+        "challenge-site/src/app/admin/BroadcastAdminPanel.tsx",
+        "challenge-site/src/components/admin/AdminInviteListFilters.tsx",
+        "challenge-site/src/components/admin/AdminInviteResearchPathways.tsx",
+        "challenge-site/src/app/api/admin/broadcast/route.ts",
+        "challenge-site/src/app/api/admin/invite-ai/contact-filters/route.ts",
+        "challenge-site/src/lib/admin-panel-data.server.ts"
+      ]
+    },
+    {
+      "id": "estate-follow-row-2026-12-24",
+      "date": "2026-12-24",
+      "status": "open",
+      "title": "One follow row for every estate site, with the right accounts for each",
+      "summary": "Any estate site can now show the same follow row as this one with a single line of code. The estate's shared list now says which project shows which account: a project's own accounts first, the Meta-Layer accounts where it has none. A project can also be kept apart, so its row never shows another project's account. The events and Substack panel follows the same rules.",
+      "changes": [
+        "challenge-site/public/estate/follow-row.js",
+        "challenge-site/src/app/api/estate/socials/route.ts",
+        "challenge-site/src/lib/estate-social.ts",
+        "challenge-site/src/lib/estate-substack.ts",
+        "challenge-site/src/data/estate-socials.json"
+      ]
+    },
+    {
+      "id": "register-builder-projects-2026-12-24",
+      "date": "2026-12-24",
+      "status": "open",
+      "title": "Builders can register a project on the builders page",
+      "summary": "A form on the builders page takes a project's name, what it does, the properties it focuses on and a link to its code or site. An admin approves each one before it shows. Like the page, it is only on staging until the builders page is switched on.",
+      "changes": [
+        "challenge-site/src/app/builders/page.tsx",
+        "challenge-site/src/components/builders/ProjectRegistration.tsx",
+        "challenge-site/src/lib/builder-projects.ts",
+        "challenge-site/src/lib/builder-projects.server.ts",
+        "challenge-site/src/lib/dp-db.ts",
+        "challenge-site/src/app/api/builders/projects/route.ts",
+        "challenge-site/src/app/api/admin/builder-projects/route.ts",
+        "challenge-site/src/app/admin/BuilderProjectsPanel.tsx"
+      ]
+    },
+    {
+      "id": "follow-row-all-socials-2026-12-24",
+      "date": "2026-12-24",
+      "status": "open",
+      "title": "The follow row at the bottom of every page lists all six accounts",
+      "summary": "The follow row now has the same accounts as the events and Substack panel: Substack, YouTube, LinkedIn, X, Instagram and TikTok. It reads them from the same list, so the two stay in step.",
+      "changes": [
+        "challenge-site/src/components/EstateSocialStrip.tsx",
+        "challenge-site/src/lib/estate-social.ts",
+        "challenge-site/src/lib/social-icons.ts"
+      ]
+    },
+    {
       "id": "steering-show-more-2026-12-24",
       "date": "2026-12-24",
       "status": "open",

@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { upcomingEstateEvents } from '@/lib/estate-events.server';
 import socialsFile from '@/data/estate-socials.json';
-import { estateSocialsFor, type CanonAccount } from '@/lib/estate-social';
+import { estateSocialsFor, projectForSite } from '@/lib/estate-social';
 import { isPubKey, publicationForSite, SUBSTACK_PUBLICATIONS } from '@/lib/estate-substack';
 import { latestSubstackPost } from '@/lib/estate-substack.server';
 
@@ -45,10 +45,9 @@ export async function GET(request: Request) {
     upcomingEstateEvents(site, pub).catch(() => []),
   ]);
   const socials = estateSocialsFor({
-    accounts: socialsFile.accounts as CanonAccount[],
-    pub,
+    canon: socialsFile,
+    project: projectForSite(socialsFile, site),
     substackHome: SUBSTACK_PUBLICATIONS[pub].url,
-    site,
   });
   const ok = Boolean(substack?.ok || events.length);
   return NextResponse.json(

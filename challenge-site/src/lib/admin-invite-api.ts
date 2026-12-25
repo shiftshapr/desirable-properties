@@ -1,3 +1,4 @@
+import type { OrgHideList } from '@/lib/dp-invite-contact-filters';
 import type {
   InviteDraftInput,
   InviteDraftResponse,
@@ -319,6 +320,14 @@ export async function adminInviteSendRecords(input?: {
   if (input?.limit) params.set('limit', String(input.limit));
   const query = params.toString();
   const res = await fetch(`/api/admin/invite-ai/send-records${query ? `?${query}` : ''}`, {
+    credentials: 'include',
+    cache: 'no-store',
+  });
+  return parseJson(res);
+}
+
+export async function adminInviteContactFilters(): Promise<{ orgHides?: OrgHideList; error?: string }> {
+  const res = await fetch('/api/admin/invite-ai/contact-filters', {
     credentials: 'include',
     cache: 'no-store',
   });
