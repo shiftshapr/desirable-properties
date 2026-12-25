@@ -1,5 +1,6 @@
 /** What the on-chain and DP pages take from the submission files, and what the inscription preview shows. */
 import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 import { publicSubmissions, submitterCanopi } from '@/lib/onchain-submissions.server';
 import { loadDpProvenance } from '@/lib/dpProvenance';
@@ -40,4 +41,15 @@ test('addresses in a preview are replaced and the rest of the text stays', () =>
   assert.equal(maskAddresses('From: Pat <pat@example.com>, 2025.'), `From: Pat <${HIDDEN_ADDRESS}>, 2025.`);
   assert.deepEqual(splitAtAddresses('pat@example.com wrote'), [null, ' wrote']);
   assert.equal(maskAddresses('no address @here'), 'no address @here');
+});
+
+test('the book reader files carry no address', () => {
+  const dir = new URL('../../desirableproperties-book/assets/data/', import.meta.url);
+  const files = readdirSync(dir).filter((name) => name.endsWith('.json'));
+  assert.ok(files.length > 20);
+  for (const name of files) {
+    const text = readFileSync(new URL(name, dir), 'utf8');
+    JSON.parse(text);
+    assert.ok(!ADDRESS.test(text), name);
+  }
 });
