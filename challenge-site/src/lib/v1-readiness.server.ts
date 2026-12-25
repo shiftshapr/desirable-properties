@@ -1,3 +1,4 @@
+import { swr } from '@/lib/swr-cache';
 import 'server-only';
 import { promises as fs } from 'fs';
 import path from 'path';
@@ -71,7 +72,21 @@ function canopiFiledCheck(dp: string, report: FilingReport | null): ReadinessChe
   };
 }
 
-export async function fetchReadinessBoard(): Promise<ReadinessBoard> {
+/**
+ * The readiness board, cached in memory (fresh 60 s, then served stale while one refresh runs). Gov Hub's readiness
+ * call is uncached and can take up to 15 s, and /workgroups, /start-here, /roundups and /v1-readiness all read it.
+ * A board Gov Hub could not produce never replaces a good one.
+ */
+export async function fetchReadinessBoard(opts: { waitMs?: number } = {}): Promise<ReadinessBoard> {
+  return swr('readiness-board', readReadinessBoard, {
+    freshMs: 60_000,
+    isBad: (b) => !b.dps.length,
+    waitMs: opts.waitMs,
+    fallback: { generatedAt: new Date().toISOString(), filingReportAt: null, items: [...READINESS_ITEMS], dps: [], error: 'Gov Hub readiness data is still loading.' },
+  });
+}
+
+async function readReadinessBoard(): Promise<ReadinessBoard> {
   const [govhub, report] = await Promise.all([
     (async () => {
       try {

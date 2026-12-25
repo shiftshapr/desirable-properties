@@ -640,8 +640,8 @@
       "category": "Interoperability and Participant Experience",
       "description": "The Meta-Layer should support multi-modal interactions, devices, and interfaces.",
       "landing_title": "Multi-Modal Interactions and Experiences",
-      "landing_subtitle": "The Meta-Layer supports multi-modal interactions, devices, and interfaces, enabling users to interact with the system in a way that is natural and intuitive for them.",
-      "landing_text": "Users should be able to engage with the Meta-Layer through a variety of modes–visual, auditory, tactile, and beyond–across different devices and contexts. This flexibility ensures accessibility, inclusivity, and a seamless experience tailored to individual preferences and needs.",
+      "landing_subtitle": "The Meta-Layer supports multi-modal interactions, devices, and interfaces, enabling participants to interact with the system in a way that is natural and intuitive for them.",
+      "landing_text": "Participants should be able to engage with the Meta-Layer through a variety of modes–visual, auditory, tactile, and beyond–across different devices and contexts. This flexibility ensures accessibility, inclusivity, and a seamless experience tailored to individual preferences and needs.",
       "elements": [
         {
           "name": "Multi-modal devices",

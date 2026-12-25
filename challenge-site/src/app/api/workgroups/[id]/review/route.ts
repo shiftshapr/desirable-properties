@@ -7,6 +7,7 @@ import { resolveWorkgroupMembership } from '@/lib/workgroup-membership.server';
 import {
   draftRefFromDocumentHref,
   draftRefFromLabel,
+  fetchProposalChanges,
   fetchViewerCoEditor,
   fetchWorkgroupSummary,
   fetchWorkingRevision,
@@ -47,13 +48,21 @@ export async function GET(_request: Request, ctx: RouteContext) {
     ? await workgroupCanEdit(workgroupId, session.idToken)
     : false);
 
-  const queue = await buildWorkgroupReviewQueue({
-    workgroupId,
-    dpId,
-    draftRef,
-    documentHref: summary.document_href,
-    viewerUserId: session?.userId || null,
-  });
+  const [queue, changes] = await Promise.all([
+    buildWorkgroupReviewQueue({
+      workgroupId,
+      dpId,
+      draftRef,
+      documentHref: summary.document_href,
+      viewerUserId: session?.userId || null,
+    }),
+    draftRef ? fetchProposalChanges(draftRef) : null,
+  ]);
+  for (const item of queue) {
+    if (!changes || !item.govhubProposalId) continue;
+    item.sectionChange = changes.changes.get(item.govhubProposalId) || null;
+    item.openQuestions = changes.openQuestions.get(item.govhubProposalId) || 0;
+  }
   // MTPs withdrawn from Version 1.0 (held for 1.1) are not part of this review (owner, 2026-11-09).
   const items = queue.filter((item) => !(isMtpItem(item) && String(item.status).toLowerCase() === 'withdrawn'));
 
@@ -128,6 +137,7 @@ export async function GET(_request: Request, ctx: RouteContext) {
     canSignoffTitles: coEditor.canSignoffTitles,
     steeringHref: steeringActs && draftRef ? `/steering/${encodeURIComponent(draftRef)}` : null,
     steeringError,
+    historyEnabled: Boolean(changes),
   };
   return NextResponse.json(payload, { headers: { 'Cache-Control': 'no-store' } });
 }

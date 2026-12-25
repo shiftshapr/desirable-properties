@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { coEditorStatus, SEATS_PER_DP } from '@/lib/co-editor-status.server';
 import Link from 'next/link';
+import { Suspense } from 'react';
 import DiscussPatchLink from '@/components/DiscussPatchLink';
 import localData from '@/data/desirable-properties.json';
 import { challengeMeta } from '@/lib/challengeTimeline';
@@ -17,6 +18,11 @@ import { WORKGROUPS_LIST_HREF } from '@/lib/routes';
 import { workgroupPrimaryHref } from '@/lib/workgroup-links';
 import type { Metadata } from 'next';
 import V1PhaseText from '@/components/v1/V1PhaseText';
+import { V1_LAUNCH_EVENT_PATH } from '@/lib/v1-launch-event';
+import TrustLayerVisual from '@/components/start-here/TrustLayerVisual';
+import RoleRingsTeaser from '@/components/find-your-role/RoleRingsTeaser';
+import { IdeaArt, MondayArt, YesArt } from '@/components/start-here/StepArt';
+import { dpBadgeImageSrc } from '@/lib/dp-images';
 
 export const dynamic = 'force-dynamic';
 
@@ -107,8 +113,51 @@ function dpHref(id: string) {
   return `/dp/${id.toLowerCase()}`;
 }
 
-export default async function StartHerePage() {
+/** The live seats sentence. Streams in after the page so a slow Gov Hub read never holds Start here up. */
+async function SeatsSentence() {
   const status = await coEditorStatus().catch(() => null);
+  if (!status) return null;
+  return (
+              <>
+                {' '}Right now{' '}
+                <strong className="font-semibold text-white">
+                  {status.seatsFilled} of {status.seatsTotal} seats
+                </strong>{' '}
+                are filled and{' '}
+                <strong className="font-semibold text-white">{status.openProposals ?? 'many'} proposals</strong>{' '}
+                are waiting for a decision.
+              </>
+  );
+}
+
+/** DPs with an open co-editor seat (streamed, like SeatsSentence). */
+async function OpenSeats() {
+  const status = await coEditorStatus().catch(() => null);
+  if (!status?.needsCoEditor.length) return null;
+  return (
+                <>
+                  <p className="mt-5 text-sm text-slate-300">DPs with an open seat:</p>
+                  <ul className="mt-2 flex flex-wrap gap-2">
+                    {status.needsCoEditor.map((r) => {
+                      const slug = DP_WORKGROUP_SLUGS[r.dp];
+                      const waiting = status.openByDp.get(r.dp);
+                      return (
+                        <li key={r.dp}>
+                          <Link
+                            href={slug ? `/workgroups/${slug}#co-editors` : WORKGROUPS_LIST_HREF}
+                            className="inline-flex rounded-lg border border-cyan-800 px-3 py-1.5 text-sm text-cyan-100 hover:bg-cyan-950"
+                          >
+                            {r.dp} · {SEATS_PER_DP - r.seats} open{waiting ? ` · ${waiting} waiting` : ''}
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </>
+  );
+}
+
+export default function StartHerePage() {
   const categories = localData.meta.categories;
   const dpsByCategory = categories.map((category) => ({
     category,
@@ -121,6 +170,8 @@ export default async function StartHerePage() {
     <main className="border-b border-slate-800">
       <section className="border-b border-slate-800 bg-gradient-to-b from-slate-900/80 to-slate-950">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+          <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_420px]">
+          <div className="min-w-0">
           <Link href="/" className="text-sm text-cyan-300 hover:text-cyan-200">
             ← Home
           </Link>
@@ -143,8 +194,8 @@ export default async function StartHerePage() {
               during={
                 <>
                   <strong className="font-semibold text-white">Version 1.0 is finished</strong> and published. The
-                  next milestone is <strong className="font-semibold text-white">Version 1.1</strong>, an open
-                  revision.
+                  next milestone is <strong className="font-semibold text-white">Version 1.1</strong>, now in final
+                  review. Proposals made now go into Version 1.2.
                 </>
               }
             />
@@ -152,17 +203,9 @@ export default async function StartHerePage() {
           <p className="mt-4 max-w-3xl text-base text-slate-300">
             What the work needs most now is <strong className="font-semibold text-white">co-editors</strong>.
             Each DP has two, and a proposal goes into its chapter only when both approve it.
-            {status ? (
-              <>
-                {' '}Right now{' '}
-                <strong className="font-semibold text-white">
-                  {status.seatsFilled} of {status.seatsTotal} seats
-                </strong>{' '}
-                are filled and{' '}
-                <strong className="font-semibold text-white">{status.openProposals ?? 'many'} proposals</strong>{' '}
-                are waiting for a decision.
-              </>
-            ) : null}
+            <Suspense fallback={null}>
+              <SeatsSentence />
+            </Suspense>
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a
@@ -184,15 +227,75 @@ export default async function StartHerePage() {
               Why this exists
             </a>
           </div>
+          </div>
+          <TrustLayerVisual className="mx-auto w-full max-w-md lg:max-w-none" />
+          </div>
         </div>
       </section>
+
+      {/* Three small steps for a first week (Daveed, 19 Dec 2026: make it less daunting for someone new). */}
+      <section id="first-week" aria-labelledby="first-week-heading" className="scroll-mt-20 border-b border-slate-800 bg-slate-950">
+        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+          <h2 id="first-week-heading" className="text-3xl font-bold text-white">Your first week, in three steps</h2>
+          <p className="mt-3 max-w-3xl text-lg text-slate-400">No sign-up needed to begin. Each step takes a few minutes.</p>
+          <ol className="mt-8 grid gap-4 md:grid-cols-3">
+            <li className="group flex flex-col gap-2 rounded-xl border border-slate-800 bg-slate-900/60 p-6 transition-colors hover:border-slate-600">
+              <Link href={V1_LAUNCH_EVENT_PATH} aria-label="Watch the 57-second launch" className="-mx-1 mb-2 block overflow-hidden rounded-xl">
+                <IdeaArt />
+              </Link>
+              <span className="text-sm font-semibold text-cyan-300">Step 1</span>
+              <h3 className="text-xl font-semibold text-white">Get the idea</h3>
+              <p className="flex-1 text-sm leading-relaxed text-slate-400">
+                Watch the 57-second launch, then skim what a Desirable Property is.
+              </p>
+              <div className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+                <Link href={V1_LAUNCH_EVENT_PATH} className="text-cyan-300 hover:text-cyan-200">Watch the launch →</Link>
+                <Link href="/about" className="text-cyan-300 hover:text-cyan-200">What DPs are →</Link>
+              </div>
+            </li>
+            <li className="group flex flex-col gap-2 rounded-xl border border-slate-800 bg-slate-900/60 p-6 transition-colors hover:border-slate-600">
+              <Link href="/this-week" aria-label="See this week" className="-mx-1 mb-2 block overflow-hidden rounded-xl">
+                <MondayArt />
+              </Link>
+              <span className="text-sm font-semibold text-cyan-300">Step 2</span>
+              <h3 className="text-xl font-semibold text-white">Come on Monday</h3>
+              <p className="flex-1 text-sm leading-relaxed text-slate-400">
+                One idea, discussed together, then a vote. First-timers are welcome to just listen.
+              </p>
+              <div className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+                <Link href="/this-week" className="text-cyan-300 hover:text-cyan-200">This week →</Link>
+                <Link href="/people" className="text-cyan-300 hover:text-cyan-200">Who comes →</Link>
+              </div>
+            </li>
+            <li className="group flex flex-col gap-2 rounded-xl border border-slate-800 bg-slate-900/60 p-6 transition-colors hover:border-slate-600">
+              <Link href="/send-a-note" aria-label="Send a note to the meeting" className="-mx-1 mb-2 block overflow-hidden rounded-xl">
+                <YesArt />
+              </Link>
+              <span className="text-sm font-semibold text-cyan-300">Step 3</span>
+              <h3 className="text-xl font-semibold text-white">Say one small yes</h3>
+              <p className="flex-1 text-sm leading-relaxed text-slate-400">
+                Send a note to the meeting, vote on this week&apos;s ballot, or comment on a chapter.
+              </p>
+              <div className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+                <Link href="/send-a-note" className="text-cyan-300 hover:text-cyan-200">Send a note →</Link>
+                <Link href="/ballots" className="text-cyan-300 hover:text-cyan-200">Ballots →</Link>
+                <DiscussPatchLink href={bookDiscussHref()} className="text-cyan-300 hover:text-cyan-200">
+                  Comment on the book →
+                </DiscussPatchLink>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <RoleRingsTeaser />
 
       <section id="tracks" className="scroll-mt-20 border-b border-slate-800">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
           <h2 className="text-3xl font-bold text-white">Ways to contribute</h2>
           <p className="mt-3 max-w-3xl text-lg text-slate-400">
             Pick one. Co-editors carry a DP{' '}
-            <V1PhaseText before="to Version 1.0" during="toward Version 1.1" />; members and readers bring
+            <V1PhaseText before="to Version 1.0" during="toward Version 1.2" />; members and readers bring
             proposals and comments for them to decide.
           </p>
           <ul className="mt-10 grid gap-5">
@@ -211,27 +314,9 @@ export default async function StartHerePage() {
                   Read the co-editor guide →
                 </Link>
               </p>
-              {status?.needsCoEditor.length ? (
-                <>
-                  <p className="mt-5 text-sm text-slate-300">DPs with an open seat:</p>
-                  <ul className="mt-2 flex flex-wrap gap-2">
-                    {status.needsCoEditor.map((r) => {
-                      const slug = DP_WORKGROUP_SLUGS[r.dp];
-                      const waiting = status.openByDp.get(r.dp);
-                      return (
-                        <li key={r.dp}>
-                          <Link
-                            href={slug ? `/workgroups/${slug}#co-editors` : WORKGROUPS_LIST_HREF}
-                            className="inline-flex rounded-lg border border-cyan-800 px-3 py-1.5 text-sm text-cyan-100 hover:bg-cyan-950"
-                          >
-                            {r.dp} · {SEATS_PER_DP - r.seats} open{waiting ? ` · ${waiting} waiting` : ''}
-                          </Link>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </>
-              ) : null}
+              <Suspense fallback={null}>
+                <OpenSeats />
+              </Suspense>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Link
                   href="/process#roles"
@@ -318,11 +403,13 @@ export default async function StartHerePage() {
           <ul className="mt-8 grid gap-3 sm:grid-cols-2">
             {localData.desirable_properties.map((dp) => {
               const slug = DP_WORKGROUP_SLUGS[dp.id];
+              const badge = dpBadgeImageSrc(dp.id);
               return (
                 <li
                   key={dp.id}
-                  className="rounded-lg border border-slate-800 bg-slate-950/50 px-3 py-3"
+                  className="flex items-center gap-3 rounded-lg border border-slate-800 bg-slate-950/50 px-3 py-3"
                 >
+                  <div className="min-w-0 flex-1">
                   <Link
                     href={dpHref(dp.id)}
                     className="font-medium text-white hover:text-cyan-200"
@@ -345,6 +432,18 @@ export default async function StartHerePage() {
                       Comment on chapter
                     </DiscussPatchLink>
                   </div>
+                  </div>
+                  {badge ? (
+                    <Link href={dpHref(dp.id)} tabIndex={-1} aria-hidden className="shrink-0">
+                      <Image
+                        src={badge}
+                        alt=""
+                        width={72}
+                        height={72}
+                        className="h-16 w-16 rounded-lg border border-slate-800 object-cover sm:h-[72px] sm:w-[72px]"
+                      />
+                    </Link>
+                  ) : null}
                 </li>
               );
             })}
@@ -503,7 +602,7 @@ export default async function StartHerePage() {
               improve{' '}
               <V1PhaseText
                 before="living drafts on the path toward Version 1.0 and substrate work."
-                during="the published properties, from Version 1.0 toward Version 1.1 and substrate work."
+                during="the published properties, from Version 1.0 toward Version 1.2 and substrate work."
               />
             </p>
           </Section>
@@ -601,7 +700,7 @@ export default async function StartHerePage() {
             <p>
               <V1PhaseText
                 before="Public review is open. Workgroup synthesis now aims at Version 1.0, then candidate requirements, architecture decisions, and implementation evidence."
-                during="Version 1.0 is finished. Next comes Version 1.1, an open revision, then candidate requirements, architecture decisions, and implementation evidence."
+                during="Version 1.0 is finished. Version 1.1 is in final review and Version 1.2 is open. After that come candidate requirements, architecture decisions, and implementation evidence."
               />
             </p>
             <ol className="space-y-4 border-l-2 border-slate-800 pl-6">
@@ -647,7 +746,7 @@ export default async function StartHerePage() {
                   <V1PhaseText
                     before={<>V1.0 releases Friday, November 13, 2026, 10–11 AM PT ({challengeMeta.v1_release_title}).</>}
                     during={<>Version 1.0 is live ({challengeMeta.v1_release_title}). The launch gathering is on now, 10–11 AM PT.</>}
-                    after={<>Version 1.0 is finished ({challengeMeta.v1_release_title}). Version 1.1, an open revision, comes next, then Version 1.2 with images.</>}
+                    after={<>Version 1.0 is finished ({challengeMeta.v1_release_title}). Version 1.1 is in final review; proposals now go into Version 1.2.</>}
                   />
                 </p>
               </li>
@@ -671,7 +770,7 @@ export default async function StartHerePage() {
                 <V1PhaseText
                   before="V1.0 releases Friday, November 13, 2026, 10–11 AM PT."
                   during="Version 1.0 is live."
-                  after="Version 1.0 is finished. Proposals toward Version 1.1 are open."
+                  after="Version 1.1 is in final review. Proposals toward Version 1.2 are open."
                 />
               </p>
             </blockquote>

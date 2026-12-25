@@ -923,6 +923,25 @@ CREATE TABLE IF NOT EXISTS dp_intro_contact (
   source TEXT NOT NULL,
   updated_at TIMESTAMPTZ NOT NULL DEFAULT clock_timestamp()
 );
+
+-- Projects registered on /builders. Shown there once status is 'approved'. contact is never shown on the page.
+CREATE TABLE IF NOT EXISTS dp_builder_project (
+  id TEXT PRIMARY KEY,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT clock_timestamp(),
+  name TEXT NOT NULL,
+  summary TEXT NOT NULL,
+  dps JSONB NOT NULL,
+  builder TEXT NOT NULL DEFAULT '',
+  repo_url TEXT NOT NULL DEFAULT '',
+  link_url TEXT NOT NULL DEFAULT '',
+  contact TEXT NOT NULL DEFAULT '',
+  address_key TEXT,
+  status TEXT NOT NULL DEFAULT 'new',
+  reviewed_by TEXT,
+  reviewed_at TIMESTAMPTZ
+);
+
+CREATE INDEX IF NOT EXISTS dp_builder_project_recent ON dp_builder_project (created_at DESC);
 `;
 
 let pool: pg.Pool | null = null;

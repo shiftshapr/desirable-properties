@@ -1,3 +1,5 @@
+import { publicName } from '@/lib/public-name';
+
 /**
  * Seconds during community verification. The 23 Nov ballot (question 2, passed) made the rule: an option needs a
  * second from another participant before it goes into the draft ballot. A proposal that nobody seconded in the meeting
@@ -95,6 +97,14 @@ export function keysOnBallot(
   );
 }
 
+/** Split a view's questions: still waiting for a second (listed at the top of the page) and seconded (on the draft ballot). */
+export function splitBySecond(view: SecondingView): { waiting: SecondingView['questions']; seconded: SecondingView['questions'] } {
+  return {
+    waiting: view.questions.filter((q) => !q.seconders.length),
+    seconded: view.questions.filter((q) => q.seconders.length > 0),
+  };
+}
+
 /** Public view of one session's seconding, for the page and GET /api/sessions/<slug>/seconds. */
 export type SecondingView = {
   slug: string;
@@ -135,7 +145,7 @@ export function secondingView(
         n: q.n,
         question: q.question,
         proposer: q.proposer ?? null,
-        seconders: list.map(({ name, at }) => ({ name, at })),
+        seconders: list.map(({ name, at }) => ({ name: publicName([name]), at })),
         mine: !!viewer && list.some((s) => s.userId === viewer.userId),
         ownProposal: !!viewer?.name && !!q.proposer && norm(viewer.name) === norm(q.proposer),
       };

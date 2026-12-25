@@ -7,6 +7,7 @@ import dpMlDraftMap from '@/data/dp-ml-draft-map.json';
 import { FRONT_MATTER } from '@/lib/dp-steering';
 import { versionMarkerOf, type VersionMarker } from '@/lib/dp-v11';
 import { GOVHUB_PUBLIC_BASE_URL, type GovHubDraftProposal } from '@/lib/govhub';
+import { swr } from '@/lib/swr-cache';
 
 export type OpenItem = {
   id: string;
@@ -63,7 +64,7 @@ const lastGood = new Map<string, { items: OpenItem[]; fetchedAt: string }>();
 
 async function fetchDocItems(mlNumber: string, timeoutMs: number): Promise<OpenItem[] | null> {
   try {
-    const res = await fetch(`${GOVHUB_PUBLIC_BASE_URL}/api/doc/draft/${encodeURIComponent(mlNumber)}/proposals/`, {
+    const res = await fetch(`${GOVHUB_PUBLIC_BASE_URL}/api/doc/draft/${encodeURIComponent(mlNumber)}/proposals/?status=pending`, {
       headers: { Accept: 'application/json' },
       next: { revalidate: 120 },
       signal: AbortSignal.timeout(timeoutMs),
@@ -117,19 +118,18 @@ async function mapLimited<T, R>(list: readonly T[], limit: number, fn: (x: T) =>
   return out;
 }
 
-let inFlight: Promise<OpenItemsDoc[]> | null = null;
-
-/** Every document's open items. Concurrent callers (the pads index, the open items list) share one sweep. */
+/**
+ * Every document's open items. The sweep reads each document from Gov Hub (20 s timeout, then a 30 s retry), so it
+ * is cached in memory: fresh for 2 minutes, then served stale while one sweep refreshes it. Concurrent callers (the
+ * pads index, the open items list) share one sweep, and a sweep that loaded nothing never replaces a good one.
+ */
 export async function loadOpenItems(): Promise<OpenItemsDoc[]> {
-  if (!inFlight) {
-    inFlight = (async () => {
-      const docs = await mapLimited(DOCS, CONCURRENCY, (d) => loadDoc(d));
-      const failed = DOCS.filter((_, i) => docs[i].stale || !docs[i].loaded);
-      const retried = await mapLimited(failed, RETRY_CONCURRENCY, (d) => loadDoc(d, RETRY_TIMEOUT_MS));
-      return docs.map((d) => retried.find((r) => r.mlNumber === d.mlNumber && r.loaded && !r.stale) ?? d);
-    })().finally(() => {
-      inFlight = null;
-    });
-  }
-  return inFlight;
+  return swr('v11-open-items', sweepOpenItems, { freshMs: 2 * 60_000, isBad: (docs) => !docs.some((d) => d.loaded) });
+}
+
+async function sweepOpenItems(): Promise<OpenItemsDoc[]> {
+  const docs = await mapLimited(DOCS, CONCURRENCY, (d) => loadDoc(d));
+  const failed = DOCS.filter((_, i) => docs[i].stale || !docs[i].loaded);
+  const retried = await mapLimited(failed, RETRY_CONCURRENCY, (d) => loadDoc(d, RETRY_TIMEOUT_MS));
+  return docs.map((d) => retried.find((r) => r.mlNumber === d.mlNumber && r.loaded && !r.stale) ?? d);
 }

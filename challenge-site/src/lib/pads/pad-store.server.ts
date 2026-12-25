@@ -14,6 +14,7 @@ import { readSession } from '@/lib/auth-session';
 import { getDpPool } from '@/lib/dp-db';
 import { allowHit } from '@/lib/listening/rate-limit.server';
 import type { AdvisoryRow, CommunityDeps, FollowRow, PadKind, PadSession, Stance } from '@/lib/pads/pad-community-core';
+import { publicName } from '@/lib/public-name';
 import { findPadProposal } from '@/lib/pads/proposal-pad.server';
 import { signalRows, writeSignal } from '@/lib/pad-votes/govhub.server';
 
@@ -86,7 +87,7 @@ async function setFollow(
       pad.id,
       session.userId,
       String(session.email || '').trim().toLowerCase(),
-      (session.displayName || session.username || '').slice(0, 120) || null,
+      publicName([session.displayName, session.username]).slice(0, 120),
       pad.mlNumber,
       pad.dpId,
       String(pad.status || '').toLowerCase(),

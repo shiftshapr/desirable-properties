@@ -16,6 +16,9 @@ import type { OptionProvenance } from '@/lib/sessions/option-provenance-core';
  * 14 Dec: the 7 Dec options carry their published outcomes (2026-12-07-results.json; question 3 was held back at
  * screening); the 14 Dec session added its draft ballot, the decision in the room and the raised ideas by hand.
  *
+ * 21 Dec: the 14 Dec options carry their published outcomes (2026-12-14-results.json); the 21 Dec session added its
+ * draft ballot, the decision in the room and the raised ideas by hand.
+ *
  * Real names only. Seconders need evidence; "support" means someone spoke for the option without seconding it.
  */
 export const OPTION_PROVENANCE: readonly OptionProvenance[] = [
@@ -3233,9 +3236,14 @@ export const OPTION_PROVENANCE: readonly OptionProvenance[] = [
         }
       }
     ],
-    "status": "on_draft_ballot",
-    "outcome": null,
-    "notes": "The host asked “Anyone second that?” (01:06:51) and Lord M.E.G.A Zion answered “Absolutely”, tying it to the welcome team in Lord M.E.G.A Zion’s drafts (00:02:37); counted as a second. Renad Baomar suggested one session a month for orienting new members. In the Zoom chat Joel Okomoli wrote that orientation sometimes kills innovation; not counted as support. Renad Baomar spoke under the Zoom name “Oman Salalah” (host to confirm)."
+    "status": "approved",
+    "outcome": {
+      "votes": 24,
+      "ballots": 25,
+      "abstain": 0,
+      "result": "passed"
+    },
+    "notes": "The host asked “Anyone second that?” (01:06:51) and Lord M.E.G.A Zion answered “Absolutely”, tying it to the welcome team in Lord M.E.G.A Zion’s drafts (00:02:37); counted as a second. Renad Baomar suggested one session a month for orienting new members. In the Zoom chat Joel Okomoli wrote that orientation sometimes kills innovation; not counted as support."
   },
   {
     "id": "listening-2026-12-14/q1/no",
@@ -3251,8 +3259,13 @@ export const OPTION_PROVENANCE: readonly OptionProvenance[] = [
     "proposer": null,
     "proposerEvidence": null,
     "seconders": [],
-    "status": "on_draft_ballot",
-    "outcome": null,
+    "status": "not_approved",
+    "outcome": {
+      "votes": 1,
+      "ballots": 25,
+      "abstain": 0,
+      "result": "passed"
+    },
     "notes": "The standard \"No\" of a Yes/No question; nobody proposes it."
   },
   {
@@ -3296,9 +3309,14 @@ export const OPTION_PROVENANCE: readonly OptionProvenance[] = [
         }
       }
     ],
-    "status": "on_draft_ballot",
-    "outcome": null,
-    "notes": "No one said they seconded it; spoken and chat support only. LaRahna Hughes listed the questions the agreements would answer in the Zoom chat (11:12:14)."
+    "status": "approved",
+    "outcome": {
+      "votes": 22,
+      "ballots": 25,
+      "abstain": 1,
+      "result": "passed"
+    },
+    "notes": "No one said they seconded it; spoken and chat support only. LaRahna Hughes listed the questions the agreements would answer in the Zoom chat (11:12:14). Waiting for a second after the meeting; seconded on the session page during the review (16 December) by a signed-in participant whose account has no real name, so it is not named here."
   },
   {
     "id": "listening-2026-12-14/q2/no",
@@ -3314,8 +3332,13 @@ export const OPTION_PROVENANCE: readonly OptionProvenance[] = [
     "proposer": null,
     "proposerEvidence": null,
     "seconders": [],
-    "status": "on_draft_ballot",
-    "outcome": null,
+    "status": "not_approved",
+    "outcome": {
+      "votes": 2,
+      "ballots": 25,
+      "abstain": 1,
+      "result": "passed"
+    },
     "notes": "The standard \"No\" of a Yes/No question; nobody proposes it."
   },
   {
@@ -3358,9 +3381,14 @@ export const OPTION_PROVENANCE: readonly OptionProvenance[] = [
         }
       }
     ],
-    "status": "on_draft_ballot",
-    "outcome": null,
-    "notes": "No one said they seconded it. The host saw heads nodding (00:54:27). Renad Baomar asked that it suit different generations and learning styles, with young people as a pilot audience."
+    "status": "approved",
+    "outcome": {
+      "votes": 22,
+      "ballots": 25,
+      "abstain": 1,
+      "result": "passed"
+    },
+    "notes": "No one said they seconded it. The host saw heads nodding (00:54:27). Renad Baomar asked that it suit different generations and learning styles, with young people as a pilot audience. Waiting for a second after the meeting; seconded on the session page during the review (16 December) by a signed-in participant whose account has no real name, so it is not named here."
   },
   {
     "id": "listening-2026-12-14/q3/no",
@@ -3376,8 +3404,13 @@ export const OPTION_PROVENANCE: readonly OptionProvenance[] = [
     "proposer": null,
     "proposerEvidence": null,
     "seconders": [],
-    "status": "on_draft_ballot",
-    "outcome": null,
+    "status": "not_approved",
+    "outcome": {
+      "votes": 2,
+      "ballots": 25,
+      "abstain": 1,
+      "result": "passed"
+    },
     "notes": "The standard \"No\" of a Yes/No question; nobody proposes it."
   },
   {
@@ -3539,5 +3572,403 @@ export const OPTION_PROVENANCE: readonly OptionProvenance[] = [
     "status": "proposed",
     "outcome": null,
     "notes": "Rick Botelho replied that Indivisible lacks fidelity to first principles and that decentralisation needs a central meta-governance (01:26:04); not counted as support. Not a ballot option."
+  },
+  {
+    "id": "listening-2026-12-21/q1/yes",
+    "session": "listening-2026-12-21",
+    "sessionLabel": "21 Dec 2026: Retrospective on the experiment",
+    "sessionHref": "/events/listening-2026-12-21",
+    "question": "q1",
+    "questionN": 1,
+    "questionText": "Should we make our weekly session cycle (the session page, the community review, council screening and the vote) available as open source, so members can bring it to other communities they belong to and practise with it there?",
+    "option": "yes",
+    "optionLabel": "Yes",
+    "origin": "host",
+    "proposer": "Daveed Benjamin",
+    "proposerEvidence": {
+      "kind": "transcript",
+      "session": "listening-2026-12-21",
+      "at": "01:25:25",
+      "quote": "put out a open source"
+    },
+    "contributors": [
+      {
+        "name": "Phahsa",
+        "what": "Asked whether members could bring the tool into a community they belong to and practise voting with it there",
+        "evidence": {
+          "kind": "transcript",
+          "session": "listening-2026-12-21",
+          "at": "01:23:52",
+          "quote": "Could I bring this tool"
+        }
+      },
+      {
+        "name": "Stefan Berres",
+        "what": "In Room 2: our method should be replicated in other communities",
+        "evidence": {
+          "kind": "source",
+          "label": "Deepi’s notes of the breakout rooms, 21 Dec",
+          "file": "~/handoff/sessions/2026-12-21/claude-live/rooms-summary.md",
+          "quote": "Stefan Berres said the methodology should be replicated"
+        }
+      }
+    ],
+    "seconders": [
+      {
+        "name": "Stefan Berres",
+        "kind": "second",
+        "evidence": {
+          "kind": "transcript",
+          "session": "listening-2026-12-21",
+          "at": "01:26:44",
+          "quote": "Yes, I will second it"
+        }
+      },
+      {
+        "name": "Lord M.E.G.A Zion",
+        "kind": "support",
+        "evidence": {
+          "kind": "transcript",
+          "session": "listening-2026-12-21",
+          "at": "01:24:28",
+          "quote": "That’s good. I like that."
+        }
+      }
+    ],
+    "status": "on_draft_ballot",
+    "outcome": null,
+    "notes": "Grew out of Phahsa’s question (01:23:52) and Stefan Berres’s point in Room 2; the host made it a proposal for this week’s ballot and asked “Does anyone wanna second it?”. Deepi’s seconded.json also has Daveed Benjamin as proposer and Stefan Berres as seconder. Right after the second, Zoom heard Phahsa (“I’m checking that”) and Lord M.E.G.A Zion (“Bye”), and the host said “we got seconds and thirds”; those lines are unclear, so they are not counted as seconds (host to confirm)."
+  },
+  {
+    "id": "listening-2026-12-21/q1/no",
+    "session": "listening-2026-12-21",
+    "sessionLabel": "21 Dec 2026: Retrospective on the experiment",
+    "sessionHref": "/events/listening-2026-12-21",
+    "question": "q1",
+    "questionN": 1,
+    "questionText": "Should we make our weekly session cycle (the session page, the community review, council screening and the vote) available as open source, so members can bring it to other communities they belong to and practise with it there?",
+    "option": "no",
+    "optionLabel": "No",
+    "origin": "standard",
+    "proposer": null,
+    "proposerEvidence": null,
+    "seconders": [],
+    "status": "on_draft_ballot",
+    "outcome": null,
+    "notes": "The standard \"No\" of a Yes/No question; nobody proposes it."
+  },
+  {
+    "id": "listening-2026-12-21/q2/yes",
+    "session": "listening-2026-12-21",
+    "sessionLabel": "21 Dec 2026: Retrospective on the experiment",
+    "sessionHref": "/events/listening-2026-12-21",
+    "question": "q2",
+    "questionN": 2,
+    "questionText": "Should we set measurable goals for the weekly cycle, with benchmarks we check at each retrospective, and a list of what we need AI for and what we need people for?",
+    "option": "yes",
+    "optionLabel": "Yes",
+    "origin": "participant",
+    "proposer": "Phahsa",
+    "proposerEvidence": {
+      "kind": "transcript",
+      "session": "listening-2026-12-21",
+      "at": "01:20:59",
+      "quote": "Determining what works"
+    },
+    "seconders": [
+      {
+        "name": "Lord M.E.G.A Zion",
+        "kind": "support",
+        "evidence": {
+          "kind": "transcript",
+          "session": "listening-2026-12-21",
+          "at": "01:24:28",
+          "quote": "What is the measure of outcomes"
+        }
+      }
+    ],
+    "status": "on_draft_ballot",
+    "outcome": null,
+    "notes": "No one said they seconded it; the host said it could be a proposal and invited a second in the meeting or on the session page (01:23:34). Deepi’s seconded.json agrees. Phahsa added the list of what we need AI for and what we need people for (01:22:04)."
+  },
+  {
+    "id": "listening-2026-12-21/q2/no",
+    "session": "listening-2026-12-21",
+    "sessionLabel": "21 Dec 2026: Retrospective on the experiment",
+    "sessionHref": "/events/listening-2026-12-21",
+    "question": "q2",
+    "questionN": 2,
+    "questionText": "Should we set measurable goals for the weekly cycle, with benchmarks we check at each retrospective, and a list of what we need AI for and what we need people for?",
+    "option": "no",
+    "optionLabel": "No",
+    "origin": "standard",
+    "proposer": null,
+    "proposerEvidence": null,
+    "seconders": [],
+    "status": "on_draft_ballot",
+    "outcome": null,
+    "notes": "The standard \"No\" of a Yes/No question; nobody proposes it."
+  },
+  {
+    "id": "listening-2026-12-21/decided/book-club-next-week",
+    "session": "listening-2026-12-21",
+    "sessionLabel": "21 Dec 2026: Retrospective on the experiment",
+    "sessionHref": "/events/listening-2026-12-21",
+    "question": "decided",
+    "questionN": null,
+    "questionText": "Decided in the meeting",
+    "option": "book-club-next-week",
+    "optionLabel": "Today goes to the retrospective and the ballot items; the book club on the Applications chapter moves to next week",
+    "origin": "host",
+    "proposer": "Daveed Benjamin",
+    "proposerEvidence": {
+      "kind": "transcript",
+      "session": "listening-2026-12-21",
+      "at": "00:31:07",
+      "quote": "Let’s do the debrief, and we do the ballots"
+    },
+    "seconders": [
+      {
+        "name": "Phahsa",
+        "kind": "support",
+        "evidence": {
+          "kind": "transcript",
+          "session": "listening-2026-12-21",
+          "at": "00:31:38",
+          "quote": "Sounds good"
+        }
+      },
+      {
+        "name": "Leandra Preston",
+        "kind": "support",
+        "evidence": {
+          "kind": "transcript",
+          "session": "listening-2026-12-21",
+          "at": "00:30:55",
+          "quote": "I’d be happy to have another week"
+        }
+      }
+    ],
+    "status": "decided_in_meeting",
+    "outcome": null,
+    "notes": "The host asked “Any objections?”; none were raised. Few had read the chapter yet."
+  },
+  {
+    "id": "listening-2026-12-21/raised/who-has-voted",
+    "session": "listening-2026-12-21",
+    "sessionLabel": "21 Dec 2026: Retrospective on the experiment",
+    "sessionHref": "/events/listening-2026-12-21",
+    "question": "raised",
+    "questionN": null,
+    "questionText": "Raised, not on the draft ballot",
+    "option": "who-has-voted",
+    "optionLabel": "An easy way to see whether you, and others, have voted, and recognition for early voters",
+    "origin": "participant",
+    "proposer": "Lord M.E.G.A Zion",
+    "proposerEvidence": {
+      "kind": "transcript",
+      "session": "listening-2026-12-21",
+      "at": "00:47:40",
+      "quote": "oftentimes, where I may have voted"
+    },
+    "seconders": [
+      {
+        "name": "Daveed Benjamin",
+        "kind": "support",
+        "evidence": {
+          "kind": "transcript",
+          "session": "listening-2026-12-21",
+          "at": "00:51:35",
+          "quote": "I think what you’re talking about is good"
+        }
+      }
+    ],
+    "status": "proposed",
+    "outcome": null,
+    "notes": "A public list of who has voted (participation only, never how) is already on /pads/ballot-options#voters; the host will look at it this week (00:48:26). A follow-up, not a ballot option."
+  },
+  {
+    "id": "listening-2026-12-21/raised/frameworks-review",
+    "session": "listening-2026-12-21",
+    "sessionLabel": "21 Dec 2026: Retrospective on the experiment",
+    "sessionHref": "/events/listening-2026-12-21",
+    "question": "raised",
+    "questionN": null,
+    "questionText": "Raised, not on the draft ballot",
+    "option": "frameworks-review",
+    "optionLabel": "Share Lord M.E.G.A Zion’s frameworks (Spool and agent review) for the council to review",
+    "origin": "participant",
+    "proposer": "Lord M.E.G.A Zion",
+    "proposerEvidence": {
+      "kind": "transcript",
+      "session": "listening-2026-12-21",
+      "at": "00:45:11",
+      "quote": "Spool was implemented"
+    },
+    "seconders": [],
+    "status": "proposed",
+    "outcome": null,
+    "notes": "Offered a recorded 45-minute presentation (00:53:24); the host will talk it through first, then put up a page (00:55:45). Not a ballot option."
+  },
+  {
+    "id": "listening-2026-12-21/raised/workflow-dashboard",
+    "session": "listening-2026-12-21",
+    "sessionLabel": "21 Dec 2026: Retrospective on the experiment",
+    "sessionHref": "/events/listening-2026-12-21",
+    "question": "raised",
+    "questionN": null,
+    "questionText": "Raised, not on the draft ballot",
+    "option": "workflow-dashboard",
+    "optionLabel": "A dashboard that brings each person’s workflows together for agents to use",
+    "origin": "participant",
+    "proposer": "Lord M.E.G.A Zion",
+    "proposerEvidence": {
+      "kind": "transcript",
+      "session": "listening-2026-12-21",
+      "at": "01:13:09",
+      "quote": "optimizing the workflows"
+    },
+    "seconders": [],
+    "status": "proposed",
+    "outcome": null,
+    "notes": "Reported from Room 2. Not a ballot option."
+  },
+  {
+    "id": "listening-2026-12-21/raised/progress-profile",
+    "session": "listening-2026-12-21",
+    "sessionLabel": "21 Dec 2026: Retrospective on the experiment",
+    "sessionHref": "/events/listening-2026-12-21",
+    "question": "raised",
+    "questionN": null,
+    "questionText": "Raised, not on the draft ballot",
+    "option": "progress-profile",
+    "optionLabel": "A game-style progress profile with stages, credits, certificates and badges",
+    "origin": "participant",
+    "proposer": "Lord M.E.G.A Zion",
+    "proposerEvidence": {
+      "kind": "transcript",
+      "session": "listening-2026-12-21",
+      "at": "01:18:59",
+      "quote": "select our character"
+    },
+    "seconders": [],
+    "status": "proposed",
+    "outcome": null,
+    "notes": "Not a ballot option."
+  },
+  {
+    "id": "listening-2026-12-21/raised/shared-vault",
+    "session": "listening-2026-12-21",
+    "sessionLabel": "21 Dec 2026: Retrospective on the experiment",
+    "sessionHref": "/events/listening-2026-12-21",
+    "question": "raised",
+    "questionN": null,
+    "questionText": "Raised, not on the draft ballot",
+    "option": "shared-vault",
+    "optionLabel": "A shared vault where anyone can leave work in progress",
+    "origin": "participant",
+    "proposer": "Lord M.E.G.A Zion",
+    "proposerEvidence": {
+      "kind": "transcript",
+      "session": "listening-2026-12-21",
+      "at": "01:18:59",
+      "quote": "have a vault"
+    },
+    "seconders": [],
+    "status": "proposed",
+    "outcome": null,
+    "notes": "The host said session pad uploads are not indexed and invited a mock-up (01:20:21); not counted as support. Not a ballot option."
+  },
+  {
+    "id": "listening-2026-12-21/raised/practice-rounds",
+    "session": "listening-2026-12-21",
+    "sessionLabel": "21 Dec 2026: Retrospective on the experiment",
+    "sessionHref": "/events/listening-2026-12-21",
+    "question": "raised",
+    "questionN": null,
+    "questionText": "Raised, not on the draft ballot",
+    "option": "practice-rounds",
+    "optionLabel": "Practise the cycle with many repetitions, including simulated votes",
+    "origin": "participant",
+    "proposer": "Phahsa",
+    "proposerEvidence": {
+      "kind": "transcript",
+      "session": "listening-2026-12-21",
+      "at": "01:20:59",
+      "quote": "cycling around even simulated votes"
+    },
+    "seconders": [],
+    "status": "proposed",
+    "outcome": null,
+    "notes": "Also said in Room 2 (perhaps 40 or 50 votes, Deepi’s notes). Kept out of draft question 2. Not a ballot option."
+  },
+  {
+    "id": "listening-2026-12-21/raised/engage-onboard",
+    "session": "listening-2026-12-21",
+    "sessionLabel": "21 Dec 2026: Retrospective on the experiment",
+    "sessionHref": "/events/listening-2026-12-21",
+    "question": "raised",
+    "questionN": null,
+    "questionText": "Raised, not on the draft ballot",
+    "option": "engage-onboard",
+    "optionLabel": "Design how we attract people, onboard them to governance and say what makes a full member",
+    "origin": "participant",
+    "proposer": "Rick Botelho",
+    "proposerEvidence": {
+      "kind": "transcript",
+      "session": "listening-2026-12-21",
+      "at": "00:56:20",
+      "quote": "how do you engage people"
+    },
+    "seconders": [],
+    "status": "proposed",
+    "outcome": null,
+    "notes": "Rick Botelho asked for a follow-up discussion, not a decision now. Not a ballot option."
+  },
+  {
+    "id": "listening-2026-12-21/raised/security-vetting",
+    "session": "listening-2026-12-21",
+    "sessionLabel": "21 Dec 2026: Retrospective on the experiment",
+    "sessionHref": "/events/listening-2026-12-21",
+    "question": "raised",
+    "questionN": null,
+    "questionText": "Raised, not on the draft ballot",
+    "option": "security-vetting",
+    "optionLabel": "Security and vetting: what “prospect” and “volunteer” mean, and guarding against lobbying by people with capital",
+    "origin": "participant",
+    "proposer": "Lord M.E.G.A Zion",
+    "proposerEvidence": {
+      "kind": "transcript",
+      "session": "listening-2026-12-21",
+      "at": "01:35:03",
+      "quote": "I have two proposals"
+    },
+    "seconders": [],
+    "status": "proposed",
+    "outcome": null,
+    "notes": "Put forward as a proposal at the close; no one spoke for it before the meeting ended. Not a ballot option."
+  },
+  {
+    "id": "listening-2026-12-21/raised/budget",
+    "session": "listening-2026-12-21",
+    "sessionLabel": "21 Dec 2026: Retrospective on the experiment",
+    "sessionHref": "/events/listening-2026-12-21",
+    "question": "raised",
+    "questionN": null,
+    "questionText": "Raised, not on the draft ballot",
+    "option": "budget",
+    "optionLabel": "A budget for the project, with ambassadors and events",
+    "origin": "participant",
+    "proposer": "Lord M.E.G.A Zion",
+    "proposerEvidence": {
+      "kind": "transcript",
+      "session": "listening-2026-12-21",
+      "at": "01:35:03",
+      "quote": "We have to focus on a budget"
+    },
+    "seconders": [],
+    "status": "proposed",
+    "outcome": null,
+    "notes": "The host asked for a written budget proposal for the next meeting (01:36:52); not counted as support. Not a ballot option."
   }
 ];

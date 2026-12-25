@@ -3,6 +3,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  actedItems,
+  changeLabels,
+  fullTextFromList,
+  hasMore,
+  isClipped,
+  listHasWholeText,
+  openingFilter,
+  waitingOn,
+  whatYouDid,
+  yourCall,
   countFor,
   decideHref,
   filterTodo,
@@ -78,4 +88,45 @@ test('links and progress text', () => {
   assert.equal(progressText(text), '1 of 2 co-editor approvals');
   assert.equal(progressText(mtp), '1 of 2 steering votes');
   assert.equal(isOneFromDone(glossary), false);
+});
+
+test('opens on what waits on somebody who decides; what they did is apart and says what it waits for', () => {
+  const raw = structuredClone(RAW);
+  Object.assign(raw.documents[0].items[1], { viewer_has_acted: true, viewer_decision: 'approve', co_editor_approvals: 1 });
+  raw.documents[0].items[0].approved_by = ['Laura'];
+  raw.viewer_finished = [{ id: 'eeeeeeee-5', ml_number: 'ML-Draft-008', document_title: 'Federated Auth', kind: 'text',
+    proposed_text: 'Done text', viewer_decision: 'decline', status: 'declined' }, {}];
+  const todo = normalizeV11Todo(raw);
+  assert.equal(openingFilter(todo, undefined), 'mine');
+  assert.equal(openingFilter(todo, 'all'), 'all');
+  assert.equal(openingFilter(normalizeV11Todo({}), undefined), 'all'); // signed out, or decides nothing
+  assert.equal(openingFilter(null, undefined), 'all');
+  assert.deepEqual(actedItems(todo).map((x) => x.item.id), ['bbbbbbbb-2']);
+  assert.equal(whatYouDid('approve'), 'You approved');
+  assert.equal(waitingOn(actedItems(todo)[0].item), 'waiting for 1 more approval');
+  assert.equal(yourCall(todo.documents[0].items[0]), 'Laura already approved. Yours is the last approval it needs.');
+  assert.match(yourCall(todo.documents[0].items[2]), /One member has voted/);
+  assert.equal(todo.viewerFinished.length, 1);
+  assert.equal(todo.viewerFinished[0].text, 'Done text');
+});
+
+test('Show more: when it is offered, and when the text must be read in full first', () => {
+  const clipped = `${'a'.repeat(599)}…`;
+  assert.equal(isClipped(clipped), true);
+  assert.equal(isClipped('Ends with a pause…'), false);
+  const add = { kind: 'glossary', originalText: '## Glossary', proposedText: '**Overlay**: A layer.' };
+  const edit = { ...add, originalText: '**Overlay**: Old.' };
+  const removal = { ...edit, proposedText: '' };
+  const text = { kind: 'text', originalText: 'Old', proposedText: 'New' };
+  assert.deepEqual([add, edit, removal, text].map(hasMore), [false, true, false, true]);
+  assert.equal(hasMore({ ...add, proposedText: `**Overlay**: ${'b'.repeat(300)}` }), true);
+  assert.equal(listHasWholeText(edit), true);
+  assert.equal(listHasWholeText({ ...add, proposedText: clipped }), false);
+  assert.equal(listHasWholeText({ ...edit, rationale: 'Cut…' }), false);
+  assert.equal(fullTextFromList({ ...edit, rationale: 'Clearer' }).rationale, 'Clearer');
+  assert.equal(listHasWholeText(text), false); // its paragraphs may have been joined
+  assert.deepEqual(changeLabels(fullTextFromList(add).changes[0]), { was: null, now: 'New term' });
+  assert.deepEqual(changeLabels(fullTextFromList(edit).changes[0]), { was: 'Now', now: 'Proposed' });
+  assert.deepEqual(changeLabels(fullTextFromList(removal).changes[0]), { was: 'Removes', now: null });
+  assert.equal(changeLabels({ mode: 'insert_after', original: 'x', proposed: 'y' }).was, 'Goes in after this passage');
 });

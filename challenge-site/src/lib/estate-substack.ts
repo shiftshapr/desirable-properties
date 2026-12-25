@@ -36,6 +36,8 @@ export const SUBSTACK_PUBLICATIONS: Record<SubstackPubKey, SubstackPublication> 
 /**
  * Site → publication, by host suffix (owner, 2026-12-10). `www.`, `staging.` and other subdomains match their apex,
  * so hub.themetalayer.org and staging.desirableproperties.org follow their site. A mount can override with data-pub.
+ * This list decides where the panel shows. The follow row reads the newsletter from estate-socials.json; a test keeps
+ * the two the same.
  */
 export const SITE_PUBLICATIONS: Array<[suffix: string, pub: SubstackPubKey]> = [
   // gometa: the Meta-Layer Initiative, Bridgit, Desirable Properties, Gov Hub, Web4

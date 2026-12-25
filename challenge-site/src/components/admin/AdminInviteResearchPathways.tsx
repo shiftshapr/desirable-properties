@@ -5,13 +5,13 @@ import AdminInviteListFilters, {
   AdminInviteCompactListRow,
 } from '@/components/admin/AdminInviteListFilters';
 import {
+  adminInviteContactFilters,
   adminInviteHideContact,
   adminInviteIngestZoho,
   adminInvitePathwayApply,
   adminInvitePathwaySearch,
   adminInvitePathwayUrl,
   adminInvitePathwayZoho,
-  adminInviteProposedOrgHides,
   adminInviteSendRecords,
   type AdminInviteSendRecord,
   type InvitePathwayApplyPayload,
@@ -22,12 +22,11 @@ import {
   type ZohoContactCandidate,
 } from '@/lib/admin-invite-api';
 import {
+  buildOrgHideIndex,
   buildRecentSendIndex,
-  EMPTY_PROPOSED_ORG_HIDE_CATALOG,
   passesInviteListFilters,
-  proposedOrgHideCatalogFromEntries,
   proposedOrgHideReason,
-  type ProposedOrgHideCatalog,
+  type OrgHideList,
 } from '@/lib/dp-invite-contact-filters';
 import {
   fetchZohoInviteSelection,
@@ -194,10 +193,8 @@ export default function AdminInviteResearchPathways({
   const [excludeRecentSends, setExcludeRecentSends] = useState(false);
   const [recentSendDays, setRecentSendDays] = useState(30);
   const [hideOrgAddresses, setHideOrgAddresses] = useState(false);
+  const [orgHideList, setOrgHideList] = useState<OrgHideList | null>(null);
   const [compactView, setCompactView] = useState(false);
-  const [proposedOrgHides, setProposedOrgHides] = useState<ProposedOrgHideCatalog>(
-    EMPTY_PROPOSED_ORG_HIDE_CATALOG,
-  );
   const [expandedContactIds, setExpandedContactIds] = useState<Set<string>>(new Set());
 
   const persistZohoSelection = useCallback(
@@ -278,13 +275,10 @@ export default function AdminInviteResearchPathways({
     let cancelled = false;
     (async () => {
       try {
-        const data = await adminInviteProposedOrgHides();
-        if (cancelled || !data.ok) return;
-        setProposedOrgHides(
-          proposedOrgHideCatalogFromEntries(data.generated_at, data.entries || []),
-        );
+        const data = await adminInviteContactFilters();
+        if (!cancelled) setOrgHideList(data.orgHides || null);
       } catch {
-        if (!cancelled) setProposedOrgHides(EMPTY_PROPOSED_ORG_HIDE_CATALOG);
+        if (!cancelled) setOrgHideList(null);
       }
     })();
     return () => {
@@ -293,16 +287,17 @@ export default function AdminInviteResearchPathways({
   }, []);
 
   const sendIndex = useMemo(() => buildRecentSendIndex(sendRecords), [sendRecords]);
+  const orgHides = useMemo(() => buildOrgHideIndex(orgHideList), [orgHideList]);
 
   const listFilterOptions = useMemo(
     () => ({
       excludeRecentSends,
       recentSendDays,
       hideOrgAddresses,
+      orgHides,
       sendIndex,
-      proposedOrgHides,
     }),
-    [excludeRecentSends, recentSendDays, hideOrgAddresses, sendIndex, proposedOrgHides],
+    [excludeRecentSends, recentSendDays, hideOrgAddresses, orgHides, sendIndex],
   );
 
   function toggleExpandedContact(id: string) {
@@ -632,11 +627,10 @@ export default function AdminInviteResearchPathways({
       (zohoContacts.length > 0 || searchResults.length > 0 || urlAuthors.length > 0) ? (
         <div className="mt-4">
           <AdminInviteListFilters
-            proposedOrgHideCount={proposedOrgHides.count}
-            proposedOrgHideGeneratedAt={proposedOrgHides.generatedAt}
             excludeRecentSends={excludeRecentSends}
             recentSendDays={recentSendDays}
             hideOrgAddresses={hideOrgAddresses}
+            orgHideList={orgHideList}
             compactView={compactView}
             onExcludeRecentSendsChange={setExcludeRecentSends}
             onRecentSendDaysChange={setRecentSendDays}
@@ -746,7 +740,7 @@ export default function AdminInviteResearchPathways({
                 }
               >
                 {filteredZohoContacts.map((contact) => {
-                  const orgHideReason = proposedOrgHideReason(contact.email, proposedOrgHides);
+                  const orgHideReason = proposedOrgHideReason(contact.email, orgHides);
                   const expanded = expandedContactIds.has(contact.id);
                   const details = (
                     <>
@@ -1073,7 +1067,7 @@ export default function AdminInviteResearchPathways({
                 const authorKey = `url-${author.id}`;
                 const expanded = expandedContactIds.has(authorKey);
                 const email = author.suggested_email || author.email_candidates?.[0]?.email || '';
-                const orgHideReason = proposedOrgHideReason(email, proposedOrgHides);
+                const orgHideReason = proposedOrgHideReason(email, orgHides);
 
                 if (compactView) {
                   return (

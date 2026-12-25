@@ -140,7 +140,7 @@ const DPS = [
       'Participants control presence, filters, feeds, AI assistance, and attention so platforms optimize for human choice rather than extraction.',
     humanIssue: 'Algorithms controlling what you see',
     webProblem: 'Platforms optimize for engagement over user choice',
-    opportunity: 'Users control filters, feeds, AI, and attention',
+    opportunity: 'Participants control filters, feeds, AI, and attention',
     themeColor: '#5B8CFF',
     hero: {
       headline: 'Your attention should belong to you.',
@@ -161,7 +161,7 @@ const DPS = [
       'Engagement-maximizing feeds',
       'Opaque ranking',
       'Dark patterns',
-      'AI assistants without user control',
+      'AI assistants without participant control',
       'One-size-fits-all moderation',
       'No portable preference profiles',
     ],
@@ -184,11 +184,11 @@ const DPS = [
       { id: 'teachers', label: 'Teachers', why: 'Help learners focus without platform distraction defaults.' },
       { id: 'researchers', label: 'Researchers', why: 'Study agency-preserving interfaces instead of engagement traps.' },
       { id: 'young-people', label: 'Young people', why: 'Grow up with tools that respect autonomy, not addiction loops.' },
-      { id: 'developers', label: 'Developers', why: 'Ship products that honor user-controlled preference layers.' },
+      { id: 'developers', label: 'Developers', why: 'Ship products that honor participant-controlled preference layers.' },
     ],
     capabilities: ['attention-agency', 'presence', 'consent', 'smart-tags', 'reputation', 'context-overlays'],
     exampleDomains: [
-      { label: 'Social media', text: 'User-authored feed policies.' },
+      { label: 'Social media', text: 'Participant-authored feed policies.' },
       { label: 'Education', text: 'Focus modes that students control.' },
       { label: 'Civic tech', text: 'Participation without engagement bait.' },
       { label: 'Workplace tools', text: 'Notification and AI consent you set once.' },
@@ -483,7 +483,7 @@ const DPS = [
       ],
     },
     audiences: [
-      { id: 'everyday-users', label: 'Everyday users', why: 'Less juggling, more continuity.' },
+      { id: 'everyday-users', label: 'Everyday participants', why: 'Less juggling, more continuity.' },
       { id: 'developers', label: 'Developers', why: 'Stable interoperability targets.' },
       { id: 'enterprises', label: 'Enterprises', why: 'Compose tools without endless custom glue.' },
       { id: 'communities', label: 'Communities', why: 'Coordinate without mandating one vendor.' },
@@ -840,7 +840,7 @@ const DPS = [
       ],
     },
     audiences: [
-      { id: 'everyday-users', label: 'Everyday users', why: 'Use agents without fear of silent overreach.' },
+      { id: 'everyday-users', label: 'Everyday participants', why: 'Use agents without fear of silent overreach.' },
       { id: 'parents', label: 'Parents', why: 'Contain AI around children with clear limits.' },
       { id: 'developers', label: 'Developers', why: 'Implement standard containment hooks.' },
       { id: 'enterprises', label: 'Enterprises', why: 'Deploy agents under auditable policy.' },
@@ -1081,7 +1081,7 @@ const DPS = [
       { id: 'maintainers', label: 'Maintainers', why: 'Keep projects alive without mission betrayal.' },
       { id: 'funders', label: 'Funders', why: 'Support durable commons, not one-off demos.' },
       { id: 'governments', label: 'Governments', why: 'Treat digital public goods as infrastructure.' },
-      { id: 'users', label: 'Users', why: 'Contribute fairly to tools they depend on.' },
+      { id: 'users', label: 'Participants', why: 'Contribute fairly to tools they depend on.' },
     ],
     capabilities: ['micropayments', 'community-governance', 'reputation', 'interoperability'],
     exampleDomains: [
@@ -1286,7 +1286,7 @@ const DPS = [
     problemStory: {
       title: 'Why this matters',
       scenario:
-        'A blind user cannot access a critical video update. A meeting recording never links back to the decision thread. Each medium is a dead end.',
+        'A blind person cannot access a critical video update. A meeting recording never links back to the decision thread. Each medium is a dead end.',
       stakes: [
         'Accessibility gaps',
         'Lost cross-media context',

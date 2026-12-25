@@ -1,0 +1,109 @@
+{
+ "results": {
+  "questions": [
+   {
+    "abstain": 0,
+    "ballots": 25,
+    "key": "q1",
+    "kind": "yes_no",
+    "n": 1,
+    "options": [
+     {
+      "key": "yes",
+      "label": "Yes",
+      "votes": 24
+     },
+     {
+      "key": "no",
+      "label": "No",
+      "votes": 1
+     },
+     {
+      "key": "abstain",
+      "label": "Abstain",
+      "votes": 0
+     }
+    ],
+    "outcome": {
+     "result": "passed",
+     "yes": 24,
+     "no": 1
+    },
+    "question": "Should we set up an orientation for people new to the group: what the project is, what we are working on and why, what is asked of people and what a commitment means?"
+   },
+   {
+    "abstain": 1,
+    "ballots": 25,
+    "key": "q2",
+    "kind": "yes_no",
+    "n": 2,
+    "options": [
+     {
+      "key": "yes",
+      "label": "Yes",
+      "votes": 22
+     },
+     {
+      "key": "no",
+      "label": "No",
+      "votes": 2
+     },
+     {
+      "key": "abstain",
+      "label": "Abstain",
+      "votes": 1
+     }
+    ],
+    "outcome": {
+     "result": "passed",
+     "yes": 22,
+     "no": 2
+    },
+    "question": "Should we write down our community agreements: how we choose to be with each other, how we handle conflict, harm and repair, and what a commitment and accountability mean?"
+   },
+   {
+    "abstain": 1,
+    "ballots": 25,
+    "key": "q3",
+    "kind": "yes_no",
+    "n": 3,
+    "options": [
+     {
+      "key": "yes",
+      "label": "Yes",
+      "votes": 22
+     },
+     {
+      "key": "no",
+      "label": "No",
+      "votes": 2
+     },
+     {
+      "key": "abstain",
+      "label": "Abstain",
+      "votes": 1
+     }
+    ],
+    "outcome": {
+     "result": "passed",
+     "yes": 22,
+     "no": 2
+    },
+    "question": "Should the learning community design a replicable learning cycle on our core ideas (for example one session a month on bridges): a short presentation summed up in one picture, questions to check understanding, practice, homework and a one-pager?"
+   }
+  ],
+  "slug": "listening-2026-12-14",
+  "voters": 25,
+  "quorum": {
+   "required": 19,
+   "votingBody": 76,
+   "met": true
+  }
+ },
+ "source": {
+  "fetchedAt": "2026-12-22",
+  "note": "Snapshot of the published results of the 14 Dec ballot (read through the public ballot API). All three questions passed council screening and were voted on. Used to set the outcomes in src/data/sessions/option-provenance.ts and to test them.",
+  "publishedAt": "2026-12-21T04:05:04.248Z",
+  "url": "https://desirableproperties.org/api/ballots/listening-2026-12-14"
+ }
+}

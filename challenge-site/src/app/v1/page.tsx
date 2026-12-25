@@ -5,6 +5,8 @@ import LayeredWebVideoCarousel from '@/components/LayeredWebVideoCarousel';
 import AskDeepiPanel from '@/components/v1/AskDeepiPanel';
 import V1ReportHero from '@/components/v1/V1ReportHero';
 import { layeredWebVideosAt } from '@/data/layered-web-videos';
+import HubCards from '@/components/hubs/HubCards';
+import { HUBS } from '@/lib/hubs';
 
 export const revalidate = 0;
 
@@ -49,6 +51,19 @@ export default function V1Page() {
             </div>
           ))}
         </dl>
+      </section>
+
+      {/* The book hub's options (src/lib/hubs.ts): the header's "The book" lands here. */}
+      <section aria-labelledby="v1-hub-heading" className="border-b border-slate-800">
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+          <h2 id="v1-hub-heading" className="text-2xl font-bold text-white sm:text-3xl">
+            Read it, follow Version 1.1, help shape Version 1.2
+          </h2>
+          <p className="mt-3 max-w-2xl text-slate-400">{HUBS.book.blurb}</p>
+          <div className="mt-8">
+            <HubCards options={HUBS.book.options} headingLevel="h3" />
+          </div>
+        </div>
       </section>
 
       <section aria-labelledby="v1-fits-heading" className="border-b border-slate-800">
@@ -105,8 +120,8 @@ export default function V1Page() {
             <Link href="/steering?version=1.0" className="rounded-xl border border-slate-800 bg-slate-900/40 p-5 hover:border-cyan-600">
               <p className="font-semibold text-white">See how it was decided →</p>
               <p className="mt-2 text-sm text-slate-400">
-                Every proposal, who decided it and why, and the final text of all 28 documents. Proposals for
-                Version 1.1 open next.
+                Every proposal, who decided it and why, and the final text of all 28 documents. Version 1.1 is in
+                final review; proposals now go into Version 1.2.
               </p>
             </Link>
             <Link href="/onchain" className="rounded-xl border border-slate-800 bg-slate-900/40 p-5 hover:border-cyan-600">

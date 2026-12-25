@@ -1,3 +1,4 @@
+import { publicName } from '@/lib/public-name';
 import { NextResponse } from 'next/server';
 import { readSession } from '@/lib/auth-session';
 import { recordWorkgroupActivityEvent } from '@/lib/workgroup-activity-event-store';
@@ -38,7 +39,7 @@ export async function POST(request: Request, ctx: RouteContext) {
   }
 
   const session = await readSession();
-  const actorName = session?.displayName || session?.username || 'Visitor';
+  const actorName = publicName([session?.displayName, session?.username], 'Visitor');
   const summary = session?.userId
     ? `${actorName} downloaded ${resourceLabel}`
     : `Someone downloaded ${resourceLabel}`;

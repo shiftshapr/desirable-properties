@@ -1,8 +1,9 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { MODE_LABEL, NOTE_LIMITS, type NoteMode, type NotesView, type PublicNote } from '@/lib/meeting-notes/core';
+import { MODE_LABEL, NOTE_LIMITS, type NoteMode, type NotesView, type PublicNote, type PublicReply } from '@/lib/meeting-notes/core';
 import { LocalTime } from '@/components/time/LocalTime';
+import { linkifyText } from '@/lib/linkify-text';
 
 type Props = {
   /** The target session's date (YYYY-MM-DD), or "next". Fetched on mount, so cached pages still show it live. */
@@ -30,15 +31,21 @@ function readSent(): Sent[] {
  * Send a note to the next meeting (Daveed, 14 Dec 2026): name or anonymous, the note, and read aloud or post in
  * chat. The list below is what the host reads from before and during the meeting; the host can tick a note off and
  * hide spam with a public reason. The sender's browser keeps a private token so they can take their note back.
+ * Anyone can reply under a note (Daveed, 20 Dec 2026), named or anonymous, also after the meeting.
  */
 export default function MeetingNotes({ date, sessionLabel, initial }: Props) {
   const [view, setView] = useState<NotesView | null>(initial ?? null);
   const [name, setName] = useState('');
   const [body, setBody] = useState('');
   const [mode, setMode] = useState<NoteMode>('read');
+  const [email, setEmail] = useState('');
   const [website, setWebsite] = useState('');
   const [sent, setSent] = useState<Sent[]>([]);
   const [hideFor, setHideFor] = useState<string | null>(null);
+  const [replyFor, setReplyFor] = useState<string | null>(null);
+  const [replyName, setReplyName] = useState('');
+  const [replyBody, setReplyBody] = useState('');
+  const replyOpenedAt = useRef<number>(0);
   const [reason, setReason] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -107,6 +114,61 @@ export default function MeetingNotes({ date, sessionLabel, initial }: Props) {
   const finished = view.notes.filter((n) => n.status === 'done');
   const hidden = view.notes.filter((n) => n.status === 'hidden');
 
+  function reply(r: PublicReply, noteId: string) {
+    const own = mine(r.id);
+    if (r.status === 'hidden') {
+      return (
+        <li key={r.id} className="text-xs text-slate-400">
+          A reply was hidden by {r.hidden?.by}: {r.hidden?.reason}
+        </li>
+      );
+    }
+    return (
+      <li key={r.id} className="border-l-2 border-violet-800/60 pl-3">
+        <p className="text-xs text-slate-400">
+          <span className="text-slate-200">{r.name ?? 'Anonymous'}</span> replied (<LocalTime iso={r.createdAt} />)
+        </p>
+        <p className="mt-1 whitespace-pre-line text-slate-100">{linkifyText(r.body)}</p>
+        <div className="mt-1 flex flex-wrap gap-3 text-xs">
+          {own ? (
+            <button type="button" className="text-cyan-300 underline disabled:opacity-50" disabled={busy} onClick={() => void send({ action: 'remove-reply', id: r.id, token: own.token }, 'Your reply was taken back.')}>
+              Take back my reply
+            </button>
+          ) : null}
+          {viewer.host ? (
+            <button type="button" className="text-amber-300 underline" onClick={() => setHideFor(hideFor === r.id ? null : r.id)}>
+              Hide (spam)
+            </button>
+          ) : null}
+        </div>
+        {hideFor === r.id ? hideForm(r.id, 'hide-reply', `${noteId}-${r.id}`) : null}
+      </li>
+    );
+  }
+
+  function hideForm(id: string, action: 'hide' | 'hide-reply', key: string) {
+    return (
+      <form
+        className="mt-2 space-y-2"
+        onSubmit={async (e) => {
+          e.preventDefault();
+          if (await send({ action, id, reason }, 'Hidden. The reason is shown in its place.')) {
+            setHideFor(null);
+            setReason('');
+          }
+        }}
+      >
+        <label className="block text-sm text-slate-300" htmlFor={`note-hide-${key}`}>
+          Why hide it? Only for spam or abuse. Shown publicly with your name.
+        </label>
+        <textarea id={`note-hide-${key}`} className={field} rows={2} maxLength={NOTE_LIMITS.reasonMax} value={reason} onChange={(e) => setReason(e.target.value)} required />
+        <button type="submit" className={`${btn} bg-amber-500 text-slate-950`} disabled={busy || reason.trim().length < NOTE_LIMITS.reasonMin}>
+          Hide
+        </button>
+      </form>
+    );
+  }
+
   function item(n: PublicNote) {
     const own = mine(n.id);
     return (
@@ -116,7 +178,7 @@ export default function MeetingNotes({ date, sessionLabel, initial }: Props) {
           From <span className="text-slate-200">{n.name ?? 'Anonymous'}</span> (<LocalTime iso={n.createdAt} />)
           {n.done ? <> · {n.mode === 'read' ? 'Read' : 'Posted'} by {n.done.by}</> : null}
         </p>
-        <p className="mt-2 whitespace-pre-line text-slate-100">{n.body}</p>
+        <p className="mt-2 whitespace-pre-line text-slate-100">{linkifyText(n.body)}</p>
         <div className="mt-2 flex flex-wrap items-center gap-3 text-sm">
           {viewer.host ? (
             <>
@@ -139,25 +201,49 @@ export default function MeetingNotes({ date, sessionLabel, initial }: Props) {
             </button>
           ) : null}
         </div>
-        {hideFor === n.id ? (
-          <form
-            className="mt-2 space-y-2"
-            onSubmit={async (e) => {
-              e.preventDefault();
-              if (await send({ action: 'hide', id: n.id, reason }, 'Hidden. The reason is shown in its place.')) {
-                setHideFor(null);
-                setReason('');
-              }
-            }}
-          >
-            <label className="block text-sm text-slate-300" htmlFor={`note-hide-${n.id}`}>
-              Why hide it? Only for spam or abuse. Shown publicly with your name.
-            </label>
-            <textarea id={`note-hide-${n.id}`} className={field} rows={2} maxLength={NOTE_LIMITS.reasonMax} value={reason} onChange={(e) => setReason(e.target.value)} required />
-            <button type="submit" className={`${btn} bg-amber-500 text-slate-950`} disabled={busy || reason.trim().length < NOTE_LIMITS.reasonMin}>
-              Hide this note
+        {hideFor === n.id ? hideForm(n.id, 'hide', n.id) : null}
+        {n.replies.length ? <ul className="mt-3 space-y-3">{n.replies.map((r) => reply(r, n.id))}</ul> : null}
+        {n.status !== 'hidden' ? (
+          replyFor === n.id ? (
+            <form
+              className="mt-3 space-y-2"
+              onSubmit={async (e) => {
+                e.preventDefault();
+                if (await send({ action: 'reply', id: n.id, name: replyName, body: replyBody, website, elapsedMs: Date.now() - replyOpenedAt.current }, 'Reply added.')) {
+                  setReplyBody('');
+                  setReplyFor(null);
+                }
+              }}
+            >
+              <label className="block text-sm text-slate-300" htmlFor={`reply-body-${n.id}`}>
+                Your reply to {n.name ?? 'this note'}
+              </label>
+              <textarea id={`reply-body-${n.id}`} className={field} rows={3} maxLength={NOTE_LIMITS.replyMax} value={replyBody} onChange={(e) => setReplyBody(e.target.value)} required />
+              <label className="block text-sm text-slate-300" htmlFor={`reply-name-${n.id}`}>
+                Your name (leave empty to stay anonymous)
+              </label>
+              <input id={`reply-name-${n.id}`} className={field} maxLength={NOTE_LIMITS.nameMax} value={replyName} placeholder="Anonymous" onChange={(e) => setReplyName(e.target.value)} />
+              <div className="flex flex-wrap gap-2">
+                <button type="submit" className={`${btn} bg-violet-400 text-slate-950 hover:bg-violet-300`} disabled={busy || replyBody.trim().length < NOTE_LIMITS.replyMin}>
+                  Post reply
+                </button>
+                <button type="button" className={`${btn} border border-slate-700 text-slate-300`} onClick={() => setReplyFor(null)} disabled={busy}>
+                  Cancel
+                </button>
+              </div>
+            </form>
+          ) : (
+            <button
+              type="button"
+              className="mt-2 text-sm text-violet-300 underline hover:text-violet-200"
+              onClick={() => {
+                replyOpenedAt.current = Date.now();
+                setReplyFor(n.id);
+              }}
+            >
+              Reply{n.replies.length ? '' : ' to this note'}
             </button>
-          </form>
+          )
         ) : null}
       </li>
     );
@@ -171,10 +257,13 @@ export default function MeetingNotes({ date, sessionLabel, initial }: Props) {
           onSubmit={async (e) => {
             e.preventDefault();
             const ok = await send(
-              { action: 'add', name, body, mode, website, elapsedMs: Date.now() - shownAt.current },
+              { action: 'add', name, body, mode, email, website, elapsedMs: Date.now() - shownAt.current },
               mode === 'read' ? `Sent. The host will read it aloud at ${sessionLabel}.` : `Sent. The host will post it in the chat at ${sessionLabel}.`,
             );
-            if (ok) setBody('');
+            if (ok) {
+              setBody('');
+              setEmail('');
+            }
           }}
         >
           <div>
@@ -205,6 +294,24 @@ export default function MeetingNotes({ date, sessionLabel, initial }: Props) {
               value={name}
               placeholder={viewer.suggestedName ? `For example ${viewer.suggestedName}` : 'Anonymous'}
               onChange={(e) => setName(e.target.value)}
+            />
+          </div>
+          <div>
+            <label className="block text-sm text-slate-300" htmlFor="note-email">
+              Email me when someone replies (optional, never shown)
+            </label>
+            {viewer.signedIn ? (
+              <p className="text-xs text-slate-400">You are signed in, so replies also come to your account email unless you give another address here.</p>
+            ) : null}
+            <input
+              id="note-email"
+              type="email"
+              autoComplete="email"
+              className={field}
+              maxLength={NOTE_LIMITS.emailMax}
+              value={email}
+              placeholder="you@example.org"
+              onChange={(e) => setEmail(e.target.value)}
             />
           </div>
           {/* Honeypot: hidden from people and screen readers; bots fill it in. */}

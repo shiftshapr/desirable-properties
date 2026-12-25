@@ -6,6 +6,7 @@
 import 'server-only';
 import { NextResponse } from 'next/server';
 import { proxyGovHubJson } from '@/lib/govhub-proxy';
+import { swr } from '@/lib/swr-cache';
 import { getGovHubProxyBaseUrl } from '@/lib/web3auth-config';
 import {
   councilApiPaths,
@@ -38,13 +39,23 @@ async function govhubGet<T>(path: string, idToken?: string | null): Promise<Fetc
   }
 }
 
+/**
+ * Signed-out views are the same for everyone, so they are cached in memory (fresh 30 s, then served stale while one
+ * refresh runs; a failed read keeps the last good one). Signed-in views carry the viewer's own ballot state and are
+ * always read live; the route's loading.tsx shows at once while they load.
+ */
+function publicOrLive<T>(path: string, idToken?: string | null): Promise<Fetched<T>> {
+  if (idToken) return govhubGet<T>(path, idToken);
+  return swr(`council:${path}`, () => govhubGet<T>(path), { freshMs: 30_000, isBad: (r) => !r.ok });
+}
+
 export function fetchCouncil(idToken?: string | null) {
-  return govhubGet<CouncilDetail>(councilApiPaths().council(), idToken);
+  return publicOrLive<CouncilDetail>(councilApiPaths().council(), idToken);
 }
 
 /** The election as this viewer sees it (candidate order is the viewer's ballot order). */
 export function fetchElection(electionId: string, idToken?: string | null) {
-  return govhubGet<ElectionDetail>(councilApiPaths(electionId).election(), idToken);
+  return publicOrLive<ElectionDetail>(councilApiPaths(electionId).election(), idToken);
 }
 
 type CouncilProxyOptions = {

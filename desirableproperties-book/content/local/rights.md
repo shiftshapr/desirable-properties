@@ -1,4 +1,4 @@
-<!-- Seeded from Gov Hub ML-Draft-058 (its approved text, read on 2026-12-17). The rail sync replaces this file with the stored upload and adds its govhub-sync marker. -->
+<!-- govhub-sync: ml=ML-Draft-058 revision=00 submission=9bb795f9-e260-40b3-bfe8-ea54c4e41f78 hash=4a470148086ab18b synced=2026-12-19T11:14:03Z -->
 # **Rights: The Why Beneath the Properties**
 
 *Proposed chapter for Version 1.1 of The Layered Web, placed after the Introduction and before DP1. Draft r00, open for community review.*

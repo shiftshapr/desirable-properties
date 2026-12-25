@@ -8,8 +8,10 @@ import { viewerIsSteering } from '@/lib/steering-notes.server';
 import { fetchAckRequestSummary } from '@/lib/ack-request.server';
 import V11SteeringTodo from '@/components/steering/V11SteeringTodo';
 import { storedTitles } from '@/lib/pads/proposal-pad.server';
-import { parseFilter } from '@/lib/v11-steering-core';
+import { openingFilter } from '@/lib/v11-steering-core';
 import { loadV11Todo } from '@/lib/v11-steering.server';
+import V11SignInRefresh from '@/components/steering/V11SignInRefresh';
+import { decodeJwt } from 'jose';
 
 export const metadata: Metadata = {
   title: 'Steering – Desirable Properties',
@@ -46,6 +48,17 @@ function VersionSwitch({ version }: { version: '1.1' | '1.0' }) {
   );
 }
 
+/** True when the stored Web3Auth idToken has expired or expires within a minute (it lasts about an hour). */
+function signInTokenStale(idToken: string | undefined | null): boolean {
+  if (!idToken) return false;
+  try {
+    const exp = Number(decodeJwt(idToken).exp || 0);
+    return exp > 0 && exp * 1000 < Date.now() + 60_000;
+  } catch {
+    return false;
+  }
+}
+
 async function V11Page({ show }: { show: string | string[] | undefined }) {
   const session = await readSession();
   const [todo, titleOf] = await Promise.all([
@@ -60,7 +73,8 @@ async function V11Page({ show }: { show: string | string[] | undefined }) {
         <h1 className="mt-3 text-3xl font-bold text-white sm:text-4xl">What is left for Version 1.1</h1>
         <p className="mt-4 max-w-3xl text-base text-slate-300">
           Every proposal still open on the 24 Desirable Properties and the front matter, in one list. Each one says
-          what kind of change it is, who decides it, and how close it is to done. Glossary terms are marked in teal.
+          what kind of change it is, who decides it, and how close it is to done. If you decide, you see what is
+          waiting on you first. Glossary terms are marked in teal.
         </p>
         {session?.userId ? null : (
           <p className="mt-4 text-sm text-slate-400">
@@ -76,7 +90,8 @@ async function V11Page({ show }: { show: string | string[] | undefined }) {
           </Link>
         </p>
       </header>
-      <V11SteeringTodo todo={todo} filter={parseFilter(show)} signedIn={Boolean(session?.userId)} titleOf={titleOf} />
+      {session?.userId && signInTokenStale(session.idToken) ? <V11SignInRefresh /> : null}
+      <V11SteeringTodo todo={todo} filter={openingFilter(todo, show)} signedIn={Boolean(session?.userId)} titleOf={titleOf} />
     </main>
   );
 }

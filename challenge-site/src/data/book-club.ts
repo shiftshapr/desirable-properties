@@ -149,6 +149,28 @@ export const BOOK_CLUB = {
         'Where do the charter and the draft Rights chapter agree, and where do they pull apart?',
       ],
     },
+    {
+      // Picked by the owner on 18 Dec 2026 for the retrospective session: the closing chapter of Version 1.1, in the book after DP24 (PR #632).
+      id: '2026-12-21',
+      chapter: 'What Becomes Possible: the applications chapter',
+      startsAt: '2026-12-21T11:00:00-08:00',
+      durationMin: 20,
+      featured: [
+        {
+          label: 'What Becomes Possible: Applications Across the Properties',
+          href: `${BOOK}/applications`,
+          note: 'Proposed closing chapter for Version 1.1, approved 24 to 0 by the 30 November ballot: the Overweb substrate and three applications on it.',
+        },
+      ],
+      badgeActivities: [
+        { label: 'Read the applications chapter', href: `${BOOK}/applications`, prompt: 'One application, and the property it makes real for you' },
+        { label: 'Your question or insight for the group', prompt: 'What would you bring to the meeting?' },
+      ],
+      prompts: [
+        'Which application makes the properties feel real to you, and which property does it bring to life?',
+        'What application from your own work or community should join this chapter next?',
+      ],
+    },
   ] satisfies BookClubMeeting[] as BookClubMeeting[],
 };
 

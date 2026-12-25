@@ -102,7 +102,7 @@ export default function DraftForReview(
           {props.seconding && !props.secondingAtTop ? (
             <NeedsSecond view={props.seconding.view} draft={props.draft} turns={props.turns} signInHref={props.seconding.signInHref} />
           ) : null}
-          <DraftDecisions decisions={props.draft.decisions} turns={props.turns} title={labels.origins} />
+          <DraftDecisions decisions={props.draft.decisions} turns={props.turns} title={labels.origins} seconding={props.seconding?.view} />
           {props.screening && props.screeningAtTop ? (
             <p id="council-screening-pointer" className="scroll-mt-24 rounded-xl border border-slate-700 bg-slate-900/50 px-4 py-3 text-sm text-slate-300">
               <strong className="text-white">Council screening</strong> is open:{' '}

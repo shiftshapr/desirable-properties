@@ -21,8 +21,31 @@ export type CouncilPhase =
 export type CouncilMember = {
   name: string;
   avatar_url?: string | null;
+  basis?: string | null;
+  seated_at?: string | null;
   elected_in?: string | null;
   term_ends_at?: string | null;
+};
+
+/** A recorded council decision, e.g. the community vote that seated the interim council. */
+export type CouncilDecision = {
+  public_id: string;
+  kind: string;
+  title: string;
+  outcome?: string | null;
+  decided_on?: string | null;
+  counts?: { yes?: number; no?: number; abstain?: number; voters?: number } | null;
+  source_label?: string | null;
+  source_url?: string | null;
+  superseded_by?: string | null;
+};
+
+/** Gov Hub interest list for people who want to run at the next election (join_path is on Gov Hub). */
+export type CouncilInterestList = {
+  id: string;
+  name: string;
+  join_path: string;
+  open: boolean;
 };
 
 export type ElectionSummary = {
@@ -48,7 +71,26 @@ export type CouncilDetail = {
   site_url: string | null;
   current_members: CouncilMember[];
   elections: ElectionSummary[];
+  interim?: boolean;
+  mandate_md?: string | null;
+  recent_decisions?: CouncilDecision[];
+  interest_list?: CouncilInterestList | null;
 };
+
+/** The vote that seated the sitting interim council (latest seating decision not superseded), or null. */
+export function seatingDecision(council: Pick<CouncilDetail, 'recent_decisions'> | null): CouncilDecision | null {
+  const rows = (council?.recent_decisions ?? []).filter((d) => d.kind === 'seating' && !d.superseded_by);
+  rows.sort((a, b) => String(b.decided_on ?? '').localeCompare(String(a.decided_on ?? '')));
+  return rows[0] ?? null;
+}
+
+/** "23 November 2026" from a date-only or ISO string (UTC, so a date never shifts a day). */
+export function longDate(value: string | null | undefined): string | null {
+  if (!value) return null;
+  const d = new Date(/^\d{4}-\d{2}-\d{2}$/.test(value) ? `${value}T12:00:00Z` : value);
+  if (Number.isNaN(d.getTime())) return null;
+  return d.toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+}
 
 export type CouncilCandidate = {
   id: string;

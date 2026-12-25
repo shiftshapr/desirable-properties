@@ -3,12 +3,12 @@
   "work": "desirableproperties-book",
   "description": "Edition record of The Layered Web, generated from Gov Hub by the rail sync. Do not edit: see docs/EDITIONS.md.",
   "generatedBy": "scripts/govhub_sync_rails_from_hub.py",
-  "generatedAt": "2026-12-18T11:46:14Z",
+  "generatedAt": "2026-12-24T12:57:23Z",
   "source": {
     "kind": "govhub-api",
     "url": "https://interfacehub.net/api/doc/editions/?work=desirableproperties-book",
-    "fetchedAt": "2026-12-18T11:46:14Z",
-    "responseSha256": "8a421a0ad108b66acc03e42a1851edcd35482217a5cb5bdb305364b71f657f19"
+    "fetchedAt": "2026-12-24T12:57:23Z",
+    "responseSha256": "13c023a1cfc369cc274ce759c53dc8688e8b69de216b9ed7b184d2953267b670"
   },
   "currentEdition": "1.1",
   "liveEdition": {
@@ -937,6 +937,21 @@
           "note": null
         },
         {
+          "railKey": "rights",
+          "mlNumber": "ML-Draft-058",
+          "revision": "00",
+          "submissionId": "9bb795f9-e260-40b3-bfe8-ea54c4e41f78",
+          "sha256": "8c130daad6d4dbfff34976efef6d96b80ce79e9f51e96c80302ff03292bd7bd7",
+          "revisionEdition": "1.1",
+          "source": "govhub",
+          "localPath": "/content/local/rights.md",
+          "localSha256": "85d7188ce5e1fada2a093af62cf738815f83322b01f617e3ad168de966630e1e",
+          "archiveKey": null,
+          "archiveRev": null,
+          "inscriptionId": null,
+          "note": null
+        },
+        {
           "railKey": "dp01",
           "mlNumber": "ML-Draft-008",
           "revision": "06",
@@ -1291,6 +1306,21 @@
           "source": "govhub",
           "localPath": "/content/local/dp24.md",
           "localSha256": "4f9f4b12de1f18e2cc039f2d99477785429ac24e5352653563753250ef9f2882",
+          "archiveKey": null,
+          "archiveRev": null,
+          "inscriptionId": null,
+          "note": null
+        },
+        {
+          "railKey": "applications",
+          "mlNumber": "ML-Draft-060",
+          "revision": "00",
+          "submissionId": "cb34f7aa-7da3-49fa-b291-59d6e2a319ad",
+          "sha256": "ca9cf87dc3ace6a46e487d66382bebe207e2cd133cc16642c6d168426924ed08",
+          "revisionEdition": "1.1",
+          "source": "govhub",
+          "localPath": "/content/local/applications.md",
+          "localSha256": "61664a2045d01de4c675d800af88b625fe1f022f0687437eedd401c81e1b6e34",
           "archiveKey": null,
           "archiveRev": null,
           "inscriptionId": null,

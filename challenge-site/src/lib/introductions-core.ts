@@ -390,3 +390,8 @@ export function readOpsAttendance(body: unknown): { ok: true; attendance: Sessio
   if (names.length > 200) problems.push('Too many names.');
   return problems.length ? { ok: false, problems } : { ok: true, attendance: { session, names: names.sort(), source: clean(o.source, 80) || 'transcript speakers' } };
 }
+
+/** "Who comes" chips on the home and Community pages: only people who have come to two or more sessions, most frequent first. */
+export function repeatAttendees(attendees: Attendee[], limit = 12): Attendee[] {
+  return attendees.filter((a) => a.count >= 2).slice(0, limit);
+}

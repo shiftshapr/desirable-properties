@@ -1,5 +1,6 @@
 // Member introductions (/people): the seed says only what people said, with no email addresses, and the rules that
 // the page, the correction form and box2's job share.
+import { dropHiddenNames, nameHash } from '../src/lib/hidden-names.ts';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
@@ -158,11 +159,11 @@ test('Who comes: most frequent first, with the streak up to the latest session',
   assert.equal(rows.find((r) => r.name === 'Ann').last, 'listening-2026-11-30');
   assert.ok(!rows.some((r) => /deepi|unclear/i.test(r.name)));
   // A stored session (Zoom list) adds to the seed's speakers for that session.
-  const merged = mergeAttendance(sessions, [{ session: 'listening-2026-12-14', names: ['Ann', 'gac', 'Oman Salalah'] }]);
-  assert.deepEqual(merged.at(-1).names, ['Ann', 'Bo', 'Cy', 'Di', 'Oman Salalah', 'gac']);
-  const fixed = computeAttendance(merged, [], { aliases: { gac: 'Di' }, notPeople: ['Oman Salalah'] });
+  const merged = mergeAttendance(sessions, [{ session: 'listening-2026-12-14', names: ['Ann', 'gac', 'Room Seven'] }]);
+  assert.deepEqual(merged.at(-1).names, ['Ann', 'Bo', 'Cy', 'Di', 'Room Seven', 'gac']);
+  const fixed = computeAttendance(merged, [], { aliases: { gac: 'Di' }, notPeople: ['Room Seven'] });
   assert.equal(fixed.find((r) => r.name === 'Di').count, 1, 'an alias in the same session is one visit');
-  assert.ok(!fixed.some((r) => /gac|oman/i.test(r.name)));
+  assert.ok(!fixed.some((r) => /gac|room/i.test(r.name)));
   assert.equal(readOpsAttendance({ session: 'listening-2026-12-21', names: ['Deepi'] }).ok, false);
   assert.equal(readOpsAttendance({ session: 'bad', names: ['Ann'] }).ok, false);
   const ok = readOpsAttendance({ session: 'listening-2026-12-21', names: ['Bo', 'Ann', 'Bo', 'a@b.co'] });
@@ -177,4 +178,22 @@ test('the attendance seed matches who spoke in each transcript in the repo', () 
     for (const n of s.names) assert.ok(speakers.has(n), `${n} spoke in ${s.session}`);
     assert.ok(!s.names.some((n) => /@/.test(n)));
   }
+});
+
+test('Who comes shows only people who came to two or more sessions, most frequent first', async () => {
+  const { computeAttendance, repeatAttendees } = await import('../src/lib/introductions-core.ts');
+  const sessions = [
+    { session: 'listening-2026-11-30', names: ['Ada Lovelace', 'Once Only'], source: 't' },
+    { session: 'listening-2026-12-07', names: ['Ada Lovelace', 'Grace Hopper'], source: 't' },
+    { session: 'listening-2026-12-14', names: ['Ada Lovelace', 'Grace Hopper', 'New Person'], source: 't' },
+  ];
+  const shown = repeatAttendees(computeAttendance(sessions, []));
+  assert.deepEqual(shown.map((a) => a.name), ['Ada Lovelace', 'Grace Hopper']);
+  assert.equal(repeatAttendees(computeAttendance(sessions, []), 1).length, 1);
+});
+
+test('attendance: a name listed only by its hash is dropped, however it is written', () => {
+  const sessions = [{ session: 'listening-2026-12-14', names: ['Ann', 'Private Place', 'private  place'] }];
+  assert.deepEqual(dropHiddenNames(sessions, [nameHash('Private Place')])[0].names, ['Ann']);
+  assert.deepEqual(dropHiddenNames(sessions, [])[0].names, sessions[0].names);
 });

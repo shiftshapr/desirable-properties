@@ -562,6 +562,15 @@
           "submissionId": "04eb3200-d77f-43f0-8c2a-c20b2c405601"
         },
         {
+          "mlNumber": "ML-Draft-058",
+          "note": null,
+          "railKey": "rights",
+          "revision": "00",
+          "revisionEdition": "1.1",
+          "sha256": "8c130daad6d4dbfff34976efef6d96b80ce79e9f51e96c80302ff03292bd7bd7",
+          "submissionId": "9bb795f9-e260-40b3-bfe8-ea54c4e41f78"
+        },
+        {
           "mlNumber": "ML-Draft-008",
           "note": null,
           "railKey": "dp01",
@@ -776,6 +785,15 @@
           "revisionEdition": "1.0",
           "sha256": "b847b293b15bb7c7ee0c96674c9ca1cf3512b7b1a3b73f0a05e8f326a470bcff",
           "submissionId": "f9395232-4c96-43f4-beb1-bd87229cecf8"
+        },
+        {
+          "mlNumber": "ML-Draft-060",
+          "note": null,
+          "railKey": "applications",
+          "revision": "00",
+          "revisionEdition": "1.1",
+          "sha256": "ca9cf87dc3ace6a46e487d66382bebe207e2cd133cc16642c6d168426924ed08",
+          "submissionId": "cb34f7aa-7da3-49fa-b291-59d6e2a319ad"
         }
       ],
       "releasedAt": null,

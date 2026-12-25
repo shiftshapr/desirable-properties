@@ -40,7 +40,7 @@ test('16 Nov stays current while its ballot is open, then 23 Nov takes over', ()
   assert.equal(sameDay.href, NOV23);
   assert.equal(sameDay.upcoming, false);
   const end = currentSession(new Date('2027-01-01T00:00:00Z'));
-  assert.equal(end.href, '/events/listening-2026-12-14');
+  assert.equal(end.href, '/events/listening-2026-12-21');
   assert.equal(end.upcoming, false);
 });
 
@@ -227,10 +227,13 @@ test('Deepi context for a session carries the summary, the ballot and the transc
   assert.match(c.text, /\[01:02:03\] Host: Hello\./);
 });
 
-test('the Events menu links to the pads index', async () => {
-  const { buildSiteNavLinks, PADS_INDEX_HREF, BALLOT_OPTIONS_HREF } = await import('../src/lib/siteNav.ts');
-  const events = buildSiteNavLinks([], { currentSessionHref: '/roundups/2026-11-23' }).find((l) => l.label === 'Events');
-  assert.deepEqual(events.children.map((c) => c.href), ['/roundups/2026-11-23', '/events', '/calendar', PADS_INDEX_HREF, BALLOT_OPTIONS_HREF]);
+test('the This week menu starts with the current session and ends with its hub', async () => {
+  const { buildSiteNavLinks } = await import('../src/lib/siteNav.ts');
+  const week = buildSiteNavLinks({ currentSessionHref: '/roundups/2026-11-23' }).find((l) => l.label === 'This week');
+  assert.equal(week.children[0].href, '/roundups/2026-11-23');
+  assert.equal(week.children[0].label, 'Current session');
+  assert.equal(week.children.at(-1).href, '/this-week');
+  assert.ok(week.children.length <= 6);
 });
 
 test('every listening session from 23 Nov on has its own review Google Doc (never shared between sessions)', () => {

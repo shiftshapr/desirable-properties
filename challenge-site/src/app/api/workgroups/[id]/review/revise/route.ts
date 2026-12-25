@@ -1,3 +1,4 @@
+import { publicName } from '@/lib/public-name';
 import { NextResponse } from 'next/server';
 import { readSession } from '@/lib/auth-session';
 import { extractDpId, GOVHUB_PUBLIC_BASE_URL } from '@/lib/govhub';
@@ -72,7 +73,7 @@ export async function POST(request: Request, ctx: RouteContext) {
     return NextResponse.json({ error: result.error || 'Gov Hub update failed' }, { status: result.status || 502 });
   }
 
-  const actorName = session.displayName || session.username || 'Co-editor';
+  const actorName = publicName([session.displayName, session.username], 'Co-editor');
   const wgRes = await fetch(`${GOVHUB_PUBLIC_BASE_URL}/api/workgroups/${encodeURIComponent(workgroupId)}/`, {
     cache: 'no-store',
     headers: { Accept: 'application/json' },
@@ -86,7 +87,9 @@ export async function POST(request: Request, ctx: RouteContext) {
     eventType: 'review_revise',
     actorUserId: session.userId,
     actorName,
-    summary: `${actorName} revised a Review proposal and approved the new version (waiting for the other co-editor)`,
+    summary: result.data.steering_vote
+      ? `${actorName} revised a Review proposal and voted to accept the new version (waiting for a second steering member)`
+      : `${actorName} revised a Review proposal and approved the new version (waiting for the other co-editor)`,
     detail: { proposalId, draftRef, href: `/workgroups/${workgroupId}?tab=review` },
   });
 

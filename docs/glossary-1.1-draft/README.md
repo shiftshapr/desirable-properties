@@ -2,17 +2,23 @@
 
 Machine drafts for review, generated 5 December 2026 by `scripts/dp_glossary_draft.py` from the chapter text as synced from Gov Hub on 21 November (desirable-properties `91e7f028`). Nothing here has been proposed to Gov Hub yet. How this is meant to work is in [`docs/DP-GLOSSARY-1.1-DESIGN.md`](../DP-GLOSSARY-1.1-DESIGN.md).
 
-Every definition in a chapter block is lifted word for word from its chapter. A check found all 444 verbatim in the chapter text. Co-editors still need to rewrite each one in plain language. The only exceptions are the machine-drafted definitions described below, which are labelled as such.
+**Nothing in this folder is a reviewed definition.** Every entry is a machine-extracted candidate, not reviewed: it needs a co-editor's wording. Text lifted word for word from a chapter is not a definition just because it is verbatim. Review of the 444 chapter entries filed to Gov Hub on 6 December found about 300 of them wrong: step names ("Attach provenance"), example labels ("Voice example"), schema fields ("Learnerid"), action items ("Define reporting formats"), "X vs. Y" tension pairs, open questions, definitions cut off before a list ("Appropriate safeguards may include."), definitions that restate the term, MUST/SHOULD requirements and title-case headwords.
+
+Since then the generator only puts an entry in a block when it passes a form check (`scripts/glossary_form.py`) and was not lifted from a list item, table row, numbered step, section heading or a list of mechanisms, measures or questions. Everything else stays on the review sheet as *Needs a definition*, with the reasons. Even an entry that passes is only a candidate: a person reviews and rewords each one before it is filed. The blocks open with a comment saying so, and Gov Hub's seeding script refuses to file entries that fail the same check (once its matching change in interface-gov-hub is merged).
+
+**The block files committed here are from the 5 December run, before that check.** Do not file them. Regenerated from the chapter text synced to this repo (17 Dec), the chapter blocks hold 1 candidate in all (DP22, Reality anchors) and the front-matter block its 6 machine-drafted terms; the rest are on the sheets for co-editors to define.
 
 ## Files
 
-- `dpN-glossary-block.md`: the chapter's `## Glossary` section, ready to propose. Explicitly defined terms only, in alphabetical order. These would seed the chapter's glossary bundle on its Glossary tab.
-- `dpN-glossary.md`: the review sheet. Every candidate is listed with its section, its source, the other chapters that use it, and accept/edit/drop boxes. *Usage in context* entries need a definition written before they can be proposed.
+- `dpN-glossary-block.md`: machine-extracted candidates for the chapter's `## Glossary` section, in alphabetical order: only entries that passed the form check. Not reviewed. A co-editor rewords and approves each one before it seeds the chapter's glossary bundle on its Glossary tab.
+- `dpN-glossary.md`: the review sheet. Every candidate is listed with its section, its source, the other chapters that use it, and accept/edit/drop boxes. *Needs a definition* entries say why they were kept out of the block and need a definition written before they can be proposed.
 - `frontmatter-glossary-block.md`: a glossary for the front matter holding the book-wide terms (Meta-Layer, Metaweb, Overweb, ML-Draft, ML-RFC, Rough consensus). **All six definitions are machine-drafted** and need co-editor review before they are proposed.
 - `glossary-rulings.json`: the owner's rulings and the machine-drafted definitions, which the generator applies on top of the chapter drafts. Edit wording here until co-editors approve it in a chapter.
 - `composite-glossary.md` / `.json`: the composite for the back of the book, merged from all 24 chapters. Never edit it by hand. The JSON follows the DP10 §5.5.1 term object.
 
-## Terms per chapter (ready-to-propose block / candidates on the sheet)
+## Terms per chapter in the 5 December files (block / candidates on the sheet)
+
+These counts are for the committed files, made before the form check. Most of the block entries would not pass it.
 
 | Chapter | Block | Sheet |
 |---|---|---|

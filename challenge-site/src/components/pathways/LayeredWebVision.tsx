@@ -3,7 +3,7 @@ import Image from 'next/image';
 const ARCHITECTURE_SRC =
   '/images/pathways/ai-human-agency/human-centered-layered-web.webp';
 const ARCHITECTURE_ALT =
-  'Diagram of a human-centered layered Web. Web resources form the underlying layer. Above them are multiple independent computational environments connected by open protocols. A user controls identity and data across environments, interoperable communities connect across layers, and people and AI agents share contextual spaces.';
+  'Diagram of a human-centered layered Web. Web resources form the underlying layer. Above them are multiple independent computational environments connected by open protocols. A participant controls identity and data across environments, interoperable communities connect across layers, and people and AI agents share contextual spaces.';
 
 const ELEMENTS: { label: string; title: string; body: string }[] = [
   {
@@ -18,7 +18,7 @@ const ELEMENTS: { label: string; title: string; body: string }[] = [
   },
   {
     label: 'Portable human agency',
-    title: 'User-controlled identity and data',
+    title: 'Participant-controlled identity and data',
     body: 'People should be able to move identity, permissions, relationships, and data among environments without being trapped inside one platform.',
   },
   {
@@ -68,7 +68,7 @@ export default function LayeredWebVision() {
           </p>
           <p>
             Web resources remain underneath as shared reference points. Above and around them,
-            multiple independent computational environments can coexist. Users can carry identity
+            multiple independent computational environments can coexist. Participants can carry identity
             and data among those environments. People and AI agents can share contextual spaces.
             Communities can interact across boundaries without becoming platform silos. Open
             protocols can allow different layers to discover, coexist, exchange context, and
@@ -91,7 +91,7 @@ export default function LayeredWebVision() {
               A human-centered layered Web:
             </strong>{' '}
             Web resources remain underneath while independent computational environments, people,
-            communities, and AI can coexist through user-controlled identity, interoperable
+            communities, and AI can coexist through participant-controlled identity, interoperable
             context, and open protocols.
           </figcaption>
         </figure>

@@ -1,0 +1,174 @@
+[
+  {
+    "id": "fava-vs-usb",
+    "eyebrow": "From Don's opening",
+    "heading": "Which one is the more powerful technology?",
+    "caption": "Don Tipping held up a fava bean next to a USB drive (Catalysis 1, 1 Dec 2026). Plant one and you get about a hundred back. Each of those makes a hundred more.",
+    "alt": "One fava bean planted gives about 100 seeds, and those give about 10,000. A USB drive stays one drive.",
+    "figure": {
+      "form": "growth",
+      "stages": [
+        {
+          "count": 1,
+          "label": "1 seed"
+        },
+        {
+          "count": 100,
+          "label": "~100"
+        },
+        {
+          "count": 10000,
+          "label": "~10,000"
+        }
+      ],
+      "contrast": {
+        "count": 1,
+        "label": "USB drive: 1"
+      }
+    }
+  },
+  {
+    "id": "find-your-ring",
+    "eyebrow": "You don't have to become a farmer",
+    "heading": "Find your ring, then let it ripple",
+    "caption": "Several voices in the call said the same thing: find the one contribution you can do well, start close to home, and let it grow outward.",
+    "alt": "Four rings, from yourself at the center outward to family, community, and city and region.",
+    "figure": {
+      "form": "rings",
+      "rings": [
+        {
+          "label": "You"
+        },
+        {
+          "label": "Family",
+          "note": "salad bed"
+        },
+        {
+          "label": "Community",
+          "note": "CSA, seed swap"
+        },
+        {
+          "label": "City & region",
+          "note": "food forests, direct-from-farm"
+        }
+      ]
+    }
+  },
+  {
+    "id": "growers-ladder",
+    "eyebrow": "Start where you are",
+    "heading": "The grower's ladder",
+    "caption": "Don's advice for new gardeners: harvest small mistakes early. Start at the bottom rung, where food arrives in three to five weeks.",
+    "alt": "Three rungs. Difficult: Brussels sprouts, carrots, melons, sweet corn, peppers. Next step: tomatoes, basil, cabbage, strawberries. Easy, start here: salad crops and culinary herbs.",
+    "figure": {
+      "form": "ladder",
+      "rungs": [
+        {
+          "level": "Difficult",
+          "bars": 3,
+          "items": [
+            "Brussels sprouts",
+            "Carrots",
+            "Melons",
+            "Sweet corn",
+            "Peppers"
+          ]
+        },
+        {
+          "level": "Next step",
+          "bars": 2,
+          "items": [
+            "Tomatoes",
+            "Basil",
+            "Cabbage",
+            "Strawberries"
+          ]
+        },
+        {
+          "level": "Easy",
+          "bars": 1,
+          "start": true,
+          "items": [
+            "Arugula",
+            "Mustard",
+            "Lettuce",
+            "Cilantro",
+            "Radishes",
+            "Rosemary",
+            "Oregano",
+            "Sage"
+          ],
+          "note": "Salad crops and culinary herbs: 3 to 5 weeks from seed to plate."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gateway-tomato",
+    "eyebrow": "Don's theory",
+    "heading": "The gateway tomato",
+    "caption": "How a six-dollar-a-pound heirloom at the farmers market turns into a whole new life, in Don's words.",
+    "alt": "A chain: heirloom tomato, then basil, cabbage, strawberries, raspberries, chickens, a bigger backyard, and mini goats.",
+    "figure": {
+      "form": "flow",
+      "steps": [
+        "Heirloom tomato",
+        "Basil",
+        "Cabbage",
+        "Strawberries",
+        "Raspberries",
+        "Chickens",
+        "A bigger backyard",
+        "Mini goats"
+      ]
+    }
+  },
+  {
+    "id": "pilot-timeline",
+    "eyebrow": "The pilot",
+    "heading": "The first RegenWorld Catalysis",
+    "caption": "Don opened the conversation on 1 December, then it moved into small groups. Questions and follow-ups continue on the page.",
+    "alt": "Two steps: Tuesday 1 December, Discover and Connect, done. Now: keep talking on the page.",
+    "figure": {
+      "form": "timeline",
+      "steps": [
+        {
+          "when": "Tue 1 Dec",
+          "title": "Discover & Connect",
+          "text": "Talk, then four breakouts",
+          "state": "done"
+        },
+        {
+          "when": "Now",
+          "title": "Keep talking here",
+          "text": "In the conversation panel",
+          "state": "now"
+        }
+      ]
+    }
+  },
+  {
+    "id": "obsolete-seed-company",
+    "eyebrow": "Seeds",
+    "heading": "A seed company that becomes obsolete",
+    "caption": "The north star Don set for Siskiyou Seeds: buying seed should feel strange.",
+    "alt": "Two panels. Today: buying seed from a company. The north star: save your own seed, know someone down the road who does, or trade at a seed swap.",
+    "figure": {
+      "form": "contrast",
+      "left": {
+        "title": "Today",
+        "items": [
+          "Buying seed from a company"
+        ]
+      },
+      "right": {
+        "title": "The north star",
+        "items": [
+          "Save your own seed",
+          "Know someone down the road who does",
+          "Trade at a seed swap"
+        ]
+      }
+    }
+  }
+]

@@ -8,10 +8,12 @@ import { upcomingNoteTarget } from '@/lib/meeting-notes/store.server';
  * earliest session that has not ended (so it works during the meeting too); renders nothing when none is planned.
  * `date` pins it to one session (that session's own page).
  */
-export default function SendNoteToNextMeeting({ date, standalone = false }: { date?: string; standalone?: boolean }) {
+export default function SendNoteToNextMeeting({ date, standalone = false, skipDate }: { date?: string; standalone?: boolean; skipDate?: string }) {
   const target = upcomingNoteTarget();
   const pinned = date ?? target?.date;
   if (!pinned || (!date && !target)) return null;
+  // On a session's own page its notes already show in SessionNotes; don't show the same list twice.
+  if (skipDate && pinned === skipDate) return null;
   const label = `the ${sessionDayLabel(pinned)} session`;
   const Heading = standalone ? 'h1' : 'h2';
   return (
@@ -21,7 +23,8 @@ export default function SendNoteToNextMeeting({ date, standalone = false }: { da
       </Heading>
       <p className="mt-3 text-slate-300">
         Anyone can send a short note to the next meeting, with your name or anonymously. The host reads it aloud or
-        posts it in the meeting chat, whichever you choose. You can send one during the meeting too.
+        posts it in the meeting chat, whichever you choose. You can send one during the meeting too, and anyone can
+        reply under a note. Notes also show on that session&apos;s own page.
         {standalone ? null : (
           <>
             {' '}

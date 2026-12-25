@@ -5,6 +5,7 @@ import { readSession } from '@/lib/auth-session';
 import { isEmailAdmin } from '@/lib/dp-admin-auth';
 import { hermesUpstreamHeaders } from '@/lib/hermes-proxy';
 import { getHermesChatUrl } from '@/lib/web3auth-config';
+import { swr } from '@/lib/swr-cache';
 
 export const metadata: Metadata = {
   title: 'Contribution activity · Desirable Properties Challenge',
@@ -40,7 +41,15 @@ async function fetchContributionActivity(session?: {
     upstreamUrl.searchParams.set('public', '1');
   }
 
-  const upstream = await fetch(upstreamUrl.toString(), {
+  // The public view (everyone who is not an admin) is the same for all, so it is cached in memory (fresh 2 min,
+  // then stale while one refresh runs). The upstream call can take up to 30 s; admins always read live.
+  const read = () => readActivity(upstreamUrl.toString(), headers, isAdmin);
+  if (isAdmin) return read();
+  return swr('contribution-activity:public', read, { freshMs: 2 * 60_000, isBad: (r) => !r.ok });
+}
+
+async function readActivity(url: string, headers: Record<string, string>, isAdmin: boolean) {
+  const upstream = await fetch(url, {
     headers,
     cache: 'no-store',
     signal: AbortSignal.timeout(30000),

@@ -1,3 +1,4 @@
+import { publicName } from '@/lib/public-name';
 import { NextResponse } from 'next/server';
 import { readSession } from '@/lib/auth-session';
 import { rateStyleCheck } from '@/lib/style-check.server';
@@ -23,7 +24,7 @@ export async function POST(request: Request, ctx: RouteContext) {
   if (!body.checkId || typeof body.helpful !== 'boolean') {
     return NextResponse.json({ error: 'checkId and helpful (true|false) required' }, { status: 400 });
   }
-  const by = session.displayName || session.username || session.userId;
+  const by = publicName([session.displayName, session.username]);
   const ok = await rateStyleCheck(body.checkId, { helpful: body.helpful, by, comment: body.comment });
   return ok
     ? NextResponse.json({ ok: true })

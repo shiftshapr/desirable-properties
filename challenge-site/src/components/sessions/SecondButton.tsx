@@ -2,12 +2,14 @@
 
 import { useEffect, useState } from 'react';
 import type { SecondingView } from '@/lib/sessions/seconding-core';
+import SecondedBy from './SecondedBy';
+import { landOn, sendSecond } from './second-client';
 
 type Q = SecondingView['questions'][number];
 
 /**
- * Who has seconded one draft question, and "I second this" / "Withdraw my second" while the review is open. Re-read
- * in the browser with the visitor's own sign-in, so a cached page still shows the live list.
+ * "I second this" for one draft question that nobody has seconded yet. Re-read in the browser with the visitor's own
+ * sign-in, so a page left open still shows the live state. Once seconded, the question is on the draft ballot.
  */
 export default function SecondButton({
   slug,
@@ -49,40 +51,30 @@ export default function SecondButton({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [slug]);
 
-  async function send(action: 'second' | 'withdraw') {
+  async function second() {
     setBusy(true);
     setError(null);
-    try {
-      const res = await fetch(`/api/sessions/${encodeURIComponent(slug)}/seconds`, {
-        method: 'POST',
-        credentials: 'same-origin',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ question: initial.key, action }),
-      });
-      const json = (await res.json()) as SecondingView | { ok: false; error?: string };
-      if ('questions' in json) take(json);
-      else setError(json.error || 'That did not work. Reload the page and try again.');
-    } catch {
-      setError('Could not reach the site. Try again.');
-    } finally {
-      setBusy(false);
-    }
+    const r = await sendSecond(slug, initial.key, 'second');
+    if (r.ok) return landOn(r.view, initial.key);
+    setError(r.error);
+    setBusy(false);
   }
 
   const n = q.seconders.length;
-  const who = n ? q.seconders.map((s) => s.name).join(', ') : null;
   return (
     <div className="mt-3 border-t border-slate-800 pt-2 text-sm" aria-label={`Seconds, question ${q.n}`}>
-      <p className={n ? 'text-emerald-300' : 'text-amber-200'}>
-        {state === 'closed'
-          ? n
-            ? `Seconded during the review by ${who}: it goes to council screening and the ballot.`
-            : 'Not seconded by the end of the review: it stays off the ballot.'
-          : n
-            ? `Seconded by ${who}: it goes to council screening and the ballot.`
-            : 'Waiting for a second.'}
-      </p>
-      {state === 'open' ? (
+      {n ? (
+        // Seconded since this page was loaded: the next load lists it on the draft ballot only.
+        <p className="text-emerald-300">
+          Seconded by <SecondedBy seconders={q.seconders} />. It is now{' '}
+          <a href={`#draft-ballot-${q.key}`} className="underline underline-offset-2">on the draft ballot</a>.
+        </p>
+      ) : (
+        <p className="text-amber-200">
+          {state === 'closed' ? 'Not seconded by the end of the review: it stays off the ballot.' : 'Waiting for a second.'}
+        </p>
+      )}
+      {state === 'open' && !n ? (
         <div className="mt-2 flex flex-wrap items-center gap-3">
           {!signedIn ? (
             <a href={signInHref} className="rounded-lg bg-cyan-300 px-4 py-2 font-semibold text-slate-950 no-underline hover:bg-cyan-200">
@@ -90,20 +82,11 @@ export default function SecondButton({
             </a>
           ) : q.ownProposal ? (
             <span className="text-slate-400">This is your proposal: it needs a second from another participant.</span>
-          ) : q.mine ? (
-            <button
-              type="button"
-              disabled={busy}
-              onClick={() => void send('withdraw')}
-              className="rounded-lg border border-slate-600 px-4 py-2 font-semibold text-slate-100 hover:border-cyan-600 disabled:opacity-50"
-            >
-              Withdraw my second
-            </button>
           ) : (
             <button
               type="button"
               disabled={busy}
-              onClick={() => void send('second')}
+              onClick={() => void second()}
               className="rounded-lg bg-cyan-300 px-4 py-2 font-semibold text-slate-950 hover:bg-cyan-200 disabled:opacity-50"
             >
               I second this

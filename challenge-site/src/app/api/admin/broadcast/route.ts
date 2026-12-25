@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { broadcastCohorts } from '@/lib/admin-panel-data.server';
 import { requireDpAdmin, jsonError } from '@/lib/dp-admin-api';
 import {
   buildBroadcastAudience,
@@ -35,6 +36,13 @@ export async function GET(request: Request) {
         missingEmail: audience.length - withEmail,
       },
     });
+  }
+
+  if (view === 'cohorts') {
+    return NextResponse.json(
+      { ok: true, cohorts: broadcastCohorts() },
+      { headers: { 'Cache-Control': 'private, no-store' } },
+    );
   }
 
   if (view === 'workgroups') {

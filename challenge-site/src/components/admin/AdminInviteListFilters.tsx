@@ -1,14 +1,14 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import type { InviteListFilterOptions } from '@/lib/dp-invite-contact-filters';
+import type { InviteListFilterOptions, OrgHideList } from '@/lib/dp-invite-contact-filters';
 
 type Props = {
-  proposedOrgHideCount: number;
-  proposedOrgHideGeneratedAt: string | null;
   excludeRecentSends: boolean;
   recentSendDays: number;
   hideOrgAddresses: boolean;
+  /** null until the admin API has answered: the org filter stays off until then. */
+  orgHideList: OrgHideList | null;
   compactView: boolean;
   onExcludeRecentSendsChange: (value: boolean) => void;
   onRecentSendDaysChange: (value: number) => void;
@@ -20,11 +20,10 @@ type Props = {
 };
 
 export default function AdminInviteListFilters({
-  proposedOrgHideCount,
-  proposedOrgHideGeneratedAt,
   excludeRecentSends,
   recentSendDays,
   hideOrgAddresses,
+  orgHideList,
   compactView,
   onExcludeRecentSendsChange,
   onRecentSendDaysChange,
@@ -69,10 +68,10 @@ export default function AdminInviteListFilters({
             type="checkbox"
             checked={hideOrgAddresses}
             onChange={(e) => onHideOrgAddressesChange(e.target.checked)}
-            disabled={disabled}
+            disabled={disabled || !orgHideList}
           />
           Hide org/non-person addresses
-          <span className="text-xs text-slate-500">({proposedOrgHideCount} proposed)</span>
+          <span className="text-xs text-slate-500">{orgHideList ? `(${orgHideList.entries.length} proposed)` : '(list not loaded)'}</span>
         </label>
         <label className="flex items-center gap-2 text-sm text-slate-300">
           <input
@@ -85,11 +84,9 @@ export default function AdminInviteListFilters({
         </label>
       </div>
       <p className="mt-2 text-xs text-slate-500">
-        Org-hide list loads from server env (
-        <code className="text-slate-400">DP_INVITE_PROPOSED_ORG_HIDES_PATH</code> or{' '}
-        <code className="text-slate-400">DP_INVITE_PROPOSED_ORG_HIDE_EMAILS</code>
-        ). Review before relying on the toggle.
-        {proposedOrgHideGeneratedAt ? ` Last loaded ${proposedOrgHideGeneratedAt}.` : null}
+        {orgHideList
+          ? `Org-hide list generated ${orgHideList.generatedAt}. Review before relying on the toggle.`
+          : 'The org-hide list could not be loaded yet, so that filter is off.'}
         {showCounts ? (
           <>
             {' '}

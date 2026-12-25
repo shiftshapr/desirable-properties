@@ -1,3 +1,4 @@
+import type { OrgHideList } from '@/lib/dp-invite-contact-filters';
 import type {
   InviteDraftInput,
   InviteDraftResponse,
@@ -325,6 +326,14 @@ export async function adminInviteSendRecords(input?: {
   return parseJson(res);
 }
 
+export async function adminInviteContactFilters(): Promise<{ orgHides?: OrgHideList; error?: string }> {
+  const res = await fetch('/api/admin/invite-ai/contact-filters', {
+    credentials: 'include',
+    cache: 'no-store',
+  });
+  return parseJson(res);
+}
+
 export async function adminInviteBatchHistory(input: {
   recipient_emails: string[];
 }): Promise<{ history_by_email?: Record<string, AdminInviteSendRecord[]>; error?: string }> {
@@ -587,19 +596,3 @@ export async function adminInviteDispatchRetryFailed(): Promise<LongGapSendAllJo
   return parseJson(res);
 }
 
-export type ProposedOrgHideApiEntry = { email: string; reason?: string };
-
-export type ProposedOrgHideApiResponse = {
-  ok: boolean;
-  generated_at: string | null;
-  count: number;
-  entries: ProposedOrgHideApiEntry[];
-};
-
-export async function adminInviteProposedOrgHides(): Promise<ProposedOrgHideApiResponse> {
-  const res = await fetch('/api/admin/invite-ai/proposed-org-hides', {
-    credentials: 'include',
-    cache: 'no-store',
-  });
-  return parseJson(res);
-}

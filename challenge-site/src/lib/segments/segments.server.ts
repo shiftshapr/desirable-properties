@@ -1,8 +1,10 @@
+import { publicName } from '@/lib/public-name';
 import 'server-only';
 import { readSession } from '@/lib/auth-session';
 import { isEmailAdmin } from '@/lib/dp-admin-auth';
 import { getGovHubProxyBaseUrl } from '@/lib/web3auth-config';
 import { SEGMENT_GROUP, type SegmentDeps, type Viewer } from '@/lib/segments/segments-core';
+import { BOOK_CLUB } from '@/data/book-club';
 
 /**
  * Gov Hub calls and sign-in for "Lead a segment" (segments-core.ts). Gov Hub holds the data (/api/v1/segments/dp/);
@@ -29,7 +31,7 @@ async function viewer(): Promise<Viewer> {
   const s = await readSession();
   if (!s?.userId) return null;
   const email = s.email?.trim().toLowerCase() || null;
-  const name = (s.displayName || s.username || '').trim() || 'Member';
+  const name = publicName([s.displayName, s.username]);
   return { email, name, host: email ? await isEmailAdmin(email).catch(() => false) : false };
 }
 
@@ -47,6 +49,8 @@ export const segmentDeps: SegmentDeps = {
     return call(`/?${q}`);
   },
   act: (date, key, body) => call(`/${date}/${key}/`, { method: 'POST', body: JSON.stringify(body) }),
+  scheduledDetail: (date, key) =>
+    key === 'book_club' ? ((BOOK_CLUB.meetings as { id: string; chapter: string }[]).find((m) => m.id === date)?.chapter ?? null) : null,
   notifyHost: async (n) => {
     // Host notices and co-lead reminders go out from box2 (Zoho), which reads Gov Hub; this log is the fallback.
     console.warn(`[segments] ${n.name} stepped back from ${n.key} on ${n.date}${n.late ? ' (late)' : ''}${n.uncovered ? ' (no co-lead left)' : ''}`);

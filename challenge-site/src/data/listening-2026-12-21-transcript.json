@@ -1,0 +1,584 @@
+{
+ "source": "Zoom’s own meeting transcript of 21 December 2026 (about 100 minutes), timeline of Zoom’s meeting transcript. Speakers as Zoom named them. The breakout rooms (about 01:01 to 01:11) are not in Zoom’s transcript; Deepi’s notes of Rooms 1 and 2 are in the summary.",
+ "duration": 5981,
+ "sections": [
+  {
+   "t": 496,
+   "title": "Before the start: waiting for more people"
+  },
+  {
+   "t": 629,
+   "title": "What’s crossing our desks: the AI tools we use"
+  },
+  {
+   "t": 1349,
+   "title": "A one-prompt music video"
+  },
+  {
+   "t": 1629,
+   "title": "Today’s agenda, and moving the book club"
+  },
+  {
+   "t": 1899,
+   "title": "Retrospective: did the four-week experiment work?"
+  },
+  {
+   "t": 1988,
+   "title": "The seven phases of a weekly cycle"
+  },
+  {
+   "t": 2220,
+   "title": "What we tried"
+  },
+  {
+   "t": 2570,
+   "title": "What runs by itself, and what still needs the host"
+  },
+  {
+   "t": 2711,
+   "title": "Automation with receipts, and the vote reminder emails"
+  },
+  {
+   "t": 3380,
+   "title": "Attracting and onboarding people"
+  },
+  {
+   "t": 3540,
+   "title": "Breakout rooms: what worked and what did not"
+  },
+  {
+   "t": 4301,
+   "title": "Back from the breakout rooms"
+  },
+  {
+   "t": 4737,
+   "title": "Ideas for change: a progress profile, a vault, measurable goals"
+  },
+  {
+   "t": 5032,
+   "title": "Bringing the cycle to other communities"
+  },
+  {
+   "t": 5208,
+   "title": "The 14 December results, and what is still open"
+  },
+  {
+   "t": 5557,
+   "title": "The IGF, and IOD Nations"
+  },
+  {
+   "t": 5703,
+   "title": "Security, vetting and a budget"
+  },
+  {
+   "t": 5877,
+   "title": "Close"
+  }
+ ],
+ "turns": [
+  {
+   "id": "t-496",
+   "t": 496,
+   "speaker": "Joel Okomoli",
+   "text": "it may not make sense to do the retrospective analysis today, if it’s just the three of us, but… well, actually, Rick, I think, is on here as well. I’ve been using this idea of a pad lately, and I would definitely like to get your feedback as well on the process, and how it’s working. What do you all think? Should we wait, probably for a larger group?"
+  },
+  {
+   "id": "t-554",
+   "t": 554,
+   "speaker": "Daveed Benjamin",
+   "text": "You know me."
+  },
+  {
+   "id": "t-629",
+   "t": 629,
+   "speaker": "Daveed Benjamin",
+   "text": "So, I guess let’s wait a few minutes until Phahsa’s back, and then we can get started. What are you guys tracking? I mean, in terms of things out in the world. What’s crossing your desk and getting your interest? Or is it all Christmas?"
+  },
+  {
+   "id": "t-670",
+   "t": 670,
+   "speaker": "Leandra Preston",
+   "text": "Well, you know, mine’s what we talked about. We had a meeting, me and Daveed had a… Meeting with… and Renad, right? So we talked about some UCF things, so… I’m working on that, but like I told Daveed, that’s… I’m holding off on sending the emails, because I don’t want them to get buried, because a lot of people in my world are not… Checking work email right now this week or next week, so."
+  },
+  {
+   "id": "t-695",
+   "t": 695,
+   "speaker": "Daveed Benjamin",
+   "text": "Yeah. So."
+  },
+  {
+   "id": "t-748",
+   "t": 748,
+   "speaker": "Daveed Benjamin",
+   "text": "Okay, nice. We’re waiting a couple minutes. Phahsa did pop in and said he’d be back in several minutes, and then we’re gonna jump into the retrospective, and maybe… We’ll have to see how far we get, or how many… You know, how much we get, we may want to open it up again. at some other point for more people. I think we’re getting a few less people because of the holidays. So did you all see that people are getting upset at Claude? There’s a declawed movement now. They’re upset because Anthropic has… with its new model, they’ve said that they’re gonna prevent it, the new Opus, they’re gonna prevent it from being used. for pre-training data. And… that… That applies to everyone but them. So apparently there are people that are quite upset about that and stopping their Claude accounts, et cetera."
+  },
+  {
+   "id": "t-826",
+   "t": 826,
+   "speaker": "Leandra Preston",
+   "text": "No, I haven’t seen that yet."
+  },
+  {
+   "id": "t-854",
+   "t": 854,
+   "speaker": "Leandra Preston",
+   "text": "I was using Claude, then I got into ChatGPT, but now I went back to Claude, because I was using both: sometimes I’ll run a draft through one and then through another, and get the feedback, and I’ve been happier with Claude’s results, usually. Some things we have to use Copilot for through my work at UCF, because it’s enclosed. I’m finding I really don’t like that ChatGPT has a lot of my memory now, because I’ve done so much there, so sometimes I don’t remember who knows what. And that’s been a little tricky for me, you know? … So I use Claude preferably, but I also use ChatGPT as well, depending on what I’m doing."
+  },
+  {
+   "id": "t-987",
+   "t": 987,
+   "speaker": "Daveed Benjamin",
+   "text": "Joel, what do you use?"
+  },
+  {
+   "id": "t-993",
+   "t": 993,
+   "speaker": "Joel Okomoli",
+   "text": "Well, well, I don’t get a lot of time, so you can imagine probably for my data or something, but I must confess recently I’ve used it for my, you know, application letters. And that’s ChatGPT. I didn’t go to Claude. There’s another one. Uh, I think create, or create, or something. Uh, create, I. So, uh… that one… that was good, but… You know, if you extract 3 or 4 rounds of refining a document, then you have to pay. So then I… Uh, then I left that one and came back to ChatGPT, which comes with Microsoft, I think comes with Office 365."
+  },
+  {
+   "id": "t-1042",
+   "t": 1042,
+   "speaker": "Daveed Benjamin",
+   "text": "Yeah, I use Claude and ChatGPT and also Grok. I’ve had that problem where I’m not sure where the conversations are happening as well."
+  },
+  {
+   "id": "t-1056",
+   "t": 1056,
+   "speaker": "Daveed Benjamin",
+   "text": "And."
+  },
+  {
+   "id": "t-1066",
+   "t": 1066,
+   "speaker": "Lord M.E.G.A Zion",
+   "text": "So if you guys will give me a moment of your time. I want to divest and share with you much information. Shalom, first off. And greetings to everyone here who has arrived and invested their time. a token phrase which was given last time was there. your life currency, which is invested here. So… Oh. Uh, to Ms. Preston, I believe that we have to look at a… Overall, overall, overall. Um, view of where partnerships… are, um, seeded, and that would begin to show you a global, um, red and blue team operation. When we see where and who invested. It begins to just begins to show its own matrix now as far as Claude being. Um… held accountable, is what I call it, because of its, um, superior. focus into benchmarks and into weights that are. feasibly, um… given the title of security. However, it is, uh, limited. and one’s creation access, and that is beginning to show within people who say, hey, well, if I have to go to another platform to be able to do what I need to get done, then I see no reason to continue here. And at one point in time, I view this as a behavioral point of view, and uh… Uh, um, checks and balances systems, we begin to look at a form of… Uh, education and intuitive learning system because we’re. um, instructed in a different way, reformatted. And that’s what Claude does when, uh, neglecting a lot of our approaches. It always gives a reframing. Now, that limitation reminds me, quickly goes back to the Great Reset, when the, uh. When the… when the billionaires or the millionaires were… were, um… were like, hey, these billionaires and trillionaires are gonna be taking over now. Well, at some point in time, there was a diecast that we lived in that we didn’t want to admit to, and that’s what it is now. Who’s to say when and where our sovereignty can lie? And I would say, at one point in time, I was purchasing. Um, almost every terabyte that I can afford. Because memory is not a choice, it is for purchase. It is something that is being… and if you look at individuals who have iPhones, I live by the Android system, but… People who have iPhones live faithfully saying, hey, I ran out of memory, I’m trying to get memory. And these are devices who are, um, able to have more memory. But cloud storage and spaces for purchase, your memory, your data. has become digital to a point where you have to purchase it, and if you can’t keep up with the… with the subscription, then you no longer have, um, access to your memory. To which that you may not be able to. to sophisticatedly draft or be able to remember on your own accord. So, to say the least. with what’s happening, uh, with overall the platform usage. I use… chat, and I use Grok, which, when we look at where Claude purchased infrastructure with their data centers at SpaceX, there was a big flex saying, hey, not only can I hold the weight and real estate of Claude, but I also hold SpaceX, I also hold Tesla, I also hold. All of these automated transitions that’s being utilized around the world here, and. I have availability for more for purchase. So with that being said, well, we don’t look at Mr. Musk. as a… That’s a great conduit of access and access. availability, that is what it is. These companies. Anthropic was started from OpenAI. OpenAI was assisted and started from Elon. So when we look at that, we begin to have a bigger view. And with that, I land for now."
+  },
+  {
+   "id": "t-1336",
+   "t": 1336,
+   "speaker": "Daveed Benjamin",
+   "text": "Thank you. Oh, actually, I see Rick."
+  },
+  {
+   "id": "t-1349",
+   "t": 1349,
+   "speaker": "Rick Botelho",
+   "text": "Yeah, I’ll be very brief. I just wanted to share something that blew me out of the water. I’ve been using Manus, and it had a special offer where you could make a video. And I thought, well, what the heck, you know? It was a one-hour… and I made… the first video I made, I made to a song. I’ve left the link in the chat. And if you’re up to it, you can just play the first 30 seconds of it, just to show you what you can do. And it’s really quite impressive. Uh, if it doesn’t quite fit for today, people can just look at it in their own time, but I just wanted to share something that, uh… I was looking around for something that could create, uh, videos out of songs. And, um, this looks pretty good. I’m sure it’s gonna get a lot better, but this is pretty good. So I just wanted to share that with the group."
+  },
+  {
+   "id": "t-1402",
+   "t": 1402,
+   "speaker": "Daveed Benjamin",
+   "text": "Awesome. I can play the first 30 seconds. I’ll go ahead and share the screen. This is just an example of what can be done. So here we go. [The video plays: “Respecting women’s rights. Honoring their minds and liberty. Imagine a world without violence against women… Let every father raise his sons to honor girls and never harm.”] Uh-oh. I think I lost control of my computer. So anyway, Rick, could you tell us a little bit, was that a one-prompt video that you did, or did you tell it anything in particular?"
+  },
+  {
+   "id": "t-1481",
+   "t": 1481,
+   "speaker": "Rick Botelho",
+   "text": "All I did was just took the lyrics of the song, put it into Manus, and I said, create a visual representation of the song. That’s all I did. I tell you, I tell you, I tell you, you need to watch the whole thing. I used it in the session that I think you… I don’t think you were there at the beginning of the session that I held on Saturday, but we played the whole song and then used it for discussion purposes."
+  },
+  {
+   "id": "t-1511",
+   "t": 1511,
+   "speaker": "Daveed Benjamin",
+   "text": "Oh, yeah. No, I was there. I’ve seen. I was just saying for everyone else, yeah, you may want to click the link and check out the whole song. It’s amazing what… how the video was put together. And so it’s a one-shot prompt. That’s pretty wild."
+  },
+  {
+   "id": "t-1525",
+   "t": 1525,
+   "speaker": "Rick Botelho",
+   "text": "Mind blowing. And just imagine when it gets better and we can prompt it and put a storyline and various other things into it. Anyway, I was quite impressed with my first experience of using… this is the best video I’ve made using any AI tool, so I thought I would share the spoils. Thank you."
+  },
+  {
+   "id": "t-1559",
+   "t": 1559,
+   "speaker": "Lord M.E.G.A Zion",
+   "text": "Um, yes, I just was, uh, inspired to speak on that video, um, and how it is connected with what’s going on. There’s a wave of the matrix being responsive to the female. feminine aspect of wisdom, uh, and it’s a global shift. It’s a paradigm shift that is connected to the Aquarian age. Uh, I have a lot of… I mean, a lot of would not even begin to tip… to touch the tip of the iceberg. I have a lot of research that’s. Culturally backed, scientifically backed, that’s, um, faith-based, uh, responsive, uh, and it connects grandly with the electromagnetic phase of our moving today, and how sound waves is actually our isolating. force of our free grid energy. Nonetheless, I believe that we should really focus in on our LinkedIn assets, because I want to connect with all of my fellow colleagues here, and this video, I would love to, and I would be honored to. be able to publish or push this in any way possible."
+  },
+  {
+   "id": "t-1629",
+   "t": 1629,
+   "speaker": "Daveed Benjamin",
+   "text": "All right. Well, Rick, it sounds like you all, you and Justice, there’s a conversation that wants to be had. I guess. If people would like to, you can put your LinkedIn. In the chat, I’m going to put mine in there. I’d love to connect with all of you. Let’s see. So I’m I’m doing it. That’s a great suggestion, Justice. Um… So. All right, in. And Stefan just made it. So we actually have a nice group of folks now. Hey, Stefan. Um… We’re 27 minutes into the call. I’ll show you what I had planned, and let’s talk about how we’d like to… Kind of reshuffle things around, given… given that… It took a while for us to get a group of people here this morning. It’s wonderful that you’re here now. Let’s see. Let me go ahead and just share this screen. So, today we were gonna… Have it. three sessions, I mean, three sections, like we always do. There was gonna be an initial section… well, first, we… We could do the introductions part, which… the idea is new people, and then if there’s someone who has something that’s changed, that they… they would speak for 30 30 seconds and introduce themselves, or, like I said, something’s changed. Uh, then the retrospective, the… the big sections were gonna be retrospective on the experiment. We did a 4-week experiment. Um… And… we need to… to debrief from it. So that’s… that was one section. Then the next section was the results from the December 14 ballot, and then, uh, noting any follow-up that’s needed from things that were already decided, and then also. any input for next week’s ballot. I’m not sure that we have any proposals for next week’s ballot at the moment. I think it’s open at the moment. And then the… so that was Section 2, and then Section 3 was going to be the book club. So we… We have enough time for two 30-minute sections, or we can shorten one or more of them and do them next week. Rick, is your hand raised from before or is it raised for now?"
+  },
+  {
+   "id": "t-1816",
+   "t": 1816,
+   "speaker": "Daveed Benjamin",
+   "text": "Okay. So what do people think? How do we want to use this time today? What do you think would be most productive? We could certainly do the the ballots and. That part… Seems like it probably is worth doing. Would we want to spend time on? the debrief today, get… see how far we get, and then maybe put off the book club until next week? How many people read the applications chapter?"
+  },
+  {
+   "id": "t-1855",
+   "t": 1855,
+   "speaker": "Leandra Preston",
+   "text": "I skimmed it because I saw it a little late, but I… I could either jump in, or I’d be happy to have another week."
+  },
+  {
+   "id": "t-1867",
+   "t": 1867,
+   "speaker": "Daveed Benjamin",
+   "text": "It sounds like… what do people think about this? Let’s do the debrief, and we do the ballots, and we put off… the book club until next week, and maybe more people will get a chance to read the chapter. It’s not super long, but I think it’d be great to have a discussion around it once people have. have actually read it. Does that sound good? Any objections?"
+  },
+  {
+   "id": "t-1898",
+   "t": 1898,
+   "speaker": "Phahsa",
+   "text": "Sounds good."
+  },
+  {
+   "id": "t-1899",
+   "t": 1899,
+   "speaker": "Daveed Benjamin",
+   "text": "All right. Cool. Is there anyone who’s new? who has not introduced themselves. I think maybe we all have, or if there is anyone, speak up now, who would like to do a 30-second introduction. If not, we’re gonna move. All right. Well, let’s do the retrospective on the experiment. Did it work? Would we want to keep, change, et cetera? Um… So we’ve done four weekly cycles starting November 23rd through December. November 14th. the… each one had a different theme. The November 23rd was Gates, then we did Superintelligence 1, we did Superintelligently Wrong 2, and then we did Bridges last week. And the question is. Well, it… Did it? Did it actually work? Did these cycles? Oh. provide the continuity? Did it enable us to make decisions? Did we learn from this process? These are some of the things that maybe we want to ask ourselves about it. up. I’ll just kind of present what we have."
+  },
+  {
+   "id": "t-1988",
+   "t": 1988,
+   "speaker": "Daveed Benjamin",
+   "text": "So the way this is working is there’s seven phases to a cycle. before the meeting. Certain things happen. Then the meeting happens. We’re in the meeting right now. Once it’s been done, the meeting’s been done. The transcripts get pulled in a page that gets created for the week. We have a 48 h verification. period where people can adjust the notes to reflect what they said, because in the meeting we may talk about new proposals or options for proposals. People might say, well, I think that we should add this other option, etc. the verification period, that 48 h is for people to say, well, actually, I meant this when I said that, or something else. I just. remembered that we should actually add in another option to go into this, this particular, uh, piece, this particular ballot option. I mean, ballot. So. Once that’s done, there’s a… There’s a screening period where the steering committee or the council decides what items, what ballots move forward. So there may be five different ballots that were proposed. They each have their own different options. The steering committee or council gets the the option to. essentially object to something moving forward in the ballot, I mean, in the overall ballot, and… the reasoning here is, well, it may be that we’re just not ready to do it. And I did that last week, because. I thought, well, we had the possibility on the ballot for us to get a name, but I was… I was… Thinking that it would be better for us to. at least decide on the charter and what we are. Are we a guild? Are we a learning community? Are we a steward community? So it made sense in my mind and as a… as a steering committee member, um, I was… I was… I’m empowered. I was empowered to… to object to that… the naming moving forward. I just… Any of the steering committee members could have done it. And so I exercised that. Once this, if this, whatever this, the steering committee allows to move forward with respect to the vote, there’s a 72 hour. period. There’s reminders that go out, and once the vote closes, there’s essentially a processing step, which. closes the vote, then tallies everything up and hands it over to get ready for the next meeting. So that’s the cycle that we’ve been running, and one of the the noteworthy things to to say here is that 19 of the 26 steps. that are involved with this run by themselves. And you can see this, there’s this, also this legend that shows, well, what runs by itself, what needs my input, this basically just some. Some things that have to do with either me. doing an update of the code, or providing information that didn’t come out in the meeting, etc. And there’s several things that need my laptop. So, we’ve got a fairly autonomous cycle happening."
+  },
+  {
+   "id": "t-2220",
+   "t": 2220,
+   "speaker": "Daveed Benjamin",
+   "text": "Okay, so we’ve tried a lot of different things. In the session, we record and transcribe the Zoom session. We also have Deepi here as a note taker and a helper for the meeting. We are experimenting with that. looking to take that to the next step. I know Justice has some ideas for that, so we’re excited to make that better, but we just got started. There’s the 30-minute book club, which we’ve done several times. I think that we can improve on that. Also, this idea that proposals can be made and seconded in the room, like someone once says that, oh, well, we should add another option to this, and we’re looking for people to be seconding them in the room. But also now in the after session part. on the session pad, we’re enabling seconding as well. And that actually happened twice this last week. I think Allison seconded two proposals that. uh… that came up in the meeting, but no one else had had seconded them, and and I don’t think it was the a lack of support for the ideas, because people did speak a little bit to them. They just didn’t say that they seconded it. So we we put that in on the session pad, and people can do that now. So we have the session pads, which have the record of what was spoken. Now they have a video. It also has the ballot. We have that community verification of the draft. You can also add an idea. to the session pad that will be brought up in the next meeting. You can send a note if you’re not able to make it. You can now, uh… Um, but… volunteer to host sections of the meeting. We just put that in. I don’t know if you noticed it, but it was on the session pad as well, and now people can say that they want to volunteer either to run or co-lead the book club, the ballot part, or the intro as well as to be the. the host of the overall meeting. So, we’re looking to decentralize this, and it’d be great if. over time, people come to… to sign up to, uh, facilitate different parts of the meeting. And we have it set up so that it’d be co… basically, you would co-lead it with other people as well, if… if… more than one people want to do it. Let’s see. We have the council screening, which I talked about earlier, where they just object if there’s something that. should not move forward in their opinion. On that week, it’s certainly always available to be picked up on the next following weeks. We also tried. these different pads. So we have, uh, learning pads, idea pads, there’s these… it’s… the session pad is… is an example, but we’re now trying out new ways. To, um… keep aspects of conversations going, and enable input through these pads, and it’d be great to get some feedback on those, if that’s working. And yeah, so we’re putting the videos on YouTube and on the session pad as well. Then. with respect to the vote, we’re… we’re doing the 72 hour, and this… this was voted on by us. Emails go out when the voting opens, there’s three reminders, there’s a last call. There’s actually now… Two different lists. So there’s an active list where you get reminders to vote if you haven’t voted. And then there’s also a larger list that’s more observers. They get notified when the voting is open, and when the meeting is coming up, but they don’t get all the reminders, etc. The… there’s also, uh, text. You can sign up to get text. We… we have the WhatsApp and… and… And Signal as well, with messages going in around the vote. And… We now have vote streaks, so it keeps track of how many times you voted, and there’s a… a board, I mean, a page that has all the votes, and it also has your current streak at the bottom as well. Past process questions change the setting. So this is basically saying that. We’ve set this up so that in the event that a vote actually changes something that is considered a setting, we’ve got that done so it happens automatically. That isn’t always the case. In fact, probably less than half of the time that is the case, but… It’s nice to have. So."
+  },
+  {
+   "id": "t-2570",
+   "t": 2570,
+   "speaker": "Daveed Benjamin",
+   "text": "what runs now by itself. Um, before the meeting, we get last week’s results published, we get the results email, we get the Monday deck. With respect to the draft and the page, the draft summary and ballot gets created, the video in YouTube and on the page gets done, the verifications email goes out, the DP Heroes WhatsApp. and signal goes out. Then the screening, the the email with the verification gets closed, the corrections get made, the council screening notice. They they get told that that it’s. Their screening period is open. With respect to the vote, we get an email when it opens, we get another update, we get reminders for people who are on the active list, and then it closes out automatically. publishes the results, sends a results email, and it, uh, any of the past settings, any, in any, in the event that any of the ballot is related to a set, a setting, those automatically get implemented in next Monday’s deck. gets created. There’s some things that still need implementation. As I mentioned earlier, some of them need my laptop. There’s a couple things like merging a release. This is… merging a release means updating software. updating a piece of software on GitHub, basically. And so there’s several different things that. that still need my input, and I think. Over time, we can… Reduce this, so that it doesn’t need my laptop, hopefully, and needs less of me. like, updating software, etc. It would be great if it doesn’t require that. So, that’s where we’re moving towards. It’s not quite there yet, and just to be clear, this has not been seamless behind the scenes. There’s been a lot… oh, I see Justice. Go ahead."
+  },
+  {
+   "id": "t-2711",
+   "t": 2711,
+   "speaker": "Lord M.E.G.A Zion",
+   "text": "Um, yeah. Um, just really quick, uh, Leandra, um, there was something else that I don’t… I’m not sure if I mentioned Spool. Spool was implemented so that it would organize, keep threads, and… be able to just sophisticatedly help us with our memory, and I want to be able to share that with us, uh, with this unit as a whole. Um, Daveed, um… as far as what I keep hearing, what you’re saying, it’s a bit of a confession of I’m almost not overwhelmed, but a bit challenged with so many tasks, and if you were able to have some of them automated. the question would be, where is the authenticated receipts and, uh, reliability in these resources? And I wanna, um, share with you shape to where it would, um, the agents would just bring up to whatever window, web browser. you’re using the thread terminal, and you would just authorize, but then that will question the code reviewer, which is also a system that’s set up to make sure that these systems are, again, giving authentic, that is, with trusted OS. And I want to share all of these systems, layers, and frameworks. Uh, so that it would be able to be reviewed by the Council, and we can share these again, uh, with a partial, um, proposal that I have. I want to implement with DP, um. also to… Save a space for review and looking at all of our various platforms and being able to integrate a handoff or handshake to share with our platforms that we use once authenticated and reliable. So that we can share our recursive memory awareness and maturity, uh, throughout the various platform, and be accredited for it, uh, as we implement this in a various node systematic, uh, ecosystem approach. Um, also, um, if we could take notation into the emails, I’m kind of, like, um, frontal centered, so, like, when I’m seeing emails and I’m not sure if I’ve voted already, that’s kind of confusing, so if we can, um, adjust that within the settings there. Um…"
+  },
+  {
+   "id": "t-2851",
+   "t": 2851,
+   "speaker": "Daveed Benjamin",
+   "text": "Before you go on, I didn’t understand that. You said, what would be the adjustment?"
+  },
+  {
+   "id": "t-2860",
+   "t": 2860,
+   "speaker": "Lord M.E.G.A Zion",
+   "text": "So, oftentimes, where I may have voted, and I believe it’s just a generic, um, um, aware, uh, re-alert system blast to, like, make sure you voted, and I believe that I have voted. I have two emails, and I’m aware of the, um. the standard, um, for accountability and having several emails in the desired property… uh, desirable properties, excuse me. Um, but nonetheless, I… I received several emails throughout the duration of the voting period, and that kind of confuses me and makes me question, did I vote, or… You know, if we can kind of determine or indicate who has voted or what’s needed left, that would really, really be helpful."
+  },
+  {
+   "id": "t-2906",
+   "t": 2906,
+   "speaker": "Daveed Benjamin",
+   "text": "Okay. Okay, yeah, yeah, well, I think I’ll think about how to do that, um… Uh, this week. That when I did look into it, it said that you hadn’t voted. Did you check and did it seem like you already had or what?"
+  },
+  {
+   "id": "t-2926",
+   "t": 2926,
+   "speaker": "Lord M.E.G.A Zion",
+   "text": "Right, because when I went back, I was like, these are the same questions, and I reset it, and I was like, is this an older ballot, or… And I just kept trying to verify, and I know I sent it, and I believe I did it from both emails."
+  },
+  {
+   "id": "t-2944",
+   "t": 2944,
+   "speaker": "Daveed Benjamin",
+   "text": "Uh-huh. Okay, well, yeah, I guess I’m… I’m… I don’t know why… If you could show me, at some point, I mean, take a screenshot and show me that… At that time you hadn’t voted because you know if you if it if it actually. Because you… on the session pad, it would show that you voted. of… So, I need to… if it is the case that it’s not recognizing that you voted, I need to understand that, because it thinks it is. It thinks it understands that you voted. So you get what I’m saying? It told me that you didn’t. I sent you an email back saying it says that you didn’t. But if if it was wrong, then I you know I do. You know I do need to understand that so that we can figure out why why it’s messing up. But let’s yeah, I think we could. It sounds like what you’re suggesting, it could be useful to have a page that would just show whether you had voted or not, or are you wanting one that shows. All the votes that have come in or what? What are you thinking?"
+  },
+  {
+   "id": "t-3021",
+   "t": 3021,
+   "speaker": "Lord M.E.G.A Zion",
+   "text": "Um, probably just a mesh of the both, because it would show, like, um, and I was actually believing in future references, potentially, like an honor system, those who kind of vote early in and have the advantage of showing, um. You know, in school, we always appreciated those who show up early and show a practicality of a, you know. I just come in early and leave like kind of a statistics of what we know to be a stewardism and ethics. Um, and that could be angled later on again, but that’s what I was envisioning. Um, and because I was wanting to do that, honestly, I have set up in my Grok Team Captain system, where it brings in, using my Shake Portal, and I would review. And then say, hey, this, and I would click and modify each option, and then have it sent and deployed as I… So that’s one way I had done it, and then I went back and manually checked it, so that’s why I was trying to just verify those. And I don’t know if you. It would be a mix-up of because I have two emails, and I could try to remove one to make sure that’s not a mix-up between the data set."
+  },
+  {
+   "id": "t-3095",
+   "t": 3095,
+   "speaker": "Daveed Benjamin",
+   "text": "Yeah, let’s get you to one email, because that could be an issue, but yeah, let’s follow up on that. I think what you’re talking about is good in terms of being able to show. easily that, you know, who has voted, and people can use that to… So, yeah. to, uh, confirm. To confirm. So, in inter… I’m no longer, in terms of, um… Yeah, before it was pretty difficult to put this all together, but now we’ve got a pipeline, as you can see here, and. Having a pipeline that automatically goes through is… Very helpful, and it probably can be improved over time, but it is actually getting things to the place where it’s not very hard to manage this. which, uh, you know, is very necessary because it was so much work initially, but Justice, I would welcome your, um, your inputs on these things, and what I would… what one way we might be able to move forward with that would be to get you. access to the repo, and, you know, as you are… you could build things and just put in, uh, pull requests. And, you know, we could… you know, maybe some of them we need to vote on ahead of time, maybe some of them could be automatically brought in, because they’ve already been something that we’ve… we’ve decided on. But I don’t know. Does that sound like something that would make sense?"
+  },
+  {
+   "id": "t-3204",
+   "t": 3204,
+   "speaker": "Lord M.E.G.A Zion",
+   "text": "Absolutely, it does, but I’m kind of one who builds on scale, so I want to share these layers and frameworks, because I believe, not just confidence, because I architecturally built them, but they are sophisticatedly designed on government level, and I want each of us to be able to have usage of that, to use. all of our specific lenses within our category and metadata that we have in each of our platforms, so that we’ll be able to show, basically, like a digital resume, and how Deepi can respond with that and all of our, uh, our spool. if you will. And I want to say, to land with that, so we can continue, I offer a 45-minute presentation. consultation, please do record, because I have a lot of memory, but I can’t remember everything, so when… if you can record, please do, and it’s open, just schedule something up with me on LinkedIn, and I’m ready to share these files."
+  },
+  {
+   "id": "t-3261",
+   "t": 3261,
+   "speaker": "Daveed Benjamin",
+   "text": "So are you… are you thinking that we would do… we’d essentially offer a meeting at some other time, um, not necessarily the Monday meeting, but some other time where you would present this, and anyone… hopefully, uh, people in the group who are interested would. come to it, or is that what you’re thinking, or are you thinking about… you would like to present it at the Monday meeting?"
+  },
+  {
+   "id": "t-3287",
+   "t": 3287,
+   "speaker": "Lord M.E.G.A Zion",
+   "text": "Um, initially, I’ll hope for you and I, sometime today, we can talk, and I will prepare these files, and what I’m speaking of, you can then share them after review, and I want to, uh, have them open and available. Many of them are indeed open source, I have a lot on GitHub as well. Um, which will… it will be coming from the, uh, the many lines, and I have a few private that I want to share. Um, but that’s… that’s pretty much the goal, because having that access from each of those lens is a part of the thesis of the ROYGBIV. There’s always going to be a different lens and color spectrum, but we have to have that from the usage of everyone’s building of what they’ve learned and how they’ve used it and applied it in today’s field. And that has to be done from each and everyone’s particular platform. with the usage of this foundational extraction mode."
+  },
+  {
+   "id": "t-3345",
+   "t": 3345,
+   "speaker": "Daveed Benjamin",
+   "text": "Okay, cool. Well, you know what, we’ll put together a page for it, so that… You and I, you can send it over, or we can have a conversation, and then we’ll go ahead and we’ll put up a page that other people will be able to digest this from, and we can then see how we move forward with it."
+  },
+  {
+   "id": "t-3368",
+   "t": 3368,
+   "speaker": "Lord M.E.G.A Zion",
+   "text": "Awesome, to God be the glory."
+  },
+  {
+   "id": "t-3380",
+   "t": 3380,
+   "speaker": "Rick Botelho",
+   "text": "Yeah, Daveed, if I can just make a quick comment, because I have to go to the top of the hour. Uh, this is more of a meta comment, and something for future consideration, because I’m sort of a newbie to this, and um… I see a huge amount of potential for growth in what you’re trying to do, but one of the stumbling blocks is twofold. One is, how do you engage people, attract people to come? That’s one thing. And the second one is, um, orienting them and onboarding them to the governance process, and what does it… what does it take to become a fully-fledged member? You know, what’s the ideal member that you’re looking for who might want to participate? this is not for discussion now, this is for a discussion… we can have follow-up discussions about it, but I just wanted to put that on the table, because if you’re going to develop self-organizing, self-generating, and self-governing learning systems, it requires a fair amount of thought, the design, and how to do that. So I know you’ve already thought about it, but. It’d be worthwhile having a follow up discussion about that. Okay."
+  },
+  {
+   "id": "t-3447",
+   "t": 3447,
+   "speaker": "Daveed Benjamin",
+   "text": "Well, yeah, yeah, I’m happy to have that conversation. I want to just respond a little bit to what you just said. We’re all newbies. This is comp… I mean, this is something that we just tried for 4 weeks, you know. I’m a newbie, too. We’re all developing this, and…"
+  },
+  {
+   "id": "t-3467",
+   "t": 3467,
+   "speaker": "Rick Botelho",
+   "text": "Well, let me say non-newbies. Let’s say non-newbies, okay, rather than newbies."
+  },
+  {
+   "id": "t-3487",
+   "t": 3487,
+   "speaker": "Lord M.E.G.A Zion",
+   "text": "Yes, I’m sorry, I’m trying to navigate. I was trying to type so I wouldn’t keep just type chiming in. I believe that we need to review our assets for whatever government alignment we do have. We have to be respected with agency, government agency within the laws. I remember in school, I was like, hey, we get in trouble for stuff we weren’t knowing about. Children today need to know about these digital advancements and the practicality of what we’re doing, so within the promotion and education that we are potentially grounding, um, that’s a part of when and where we’re gonna. begin this education of what’s now going to be used as our governance tomorrow, and that starts on every grade level and, uh, age, so it’s built in. Um…"
+  },
+  {
+   "id": "t-3532",
+   "t": 3532,
+   "speaker": "Lord M.E.G.A Zion",
+   "text": "It’s a built-in system, rather than at 18, you’re rushed with all of these adult rules, you know? And that’s it."
+  },
+  {
+   "id": "t-3540",
+   "t": 3540,
+   "speaker": "Daveed Benjamin",
+   "text": "Okay, yep. All right, I’m gonna break us into breakout groups, put us into breakout groups, and… Let’s let’s have a conversation just. While you’re in the group. Talk about things that either didn’t work well or did work well, things that you think we should change, things that you think we should keep. Deepi will be recording in each one of these, and we can get it to summarize afterwards. I’m gonna go ahead and open these for… how many people do we have? So we have 8 people, let’s do… Uh, let’s do 3 groups, or actually, we can do 4 groups. Are those all people, by the way, or are those… Let’s see. I’m just, okay. Yeah, let’s do four groups. Okay. And actually, wait. Here we go. Let’s see. Okay, you all, just go ahead and… two people per group. If you can assign yourself, that would be great. I’m opening it right now. We’ll get, say, eight minutes to do this, so four minutes each. Okay."
+  },
+  {
+   "id": "t-4301",
+   "t": 4301,
+   "speaker": "Lord M.E.G.A Zion",
+   "text": "So memory, memory, memory is a big thing I hear from you, and the security of our children, because some stuff seems unsecure to me, and I’m a parent. When you’re a parent, you don’t just parent your child, you protect all babies, you know? I work with some projects with Roblox, where I’ve tried to integrate systems where we educate and keep this curriculum based. I also hold accountable GTA 6 and the simulations of what they’re teaching. Ironically, the laws have changed for criminal prosecution, but we’re not holding accountable those who teach the simulations, you know? But on that, I believe one of the questions… do you remember the title question we’re supposed to be focused on here?"
+  },
+  {
+   "id": "t-4357",
+   "t": 4357,
+   "speaker": "Daveed Benjamin",
+   "text": "Say that again?"
+  },
+  {
+   "id": "t-4360",
+   "t": 4360,
+   "speaker": "Lord M.E.G.A Zion",
+   "text": "I don’t know if there was a different title or question to focus on in each group, or…"
+  },
+  {
+   "id": "t-4366",
+   "t": 4366,
+   "speaker": "Daveed Benjamin",
+   "text": "No, no, it was the same, and we’re just looking… looking, well, what worked, what didn’t work, and it looks like the… Deepi stopped recording in the group, so if… if you all could quickly… uh… I… you know, voice the best ideas, the things that… that stood out in your group. That would be really helpful, so we can get it onto the record."
+  },
+  {
+   "id": "t-4389",
+   "t": 4389,
+   "speaker": "Lord M.E.G.A Zion",
+   "text": "Okay, cool. Well, I’ll go first. Last group, Stefan, Phahsa and I [partly unclear] were talking about how the… the curriculum and the reproduction is necessary. Phahsa pointed out how also in a certain format, the replication and reps would be able to help him hone the skill of voting and having that. that kind of like a muscle memory, if you will, with what’s going on, and that’s very secure. And then the point where we congealed it together was optimizing the workflows. That’s the biggest thing. Everyone has their individual workflow for their lens and practice of each project. Individually. So when we begin to build a potential matrix, a dashboard, where we look at all of these unlimited workflows, we begin to integrate them and have different forks and when and where they are needed by our agent usage. And that’s kind of, like, the gist of that conversation. I can’t hear you."
+  },
+  {
+   "id": "t-4458",
+   "t": 4458,
+   "speaker": "Daveed Benjamin",
+   "text": "Oh, well, thank you. Thank you for that summary. That’s great and really interesting as well. I look forward to learning more about how we could do that. From the other group, what ideas popped out? What was working? What’s not working? I heard a bit around the steering stuff. If you could vocalize that and Joel around the co-editor stuff, those are both really important comments."
+  },
+  {
+   "id": "t-4484",
+   "t": 4484,
+   "speaker": "Joel Okomoli",
+   "text": "Yeah, in that group, we had, um, Leandra and, uh, Aldo. So, we looked at, you know, the diverse ends, what doesn’t work, and what works. A few points came up. And, uh, I think there was an issue around, um, I wouldn’t say navigation, but we said the interface is kind of, um, difficult to use. Or… needs a bit of time to look into it again, because I caught everything. There is… you… there is a waiting period, and when it is over, you… you don’t get… you don’t get to know it is over, or when to move to the next task. Sure, and um. That is related to the second point, where, you know, what you’ve already done continues to show up. This is from… this was from Leandra. You know, so then when you… when you sign in, everything is there, so sometimes, you know, you do things and you… you want what is covered not to show again, so you know this is next. So there should be some level of progression. And, uh, maybe that is related to what Justice talked about earlier concerning the emails. Yeah, but on, uh, what works… Um, yes, yes. Uh, quite easy. If you like voting, it’s easy. If you… if you look… if you read the email, uh, you have a link there, and you go back to it, you get that task done in… in a minute, you know? But again, uh, Aldo mentioned that, you know, you have to have some prior interaction or attend the meeting, uh, because then, you know, you can make an informed. Uh… decision. I mean, the choices are there, but they need to relate to what was, uh… Uh, discussed. Maybe on that as a last note. I’d say, uh, the parts are good, they give a record, you know, if you missed a meeting, you’ll be able to see the conversation as well. Recording is good, uh, and I think that’s what I’ve relied on most of the time. But, uh, a week has suddenly become so short, you know. Before you are able to cover this, you realize, oh, it’s voting time. And then you vote, and you know, oh, today’s meeting day. And for that, I also have a suggestion. I think you have to have an account at… is it Luma? Or Zoom, I think? Luma. So, if you have an account there, you get reminders both ways. You get the email reminder, if you’re a bit late, you mustn’t be on WhatsApp, then you get those WhatsApp reminders. That way you’re able to keep time, because 9 o’clock is too early in the evening, and if you’re doing one thing or the other, or maybe you’re just late having a conversation after dinner. [partly unclear] 10 o’clock, so then you miss the meeting. So probably we need all these tools to use them concurrently without keeping your laptop open all the time. Thank you."
+  },
+  {
+   "id": "t-4660",
+   "t": 4660,
+   "speaker": "Daveed Benjamin",
+   "text": "Thank you, Joel. Anyone else? Anything that was missed in this recap that you want to get on the record? That we should know. And just to be clear, when you were talking about… where Leandra was talking, was saying, not sure. whether she had done something before, and you were talking about that from the Co. Those were from the steering and the co-editing perspective, and I just want to put that on the record, so that so that when it gets summarized that that’s clear. But, yeah, that’s really helpful feedback, and let’s, let’s, um… Let’s see how that ingests and can inform this process. Is there anything else that… like. is not quite working. You didn’t say in the breakout or whatever, or just an idea that you think we should consider about changing what we’re doing. You feel like this is working overall? As a first step."
+  },
+  {
+   "id": "t-4737",
+   "t": 4737,
+   "speaker": "Lord M.E.G.A Zion",
+   "text": "Is that an open question?"
+  },
+  {
+   "id": "t-4738",
+   "t": 4738,
+   "speaker": "Daveed Benjamin",
+   "text": "Yeah, I think so."
+  },
+  {
+   "id": "t-4739",
+   "t": 4739,
+   "speaker": "Lord M.E.G.A Zion",
+   "text": "Okay, um, I’m just listening at, um, some of the views, and if I were to, um, just going back, looking at some of the things we’re all familiar with, from Atari to Sega Genesis to Xbox, PlayStation. If we were to enable desirable properties, can we envision, um, if we were to select our character, select our profile, build a built profile, and what we need to do, and if that was used as a fluid forward focus. and to help out with the interface with completed stages, what was done, the whole credits of what was earned, and certificates, badges, and I’m just looking at if it were to be just… and even if for promotion, to help people understand, and. and involve themselves with what’s going on in the overweb. So… uh… I believe that looking at that, and just… just challenging some of our systems to build, we need to, first off, have a vault. We don’t have a vault where we can… I can go and share and dump off information, where everyone can dump off information, where it may not be. It’s not strictly approved for the meta-layer yet, but just kind of like some of our work and how we can use it towards the meta-layer."
+  },
+  {
+   "id": "t-4821",
+   "t": 4821,
+   "speaker": "Daveed Benjamin",
+   "text": "Okay. Yeah, well, that’s an interesting idea in terms of a vault. We do have… the ability, I think, to upload things on the session pad, but I don’t think that they go to a place that’s indexed and enables people to go back and find them and, you know, look across what was, um… uploaded over meetings and things like that, so I think there’s some work that could be done there. And, yeah, I… if you want to think a little bit more about that, maybe mock something up, that could be helpful. Phahsa?"
+  },
+  {
+   "id": "t-4859",
+   "t": 4859,
+   "speaker": "Phahsa",
+   "text": "Yeah, I mean, mine’s really quick. I just want to say that, and I was saying in the group. And it may have been said I had to, uh, step away from the computer for a second, but, uh… Reps. They… Determining what works. from what doesn’t work, I think also depends on knowing that what you’re doing, you did right, and we optimized what is right as well, like, so, like, did we reach our goal would determine whether or not, like, I just think we should be setting. specific goals of how we wanted things to turn out. Did we reach those goals? And then getting a considerable amount of reps and cycling around even simulated votes as a group so that we can become more efficient. to determine what is working, what is not working, et cetera. Yeah, like that’s because this is the first time for everybody."
+  },
+  {
+   "id": "t-4916",
+   "t": 4916,
+   "speaker": "Daveed Benjamin",
+   "text": "Maybe we should have some goals, is that what you’re saying?"
+  },
+  {
+   "id": "t-4919",
+   "t": 4919,
+   "speaker": "Phahsa",
+   "text": "What’d you say?"
+  },
+  {
+   "id": "t-4920",
+   "t": 4920,
+   "speaker": "Daveed Benjamin",
+   "text": "Goals? I mean, would that be helpful for us to determine whether it’s working?"
+  },
+  {
+   "id": "t-4924",
+   "t": 4924,
+   "speaker": "Phahsa",
+   "text": "I think so, just from… yes, yeah, like, what is our goal, and then what does it mean to be… to reach 75% of our goal? Because I think some of these things can be measurable. Um, I don’t wanna… I don’t want to resort to everything with AI simply because we’re looking for community to be participatory in this process at the greatest amount as possible, also recognizing that we need AI to parse information, to help processes move faster and more efficiently and effectively. and recognizing those things. So it’s like almost even like… like, what are the things that we need AI for, and what are the things that we need people for, and having a list of what those things are would even be helpful as well, I think, so that we can start to. I don’t know. I just think it’s good to have measurable outcomes so that we have a better idea as to whether or not we are doing something well, so that when we come back and you’re asking for our feedback, then, like, we have some, you know, we have repetitive things that we were trying to repeat that we, you know, that will allow us to. You know, benchmark what it is that we are doing. That’s all. I think benchmarking would be really, really helpful as well, because all of this is research, technically, if we’re all pioneers in this process. So this is community-based participatory research. that is taking place, in my opinion. Yeah, that’s it."
+  },
+  {
+   "id": "t-5014",
+   "t": 5014,
+   "speaker": "Daveed Benjamin",
+   "text": "Yeah, well. That’s… that’s, um… Sounds like it could be a proposal, and maybe if someone wants to second it in the meeting, or wants to second it in the session, that might be something that could move forward, I think. People might be behind that."
+  },
+  {
+   "id": "t-5032",
+   "t": 5032,
+   "speaker": "Phahsa",
+   "text": "So, okay. So to that point, Daveed, my question would be, is this. Does that mean that, um… I think something that Justice may have said, I think I heard Stefan say it as well in the group, where if we have these individual projects and stuff, and I like how this process looks, and I’m not 100% sure if it… is replicatable or not, but I might have a community that might be able to use this. Could I bring this tool. into that community, and us practice voting using the tool and stuff, like, things like that? Is that something that you’re making available to us, to be able to do that?"
+  },
+  {
+   "id": "t-5068",
+   "t": 5068,
+   "speaker": "Lord M.E.G.A Zion",
+   "text": "That’s good. I like that. I couldn’t hold my peace anymore. So what I was hearing from Phahsa was more like a stress test. We built some stuff, but we haven’t stress tested. What is the measure of outcomes? And oftentimes when I’m building, I would say reach the maximum capacity and let that ceiling be the next steps in maturity for the next. phase, okay? So, and then I want evidence, okay? So, when I’m asking for this, I have to see the receipts, but if there’s no receipts and there’s no replication or reproducibility, then it’s false, and that’s why I checked the falsifying documents. To, uh, to do so, and what you’re saying is the nodes and, uh, prototype, uh, situation of, let me begin to implement this into the, uh, uh, organizations as, as some format, so we can begin to see our work being done now."
+  },
+  {
+   "id": "t-5125",
+   "t": 5125,
+   "speaker": "Daveed Benjamin",
+   "text": "Well, I think it’s… It’s good to present this right now because last week, Stefan had put on the idea, should the learning community design a replicable learning cycle on our core ideas? And… I mean, that… that isn’t quite as going as far as what you said, um, in terms of actually bringing it into other organizations, but I’m absolutely open to that. This is something that we could… we could put out a open source. repo that would enable other other groups to to go ahead. And and just to be clear, we we adopted this, and we said, Yes, we should. We should make this into something that. that other people can take on. And part of this was to come up with a short presentation, questions to check understanding, practice. Actually, this is slightly different. Uh, so this is… this is slightly different, uh, but it’s similar, so… maybe that’s another… maybe that’s a proposal for next… next week. Um, I’m open to that. Does anyone wanna second it?"
+  },
+  {
+   "id": "t-5204",
+   "t": 5204,
+   "speaker": "Stefan Berres",
+   "text": "Yes, I will second it, but… [partly unclear]"
+  },
+  {
+   "id": "t-5205",
+   "t": 5205,
+   "speaker": "Phahsa",
+   "text": "I’m checking that. [partly unclear]"
+  },
+  {
+   "id": "t-5206",
+   "t": 5206,
+   "speaker": "Lord M.E.G.A Zion",
+   "text": "Bye. [partly unclear]"
+  },
+  {
+   "id": "t-5208",
+   "t": 5208,
+   "speaker": "Daveed Benjamin",
+   "text": "Okay, so we got seconds and thirds and probably fourths as well, huh? Okay, great. Just to be clear, we said that we want to set up an orientation for people who are new. there… there’s been a little bit of upgrade on the site. I would love for some people to… to just kind of audit it, and… and take a look at it, and see… see if it’s working. It’s, you know, have we are we are we I don’t think we’re all the way there in LaRahna. LaRahna had. I’m hoping that she will provide some input on it because that’s her area. I will reach back out to her on WhatsApp and see if she can provide some input, but I would love for some other people to also look at it at, you know, how well are we orienting people?"
+  },
+  {
+   "id": "t-5276",
+   "t": 5276,
+   "speaker": "Daveed Benjamin",
+   "text": "Okay, thank you. So that’s the first one. And you all are invited to provide input on that. And then the second one is, should we write down our community agreements? And that’s also something that she was going to have input in as well. And I know, Justice, you were going to provide some input on the orientation of people as well. Let’s. Let’s get some input. Because I know you all have some good ideas around it. I did do a little bit of a… Some work on trying to make it a little bit clearer, but I’m sure it’s not there and that your input would be very helpful. Um, so it sounds like we’ve… Got a couple proposals, um, that… for next week. Is there… are there any other things that people… think that we might want to take on for next week. I should probably also present that there’s a bunch of things that we’re working on right now, and things that probably aren’t being worked on, but if you have some extra thinking cycles that maybe, maybe you can help with."
+  },
+  {
+   "id": "t-5354",
+   "t": 5354,
+   "speaker": "Daveed Benjamin",
+   "text": "So version 1.1. The steering committee is on that right now, and we’re hoping to get everything done by December 31st. If there are people who are not on steering, who would just like to to follow along. Just go to desirableproperties.org/steering and you can see what’s happening. We talked about ambassadors. Uh, we… someone needs to… to start that. This use cases chapter, actually, that is the applications chapter, and we have a draft of it. So, uh… Yeah, we’ll talk about that in the book club next week, and certainly if people have any input from that, you can definitely mark it up. uh, rights chapter, we do have a draft of that as well. Global learning community, there’s kind of this idea that the book club could become a learning community, and um… that needs to be sussed out. I know Renad and Allison were having some meetings about that, and I’m hoping some things will… some clarity will come out of that. There’s also the what we are, you know, we need to, you know. probably say… I think it’s in the book, but we need to clarify and make sure it is in the book. Uh, it’s definitely in the chat, in the chapter, in the, excuse me, in the Metaweb Charter, um, which I don’t think we have. fully decided on, and at some point, hopefully sooner than later, I… it would be great for us to really commit to the charter, so that probably… requires people to to take a look at it, and then 2 kinds of membership. We had said, we want to have both a member and then a member member in principle, the member in principle. You don’t have to do anything. You demonstrate your alignment by what you do. The, uh, the actual member, we had talked about there being some kind of process or something that, uh, delineates who is a member. that needs to be defined, whatever that is. So. These are the things that are still open, at least that I’m tracking at the moment. Are there any other things that people think that we should be. should have on the radar, or be tracking, or proposals that they want to put in for next week? I want to mention one other thing. I think we’re right at time. I want to mention we’re getting a lot of interest from this group right here. Are you all able to see my screen? I think you are, right? Joel? You’re saying yes, or you want to say something."
+  },
+  {
+   "id": "t-5557",
+   "t": 5557,
+   "speaker": "Joel Okomoli",
+   "text": "Yeah, the IGF just ended. I didn’t meet Gael and the whole team, but from the feedback, it was a great session. We couldn’t even get time to contribute online. But I think once the report is out, we might want to also look at some of the sections that fit the concept of safety and online trust."
+  },
+  {
+   "id": "t-5570",
+   "t": 5570,
+   "speaker": "Joel Okomoli",
+   "text": "So… but I think once the report is out, we might want to also look at some of the sections that fit the concept of safety and online trust."
+  },
+  {
+   "id": "t-5588",
+   "t": 5588,
+   "speaker": "Joel Okomoli",
+   "text": "Yes, and also, day 3, there was a bit of discussion around, uh, online trust."
+  },
+  {
+   "id": "t-5595",
+   "t": 5595,
+   "speaker": "Daveed Benjamin",
+   "text": "Okay. Awesome. So this group right here is really interested in what we’re doing. They’re called. They’re international online democratic nations. They’re thinking about actually changing this to being international citizen-led democracies. They’re really interested in how people can unite online. And. essentially operate as online citizen led democracies, and they are acknowledging that the tech that we’re bringing may be the answer to some of the some of the things that they’ve been trying to. trying to do, and they’ve actually implemented Canopi. I don’t think anyone’s really done much there, but I would invite you all to go on to IOD Nations, and. Make some comments and say hi and say, hey, good to see you all here. And I don’t know, just whatever you want to say would be really helpful, I think, in terms of they’re just getting started with it. yeah, anyway, so it’s iodnations.org. I’m gonna go ahead and… and put that in the chat, and uh… yeah, we can go… we can go from there. Any questions, comments, or reflections? Anyone want to say anything before we get off? Oh, happy solstice, everybody."
+  },
+  {
+   "id": "t-5703",
+   "t": 5703,
+   "speaker": "Lord M.E.G.A Zion",
+   "text": "Okay, uh, I have two proposals. Um, it’s high time that we look into our security, and our security does tap into our vetting. What would the words prospects or volunteer mean to us, and how would we organize that? Also, um, within our security, we have to be aware, and I’m one to believe in vibrations, I’ve thought long and hard about how to speak on this, but we have to be aware when people come in with capital gains or focus to try to implement long-term, um. projective, uh, into positioning themselves almost as lobbying with, uh, with desirable properties. We have to prevent that. And also a budget. We have to focus on a budget when and where there is needed for assistance and finance. We have far too many world-renowned individuals here and in the future that where we have skills and assets that we’re not working on our workflow as in manpower. We’re looking at so many digital workflow skills and tools, but we’re not looking at our manpower like you showed the event. If we have individuals and ambassadors to be able to build in and bring in contributions or network in individual, uh, meetings and, uh, events strategically, uh, drafted with where we are, that would also help position us with, uh. With notoriety and not just for for. for, uh, acceptance, but for, uh, for congruent alignment with the… with truth, and what… kind of like what Phahsa was hinting at, like, where’s the proof? We need proof by results, and I need to bring this out to people who are ready to practice this now, so that we can begin to show our clientele. And our response in what we’re doing. And then I’ll end."
+  },
+  {
+   "id": "t-5812",
+   "t": 5812,
+   "speaker": "Daveed Benjamin",
+   "text": "Awesome. Yeah. Now, I want to be clear like. If I want to create economic opportunities for us, for all of us. Um, not not me personally, but this project, I think. you all were talking about the possibility of bringing this tech to other groups. If you were to do that, you would be… I mean, I’m totally fine with someone taking the open source tech that we’re bringing it and getting paid to implement it with another group. And just, I’d be interested to understand a little bit more about that. The budget and a budget for this project and how you think we might deploy it. So if you want to put something together that you can bring to the next meeting, that would be really interesting to me and I’m sure to some other people. Suzanne, hi!"
+  },
+  {
+   "id": "t-5877",
+   "t": 5877,
+   "speaker": "Daveed Benjamin",
+   "text": "Awesome, awesome. Anyone have anything else they want to bring to the fore before we take off? And everybody’s going to have holidays, or maybe not everybody celebrates it, but holidays here in the US. Anything you want to say?"
+  },
+  {
+   "id": "t-5919",
+   "t": 5919,
+   "speaker": "Suzanne Sincavage",
+   "text": "Grateful to you, Daveed, for all your pioneering and championing this group. I mean, it’s been an amazing year."
+  },
+  {
+   "id": "t-5927",
+   "t": 5927,
+   "speaker": "Daveed Benjamin",
+   "text": "we’re gonna have a retrospect next week, so yeah, I think it’s gonna be really interesting to see. what we’ve accomplished together, and I want to just thank you all. it’s been really amazing, because… like Rick was saying, we’re all… he said he’s… he’s a newbie. We’re all newbies in this. This is… this is all completely new, at least for me, and um… I’ve been… really enjoying… working through it with you all, and it’s just been an amazing discovery process, and I think we’re… we’re creating some really interesting things, so thank you all, and happy solstice."
+  }
+ ]
+}

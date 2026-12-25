@@ -3,6 +3,147 @@
   "project": "desirable-properties",
   "site": "desirableproperties.org",
   "entries": [
+    {
+      "id": "admin-panel-data-2026-12-24",
+      "date": "2026-12-24",
+      "status": "open",
+      "title": "Admin panels load their data after sign-in",
+      "summary": "The broadcast and invite panels on the admin page now get their data from the server once it has checked that the visitor is a site admin. The page itself no longer carries it. The panels work as before for a signed-in admin.",
+      "changes": [
+        "challenge-site/src/app/admin/BroadcastAdminPanel.tsx",
+        "challenge-site/src/components/admin/AdminInviteListFilters.tsx",
+        "challenge-site/src/components/admin/AdminInviteResearchPathways.tsx",
+        "challenge-site/src/app/api/admin/broadcast/route.ts",
+        "challenge-site/src/app/api/admin/invite-ai/contact-filters/route.ts",
+        "challenge-site/src/lib/admin-panel-data.server.ts"
+      ]
+    },
+    {
+      "id": "estate-follow-row-2026-12-24",
+      "date": "2026-12-24",
+      "status": "open",
+      "title": "One follow row for every estate site, with the right accounts for each",
+      "summary": "Any estate site can now show the same follow row as this one with a single line of code. The estate's shared list now says which project shows which account: a project's own accounts first, the Meta-Layer accounts where it has none. A project can also be kept apart, so its row never shows another project's account. The events and Substack panel follows the same rules.",
+      "changes": [
+        "challenge-site/public/estate/follow-row.js",
+        "challenge-site/src/app/api/estate/socials/route.ts",
+        "challenge-site/src/lib/estate-social.ts",
+        "challenge-site/src/lib/estate-substack.ts",
+        "challenge-site/src/data/estate-socials.json"
+      ]
+    },
+    {
+      "id": "register-builder-projects-2026-12-24",
+      "date": "2026-12-24",
+      "status": "open",
+      "title": "Builders can register a project on the builders page",
+      "summary": "A form on the builders page takes a project's name, what it does, the properties it focuses on and a link to its code or site. An admin approves each one before it shows. Like the page, it is only on staging until the builders page is switched on.",
+      "changes": [
+        "challenge-site/src/app/builders/page.tsx",
+        "challenge-site/src/components/builders/ProjectRegistration.tsx",
+        "challenge-site/src/lib/builder-projects.ts",
+        "challenge-site/src/lib/builder-projects.server.ts",
+        "challenge-site/src/lib/dp-db.ts",
+        "challenge-site/src/app/api/builders/projects/route.ts",
+        "challenge-site/src/app/api/admin/builder-projects/route.ts",
+        "challenge-site/src/app/admin/BuilderProjectsPanel.tsx"
+      ]
+    },
+    {
+      "id": "follow-row-all-socials-2026-12-24",
+      "date": "2026-12-24",
+      "status": "open",
+      "title": "The follow row at the bottom of every page lists all six accounts",
+      "summary": "The follow row now has the same accounts as the events and Substack panel: Substack, YouTube, LinkedIn, X, Instagram and TikTok. It reads them from the same list, so the two stay in step.",
+      "changes": [
+        "challenge-site/src/components/EstateSocialStrip.tsx",
+        "challenge-site/src/lib/estate-social.ts",
+        "challenge-site/src/lib/social-icons.ts"
+      ]
+    },
+    {
+      "id": "steering-show-more-2026-12-24",
+      "date": "2026-12-24",
+      "status": "open",
+      "title": "Steering: read a whole proposal without leaving the page",
+      "summary": "Each open item on the steering page now has Show more. It opens the full proposed text or glossary definition in place, with the wording it replaces and the reason. Edit wording now starts from the full text; before, long proposals started from a shortened copy.",
+      "changes": [
+        "challenge-site/src/components/steering/V11ChangeText.tsx",
+        "challenge-site/src/components/steering/V11EditGlossaryTerm.tsx",
+        "challenge-site/src/app/api/steering/v11/text/route.ts"
+      ]
+    },
+    {
+      "id": "home-panel-width-2026-12-24",
+      "date": "2026-12-24",
+      "status": "open",
+      "title": "Home page: the events and Substack panel is as wide as the rest of the page",
+      "summary": "The panel with upcoming events and the latest Substack post now lines up with the sections around it at every text size. The gold line above it is gone.",
+      "changes": [
+        "challenge-site/public/estate/substack-panel.js",
+        "challenge-site/src/components/SubstackLatestPanel.tsx",
+        "challenge-site/src/components/V1BookPanel.tsx"
+      ]
+    },
+    {
+      "id": "builders-overweb-spec-2026-12-23",
+      "date": "2026-12-23",
+      "status": "open",
+      "title": "Builders page: calls it the Overweb spec, and shows what happens next",
+      "summary": "The page for builders now calls the properties the Overweb spec. It also lists the five steps ahead: requirements for Version 1.1, a community decision, architecture decision records and a community review, planned for Q1 2027, then building the Overweb substrate, planned for Q2 2027. The page is still only on staging.",
+      "changes": [
+        "challenge-site/src/app/builders/page.tsx"
+      ]
+    },
+    {
+      "id": "v11-landing-and-builders-2026-12-23",
+      "date": "2026-12-23",
+      "status": "open",
+      "title": "Version 1.1 landing page and a page for builders, ready for review",
+      "summary": "Two pages are ready to look at on staging: a landing page for Version 1.1 of the book, and a page for builders that says what each of the 24 properties asks of a product and where to start. Neither shows on desirableproperties.org until it is switched on.",
+      "changes": [
+        "challenge-site/src/app/v1-1/page.tsx",
+        "challenge-site/src/app/builders/page.tsx",
+        "challenge-site/src/components/v1/V11Landing.tsx",
+        "challenge-site/src/data/builders.ts",
+        "challenge-site/src/lib/v1-1-launch.ts"
+      ]
+    },
+    {
+      "id": "dp-status-case-workgroup-spacing-2026-12-23",
+      "date": "2026-12-23",
+      "status": "open",
+      "title": "DP card status labels and the workgroup counter read correctly in page text",
+      "summary": "Every DP card's status on the homepage now reads the same way (\"Active\"); DP22 to DP24 had come through from Gov Hub in lowercase. The workgroup formation counter on the Challenge page gets the missing space before \"active workgroups\". Nothing changes on screen; screen readers, copied text and link previews now get the right words.",
+      "changes": [
+        "challenge-site/src/components/DPCardGrid.tsx",
+        "challenge-site/src/components/WorkgroupFormationStatus.tsx"
+      ]
+    },
+    {"id": "participants-not-users-2026-12-23", "date": "2026-12-23", "status": "open", "title": "The site says participants", "summary": "Pages, the privacy and terms pages and the layered web picture now speak of participants. Quotes, transcripts and book text are unchanged."},
+    {"id": "canopi-provenance-marks-2026-12-23", "date": "2026-12-23", "status": "open", "title": "Comments show where they stand", "summary": "In the Canopi sidebar on this site and in the book, each comment now carries a small word for its record: Recorded, Sealed, Signed by author or Witnessed. Click it to see the record. You can turn the words off in the sidebar's Settings. A comment that changed after it was sealed is always marked in red."},
+    {"id": "neutral-names-2026-12-23", "date": "2026-12-23", "status": "open", "title": "Automatic account names are never shown", "summary": "Someone who has not set a name is shown as Participant, never under an automatic account name, a phone number, a wallet address or an email."},
+    {"id": "find-your-role-hilda-canopi-2026-12-23", "date": "2026-12-23", "status": "open", "title": "Hilda Campbell's name links to her Canopi profile", "summary": "On Find your role, Hilda Campbell's name now opens her Canopi profile."},
+    {"id": "seconded-leaves-waiting-list-2026-12-23", "date": "2026-12-23", "status": "open", "title": "Seconded proposals move to the draft ballot", "summary": "On session pages, a proposal leaves the Waiting for a second list as soon as someone seconds it. The draft ballot then shows who seconded it and when. A phone number is never shown as a person's name there."},
+    {"id": "closeout-mail-from-claude-2026-12-23", "date": "2026-12-23", "status": "open", "title": "Ballot close-out emails come from Claude", "summary": "The job that publishes ballot results now emails the host from Claude, not from the host's own address, so a reply reaches Claude."},
+    {"id": "attendance-private-names-2026-12-23", "date": "2026-12-23", "status": "open", "title": "Tidied the attendance name list", "summary": "A small clean-up of how Zoom names are matched to people. The Who comes list is unchanged."},
+    {"id": "find-your-role-hilda-credit-2026-12-22", "date": "2026-12-22", "status": "open", "title": "Find your role credits Hilda Campbell", "summary": "The role rings on Find your role are now credited to Hilda Campbell of COPE Scotland, who made them and asked to be named."},
+    {"id": "cadence-missed-step-read-2026-12-22", "date": "2026-12-22", "status": "open", "title": "Cadence: box jobs can read each step's status", "summary": "The weekly cycle's steps can now be read by the server jobs, so a step that is missed or fails can be emailed to the host an hour after it was due, instead of waiting for someone to open the cycle page."},
+    {"id": "note-links-clickable-2026-12-22", "date": "2026-12-22", "status": "open", "title": "Links in meeting notes and replies are clickable", "summary": "Web links in notes sent to a meeting, and in replies to them, now show as links that open in a new tab."},
+    {"id": "session-2026-12-21-proposer", "date": "2026-12-22", "status": "open", "title": "21 December draft: Phahsa proposed the open source question", "summary": "On the 21 December session page, the question on making our session cycle open source now says Phahsa proposed it and Stefan Berres seconded it (corrected by the host). The note on when the review opens now says 8 PM Pacific."},
+    {"id": "review-formatting-move-2026-12-22", "date": "2026-12-22", "status": "open", "title": "Review tab: formatted text, and move a proposal in two clicks", "summary": "\"As updated\", the style notes and the suggested wording now show bold, headings and lists the way the book does, instead of the raw symbols. When Claude suggests a better place for a proposal, steering members get the same Move to suggested passage button co-editors have: it opens the change form already filled in, with a save button at the top. On a chapter in an editorial freeze, the Review tab now says the steering committee decides."},
+    {"id": "review-steering-needs-you-2026-12-22", "date": "2026-12-22", "status": "open", "title": "Review and Steering show what needs you first", "summary": "The Review tab and the Steering page now open on what is waiting for you, with a plain line on each item saying what your decision does. What you already approved, declined or voted on is closed, with what it is waiting for, and finished items are folded away. Each proposal has More information: the version it was written for, what each approver read and what changed in the section since, earlier wordings with the reason, and a way to question a decision. A line appears on its own when a section changed after somebody approved. Links from the Steering page and the pads now open the Review tab at the right proposal."},
+    {"id": "session-page-2026-12-21", "date": "2026-12-22", "status": "open", "title": "21 December session page: the experiment retrospective", "summary": "The 21 December listening session has its own page: the transcript from Zoom, a summary of the retrospective on our four-week experiment (what worked, what did not, what to change, including the breakout rooms), the decision to move the book club to next week, follow-ups, open questions and the 14 December results. Two draft ballot questions (making our session cycle open source for other communities, and setting measurable goals for it) wait for the community review, which opens by itself on the evening of the meeting day."},
+    {"id": "roundup-link-planned-session-2026-12-21", "date": "2026-12-21", "status": "open", "title": "Session links from the meeting chat always open a real page", "summary": "A /roundups/<date> link for a planned Monday session that has no page of its own now opens that session's page once it exists, and its Luma page before that, instead of a \"not found\" page. On 21 December the link the meeting assistant posted in the Zoom chat was broken this way."},
+    {"id": "cadence-links-2026-12-21", "date": "2026-12-21", "status": "open", "title": "Cadence: live links, Luma links, and new weeks appear on their own", "summary": "The weekly cycle page now has a row of links at the top: the session page, the Luma page for this session and for next week, the deck, the session video, the book club pad and the admin session phases. Every link inside a step (deck, video, pages) is clickable. A new week shows up in the date list by itself, without waiting for its session to be added to the site, so the 21 December cycle is listed on every cycle page."},
+    {"id": "note-reply-emails-2026-12-20", "date": "2026-12-20", "status": "open", "title": "Get an email when someone replies to your note", "summary": "When you send a note to a session you can now leave an email address (optional, never shown) and get an email each time someone replies to it, with a link to the thread and a one-click link to stop."},
+    {"id": "govhub-fast-lists-2026-12-20", "date": "2026-12-20", "status": "open", "title": "Faster readiness numbers, proposal counts and Version 1.1 open items", "summary": "Gov Hub now keeps the readiness board for a minute and refreshes it in the background, can list only pending proposals, and can skip the slow per-proposal check when a page needs only counts. The site uses those faster lists for open-proposal counts and the Version 1.1 open items."},
+    {"id": "find-your-role-2026-12-20", "date": "2026-12-20", "status": "open", "title": "Find your role", "summary": "A new page, /find-your-role, asks which role best reflects where you are right now: stewardship, co-creator, beneficiary, promoter, curious or uncertain. Rest the pointer on a ring or click it, and a card shows that role and its next steps on this site. The rings and roles come from COPE Scotland's infographic for Nurturing Network Weaving in Scotland, inspired by June Holley, credited and linked on the page. Linked from Start here, Community and the footer."},
+    {"id": "session-notes-replies-2026-12-20", "date": "2026-12-20", "status": "open", "title": "Notes to a meeting sit on its session page, and anyone can reply", "summary": "Notes people send to a session now show on that session's own page, before, during and after the meeting, and anyone can reply under a note with their name or anonymously. Replies stay open after the meeting. Same light spam filtering; the host can hide spam."},
+    {"id": "start-here-visuals-2026-12-19", "date": "2026-12-19", "status": "open", "title": "Start here opens faster and shows the trustworthy layer", "summary": "Start here no longer waits on the live co-editor numbers; they fill in as soon as they arrive. A new picture at the top shows the layer above the web: trust signals, presence, and verified humans kept apart from AI agents. Each of the first three steps has its own picture you can click, and every property card shows its DP icon."},
+    {"id": "site-navigation-newcomers-2026-12-19", "date": "2026-12-19", "status": "open", "title": "Simpler navigation for newcomers", "summary": "The header now has five items (Start here, This week with a live phase badge, The book, Community, About), each opening a hub page of options. Everything else is in a grouped footer. The home page is shorter and starts with what is happening this week. The site now says Version 1.1 is in final review and new proposals go to Version 1.2, with a Follow Version 1.1 page. Who comes on Mondays shows people who have come more than once."},
+    {"id": "estate-panel-events-socials-2026-12-19", "date": "2026-12-19", "status": "open", "title": "The estate panel shows the next Monday, the latest article and our socials", "summary": "The Substack panel on every estate site is now split in two: the next Meta-Layer Monday on the left (with any featured event, such as a summit, in a carousel), and the latest post from the site's own Substack on the right. A Follow us at strip along the bottom links our socials, newsletter first."},
+    {"id": "steering-renew-signin-2026-12-18", "date": "2026-12-18", "status": "open", "title": "The steering page keeps your sign-in fresh", "summary": "The sign-in this site passes to Gov Hub runs out after about an hour, while you stay signed in here for a day. When it had run out, the steering page showed no approve, reword or decline buttons, and an approval could be turned away. The page now renews your sign-in by itself and reloads the list, and the buttons renew it and try once more if Gov Hub turns them away."},
     {"id": "book-v11-chapters-2026-12-18", "date": "2026-12-18", "status": "open", "title": "The book adds the Rights and applications chapters", "summary": "The book now includes two new Version 1.1 chapters: Rights: The Why Beneath the Properties, between the Introduction and DP1, and What Becomes Possible: Applications Across the Properties, after DP24. Both are read from Gov Hub, where steering decides changes to them. The Version 1.1 steering page lists the applications chapter as front matter."},
     {"id": "pii-invite-org-hides-2026-12-17", "date": "2026-12-17", "status": "open", "title": "Invite org-hide list no longer lives in the public repo", "summary": "The reviewed org and non-person email hide list for admin invite filters is removed from the repository. Production loads it from server env (DP_INVITE_PROPOSED_ORG_HIDES_PATH or DP_INVITE_PROPOSED_ORG_HIDE_EMAILS). Signed-in admins fetch it over an admin API when using invite pathways; if nothing is configured, the hide toggle is a no-op."},
     {"id": "steering-approve-any-2026-12-17", "date": "2026-12-17", "status": "open", "title": "Steering members act as co-editors on every DP", "summary": "Steering members have taken on the co-editor role. On the Version 1.1 steering page they can now approve, reword or decline any open item in a DP chapter, not only glossary terms. An item still needs two approvals, and any of them can come from the steering committee. A decline needs a short note, which the author sees."},

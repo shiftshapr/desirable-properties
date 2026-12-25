@@ -31,7 +31,7 @@ export default function PerspectiveCTA({ perspectiveSlug }: Props) {
         <p>
           Are intellectual sovereignty and intellectual subsidiarity adequately represented? Should
           freedom from mandatory AI mediation be explicit? What properties are required for
-          user-controlled identity, interoperable communities, persistent human context, and
+          participant-controlled identity, interoperable communities, persistent human context, and
           coexistence among independent layers?
         </p>
       </div>

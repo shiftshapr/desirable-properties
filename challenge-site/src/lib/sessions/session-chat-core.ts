@@ -1,3 +1,4 @@
+import { publicName } from '@/lib/public-name';
 /**
  * Session chat: one chat thread per listening-session occurrence, on that session's own page.
  *
@@ -21,6 +22,7 @@ export const SESSION_CHAT_SLUGS: readonly string[] = [
   'listening-2026-11-30',
   'listening-2026-12-07',
   'listening-2026-12-14',
+  'listening-2026-12-21',
 ];
 
 /** Overweb Book Club: one thread per meeting, book-club-<YYYY-MM-DD> (src/data/book-club.ts, /pads/book-club). */
@@ -60,13 +62,9 @@ export type SessionChatMessage = {
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-/** The name shown on a message: display name, else username, never anything that looks like an email. */
+/** The name shown on a message: display name, else username, never an email, a phone number or an automatic handle. */
 export function publicAuthorName(viewer: Pick<SessionChatViewer, 'displayName' | 'username'>): string {
-  for (const raw of [viewer.displayName, viewer.username]) {
-    const v = String(raw || '').trim();
-    if (v && !EMAIL_RE.test(v) && !v.includes('@')) return v.slice(0, 200);
-  }
-  return 'Member';
+  return publicName([viewer.displayName, viewer.username]).slice(0, 200);
 }
 
 /** Plain text: strip control characters (keep newlines and tabs) and trim. */

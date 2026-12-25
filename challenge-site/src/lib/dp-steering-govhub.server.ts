@@ -3,6 +3,7 @@
  * (docs/DP-V1-STEERING-SWEEP-SPEC.md, "API"). Gov Hub checks that the viewer is on the steering
  * committee (the overview: signed in; closed stages: anyone); these calls pass its status and JSON through.
  */
+import { publicName } from '@/lib/public-name';
 import 'server-only';
 import { NextResponse } from 'next/server';
 import { readSession } from '@/lib/auth-session';
@@ -72,7 +73,7 @@ export async function requireSteeringSession(): Promise<
   return {
     idToken: session.idToken,
     userId: session.userId,
-    name: session.displayName || session.username || 'Steering member',
+    name: publicName([session.displayName, session.username], 'Steering member'),
   };
 }
 

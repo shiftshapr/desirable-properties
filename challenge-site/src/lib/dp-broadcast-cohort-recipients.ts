@@ -1,10 +1,9 @@
-import type { BroadcastCohortKey } from '@/data/dp-broadcast-cohorts';
 import {
-  cohortDisplayNameForEmail,
-  cohortEmailsForKey,
   cohortRecipientKeyForEmail,
   normalizeBroadcastEmail,
-} from '@/data/dp-broadcast-cohorts';
+  type BroadcastCohortKey,
+  type BroadcastCohortPerson,
+} from '@/lib/broadcast-cohort-keys';
 
 export type CohortRecipientBase = {
   key: string;
@@ -24,13 +23,12 @@ export type CohortRecipientRow = CohortRecipientBase & {
   cohortSource?: BroadcastCohortKey;
 };
 
-function syntheticCohortRow(email: string, cohort: BroadcastCohortKey): CohortRecipientRow {
-  const normalized = normalizeBroadcastEmail(email);
-  const displayName = cohortDisplayNameForEmail(cohort, normalized);
+function syntheticCohortRow(person: BroadcastCohortPerson, cohort: BroadcastCohortKey): CohortRecipientRow {
+  const normalized = normalizeBroadcastEmail(person.email);
   return {
     key: cohortRecipientKeyForEmail(normalized),
     userId: null,
-    userName: displayName,
+    userName: person.name.trim() || normalized,
     email: normalized,
     workgroups: [],
     cohortOnly: true,
@@ -40,11 +38,13 @@ function syntheticCohortRow(email: string, cohort: BroadcastCohortKey): CohortRe
 
 /**
  * Apply cohort email filter to DP challenge audience rows.
- * For email-based cohorts, include matched participants plus external-only addresses.
+ * For email-based cohorts, include matched participants plus the group's `members` who aren't participants.
+ * The members come from the admin API, so the group is empty until that has answered.
  */
 export function applyBroadcastCohortFilter(
   audience: CohortRecipientBase[],
   cohort: BroadcastCohortKey,
+  members: BroadcastCohortPerson[] = [],
 ): CohortRecipientRow[] {
   if (cohort === 'co_editors') {
     return audience
@@ -55,12 +55,7 @@ export function applyBroadcastCohortFilter(
     return audience.map((row) => ({ ...row, cohortOnly: false }));
   }
 
-  const cohortEmails = cohortEmailsForKey(cohort);
-  if (cohort === 'cfi1_zoom' && cohortEmails.length === 0) {
-    return [];
-  }
-
-  const emailSet = new Set(cohortEmails.map(normalizeBroadcastEmail));
+  const emailSet = new Set(members.map((person) => normalizeBroadcastEmail(person.email)));
   const matched: CohortRecipientRow[] = [];
   const matchedEmails = new Set<string>();
 
@@ -71,10 +66,10 @@ export function applyBroadcastCohortFilter(
     matchedEmails.add(email);
   }
 
-  for (const email of cohortEmails) {
-    const normalized = normalizeBroadcastEmail(email);
+  for (const person of members) {
+    const normalized = normalizeBroadcastEmail(person.email);
     if (!normalized.includes('@') || matchedEmails.has(normalized)) continue;
-    matched.push(syntheticCohortRow(normalized, cohort));
+    matched.push(syntheticCohortRow(person, cohort));
   }
 
   return matched.sort((a, b) => {

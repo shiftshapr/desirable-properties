@@ -7,54 +7,37 @@ function normalizeInviteEmail(email) {
   return (email || '').trim().toLowerCase();
 }
 
-function proposedOrgHideCatalogFromEntries(generatedAt, entries) {
-  const emails = new Set();
-  const reasonsByEmail = new Map();
-  for (const row of entries) {
-    const email = normalizeInviteEmail(row.email);
-    if (!email.includes('@')) continue;
-    emails.add(email);
-    const reason = (row.reason || '').trim();
-    if (reason) reasonsByEmail.set(email, reason);
-  }
-  return {
-    generatedAt: generatedAt?.trim() || null,
-    count: emails.size,
-    emails,
-    reasonsByEmail,
-  };
+function buildOrgHideIndex(list) {
+  return new Map((list?.entries || []).map((row) => [normalizeInviteEmail(row.email), row.reason]));
 }
 
-function proposedOrgHideReason(email, catalog) {
-  const normalized = normalizeInviteEmail(email);
-  if (!normalized) return null;
-  return catalog.reasonsByEmail.get(normalized) ?? null;
+function proposedOrgHideReason(email, orgHides) {
+  return orgHides.get(normalizeInviteEmail(email)) ?? null;
 }
 
 function passesInviteListFilters(email, opts) {
-  const normalized = normalizeInviteEmail(email);
-  if (opts.hideOrgAddresses && normalized && opts.proposedOrgHides.emails.has(normalized)) {
+  if (opts.hideOrgAddresses && opts.orgHides.has(normalizeInviteEmail(email))) {
     return false;
   }
   return true;
 }
 
-test('proposedOrgHideCatalogFromEntries normalizes emails', () => {
-  const catalog = proposedOrgHideCatalogFromEntries('2026-01-01', [
-    { email: ' Info@Example.ORG ', reason: 'org' },
-    { email: 'bad', reason: 'skip' },
-  ]);
-  assert.equal(catalog.count, 1);
-  assert.equal(proposedOrgHideReason('info@example.org', catalog), 'org');
+test('buildOrgHideIndex normalizes emails', () => {
+  const index = buildOrgHideIndex({
+    generatedAt: '2026-01-01',
+    entries: [{ email: ' Info@Example.ORG ', reason: 'org' }],
+  });
+  assert.equal(proposedOrgHideReason('info@example.org', index), 'org');
 });
 
 test('passesInviteListFilters respects org hide toggle', () => {
-  const proposedOrgHides = proposedOrgHideCatalogFromEntries(null, [
-    { email: 'hidden@example.org' },
-  ]);
+  const orgHides = buildOrgHideIndex({
+    generatedAt: '',
+    entries: [{ email: 'hidden@example.org', reason: 'x' }],
+  });
   const base = {
     hideOrgAddresses: true,
-    proposedOrgHides,
+    orgHides,
   };
   assert.equal(passesInviteListFilters('hidden@example.org', base), false);
   assert.equal(

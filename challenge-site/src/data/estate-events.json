@@ -1,0 +1,17 @@
+{
+  "$comment": "Featured events for the estate panel's events carousel (public/estate/substack-panel.js), next to the next Meta-Layer Monday, which comes from src/lib/dp-roundups.ts and the session plan by itself. One entry per event: id (letters, digits, hyphens), title, startsAt (ISO with offset), url (https) are required; label (eyebrow, default 'Coming up'), subtitle, endsAt (default one hour), cta (button text, default 'Learn more'), image (https or a path on desirableproperties.org), sites (host suffixes or publication keys such as gometa or layers; omit for every estate site) showDaysBefore (default 60), allDay (a day with no set hours: startsAt is that day's midnight with offset, no endsAt) and tentative (shows 'Tentative') are optional. An event drops off once it ends. Edit by PR into staging.",
+  "events": [
+    {
+      "id": "coordination-summit-2027",
+      "label": "Save the date",
+      "title": "Coordination Summit",
+      "subtitle": "Hold the day: venue, agenda and registration to follow.",
+      "startsAt": "2027-03-18T00:00:00-07:00",
+      "allDay": true,
+      "tentative": true,
+      "url": "https://themetalayer.org/events/",
+      "cta": "Save the date",
+      "showDaysBefore": 120
+    }
+  ]
+}
