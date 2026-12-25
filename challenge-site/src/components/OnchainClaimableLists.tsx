@@ -19,6 +19,7 @@ type Submission = {
   title: string;
   author: string;
   dp_count: number;
+  canopi?: { handle: string; url: string } | null;
 };
 
 type Props = {
@@ -231,6 +232,16 @@ export default function OnchainClaimableLists({
                     </td>
                     <td className="px-4 py-3 align-top text-slate-300">
                       <div className="font-medium text-slate-200">{sub.author}</div>
+                      {sub.canopi && (
+                        <a
+                          href={sub.canopi.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-xs text-cyan-300 hover:text-cyan-200"
+                        >
+                          @{sub.canopi.handle}
+                        </a>
+                      )}
                     </td>
                     <td className="px-4 py-3 align-top text-xs text-slate-400">
                       {sub.dp_count > 0 ? sub.dp_count : '–'}

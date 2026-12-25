@@ -19,4 +19,10 @@ echo "== $(date -u +%FT%TZ) staging rail sync (trigger=${TRIGGER:-manual})"
   --content-dir "$STAGING_BOOK/content/local" \
   --sources-sat "$STAGING_BOOK/json/sources-sat.json" \
   --report "$OUT/staging-rail-sync-report.json" | tail -4
+# Back-of-book glossary: rebuild from the chapter glossaries on Gov Hub so approvals show on staging
+# as they land (scripts/book_glossary.py; read-only). A failure here never stops the rail sync.
+"$PY" scripts/book_glossary.py \
+  --snapshot "$OUT/book-glossary-snapshot.json" \
+  --out-md "$STAGING_BOOK/content/local/glossary.md" \
+  --out-json "$STAGING_BOOK/json/book-glossary.json" || echo "book glossary rebuild failed (kept the last one)"
 printf '{"finished_at":"%s","trigger":"%s"}\n' "$(date -u +%FT%TZ)" "${TRIGGER:-manual}" > "$OUT/staging-rail-sync-last.json"

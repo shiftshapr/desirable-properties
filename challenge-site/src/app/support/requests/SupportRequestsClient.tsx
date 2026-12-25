@@ -6,6 +6,7 @@ import AckLookupBox from '@/components/acknowledgements/AckLookupBox';
 import AckRequestList from '@/components/acknowledgements/AckRequestList';
 import { linkTokenFromHash, type AckRequestView } from '@/lib/ack-request';
 import { useAuth } from '@/lib/auth-context';
+import { DP_BOOK_ORIGIN } from '@/lib/govhub';
 
 type Phase = 'loading' | 'confirm' | 'opening' | 'list' | 'none' | 'expired';
 
@@ -115,7 +116,7 @@ export default function SupportRequestsClient() {
       <h1 className="mt-2 text-3xl font-bold text-white">Your Acknowledgements requests</h1>
       <p className="mt-3 text-slate-300">
         Requests to change the{' '}
-        <a href="/viewer/acknowledgements" className="text-cyan-300 underline hover:text-cyan-200">Acknowledgements</a>{' '}
+        <a href={`${DP_BOOK_ORIGIN}/viewer/acknowledgements`} className="text-cyan-300 underline hover:text-cyan-200">Acknowledgements</a>{' '}
         of the book, with the steering committee&apos;s decision and the images you attached. Only you can see this
         page.
       </p>

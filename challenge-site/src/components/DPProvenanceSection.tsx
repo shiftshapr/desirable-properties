@@ -6,6 +6,7 @@ import type {
   DpProvenanceMeta,
 } from '@/lib/dpProvenance';
 import { archiveSubmissionUrl, submissionInscriptionId } from '@/lib/dpProvenance';
+import { submitterCanopi } from '@/lib/onchain-submissions.server';
 
 type Props = {
   meta: DpProvenanceMeta;
@@ -33,14 +34,20 @@ function ProvenanceStats({ meta }: { meta: DpProvenanceMeta }) {
 function SubmissionLink({
   sourceFile,
   title,
+  submitter,
 }: {
   sourceFile: string;
   title: string;
+  submitter: string;
 }) {
   const inscriptionId = submissionInscriptionId(sourceFile);
   if (inscriptionId) {
     return (
-      <InscriptionReferenceLinks inscriptionId={inscriptionId} previewTitle={title}>
+      <InscriptionReferenceLinks
+        inscriptionId={inscriptionId}
+        previewTitle={title}
+        canopi={submitterCanopi(sourceFile, submitter)}
+      >
         {title}
       </InscriptionReferenceLinks>
     );
@@ -104,6 +111,7 @@ export default function DPProvenanceSection({
                     <SubmissionLink
                       sourceFile={item.source_file}
                       title={item.submission_title}
+                      submitter={item.submitter_name}
                     />
                     <p className="mt-1 text-xs text-slate-500">By {item.submitter_name}</p>
                     <p className="mt-2 text-sm text-amber-200">{item.summary}</p>
@@ -128,6 +136,7 @@ export default function DPProvenanceSection({
                       <SubmissionLink
                         sourceFile={item.source_file}
                         title={item.submission_title}
+                        submitter={item.submitter_name}
                       />
                     </p>
                     <p className="mt-2 text-sm italic text-amber-200">{item.clarification}</p>
@@ -155,6 +164,7 @@ export default function DPProvenanceSection({
                       <SubmissionLink
                         sourceFile={item.source_file}
                         title={item.submission_title}
+                        submitter={item.submitter_name}
                       />
                     </p>
                     <p className="mt-2 text-sm text-amber-200">{item.extension}</p>

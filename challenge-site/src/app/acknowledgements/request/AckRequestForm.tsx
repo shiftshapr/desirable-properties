@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useAuth } from '@/lib/auth-context';
+import { DP_BOOK_ORIGIN } from '@/lib/govhub';
 import {
   ACK_CALLS,
   ACK_IMAGE_ACCEPT,
@@ -210,7 +211,7 @@ export default function AckRequestForm() {
         </p>
         <p className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
           <a href="/support/requests" className="font-semibold text-cyan-300 underline hover:text-cyan-200">See your requests in Support</a>
-          <a href="/viewer/acknowledgements" className="text-cyan-300 underline hover:text-cyan-200">Back to the Acknowledgements</a>
+          <a href={`${DP_BOOK_ORIGIN}/viewer/acknowledgements`} className="text-cyan-300 underline hover:text-cyan-200">Back to the Acknowledgements</a>
         </p>
       </div>
     );
