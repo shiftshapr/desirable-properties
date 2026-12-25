@@ -4,6 +4,21 @@
   "site": "desirableproperties.org",
   "entries": [
     {
+      "id": "admin-panel-data-2026-12-24",
+      "date": "2026-12-24",
+      "status": "open",
+      "title": "Admin panels load their data after sign-in",
+      "summary": "The broadcast and invite panels on the admin page now get their data from the server once it has checked that the visitor is a site admin. The page itself no longer carries it. The panels work as before for a signed-in admin.",
+      "changes": [
+        "challenge-site/src/app/admin/BroadcastAdminPanel.tsx",
+        "challenge-site/src/components/admin/AdminInviteListFilters.tsx",
+        "challenge-site/src/components/admin/AdminInviteResearchPathways.tsx",
+        "challenge-site/src/app/api/admin/broadcast/route.ts",
+        "challenge-site/src/app/api/admin/invite-ai/contact-filters/route.ts",
+        "challenge-site/src/lib/admin-panel-data.server.ts"
+      ]
+    },
+    {
       "id": "estate-follow-row-2026-12-24",
       "date": "2026-12-24",
       "status": "open",

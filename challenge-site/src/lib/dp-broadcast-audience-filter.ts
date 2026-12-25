@@ -1,5 +1,8 @@
-import type { BroadcastCohortKey } from '@/data/dp-broadcast-cohorts';
-import { cohortUsesDpChallengeFilters, normalizeBroadcastEmail } from '@/data/dp-broadcast-cohorts';
+import {
+  cohortUsesDpChallengeFilters,
+  normalizeBroadcastEmail,
+  type BroadcastCohortKey,
+} from '@/lib/broadcast-cohort-keys';
 import { extractDpId } from '@/lib/govhub';
 
 export type BroadcastPatchFilter = 'all' | 'submitted' | 'not_submitted';

@@ -7,10 +7,10 @@ import BroadcastConfirmDialog from '@/components/BroadcastConfirmDialog';
 import BroadcastComposeAssist from '@/components/admin/BroadcastComposeAssist';
 import BroadcastRecipientList from '@/components/BroadcastRecipientList';
 import {
-  BROADCAST_COHORTS,
   cohortUsesDpChallengeFilters,
+  type BroadcastCohort,
   type BroadcastCohortKey,
-} from '@/data/dp-broadcast-cohorts';
+} from '@/lib/broadcast-cohort-keys';
 import { applyBroadcastCohortFilter } from '@/lib/dp-broadcast-cohort-recipients';
 import {
   clearBroadcastComposeAfterSend,
@@ -149,6 +149,7 @@ export default function BroadcastAdminPanel() {
   });
 
   const [audience, setAudience] = useState<AudienceRow[]>([]);
+  const [cohorts, setCohorts] = useState<BroadcastCohort[]>([]);
   const [workgroups, setWorkgroups] = useState<WorkgroupRow[]>([]);
   const [log, setLog] = useState<LogEntry[]>([]);
   const [subject, setSubject] = useState(initial.subject);
@@ -236,16 +237,20 @@ export default function BroadcastAdminPanel() {
   const load = useCallback(async () => {
     setLoading(true);
     try {
-      const [audRes, wgRes, logRes] = await Promise.all([
+      const [audRes, cohortRes, wgRes, logRes] = await Promise.all([
         fetch('/api/admin/broadcast?view=audience', { credentials: 'include' }),
+        fetch('/api/admin/broadcast?view=cohorts', { credentials: 'include' }),
         fetch('/api/admin/broadcast?view=workgroups', { credentials: 'include' }),
         fetch('/api/admin/broadcast?view=log', { credentials: 'include' }),
       ]);
       const audData = await audRes.json();
+      const cohortData = await cohortRes.json();
       const wgData = await wgRes.json();
       const logData = await logRes.json();
       if (!audRes.ok || !audData.ok) throw new Error(audData.message || 'Could not load audience');
+      if (!cohortRes.ok || !cohortData.ok) throw new Error(cohortData.message || 'Could not load recipient groups');
       setAudience(audData.audience || []);
+      setCohorts(cohortData.cohorts || []);
       setWorkgroups(wgData.workgroups || []);
       setLog(logData.entries || []);
     } catch (err) {
@@ -261,9 +266,11 @@ export default function BroadcastAdminPanel() {
     void load();
   }, [load]);
 
+  const cohortMembers = useMemo(() => new Map(cohorts.map((c) => [c.key, c.members])), [cohorts]);
+
   const cohortAudience = useMemo(
-    () => applyBroadcastCohortFilter(audience, cohortFilter),
-    [audience, cohortFilter],
+    () => applyBroadcastCohortFilter(audience, cohortFilter, cohortMembers.get(cohortFilter)),
+    [audience, cohortFilter, cohortMembers],
   );
 
   const dpFiltersActive = cohortUsesDpChallengeFilters(cohortFilter);
@@ -305,18 +312,10 @@ export default function BroadcastAdminPanel() {
     return workgroups.filter((wg) => extractDpId(wg.name) === dpId);
   }, [workgroups, dpScope, dpId, dpFiltersActive]);
 
-  const cohortCounts = useMemo(() => {
-  const counts: Record<BroadcastCohortKey, number> = {
-    all: audience.length,
-    cfi1_pci: applyBroadcastCohortFilter(audience, 'cfi1_pci').length,
-    cfi1_zoom: applyBroadcastCohortFilter(audience, 'cfi1_zoom').length,
-    cfi2_submitters: applyBroadcastCohortFilter(audience, 'cfi2_submitters').length,
-    isoc_nevada: applyBroadcastCohortFilter(audience, 'isoc_nevada').length,
-    dp_challenge: audience.length,
-    co_editors: applyBroadcastCohortFilter(audience, 'co_editors').length,
-  };
-    return counts;
-  }, [audience]);
+  const cohortCounts = useMemo(
+    () => new Map(cohorts.map((c) => [c.key, applyBroadcastCohortFilter(audience, c.key, c.members).length])),
+    [audience, cohorts],
+  );
 
   const workgroupMemberKeys = useMemo(() => {
     const map = new Map<string, Set<string>>();
@@ -1032,10 +1031,10 @@ export default function BroadcastAdminPanel() {
                   }
                 }}
               >
-                {BROADCAST_COHORTS.map((cohort) => (
+                {cohorts.map((cohort) => (
                   <option key={cohort.key} value={cohort.key}>
                     {cohort.label}
-                    {cohort.key !== 'all' ? ` (${cohortCounts[cohort.key]})` : ` (${cohortCounts.all})`}
+                    {` (${cohortCounts.get(cohort.key) ?? 0})`}
                   </option>
                 ))}
               </select>
@@ -1088,7 +1087,7 @@ export default function BroadcastAdminPanel() {
             ) : null}
           </div>
           <p className="mt-2 text-xs text-slate-500">
-            {BROADCAST_COHORTS.find((c) => c.key === cohortFilter)?.description}
+            {cohorts.find((c) => c.key === cohortFilter)?.description}
             {dpFiltersActive
               ? ' Patch and DP filters apply to the member list and narrow workgroups when a specific DP is selected. Patch status uses Gov Hub proposal authors.'
               : ' Select DP Challenge to enable Patch and DP filters.'}
@@ -1157,7 +1156,7 @@ export default function BroadcastAdminPanel() {
                 ))}
               </ul>
             )
-          ) : cohortFilter === 'cfi1_zoom' && cohortCounts.cfi1_zoom === 0 ? (
+          ) : cohortFilter === 'cfi1_zoom' && !cohortCounts.get('cfi1_zoom') ? (
             <p className="mt-4 text-sm text-slate-500">
               CFI#1 ZOOM attendee list is TBD — no recipients yet.
             </p>
