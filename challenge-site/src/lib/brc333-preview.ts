@@ -1,4 +1,5 @@
 import { BRC333_SHARED_UI_SCRIPT } from '@/lib/brc333Links';
+import { maskInscriptionPreviews } from '@/lib/inscription-preview-mask';
 
 export const ORDINALS_BASE_URL = 'https://ordinals.com';
 
@@ -51,5 +52,6 @@ export function loadBrc333Ui(): Promise<void> {
 
 export function bindInscriptionPreviews(root: Element): void {
   if (!window.BRC333UI?.bindInscriptionPreview) return;
+  maskInscriptionPreviews();
   window.BRC333UI.bindInscriptionPreview(root);
 }
