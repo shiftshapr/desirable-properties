@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import LearningPadEmbed from '@/components/pads/LearningPadEmbed';
+import { GovHubPadCanopi } from '@/components/pads/PadCanopi';
 import { learningPadHref } from '@/data/learning-pads';
 import { findLearningPad } from '@/lib/pads/site-pads.server';
 import { GOVHUB_PUBLIC_BASE_URL } from '@/lib/govhub';
@@ -47,6 +48,7 @@ export default async function LearningPadPage({ params }: { params: Params }) {
         <span>Learning pad</span>
       </nav>
       <LearningPadEmbed api={api} layer={pad.layer} slug={pad.slug} govhubHref={govhubHref} />
+      <GovHubPadCanopi layer={pad.layer} slug={pad.slug} />
     </main>
   );
 }
