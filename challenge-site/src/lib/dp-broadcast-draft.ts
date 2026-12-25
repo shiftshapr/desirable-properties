@@ -1,4 +1,4 @@
-import type { BroadcastCohortKey } from '@/data/dp-broadcast-cohorts';
+import type { BroadcastCohortKey } from '@/lib/broadcast-cohort-keys';
 import type { BroadcastDpScope, BroadcastPatchFilter } from '@/lib/dp-broadcast-audience-filter';
 
 export type BroadcastDraftRecipientView = 'members' | 'workgroups';
