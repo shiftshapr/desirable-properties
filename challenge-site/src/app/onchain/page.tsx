@@ -5,11 +5,11 @@ import OnchainClaimableLists from '@/components/OnchainClaimableLists';
 import SatplicationEmbed from '@/components/SatplicationEmbed';
 import localData from '../../data/desirable-properties.json';
 import articlesData from '../../data/call-for-input-articles.json';
-import submissionIndex from '../../data/submission-index.json';
 import inscriptionMap from '../../data/submission-inscriptions.json';
 import dpInscriptionMap from '../../data/dp-inscriptions.json';
 import { BRC333_BADGES_MINT_PREVIEW_BASE } from '@/lib/brc333Links';
 import { inscriptionUrl } from '@/lib/ordinalLinks';
+import { publicSubmissions } from '@/lib/onchain-submissions.server';
 import { extractDpId, fetchChallengeWorkgroups, govhubUrl } from '@/lib/govhub';
 import { dpDetailHref } from '@/lib/dp-links';
 import { pageOpenGraph } from '@/lib/site-metadata';
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
 
 export default async function OnchainPage() {
   const pciEmails = articlesData.pci_emails;
-  const submissions = submissionIndex.submissions;
+  const submissions = publicSubmissions();
   const dpInscriptions = Object.entries(dpInscriptionMap.by_dp_id ?? {}).sort(
     ([a], [b]) => parseInt(a.replace('DP', ''), 10) - parseInt(b.replace('DP', ''), 10),
   );

@@ -81,10 +81,36 @@ function loadJson<T>(filename: string): T | null {
   }
 }
 
+const PUBLIC_ROW_FIELDS = new Set([
+  'title',
+  'summary',
+  'clarification',
+  'extension',
+  'why_it_matters',
+  'submission_title',
+  'submission_overview',
+  'submitter_name',
+  'source_file',
+]);
+
+/** Keep only the fields the pages show. */
+function publicRows<T extends object>(rows: T[] | undefined): T[] {
+  return (rows ?? []).map(
+    (row) => Object.fromEntries(Object.entries(row).filter(([key]) => PUBLIC_ROW_FIELDS.has(key))) as T,
+  );
+}
+
 export function loadDpProvenance(dpId: string): DpProvenance | null {
   const num = dpId.replace(/^DP/i, '');
   if (!/^\d+$/.test(num)) return null;
-  return loadJson<DpProvenance>(`dp${num}.json`);
+  const data = loadJson<DpProvenance>(`dp${num}.json`);
+  if (!data) return null;
+  return {
+    ...data,
+    alignments: publicRows(data.alignments),
+    clarifications: publicRows(data.clarifications),
+    extensions: publicRows(data.extensions),
+  };
 }
 
 export function submissionInscriptionId(sourceFile: string | null | undefined): string | null {
