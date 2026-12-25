@@ -4,6 +4,16 @@
   "site": "desirableproperties.org",
   "entries": [
     {
+      "id": "book-provenance-fields-2026-12-24",
+      "date": "2026-12-24",
+      "status": "open",
+      "title": "The book's chapter data keeps only what readers need",
+      "summary": "Each chapter's list of the submissions behind it keeps the title, the submitter's name and the summary, and drops a field that nothing in the book used. The book reads the same.",
+      "changes": [
+        "desirableproperties-book/assets/data"
+      ]
+    },
+    {
       "id": "onchain-submitters-2026-12-24",
       "date": "2026-12-24",
       "status": "open",
