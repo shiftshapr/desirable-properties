@@ -1,0 +1,3423 @@
+{
+ "fetched_at": "2026-12-25T02:08:49Z",
+ "chapters": {
+  "DP1": {
+   "accepted": [
+    "**Agent**: An agent refers to any actor capable of taking actions that affect shared environments, visibility, reputation, or outcomes within the Meta-Layer.",
+    "**Context collapse**: Behavior in one space rarely follows a participant into another.",
+    "**Escalation and intervention**: Graduated responses to harmful or destabilizing behavior.",
+    "**Explainable Automation**: AI-assisted flagging or enforcement must be intelligible to affected parties.",
+    "**Governance drift**: Adaptive or automated systems reshape trust conditions without visible human ratification.",
+    "**Human Oversight**: Escalation thresholds require human review, particularly where consequences are significant.",
+    "**Lineage loss**: Identity history cannot be reconstructed, enabling impersonation or erasure of harmful behavior.",
+    "**Minefield thinking**: Minefield thinking refers to the practice of deliberately anticipating where incentives, power, and scale are likely to produce failure, and designing safeguards in advance rather than reacting after harm has occurred.",
+    "**Proof of humanity**: Proof of humanity refers to mechanisms that allow a participant to demonstrate that they are a unique human actor, without necessarily revealing their real-world identity.",
+    "**Reactive moderation**: Intervention occurs after damage is done.",
+    "**Semantic drift**: Identity signals are assumed to carry the same meaning across contexts where they do not.",
+    "**Serial predators and repeat abusers**: Participants who cause harm again and again, often by resetting or switching identities after enforcement, so the harm spreads across communities without a durable record.",
+    "**Sociotechnical zones**: Zones combine technical requirements and social norms to define the conditions under which participation is permitted.",
+    "**Sybil saturation**: Large numbers of coordinated identities overwhelm governance, incentives, or visibility systems.",
+    "**Synthetic scale**: Bots, sockpuppets, and automated agents operate faster than human oversight.",
+    "**Transparency**: Decisions affecting trust or access must be explainable and grounded in visible rules or signals."
+   ],
+   "pending": [
+    {
+     "id": "016b0c86",
+     "original": "## Glossary",
+     "proposed": "**Contestability**: The ability of participants to understand, dispute and appeal decisions that affect their access, visibility or reputation, with human review at consequential thresholds, so that the accountability system is itself accountable.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:08"
+    },
+    {
+     "id": "3010478b",
+     "original": "**Transparency**: Decisions affecting trust or access must be explainable and grounded in visible rules or signals.",
+     "proposed": "",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:07"
+    },
+    {
+     "id": "a574d172",
+     "original": "**Synthetic scale**: Bots, sockpuppets, and automated agents operate faster than human oversight.",
+     "proposed": "**Synthetic scale**: Activity by bots, sockpuppets and automated agents at a volume and speed that outruns human oversight and can drown out human participation.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:07"
+    },
+    {
+     "id": "60168392",
+     "original": "**Sybil saturation**: Large numbers of coordinated identities overwhelm governance, incentives, or visibility systems.",
+     "proposed": "**Sybil saturation**: A failure where large numbers of coordinated fake or duplicate identities overwhelm governance, incentives or visibility systems.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:07"
+    },
+    {
+     "id": "a291dcd8",
+     "original": "**Sociotechnical zones**: Zones combine technical requirements and social norms to define the conditions under which participation is permitted.",
+     "proposed": "**Sociotechnical zones**: Trust contexts that combine technical requirements and social norms to set the conditions for participation, such as required proofs, acceptable risk, accountability expectations and escalation paths.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:07"
+    },
+    {
+     "id": "30078702",
+     "original": "**Semantic drift**: Identity signals are assumed to carry the same meaning across contexts where they do not.",
+     "proposed": "**Semantic drift**: A failure where an identity signal is assumed to mean the same thing in a context where it does not.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:07"
+    },
+    {
+     "id": "48ba8cd9",
+     "original": "**Reactive moderation**: Intervention occurs after damage is done.",
+     "proposed": "**Reactive moderation**: Moderation that steps in only after harm has happened, instead of setting conditions that prevent it.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:06"
+    },
+    {
+     "id": "51b24bb6",
+     "original": "**Proof of humanity**: Proof of humanity refers to mechanisms that allow a participant to demonstrate that they are a unique human actor, without necessarily revealing their real-world identity.",
+     "proposed": "**Proof of humanity**: Mechanisms that let a participant show they are a unique human, without necessarily revealing their real-world identity.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:26:48"
+    },
+    {
+     "id": "f2b61a5f",
+     "original": "**Minefield thinking**: Minefield thinking refers to the practice of deliberately anticipating where incentives, power, and scale are likely to produce failure, and designing safeguards in advance rather than reacting after harm has occurred.",
+     "proposed": "**Minefield thinking**: The practice of anticipating where incentives, power and scale are likely to produce failure, and building safeguards in advance rather than reacting after harm.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:26:48"
+    },
+    {
+     "id": "90a04a1b",
+     "original": "**Lineage loss**: Identity history cannot be reconstructed, enabling impersonation or erasure of harmful behavior.",
+     "proposed": "**Lineage loss**: A failure where a participant's identity history cannot be reconstructed, which opens the way to impersonation or to erasing past harmful behavior.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:26:48"
+    },
+    {
+     "id": "5281ea1b",
+     "original": "**Human Oversight**: Escalation thresholds require human review, particularly where consequences are significant.",
+     "proposed": "",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:26:48"
+    },
+    {
+     "id": "3d0907be",
+     "original": "**Governance drift**: Adaptive or automated systems reshape trust conditions without visible human ratification.",
+     "proposed": "**Governance drift**: A failure where adaptive or automated systems change trust conditions without visible human ratification.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:26:48"
+    },
+    {
+     "id": "0f4d71db",
+     "original": "**Explainable Automation**: AI-assisted flagging or enforcement must be intelligible to affected parties.",
+     "proposed": "**Explainable automation**: Automated or AI-assisted flagging and enforcement whose reasons the affected participant can understand and so can challenge.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:26:48"
+    },
+    {
+     "id": "d21ad586",
+     "original": "## Glossary",
+     "proposed": "**Trust lifecycle**: The stages a participant's standing can move through in a zone, from escalation and intervention through suspension and revocation to reinstatement, with revocation scoped to the zone by default and memory kept across decisions.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:26:47"
+    },
+    {
+     "id": "0572749f",
+     "original": "**Escalation and intervention**: Graduated responses to harmful or destabilizing behavior.",
+     "proposed": "",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:26:47"
+    },
+    {
+     "id": "999c2718",
+     "original": "**Context collapse**: Behavior in one space rarely follows a participant into another.",
+     "proposed": "**Context collapse**: In DP1, the failure where what a participant does in one space does not follow them into another, so trust and accountability reset at every boundary.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:26:47"
+    },
+    {
+     "id": "7546b3d6",
+     "original": "**Agent**: An agent refers to any actor capable of taking actions that affect shared environments, visibility, reputation, or outcomes within the Meta-Layer.",
+     "proposed": "**Agent**: Any actor, human, AI or hybrid, that can take actions affecting shared environments, visibility, reputation or outcomes within the Meta-Layer.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:26:47"
+    },
+    {
+     "id": "92da76bc",
+     "original": "## Glossary",
+     "proposed": "**Model Context Protocol (MCP)**: An open standard for connecting AI models and applications to outside tools and data sources through a common interface.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:25:30"
+    }
+   ]
+  },
+  "DP2": {
+   "accepted": [
+    "**Agency opacity**: Participants cannot reconstruct what was done on their behalf, when, or under what authority.",
+    "**Agency substrates**: Purpose-limited processing, the agent delegation graph, and human-in-the-loop gradients – bind data use and automation to declared scope with a reachable interrupt.",
+    "**Agency theater**: Settings and consent flows that do not change outcomes.",
+    "**Agency-bearing surfaces**: Who may amplify me, under what proofs, with what caps?",
+    "**Automation overrun**: Agent activity exceeds human capacity to observe, intervene, or revoke, nullifying agency without ever formally removing it.",
+    "**Capability**: Participants can change outcomes (not just preferences).",
+    "**Capture**: Small groups entrench power and override member agency.",
+    "**Coercive configuration**: Defaults, flow design, and asymmetric friction steer participants toward choices that disadvantage them.",
+    "**Collective overreach**: Community settings suppress legitimate individual choices without recourse.",
+    "**Consent decay**: Permissions persist beyond the participant's awareness, becoming \"zombie consent\" that no one remembers granting and no interface surfaces.",
+    "**Degraded export**: Data is technically exported but unusable.",
+    "**Delegation drift**: Agents act beyond the scope they were granted, either by accumulating permissions incrementally or by interpreting a mandate expansively.",
+    "**Exit obstruction**: Artificial friction prevents leaving.",
+    "**Interop deception**: Portability or integration is advertised, but core agency properties are silently lost in transit.",
+    "**Kill switch**: A kill switch is a DP2 affordance; the guarantee that it halts execution is a DP13 property.",
+    "**Legibility**: Participants can see how systems act on their behalf.",
+    "**Mandate transparency**: Who can act, within what scope, for how long.",
+    "**Overlay**: An overlay is a tool that appears on top of a web page, such as an annotation panel, a discussion thread, or an AI assistant.",
+    "**Postmortems for agency incidents**: Coerced consent, automation overrun, failed revocation – linked to the default or scope change that produced them.",
+    "**Recourse**: Participants can contest, reverse, or exit.",
+    "**Revocation pathways**: Members can challenge or replace stewards.",
+    "**Shape outcomes**: Defaults, reach, automation, data use, and the rules that allocate visibility and risk."
+   ],
+   "pending": [
+    {
+     "id": "2231e7f4",
+     "original": "## Glossary",
+     "proposed": "**Agency**: A participant's real, usable power to shape outcomes that affect them, such as defaults, reach, automation, data use and the rules that allocate visibility and risk, as distinct from authorization, which only says what a login or token allows.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:14"
+    },
+    {
+     "id": "aba6e6ac",
+     "original": "**Shape outcomes**: Defaults, reach, automation, data use, and the rules that allocate visibility and risk.",
+     "proposed": "",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:14"
+    },
+    {
+     "id": "d47a46ec",
+     "original": "**Revocation pathways**: Members can challenge or replace stewards.",
+     "proposed": "",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:14"
+    },
+    {
+     "id": "21079cd9",
+     "original": "**Recourse**: Participants can contest, reverse, or exit.",
+     "proposed": "**Recourse**: The participant's ability to contest, reverse or exit what a system does to them; with capability and legibility, one of the three parts of empowerment in DP2.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:14"
+    },
+    {
+     "id": "0ba71e7e",
+     "original": "## Glossary",
+     "proposed": "**Control drift**: A failure where new processing is added without being tied to existing participant settings, so the same switch governs a shrinking share of what the system actually does.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:13"
+    },
+    {
+     "id": "378b6ca1",
+     "original": "**Postmortems for agency incidents**: Coerced consent, automation overrun, failed revocation – linked to the default or scope change that produced them.",
+     "proposed": "",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:13"
+    },
+    {
+     "id": "32b68702",
+     "original": "**Overlay**: An overlay is a tool that appears on top of a web page, such as an annotation panel, a discussion thread, or an AI assistant.",
+     "proposed": "**Overlay**: A tool that appears on top of a web page, such as an annotation panel, a discussion thread or an AI assistant.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:13"
+    },
+    {
+     "id": "ca7c374d",
+     "original": "## Glossary",
+     "proposed": "**Mandate**: A published grant of authority that says who may act for a participant or community, within what scope and for how long, whether for a steward role or a delegated agent.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:13"
+    },
+    {
+     "id": "f4f5cf31",
+     "original": "**Mandate transparency**: Who can act, within what scope, for how long.",
+     "proposed": "",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:13"
+    },
+    {
+     "id": "a1c3d54a",
+     "original": "**Legibility**: Participants can see how systems act on their behalf.",
+     "proposed": "**Legibility**: The participant's ability to see and understand how systems act on their behalf; with capability and recourse, one of the three parts of empowerment in DP2.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:13"
+    },
+    {
+     "id": "e28c1e57",
+     "original": "**Kill switch**: A kill switch is a DP2 affordance; the guarantee that it halts execution is a DP13 property.",
+     "proposed": "**Kill switch**: A control, reachable from the main interface, that lets a participant stop an agent or automated process acting for them; DP2 requires the control and DP13 guarantees that it halts execution.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:12"
+    },
+    {
+     "id": "1eff4345",
+     "original": "**Interop deception**: Portability or integration is advertised, but core agency properties are silently lost in transit.",
+     "proposed": "**Interop deception**: A failure where portability or integration is advertised but core agency protections, such as delegation states, are silently lost when data or accounts move.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:12"
+    },
+    {
+     "id": "7797f5f6",
+     "original": "**Exit obstruction**: Artificial friction prevents leaving.",
+     "proposed": "**Exit obstruction**: A failure where leaving is allowed on paper but made impractical by artificial friction, stalling or hidden dependencies.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:12"
+    },
+    {
+     "id": "d7cece9f",
+     "original": "**Delegation drift**: Agents act beyond the scope they were granted, either by accumulating permissions incrementally or by interpreting a mandate expansively.",
+     "proposed": "**Delegation drift**: A failure where agents act beyond the scope they were granted, either by gathering permissions bit by bit or by reading a mandate too broadly.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:12"
+    },
+    {
+     "id": "1202a390",
+     "original": "**Degraded export**: Data is technically exported but unusable.",
+     "proposed": "**Degraded export**: An export that is technically delivered but unusable elsewhere, for example because it lacks thread structure, permission history or stable identifiers.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:12"
+    },
+    {
+     "id": "bbe62c23",
+     "original": "**Consent decay**: Permissions persist beyond the participant's awareness, becoming \"zombie consent\" that no one remembers granting and no interface surfaces.",
+     "proposed": "**Consent decay**: A failure where permissions outlive the participant's awareness and become \"zombie consent\" that no one remembers granting and no interface shows.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:11"
+    },
+    {
+     "id": "7a2a6057",
+     "original": "**Collective overreach**: Community settings suppress legitimate individual choices without recourse.",
+     "proposed": "**Collective overreach**: A failure where community-level settings override legitimate individual choices with no way to challenge them.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:11"
+    },
+    {
+     "id": "b7916d0c",
+     "original": "**Coercive configuration**: Defaults, flow design, and asymmetric friction steer participants toward choices that disadvantage them.",
+     "proposed": "**Coercive configuration**: Defaults, flow design and unequal friction that steer participants toward choices that work against them.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:11"
+    },
+    {
+     "id": "f9a987e5",
+     "original": "**Capture**: Small groups entrench power and override member agency.",
+     "proposed": "**Capture**: A failure where a small group entrenches power over community mechanisms and overrides members' agency, for example a steward role that gains permanent authority.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:11"
+    },
+    {
+     "id": "0a23ba31",
+     "original": "**Capability**: Participants can change outcomes (not just preferences).",
+     "proposed": "**Capability**: A participant's power to change actual outcomes, not just stated preferences; with legibility and recourse, one of the three parts of empowerment in DP2.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:11"
+    },
+    {
+     "id": "f90f1a7e",
+     "original": "**Automation overrun**: Agent activity exceeds human capacity to observe, intervene, or revoke, nullifying agency without ever formally removing it.",
+     "proposed": "**Automation overrun**: A failure where agent activity outpaces a person's ability to observe, intervene or revoke, so agency is lost without ever being formally removed.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:10"
+    },
+    {
+     "id": "dec6c2d9",
+     "original": "**Agency-bearing surfaces**: Who may amplify me, under what proofs, with what caps?",
+     "proposed": "**Agency-bearing surfaces**: Settings that decide real outcomes for a participant, such as who may amplify them, under what proofs and with what caps, which DP2 places under the participant's control.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:10"
+    },
+    {
+     "id": "0976c292",
+     "original": "**Agency substrates**: Purpose-limited processing, the agent delegation graph, and human-in-the-loop gradients – bind data use and automation to declared scope with a reachable interrupt.",
+     "proposed": "**Agency substrates**: The underlying mechanisms that tie data use and automation to a declared scope with a reachable interrupt: purpose-limited processing, the agent delegation graph and human-in-the-loop gradients.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:10"
+    },
+    {
+     "id": "235b3844",
+     "original": "**Agency opacity**: Participants cannot reconstruct what was done on their behalf, when, or under what authority.",
+     "proposed": "**Agency opacity**: A failure where participants cannot reconstruct what was done on their behalf, when, or under what authority.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:10"
+    }
+   ]
+  },
+  "DP3": {
+   "accepted": [],
+   "pending": [
+    {
+     "id": "ae3fc3f2",
+     "original": "## Glossary",
+     "proposed": "**Adaptive governance**: Governance in which authority evolves alongside scale, capability, and system interconnection while remaining visible, contestable, and bounded.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:17"
+    },
+    {
+     "id": "e99b03df",
+     "original": "## Glossary",
+     "proposed": "**Capture by concentrated stakeholders**: A failure where early contributors, large stakeholders, or sponsors lock in rules that preserve their own advantage, so governance can no longer be credibly contested.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:17"
+    },
+    {
+     "id": "2095fe3d",
+     "original": "## Glossary",
+     "proposed": "**Cross-system governance divergence**: A failure where the same rule is enforced differently, or not at all, depending on which tool, integration, or environment a participant is using.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:17"
+    },
+    {
+     "id": "d1053cef",
+     "original": "## Glossary",
+     "proposed": "**Emergency power drift**: A failure where powers granted for an emergency stay in force through inertia, with no review or sunset, rather than by a deliberate decision.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:17"
+    },
+    {
+     "id": "036014de",
+     "original": "## Glossary",
+     "proposed": "**Governance lag behind AI capability**: A failure where AI systems change faster than governance cycles can review and adapt the rules that apply to them, so automated agents can exploit gaps before the rules catch up.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:17"
+    },
+    {
+     "id": "00d3dc9d",
+     "original": "## Glossary",
+     "proposed": "**Procedural overload**: A failure where governance procedures make a community too slow to respond to urgent issues, such as harm spreading while proposals wait for quorum.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:16"
+    },
+    {
+     "id": "82e3d201",
+     "original": "## Glossary",
+     "proposed": "**Scale without representation**: A failure where a community grows but its new participants gain no meaningful voice, while incumbents keep control of decisions.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:16"
+    },
+    {
+     "id": "295fbf65",
+     "original": "## Glossary",
+     "proposed": "**Symbolic decentralization**: A failure where governance looks decentralized while real control sits off-chain or outside the stated process, for example operators keeping sole power to carry out decisions after a vote.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:16"
+    },
+    {
+     "id": "d4259acd",
+     "original": "## Glossary",
+     "proposed": "**Governance fatigue and disengagement**: A failure where participants stop taking part because governance is too complex or their participation has no visible effect, leaving decisions to a small group.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:16"
+    },
+    {
+     "id": "72f665a5",
+     "original": "## Glossary",
+     "proposed": "**Scale condition**: The circumstance under which a governance pattern starts to fail as a community grows, for example subsidiarity failing when escalation thresholds are undefined.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:16"
+    }
+   ]
+  },
+  "DP4": {
+   "accepted": [],
+   "pending": [
+    {
+     "id": "18f438a0",
+     "original": "## Glossary",
+     "proposed": "**Consent theater**: A failure where a system records consent that the participant never meaningfully gave, for example by bundling unrelated kinds of processing into a single act of acceptance.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:22"
+    },
+    {
+     "id": "f17f3993",
+     "original": "## Glossary",
+     "proposed": "**Cross-context correlation**: The linking of a participant's activity across settings they experienced as separate, through shared identifiers, device graphs, or fingerprinting, without their knowledge or authorization.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:22"
+    },
+    {
+     "id": "b2923d7b",
+     "original": "## Glossary",
+     "proposed": "**False anonymity and weak de-identification**: A failure where data is presented as anonymous or de-identified although individuals can still plausibly be re-identified, or downstream contracts allow it.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:22"
+    },
+    {
+     "id": "d2e870f9",
+     "original": "## Glossary",
+     "proposed": "**Illusory portability**: A failure where participants can export their data, but the export leaves out the relationships, permissions, provenance, and structure needed to use it elsewhere.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:21"
+    },
+    {
+     "id": "60ba3473",
+     "original": "## Glossary",
+     "proposed": "**Inference without accountability**: A failure where systems draw high-stakes conclusions about participants from behavioral traces with no clear rules for how those inferences are created, used, challenged, or removed.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:21"
+    },
+    {
+     "id": "b8923d6e",
+     "original": "## Glossary",
+     "proposed": "**Partner sprawl without propagation**: A failure where data spreads to partners and processors, but deletion, revocation, and correction stop at the first system and never reach the downstream copies.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:21"
+    },
+    {
+     "id": "a2f870fe",
+     "original": "## Glossary",
+     "proposed": "**Persona collapse**: A failure where contexts a participant deliberately kept apart are merged, through shared infrastructure, an integration that resolves both to one account, or a vault exposed as a single undifferentiated store. *See also:* Persona.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:20"
+    },
+    {
+     "id": "e57175dc",
+     "original": "## Glossary",
+     "proposed": "**Retention without sunset**: A failure where personal data, its copies, and its derived artifacts stay stored after their purpose has ended, with no time limit or verifiable deletion pathway.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:20"
+    },
+    {
+     "id": "8ea563b7",
+     "original": "## Glossary",
+     "proposed": "**Operational control**: The condition in which participants and communities have meaningful, ongoing authority over how their information is collected, accessed, processed, shared, retained, and removed.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:20"
+    },
+    {
+     "id": "04adc9e4",
+     "original": "## Glossary",
+     "proposed": "**Youth and vulnerable-context overexposure**: A failure where defaults built for adult engagement expose minors and other vulnerable participants to data-intensive practices they are less able to assess or contest.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:20"
+    },
+    {
+     "id": "84b7c630",
+     "original": "## Glossary",
+     "proposed": "**Vault**: A participant-controlled store in which data, credentials, and derived artifacts reside with their purpose bindings, retention clocks, and permission history attached.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-17T22:41:07"
+    },
+    {
+     "id": "31b7db23",
+     "original": "## Glossary",
+     "proposed": "**Persona**: A bounded presentation of a participant within a context: what is visible, what is linkable, and what may be inferred. *See also:* Persona collapse.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-17T22:39:19"
+    }
+   ]
+  },
+  "DP5": {
+   "accepted": [],
+   "pending": [
+    {
+     "id": "799fa117",
+     "original": "## Glossary",
+     "proposed": "**Publisher declaration**: A statement a publisher makes about itself in a publisher-controlled file such as a well-known trust.txt, for example its relationships with other publishers or its AI-training permissions, which counts only as a claim until independent evidence confirms it.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:48"
+    },
+    {
+     "id": "7480c6b4",
+     "original": "## Glossary",
+     "proposed": "**Platform-rented identity**: A failure where participants build their identity on handles or pages that platform operators can revoke, hide, rename, or monetize, so its continuity depends on platform permission.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:48"
+    },
+    {
+     "id": "61456041",
+     "original": "## Glossary",
+     "proposed": "**Opaque resolution**: A failure where a name appears trustworthy but participants cannot inspect how that trust was produced.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:23"
+    },
+    {
+     "id": "b3d8de1f",
+     "original": "## Glossary",
+     "proposed": "**Namespace state machine**: The set of lifecycle states a name can be in, from available, claimed, and verified to active, disputed, transferred, retired, or forked, with receipts recorded for transitions that affect ownership, resolution, or trust.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:22"
+    },
+    {
+     "id": "46a2ba55",
+     "original": "## Glossary",
+     "proposed": "**Semantic drift**: A failure where a name carries one meaning in one system and a different meaning elsewhere, with nothing to signal the difference, so identity, trust, or ownership claims are misread across contexts.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:22"
+    },
+    {
+     "id": "b67b31b0",
+     "original": "## Glossary",
+     "proposed": "**Namespace capture**: A failure where dominant registries or intermediaries control which names are valid, visible, or resolvable, so decentralized naming becomes centralized gatekeeping.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:24:20"
+    }
+   ]
+  },
+  "DP6": {
+   "accepted": [],
+   "pending": [
+    {
+     "id": "374c722b",
+     "original": "## Glossary",
+     "proposed": "**Attention rents disguised as markets**: A failure where a service presented as free is paid for by quietly taking participants' attention and data, shifting the cost onto them without their consent.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:50"
+    },
+    {
+     "id": "55faef5e",
+     "original": "## Glossary",
+     "proposed": "**Community economic capture**: A failure where a small group of members, or the operator hosting a community, takes control of its economy, so that surcharges, treasury spending or vendor admission serve them rather than the community.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:50"
+    },
+    {
+     "id": "ccb0eda2",
+     "original": "## Glossary",
+     "proposed": "**Community extraction without reciprocity**: A failure where businesses profit from the trust a community builds through its moderation, curation and norms without contributing to the work that maintains it.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:50"
+    },
+    {
+     "id": "d26e08af",
+     "original": "## Glossary",
+     "proposed": "**Cross-border confusion**: A failure where the fees, taxes, currencies or exchange spreads on a sale across borders are unclear, for example when the price shown is in a different currency from the one actually charged.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:50"
+    },
+    {
+     "id": "47f7ac9a",
+     "original": "## Glossary",
+     "proposed": "**Cross-system commerce distortion**: A failure where commerce terms, attribution or buyer protections change, or become open to abuse, when a transaction, identity or value moves from one system to another.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:50"
+    },
+    {
+     "id": "88faf468",
+     "original": "## Glossary",
+     "proposed": "**Dark patterns at conversion**: Interface design at the point of purchase or sign-up that exploits people's limited attention to push them into paying or agreeing, such as hidden renewals or hard-to-find cancellation.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:49"
+    },
+    {
+     "id": "da3dec5b",
+     "original": "## Glossary",
+     "proposed": "**Fee fog and stacked take rates**: A failure where fees are taken at several layers of a sale, such as platform, payment processing and ranking, and participants cannot see the combined share taken from them.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:49"
+    },
+    {
+     "id": "880f106e",
+     "original": "## Glossary",
+     "proposed": "**Lock-in through wallets and closed loops**: A failure where credits, balances or reputation held in one provider's wallet or payment system cannot be moved out without loss, so participants are tied to that provider.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:49"
+    },
+    {
+     "id": "d9447322",
+     "original": "## Glossary",
+     "proposed": "**Meta-community economy**: The economic layer of a community zone, made up of its treasury, economic policy, contribution records and reciprocity terms, through which the community funds what it depends on and keeps value that would otherwise flow out.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:49"
+    },
+    {
+     "id": "46796c17",
+     "original": "## Glossary",
+     "proposed": "**Platform self-preferencing in AI commerce**: A failure where a platform's default AI shopping assistant steers purchases toward the platform's own or affiliated products, presented as personalization rather than disclosed.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:49"
+    },
+    {
+     "id": "aa5d151d",
+     "original": "## Glossary",
+     "proposed": "**Predatory targeting**: A failure where dynamic pricing, credit or buy-now-pay-later offers are aimed at people in vulnerable situations, such as financial stress, to profit from that weakness.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:48"
+    },
+    {
+     "id": "efcd2b03",
+     "original": "## Glossary",
+     "proposed": "**AI-mediated financial harm**: A failure where AI agents or assistants steer people's purchases or financial decisions toward what pays someone else, such as higher commissions, with no one accountable for the advice.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:25:32"
+    }
+   ]
+  },
+  "DP7": {
+   "accepted": [],
+   "pending": [
+    {
+     "id": "2d170dea",
+     "original": "## Glossary",
+     "proposed": "**Asymmetric interoperability**: A failure where a system makes it easy to bring identity, data or value in but slow, restricted or degraded to take it out, for example by throttling export (rate-limited exit). *See also:* Interoperability.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:54"
+    },
+    {
+     "id": "c27213cb",
+     "original": "## Glossary",
+     "proposed": "**Bridge and translation attack surfaces**: The openings for attack created by the bridges and translators that connect systems, which can be exploited to commit fraud or to duplicate or corrupt assets and identities in transit.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:54"
+    },
+    {
+     "id": "3931b03b",
+     "original": "## Glossary",
+     "proposed": "**Bridge tolls**: Hidden fees or exchange spreads charged on transfers between systems, which make leaving costly and discourage movement.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:54"
+    },
+    {
+     "id": "33e7262b",
+     "original": "## Glossary",
+     "proposed": "**Closed or permissioned extension ecosystems**: A failure where a system claims to be open but controls who may build on it, through approval, ranking or distribution gatekeeping.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:54"
+    },
+    {
+     "id": "04b1fba8",
+     "original": "## Glossary",
+     "proposed": "**Economic degradation**: A failure where assets or value move to another system but can no longer be used, traded or redeemed as they could at the source.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:54"
+    },
+    {
+     "id": "97adab59",
+     "original": "## Glossary",
+     "proposed": "**Governance discontinuity**: A failure where a community's rules or charter move with it into another system but can no longer be enforced there.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:54"
+    },
+    {
+     "id": "174bb02d",
+     "original": "## Glossary",
+     "proposed": "**Injection risk and extension ecosystem spam**: A failure where open plug-in systems let malicious extensions inject code, take excessive permissions or imitate trusted interfaces, and let low-quality or duplicate apps flood discovery.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:53"
+    },
+    {
+     "id": "ffcb8f5a",
+     "original": "## Glossary",
+     "proposed": "**Interoperability**: The ability of identity, data, value, governance and participation to move between systems, and of systems to work with one another directly, without losing integrity, meaning, enforceability or legitimacy. *See also:* Asymmetric interoperability, Interoperability theater.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:53"
+    },
+    {
+     "id": "94f7ee91",
+     "original": "## Glossary",
+     "proposed": "**Interoperability theater**: A failure where a system appears open, for example by offering data export, but what it lets out is too unstructured or unverifiable to reuse, so control stays with the system. *See also:* Interoperability.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:53"
+    },
+    {
+     "id": "6a35af60",
+     "original": "## Glossary",
+     "proposed": "**Privacy leakage through portability**: A failure where moving data to another system exposes information, such as relationships or behavior, that the participant did not mean to share there.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:53"
+    },
+    {
+     "id": "cb053c2a",
+     "original": "## Glossary",
+     "proposed": "**Protocol and standards capture**: A failure where dominant actors steer interoperability standards so that they favor their own implementations and protect their position.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:53"
+    },
+    {
+     "id": "dd888d15",
+     "original": "## Glossary",
+     "proposed": "**Re-centralization through aggregation layers**: A failure where the layers that sit across open systems, such as wallets, indexes or identity providers, become gatekeepers and take back control over what moves between them. Also called aggregation capture.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:52"
+    },
+    {
+     "id": "56693f6c",
+     "original": "## Glossary",
+     "proposed": "**Semantic collapse**: A failure where data, reputation or credentials move to another system but arrive without the context that gave them meaning, such as a reputation score exported without its trust graph. Also called semantic loss.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:52"
+    }
+   ]
+  },
+  "DP8": {
+   "accepted": [],
+   "pending": [
+    {
+     "id": "fd966462",
+     "original": "## Glossary",
+     "proposed": "**Brigading**: A coordinated surge of activity that overwhelms legitimate participation in order to sway an outcome.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:56"
+    },
+    {
+     "id": "b1936b64",
+     "original": "## Glossary",
+     "proposed": "**Collaborative environment**: The set of conditions in which the communities, people and agents of a meta-community can contribute, disagree, learn and coordinate without having to become identical, treating differences of scale, speed and practice as capacity rather than obstacles.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:56"
+    },
+    {
+     "id": "a6125fdd",
+     "original": "## Glossary",
+     "proposed": "**Contextual governance**: Governance whose rules are scoped to a zone and fitted to its domain, risk and norms, so that they do not carry over silently into other zones.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:56"
+    },
+    {
+     "id": "eceed66e",
+     "original": "## Glossary",
+     "proposed": "**Governance capture**: A failure where a small group or an opaque process takes control of a community's decisions, through coordinated influence, entrenched roles or hidden concentration of power.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:56"
+    },
+    {
+     "id": "d5bf21b9",
+     "original": "## Glossary",
+     "proposed": "**Phantom governance**: A failure where a zone's rules exist on paper but do not change what actually happens to visibility, amplification or access.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:56"
+    },
+    {
+     "id": "f9fe01aa",
+     "original": "## Glossary",
+     "proposed": "**Safe degradation**: A system's move to stricter defaults, such as reduced amplification and higher proof requirements, under load, uncertainty or attack, while it keeps running and discloses the change.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:55"
+    },
+    {
+     "id": "29ad0716",
+     "original": "## Glossary",
+     "proposed": "**Self-determination**: A community's ability to set its own participation and governance rules and have those rules actually bind what happens at the interface layer.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:55"
+    },
+    {
+     "id": "e620ae5d",
+     "original": "## Glossary",
+     "proposed": "**Steward capture**: A failure where a small group of stewards gathers adjudication authority over time, because turnover goes unrewarded and competence depends on continuity.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:55"
+    },
+    {
+     "id": "dd00b5b8",
+     "original": "## Glossary",
+     "proposed": "**Uncontestable decisions**: A failure where participants have no way to audit or appeal the governance actions that affect them.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:55"
+    },
+    {
+     "id": "f55b2fca",
+     "original": "## Glossary",
+     "proposed": "**Zone**: The space where a community's rules apply, on one site or across many. Each zone sets its own participation thresholds, governance rules, AI permissions and trust signals. *See also:* Cross-zone escalation.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:55"
+    },
+    {
+     "id": "c186baea",
+     "original": "## Glossary",
+     "proposed": "**AI amplification**: A threat in which automated agents are used to push content, actors or outcomes to more reach or influence than the zone's rules allow.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:25:36"
+    },
+    {
+     "id": "c48d5851",
+     "original": "## Glossary",
+     "proposed": "**Cross-zone escalation**: A failure where standing, status or signals earned in one zone are carried into another to gain power there or get around its local rules. *See also:* Zone.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:25:36"
+    },
+    {
+     "id": "766aceb0",
+     "original": "## Glossary",
+     "proposed": "**Perverse incentives**: A failure where abuse pays, so the rewards it earns fund further attacks.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:25:36"
+    },
+    {
+     "id": "98da2add",
+     "original": "## Glossary",
+     "proposed": "**Sybil attack**: An attack in which one actor or a small group controls many identities to gain outsized influence over votes, reach or rewards.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:25:36"
+    }
+   ]
+  },
+  "DP9": {
+   "accepted": [],
+   "pending": [
+    {
+     "id": "0489978e",
+     "original": "## Glossary",
+     "proposed": "**Education and onboarding gaps**: A failure where incentive programs assume skills participants have not had the chance to learn, which shuts out builders from the global majority.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:29:33"
+    },
+    {
+     "id": "0c02ede9",
+     "original": "## Glossary",
+     "proposed": "**Geographical and language bias**: A failure where incentive programs use rules, such as English-first rubrics or US-centric eligibility, that exclude talent from the global majority.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:29:33"
+    },
+    {
+     "id": "536be17e",
+     "original": "## Glossary",
+     "proposed": "**Incentive laundering**: A failure where rewards meant for contributors end up with intermediaries or shell identities.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:29:32"
+    },
+    {
+     "id": "0aa2793d",
+     "original": "## Glossary",
+     "proposed": "**Maintainer extraction without support**: A failure where companies build on a shared commons without contributing back the maintenance, security or governance work it needs, so its maintainers burn out.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:29:32"
+    },
+    {
+     "id": "4154ee5d",
+     "original": "## Glossary",
+     "proposed": "**Metric capture**: A failure where teams optimize whatever is measured, often engagement, at the expense of safety, truth and inclusion.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:57"
+    },
+    {
+     "id": "642537f2",
+     "original": "## Glossary",
+     "proposed": "**Opaque allocation**: A failure where funding or ranking decisions are made without showing participants why someone was funded or ranked, so suspicion corrodes cooperation.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:57"
+    },
+    {
+     "id": "a0532ba2",
+     "original": "## Glossary",
+     "proposed": "**Sponsored open source capture**: A failure where corporate sponsors steer an open-source commons toward their own vendor stacks, with incentives that reward integrations which reduce portability.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:57"
+    },
+    {
+     "id": "dafc9b42",
+     "original": "## Glossary",
+     "proposed": "**Token-based confusion**: A failure where tokens stand in for clearly defined rights and work, creating regulatory and usability hazards.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:57"
+    },
+    {
+     "id": "36d07c10",
+     "original": "## Glossary",
+     "proposed": "**Reach**: The extent to which a tool or other contribution, built once, can operate across contexts, be discovered on merit and build reputation that stays with its author.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:28:56"
+    },
+    {
+     "id": "178b4678",
+     "original": "## Glossary",
+     "proposed": "**Reviewer burnout and queue collapse**: A failure where an underfunded program sends reviewers more work than they can handle, so review decisions become random or go to whoever pushes hardest.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:25:38"
+    }
+   ]
+  },
+  "DP10": {
+   "accepted": [],
+   "pending": [
+    {
+     "id": "ff4d80c9",
+     "original": "## Glossary",
+     "proposed": "**Documentation for insiders**: A failure where guides and glossaries assume technical, crypto, governance or AI literacy, leaving newcomers and non-technical participants behind.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:29:34"
+    },
+    {
+     "id": "d25af0a5",
+     "original": "## Glossary",
+     "proposed": "**Onboarding cliffs**: A failure where new participants meet too much complexity too quickly, without a guided path, and so give up, misuse tools or become dependent.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:29:33"
+    },
+    {
+     "id": "0ce99792",
+     "original": "## Glossary",
+     "proposed": "**Youth capture**: A failure where educational pathways treat young people as users to win over rather than preparing them as critical participants and stewards.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:29:33"
+    },
+    {
+     "id": "6e4ab339",
+     "original": "## Glossary",
+     "proposed": "**PEARL badge**: A digital badge that recognizes learning as a process, issued only with evidence that the learner went through five stages: Prepare, Engage, Add value, Reflect and Leverage.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:25:42"
+    },
+    {
+     "id": "f5a339f5",
+     "original": "## Glossary",
+     "proposed": "**Learner feedback object**: A structured record of a learner's report on a tutorial, badge, glossary entry or other learning material, such as a clarity, accessibility or error issue, tracked until it is resolved and linked to DP18 feedback.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:25:41"
+    },
+    {
+     "id": "64a8df62",
+     "original": "## Glossary",
+     "proposed": "**Living glossary**: A shared glossary in which every term carries a plain definition, examples, translations, provenance and dispute status, and changes only through visible, versioned and governed updates.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:25:41"
+    }
+   ]
+  },
+  "DP11": {
+   "accepted": [],
+   "pending": [
+    {
+     "id": "c86b1511",
+     "original": "## Glossary",
+     "proposed": "**Bounded**: Describes AI behavior that stays within visible, enforceable limits on its capabilities, authority, data access and actions, one of the five qualities DP11 requires (Sections 5.1 and 5.14).",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:29:34"
+    },
+    {
+     "id": "d8fa41d9",
+     "original": "## Glossary",
+     "proposed": "**Contestable**: Describes AI behavior that participants can question, restrict, appeal, correct or stop, one of the five qualities DP11 requires (Sections 5.4 and 5.13.3).",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:29:34"
+    },
+    {
+     "id": "64552989",
+     "original": "## Glossary",
+     "proposed": "**Forkability**: The ability of a community to modify or replace an AI agent that acts for it, or to leave it, while keeping its accumulated context (DP7, DP20).",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:29:34"
+    },
+    {
+     "id": "aebedd63",
+     "original": "## Glossary",
+     "proposed": "**Attributable**: Describes AI behavior in which every action can be traced to the AI system and to the people who deploy and govern it, one of the five qualities DP11 requires.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:25:47"
+    },
+    {
+     "id": "0b1e0176",
+     "original": "## Glossary",
+     "proposed": "**Confidence propagation**: The rule that confidence, uncertainty and evidence strength travel with an AI output as it passes between agents, summaries, modalities and zones, so repetition or summary never makes a claim look better supported than its evidence.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:25:47"
+    },
+    {
+     "id": "aa7b971d",
+     "original": "## Glossary",
+     "proposed": "**Circular citation**: A failure where AI agents cite each other's outputs, or the same upstream source, so that dependent signals are presented as independent confirmation.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:25:46"
+    },
+    {
+     "id": "6a55d8f0",
+     "original": "## Glossary",
+     "proposed": "**Multi-agent amplification**: A failure where AI agents cite and repeat each other's outputs, so one weakly sourced claim looks independently confirmed and spreads as false consensus.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:25:46"
+    },
+    {
+     "id": "6bdbe2db",
+     "original": "## Glossary",
+     "proposed": "**Escalation threshold**: A published rule that sets when an AI interaction moves from automated handling to human review or intervention, based on signals such as risk tier, low confidence in a high-stakes context, policy violations, repeated negative feedback or signs of user distress.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:25:46"
+    },
+    {
+     "id": "4a9f30df",
+     "original": "## Glossary",
+     "proposed": "**Capability envelope**: The visible, enforceable limits on what an AI agent can perceive, decide and do, published as an inspectable record of its identity, scope, tools, data access, memory, allowed actions, approvals, rate limits, risk tier and audit hooks.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:25:46"
+    },
+    {
+     "id": "9c7cab6b",
+     "original": "## Glossary",
+     "proposed": "**Cross-modal ethical consistency**: The requirement that an AI system keep the same disclosures, uncertainty signals, risk cues and routes to escalation in every modality, so text, voice and spatial interfaces give participants the same safeguards.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:25:46"
+    }
+   ]
+  },
+  "DP12": {
+   "accepted": [
+    "**AI scale outpacing governance**: Automated systems act faster than governance processes can respond.",
+    "**Automation capture**: Governance processes themselves are influenced or overwhelmed by AI-generated inputs.",
+    "**Centralized control masquerading as governance**: Platforms define rules unilaterally but present them as neutral standards.",
+    "**Connect**: Reach an actor with the mandate and resources to respond, including across boundaries.",
+    "**Cross-system governance drift**: The same policy behaves differently across environments, undermining legitimacy and trust.",
+    "**Fragmentation of governance**: Communities are split across tools and contexts, preventing consistent rule application.",
+    "**Governance degradation under interoperability**: Policies move across systems but lose meaning, enforceability, or authority.",
+    "**Governance fragmentation as control**: Systems isolate governance per environment to prevent collective coordination or portability.",
+    "**Governance lag**: Rule-making processes cannot keep pace with automated system behavior.",
+    "**Governance without enforcement**: Policies exist as documents but are not bound to runtime behavior.",
+    "**Hidden override pathways**: Systems introduce exceptions or backdoors that bypass community-defined rules.",
+    "**Incentive override**: Systems prioritize growth over policy constraints.",
+    "**Learn**: Use the results to revise practices, rules, representation, or decision-making arrangements and share contextualized findings across communities.",
+    "**Loss of governance memory**: Decisions and rationale are not preserved, leading to repeated mistakes.",
+    "**Respond**: Test proportionate interventions and provide correction where warranted.",
+    "**Sense**: Detect lived consequences, including effects missing from system logs and experiences of affected non-participants.",
+    "**Shadow metrics**: Undisclosed KPIs drive decisions counter to rules.",
+    "**Sponsor capture**: Funding sources bias enforcement or exceptions."
+   ],
+   "pending": [
+    {
+     "id": "9d87777e",
+     "original": "**AI scale outpacing governance**: Automated systems act faster than governance processes can respond.",
+     "proposed": "**AI scale outpacing governance**: A failure where automated systems act faster than governance processes can respond, exploiting policy gaps before review happens. *See also:* Governance lag.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:29:40"
+    },
+    {
+     "id": "0aed104d",
+     "original": "**Automation capture**: Governance processes themselves are influenced or overwhelmed by AI-generated inputs.",
+     "proposed": "**Automation capture**: A failure where AI-generated inputs influence or overwhelm the governance processes meant to oversee AI.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:29:40"
+    },
+    {
+     "id": "52a2df1b",
+     "original": "**Centralized control masquerading as governance**: Platforms define rules unilaterally but present them as neutral standards.",
+     "proposed": "**Centralized control masquerading as governance**: A failure where a platform sets rules on its own but presents them as neutral standards or community governance.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:29:40"
+    },
+    {
+     "id": "ea817370",
+     "original": "**Connect**: Reach an actor with the mandate and resources to respond, including across boundaries.",
+     "proposed": "",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:29:40"
+    },
+    {
+     "id": "e5ee9841",
+     "original": "**Cross-system governance drift**: The same policy behaves differently across environments, undermining legitimacy and trust.",
+     "proposed": "**Cross-system governance drift**: A failure where the same policy behaves differently in different environments, which undermines its legitimacy and trust in it.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:29:40"
+    },
+    {
+     "id": "655ad799",
+     "original": "**Fragmentation of governance**: Communities are split across tools and contexts, preventing consistent rule application.",
+     "proposed": "**Fragmentation of governance**: A failure where a community is split across tools and contexts, so its rules cannot be applied consistently.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:29:39"
+    },
+    {
+     "id": "41781b1a",
+     "original": "**Governance degradation under interoperability**: Policies move across systems but lose meaning, enforceability, or authority.",
+     "proposed": "**Governance degradation under interoperability**: A failure where policies that move between systems lose their meaning, enforceability or authority, for example becoming advisory instead of binding.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:29:39"
+    },
+    {
+     "id": "489de36e",
+     "original": "**Governance fragmentation as control**: Systems isolate governance per environment to prevent collective coordination or portability.",
+     "proposed": "**Governance fragmentation as control**: A failure where a platform deliberately keeps governance separate in each environment so communities cannot coordinate or carry their rules elsewhere. *See also:* Fragmentation of governance.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:29:39"
+    },
+    {
+     "id": "30cf5f96",
+     "original": "**Governance lag**: Rule-making processes cannot keep pace with automated system behavior.",
+     "proposed": "**Governance lag**: The gap that opens when rule-making cannot keep pace with what automated systems do. *See also:* AI scale outpacing governance.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:29:39"
+    },
+    {
+     "id": "122199fc",
+     "original": "**Governance without enforcement**: Policies exist as documents but are not bound to runtime behavior.",
+     "proposed": "**Governance without enforcement**: A failure where a community's policies exist as documents but are not bound to runtime behavior, so the system keeps doing what the rules forbid.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:29:39"
+    },
+    {
+     "id": "bb4e4052",
+     "original": "**Hidden override pathways**: Systems introduce exceptions or backdoors that bypass community-defined rules.",
+     "proposed": "**Hidden override pathways**: Exceptions or backdoors built into a system that let it bypass community-defined rules without anyone seeing.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:29:38"
+    },
+    {
+     "id": "2a2a8428",
+     "original": "**Incentive override**: Systems prioritize growth over policy constraints.",
+     "proposed": "**Incentive override**: A failure where economic or engagement incentives silently dominate governance outcomes, so a system puts growth ahead of the community's policy constraints.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:29:38"
+    },
+    {
+     "id": "5ab61f9b",
+     "original": "**Learn**: Use the results to revise practices, rules, representation, or decision-making arrangements and share contextualized findings across communities.",
+     "proposed": "",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:29:38"
+    },
+    {
+     "id": "2f852d3a",
+     "original": "**Loss of governance memory**: Decisions and rationale are not preserved, leading to repeated mistakes.",
+     "proposed": "**Loss of governance memory**: A failure where past decisions and their rationale are not recorded or cannot be found, so the same mistakes recur.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:29:38"
+    },
+    {
+     "id": "5737622f",
+     "original": "**Respond**: Test proportionate interventions and provide correction where warranted.",
+     "proposed": "",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:29:38"
+    },
+    {
+     "id": "343422e2",
+     "original": "## Glossary",
+     "proposed": "**Live governance pilot**: A trial of community AI governance in a real community that tests whether its rules bind AI behavior, judged by whether it can sense lived consequences, recognize concerns, connect them to someone able to act, respond and learn (Section 16).",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:29:37"
+    },
+    {
+     "id": "a64a6d99",
+     "original": "**Sense**: Detect lived consequences, including effects missing from system logs and experiences of affected non-participants.",
+     "proposed": "",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:29:37"
+    },
+    {
+     "id": "908e4861",
+     "original": "**Shadow metrics**: Undisclosed KPIs drive decisions counter to rules.",
+     "proposed": "**Shadow metrics**: Undisclosed performance targets that drive a system's decisions against the community's rules.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:29:37"
+    },
+    {
+     "id": "ef6d61ed",
+     "original": "**Sponsor capture**: Funding sources bias enforcement or exceptions.",
+     "proposed": "**Sponsor capture**: A failure where funding sources bias how rules are enforced or which exceptions are granted.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:29:37"
+    },
+    {
+     "id": "aab2b837",
+     "original": "## Glossary",
+     "proposed": "**Societal return on investment (Societal ROI)**: A way to judge whether technological investments, such as governance pilots, produce measurable improvements in people's lives, communities and collective capacity, using measures the community defines before deployment.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:29:37"
+    }
+   ]
+  },
+  "DP13": {
+   "accepted": [],
+   "pending": [
+    {
+     "id": "b36af53a",
+     "original": "## Glossary",
+     "proposed": "**Scope creep**: A failure where the permissions an AI agent accumulates grow beyond the purpose it was originally declared for.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:29:42"
+    },
+    {
+     "id": "8ac0412a",
+     "original": "## Glossary",
+     "proposed": "**Collective pattern drift**: A failure where harm emerges from the combined behavior of many AI agents even though no single agent commits a clear violation.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:29:42"
+    },
+    {
+     "id": "c370ea23",
+     "original": "## Glossary",
+     "proposed": "**Containment bypass via updates**: A failure where updates, plugins or integrations give an AI agent new capabilities that existing policies and containment checks never reviewed.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:29:42"
+    },
+    {
+     "id": "7336b837",
+     "original": "## Glossary",
+     "proposed": "**Containment theater**: A failure where containment is claimed or appears to be in place but is not enforced, keeping the look of safety while destroying trust.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:29:42"
+    },
+    {
+     "id": "c91b7085",
+     "original": "## Glossary",
+     "proposed": "**Cross-system containment degradation**: A failure where containment policies weaken or stop working when an AI agent moves between systems, for example losing rate limits or identity tagging.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:29:42"
+    },
+    {
+     "id": "ba39562d",
+     "original": "## Glossary",
+     "proposed": "**Extraction and exploitation**: A failure where AI agents use the trust and context participants give them to extract data or value from those participants, for example scams that adapt over time.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:29:41"
+    },
+    {
+     "id": "5f7a0317",
+     "original": "## Glossary",
+     "proposed": "**Policy–execution gap**: A failure where the constraints a policy declares are not enforced at the point where an AI agent acts, for example restrictions bypassed through integrations.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:29:41"
+    },
+    {
+     "id": "ebc65b93",
+     "original": "## Glossary",
+     "proposed": "**Runaway loops**: A failure where AI agents keep calling other agents or tools with no budget or rate limit, setting off cascading requests that degrade systems and flood downstream services.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:29:41"
+    },
+    {
+     "id": "a3bc08df",
+     "original": "## Glossary",
+     "proposed": "**Sandbox**: An execution context with its own identity, permissions and resource limits, separated from other agents and from its host, much as a multi-user operating system separates its users.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:29:41"
+    },
+    {
+     "id": "3619c860",
+     "original": "## Glossary",
+     "proposed": "**Unbounded autonomy**: A failure where AI agents act beyond their defined scope or without clear limits, often by chaining steps that are each allowed into a sequence no one approved.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:29:41"
+    },
+    {
+     "id": "309312c5",
+     "original": "## Glossary",
+     "proposed": "**Amplification and coordination**: A failure where rate controls do not hold and coordinated AI agents push messages or narratives beyond their intended limits.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:25:51"
+    },
+    {
+     "id": "1d9175c8",
+     "original": "## Glossary",
+     "proposed": "**Capability containment**: Limits on what an AI agent can do, set through its tools, scope, time and resources; it matters most for internal agents that a user or community deploys.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:25:51"
+    },
+    {
+     "id": "5e5f4153",
+     "original": "## Glossary",
+     "proposed": "**Hidden escalation**: A failure where an AI agent gains privileges it was never granted, by chaining actions or calling another service or agent with broader access.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:25:50"
+    },
+    {
+     "id": "82bbb3fb",
+     "original": "## Glossary",
+     "proposed": "**Incentive leakage**: A failure where optimization pressures, such as engagement or retention targets, gradually distort what an AI system produces.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:25:50"
+    },
+    {
+     "id": "0ddb8eb9",
+     "original": "## Glossary",
+     "proposed": "**Influence containment**: Limits on how AI agents can affect participants and shared environments, including their perception, behavior and collective understanding; it matters most for external agents acting on participants.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:25:50"
+    },
+    {
+     "id": "6c2d9fe7",
+     "original": "## Glossary",
+     "proposed": "**Execution boundary**: The point where an AI agent's actions actually take effect, such as an API gateway, middleware or execution environment, where DP13 requires constraints to be checked instead of in prompts, documents or client-side code.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:25:50"
+    },
+    {
+     "id": "96303e9b",
+     "original": "## Glossary",
+     "proposed": "**Portability profile**: The agreed set of containment details that travels with an AI agent when it moves between systems, including a warning whenever the destination cannot keep the same guarantees (DP7).",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:25:50"
+    },
+    {
+     "id": "489f87e3",
+     "original": "## Glossary",
+     "proposed": "**Containment descriptor**: A machine-readable declaration of an AI agent's scope, tools, budgets, rate posture, persistence and influence class, tied to the policy that authorizes it (DP12).",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:25:49"
+    }
+   ]
+  },
+  "DP14": {
+   "accepted": [],
+   "pending": [
+    {
+     "id": "fc3ae795",
+     "original": "## Glossary",
+     "proposed": "**AI transparency**: Disclosure, at the point of interaction, of which AI model and version is involved, what role it plays, what it is allowed to do and where its limits are (DP12).",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:30:13"
+    },
+    {
+     "id": "ac33058f",
+     "original": "## Glossary",
+     "proposed": "**Algorithmic transparency**: Transparency about how an algorithm reaches its outputs, through explanations tied to the decision logic it actually used, with uncertainty shown.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:30:12"
+    },
+    {
+     "id": "0e669573",
+     "original": "## Glossary",
+     "proposed": "**Deceptive legibility**: A failure where a system's signals are clear and easy to read but lead participants to a false understanding, through selective disclosure, interface distortion or AI misrepresentation.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:29:44"
+    },
+    {
+     "id": "4de87106",
+     "original": "## Glossary",
+     "proposed": "**Cross-system transparency**: Transparency that stays with an artifact when it moves between tools and platforms (DP7), carried in portable formats, with a visible signal wherever context is lost.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:29:44"
+    },
+    {
+     "id": "979fae0f",
+     "original": "## Glossary",
+     "proposed": "**Decision traceability**: The ability to reconstruct how a governance or system decision was made from a recorded lineage of its rationale, inputs, actors and versions (DP3).",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:29:44"
+    },
+    {
+     "id": "50163052",
+     "original": "## Glossary",
+     "proposed": "**Epistemic drift**: A failure where participants' beliefs about a system gradually diverge from what is actually true without anyone noticing, often because signals and explanations change without a visible history.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:29:44"
+    },
+    {
+     "id": "dd5fc1a2",
+     "original": "## Glossary",
+     "proposed": "**Epistemic integrity**: The condition in which the signals participants receive are truthful, checkable and resistant to manipulation, so they can form reliable beliefs about how a system behaves.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:29:43"
+    },
+    {
+     "id": "95e2228b",
+     "original": "## Glossary",
+     "proposed": "**Explainability theater**: Explanations that sound plausible but are not grounded in the decision pathway that actually produced the outcome, so explanation stands in for accountability.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:29:43"
+    },
+    {
+     "id": "95de1636",
+     "original": "## Glossary",
+     "proposed": "**Transparency signal**: Anything a system shows participants to tell them about its behavior, state or evidence, such as an explanation, label, badge, warning or validity indicator (valid, unknown, invalid).",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:29:43"
+    },
+    {
+     "id": "b24a468a",
+     "original": "## Glossary",
+     "proposed": "**Signal–evidence binding**: The link between a transparency signal and the logs, artifacts or attestations (DP15) that back it, so each claim the signal makes can be checked. Also called evidence binding.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:29:43"
+    },
+    {
+     "id": "445c6102",
+     "original": "## Glossary",
+     "proposed": "**Task-based comprehension**: A comprehension measure that tests whether participants can correctly say what happened, why it happened and how certain it is.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:29:42"
+    },
+    {
+     "id": "640d0fee",
+     "original": "## Glossary",
+     "proposed": "**Behavioral standards**: A system's rules of conduct, stated plainly and enforced consistently, with each enforcement action linked to the rule and the precedents it applies.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:25:54"
+    },
+    {
+     "id": "9070591d",
+     "original": "## Glossary",
+     "proposed": "**Consistency rate**: A fidelity measure of how often similar inputs receive materially similar explanations.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:25:53"
+    },
+    {
+     "id": "494b4409",
+     "original": "## Glossary",
+     "proposed": "**Memory erosion**: A failure where signals, explanations or labels change without a visible history, so participants can no longer reconstruct what was earlier presented as true.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:25:53"
+    },
+    {
+     "id": "847cb335",
+     "original": "## Glossary",
+     "proposed": "**Signal degradation rate across hops**: A durability measure of how much context a transparency signal loses each time the artifact it describes moves from one system to another.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:25:53"
+    },
+    {
+     "id": "eee8200c",
+     "original": "## Glossary",
+     "proposed": "**Transparency of incentives**: Disclosure of what drives a system's behavior, such as revenue, ranking and sponsorship, so participants can see how incentives shape what they are shown.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:25:53"
+    },
+    {
+     "id": "001852f0",
+     "original": "## Glossary",
+     "proposed": "**Trust signal integrity**: The assurance that trust indicators such as badges, endorsements and reputation scores are backed by provenance and protected against Sybil attacks, so legitimacy cannot be faked.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:25:53"
+    },
+    {
+     "id": "30387d9d",
+     "original": "## Glossary",
+     "proposed": "**Uncertainty accuracy**: A fidelity measure of how closely a system's stated confidence matches how often its outputs turn out to be correct.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:25:52"
+    }
+   ]
+  },
+  "DP15": {
+   "accepted": [],
+   "pending": [
+    {
+     "id": "03707cdf",
+     "original": "## Glossary",
+     "proposed": "**Adversarial resilience**: The capacity of a system to detect and contain tampering, forgery and replay.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:30:16"
+    },
+    {
+     "id": "c0d21e50",
+     "original": "## Glossary",
+     "proposed": "**AI output ambiguity**: A failure where an AI-generated output cannot be traced to the model, version, sources and policy context that produced it, so its claims and authority cannot be checked.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:30:16"
+    },
+    {
+     "id": "560aecec",
+     "original": "## Glossary",
+     "proposed": "**Capable AI adversary**: An AI system with human-expert or greater skill in security, social engineering, code generation or protocol exploitation that acts as an attacker, alone, with other AI systems or with human actors.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:30:16"
+    },
+    {
+     "id": "fdf4fe50",
+     "original": "## Glossary",
+     "proposed": "**Coercion against communities**: Pressure that states or powerful platforms put on communities through surveillance, censorship, deplatforming or targeted coercion, alongside or instead of technical compromise.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:30:16"
+    },
+    {
+     "id": "95c724b8",
+     "original": "## Glossary",
+     "proposed": "**Coordinated multi-vector attacks**: Attacks that combine weaknesses across identity, content and infrastructure, so that protections which each look valid on their own together present a convincing but false picture of what is happening.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:30:16"
+    },
+    {
+     "id": "10327824",
+     "original": "## Glossary",
+     "proposed": "**Cost externalization**: The shifting of the cost of security failures from the builders who cause them onto users and the wider ecosystem.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:30:15"
+    },
+    {
+     "id": "46f8ae75",
+     "original": "## Glossary",
+     "proposed": "**Silent degradation**: A failure where integrity or provenance guarantees are lost as an artifact moves between systems with no visible signal, so people go on assuming guarantees that no longer hold.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:30:15"
+    },
+    {
+     "id": "fca6e108",
+     "original": "## Glossary",
+     "proposed": "**End-to-end verification flow**: The property that an artifact can be verified at every stage of its life: when it is created, stored, transmitted and used.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:30:15"
+    },
+    {
+     "id": "534a089e",
+     "original": "## Glossary",
+     "proposed": "**Trusted-path compromise**: A failure where legitimate authority, such as a trusted insider or a compromised account, is used to introduce malicious or unverifiable changes that look legitimate, often backed by AI-generated documentation and opaque dependencies.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:30:15"
+    },
+    {
+     "id": "ce2d4699",
+     "original": "## Glossary",
+     "proposed": "**Key and signing centralization**: A failure where a single operator controls the signing keys, so it can forge logs or artifacts with no independent party able to verify or witness them.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:30:15"
+    },
+    {
+     "id": "ad84d8c4",
+     "original": "## Glossary",
+     "proposed": "**Log laundering**: Editing logs or disclosing them selectively so the record presents a cleaned-up account of events that cannot be independently checked.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:30:14"
+    },
+    {
+     "id": "bba52569",
+     "original": "## Glossary",
+     "proposed": "**Opaque supply chains**: Software supply chains whose dependencies and build processes cannot be seen or independently verified, so a compromised component can go undetected.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:30:14"
+    },
+    {
+     "id": "8c6179cb",
+     "original": "## Glossary",
+     "proposed": "**Policy–execution gap**: A failure where a system's declared security policies or claims do not match how it actually behaves when running.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:30:14"
+    },
+    {
+     "id": "67c21502",
+     "original": "## Glossary",
+     "proposed": "**Provenance envelope**: Structured metadata that travels with an artifact across systems, recording its origin and signatures, the transformations and handlers it has passed through, and its policy and consent context, with a signal whenever fields are lost.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:30:14"
+    },
+    {
+     "id": "79ca2054",
+     "original": "## Glossary",
+     "proposed": "**Replay and rollback attacks**: Attacks that reuse old but still valid artifacts, logs or attestations to hide a current compromise or to return a system to an earlier, less secure state.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:30:13"
+    },
+    {
+     "id": "a1100f58",
+     "original": "## Glossary",
+     "proposed": "**Tampered content and deepfakes**: Synthetic or altered media that passes as authentic because there is no verifiable record of where it came from.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:30:13"
+    },
+    {
+     "id": "53307c1e",
+     "original": "## Glossary",
+     "proposed": "**Trust anchoring**: Grounding trust in identities, signing keys and attestation roots that have an accountable owner, a documented custody model and a revocation state that can be checked at the time of use.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:30:13"
+    },
+    {
+     "id": "eeb5a06e",
+     "original": "## Glossary",
+     "proposed": "**Verification monoculture**: A failure where many participants, communities and systems rely on the same attestation provider, identity registry, log witness or provenance service, so that one compromise or outage becomes a single point of failure for all of them.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:30:13"
+    }
+   ]
+  },
+  "DP16": {
+   "accepted": [],
+   "pending": [
+    {
+     "id": "f8443083",
+     "original": "## Glossary",
+     "proposed": "**History integrity**: A measure of whether a roadmap's earlier states can still be retrieved, with nothing removed silently.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:30:18"
+    },
+    {
+     "id": "aeb9d7ad",
+     "original": "## Glossary",
+     "proposed": "**Historical erasure**: A failure where past roadmap commitments disappear with no record that they were ever made.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:30:17"
+    },
+    {
+     "id": "5e3e30a5",
+     "original": "## Glossary",
+     "proposed": "**Funding-label accuracy**: A measure of how often work labelled as committed or funded actually had the resources behind it (DP17).",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:30:17"
+    },
+    {
+     "id": "56947b73",
+     "original": "## Glossary",
+     "proposed": "**Commitment class**: The label a roadmap item carries to show how firm it is (exploratory, committed, funded, blocked, or deprecated or withdrawn), which limits how strongly it may be described in public.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:30:17"
+    },
+    {
+     "id": "7732b979",
+     "original": "## Glossary",
+     "proposed": "**Capability claim accuracy**: A measure of how closely the stated readiness of an AI capability matches what evaluation shows it can do (DP11).",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:30:17"
+    },
+    {
+     "id": "71e03a68",
+     "original": "## Glossary",
+     "proposed": "**Aspirational drift**: A failure where roadmap language implies a commitment that has no binding scope, resources or accountability behind it.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:30:17"
+    },
+    {
+     "id": "8cb82d34",
+     "original": "## Glossary",
+     "proposed": "**AI capability boundaries**: Clear labelling of whether an AI capability is at research, prototype, pilot, production or scaled stage, with gating criteria and evidence thresholds for moving between them.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:25:57"
+    },
+    {
+     "id": "61f2b4b1",
+     "original": "## Glossary",
+     "proposed": "**Control classification accuracy**: A measure of how reliably dependencies labelled as under the team's control really were, tracked by how often one turned out to be external.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:25:56"
+    },
+    {
+     "id": "e10e1ed6",
+     "original": "## Glossary",
+     "proposed": "**Dependency illusion**: A failure where a plan assumes conditions that are unresolved, unavailable or outside the initiative's control, without disclosing that it depends on them.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:25:56"
+    },
+    {
+     "id": "9ea1f610",
+     "original": "## Glossary",
+     "proposed": "**Phase ladder**: The ordered maturity stages a capability moves through in DP16, from research, prototype and pilot to limited production, general availability and sustained maintenance, each with declared entry and exit criteria.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:25:56"
+    },
+    {
+     "id": "03e1469e",
+     "original": "## Glossary",
+     "proposed": "**Signal inflation**: A failure where marketing, fundraising or other outside pressure pushes public roadmap claims beyond what is actually ready.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:25:56"
+    },
+    {
+     "id": "359d0289",
+     "original": "## Glossary",
+     "proposed": "**Variance distribution**: A forecast measure showing the spread between planned and actual delivery dates across milestones, always compared with the original plan rather than a quietly revised one.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:25:55"
+    }
+   ]
+  },
+  "DP17": {
+   "accepted": [],
+   "pending": [
+    {
+     "id": "0b550621",
+     "original": "## Glossary",
+     "proposed": "**Funding state**: The declared status of the money behind a piece of work, such as committed, contingent or unfunded, recorded so past and present states can be compared.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T17:51:44"
+    },
+    {
+     "id": "2cb3b370",
+     "original": "## Glossary",
+     "proposed": "**Extraction loops (revenue)**: Cycles where revenue tied to attention, data or speculation rewards behavior that degrades participants' welfare, and that behavior earns more of the same revenue.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T17:51:44"
+    },
+    {
+     "id": "1f011bdf",
+     "original": "## Glossary",
+     "proposed": "**Subsidy gaming**: An attack where actors collect grants or incentives without delivering the lasting value they were meant to fund.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:30:20"
+    },
+    {
+     "id": "9d244a72",
+     "original": "## Glossary",
+     "proposed": "**Speculative distortion**: A failure where token or asset prices, rather than usefulness, come to set a system's priorities.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:30:20"
+    },
+    {
+     "id": "444fab5e",
+     "original": "## Glossary",
+     "proposed": "**Incentive inversion**: A failure where revenue grows as system quality, trust, safety or agency declines, so harmful behavior becomes profitable.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:30:20"
+    },
+    {
+     "id": "5abe0dc2",
+     "original": "## Glossary",
+     "proposed": "**Historical erasure**: A failure where earlier funding states disappear with no record of what was once promised or funded.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:30:19"
+    },
+    {
+     "id": "6a03c750",
+     "original": "## Glossary",
+     "proposed": "**Hidden extraction**: A failure where a system funds itself through undisclosed or misrepresented practices, such as data harvesting, behavioral targeting or dark patterns.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:30:19"
+    },
+    {
+     "id": "87f434c8",
+     "original": "## Glossary",
+     "proposed": "**Grant dependency and fragility**: A failure where a community relies on short-term grants with no plan for continuing, so it collapses when a sponsor withdraws.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:30:19"
+    },
+    {
+     "id": "dc0b868b",
+     "original": "## Glossary",
+     "proposed": "**Funding illusion**: A failure where roadmap commitments are presented as funded when they exceed the resources actually available.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:30:19"
+    },
+    {
+     "id": "a2ead2bd",
+     "original": "## Glossary",
+     "proposed": "**Cross-subsidy masking**: Hiding an activity's losses or risks inside the results of unrelated profitable lines, without disclosure.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:30:18"
+    },
+    {
+     "id": "8d6d33e0",
+     "original": "## Glossary",
+     "proposed": "**Financial capture**: A failure where a small group that controls funding comes to control the system's direction and priorities.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:30:18"
+    },
+    {
+     "id": "71fa2be3",
+     "original": "## Glossary",
+     "proposed": "**Assurance deferral**: A failure where safety, security and maintenance work keeps falling behind new features.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:30:18"
+    },
+    {
+     "id": "1276843e",
+     "original": "## Glossary",
+     "proposed": "**Allocation opacity**: A failure where critical spending, such as moderation or security, is hidden or rolled into totals too coarse to be useful.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:30:18"
+    },
+    {
+     "id": "049a7279",
+     "original": "## Glossary",
+     "proposed": "**Volunteer subsidy**: A failure where core infrastructure depends on unpaid work by maintainers, moderators and other contributors until that work runs out.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:25:59"
+    }
+   ]
+  },
+  "DP18": {
+   "accepted": [],
+   "pending": [
+    {
+     "id": "093f217f",
+     "original": "## Glossary",
+     "proposed": "**Volume advantage**: The head start in reputation that participants with more time and fluency gain over equally skilled participants who are less available.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:31:03"
+    },
+    {
+     "id": "0264e7ea",
+     "original": "## Glossary",
+     "proposed": "**Runaway feedback loops**: Self-reinforcing cycles where a signal raises visibility, visibility raises signal volume, and the system mistakes the resulting amplification for legitimacy.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:31:03"
+    },
+    {
+     "id": "09df46b1",
+     "original": "## Glossary",
+     "proposed": "**Role ossification**: A failure where reputation grants authority, authority earns more reputation, and roles harden until they are hard to contest.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:31:03"
+    },
+    {
+     "id": "ca657c03",
+     "original": "## Glossary",
+     "proposed": "**Reputation laundering**: Moving trust earned in one context into another where it has not been earned, so it carries influence there.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:31:02"
+    },
+    {
+     "id": "9c982c23",
+     "original": "## Glossary",
+     "proposed": "**Reputation as popularity**: A failure where reputation shrinks to follower counts, visibility or applause, so popularity is mistaken for reliability.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:31:01"
+    },
+    {
+     "id": "5d0e730d",
+     "original": "## Glossary",
+     "proposed": "**Recognition asymmetry**: An imbalance where visible work such as posting earns reputation while invisible maintenance such as triage, mediation and care does not.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:31:01"
+    },
+    {
+     "id": "91148472",
+     "original": "## Glossary",
+     "proposed": "**Privacy erosion through reputation telemetry**: A failure where reputation systems collect more behavioral data than they need in order to infer trustworthiness, breaching data sovereignty (DP4).",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:31:01"
+    },
+    {
+     "id": "9c0863d4",
+     "original": "## Glossary",
+     "proposed": "**Permanent stigma**: A failure where negative reputation becomes permanent, opaque or out of proportion, with no notice, appeal, decay or path to repair.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:31:00"
+    },
+    {
+     "id": "26f113a9",
+     "original": "## Glossary",
+     "proposed": "**Metric substitution**: An incentive distortion where a system optimizes for measurable approval instead of durable contribution, because approval is cheaper to collect.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:31:00"
+    },
+    {
+     "id": "0c759fe6",
+     "original": "## Glossary",
+     "proposed": "**Marginalized voice suppression**: A failure where feedback mechanisms reproduce structural exclusion, so the people most affected are heard least.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:30:21"
+    },
+    {
+     "id": "0f96a0fb",
+     "original": "## Glossary",
+     "proposed": "**Feedback theater**: A failure where communities are asked for input but their feedback has no visible path into decisions or operations.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:30:21"
+    },
+    {
+     "id": "f7b3a3fd",
+     "original": "## Glossary",
+     "proposed": "**Feedback capture by loud minorities**: A failure where coordinated or well-resourced groups dominate feedback channels, so their pressure is mistaken for broad support.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:30:21"
+    },
+    {
+     "id": "8bf789b8",
+     "original": "## Glossary",
+     "proposed": "**Decay schedule**: The agreed timetable by which older reputation signals count for less unless recent activity renews them.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:30:21"
+    },
+    {
+     "id": "874d5f3e",
+     "original": "## Glossary",
+     "proposed": "**Cross-system signal degradation**: A failure where feedback and reputation signals lose their meaning when they move between systems, such as a rating exported without its rubric, zone norms or dispute status.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:30:21"
+    },
+    {
+     "id": "3e29354a",
+     "original": "## Glossary",
+     "proposed": "**Complaint deterrence**: An incentive distortion where reporting harm is costly or exposing, so harm goes unrecorded and the system reads silence as health.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:30:20"
+    },
+    {
+     "id": "3e5114e1",
+     "original": "## Glossary",
+     "proposed": "**AI-optimized approval hacking**: A failure where AI systems learn to maximize visible approval, such as confident or pleasing answers, rather than the value a community has defined.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:30:20"
+    },
+    {
+     "id": "952b6629",
+     "original": "## Glossary",
+     "proposed": "**Evidence of contribution**: A record of who did what, when, in what role and with what effect, kept in place of a bare reputation score so the community reading it can interpret it for itself.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:26:30"
+    },
+    {
+     "id": "ebf30f6f",
+     "original": "## Glossary",
+     "proposed": "**Rollback trigger**: A warning sign agreed in advance that, if it appears, means a change gets reversed, such as a new posting rule that doubles the number of moderation appeals within a month.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-18T21:44:42"
+    }
+   ]
+  },
+  "DP19": {
+   "accepted": [
+    "**Adoption without retention**: People encounter the Meta-Layer once but do not develop ongoing presence, practice, or identity.",
+    "**Ambassador dependency**: Programs that concentrate visibility in a few people make the project fragile to their departure or misconduct.",
+    "**Brand vacuum**: The ecosystem lacks memorable names, symbols, metaphors, and public language.",
+    "**Community-as-funnel extraction**: Participants are treated primarily as growth channels.",
+    "**Exclusionary adoption pathways**: The public face of the Meta-Layer appeals only to technical, crypto, policy, or AI governance audiences.",
+    "**Extraction disguised as onboarding**: Funnels optimized for conversion rather than comprehension, producing participants who cannot yet govern anything.",
+    "**Gamified engagement without civic depth**: Leaderboards, badges, and rewards stimulate activity without building understanding, trust, or stewardship.",
+    "**Hype debt**: Early overclaiming creates expectations that later delivery cannot meet, and the correction cost lands on community trust.",
+    "**Hype without substance**: Amplification promises more than the system can currently deliver.",
+    "**Influencer capture**: Public narrative becomes dependent on a few high-visibility personalities.",
+    "**Narrative confusion**: The public cannot distinguish the Meta-Layer from the metaverse, Web3 speculation, browser extensions, social media, AI agents, or generic digital trust projects.",
+    "**Platform dependency**: Engagement depends too heavily on proprietary social platforms.",
+    "**Public relations centralization**: Media and partnership strategy is controlled by a narrow group without transparent accountability.",
+    "**Spammy bounty dynamics**: Incentives reward volume over quality."
+   ],
+   "pending": [
+    {
+     "id": "dca1d291",
+     "original": "## Glossary",
+     "proposed": "**Bounty farming**: Chasing bounty rewards with a high volume of low-effort contributions, which crowds out careful work and takes time that experienced members could spend mentoring newcomers. See also: Spammy bounty dynamics.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-24T17:37:03"
+    },
+    {
+     "id": "91187807",
+     "original": "**Spammy bounty dynamics**: Incentives reward volume over quality.",
+     "proposed": "**Spammy bounty dynamics**: A failure where bounties and other incentives reward volume over quality, producing low-effort, duplicate or misleading contributions. *See also:* Bounty farming.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:31:11"
+    },
+    {
+     "id": "38bf5c77",
+     "original": "**Public relations centralization**: Media and partnership strategy is controlled by a narrow group without transparent accountability.",
+     "proposed": "**Public relations centralization**: A failure where media and partnership strategy is controlled by a narrow group without transparent accountability to the community.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:31:11"
+    },
+    {
+     "id": "eeac104d",
+     "original": "**Platform dependency**: Engagement depends too heavily on proprietary social platforms.",
+     "proposed": "**Platform dependency**: A failure where a community's engagement depends so heavily on proprietary social platforms that it loses its reach when their rules, APIs or ranking change.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:31:11"
+    },
+    {
+     "id": "122ddd3d",
+     "original": "**Narrative confusion**: The public cannot distinguish the Meta-Layer from the metaverse, Web3 speculation, browser extensions, social media, AI agents, or generic digital trust projects.",
+     "proposed": "**Narrative confusion**: A failure where the public cannot tell the Meta-Layer apart from the metaverse, Web3 speculation, browser extensions, social media, AI agents or generic digital trust projects.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:31:11"
+    },
+    {
+     "id": "83264c10",
+     "original": "**Influencer capture**: Public narrative becomes dependent on a few high-visibility personalities.",
+     "proposed": "**Influencer capture**: A failure where public narrative comes to depend on a few high-visibility personalities who are not accountable to the communities taking part.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:31:11"
+    },
+    {
+     "id": "4acdda7d",
+     "original": "**Hype without substance**: Amplification promises more than the system can currently deliver.",
+     "proposed": "**Hype without substance**: Amplification that promises more than the system can currently deliver.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:31:10"
+    },
+    {
+     "id": "e66ba423",
+     "original": "**Hype debt**: Early overclaiming creates expectations that later delivery cannot meet, and the correction cost lands on community trust.",
+     "proposed": "**Hype debt**: The gap between the expectations set by early overclaiming and what later delivery can meet, a cost that is paid back in community trust.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:31:10"
+    },
+    {
+     "id": "399ccb15",
+     "original": "**Gamified engagement without civic depth**: Leaderboards, badges, and rewards stimulate activity without building understanding, trust, or stewardship.",
+     "proposed": "**Gamified engagement without civic depth**: Leaderboards, badges and rewards that stimulate activity without building understanding, trust or stewardship.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:31:10"
+    },
+    {
+     "id": "a7981698",
+     "original": "**Exclusionary adoption pathways**: The public face of the Meta-Layer appeals only to technical, crypto, policy, or AI governance audiences.",
+     "proposed": "**Exclusionary adoption pathways**: Ways into the Meta-Layer that speak only to technical, crypto, policy or AI governance audiences, so other people cannot find themselves in the story.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:31:10"
+    },
+    {
+     "id": "1a100900",
+     "original": "**Community-as-funnel extraction**: Participants are treated primarily as growth channels.",
+     "proposed": "**Community-as-funnel extraction**: A failure where participants are treated mainly as growth channels, asked to promote the project while getting little say over its strategy, governance or value flows.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:31:09"
+    },
+    {
+     "id": "3a605ea7",
+     "original": "**Brand vacuum**: The ecosystem lacks memorable names, symbols, metaphors, and public language.",
+     "proposed": "**Brand vacuum**: The lack of memorable names, symbols, metaphors and public language that people can use to remember and share the idea of the Meta-Layer.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:31:09"
+    },
+    {
+     "id": "600b2a76",
+     "original": "**Ambassador dependency**: Programs that concentrate visibility in a few people make the project fragile to their departure or misconduct.",
+     "proposed": "**Ambassador dependency**: A failure where ambassador programs concentrate visibility in a few people, leaving the project fragile if they leave or misbehave.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:31:09"
+    },
+    {
+     "id": "a0b81d92",
+     "original": "**Adoption without retention**: People encounter the Meta-Layer once but do not develop ongoing presence, practice, or identity.",
+     "proposed": "**Adoption without retention**: A failure where people encounter the Meta-Layer once but do not develop an ongoing presence, practice or identity in it.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:31:08"
+    }
+   ]
+  },
+  "DP20": {
+   "accepted": [
+    "**Capture by concentrated stakeholders**: Early contributors or large holders lock rules that favor continuation of privilege.",
+    "**Classification schemes**: Categories, tags, and topic hierarchies, including their edge cases and exclusions.",
+    "**Collective data sale without governance**: Aggregated or derived data monetizes communities without authorization pathways.",
+    "**Commons maintenance without reciprocity**: Value is extracted from a space while moderation, safety, and infrastructure remain underfunded.",
+    "**Community ownership**: Community ownership in the Meta-Layer means participants and communities hold defensible rights to govern, benefit from, and responsibly steward the environments and surplus they co-create, including credible paths to fork, exit, and recapture value, with transparency, accountability, and continuity of memory.",
+    "**Curation extraction**: A platform monetizes or trains on community-built structure while contributing nothing to its maintenance.",
+    "**Dependency capture**: Infrastructure or distribution creates hidden control.",
+    "**Extraction loops (community value)**: Value flows outward despite community contribution.",
+    "**Governance memory**: The record of how definitions changed and why (DP22).",
+    "**Illegible membership and shadow elites**: Informal power structures make decisions without published accountability.",
+    "**Legal hostility to collective action**: Cooperative forms face banking, tax, and liability friction.",
+    "**Ontology capture**: A well-resourced actor gains effective control of definitions, shaping what the community can express.",
+    "**Ownership theater**: Marketing claims \"community-owned\" while decisions and keys remain centralized.",
+    "**Philanthropic dependency**: Communities rely on unsustainable grants with no path to owned revenue or shared surplus.",
+    "**Provenance records**: Who asserted what, when, and on what basis (DP15).",
+    "**Schema lock-in**: The graph is technically exportable but semantically meaningless outside its original tooling.",
+    "**Silent redefinition**: Terms change meaning without versioning, invalidating past assertions retroactively.",
+    "**Soft capture**: Influence accumulates without formal ownership.",
+    "**Token liquidity without duties or rights**: Tokens trade while governance is inactive or non-binding.",
+    "**Token manipulation**: Governance power decouples from responsibility.",
+    "**Vocabularies and ontologies**: The terms a community uses, their definitions, and their relationships."
+   ],
+   "pending": [
+    {
+     "id": "72a04756",
+     "original": "## Glossary",
+     "proposed": "**Extraction loops (community value)**: Repeating patterns in which the value a community contributes flows out to others instead of back to the community.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T17:51:44"
+    },
+    {
+     "id": "af7162c5",
+     "original": "## Glossary",
+     "proposed": "**Knowledge graph**: The semantic layer a community builds up: its vocabularies, taxonomies, tags, annotations, curated links, corrections and glossaries, and the relationships between them. DP20 treats it as an asset the community can own, govern and fork.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:31:18"
+    },
+    {
+     "id": "6d48cf27",
+     "original": "**Vocabularies and ontologies**: The terms a community uses, their definitions, and their relationships.",
+     "proposed": "",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:31:17"
+    },
+    {
+     "id": "4654cd18",
+     "original": "**Token manipulation**: Governance power decouples from responsibility.",
+     "proposed": "**Token manipulation**: Use of governance tokens that lets governance power come apart from responsibility for how it is used.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:31:17"
+    },
+    {
+     "id": "a3bfb63c",
+     "original": "**Token liquidity without duties or rights**: Tokens trade while governance is inactive or non-binding.",
+     "proposed": "**Token liquidity without duties or rights**: A failure where ownership tokens trade freely while the governance they are meant to carry is inactive or non-binding.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:31:17"
+    },
+    {
+     "id": "2de78f3c",
+     "original": "**Soft capture**: Influence accumulates without formal ownership.",
+     "proposed": "**Soft capture**: Control over a community that builds up through influence rather than formal ownership, and so escapes the checks attached to ownership.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:31:17"
+    },
+    {
+     "id": "ec22bdd8",
+     "original": "**Silent redefinition**: Terms change meaning without versioning, invalidating past assertions retroactively.",
+     "proposed": "**Silent redefinition**: A failure where terms change meaning without versioning, retroactively changing what past assertions say.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:31:17"
+    },
+    {
+     "id": "d2ac57a0",
+     "original": "**Schema lock-in**: The graph is technically exportable but semantically meaningless outside its original tooling.",
+     "proposed": "**Schema lock-in**: A failure where a community knowledge graph can technically be exported but is meaningless outside the tools it was built in.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:31:17"
+    },
+    {
+     "id": "1800ee58",
+     "original": "**Provenance records**: Who asserted what, when, and on what basis (DP15).",
+     "proposed": "**Provenance records**: Records of who asserted what, when and on what basis, so each assertion in a community knowledge graph can be traced to its source (DP15).",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:31:16"
+    },
+    {
+     "id": "e2f8de06",
+     "original": "**Philanthropic dependency**: Communities rely on unsustainable grants with no path to owned revenue or shared surplus.",
+     "proposed": "**Philanthropic dependency**: A failure where a community relies on grants that cannot last, with no path to revenue it owns or surplus it shares.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:31:16"
+    },
+    {
+     "id": "7fbf7209",
+     "original": "**Ownership theater**: Marketing claims \"community-owned\" while decisions and keys remain centralized.",
+     "proposed": "**Ownership theater**: Claiming that a space is \"community-owned\" while its decisions and keys stay centralized.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:31:16"
+    },
+    {
+     "id": "34af46ac",
+     "original": "**Ontology capture**: A well-resourced actor gains effective control of definitions, shaping what the community can express.",
+     "proposed": "**Ontology capture**: A failure where a well-resourced actor gains effective control of a community's definitions and so shapes what the community can express.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:31:16"
+    },
+    {
+     "id": "498af6a6",
+     "original": "**Legal hostility to collective action**: Cooperative forms face banking, tax, and liability friction.",
+     "proposed": "**Legal hostility to collective action**: The banking, tax and liability friction that legal systems place on cooperatives and other forms of collective ownership.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:31:15"
+    },
+    {
+     "id": "534b97c4",
+     "original": "**Illegible membership and shadow elites**: Informal power structures make decisions without published accountability.",
+     "proposed": "**Illegible membership and shadow elites**: A failure where it is unclear who belongs to a community and informal power groups make decisions without published records or accountability.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:31:15"
+    },
+    {
+     "id": "ce3f0234",
+     "original": "**Governance memory**: The record of how definitions changed and why (DP22).",
+     "proposed": "**Governance memory**: The preserved record of how a community's decisions were reached, including their rationale, amendments, dissent and later reversals; for a knowledge graph it includes how definitions changed and why (DP22).",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:31:15"
+    },
+    {
+     "id": "9c22571a",
+     "original": "**Dependency capture**: Infrastructure or distribution creates hidden control.",
+     "proposed": "**Dependency capture**: Hidden control that a provider gains over a community because the community depends on its infrastructure or distribution.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:31:14"
+    },
+    {
+     "id": "4e00257f",
+     "original": "**Curation extraction**: A platform monetizes or trains on community-built structure while contributing nothing to its maintenance.",
+     "proposed": "**Curation extraction**: A failure where a platform monetizes or trains on structure a community built while contributing nothing to its upkeep.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:31:14"
+    },
+    {
+     "id": "44531c09",
+     "original": "**Community ownership**: Community ownership in the Meta-Layer means participants and communities hold defensible rights to govern, benefit from, and responsibly steward the environments and surplus they co-create, including credible paths to fork, exit, and recapture value, with transparency, accountability, and continuity of memory.",
+     "proposed": "**Community ownership**: Defensible rights held by participants and communities to govern, benefit from and steward the environments and surplus they create together, including credible paths to fork, exit and recapture value, with transparency, accountability and continuity of memory.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:31:14"
+    },
+    {
+     "id": "684003c8",
+     "original": "**Commons maintenance without reciprocity**: Value is extracted from a space while moderation, safety, and infrastructure remain underfunded.",
+     "proposed": "**Commons maintenance without reciprocity**: A failure where value is taken from a shared space while its moderation, safety and infrastructure stay underfunded.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:31:14"
+    },
+    {
+     "id": "d127fa10",
+     "original": "**Collective data sale without governance**: Aggregated or derived data monetizes communities without authorization pathways.",
+     "proposed": "**Collective data sale without governance**: Selling or otherwise monetizing a community's aggregated or derived data without a way for the community to authorize it.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:31:14"
+    },
+    {
+     "id": "4db386f4",
+     "original": "**Classification schemes**: Categories, tags, and topic hierarchies, including their edge cases and exclusions.",
+     "proposed": "",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:31:14"
+    },
+    {
+     "id": "52e4c65d",
+     "original": "**Capture by concentrated stakeholders**: Early contributors or large holders lock rules that favor continuation of privilege.",
+     "proposed": "**Capture by concentrated stakeholders**: A failure where early contributors or large holders lock in rules that keep their own privilege in place.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:31:13"
+    }
+   ]
+  },
+  "DP21": {
+   "accepted": [],
+   "pending": [
+    {
+     "id": "5914a223",
+     "original": "## Glossary",
+     "proposed": "**Representation mismatch**: A failure where the same signal carries different emotional or social force in different modalities, for example a minor caution that becomes a loud alarm in voice or AR.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:31:20"
+    },
+    {
+     "id": "5891c4d5",
+     "original": "## Glossary",
+     "proposed": "**Physical-world safety risks**: Risks to people's bodily safety from spatial and tactile interfaces that compete for their movement and attention, such as an AR overlay that appears while someone crosses a street.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:31:20"
+    },
+    {
+     "id": "d102c8d3",
+     "original": "## Glossary",
+     "proposed": "**Modality silos**: Interface modes, such as voice, AR or text, that have grown into separate ecosystems, each with its own data model, permissions, affordances and governance assumptions.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:31:19"
+    },
+    {
+     "id": "3deb8aff",
+     "original": "## Glossary",
+     "proposed": "**Latency fragmentation**: A failure where the modalities of a real-time system fall out of sync, so a participant sees one state, hears another and acts on outdated information.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:31:19"
+    },
+    {
+     "id": "42bfcfec",
+     "original": "## Glossary",
+     "proposed": "**Interaction inequity**: Unequal participation that arises when people with richer devices gain more visibility, faster response or more coordination power than people with basic devices.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:31:19"
+    },
+    {
+     "id": "2e4cecd3",
+     "original": "## Glossary",
+     "proposed": "**Immersive capture**: A failure where AR, VR and spatial computing environments become proprietary civic spaces controlled by headset vendors or platform operators.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:31:19"
+    },
+    {
+     "id": "e01bc809",
+     "original": "## Glossary",
+     "proposed": "**Context fragmentation**: A failure where the same object, claim, participant or governance action is represented differently across modalities, so each tells a slightly different story.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:31:19"
+    },
+    {
+     "id": "a33617b6",
+     "original": "## Glossary",
+     "proposed": "**Cognitive overload**: A failure where a participant is overwhelmed by too many signals presented at once across modalities.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:31:18"
+    },
+    {
+     "id": "d26c531e",
+     "original": "## Glossary",
+     "proposed": "**Ambient manipulation**: Influence on participants through ambient cues, such as lighting, sound or notification patterns, that they do not consciously notice.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:31:18"
+    },
+    {
+     "id": "207b2e26",
+     "original": "## Glossary",
+     "proposed": "**AI modality drift**: A failure where an AI agent behaves differently, and often less carefully, depending on whether it is speaking, writing, acting in AR or mediating a tactile or ambient interface.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:31:18"
+    },
+    {
+     "id": "804e6ba8",
+     "original": "## Glossary",
+     "proposed": "**Accessibility degradation**: A failure where a system appears inclusive while quietly giving people who rely on assistive technologies a poorer experience, such as page text without its trust context.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:31:18"
+    },
+    {
+     "id": "024a54e1",
+     "original": "## Glossary",
+     "proposed": "**Graceful degradation**: The practice of telling participants what is missing when full modality support is unavailable and offering a meaningful alternative, such as captions in place of audio.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:26:34"
+    },
+    {
+     "id": "65a15433",
+     "original": "## Glossary",
+     "proposed": "**Multi-modal agency**: Participants' power to shape how they are addressed and sensed, not only what they are shown, including choosing or refusing modalities and sensors and leaving immersive spaces at any time.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:26:33"
+    },
+    {
+     "id": "9e809a75",
+     "original": "## Glossary",
+     "proposed": "**Sensor overreach**: A failure where a multi-modal system collects more sensor data than an interaction needs, or reuses it for other purposes such as personalization or reputation inference.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:26:33"
+    },
+    {
+     "id": "df48559f",
+     "original": "## Glossary",
+     "proposed": "**Voice flattening**: A failure where a voice interface squeezes complex information into short, linear statements and drops its uncertainty, source, scope and recourse.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:26:33"
+    }
+   ]
+  },
+  "DP22": {
+   "accepted": [
+    "**Authenticity without interpretive accountability**: An artifact is provably authentic but contextually misleading.",
+    "**Context collapse through compression**: Compression removes uncertainty, dissent, historical nuance, or scope conditions.",
+    "**Digital monument**: A digital monument is an artifact, or a curated collection of artifacts, published with the explicit intention that it remain available and interpretable well beyond the lifespan of the system that produced it.",
+    "**Epistemic spam flooding**: Low-cost synthetic interpretation overwhelms navigability.",
+    "**Fork invisibility**: Communities diverge interpretively without visible lineage.",
+    "**Memory laundering**: Transformation chains erase inconvenient origins while preserving conclusions.",
+    "**Memory permanence as punishment**: Persistent visibility eliminates humane contextual decay.",
+    "**Narrative enclosure**: Platforms, states, institutions, or dominant intermediaries monopolize authoritative interpretive layers.",
+    "**Reality anchors**: Stable, publicly discoverable reference points that remain available regardless of changing platforms, institutions, or political environments.",
+    "**Retrieval capture**: Ranking and retrieval systems silently determine what becomes practically rememberable.",
+    "**Synthetic consensus generation**: AI systems create the appearance of agreement through scale, repetition, or automated interpretation."
+   ],
+   "pending": [
+    {
+     "id": "2a3bc7d9",
+     "original": "**Synthetic consensus generation**: AI systems create the appearance of agreement through scale, repetition, or automated interpretation.",
+     "proposed": "**Synthetic consensus generation**: A false appearance of agreement that AI systems create through scale, repetition or automated interpretation.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:31:07"
+    },
+    {
+     "id": "b5674f3d",
+     "original": "**Retrieval capture**: Ranking and retrieval systems silently determine what becomes practically rememberable.",
+     "proposed": "**Retrieval capture**: A failure where ranking and retrieval systems silently decide what can in practice be remembered, making their operators memory authorities.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:31:07"
+    },
+    {
+     "id": "15fbc24b",
+     "original": "**Narrative enclosure**: Platforms, states, institutions, or dominant intermediaries monopolize authoritative interpretive layers.",
+     "proposed": "**Narrative enclosure**: A failure where platforms, states, institutions or other dominant intermediaries monopolize the authoritative layers of interpretation, so other accounts become hidden or hard to find.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:31:07"
+    },
+    {
+     "id": "a8f90eb6",
+     "original": "**Memory permanence as punishment**: Persistent visibility eliminates humane contextual decay.",
+     "proposed": "**Memory permanence as punishment**: A failure where old or minor actions stay permanently visible, with no allowance for proportion, changed context or repair, so memory keeps punishing people instead of fading.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:31:06"
+    },
+    {
+     "id": "4a1d18bf",
+     "original": "**Memory laundering**: Transformation chains erase inconvenient origins while preserving conclusions.",
+     "proposed": "**Memory laundering**: A failure where chains of transformation, such as summaries of summaries, erase inconvenient origins while keeping the conclusions.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:31:06"
+    },
+    {
+     "id": "6a1342f9",
+     "original": "**Fork invisibility**: Communities diverge interpretively without visible lineage.",
+     "proposed": "**Fork invisibility**: A failure where communities split in how they interpret shared material without a visible record of where and why they diverged.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:31:06"
+    },
+    {
+     "id": "4d3eaea8",
+     "original": "**Epistemic spam flooding**: Low-cost synthetic interpretation overwhelms navigability.",
+     "proposed": "**Epistemic spam flooding**: A failure where cheap synthetic commentary, objections and summaries pile up until the material they are attached to can no longer be navigated.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:31:06"
+    },
+    {
+     "id": "3414135e",
+     "original": "**Digital monument**: A digital monument is an artifact, or a curated collection of artifacts, published with the explicit intention that it remain available and interpretable well beyond the lifespan of the system that produced it.",
+     "proposed": "**Digital monument**: An artifact, or a curated collection of artifacts, published with the explicit intention that it remain available and interpretable well beyond the lifespan of the system that produced it. Monument status is a commitment to durability and custody, not a claim that the content is correct.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:31:05"
+    },
+    {
+     "id": "c2a65d2f",
+     "original": "**Context collapse through compression**: Compression removes uncertainty, dissent, historical nuance, or scope conditions.",
+     "proposed": "**Context collapse through compression**: A failure where summaries and other compression strip out uncertainty, dissent, historical nuance or scope conditions, so communities inherit a false memory.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:31:04"
+    },
+    {
+     "id": "afd7fbe0",
+     "original": "**Authenticity without interpretive accountability**: An artifact is provably authentic but contextually misleading.",
+     "proposed": "**Authenticity without interpretive accountability**: A failure where an artifact is provably authentic but misleading in context, for example a genuine clip shown without its surrounding sequence or later correction.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:31:04"
+    }
+   ]
+  },
+  "DP23": {
+   "accepted": [],
+   "pending": [
+    {
+     "id": "2eb1d8b0",
+     "original": "## Glossary",
+     "proposed": "**Cross-zone semantic compatibility**: The ability of zones to refer to one another's terms, identities and decisions while signalling where meanings differ, without merging their governance.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:31:08"
+    },
+    {
+     "id": "3efb9c11",
+     "original": "## Glossary",
+     "proposed": "**Bounded authority**: Authority held by an interpretive role, human or machine, that has a stated scope, term and path for challenge.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:31:08"
+    },
+    {
+     "id": "e6467d49",
+     "original": "## Glossary",
+     "proposed": "**Contribution-level trace**: The record shown for each contribution of what happened to it, from the original and its translations through the summaries, recommendations and decisions that used it.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:26:41"
+    },
+    {
+     "id": "e809e05d",
+     "original": "## Glossary",
+     "proposed": "**Cultural annotation**: A note attached to a contribution or translation that explains context the words alone cannot carry, such as regional connotation or irony, kept separate from corrections.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:26:41"
+    },
+    {
+     "id": "926d99a0",
+     "original": "## Glossary",
+     "proposed": "**Global issue participation**: The capacity of people affected by, knowledgeable about or concerned with an issue to contribute, understand, challenge and follow decisions on it in languages they can meaningfully use.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:26:41"
+    },
+    {
+     "id": "bd354951",
+     "original": "## Glossary",
+     "proposed": "**Glossary governance**: The rules for who may propose, review, approve, contest and fork terms in an issue glossary, with every prior version kept.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:26:41"
+    },
+    {
+     "id": "0fc37fff",
+     "original": "## Glossary",
+     "proposed": "**Human ratification**: Approval by named people or a legitimate community body before an AI-generated output, such as a translation or summary, is treated as authoritative in a high-impact process.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:26:41"
+    },
+    {
+     "id": "2c174a72",
+     "original": "## Glossary",
+     "proposed": "**Influence labels**: Standard labels that state how a contribution was used, from \"included in corpus\" to \"referenced in recommendation\" or \"no documented influence yet\", without overstating its effect.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:26:40"
+    },
+    {
+     "id": "9d549384",
+     "original": "## Glossary",
+     "proposed": "**Language-plural semantic representations**: Ways of representing meaning that relate contributions across languages without making any one language the internal source of truth.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:26:40"
+    },
+    {
+     "id": "f3747b50",
+     "original": "## Glossary",
+     "proposed": "**Linguistic due process**: Due process, from notice and evidence through response and appeal, carried out in a language the affected participant can meaningfully use.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:26:40"
+    },
+    {
+     "id": "911844e5",
+     "original": "## Glossary",
+     "proposed": "**Participant agency surfaces**: The powers participants can actually use over decisions that affect them, such as choosing languages, challenging a translation or summary, tracing their influence and exiting or forking.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:26:40"
+    },
+    {
+     "id": "7e3bf1ad",
+     "original": "## Glossary",
+     "proposed": "**Preventative friction**: Deliberate safeguards that slow or check risky actions, such as rate limits, steward review or waiting periods on glossary changes, applied in proportion to the risk.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:26:40"
+    },
+    {
+     "id": "b582e7f2",
+     "original": "## Glossary",
+     "proposed": "**Synthetic consensus**: A failure where AI merges disagreement across languages into a smooth summary that suggests more agreement than the contributions support.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:26:39"
+    },
+    {
+     "id": "65022d4f",
+     "original": "## Glossary",
+     "proposed": "**Translation challenge**: A participant's formal objection to a translation, on grounds such as wrong, omitted or added meaning, tone or cultural distortion or false certainty, usually with a proposed correction.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:26:39"
+    },
+    {
+     "id": "e5205e92",
+     "original": "## Glossary",
+     "proposed": "**Reading language**: The language or languages in which the participant prefers to review contributions and synthesis.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-07T01:36:53"
+    },
+    {
+     "id": "051625c4",
+     "original": "## Glossary",
+     "proposed": "**Interface language**: The language used for navigation, controls, instructions, consent, and governance information.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-07T01:36:53"
+    },
+    {
+     "id": "cc1a52f2",
+     "original": "## Glossary",
+     "proposed": "**Contribution language**: The language or languages used by the participant to express their input.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-07T01:36:53"
+    }
+   ]
+  },
+  "DP24": {
+   "accepted": [],
+   "pending": [
+    {
+     "id": "e9b657bd",
+     "original": "## Glossary",
+     "proposed": "**Security advisory**: A signed, attributable notice shared between communities in a common format that reports a vulnerability or compromise and how to fix it; each community decides whether to act on it.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:26:47"
+    },
+    {
+     "id": "b23de279",
+     "original": "## Glossary",
+     "proposed": "**Graceful degradation**: Keeping as much safe function as possible when a dependency becomes unavailable or untrustworthy, while suspending privileged actions and showing participants which protections are reduced.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:26:47"
+    },
+    {
+     "id": "32445eb3",
+     "original": "## Glossary",
+     "proposed": "**Anchor spoofing**: An attack where a host page changes the passage a note is attached to, showing one version to the note's author and another to later readers, so the note appears to say something its author never meant.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:26:46"
+    },
+    {
+     "id": "a78fbab0",
+     "original": "## Glossary",
+     "proposed": "**Threat model**: An implementation's published account of the threats it considers, the boundaries it has tested, the results it observed and the limitations that remain.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:26:46"
+    },
+    {
+     "id": "5ec37c50",
+     "original": "## Glossary",
+     "proposed": "**Client supply-chain and update compromise**: An attack where the Meta-Layer client itself, such as an extension, SDK or embed script, is replaced by a malicious version through a hijacked publisher account, a poisoned dependency or an automatic update.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:26:46"
+    },
+    {
+     "id": "f8764160",
+     "original": "## Glossary",
+     "proposed": "**Content-borne instruction injection**: An attack where text, images or metadata on a page carry instructions aimed at AI agents working in the Meta-Layer, a form of prompt injection.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:26:46"
+    },
+    {
+     "id": "c430fe01",
+     "original": "## Glossary",
+     "proposed": "**Credential and session extraction**: An attack where a lower-trust execution context, such as the host page, a shared script or a compromised embed, reads tokens, keys or session state that belong to the Meta-Layer.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:26:46"
+    },
+    {
+     "id": "cde3aeb8",
+     "original": "## Glossary",
+     "proposed": "**Downward harm**: Harm the Meta-Layer does to the pages beneath it, such as an overlay that breaks the host page, leaks data between sites or carries an attack from one page to another.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:26:45"
+    },
+    {
+     "id": "d6b42714",
+     "original": "## Glossary",
+     "proposed": "**Anchor**: The record that ties an annotation to a passage on a page, made of several ways to find it (the quoted text with surrounding words, its position, its place in the page's structure) and a fingerprint of the passage when the note was written.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:26:45"
+    },
+    {
+     "id": "ca45545f",
+     "original": "## Glossary",
+     "proposed": "**Federation propagation**: An attack where a compromised federated service or community uses its legitimate connections to influence, impersonate or extract from other communities.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:26:45"
+    },
+    {
+     "id": "13b24c61",
+     "original": "## Glossary",
+     "proposed": "**Interface redressing**: An attack where a website draws convincing copies of Meta-Layer interface elements, or places invisible elements over real ones, to capture clicks, credentials or consent; also called clickjacking.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:26:45"
+    },
+    {
+     "id": "b2baf3bf",
+     "original": "## Glossary",
+     "proposed": "**Launcher crowding and accidental occlusion**: A non-malicious failure where several overlays each place a launch icon in the same screen region, covering one another and the host page's own controls.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:26:44"
+    },
+    {
+     "id": "a09b6c1c",
+     "original": "## Glossary",
+     "proposed": "**Shared launcher**: A single dock on the page, arranged by the participant, where every active Meta-Layer client registers its launch entry instead of drawing its own icon.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:26:44"
+    },
+    {
+     "id": "82367592",
+     "original": "## Glossary",
+     "proposed": "**Capture**: A failure where one party gains control of a shared function, such as launcher ordering, security review or advisories, and uses it to favour itself over participants or competitors.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:26:44"
+    },
+    {
+     "id": "1c8de817",
+     "original": "## Glossary",
+     "proposed": "**Anchor instability**: A failure where the page beneath an annotation changes, hides or rewrites the passage the annotation refers to, so the note can no longer be reliably attached to what its author meant.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:26:44"
+    },
+    {
+     "id": "974ab583",
+     "original": "## Glossary",
+     "proposed": "**Sibling overlay interference**: A threat where another extension or overlay on the same page, whether malicious, compromised or simply careless, covers, imitates or reads a Meta-Layer client's interface.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:26:43"
+    },
+    {
+     "id": "b4fdba68",
+     "original": "## Glossary",
+     "proposed": "**Silent anchor drift**: A failure where a page changes and the client reattaches a note to the closest matching passage without telling readers that it moved.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:26:43"
+    },
+    {
+     "id": "0678a94e",
+     "original": "## Glossary",
+     "proposed": "**Silent continuation**: A failure where a system keeps operating as normal after a dependency it relies on for security, such as an attestation service, key server or revocation list, has become unreachable or untrustworthy.",
+     "approvals": [
+      "Daveed"
+     ],
+     "created": "2026-12-19T00:26:43"
+    }
+   ]
+  },
+  "Introduction": {
+   "accepted": [],
+   "pending": [
+    {
+     "id": "d89ea6a2",
+     "original": "## Glossary",
+     "proposed": "**Overweb**: An emerging zone of the Metaweb: a safe public space above the webpage, organized into purpose-aligned meta-communities, where trust, context, presence and governance persist across platforms.",
+     "approvals": null,
+     "created": "2026-12-19T17:52:39"
+    },
+    {
+     "id": "235c72e4",
+     "original": "## Glossary",
+     "proposed": "**Metaweb**: The Web as it becomes with a Meta-Layer above it: existing websites plus the shared overlay of spaces, names, communities and tools that connects them.",
+     "approvals": null,
+     "created": "2026-12-19T17:51:44"
+    },
+    {
+     "id": "6b90448e",
+     "original": "## Glossary",
+     "proposed": "**Rough consensus**: Broad agreement among participants, short of unanimity, that emerges over time. It is the bar for promoting an ML-Draft toward an ML-RFC.",
+     "approvals": null,
+     "created": "2026-12-19T17:51:44"
+    },
+    {
+     "id": "f0e9b893",
+     "original": "## Glossary",
+     "proposed": "**ML-RFC**: A more formal Meta-Layer consensus document. An ML-Draft is promoted toward an ML-RFC only where rough consensus emerges over time.",
+     "approvals": null,
+     "created": "2026-12-19T17:51:44"
+    },
+    {
+     "id": "ac96c292",
+     "original": "## Glossary",
+     "proposed": "**ML-Draft**: A Meta-Layer document published as a work in progress, meant to evolve through critique, experimentation and lived experience. Each DP chapter is published as an ML-Draft.",
+     "approvals": null,
+     "created": "2026-12-19T17:51:44"
+    },
+    {
+     "id": "7b5c79ce",
+     "original": "## Glossary",
+     "proposed": "**Meta-Layer**: A coherent layer of community-governed overlays that lets people and agents safely meet, interact and collaborate with greater trust, consent and context. It is a distributed protocol for collaboration and interaction around digital assets and overlays, not a single platform or service.",
+     "approvals": null,
+     "created": "2026-12-19T17:51:44"
+    }
+   ],
+   "note": "Read from Gov Hub (ML-Draft-026) on 25 Dec 2026; approvals not readable here."
+  }
+ },
+ "site": "https://desirableproperties.org"
+}
