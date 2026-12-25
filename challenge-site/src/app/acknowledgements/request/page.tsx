@@ -1,5 +1,6 @@
 import { Suspense } from 'react';
 import type { Metadata } from 'next';
+import { bookViewerHref } from '@/lib/govhub';
 import { pageOpenGraph } from '@/lib/site-metadata';
 import AckRequestForm from './AckRequestForm';
 
@@ -20,7 +21,7 @@ export default function AckRequestPage() {
       <h1 className="mt-3 text-3xl font-bold text-white sm:text-4xl">{TITLE}</h1>
       <div className="mt-4 space-y-3 text-base text-slate-300">
         <p>
-          The <a href="/viewer/acknowledgements" className="text-cyan-300 underline hover:text-cyan-200">Acknowledgements</a>{' '}
+          The <a href={bookViewerHref({ pageId: 'acknowledgements' })} className="text-cyan-300 underline hover:text-cyan-200">Acknowledgements</a>{' '}
           thank everyone who helped make the book: the First Call for Input (2024), the Second Call for Input
           (2025), the Desirable Properties Challenge, and the co-editors and steering committee. Names are listed
           as people&apos;s real names.

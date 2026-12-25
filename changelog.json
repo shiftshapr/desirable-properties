@@ -4,6 +4,18 @@
   "site": "desirableproperties.org",
   "entries": [
     {
+      "id": "acknowledgements-links-2026-12-24",
+      "date": "2026-12-24",
+      "status": "open",
+      "title": "Acknowledgements links open the book's own site",
+      "summary": "On the pages for asking to change the Acknowledgements and for following those requests, the links to the Acknowledgements now open them on book.desirableproperties.org, where the book is read.",
+      "changes": [
+        "challenge-site/src/app/acknowledgements/request/page.tsx",
+        "challenge-site/src/app/acknowledgements/request/AckRequestForm.tsx",
+        "challenge-site/src/app/support/requests/SupportRequestsClient.tsx"
+      ]
+    },
+    {
       "id": "book-provenance-fields-2026-12-24",
       "date": "2026-12-24",
       "status": "open",
