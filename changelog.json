@@ -3,6 +3,7 @@
   "project": "desirable-properties",
   "site": "desirableproperties.org",
   "entries": [
+    {"id": "book-glossary-2026-12-24", "date": "2026-12-24", "status": "open", "title": "The book gets a glossary at the back (staging)", "summary": "Staging's book now ends with a Glossary: every chapter's glossary terms in one alphabetical list, each naming its chapter, built from Gov Hub. Where a term's corrected wording is still waiting for steering's two approvals, the page shows the corrected wording marked Awaiting approval and leaves the earlier wording out, and terms waiting to be removed are left out. It rebuilds from Gov Hub as approvals land, and shows on staging only until steering has decided the Version 1.1 terms."},
     {
       "id": "admin-panel-data-2026-12-24",
       "date": "2026-12-24",

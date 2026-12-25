@@ -1,0 +1,2590 @@
+{
+ "built_at": "2026-12-25T02:21:34Z",
+ "source_fetched_at": "2026-12-25T02:08:49Z",
+ "approved_only": false,
+ "approvals_needed": 2,
+ "totals": {
+  "approved": 4,
+  "corrected_awaiting": 85,
+  "new_awaiting": 257,
+  "removal_awaiting": 13,
+  "printed": 346,
+  "awaiting": 342
+ },
+ "chapters": {
+  "Introduction": {
+   "approved": 0,
+   "corrected_awaiting": 0,
+   "new_awaiting": 6,
+   "removal_awaiting": 0
+  },
+  "DP1": {
+   "approved": 1,
+   "corrected_awaiting": 12,
+   "new_awaiting": 3,
+   "removal_awaiting": 3
+  },
+  "DP2": {
+   "approved": 1,
+   "corrected_awaiting": 17,
+   "new_awaiting": 3,
+   "removal_awaiting": 4
+  },
+  "DP3": {
+   "approved": 0,
+   "corrected_awaiting": 0,
+   "new_awaiting": 10,
+   "removal_awaiting": 0
+  },
+  "DP4": {
+   "approved": 0,
+   "corrected_awaiting": 0,
+   "new_awaiting": 12,
+   "removal_awaiting": 0
+  },
+  "DP5": {
+   "approved": 0,
+   "corrected_awaiting": 0,
+   "new_awaiting": 6,
+   "removal_awaiting": 0
+  },
+  "DP6": {
+   "approved": 0,
+   "corrected_awaiting": 0,
+   "new_awaiting": 12,
+   "removal_awaiting": 0
+  },
+  "DP7": {
+   "approved": 0,
+   "corrected_awaiting": 0,
+   "new_awaiting": 13,
+   "removal_awaiting": 0
+  },
+  "DP8": {
+   "approved": 0,
+   "corrected_awaiting": 0,
+   "new_awaiting": 14,
+   "removal_awaiting": 0
+  },
+  "DP9": {
+   "approved": 0,
+   "corrected_awaiting": 0,
+   "new_awaiting": 10,
+   "removal_awaiting": 0
+  },
+  "DP10": {
+   "approved": 0,
+   "corrected_awaiting": 0,
+   "new_awaiting": 6,
+   "removal_awaiting": 0
+  },
+  "DP11": {
+   "approved": 0,
+   "corrected_awaiting": 0,
+   "new_awaiting": 10,
+   "removal_awaiting": 0
+  },
+  "DP12": {
+   "approved": 0,
+   "corrected_awaiting": 14,
+   "new_awaiting": 2,
+   "removal_awaiting": 4
+  },
+  "DP13": {
+   "approved": 0,
+   "corrected_awaiting": 0,
+   "new_awaiting": 18,
+   "removal_awaiting": 0
+  },
+  "DP14": {
+   "approved": 0,
+   "corrected_awaiting": 0,
+   "new_awaiting": 18,
+   "removal_awaiting": 0
+  },
+  "DP15": {
+   "approved": 0,
+   "corrected_awaiting": 0,
+   "new_awaiting": 18,
+   "removal_awaiting": 0
+  },
+  "DP16": {
+   "approved": 0,
+   "corrected_awaiting": 0,
+   "new_awaiting": 12,
+   "removal_awaiting": 0
+  },
+  "DP17": {
+   "approved": 0,
+   "corrected_awaiting": 0,
+   "new_awaiting": 14,
+   "removal_awaiting": 0
+  },
+  "DP18": {
+   "approved": 0,
+   "corrected_awaiting": 0,
+   "new_awaiting": 18,
+   "removal_awaiting": 0
+  },
+  "DP19": {
+   "approved": 1,
+   "corrected_awaiting": 13,
+   "new_awaiting": 1,
+   "removal_awaiting": 0
+  },
+  "DP20": {
+   "approved": 0,
+   "corrected_awaiting": 19,
+   "new_awaiting": 1,
+   "removal_awaiting": 2
+  },
+  "DP21": {
+   "approved": 0,
+   "corrected_awaiting": 0,
+   "new_awaiting": 15,
+   "removal_awaiting": 0
+  },
+  "DP22": {
+   "approved": 1,
+   "corrected_awaiting": 10,
+   "new_awaiting": 0,
+   "removal_awaiting": 0
+  },
+  "DP23": {
+   "approved": 0,
+   "corrected_awaiting": 0,
+   "new_awaiting": 17,
+   "removal_awaiting": 0
+  },
+  "DP24": {
+   "approved": 0,
+   "corrected_awaiting": 0,
+   "new_awaiting": 18,
+   "removal_awaiting": 0
+  }
+ },
+ "terms": [
+  {
+   "term": "Accessibility degradation",
+   "definition": "A failure where a system appears inclusive while quietly giving people who rely on assistive technologies a poorer experience, such as page text without its trust context.",
+   "chapter": "DP21",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Adaptive governance",
+   "definition": "Governance in which authority evolves alongside scale, capability, and system interconnection while remaining visible, contestable, and bounded.",
+   "chapter": "DP3",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Adoption without retention",
+   "definition": "A failure where people encounter the Meta-Layer once but do not develop an ongoing presence, practice or identity in it.",
+   "chapter": "DP19",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Adversarial resilience",
+   "definition": "The capacity of a system to detect and contain tampering, forgery and replay.",
+   "chapter": "DP15",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Agency",
+   "definition": "A participant's real, usable power to shape outcomes that affect them, such as defaults, reach, automation, data use and the rules that allocate visibility and risk, as distinct from authorization, which only says what a login or token allows.",
+   "chapter": "DP2",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Agency opacity",
+   "definition": "A failure where participants cannot reconstruct what was done on their behalf, when, or under what authority.",
+   "chapter": "DP2",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Agency substrates",
+   "definition": "The underlying mechanisms that tie data use and automation to a declared scope with a reachable interrupt: purpose-limited processing, the agent delegation graph and human-in-the-loop gradients.",
+   "chapter": "DP2",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Agency theater",
+   "definition": "Settings and consent flows that do not change outcomes.",
+   "chapter": "DP2",
+   "status": "approved",
+   "approvals": 0
+  },
+  {
+   "term": "Agency-bearing surfaces",
+   "definition": "Settings that decide real outcomes for a participant, such as who may amplify them, under what proofs and with what caps, which DP2 places under the participant's control.",
+   "chapter": "DP2",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Agent",
+   "definition": "Any actor, human, AI or hybrid, that can take actions affecting shared environments, visibility, reputation or outcomes within the Meta-Layer.",
+   "chapter": "DP1",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "AI amplification",
+   "definition": "A threat in which automated agents are used to push content, actors or outcomes to more reach or influence than the zone's rules allow.",
+   "chapter": "DP8",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "AI capability boundaries",
+   "definition": "Clear labelling of whether an AI capability is at research, prototype, pilot, production or scaled stage, with gating criteria and evidence thresholds for moving between them.",
+   "chapter": "DP16",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "AI modality drift",
+   "definition": "A failure where an AI agent behaves differently, and often less carefully, depending on whether it is speaking, writing, acting in AR or mediating a tactile or ambient interface.",
+   "chapter": "DP21",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "AI output ambiguity",
+   "definition": "A failure where an AI-generated output cannot be traced to the model, version, sources and policy context that produced it, so its claims and authority cannot be checked.",
+   "chapter": "DP15",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "AI scale outpacing governance",
+   "definition": "A failure where automated systems act faster than governance processes can respond, exploiting policy gaps before review happens. *See also:* Governance lag.",
+   "chapter": "DP12",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "AI transparency",
+   "definition": "Disclosure, at the point of interaction, of which AI model and version is involved, what role it plays, what it is allowed to do and where its limits are (DP12).",
+   "chapter": "DP14",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "AI-mediated financial harm",
+   "definition": "A failure where AI agents or assistants steer people's purchases or financial decisions toward what pays someone else, such as higher commissions, with no one accountable for the advice.",
+   "chapter": "DP6",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "AI-optimized approval hacking",
+   "definition": "A failure where AI systems learn to maximize visible approval, such as confident or pleasing answers, rather than the value a community has defined.",
+   "chapter": "DP18",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Algorithmic transparency",
+   "definition": "Transparency about how an algorithm reaches its outputs, through explanations tied to the decision logic it actually used, with uncertainty shown.",
+   "chapter": "DP14",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Allocation opacity",
+   "definition": "A failure where critical spending, such as moderation or security, is hidden or rolled into totals too coarse to be useful.",
+   "chapter": "DP17",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Ambassador dependency",
+   "definition": "A failure where ambassador programs concentrate visibility in a few people, leaving the project fragile if they leave or misbehave.",
+   "chapter": "DP19",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Ambient manipulation",
+   "definition": "Influence on participants through ambient cues, such as lighting, sound or notification patterns, that they do not consciously notice.",
+   "chapter": "DP21",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Amplification and coordination",
+   "definition": "A failure where rate controls do not hold and coordinated AI agents push messages or narratives beyond their intended limits.",
+   "chapter": "DP13",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Anchor",
+   "definition": "The record that ties an annotation to a passage on a page, made of several ways to find it (the quoted text with surrounding words, its position, its place in the page's structure) and a fingerprint of the passage when the note was written.",
+   "chapter": "DP24",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Anchor instability",
+   "definition": "A failure where the page beneath an annotation changes, hides or rewrites the passage the annotation refers to, so the note can no longer be reliably attached to what its author meant.",
+   "chapter": "DP24",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Anchor spoofing",
+   "definition": "An attack where a host page changes the passage a note is attached to, showing one version to the note's author and another to later readers, so the note appears to say something its author never meant.",
+   "chapter": "DP24",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Aspirational drift",
+   "definition": "A failure where roadmap language implies a commitment that has no binding scope, resources or accountability behind it.",
+   "chapter": "DP16",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Assurance deferral",
+   "definition": "A failure where safety, security and maintenance work keeps falling behind new features.",
+   "chapter": "DP17",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Asymmetric interoperability",
+   "definition": "A failure where a system makes it easy to bring identity, data or value in but slow, restricted or degraded to take it out, for example by throttling export (rate-limited exit). *See also:* Interoperability.",
+   "chapter": "DP7",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Attention rents disguised as markets",
+   "definition": "A failure where a service presented as free is paid for by quietly taking participants' attention and data, shifting the cost onto them without their consent.",
+   "chapter": "DP6",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Attributable",
+   "definition": "Describes AI behavior in which every action can be traced to the AI system and to the people who deploy and govern it, one of the five qualities DP11 requires.",
+   "chapter": "DP11",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Authenticity without interpretive accountability",
+   "definition": "A failure where an artifact is provably authentic but misleading in context, for example a genuine clip shown without its surrounding sequence or later correction.",
+   "chapter": "DP22",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Automation capture",
+   "definition": "A failure where AI-generated inputs influence or overwhelm the governance processes meant to oversee AI.",
+   "chapter": "DP12",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Automation overrun",
+   "definition": "A failure where agent activity outpaces a person's ability to observe, intervene or revoke, so agency is lost without ever being formally removed.",
+   "chapter": "DP2",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Behavioral standards",
+   "definition": "A system's rules of conduct, stated plainly and enforced consistently, with each enforcement action linked to the rule and the precedents it applies.",
+   "chapter": "DP14",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Bounded",
+   "definition": "Describes AI behavior that stays within visible, enforceable limits on its capabilities, authority, data access and actions, one of the five qualities DP11 requires (Sections 5.1 and 5.14).",
+   "chapter": "DP11",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Bounded authority",
+   "definition": "Authority held by an interpretive role, human or machine, that has a stated scope, term and path for challenge.",
+   "chapter": "DP23",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Bounty farming",
+   "definition": "Chasing bounty rewards with a high volume of low-effort contributions, which crowds out careful work and takes time that experienced members could spend mentoring newcomers. See also: Spammy bounty dynamics.",
+   "chapter": "DP19",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Brand vacuum",
+   "definition": "The lack of memorable names, symbols, metaphors and public language that people can use to remember and share the idea of the Meta-Layer.",
+   "chapter": "DP19",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Bridge and translation attack surfaces",
+   "definition": "The openings for attack created by the bridges and translators that connect systems, which can be exploited to commit fraud or to duplicate or corrupt assets and identities in transit.",
+   "chapter": "DP7",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Bridge tolls",
+   "definition": "Hidden fees or exchange spreads charged on transfers between systems, which make leaving costly and discourage movement.",
+   "chapter": "DP7",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Brigading",
+   "definition": "A coordinated surge of activity that overwhelms legitimate participation in order to sway an outcome.",
+   "chapter": "DP8",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Capability",
+   "definition": "A participant's power to change actual outcomes, not just stated preferences; with legibility and recourse, one of the three parts of empowerment in DP2.",
+   "chapter": "DP2",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Capability claim accuracy",
+   "definition": "A measure of how closely the stated readiness of an AI capability matches what evaluation shows it can do (DP11).",
+   "chapter": "DP16",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Capability containment",
+   "definition": "Limits on what an AI agent can do, set through its tools, scope, time and resources; it matters most for internal agents that a user or community deploys.",
+   "chapter": "DP13",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Capability envelope",
+   "definition": "The visible, enforceable limits on what an AI agent can perceive, decide and do, published as an inspectable record of its identity, scope, tools, data access, memory, allowed actions, approvals, rate limits, risk tier and audit hooks.",
+   "chapter": "DP11",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Capable AI adversary",
+   "definition": "An AI system with human-expert or greater skill in security, social engineering, code generation or protocol exploitation that acts as an attacker, alone, with other AI systems or with human actors.",
+   "chapter": "DP15",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Capture",
+   "definition": "A failure where a small group entrenches power over community mechanisms and overrides members' agency, for example a steward role that gains permanent authority.",
+   "chapter": "DP2",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Capture",
+   "definition": "A failure where one party gains control of a shared function, such as launcher ordering, security review or advisories, and uses it to favour itself over participants or competitors.",
+   "chapter": "DP24",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Capture by concentrated stakeholders",
+   "definition": "A failure where early contributors, large stakeholders, or sponsors lock in rules that preserve their own advantage, so governance can no longer be credibly contested.",
+   "chapter": "DP3",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Capture by concentrated stakeholders",
+   "definition": "A failure where early contributors or large holders lock in rules that keep their own privilege in place.",
+   "chapter": "DP20",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Centralized control masquerading as governance",
+   "definition": "A failure where a platform sets rules on its own but presents them as neutral standards or community governance.",
+   "chapter": "DP12",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Circular citation",
+   "definition": "A failure where AI agents cite each other's outputs, or the same upstream source, so that dependent signals are presented as independent confirmation.",
+   "chapter": "DP11",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Client supply-chain and update compromise",
+   "definition": "An attack where the Meta-Layer client itself, such as an extension, SDK or embed script, is replaced by a malicious version through a hijacked publisher account, a poisoned dependency or an automatic update.",
+   "chapter": "DP24",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Closed or permissioned extension ecosystems",
+   "definition": "A failure where a system claims to be open but controls who may build on it, through approval, ranking or distribution gatekeeping.",
+   "chapter": "DP7",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Coercion against communities",
+   "definition": "Pressure that states or powerful platforms put on communities through surveillance, censorship, deplatforming or targeted coercion, alongside or instead of technical compromise.",
+   "chapter": "DP15",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Coercive configuration",
+   "definition": "Defaults, flow design and unequal friction that steer participants toward choices that work against them.",
+   "chapter": "DP2",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Cognitive overload",
+   "definition": "A failure where a participant is overwhelmed by too many signals presented at once across modalities.",
+   "chapter": "DP21",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Collaborative environment",
+   "definition": "The set of conditions in which the communities, people and agents of a meta-community can contribute, disagree, learn and coordinate without having to become identical, treating differences of scale, speed and practice as capacity rather than obstacles.",
+   "chapter": "DP8",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Collective data sale without governance",
+   "definition": "Selling or otherwise monetizing a community's aggregated or derived data without a way for the community to authorize it.",
+   "chapter": "DP20",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Collective overreach",
+   "definition": "A failure where community-level settings override legitimate individual choices with no way to challenge them.",
+   "chapter": "DP2",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Collective pattern drift",
+   "definition": "A failure where harm emerges from the combined behavior of many AI agents even though no single agent commits a clear violation.",
+   "chapter": "DP13",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Commitment class",
+   "definition": "The label a roadmap item carries to show how firm it is (exploratory, committed, funded, blocked, or deprecated or withdrawn), which limits how strongly it may be described in public.",
+   "chapter": "DP16",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Commons maintenance without reciprocity",
+   "definition": "A failure where value is taken from a shared space while its moderation, safety and infrastructure stay underfunded.",
+   "chapter": "DP20",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Community economic capture",
+   "definition": "A failure where a small group of members, or the operator hosting a community, takes control of its economy, so that surcharges, treasury spending or vendor admission serve them rather than the community.",
+   "chapter": "DP6",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Community extraction without reciprocity",
+   "definition": "A failure where businesses profit from the trust a community builds through its moderation, curation and norms without contributing to the work that maintains it.",
+   "chapter": "DP6",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Community ownership",
+   "definition": "Defensible rights held by participants and communities to govern, benefit from and steward the environments and surplus they create together, including credible paths to fork, exit and recapture value, with transparency, accountability and continuity of memory.",
+   "chapter": "DP20",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Community-as-funnel extraction",
+   "definition": "A failure where participants are treated mainly as growth channels, asked to promote the project while getting little say over its strategy, governance or value flows.",
+   "chapter": "DP19",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Complaint deterrence",
+   "definition": "An incentive distortion where reporting harm is costly or exposing, so harm goes unrecorded and the system reads silence as health.",
+   "chapter": "DP18",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Confidence propagation",
+   "definition": "The rule that confidence, uncertainty and evidence strength travel with an AI output as it passes between agents, summaries, modalities and zones, so repetition or summary never makes a claim look better supported than its evidence.",
+   "chapter": "DP11",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Consent decay",
+   "definition": "A failure where permissions outlive the participant's awareness and become \"zombie consent\" that no one remembers granting and no interface shows.",
+   "chapter": "DP2",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Consent theater",
+   "definition": "A failure where a system records consent that the participant never meaningfully gave, for example by bundling unrelated kinds of processing into a single act of acceptance.",
+   "chapter": "DP4",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Consistency rate",
+   "definition": "A fidelity measure of how often similar inputs receive materially similar explanations.",
+   "chapter": "DP14",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Containment bypass via updates",
+   "definition": "A failure where updates, plugins or integrations give an AI agent new capabilities that existing policies and containment checks never reviewed.",
+   "chapter": "DP13",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Containment descriptor",
+   "definition": "A machine-readable declaration of an AI agent's scope, tools, budgets, rate posture, persistence and influence class, tied to the policy that authorizes it (DP12).",
+   "chapter": "DP13",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Containment theater",
+   "definition": "A failure where containment is claimed or appears to be in place but is not enforced, keeping the look of safety while destroying trust.",
+   "chapter": "DP13",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Content-borne instruction injection",
+   "definition": "An attack where text, images or metadata on a page carry instructions aimed at AI agents working in the Meta-Layer, a form of prompt injection.",
+   "chapter": "DP24",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Contestability",
+   "definition": "The ability of participants to understand, dispute and appeal decisions that affect their access, visibility or reputation, with human review at consequential thresholds, so that the accountability system is itself accountable.",
+   "chapter": "DP1",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Contestable",
+   "definition": "Describes AI behavior that participants can question, restrict, appeal, correct or stop, one of the five qualities DP11 requires (Sections 5.4 and 5.13.3).",
+   "chapter": "DP11",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Context collapse",
+   "definition": "In DP1, the failure where what a participant does in one space does not follow them into another, so trust and accountability reset at every boundary.",
+   "chapter": "DP1",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Context collapse through compression",
+   "definition": "A failure where summaries and other compression strip out uncertainty, dissent, historical nuance or scope conditions, so communities inherit a false memory.",
+   "chapter": "DP22",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Context fragmentation",
+   "definition": "A failure where the same object, claim, participant or governance action is represented differently across modalities, so each tells a slightly different story.",
+   "chapter": "DP21",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Contextual governance",
+   "definition": "Governance whose rules are scoped to a zone and fitted to its domain, risk and norms, so that they do not carry over silently into other zones.",
+   "chapter": "DP8",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Contribution language",
+   "definition": "The language or languages used by the participant to express their input.",
+   "chapter": "DP23",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Contribution-level trace",
+   "definition": "The record shown for each contribution of what happened to it, from the original and its translations through the summaries, recommendations and decisions that used it.",
+   "chapter": "DP23",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Control classification accuracy",
+   "definition": "A measure of how reliably dependencies labelled as under the team's control really were, tracked by how often one turned out to be external.",
+   "chapter": "DP16",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Control drift",
+   "definition": "A failure where new processing is added without being tied to existing participant settings, so the same switch governs a shrinking share of what the system actually does.",
+   "chapter": "DP2",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Coordinated multi-vector attacks",
+   "definition": "Attacks that combine weaknesses across identity, content and infrastructure, so that protections which each look valid on their own together present a convincing but false picture of what is happening.",
+   "chapter": "DP15",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Cost externalization",
+   "definition": "The shifting of the cost of security failures from the builders who cause them onto users and the wider ecosystem.",
+   "chapter": "DP15",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Credential and session extraction",
+   "definition": "An attack where a lower-trust execution context, such as the host page, a shared script or a compromised embed, reads tokens, keys or session state that belong to the Meta-Layer.",
+   "chapter": "DP24",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Cross-border confusion",
+   "definition": "A failure where the fees, taxes, currencies or exchange spreads on a sale across borders are unclear, for example when the price shown is in a different currency from the one actually charged.",
+   "chapter": "DP6",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Cross-context correlation",
+   "definition": "The linking of a participant's activity across settings they experienced as separate, through shared identifiers, device graphs, or fingerprinting, without their knowledge or authorization.",
+   "chapter": "DP4",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Cross-modal ethical consistency",
+   "definition": "The requirement that an AI system keep the same disclosures, uncertainty signals, risk cues and routes to escalation in every modality, so text, voice and spatial interfaces give participants the same safeguards.",
+   "chapter": "DP11",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Cross-subsidy masking",
+   "definition": "Hiding an activity's losses or risks inside the results of unrelated profitable lines, without disclosure.",
+   "chapter": "DP17",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Cross-system commerce distortion",
+   "definition": "A failure where commerce terms, attribution or buyer protections change, or become open to abuse, when a transaction, identity or value moves from one system to another.",
+   "chapter": "DP6",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Cross-system containment degradation",
+   "definition": "A failure where containment policies weaken or stop working when an AI agent moves between systems, for example losing rate limits or identity tagging.",
+   "chapter": "DP13",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Cross-system governance divergence",
+   "definition": "A failure where the same rule is enforced differently, or not at all, depending on which tool, integration, or environment a participant is using.",
+   "chapter": "DP3",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Cross-system governance drift",
+   "definition": "A failure where the same policy behaves differently in different environments, which undermines its legitimacy and trust in it.",
+   "chapter": "DP12",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Cross-system signal degradation",
+   "definition": "A failure where feedback and reputation signals lose their meaning when they move between systems, such as a rating exported without its rubric, zone norms or dispute status.",
+   "chapter": "DP18",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Cross-system transparency",
+   "definition": "Transparency that stays with an artifact when it moves between tools and platforms (DP7), carried in portable formats, with a visible signal wherever context is lost.",
+   "chapter": "DP14",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Cross-zone escalation",
+   "definition": "A failure where standing, status or signals earned in one zone are carried into another to gain power there or get around its local rules. *See also:* Zone.",
+   "chapter": "DP8",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Cross-zone semantic compatibility",
+   "definition": "The ability of zones to refer to one another's terms, identities and decisions while signalling where meanings differ, without merging their governance.",
+   "chapter": "DP23",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Cultural annotation",
+   "definition": "A note attached to a contribution or translation that explains context the words alone cannot carry, such as regional connotation or irony, kept separate from corrections.",
+   "chapter": "DP23",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Curation extraction",
+   "definition": "A failure where a platform monetizes or trains on structure a community built while contributing nothing to its upkeep.",
+   "chapter": "DP20",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Dark patterns at conversion",
+   "definition": "Interface design at the point of purchase or sign-up that exploits people's limited attention to push them into paying or agreeing, such as hidden renewals or hard-to-find cancellation.",
+   "chapter": "DP6",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Decay schedule",
+   "definition": "The agreed timetable by which older reputation signals count for less unless recent activity renews them.",
+   "chapter": "DP18",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Deceptive legibility",
+   "definition": "A failure where a system's signals are clear and easy to read but lead participants to a false understanding, through selective disclosure, interface distortion or AI misrepresentation.",
+   "chapter": "DP14",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Decision traceability",
+   "definition": "The ability to reconstruct how a governance or system decision was made from a recorded lineage of its rationale, inputs, actors and versions (DP3).",
+   "chapter": "DP14",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Degraded export",
+   "definition": "An export that is technically delivered but unusable elsewhere, for example because it lacks thread structure, permission history or stable identifiers.",
+   "chapter": "DP2",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Delegation drift",
+   "definition": "A failure where agents act beyond the scope they were granted, either by gathering permissions bit by bit or by reading a mandate too broadly.",
+   "chapter": "DP2",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Dependency capture",
+   "definition": "Hidden control that a provider gains over a community because the community depends on its infrastructure or distribution.",
+   "chapter": "DP20",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Dependency illusion",
+   "definition": "A failure where a plan assumes conditions that are unresolved, unavailable or outside the initiative's control, without disclosing that it depends on them.",
+   "chapter": "DP16",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Digital monument",
+   "definition": "An artifact, or a curated collection of artifacts, published with the explicit intention that it remain available and interpretable well beyond the lifespan of the system that produced it. Monument status is a commitment to durability and custody, not a claim that the content is correct.",
+   "chapter": "DP22",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Documentation for insiders",
+   "definition": "A failure where guides and glossaries assume technical, crypto, governance or AI literacy, leaving newcomers and non-technical participants behind.",
+   "chapter": "DP10",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Downward harm",
+   "definition": "Harm the Meta-Layer does to the pages beneath it, such as an overlay that breaks the host page, leaks data between sites or carries an attack from one page to another.",
+   "chapter": "DP24",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Economic degradation",
+   "definition": "A failure where assets or value move to another system but can no longer be used, traded or redeemed as they could at the source.",
+   "chapter": "DP7",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Education and onboarding gaps",
+   "definition": "A failure where incentive programs assume skills participants have not had the chance to learn, which shuts out builders from the global majority.",
+   "chapter": "DP9",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Emergency power drift",
+   "definition": "A failure where powers granted for an emergency stay in force through inertia, with no review or sunset, rather than by a deliberate decision.",
+   "chapter": "DP3",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "End-to-end verification flow",
+   "definition": "The property that an artifact can be verified at every stage of its life: when it is created, stored, transmitted and used.",
+   "chapter": "DP15",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Epistemic drift",
+   "definition": "A failure where participants' beliefs about a system gradually diverge from what is actually true without anyone noticing, often because signals and explanations change without a visible history.",
+   "chapter": "DP14",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Epistemic integrity",
+   "definition": "The condition in which the signals participants receive are truthful, checkable and resistant to manipulation, so they can form reliable beliefs about how a system behaves.",
+   "chapter": "DP14",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Epistemic spam flooding",
+   "definition": "A failure where cheap synthetic commentary, objections and summaries pile up until the material they are attached to can no longer be navigated.",
+   "chapter": "DP22",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Escalation threshold",
+   "definition": "A published rule that sets when an AI interaction moves from automated handling to human review or intervention, based on signals such as risk tier, low confidence in a high-stakes context, policy violations, repeated negative feedback or signs of user distress.",
+   "chapter": "DP11",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Evidence of contribution",
+   "definition": "A record of who did what, when, in what role and with what effect, kept in place of a bare reputation score so the community reading it can interpret it for itself.",
+   "chapter": "DP18",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Exclusionary adoption pathways",
+   "definition": "Ways into the Meta-Layer that speak only to technical, crypto, policy or AI governance audiences, so other people cannot find themselves in the story.",
+   "chapter": "DP19",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Execution boundary",
+   "definition": "The point where an AI agent's actions actually take effect, such as an API gateway, middleware or execution environment, where DP13 requires constraints to be checked instead of in prompts, documents or client-side code.",
+   "chapter": "DP13",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Exit obstruction",
+   "definition": "A failure where leaving is allowed on paper but made impractical by artificial friction, stalling or hidden dependencies.",
+   "chapter": "DP2",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Explainability theater",
+   "definition": "Explanations that sound plausible but are not grounded in the decision pathway that actually produced the outcome, so explanation stands in for accountability.",
+   "chapter": "DP14",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Explainable automation",
+   "definition": "Automated or AI-assisted flagging and enforcement whose reasons the affected participant can understand and so can challenge.",
+   "chapter": "DP1",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Extraction and exploitation",
+   "definition": "A failure where AI agents use the trust and context participants give them to extract data or value from those participants, for example scams that adapt over time.",
+   "chapter": "DP13",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Extraction disguised as onboarding",
+   "definition": "Funnels optimized for conversion rather than comprehension, producing participants who cannot yet govern anything.",
+   "chapter": "DP19",
+   "status": "approved",
+   "approvals": 0
+  },
+  {
+   "term": "Extraction loops (community value)",
+   "definition": "Repeating patterns in which the value a community contributes flows out to others instead of back to the community.",
+   "chapter": "DP20",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Extraction loops (revenue)",
+   "definition": "Cycles where revenue tied to attention, data or speculation rewards behavior that degrades participants' welfare, and that behavior earns more of the same revenue.",
+   "chapter": "DP17",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "False anonymity and weak de-identification",
+   "definition": "A failure where data is presented as anonymous or de-identified although individuals can still plausibly be re-identified, or downstream contracts allow it.",
+   "chapter": "DP4",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Federation propagation",
+   "definition": "An attack where a compromised federated service or community uses its legitimate connections to influence, impersonate or extract from other communities.",
+   "chapter": "DP24",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Fee fog and stacked take rates",
+   "definition": "A failure where fees are taken at several layers of a sale, such as platform, payment processing and ranking, and participants cannot see the combined share taken from them.",
+   "chapter": "DP6",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Feedback capture by loud minorities",
+   "definition": "A failure where coordinated or well-resourced groups dominate feedback channels, so their pressure is mistaken for broad support.",
+   "chapter": "DP18",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Feedback theater",
+   "definition": "A failure where communities are asked for input but their feedback has no visible path into decisions or operations.",
+   "chapter": "DP18",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Financial capture",
+   "definition": "A failure where a small group that controls funding comes to control the system's direction and priorities.",
+   "chapter": "DP17",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Fork invisibility",
+   "definition": "A failure where communities split in how they interpret shared material without a visible record of where and why they diverged.",
+   "chapter": "DP22",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Forkability",
+   "definition": "The ability of a community to modify or replace an AI agent that acts for it, or to leave it, while keeping its accumulated context (DP7, DP20).",
+   "chapter": "DP11",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Fragmentation of governance",
+   "definition": "A failure where a community is split across tools and contexts, so its rules cannot be applied consistently.",
+   "chapter": "DP12",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Funding illusion",
+   "definition": "A failure where roadmap commitments are presented as funded when they exceed the resources actually available.",
+   "chapter": "DP17",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Funding state",
+   "definition": "The declared status of the money behind a piece of work, such as committed, contingent or unfunded, recorded so past and present states can be compared.",
+   "chapter": "DP17",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Funding-label accuracy",
+   "definition": "A measure of how often work labelled as committed or funded actually had the resources behind it (DP17).",
+   "chapter": "DP16",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Gamified engagement without civic depth",
+   "definition": "Leaderboards, badges and rewards that stimulate activity without building understanding, trust or stewardship.",
+   "chapter": "DP19",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Geographical and language bias",
+   "definition": "A failure where incentive programs use rules, such as English-first rubrics or US-centric eligibility, that exclude talent from the global majority.",
+   "chapter": "DP9",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Global issue participation",
+   "definition": "The capacity of people affected by, knowledgeable about or concerned with an issue to contribute, understand, challenge and follow decisions on it in languages they can meaningfully use.",
+   "chapter": "DP23",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Glossary governance",
+   "definition": "The rules for who may propose, review, approve, contest and fork terms in an issue glossary, with every prior version kept.",
+   "chapter": "DP23",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Governance capture",
+   "definition": "A failure where a small group or an opaque process takes control of a community's decisions, through coordinated influence, entrenched roles or hidden concentration of power.",
+   "chapter": "DP8",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Governance degradation under interoperability",
+   "definition": "A failure where policies that move between systems lose their meaning, enforceability or authority, for example becoming advisory instead of binding.",
+   "chapter": "DP12",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Governance discontinuity",
+   "definition": "A failure where a community's rules or charter move with it into another system but can no longer be enforced there.",
+   "chapter": "DP7",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Governance drift",
+   "definition": "A failure where adaptive or automated systems change trust conditions without visible human ratification.",
+   "chapter": "DP1",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Governance fatigue and disengagement",
+   "definition": "A failure where participants stop taking part because governance is too complex or their participation has no visible effect, leaving decisions to a small group.",
+   "chapter": "DP3",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Governance fragmentation as control",
+   "definition": "A failure where a platform deliberately keeps governance separate in each environment so communities cannot coordinate or carry their rules elsewhere. *See also:* Fragmentation of governance.",
+   "chapter": "DP12",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Governance lag",
+   "definition": "The gap that opens when rule-making cannot keep pace with what automated systems do. *See also:* AI scale outpacing governance.",
+   "chapter": "DP12",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Governance lag behind AI capability",
+   "definition": "A failure where AI systems change faster than governance cycles can review and adapt the rules that apply to them, so automated agents can exploit gaps before the rules catch up.",
+   "chapter": "DP3",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Governance memory",
+   "definition": "The preserved record of how a community's decisions were reached, including their rationale, amendments, dissent and later reversals; for a knowledge graph it includes how definitions changed and why (DP22).",
+   "chapter": "DP20",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Governance without enforcement",
+   "definition": "A failure where a community's policies exist as documents but are not bound to runtime behavior, so the system keeps doing what the rules forbid.",
+   "chapter": "DP12",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Graceful degradation",
+   "definition": "The practice of telling participants what is missing when full modality support is unavailable and offering a meaningful alternative, such as captions in place of audio.",
+   "chapter": "DP21",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Graceful degradation",
+   "definition": "Keeping as much safe function as possible when a dependency becomes unavailable or untrustworthy, while suspending privileged actions and showing participants which protections are reduced.",
+   "chapter": "DP24",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Grant dependency and fragility",
+   "definition": "A failure where a community relies on short-term grants with no plan for continuing, so it collapses when a sponsor withdraws.",
+   "chapter": "DP17",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Hidden escalation",
+   "definition": "A failure where an AI agent gains privileges it was never granted, by chaining actions or calling another service or agent with broader access.",
+   "chapter": "DP13",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Hidden extraction",
+   "definition": "A failure where a system funds itself through undisclosed or misrepresented practices, such as data harvesting, behavioral targeting or dark patterns.",
+   "chapter": "DP17",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Hidden override pathways",
+   "definition": "Exceptions or backdoors built into a system that let it bypass community-defined rules without anyone seeing.",
+   "chapter": "DP12",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Historical erasure",
+   "definition": "A failure where past roadmap commitments disappear with no record that they were ever made.",
+   "chapter": "DP16",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Historical erasure",
+   "definition": "A failure where earlier funding states disappear with no record of what was once promised or funded.",
+   "chapter": "DP17",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "History integrity",
+   "definition": "A measure of whether a roadmap's earlier states can still be retrieved, with nothing removed silently.",
+   "chapter": "DP16",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Human ratification",
+   "definition": "Approval by named people or a legitimate community body before an AI-generated output, such as a translation or summary, is treated as authoritative in a high-impact process.",
+   "chapter": "DP23",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Hype debt",
+   "definition": "The gap between the expectations set by early overclaiming and what later delivery can meet, a cost that is paid back in community trust.",
+   "chapter": "DP19",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Hype without substance",
+   "definition": "Amplification that promises more than the system can currently deliver.",
+   "chapter": "DP19",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Illegible membership and shadow elites",
+   "definition": "A failure where it is unclear who belongs to a community and informal power groups make decisions without published records or accountability.",
+   "chapter": "DP20",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Illusory portability",
+   "definition": "A failure where participants can export their data, but the export leaves out the relationships, permissions, provenance, and structure needed to use it elsewhere.",
+   "chapter": "DP4",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Immersive capture",
+   "definition": "A failure where AR, VR and spatial computing environments become proprietary civic spaces controlled by headset vendors or platform operators.",
+   "chapter": "DP21",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Incentive inversion",
+   "definition": "A failure where revenue grows as system quality, trust, safety or agency declines, so harmful behavior becomes profitable.",
+   "chapter": "DP17",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Incentive laundering",
+   "definition": "A failure where rewards meant for contributors end up with intermediaries or shell identities.",
+   "chapter": "DP9",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Incentive leakage",
+   "definition": "A failure where optimization pressures, such as engagement or retention targets, gradually distort what an AI system produces.",
+   "chapter": "DP13",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Incentive override",
+   "definition": "A failure where economic or engagement incentives silently dominate governance outcomes, so a system puts growth ahead of the community's policy constraints.",
+   "chapter": "DP12",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Inference without accountability",
+   "definition": "A failure where systems draw high-stakes conclusions about participants from behavioral traces with no clear rules for how those inferences are created, used, challenged, or removed.",
+   "chapter": "DP4",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Influence containment",
+   "definition": "Limits on how AI agents can affect participants and shared environments, including their perception, behavior and collective understanding; it matters most for external agents acting on participants.",
+   "chapter": "DP13",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Influence labels",
+   "definition": "Standard labels that state how a contribution was used, from \"included in corpus\" to \"referenced in recommendation\" or \"no documented influence yet\", without overstating its effect.",
+   "chapter": "DP23",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Influencer capture",
+   "definition": "A failure where public narrative comes to depend on a few high-visibility personalities who are not accountable to the communities taking part.",
+   "chapter": "DP19",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Injection risk and extension ecosystem spam",
+   "definition": "A failure where open plug-in systems let malicious extensions inject code, take excessive permissions or imitate trusted interfaces, and let low-quality or duplicate apps flood discovery.",
+   "chapter": "DP7",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Interaction inequity",
+   "definition": "Unequal participation that arises when people with richer devices gain more visibility, faster response or more coordination power than people with basic devices.",
+   "chapter": "DP21",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Interface language",
+   "definition": "The language used for navigation, controls, instructions, consent, and governance information.",
+   "chapter": "DP23",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Interface redressing",
+   "definition": "An attack where a website draws convincing copies of Meta-Layer interface elements, or places invisible elements over real ones, to capture clicks, credentials or consent; also called clickjacking.",
+   "chapter": "DP24",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Interop deception",
+   "definition": "A failure where portability or integration is advertised but core agency protections, such as delegation states, are silently lost when data or accounts move.",
+   "chapter": "DP2",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Interoperability",
+   "definition": "The ability of identity, data, value, governance and participation to move between systems, and of systems to work with one another directly, without losing integrity, meaning, enforceability or legitimacy. *See also:* Asymmetric interoperability, Interoperability theater.",
+   "chapter": "DP7",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Interoperability theater",
+   "definition": "A failure where a system appears open, for example by offering data export, but what it lets out is too unstructured or unverifiable to reuse, so control stays with the system. *See also:* Interoperability.",
+   "chapter": "DP7",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Key and signing centralization",
+   "definition": "A failure where a single operator controls the signing keys, so it can forge logs or artifacts with no independent party able to verify or witness them.",
+   "chapter": "DP15",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Kill switch",
+   "definition": "A control, reachable from the main interface, that lets a participant stop an agent or automated process acting for them; DP2 requires the control and DP13 guarantees that it halts execution.",
+   "chapter": "DP2",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Knowledge graph",
+   "definition": "The semantic layer a community builds up: its vocabularies, taxonomies, tags, annotations, curated links, corrections and glossaries, and the relationships between them. DP20 treats it as an asset the community can own, govern and fork.",
+   "chapter": "DP20",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Language-plural semantic representations",
+   "definition": "Ways of representing meaning that relate contributions across languages without making any one language the internal source of truth.",
+   "chapter": "DP23",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Latency fragmentation",
+   "definition": "A failure where the modalities of a real-time system fall out of sync, so a participant sees one state, hears another and acts on outdated information.",
+   "chapter": "DP21",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Launcher crowding and accidental occlusion",
+   "definition": "A non-malicious failure where several overlays each place a launch icon in the same screen region, covering one another and the host page's own controls.",
+   "chapter": "DP24",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Learner feedback object",
+   "definition": "A structured record of a learner's report on a tutorial, badge, glossary entry or other learning material, such as a clarity, accessibility or error issue, tracked until it is resolved and linked to DP18 feedback.",
+   "chapter": "DP10",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Legal hostility to collective action",
+   "definition": "The banking, tax and liability friction that legal systems place on cooperatives and other forms of collective ownership.",
+   "chapter": "DP20",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Legibility",
+   "definition": "The participant's ability to see and understand how systems act on their behalf; with capability and recourse, one of the three parts of empowerment in DP2.",
+   "chapter": "DP2",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Lineage loss",
+   "definition": "A failure where a participant's identity history cannot be reconstructed, which opens the way to impersonation or to erasing past harmful behavior.",
+   "chapter": "DP1",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Linguistic due process",
+   "definition": "Due process, from notice and evidence through response and appeal, carried out in a language the affected participant can meaningfully use.",
+   "chapter": "DP23",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Live governance pilot",
+   "definition": "A trial of community AI governance in a real community that tests whether its rules bind AI behavior, judged by whether it can sense lived consequences, recognize concerns, connect them to someone able to act, respond and learn (Section 16).",
+   "chapter": "DP12",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Living glossary",
+   "definition": "A shared glossary in which every term carries a plain definition, examples, translations, provenance and dispute status, and changes only through visible, versioned and governed updates.",
+   "chapter": "DP10",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Lock-in through wallets and closed loops",
+   "definition": "A failure where credits, balances or reputation held in one provider's wallet or payment system cannot be moved out without loss, so participants are tied to that provider.",
+   "chapter": "DP6",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Log laundering",
+   "definition": "Editing logs or disclosing them selectively so the record presents a cleaned-up account of events that cannot be independently checked.",
+   "chapter": "DP15",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Loss of governance memory",
+   "definition": "A failure where past decisions and their rationale are not recorded or cannot be found, so the same mistakes recur.",
+   "chapter": "DP12",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Maintainer extraction without support",
+   "definition": "A failure where companies build on a shared commons without contributing back the maintenance, security or governance work it needs, so its maintainers burn out.",
+   "chapter": "DP9",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Mandate",
+   "definition": "A published grant of authority that says who may act for a participant or community, within what scope and for how long, whether for a steward role or a delegated agent.",
+   "chapter": "DP2",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Marginalized voice suppression",
+   "definition": "A failure where feedback mechanisms reproduce structural exclusion, so the people most affected are heard least.",
+   "chapter": "DP18",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Memory erosion",
+   "definition": "A failure where signals, explanations or labels change without a visible history, so participants can no longer reconstruct what was earlier presented as true.",
+   "chapter": "DP14",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Memory laundering",
+   "definition": "A failure where chains of transformation, such as summaries of summaries, erase inconvenient origins while keeping the conclusions.",
+   "chapter": "DP22",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Memory permanence as punishment",
+   "definition": "A failure where old or minor actions stay permanently visible, with no allowance for proportion, changed context or repair, so memory keeps punishing people instead of fading.",
+   "chapter": "DP22",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Meta-community economy",
+   "definition": "The economic layer of a community zone, made up of its treasury, economic policy, contribution records and reciprocity terms, through which the community funds what it depends on and keeps value that would otherwise flow out.",
+   "chapter": "DP6",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Meta-Layer",
+   "definition": "A coherent layer of community-governed overlays that lets people and agents safely meet, interact and collaborate with greater trust, consent and context. It is a distributed protocol for collaboration and interaction around digital assets and overlays, not a single platform or service.",
+   "chapter": "Introduction",
+   "status": "awaiting",
+   "approvals": null
+  },
+  {
+   "term": "Metaweb",
+   "definition": "The Web as it becomes with a Meta-Layer above it: existing websites plus the shared overlay of spaces, names, communities and tools that connects them.",
+   "chapter": "Introduction",
+   "status": "awaiting",
+   "approvals": null
+  },
+  {
+   "term": "Metric capture",
+   "definition": "A failure where teams optimize whatever is measured, often engagement, at the expense of safety, truth and inclusion.",
+   "chapter": "DP9",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Metric substitution",
+   "definition": "An incentive distortion where a system optimizes for measurable approval instead of durable contribution, because approval is cheaper to collect.",
+   "chapter": "DP18",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Minefield thinking",
+   "definition": "The practice of anticipating where incentives, power and scale are likely to produce failure, and building safeguards in advance rather than reacting after harm.",
+   "chapter": "DP1",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "ML-Draft",
+   "definition": "A Meta-Layer document published as a work in progress, meant to evolve through critique, experimentation and lived experience. Each DP chapter is published as an ML-Draft.",
+   "chapter": "Introduction",
+   "status": "awaiting",
+   "approvals": null
+  },
+  {
+   "term": "ML-RFC",
+   "definition": "A more formal Meta-Layer consensus document. An ML-Draft is promoted toward an ML-RFC only where rough consensus emerges over time.",
+   "chapter": "Introduction",
+   "status": "awaiting",
+   "approvals": null
+  },
+  {
+   "term": "Modality silos",
+   "definition": "Interface modes, such as voice, AR or text, that have grown into separate ecosystems, each with its own data model, permissions, affordances and governance assumptions.",
+   "chapter": "DP21",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Model Context Protocol (MCP)",
+   "definition": "An open standard for connecting AI models and applications to outside tools and data sources through a common interface.",
+   "chapter": "DP1",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Multi-agent amplification",
+   "definition": "A failure where AI agents cite and repeat each other's outputs, so one weakly sourced claim looks independently confirmed and spreads as false consensus.",
+   "chapter": "DP11",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Multi-modal agency",
+   "definition": "Participants' power to shape how they are addressed and sensed, not only what they are shown, including choosing or refusing modalities and sensors and leaving immersive spaces at any time.",
+   "chapter": "DP21",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Namespace capture",
+   "definition": "A failure where dominant registries or intermediaries control which names are valid, visible, or resolvable, so decentralized naming becomes centralized gatekeeping.",
+   "chapter": "DP5",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Namespace state machine",
+   "definition": "The set of lifecycle states a name can be in, from available, claimed, and verified to active, disputed, transferred, retired, or forked, with receipts recorded for transitions that affect ownership, resolution, or trust.",
+   "chapter": "DP5",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Narrative confusion",
+   "definition": "A failure where the public cannot tell the Meta-Layer apart from the metaverse, Web3 speculation, browser extensions, social media, AI agents or generic digital trust projects.",
+   "chapter": "DP19",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Narrative enclosure",
+   "definition": "A failure where platforms, states, institutions or other dominant intermediaries monopolize the authoritative layers of interpretation, so other accounts become hidden or hard to find.",
+   "chapter": "DP22",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Onboarding cliffs",
+   "definition": "A failure where new participants meet too much complexity too quickly, without a guided path, and so give up, misuse tools or become dependent.",
+   "chapter": "DP10",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Ontology capture",
+   "definition": "A failure where a well-resourced actor gains effective control of a community's definitions and so shapes what the community can express.",
+   "chapter": "DP20",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Opaque allocation",
+   "definition": "A failure where funding or ranking decisions are made without showing participants why someone was funded or ranked, so suspicion corrodes cooperation.",
+   "chapter": "DP9",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Opaque resolution",
+   "definition": "A failure where a name appears trustworthy but participants cannot inspect how that trust was produced.",
+   "chapter": "DP5",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Opaque supply chains",
+   "definition": "Software supply chains whose dependencies and build processes cannot be seen or independently verified, so a compromised component can go undetected.",
+   "chapter": "DP15",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Operational control",
+   "definition": "The condition in which participants and communities have meaningful, ongoing authority over how their information is collected, accessed, processed, shared, retained, and removed.",
+   "chapter": "DP4",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Overlay",
+   "definition": "A tool that appears on top of a web page, such as an annotation panel, a discussion thread or an AI assistant.",
+   "chapter": "DP2",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Overweb",
+   "definition": "An emerging zone of the Metaweb: a safe public space above the webpage, organized into purpose-aligned meta-communities, where trust, context, presence and governance persist across platforms.",
+   "chapter": "Introduction",
+   "status": "awaiting",
+   "approvals": null
+  },
+  {
+   "term": "Ownership theater",
+   "definition": "Claiming that a space is \"community-owned\" while its decisions and keys stay centralized.",
+   "chapter": "DP20",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Participant agency surfaces",
+   "definition": "The powers participants can actually use over decisions that affect them, such as choosing languages, challenging a translation or summary, tracing their influence and exiting or forking.",
+   "chapter": "DP23",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Partner sprawl without propagation",
+   "definition": "A failure where data spreads to partners and processors, but deletion, revocation, and correction stop at the first system and never reach the downstream copies.",
+   "chapter": "DP4",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "PEARL badge",
+   "definition": "A digital badge that recognizes learning as a process, issued only with evidence that the learner went through five stages: Prepare, Engage, Add value, Reflect and Leverage.",
+   "chapter": "DP10",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Permanent stigma",
+   "definition": "A failure where negative reputation becomes permanent, opaque or out of proportion, with no notice, appeal, decay or path to repair.",
+   "chapter": "DP18",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Persona",
+   "definition": "A bounded presentation of a participant within a context: what is visible, what is linkable, and what may be inferred. *See also:* Persona collapse.",
+   "chapter": "DP4",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Persona collapse",
+   "definition": "A failure where contexts a participant deliberately kept apart are merged, through shared infrastructure, an integration that resolves both to one account, or a vault exposed as a single undifferentiated store. *See also:* Persona.",
+   "chapter": "DP4",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Perverse incentives",
+   "definition": "A failure where abuse pays, so the rewards it earns fund further attacks.",
+   "chapter": "DP8",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Phantom governance",
+   "definition": "A failure where a zone's rules exist on paper but do not change what actually happens to visibility, amplification or access.",
+   "chapter": "DP8",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Phase ladder",
+   "definition": "The ordered maturity stages a capability moves through in DP16, from research, prototype and pilot to limited production, general availability and sustained maintenance, each with declared entry and exit criteria.",
+   "chapter": "DP16",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Philanthropic dependency",
+   "definition": "A failure where a community relies on grants that cannot last, with no path to revenue it owns or surplus it shares.",
+   "chapter": "DP20",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Physical-world safety risks",
+   "definition": "Risks to people's bodily safety from spatial and tactile interfaces that compete for their movement and attention, such as an AR overlay that appears while someone crosses a street.",
+   "chapter": "DP21",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Platform dependency",
+   "definition": "A failure where a community's engagement depends so heavily on proprietary social platforms that it loses its reach when their rules, APIs or ranking change.",
+   "chapter": "DP19",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Platform self-preferencing in AI commerce",
+   "definition": "A failure where a platform's default AI shopping assistant steers purchases toward the platform's own or affiliated products, presented as personalization rather than disclosed.",
+   "chapter": "DP6",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Platform-rented identity",
+   "definition": "A failure where participants build their identity on handles or pages that platform operators can revoke, hide, rename, or monetize, so its continuity depends on platform permission.",
+   "chapter": "DP5",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Policy–execution gap",
+   "definition": "A failure where the constraints a policy declares are not enforced at the point where an AI agent acts, for example restrictions bypassed through integrations.",
+   "chapter": "DP13",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Policy–execution gap",
+   "definition": "A failure where a system's declared security policies or claims do not match how it actually behaves when running.",
+   "chapter": "DP15",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Portability profile",
+   "definition": "The agreed set of containment details that travels with an AI agent when it moves between systems, including a warning whenever the destination cannot keep the same guarantees (DP7).",
+   "chapter": "DP13",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Predatory targeting",
+   "definition": "A failure where dynamic pricing, credit or buy-now-pay-later offers are aimed at people in vulnerable situations, such as financial stress, to profit from that weakness.",
+   "chapter": "DP6",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Preventative friction",
+   "definition": "Deliberate safeguards that slow or check risky actions, such as rate limits, steward review or waiting periods on glossary changes, applied in proportion to the risk.",
+   "chapter": "DP23",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Privacy erosion through reputation telemetry",
+   "definition": "A failure where reputation systems collect more behavioral data than they need in order to infer trustworthiness, breaching data sovereignty (DP4).",
+   "chapter": "DP18",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Privacy leakage through portability",
+   "definition": "A failure where moving data to another system exposes information, such as relationships or behavior, that the participant did not mean to share there.",
+   "chapter": "DP7",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Procedural overload",
+   "definition": "A failure where governance procedures make a community too slow to respond to urgent issues, such as harm spreading while proposals wait for quorum.",
+   "chapter": "DP3",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Proof of humanity",
+   "definition": "Mechanisms that let a participant show they are a unique human, without necessarily revealing their real-world identity.",
+   "chapter": "DP1",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Protocol and standards capture",
+   "definition": "A failure where dominant actors steer interoperability standards so that they favor their own implementations and protect their position.",
+   "chapter": "DP7",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Provenance envelope",
+   "definition": "Structured metadata that travels with an artifact across systems, recording its origin and signatures, the transformations and handlers it has passed through, and its policy and consent context, with a signal whenever fields are lost.",
+   "chapter": "DP15",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Provenance records",
+   "definition": "Records of who asserted what, when and on what basis, so each assertion in a community knowledge graph can be traced to its source (DP15).",
+   "chapter": "DP20",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Public relations centralization",
+   "definition": "A failure where media and partnership strategy is controlled by a narrow group without transparent accountability to the community.",
+   "chapter": "DP19",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Publisher declaration",
+   "definition": "A statement a publisher makes about itself in a publisher-controlled file such as a well-known trust.txt, for example its relationships with other publishers or its AI-training permissions, which counts only as a claim until independent evidence confirms it.",
+   "chapter": "DP5",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Re-centralization through aggregation layers",
+   "definition": "A failure where the layers that sit across open systems, such as wallets, indexes or identity providers, become gatekeepers and take back control over what moves between them. Also called aggregation capture.",
+   "chapter": "DP7",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Reach",
+   "definition": "The extent to which a tool or other contribution, built once, can operate across contexts, be discovered on merit and build reputation that stays with its author.",
+   "chapter": "DP9",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Reactive moderation",
+   "definition": "Moderation that steps in only after harm has happened, instead of setting conditions that prevent it.",
+   "chapter": "DP1",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Reading language",
+   "definition": "The language or languages in which the participant prefers to review contributions and synthesis.",
+   "chapter": "DP23",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Reality anchors",
+   "definition": "Stable, publicly discoverable reference points that remain available regardless of changing platforms, institutions, or political environments.",
+   "chapter": "DP22",
+   "status": "approved",
+   "approvals": 0
+  },
+  {
+   "term": "Recognition asymmetry",
+   "definition": "An imbalance where visible work such as posting earns reputation while invisible maintenance such as triage, mediation and care does not.",
+   "chapter": "DP18",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Recourse",
+   "definition": "The participant's ability to contest, reverse or exit what a system does to them; with capability and legibility, one of the three parts of empowerment in DP2.",
+   "chapter": "DP2",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Replay and rollback attacks",
+   "definition": "Attacks that reuse old but still valid artifacts, logs or attestations to hide a current compromise or to return a system to an earlier, less secure state.",
+   "chapter": "DP15",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Representation mismatch",
+   "definition": "A failure where the same signal carries different emotional or social force in different modalities, for example a minor caution that becomes a loud alarm in voice or AR.",
+   "chapter": "DP21",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Reputation as popularity",
+   "definition": "A failure where reputation shrinks to follower counts, visibility or applause, so popularity is mistaken for reliability.",
+   "chapter": "DP18",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Reputation laundering",
+   "definition": "Moving trust earned in one context into another where it has not been earned, so it carries influence there.",
+   "chapter": "DP18",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Retention without sunset",
+   "definition": "A failure where personal data, its copies, and its derived artifacts stay stored after their purpose has ended, with no time limit or verifiable deletion pathway.",
+   "chapter": "DP4",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Retrieval capture",
+   "definition": "A failure where ranking and retrieval systems silently decide what can in practice be remembered, making their operators memory authorities.",
+   "chapter": "DP22",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Reviewer burnout and queue collapse",
+   "definition": "A failure where an underfunded program sends reviewers more work than they can handle, so review decisions become random or go to whoever pushes hardest.",
+   "chapter": "DP9",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Role ossification",
+   "definition": "A failure where reputation grants authority, authority earns more reputation, and roles harden until they are hard to contest.",
+   "chapter": "DP18",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Rollback trigger",
+   "definition": "A warning sign agreed in advance that, if it appears, means a change gets reversed, such as a new posting rule that doubles the number of moderation appeals within a month.",
+   "chapter": "DP18",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Rough consensus",
+   "definition": "Broad agreement among participants, short of unanimity, that emerges over time. It is the bar for promoting an ML-Draft toward an ML-RFC.",
+   "chapter": "Introduction",
+   "status": "awaiting",
+   "approvals": null
+  },
+  {
+   "term": "Runaway feedback loops",
+   "definition": "Self-reinforcing cycles where a signal raises visibility, visibility raises signal volume, and the system mistakes the resulting amplification for legitimacy.",
+   "chapter": "DP18",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Runaway loops",
+   "definition": "A failure where AI agents keep calling other agents or tools with no budget or rate limit, setting off cascading requests that degrade systems and flood downstream services.",
+   "chapter": "DP13",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Safe degradation",
+   "definition": "A system's move to stricter defaults, such as reduced amplification and higher proof requirements, under load, uncertainty or attack, while it keeps running and discloses the change.",
+   "chapter": "DP8",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Sandbox",
+   "definition": "An execution context with its own identity, permissions and resource limits, separated from other agents and from its host, much as a multi-user operating system separates its users.",
+   "chapter": "DP13",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Scale condition",
+   "definition": "The circumstance under which a governance pattern starts to fail as a community grows, for example subsidiarity failing when escalation thresholds are undefined.",
+   "chapter": "DP3",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Scale without representation",
+   "definition": "A failure where a community grows but its new participants gain no meaningful voice, while incumbents keep control of decisions.",
+   "chapter": "DP3",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Schema lock-in",
+   "definition": "A failure where a community knowledge graph can technically be exported but is meaningless outside the tools it was built in.",
+   "chapter": "DP20",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Scope creep",
+   "definition": "A failure where the permissions an AI agent accumulates grow beyond the purpose it was originally declared for.",
+   "chapter": "DP13",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Security advisory",
+   "definition": "A signed, attributable notice shared between communities in a common format that reports a vulnerability or compromise and how to fix it; each community decides whether to act on it.",
+   "chapter": "DP24",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Self-determination",
+   "definition": "A community's ability to set its own participation and governance rules and have those rules actually bind what happens at the interface layer.",
+   "chapter": "DP8",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Semantic collapse",
+   "definition": "A failure where data, reputation or credentials move to another system but arrive without the context that gave them meaning, such as a reputation score exported without its trust graph. Also called semantic loss.",
+   "chapter": "DP7",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Semantic drift",
+   "definition": "A failure where an identity signal is assumed to mean the same thing in a context where it does not.",
+   "chapter": "DP1",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Semantic drift",
+   "definition": "A failure where a name carries one meaning in one system and a different meaning elsewhere, with nothing to signal the difference, so identity, trust, or ownership claims are misread across contexts.",
+   "chapter": "DP5",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Sensor overreach",
+   "definition": "A failure where a multi-modal system collects more sensor data than an interaction needs, or reuses it for other purposes such as personalization or reputation inference.",
+   "chapter": "DP21",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Serial predators and repeat abusers",
+   "definition": "Participants who cause harm again and again, often by resetting or switching identities after enforcement, so the harm spreads across communities without a durable record.",
+   "chapter": "DP1",
+   "status": "approved",
+   "approvals": 0
+  },
+  {
+   "term": "Shadow metrics",
+   "definition": "Undisclosed performance targets that drive a system's decisions against the community's rules.",
+   "chapter": "DP12",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Shared launcher",
+   "definition": "A single dock on the page, arranged by the participant, where every active Meta-Layer client registers its launch entry instead of drawing its own icon.",
+   "chapter": "DP24",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Sibling overlay interference",
+   "definition": "A threat where another extension or overlay on the same page, whether malicious, compromised or simply careless, covers, imitates or reads a Meta-Layer client's interface.",
+   "chapter": "DP24",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Signal degradation rate across hops",
+   "definition": "A durability measure of how much context a transparency signal loses each time the artifact it describes moves from one system to another.",
+   "chapter": "DP14",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Signal inflation",
+   "definition": "A failure where marketing, fundraising or other outside pressure pushes public roadmap claims beyond what is actually ready.",
+   "chapter": "DP16",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Signal–evidence binding",
+   "definition": "The link between a transparency signal and the logs, artifacts or attestations (DP15) that back it, so each claim the signal makes can be checked. Also called evidence binding.",
+   "chapter": "DP14",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Silent anchor drift",
+   "definition": "A failure where a page changes and the client reattaches a note to the closest matching passage without telling readers that it moved.",
+   "chapter": "DP24",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Silent continuation",
+   "definition": "A failure where a system keeps operating as normal after a dependency it relies on for security, such as an attestation service, key server or revocation list, has become unreachable or untrustworthy.",
+   "chapter": "DP24",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Silent degradation",
+   "definition": "A failure where integrity or provenance guarantees are lost as an artifact moves between systems with no visible signal, so people go on assuming guarantees that no longer hold.",
+   "chapter": "DP15",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Silent redefinition",
+   "definition": "A failure where terms change meaning without versioning, retroactively changing what past assertions say.",
+   "chapter": "DP20",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Societal return on investment (Societal ROI)",
+   "definition": "A way to judge whether technological investments, such as governance pilots, produce measurable improvements in people's lives, communities and collective capacity, using measures the community defines before deployment.",
+   "chapter": "DP12",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Sociotechnical zones",
+   "definition": "Trust contexts that combine technical requirements and social norms to set the conditions for participation, such as required proofs, acceptable risk, accountability expectations and escalation paths.",
+   "chapter": "DP1",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Soft capture",
+   "definition": "Control over a community that builds up through influence rather than formal ownership, and so escapes the checks attached to ownership.",
+   "chapter": "DP20",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Spammy bounty dynamics",
+   "definition": "A failure where bounties and other incentives reward volume over quality, producing low-effort, duplicate or misleading contributions. *See also:* Bounty farming.",
+   "chapter": "DP19",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Speculative distortion",
+   "definition": "A failure where token or asset prices, rather than usefulness, come to set a system's priorities.",
+   "chapter": "DP17",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Sponsor capture",
+   "definition": "A failure where funding sources bias how rules are enforced or which exceptions are granted.",
+   "chapter": "DP12",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Sponsored open source capture",
+   "definition": "A failure where corporate sponsors steer an open-source commons toward their own vendor stacks, with incentives that reward integrations which reduce portability.",
+   "chapter": "DP9",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Steward capture",
+   "definition": "A failure where a small group of stewards gathers adjudication authority over time, because turnover goes unrewarded and competence depends on continuity.",
+   "chapter": "DP8",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Subsidy gaming",
+   "definition": "An attack where actors collect grants or incentives without delivering the lasting value they were meant to fund.",
+   "chapter": "DP17",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Sybil attack",
+   "definition": "An attack in which one actor or a small group controls many identities to gain outsized influence over votes, reach or rewards.",
+   "chapter": "DP8",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Sybil saturation",
+   "definition": "A failure where large numbers of coordinated fake or duplicate identities overwhelm governance, incentives or visibility systems.",
+   "chapter": "DP1",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Symbolic decentralization",
+   "definition": "A failure where governance looks decentralized while real control sits off-chain or outside the stated process, for example operators keeping sole power to carry out decisions after a vote.",
+   "chapter": "DP3",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Synthetic consensus",
+   "definition": "A failure where AI merges disagreement across languages into a smooth summary that suggests more agreement than the contributions support.",
+   "chapter": "DP23",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Synthetic consensus generation",
+   "definition": "A false appearance of agreement that AI systems create through scale, repetition or automated interpretation.",
+   "chapter": "DP22",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Synthetic scale",
+   "definition": "Activity by bots, sockpuppets and automated agents at a volume and speed that outruns human oversight and can drown out human participation.",
+   "chapter": "DP1",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Tampered content and deepfakes",
+   "definition": "Synthetic or altered media that passes as authentic because there is no verifiable record of where it came from.",
+   "chapter": "DP15",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Task-based comprehension",
+   "definition": "A comprehension measure that tests whether participants can correctly say what happened, why it happened and how certain it is.",
+   "chapter": "DP14",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Threat model",
+   "definition": "An implementation's published account of the threats it considers, the boundaries it has tested, the results it observed and the limitations that remain.",
+   "chapter": "DP24",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Token liquidity without duties or rights",
+   "definition": "A failure where ownership tokens trade freely while the governance they are meant to carry is inactive or non-binding.",
+   "chapter": "DP20",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Token manipulation",
+   "definition": "Use of governance tokens that lets governance power come apart from responsibility for how it is used.",
+   "chapter": "DP20",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Token-based confusion",
+   "definition": "A failure where tokens stand in for clearly defined rights and work, creating regulatory and usability hazards.",
+   "chapter": "DP9",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Translation challenge",
+   "definition": "A participant's formal objection to a translation, on grounds such as wrong, omitted or added meaning, tone or cultural distortion or false certainty, usually with a proposed correction.",
+   "chapter": "DP23",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Transparency of incentives",
+   "definition": "Disclosure of what drives a system's behavior, such as revenue, ranking and sponsorship, so participants can see how incentives shape what they are shown.",
+   "chapter": "DP14",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Transparency signal",
+   "definition": "Anything a system shows participants to tell them about its behavior, state or evidence, such as an explanation, label, badge, warning or validity indicator (valid, unknown, invalid).",
+   "chapter": "DP14",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Trust anchoring",
+   "definition": "Grounding trust in identities, signing keys and attestation roots that have an accountable owner, a documented custody model and a revocation state that can be checked at the time of use.",
+   "chapter": "DP15",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Trust lifecycle",
+   "definition": "The stages a participant's standing can move through in a zone, from escalation and intervention through suspension and revocation to reinstatement, with revocation scoped to the zone by default and memory kept across decisions.",
+   "chapter": "DP1",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Trust signal integrity",
+   "definition": "The assurance that trust indicators such as badges, endorsements and reputation scores are backed by provenance and protected against Sybil attacks, so legitimacy cannot be faked.",
+   "chapter": "DP14",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Trusted-path compromise",
+   "definition": "A failure where legitimate authority, such as a trusted insider or a compromised account, is used to introduce malicious or unverifiable changes that look legitimate, often backed by AI-generated documentation and opaque dependencies.",
+   "chapter": "DP15",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Unbounded autonomy",
+   "definition": "A failure where AI agents act beyond their defined scope or without clear limits, often by chaining steps that are each allowed into a sequence no one approved.",
+   "chapter": "DP13",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Uncertainty accuracy",
+   "definition": "A fidelity measure of how closely a system's stated confidence matches how often its outputs turn out to be correct.",
+   "chapter": "DP14",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Uncontestable decisions",
+   "definition": "A failure where participants have no way to audit or appeal the governance actions that affect them.",
+   "chapter": "DP8",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Variance distribution",
+   "definition": "A forecast measure showing the spread between planned and actual delivery dates across milestones, always compared with the original plan rather than a quietly revised one.",
+   "chapter": "DP16",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Vault",
+   "definition": "A participant-controlled store in which data, credentials, and derived artifacts reside with their purpose bindings, retention clocks, and permission history attached.",
+   "chapter": "DP4",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Verification monoculture",
+   "definition": "A failure where many participants, communities and systems rely on the same attestation provider, identity registry, log witness or provenance service, so that one compromise or outage becomes a single point of failure for all of them.",
+   "chapter": "DP15",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Voice flattening",
+   "definition": "A failure where a voice interface squeezes complex information into short, linear statements and drops its uncertainty, source, scope and recourse.",
+   "chapter": "DP21",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Volume advantage",
+   "definition": "The head start in reputation that participants with more time and fluency gain over equally skilled participants who are less available.",
+   "chapter": "DP18",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Volunteer subsidy",
+   "definition": "A failure where core infrastructure depends on unpaid work by maintainers, moderators and other contributors until that work runs out.",
+   "chapter": "DP17",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Youth and vulnerable-context overexposure",
+   "definition": "A failure where defaults built for adult engagement expose minors and other vulnerable participants to data-intensive practices they are less able to assess or contest.",
+   "chapter": "DP4",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Youth capture",
+   "definition": "A failure where educational pathways treat young people as users to win over rather than preparing them as critical participants and stewards.",
+   "chapter": "DP10",
+   "status": "awaiting",
+   "approvals": 1
+  },
+  {
+   "term": "Zone",
+   "definition": "The space where a community's rules apply, on one site or across many. Each zone sets its own participation thresholds, governance rules, AI permissions and trust signals. *See also:* Cross-zone escalation.",
+   "chapter": "DP8",
+   "status": "awaiting",
+   "approvals": 1
+  }
+ ]
+}
