@@ -4,6 +4,20 @@
   "site": "desirableproperties.org",
   "entries": [
     {
+      "id": "estate-follow-row-2026-12-24",
+      "date": "2026-12-24",
+      "status": "open",
+      "title": "One follow row for every estate site, with the right accounts for each",
+      "summary": "Any estate site can now show the same follow row as this one with a single line of code. The estate's shared list now says which project shows which account: a project's own accounts first, the Meta-Layer accounts where it has none. A project can also be kept apart, so its row never shows another project's account. The events and Substack panel follows the same rules.",
+      "changes": [
+        "challenge-site/public/estate/follow-row.js",
+        "challenge-site/src/app/api/estate/socials/route.ts",
+        "challenge-site/src/lib/estate-social.ts",
+        "challenge-site/src/lib/estate-substack.ts",
+        "challenge-site/src/data/estate-socials.json"
+      ]
+    },
+    {
       "id": "register-builder-projects-2026-12-24",
       "date": "2026-12-24",
       "status": "open",
