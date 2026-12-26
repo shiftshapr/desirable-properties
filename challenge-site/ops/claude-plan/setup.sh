@@ -6,7 +6,8 @@
 #
 # Run by the owner, on box #2 (staging) or box #1 (live). Safe to run again. It prints no secret and opens no port.
 # On staging the automatic checks stay as they are, so they use none of the plan.
-set -euo pipefail
+set -Eeuo pipefail
+trap 'echo; echo "STOPPED at line $LINENO: that step failed (see the lines above). Run it again after fixing it."' ERR
 stop() { echo; echo "STOPPED: $*"; exit 1; }
 say() { echo; echo "== $*"; }
 
@@ -29,6 +30,7 @@ set_env() {
   printf '%s\n' "$new" > "$ENV_FILE"
 }
 restart_site() {
+  echo "Restarting the site. This can take up to a minute; wait for the line that starts with Done or Off."
   (cd "$APP" && pm2 restart "$ECO" --update-env > /dev/null)
   local save="$HOME/meta-console/bin/pm2-safe-save"
   [ ! -x "$save" ] || "$save" --wait 60 || echo "Not saved for a reboot (reason above)."

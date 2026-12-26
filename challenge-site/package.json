@@ -24,6 +24,7 @@
     "test:encoded-insert": "node --experimental-strip-types --test scripts/encoded-insert.test.mjs",
     "test:dp-v11-marker": "node --experimental-strip-types --test scripts/dp-v11-marker.test.mjs",
     "test:review-focus": "node --experimental-strip-types --import ./scripts/ts-alias-hooks.mjs --test scripts/workgroup-review-focus.test.mjs scripts/v11-steering.test.mjs scripts/note-markdown.test.mjs",
+    "test:contribution-activity": "node --experimental-strip-types --import ./scripts/ts-alias-hooks.mjs --test scripts/contribution-activity.test.mjs",
     "test:claude-plan": "node --experimental-strip-types --import ./scripts/ts-alias-hooks.mjs --test scripts/claude-plan.test.mjs",
     "test:review-split": "node --experimental-strip-types --test scripts/review-split.test.mjs",
     "test:dp-mtp": "node --experimental-strip-types --test scripts/dp-mtp.test.mjs",
