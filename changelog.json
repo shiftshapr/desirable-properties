@@ -4,6 +4,16 @@
   "site": "desirableproperties.org",
   "entries": [
     {
+      "id": "v11-landing-cerf-wording-2026-12-26",
+      "date": "2026-12-26",
+      "status": "open",
+      "title": "The Version 1.1 landing page tells how the work began in the About page's words",
+      "summary": "It now says that Vint Cerf challenged the Meta-Layer Initiative to identify the desirable properties of a new infrastructure layer on top of the web before locking in technical decisions. The page is still only on staging until Version 1.1 is published.",
+      "changes": [
+        "challenge-site/src/components/v1/V11Landing.tsx"
+      ]
+    },
+    {
       "id": "book-club-dec-28-2026-12-26",
       "date": "2026-12-26",
       "status": "open",
