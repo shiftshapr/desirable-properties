@@ -13,7 +13,7 @@ import 'server-only';
 import { randomUUID } from 'node:crypto';
 import type Anthropic from '@anthropic-ai/sdk';
 import { ensureDpSchema } from '@/lib/dp-db';
-import { callReviewClaudeWithTools, numberedChapter, styleGuideContext } from '@/lib/review-claude.server';
+import { callReviewClaudeWithTools, numberedChapter, styleGuideContext, type ReviewCaller } from '@/lib/review-claude.server';
 import { STEERING_TOOLS, steeringToolRunner } from '@/lib/steering-ask-tools.server';
 import { DECISION_LABEL, type SteeringBatch, type SteeringDocument, type SteeringItem } from '@/lib/dp-steering';
 
@@ -186,6 +186,7 @@ export async function steeringAsksToday(userId: string): Promise<number> {
 export class SteeringAskLimitError extends Error {}
 
 export async function askSteeringDeepi(opts: {
+  caller: ReviewCaller;
   target: SteeringAskTarget;
   title: string;
   passages: string[];
@@ -223,6 +224,7 @@ export async function askSteeringDeepi(opts: {
   let call: Awaited<ReturnType<typeof callReviewClaudeWithTools>> | null = null;
   try {
     call = await callReviewClaudeWithTools({
+      caller: opts.caller,
       system: [INSTRUCTIONS, styleGuideContext(), numberedChapter(opts.title, opts.passages)],
       messages,
       tools: STEERING_TOOLS,

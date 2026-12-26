@@ -40,7 +40,7 @@ export async function GET(request: Request, ctx: RouteContext) {
   const [asks, used] = await Promise.all([listSteeringAsks(targetKey(l.target), l.auth.userId), steeringAsksToday(l.auth.userId)]);
   return NextResponse.json({
     ok: true,
-    enabled: reviewClaudeConfigured(),
+    enabled: reviewClaudeConfigured({ email: l.auth.email }),
     asks,
     remainingToday: Math.max(0, steeringAskDailyLimit() - used),
   });
@@ -48,9 +48,6 @@ export async function GET(request: Request, ctx: RouteContext) {
 
 /** Ask Deepi (Claude Opus 5.5) about one proposal or batch. What Deepi reads comes from Gov Hub, not the request. */
 export async function POST(request: Request, ctx: RouteContext) {
-  if (!reviewClaudeConfigured()) {
-    return NextResponse.json({ error: 'Ask Deepi is not configured on this server yet.' }, { status: 503 });
-  }
   const body = (await request.json().catch(() => ({}))) as { target?: string; question?: string };
   const question = String(body.question || '').trim();
   if (!question) return NextResponse.json({ error: 'question required' }, { status: 400 });
@@ -59,6 +56,9 @@ export async function POST(request: Request, ctx: RouteContext) {
   }
   const l = await load(ctx, String(body.target || ''));
   if ('response' in l) return l.response;
+  if (!reviewClaudeConfigured({ email: l.auth.email })) {
+    return NextResponse.json({ error: 'Ask Deepi is not configured on this server yet.' }, { status: 503 });
+  }
 
   let passages: string[];
   try {
@@ -68,6 +68,7 @@ export async function POST(request: Request, ctx: RouteContext) {
   }
   try {
     const ask = await askSteeringDeepi({
+      caller: { email: l.auth.email },
       target: l.target,
       title: l.doc.title || l.doc.mlNumber,
       passages,

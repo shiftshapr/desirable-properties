@@ -29,7 +29,7 @@ export async function POST(request: Request, ctx: RouteContext) {
   if (!(await fetchViewerCoEditor(workgroupId, session.idToken)).isCoEditor) {
     return NextResponse.json({ error: "Only this DP's co-editors split or revise proposals." }, { status: 403 });
   }
-  if (!reviewClaudeConfigured()) {
+  if (!reviewClaudeConfigured({ email: session.email })) {
     return NextResponse.json({ error: 'Ask Deepi is not configured on this server yet.' }, { status: 503 });
   }
   const body = (await request.json().catch(() => ({}))) as { itemKey?: string; kind?: string };
@@ -57,6 +57,7 @@ export async function POST(request: Request, ctx: RouteContext) {
   try {
     const passages = await fetchChapterPassages(draftRef);
     const draft = await draftSplit({
+      caller: { email: session.email },
       workgroupId,
       dpId,
       item,

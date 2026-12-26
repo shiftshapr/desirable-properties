@@ -64,7 +64,7 @@ export function stageKey(raw: string | null | undefined): string | null {
 
 /** The signed-in viewer's token, or a 401 response to return. */
 export async function requireSteeringSession(): Promise<
-  { idToken: string; userId: string; name: string } | { response: NextResponse }
+  { idToken: string; userId: string; name: string; email: string | null } | { response: NextResponse }
 > {
   const session = await readSession();
   if (!session?.userId || !session.idToken) {
@@ -74,6 +74,7 @@ export async function requireSteeringSession(): Promise<
     idToken: session.idToken,
     userId: session.userId,
     name: publicName([session.displayName, session.username], 'Steering member'),
+    email: session.email ?? null,
   };
 }
 
