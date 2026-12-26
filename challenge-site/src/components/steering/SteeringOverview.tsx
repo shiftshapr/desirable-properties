@@ -552,7 +552,7 @@ function CloseStage({
         <ul className="mt-2 list-disc space-y-1 pl-5 text-slate-300">
           <li>
             {openProposals
-              ? `${openProposals} proposal${openProposals === 1 ? ' is' : 's are'} still open. A stage closes only when nothing is open: decide ${them(openProposals)}, or defer ${them(openProposals)} to 1.1 as part of closing.`
+              ? `${openProposals} proposal${openProposals === 1 ? ' is' : 's are'} still open. A stage closes only when nothing is open: decide ${them(openProposals)}, or defer ${them(openProposals)} as part of closing.`
               : 'No proposals are open.'}
           </li>
           {stage.kind === 'review' ? (
@@ -570,7 +570,7 @@ function CloseStage({
             <label className="flex items-start gap-2 text-slate-200">
               <input type="checkbox" checked={deferRemaining} onChange={(e) => setDeferRemaining(e.target.checked)} className="mt-1" />
               <span>
-                Defer the remaining {openProposals} to 1.1. Their votes are kept, and the record says they were deferred
+                Defer the remaining {openProposals}. Their votes are kept, and the record says they were deferred
                 when {stage.title} closed.
               </span>
             </label>

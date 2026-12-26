@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import DiscussPatchLink from '@/components/DiscussPatchLink';
 import { useAuth } from '@/lib/auth-context';
@@ -35,6 +36,7 @@ import {
 } from '@/lib/workgroup-review-focus';
 import { STYLE_GUIDE, STYLE_GUIDE_VERSION } from '@/data/dp-style-guide';
 import { VERSION_MARKER_LABEL } from '@/lib/dp-v11';
+import { DEFER_LABEL, VERSION_IN_REVIEW } from '@/lib/version-in-review';
 import { padHref } from '@/lib/pads/proposal-pad-core';
 
 type Props = {
@@ -338,6 +340,8 @@ export default function WorkgroupReviewPanel({
   const groups = groupReview(items, viewer);
   // Glossary terms are many small proposals; they are decided on the Glossary tab, not here.
   const glossary = groupReview(allItems.filter((i) => i.patchMode === 'glossary'), viewer);
+  /** Something on this tab still waits for a steering decision. */
+  const freezeOpen = items.some((i) => i.status === 'pending');
   const hasComposedDraft = Boolean(working?.exists && (working?.appliedCount || 0) > 0);
 
   const renderItem = (item: ReviewQueueItem, group: ReviewGroup) => {
@@ -832,18 +836,28 @@ export default function WorkgroupReviewPanel({
 
       {data?.editorialFreeze ? (
         <section role="status" className="rounded-xl border border-violet-700/70 bg-violet-950/30 p-4">
-          <h3 className="text-sm font-semibold text-violet-100">Editorial freeze for Version 1.0</h3>
+          <h3 className="text-sm font-semibold text-violet-100">Editorial freeze for Version {VERSION_IN_REVIEW}</h3>
           <p className="mt-1 text-sm text-slate-300">
             {data.isSteering
-              ? 'You are on the steering committee. Every open proposal gets a recorded decision, and two of the three steering members must agree before it is carried out. Approve and Decline here record your vote; they no longer act at once. Then review the chapter and publish.'
+              ? freezeOpen
+                ? 'You are on the steering committee. Every open proposal gets a recorded decision, and two steering members must agree before it is carried out. Approve and Decline here record your vote; they do not act at once.'
+                : 'You are on the steering committee, and nothing is open here, so this tab has nothing for you to vote on.'
               : 'The steering committee is now finishing this chapter, so approving, revising and declining are closed for co-editors. Thank you for your work on it.'}
           </p>
           {data.isSteering && data.steeringHref ? (
             <p className="mt-2 text-sm">
-              <a href={data.steeringHref} className="text-violet-200 underline hover:text-violet-100">
-                Open the steering sweep for this chapter
-              </a>
-              <span className="text-slate-400"> for the analysis, batches, Accept revised and Defer to 1.1.</span>
+              {freezeOpen ? (
+                <>
+                  <a href={data.steeringHref} className="text-violet-200 underline hover:text-violet-100">
+                    Open the steering sweep for this chapter
+                  </a>
+                  <span className="text-slate-400"> for the analysis, batches, Accept revised and {DEFER_LABEL}.</span>
+                </>
+              ) : (
+                <Link href="/steering" className="text-violet-200 underline hover:text-violet-100">
+                  See what is still open in the other chapters
+                </Link>
+              )}
             </p>
           ) : null}
           {data.isSteering && data.steeringError ? (
@@ -1043,7 +1057,7 @@ const STEERING_DECISION: Record<string, string> = {
   accept: 'accept',
   accept_revised: 'accept revised',
   decline: 'reject',
-  defer: 'defer to 1.1',
+  defer: DEFER_LABEL.toLowerCase(),
   needs_person: 'a person decides',
 };
 
