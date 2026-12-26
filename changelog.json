@@ -4,6 +4,18 @@
   "site": "desirableproperties.org",
   "entries": [
     {
+      "id": "header-beside-canopi-2026-12-26",
+      "date": "2026-12-26",
+      "status": "open",
+      "title": "The site menu is no longer cut off beside Canopi",
+      "summary": "When Canopi is open and there isn't room for the whole menu beside it, the site shows the menu button used on phones instead of cutting the menu off. It goes by the room that is left, so it also works when somebody zooms in. Canopi's own width is unchanged.",
+      "changes": [
+        "challenge-site/src/app/globals.css: the rule, by the header's own width",
+        "challenge-site/src/components/SiteHeaderNav.tsx: class names for the button and its menu; the menu closes when the full one comes back",
+        "challenge-site/scripts/site-nav.test.mjs"
+      ]
+    },
+    {
       "id": "acknowledgements-links-2026-12-24",
       "date": "2026-12-24",
       "status": "open",
