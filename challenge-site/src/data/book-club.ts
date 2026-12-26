@@ -155,6 +155,33 @@ export const BOOK_CLUB = {
       chapter: 'What Becomes Possible: the applications chapter',
       startsAt: '2026-12-21T11:00:00-08:00',
       durationMin: 20,
+      summary: ['Not held: few people had read the chapter yet, so the book club moved to 28 December, with the same reading.'],
+      featured: [
+        {
+          label: 'What Becomes Possible: Applications Across the Properties',
+          href: `${BOOK}/applications`,
+          note: 'Proposed closing chapter for Version 1.1, approved 24 to 0 by the 30 November ballot: the Overweb substrate and three applications on it.',
+        },
+      ],
+      badgeActivities: [
+        { label: 'Read the applications chapter', href: `${BOOK}/applications`, prompt: 'One application, and the property it makes real for you' },
+        { label: 'Your question or insight for the group', prompt: 'What would you bring to the meeting?' },
+      ],
+      prompts: [
+        'Which application makes the properties feel real to you, and which property does it bring to life?',
+        'What application from your own work or community should join this chapter next?',
+      ],
+    },
+    {
+      // Moved here from 21 December so more people could read it (decided in the 21 December session, 00:31:07).
+      id: '2026-12-28',
+      chapter: 'What Becomes Possible: the applications chapter',
+      startsAt: '2026-12-28T11:00:00-08:00',
+      durationMin: 20,
+      // Redirects to Luma until the 28 December session page exists, then to that page.
+      sessionHref: '/roundups/2026-12-28',
+      sessionLabel: 'the 28 December session',
+      lumaUrl: 'https://luma.com/dqg9y2hz',
       featured: [
         {
           label: 'What Becomes Possible: Applications Across the Properties',

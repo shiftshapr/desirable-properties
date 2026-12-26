@@ -4,6 +4,17 @@
   "site": "desirableproperties.org",
   "entries": [
     {
+      "id": "book-club-dec-28-2026-12-26",
+      "date": "2026-12-26",
+      "status": "open",
+      "title": "The book club reads the applications chapter on 28 December",
+      "summary": "The Book Club pad now lists Monday 28 December, at 11 AM Pacific, with the applications chapter. The 21 December meeting shows as not held, because the group moved the reading a week so more people could read it.",
+      "changes": [
+        "challenge-site/src/data/book-club.ts",
+        "challenge-site/scripts/book-club.test.mjs"
+      ]
+    },
+    {
       "id": "header-beside-canopi-2026-12-26",
       "date": "2026-12-26",
       "status": "open",
