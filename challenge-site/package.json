@@ -79,6 +79,7 @@
     "test:v11-front-matter": "node --experimental-strip-types --import ./scripts/ts-alias-hooks.mjs --test scripts/v11-front-matter.test.mjs",
     "test:workflow-cycle": "node --experimental-strip-types --import ./scripts/ts-alias-hooks.mjs --test scripts/workflow-cycle.test.mjs",
     "test:idea-pads": "node --experimental-strip-types --test scripts/idea-pads.test.mjs",
+    "test:pad-canopi": "node --experimental-strip-types --test scripts/pad-canopi.test.mjs",
     "test:learning-pads": "node --experimental-strip-types --test scripts/learning-pads.test.mjs",
     "test:review-feed": "node --experimental-strip-types --import ./scripts/ts-alias-hooks.mjs --test scripts/review-feed.test.mjs",
     "test:seconding": "node --experimental-strip-types --import ./scripts/ts-alias-hooks.mjs --test scripts/seconding.test.mjs",

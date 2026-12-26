@@ -5,6 +5,7 @@ import { AnchorMissing, ChangeInContext } from '@/components/pads/PadChangeView'
 import { PadAdvisory, PadFollowButton } from '@/components/pads/PadCommunity';
 import PadEditorialNotes from '@/components/pads/PadEditorialNotes';
 import PadCoEditorActions from '@/components/pads/PadCoEditorActions';
+import { SitePadCanopi } from '@/components/pads/PadCanopi';
 import PadChat from '@/components/pads/PadChat';
 import PadInvite from '@/components/pads/PadInvite';
 import { dpDetailHref } from '@/lib/dp-links';
@@ -147,6 +148,7 @@ export default async function ProposalPadPage({ params }: { params: Params }) {
 
   return (
     <main className="mx-auto w-full min-w-0 max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
+      <SitePadCanopi path={padHref(pad.id)} />
       <nav aria-label="Breadcrumb" className="text-sm text-slate-400">
         <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
           <li>

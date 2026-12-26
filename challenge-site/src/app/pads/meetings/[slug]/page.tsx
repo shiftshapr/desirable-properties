@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { SitePadCanopi } from '@/components/pads/PadCanopi';
 import PadChat from '@/components/pads/PadChat';
 import PadInvite from '@/components/pads/PadInvite';
 import { getMeetingPad } from '@/data/meeting-pads';
@@ -148,6 +149,7 @@ export default async function MeetingPadPage({ params }: { params: Params }) {
 
   return (
     <main className="mx-auto w-full min-w-0 max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
+      {isPublic ? <SitePadCanopi path={path} /> : null}
       {isPublic ? null : (
         <p className="mb-5 rounded-lg border border-amber-700/60 bg-amber-950/30 px-3 py-2 text-sm text-amber-100">
           Staging preview, not published. {pad.visibilityNote}
