@@ -10,6 +10,12 @@ test('Gov Hub marker wins', () => {
   assert.equal(versionMarkerOf({ status: 'considered', version_marker: 'carried_v11' }), 'carried_v11');
 });
 
+test('a deferral made while 1.1 is in progress reads as carried to 1.2', () => {
+  assert.equal(versionMarkerOf({ status: 'considered', version_marker: 'carried_v12' }), 'carried_v12');
+  assert.equal(versionMarkerOf({ status: 'considered', review_note: 'Carried to Version 1.2 by the steering committee.' }), 'carried_v12');
+  assert.equal(VERSION_MARKER_LABEL.carried_v12, 'Carried to Version 1.2');
+});
+
 test('older Gov Hub: read from status and note', () => {
   assert.equal(versionMarkerOf({ status: 'pending', review_note: `${REOPEN}\n\nVersion 1.0 note: Carried to Version 1.1 by the steering committee.` }), 'reopened_v11');
   assert.equal(versionMarkerOf({ status: 'considered', review_note: 'Carried to Version 1.1 by the steering committee.' }), 'carried_v11');

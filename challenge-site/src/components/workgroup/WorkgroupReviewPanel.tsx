@@ -1359,9 +1359,9 @@ const CLOSED_LABEL: Record<string, string> = {
   withdrawn: 'Withdrawn by author',
 };
 
-/** A deferral still closed as considered reads as carried to Version 1.1, not as modified. */
+/** A deferral still closed as considered reads as carried to the version it waits for, not as modified. */
 function closedLabel(item: ReviewQueueItem): string {
-  if (item.versionMarker === 'carried_v11') return VERSION_MARKER_LABEL.carried_v11;
+  if (item.versionMarker === 'carried_v11' || item.versionMarker === 'carried_v12') return VERSION_MARKER_LABEL[item.versionMarker];
   return CLOSED_LABEL[String(item.status).toLowerCase()] || item.status;
 }
 
