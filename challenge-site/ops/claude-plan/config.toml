@@ -1,0 +1,30 @@
+# Baton home for the DP site's Review checks on the owner's Claude plan. setup.sh copies it to ~/.baton-dp-review (the
+# owner's own requests) and ~/.baton-dp-review-auto (the automatic checks), with @HERE@ and @BUDGET@ filled in.
+
+[owner]
+name = "owner"
+
+[limits]
+max_hops = 1
+daily_budget = @BUDGET@
+timeout_seconds = 600
+
+[agents.claude]
+plan = "Claude plan"
+command = ["/bin/bash", "@HERE@/claude-text", "{workdir}"]
+
+[agents.chatgpt]
+enabled = false
+[agents.grok]
+enabled = false
+[agents.hermes]
+enabled = false
+[agents.openclaw]
+enabled = false
+
+[channels.dp-review]
+audience_in = "none"
+audience_out = "none"
+
+[alerts]
+terminal = false

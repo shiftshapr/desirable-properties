@@ -167,15 +167,20 @@ export function resultLine(r: {
   failed: number;
   skippedDocs: number;
   cost: number;
-  stoppedBy: 'cap' | 'budget' | null;
+  stoppedBy: 'cap' | 'budget' | 'plan' | null;
+  /** Written on the owner's Claude plan, so there is no cost to report. */
+  onPlan?: boolean;
 }): string {
   const parts = [
     `pad-summaries: wrote ${r.wrote} of ${r.todo} new or changed (${r.pending} pending checked)`,
-    `cost $${r.cost.toFixed(4)}`,
+    r.onPlan ? 'on the Claude plan' : `cost $${r.cost.toFixed(4)}`,
   ];
   if (r.failed) parts.push(`failed ${r.failed}`);
   if (r.skippedDocs) parts.push(`Gov Hub did not answer for ${r.skippedDocs} documents`);
-  if (r.stoppedBy) parts.push(`stopped at the ${r.stoppedBy === 'cap' ? 'item cap' : 'cost cap'}, rest next run`);
+  if (r.stoppedBy) {
+    const at = { cap: 'stopped at the item cap', budget: 'stopped at the cost cap', plan: 'the Claude plan could not answer' };
+    parts.push(`${at[r.stoppedBy]}, rest next run`);
+  }
   return parts.join(', ');
 }
 

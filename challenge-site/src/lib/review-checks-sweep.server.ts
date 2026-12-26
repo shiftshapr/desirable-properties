@@ -64,8 +64,8 @@ async function sweepWorkgroup(wg: WorkgroupRef): Promise<void> {
     }
   }
 
-  if (reviewClaudeConfigured()) {
-    await runAnchorEvalForWorkgroup(wg.id, { retryErrorsAfterMs: RETRY_FAILED_MS }).catch(() => undefined);
+  if (reviewClaudeConfigured('automatic')) {
+    await runAnchorEvalForWorkgroup(wg.id, { caller: 'automatic', retryErrorsAfterMs: RETRY_FAILED_MS }).catch(() => undefined);
   }
 }
 

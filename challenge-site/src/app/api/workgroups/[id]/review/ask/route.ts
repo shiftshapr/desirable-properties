@@ -48,7 +48,7 @@ export async function GET(request: Request, ctx: RouteContext) {
   ]);
   return NextResponse.json({
     ok: true,
-    enabled: reviewClaudeConfigured(),
+    enabled: reviewClaudeConfigured({ email: v.session.email }),
     asks,
     remainingToday: Math.max(0, reviewAskDailyLimit() - used),
   });
@@ -59,7 +59,7 @@ export async function POST(request: Request, ctx: RouteContext) {
   const { id: workgroupId } = await ctx.params;
   const v = await viewer(workgroupId);
   if (v.error) return v.error;
-  if (!reviewClaudeConfigured()) {
+  if (!reviewClaudeConfigured({ email: v.session.email })) {
     return NextResponse.json({ error: 'Ask Deepi is not configured on this server yet.' }, { status: 503 });
   }
   const body = (await request.json().catch(() => ({}))) as { itemKey?: string; question?: string };
@@ -93,6 +93,7 @@ export async function POST(request: Request, ctx: RouteContext) {
   }
   try {
     const ask = await askDeepi({
+      caller: { email: v.session.email },
       workgroupId,
       dpId,
       item,

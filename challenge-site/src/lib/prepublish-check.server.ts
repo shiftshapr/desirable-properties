@@ -10,7 +10,7 @@
  */
 import { createHash, randomUUID } from 'node:crypto';
 import { ensureDpSchema } from '@/lib/dp-db';
-import { callReviewClaude, styleGuideContext } from '@/lib/review-claude.server';
+import { callReviewClaude, styleGuideContext, type ReviewCaller } from '@/lib/review-claude.server';
 
 export const PREPUBLISH_PROMPT_VERSION = '1';
 const MAX_EDITS = 60;
@@ -120,6 +120,7 @@ export async function latestPrepublishCheck(workgroupId: string): Promise<Prepub
 }
 
 export async function runPrepublishCheck(opts: {
+  caller: ReviewCaller;
   workgroupId: string;
   dpId: string | null;
   draftRef: string;
@@ -137,6 +138,7 @@ export async function runPrepublishCheck(opts: {
   let call: Awaited<ReturnType<typeof callReviewClaude>> | null = null;
   try {
     call = await callReviewClaude({
+      caller: opts.caller,
       system: [
         INSTRUCTIONS,
         styleGuideContext(),

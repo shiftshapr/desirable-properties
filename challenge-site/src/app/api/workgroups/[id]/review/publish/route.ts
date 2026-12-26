@@ -61,7 +61,7 @@ export async function POST(request: Request, ctx: RouteContext) {
 
   // Claude's pre-publish check must have read exactly this working text (owner, 2026-10-27),
   // unless the publisher explicitly publishes without it.
-  if (reviewClaudeConfigured() && !body.skipCheck) {
+  if (reviewClaudeConfigured({ email: session.email }) && !body.skipCheck) {
     const [check, working] = await Promise.all([
       latestPrepublishCheck(workgroupId),
       fetchWorkingRevisionBody(draftRef, session.idToken).catch(() => null),
