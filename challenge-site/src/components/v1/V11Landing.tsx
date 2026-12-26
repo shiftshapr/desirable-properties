@@ -150,8 +150,9 @@ export default function V11Landing({
             People decided every change
           </h2>
           <p className="mt-3 max-w-3xl leading-relaxed text-slate-300">
-            In September 2024, Vint Cerf asked what makes a layer above the web different from the web we have. People have been
-            answering ever since, first in two public calls and now every Monday. AI helped sort and draft. People proposed,
+            In September 2024, Vint Cerf challenged the Meta-Layer Initiative to identify the desirable properties of a new
+            infrastructure layer on top of the web before locking in technical decisions. People have been answering ever since,
+            first in two public calls and now every Monday. AI helped sort and draft. People proposed,
             reviewed and approved what is in the book, and the record is public.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
