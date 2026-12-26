@@ -19,6 +19,7 @@ import {
   type SteeringItem,
   type SteeringReviewDecision,
 } from '@/lib/dp-steering';
+import { DEFER_LABEL } from '@/lib/version-in-review';
 
 const SEVERITY_TONE: Record<string, string> = {
   high: 'border-rose-800/70 text-rose-200',
@@ -734,7 +735,7 @@ function FindingDiscussion({
   const [note, setNote] = useState<string>(d.myNote || '');
   const [draft, setDraft] = useState('');
   const label = (key: string) => d.choices.find((c) => c.key === key)?.label || key;
-  const short = (key: string) => (key.startsWith('option-') ? `Option ${key.slice(7)}` : key === 'defer' ? 'Defer to 1.1' : 'Something else');
+  const short = (key: string) => (key.startsWith('option-') ? `Option ${key.slice(7)}` : key === 'defer' ? DEFER_LABEL : 'Something else');
   const changed = choice !== (d.myChoice || '') || (note.trim() || '') !== (d.myNote || '');
   const needsNote = choice === 'other' && !note.trim();
   const [showDecision, setShowDecision] = useState(false);

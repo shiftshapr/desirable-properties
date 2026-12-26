@@ -8,6 +8,7 @@
  * renamed field shows as empty instead of breaking the page. Client-safe (no server imports).
  */
 import type { GovHubDraftProposal } from '@/lib/govhub';
+import { DEFER_LABEL } from '@/lib/version-in-review';
 
 export type SteeringDecision = 'accept' | 'accept_revised' | 'decline' | 'defer';
 export type SteeringRecommendation = SteeringDecision | 'needs_person';
@@ -18,7 +19,7 @@ export const DECISION_LABEL: Record<string, string> = {
   accept_revised: 'Accept revised',
   decline: 'Reject',
   reject: 'Reject',
-  defer: 'Defer to 1.1',
+  defer: DEFER_LABEL,
   needs_person: 'Needs a person',
 };
 
@@ -170,7 +171,7 @@ export type SteeringReviewDecision = 'keep' | 'follow_up' | 'defer';
 export const REVIEW_LABEL: Record<SteeringReviewDecision, string> = {
   keep: 'Keep',
   follow_up: 'Keep, with a follow-up edit',
-  defer: 'Defer to 1.1',
+  defer: DEFER_LABEL,
 };
 export type SteeringCheck = 'clean' | 'flagged' | 'unchecked';
 export const CHECK_LABEL: Record<SteeringCheck, string> = {
