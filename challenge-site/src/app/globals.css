@@ -115,6 +115,30 @@ html[data-canopi-embed-host="1"] #canopi-overlay-root .canopi-sidebar-frame {
   }
 }
 
+/*
+ * Too little room beside the open Canopi sidebar for the full menu: show the phone menu button instead of cutting
+ * the menu off (26 Dec 2026: "About" was cut off at a 1280px window, and at wider ones when the page is zoomed in).
+ * It goes by the header's own width, not the window's, because the sidebar takes 380px of the window.
+ * The full menu needs about 940px with the voting tag beside "This week".
+ */
+html.canopi-embed-push-open[data-canopi-embed-host="1"] .site-header {
+  container: site-header / inline-size;
+}
+
+@container site-header (max-width: 61rem) {
+  .site-header-nav {
+    display: none;
+  }
+
+  .site-header-menu-button {
+    display: inline-flex;
+  }
+
+  .site-header-menu-panel {
+    display: block;
+  }
+}
+
 @media (min-width: 1280px) {
   html.canopi-embed-push-open[data-canopi-embed-host="1"] .site-nav-optional {
     display: inline;

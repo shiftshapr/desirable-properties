@@ -8,7 +8,7 @@
 import { randomUUID } from 'node:crypto';
 import type Anthropic from '@anthropic-ai/sdk';
 import { ensureDpSchema } from '@/lib/dp-db';
-import { callReviewClaude, numberedChapter, styleGuideContext } from '@/lib/review-claude.server';
+import { callReviewClaude, numberedChapter, styleGuideContext, type ReviewCaller } from '@/lib/review-claude.server';
 import { sectionTrail } from '@/lib/chapter-sections';
 import { distinctPlaces, readSplitMark, REVISE_MARK, SPLIT_MARK, splitDraftFrom, type SplitDraft } from '@/lib/review-split';
 import type { ReviewQueueItem } from '@/lib/workgroup-review-types';
@@ -152,6 +152,7 @@ export async function askDeepi(opts: {
   question: string;
   userId: string;
   userName: string | null;
+  caller: ReviewCaller;
 }): Promise<ReviewAsk> {
   const pool = await ensureDpSchema();
   if (!pool) throw new Error('The site database is not configured.');
@@ -165,6 +166,7 @@ export async function askDeepi(opts: {
   let call: Awaited<ReturnType<typeof callReviewClaude>> | null = null;
   try {
     call = await callReviewClaude({
+      caller: opts.caller,
       system: [INSTRUCTIONS, styleGuideContext(), numberedChapter(opts.dpId, opts.passages)],
       messages,
       effort: 'medium',
@@ -251,6 +253,7 @@ export async function draftSplit(opts: {
   passages: string[];
   userId: string;
   userName: string | null;
+  caller: ReviewCaller;
   /** split: 2-6 separate proposals; revise: this one proposal in Deepi's place and wording. */
   kind?: keyof typeof DRAFTS;
 }): Promise<SplitDraft> {
@@ -265,6 +268,7 @@ export async function draftSplit(opts: {
   let draft: SplitDraft | null = null;
   try {
     call = await callReviewClaude({
+      caller: opts.caller,
       system: [INSTRUCTIONS, styleGuideContext(), numberedChapter(opts.dpId, opts.passages)],
       messages,
       effort: 'medium',

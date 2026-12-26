@@ -152,3 +152,16 @@ test('the builders page covers all 24 properties once, and its suggestions point
     assert.equal(n, count, `DP${dp}`);
   }
 });
+
+test('beside an open Canopi sidebar, a narrow header shows the menu button instead of a cut-off menu', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const css = await readFile(new URL('../src/app/globals.css', import.meta.url), 'utf8');
+  const nav = await readFile(new URL('../src/components/SiteHeaderNav.tsx', import.meta.url), 'utf8');
+  assert.match(css, /canopi-embed-push-open\[data-canopi-embed-host="1"\] \.site-header \{\s*container: site-header \/ inline-size;/);
+  const rule = css.slice(css.indexOf('@container site-header'));
+  assert.match(rule, /\.site-header-nav \{\s*display: none;/);
+  for (const name of ['site-header-menu-button', 'site-header-menu-panel']) {
+    assert.ok(rule.includes(`.${name} {`), name);
+    assert.ok(nav.includes(`className="${name} `), name);
+  }
+});

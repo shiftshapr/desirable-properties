@@ -9,21 +9,21 @@ export const maxDuration = 800;
 export async function GET() {
   const auth = await requireDpAdmin();
   if (!auth.ok) return auth.response;
-  return NextResponse.json({ ok: true, enabled: reviewClaudeConfigured(), dps: await anchorEvalStatus() });
+  return NextResponse.json({ ok: true, enabled: reviewClaudeConfigured({ email: auth.email }), dps: await anchorEvalStatus() });
 }
 
 /** Evaluate one DP's pending proposals that have no current evaluation. */
 export async function POST(request: Request) {
   const auth = await requireDpAdmin();
   if (!auth.ok) return auth.response;
-  if (!reviewClaudeConfigured()) {
-    return NextResponse.json({ error: 'REVIEW_ANTHROPIC_API_KEY is not set on this server.' }, { status: 503 });
+  if (!reviewClaudeConfigured({ email: auth.email })) {
+    return NextResponse.json({ error: 'Claude is not set up on this server for your account (REVIEW_PLAN_BATON or REVIEW_ANTHROPIC_API_KEY).' }, { status: 503 });
   }
   const body = (await request.json().catch(() => ({}))) as { workgroupId?: string };
   const workgroupId = String(body.workgroupId || '').trim();
   if (!workgroupId) return NextResponse.json({ error: 'workgroupId required' }, { status: 400 });
   try {
-    return NextResponse.json({ ok: true, ...(await runAnchorEvalForWorkgroup(workgroupId)) });
+    return NextResponse.json({ ok: true, ...(await runAnchorEvalForWorkgroup(workgroupId, { caller: { email: auth.email } })) });
   } catch (err) {
     return NextResponse.json({ error: err instanceof Error ? err.message : 'Evaluation failed' }, { status: 500 });
   }

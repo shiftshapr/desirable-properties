@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import LearningPadEmbed from '@/components/pads/LearningPadEmbed';
+import { GovHubPadCanopi } from '@/components/pads/PadCanopi';
 import { featurePadHref, getFeaturePad } from '@/data/feature-pads';
 import { GOVHUB_PUBLIC_BASE_URL } from '@/lib/govhub';
 import { pageOpenGraph } from '@/lib/site-metadata';
@@ -45,6 +46,7 @@ export default async function FeaturePadPage({ params }: { params: Params }) {
         <span>Feature pad</span>
       </nav>
       <LearningPadEmbed api={api} layer={pad.layer} slug={pad.slug} govhubHref={govhubHref} />
+      <GovHubPadCanopi layer={pad.layer} slug={pad.slug} />
     </main>
   );
 }

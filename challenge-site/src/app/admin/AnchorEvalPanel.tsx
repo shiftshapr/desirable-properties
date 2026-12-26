@@ -71,7 +71,7 @@ export default function AnchorEvalPanel() {
       </div>
       {error ? <p className="text-sm text-rose-200">{error}</p> : null}
       {!enabled ? (
-        <p className="text-sm text-amber-200">REVIEW_ANTHROPIC_API_KEY is not set on this server, so nothing can run.</p>
+        <p className="text-sm text-amber-200">Claude is not set up on this server for your account, so nothing can run.</p>
       ) : null}
       {dps ? (
         <>

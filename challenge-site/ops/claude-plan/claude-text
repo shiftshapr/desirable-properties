@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Claude on the owner's plan, text in and text out: the claude command of this site's Baton homes (config.toml here).
+#
+#   claude-text <folder>     answers <folder>/user.txt, following <folder>/system.txt
+#
+# The text comes from many people, so Claude gets no tools, no settings, no connectors and a pinned model
+# (scripts/claude-plan.test.mjs keeps these flags). The prompt goes in on stdin because a chapter can be longer than
+# Linux allows in one argument. A paid key in the environment is dropped, so only the plan can answer.
+set -euo pipefail
+dir="${1:?usage: claude-text <folder>}"
+unset ANTHROPIC_API_KEY ANTHROPIC_AUTH_TOKEN ANTHROPIC_BASE_URL
+case "${DP_PLAN_EFFORT:-}" in low | medium | high) effort="$DP_PLAN_EFFORT" ;; *) effort=medium ;; esac
+export CLAUDE_CODE_MAX_OUTPUT_TOKENS=64000
+exec "${DP_PLAN_CLAUDE:-$HOME/.local/bin/claude}" -p --tools "" --setting-sources "" --strict-mcp-config \
+  --no-session-persistence --model claude-opus-5-5 --effort "$effort" --system-prompt-file "$dir/system.txt" < "$dir/user.txt"

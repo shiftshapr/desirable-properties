@@ -13,9 +13,10 @@ import 'server-only';
 import { randomUUID } from 'node:crypto';
 import type Anthropic from '@anthropic-ai/sdk';
 import { ensureDpSchema } from '@/lib/dp-db';
-import { callReviewClaudeWithTools, numberedChapter, styleGuideContext } from '@/lib/review-claude.server';
+import { callReviewClaudeWithTools, numberedChapter, styleGuideContext, type ReviewCaller } from '@/lib/review-claude.server';
 import { STEERING_TOOLS, steeringToolRunner } from '@/lib/steering-ask-tools.server';
 import { DECISION_LABEL, type SteeringBatch, type SteeringDocument, type SteeringItem } from '@/lib/dp-steering';
+import { VERSION_IN_REVIEW } from '@/lib/version-in-review';
 
 export const MAX_STEERING_QUESTION = 2000;
 const THREAD_TURNS = 8;
@@ -77,9 +78,9 @@ export function targetKey(t: SteeringAskTarget): string {
   return t.kind === 'item' ? `${t.ml}:item:${t.item.proposalId}` : `${t.ml}:batch:${t.batch.id}`;
 }
 
-const INSTRUCTIONS = `You are Deepi, the assistant for the Desirable Properties (DP) book. You are answering a member of the steering committee, the people who decide every open proposal for Version 1.0. Two members must agree on each outcome: accept, accept revised (with exact text), reject, or defer to version 1.1.
+const INSTRUCTIONS = `You are Deepi, the assistant for the Desirable Properties (DP) book. You are answering a member of the steering committee, the people who decide every open proposal for Version ${VERSION_IN_REVIEW}. Two members must agree on each outcome: accept, accept revised (with exact text), reject, or defer (closed without a change to this version).
 
-The work runs in stages. Stage 1 decides every community proposal. In Stage 2 (cross-DP) and Stage 3 (style), each change accepted in the stage before is reviewed again against that stage's analysis: keep it, keep it with a follow-up edit, or defer it to 1.1; a follow-up edit or an undo is filed as a new proposal. Final is a sign-off on each document's finished text. A question may be about a change that is already in the text (its steering state is "done").
+The work runs in stages. Stage 1 decides every community proposal. In Stage 2 (cross-DP) and Stage 3 (style), each change accepted in the stage before is reviewed again against that stage's analysis: keep it, keep it with a follow-up edit, or defer it; a follow-up edit or an undo is filed as a new proposal. Final is a sign-off on each document's finished text. A question may be about a change that is already in the text (its steering state is "done").
 
 Each proposal comes with a recommendation from a recorded AI analysis, checked by a second pass. Steering members ask you to help them decide: what a proposal or batch changes, whether the recommendation holds up against the document text, what the risks are, whether anything in a batch should be left out and voted on separately, and what better wording would be.
 
@@ -186,6 +187,7 @@ export async function steeringAsksToday(userId: string): Promise<number> {
 export class SteeringAskLimitError extends Error {}
 
 export async function askSteeringDeepi(opts: {
+  caller: ReviewCaller;
   target: SteeringAskTarget;
   title: string;
   passages: string[];
@@ -223,6 +225,7 @@ export async function askSteeringDeepi(opts: {
   let call: Awaited<ReturnType<typeof callReviewClaudeWithTools>> | null = null;
   try {
     call = await callReviewClaudeWithTools({
+      caller: opts.caller,
       system: [INSTRUCTIONS, styleGuideContext(), numberedChapter(opts.title, opts.passages)],
       messages,
       tools: STEERING_TOOLS,

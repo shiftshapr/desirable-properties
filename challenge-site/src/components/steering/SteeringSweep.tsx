@@ -30,6 +30,7 @@ import {
   type SteeringFinal,
   type SteeringTab,
 } from '@/lib/dp-steering';
+import { DEFER_LABEL } from '@/lib/version-in-review';
 
 
 export type Flash = { ok: boolean; text: string };
@@ -942,7 +943,7 @@ export function ItemCard({
               <VoteButton label="Reject" active={mine?.decision === 'decline'} disabled={disabled} tone="rose" onClick={() => void onVote(item, 'decline', { note: note.trim() })} />
             ) : null}
             {rec !== 'defer' ? (
-              <VoteButton label="Defer to 1.1" active={mine?.decision === 'defer'} disabled={disabled} tone="sky" onClick={() => void onVote(item, 'defer', { note: note.trim() })} />
+              <VoteButton label={DEFER_LABEL} active={mine?.decision === 'defer'} disabled={disabled} tone="sky" onClick={() => void onVote(item, 'defer', { note: note.trim() })} />
             ) : null}
           </div>
           {revising ? (
@@ -1213,7 +1214,7 @@ function CarriedSection({
           </h2>
           <p className="mt-1 max-w-3xl text-sm text-slate-400">
             Accepted in an earlier stage and reviewed again here against this stage&apos;s analysis. Keep it, keep it
-            with a follow-up edit, or defer it to 1.1. Nothing is reverted: a follow-up edit or an undo is filed as a
+            with a follow-up edit, or defer it. Nothing is reverted: a follow-up edit or an undo is filed as a
             new proposal. Two members settle each item; items nobody reviews are kept when the stage closes.
           </p>
         </div>
@@ -1353,7 +1354,7 @@ export function CarriedCard({
               onClick={() => onReview(item, 'keep', '')} />
             <VoteButton label="Keep, with a follow-up edit" tone="violet" active={mine?.decision === 'follow_up' || pending === 'follow_up'}
               disabled={busy} onClick={() => setPending('follow_up')} />
-            <VoteButton label="Defer to 1.1" tone="sky" active={mine?.decision === 'defer' || pending === 'defer'}
+            <VoteButton label={DEFER_LABEL} tone="sky" active={mine?.decision === 'defer' || pending === 'defer'}
               disabled={busy} onClick={() => setPending('defer')} />
             {mine ? (
               <button type="button" disabled={busy} onClick={() => onWithdraw(item)} className="px-2 text-sm text-slate-400 hover:text-slate-200">
@@ -1367,7 +1368,7 @@ export function CarriedCard({
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
                 rows={2}
-                placeholder={pending === 'follow_up' ? 'What the follow-up edit should do' : 'Why it should wait for 1.1'}
+                placeholder={pending === 'follow_up' ? 'What the follow-up edit should do' : 'Why it should wait'}
                 className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white"
               />
               <div className="flex gap-2">

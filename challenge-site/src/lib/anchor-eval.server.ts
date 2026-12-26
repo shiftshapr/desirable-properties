@@ -10,7 +10,7 @@
  */
 import { ensureDpSchema } from '@/lib/dp-db';
 import { extractDpId, fetchChallengeWorkgroups, type GovHubWorkgroup } from '@/lib/govhub';
-import { callReviewClaude, numberedChapter, REVIEW_MODEL, styleGuideContext } from '@/lib/review-claude.server';
+import { callReviewClaude, numberedChapter, PlanUnavailable, REVIEW_MODEL, styleGuideContext, type ReviewCaller } from '@/lib/review-claude.server';
 import {
   draftRefFromDocumentHref,
   draftRefFromLabel,
@@ -114,6 +114,7 @@ type EvalOutcome = {
 };
 
 async function evaluateOne(opts: {
+  caller: ReviewCaller;
   workgroupId: string;
   dpId: string | null;
   draftRef: string;
@@ -133,6 +134,7 @@ async function evaluateOne(opts: {
   let call: Awaited<ReturnType<typeof callReviewClaude>> | null = null;
   try {
     call = await callReviewClaude({
+      caller: opts.caller,
       system: [c.lost ? LOST_INSTRUCTIONS : INSTRUCTIONS, styleGuideContext(), numberedChapter(opts.dpId, opts.passages)],
       messages: [{ role: 'user', content: c.lost ? lostPrompt(c) : proposalPrompt(c) }],
       effort: 'medium',
@@ -170,6 +172,8 @@ async function evaluateOne(opts: {
     }
     }
   } catch (err) {
+    // The owner's plan is at its limit or signed out: nothing to record about this proposal, so stop and try later.
+    if (err instanceof PlanUnavailable) throw err;
     error = err instanceof Error ? err.message.slice(0, 1000) : 'Evaluation failed';
   }
   await pool.query(
@@ -265,7 +269,7 @@ export async function anchorEvalStatus(): Promise<AnchorEvalDpStatus[]> {
  */
 export async function runAnchorEvalForWorkgroup(
   workgroupId: string,
-  opts: { retryErrorsAfterMs?: number } = {},
+  opts: { caller: ReviewCaller; retryErrorsAfterMs?: number },
 ): Promise<{
   dpId: string | null;
   results: EvalOutcome[];
@@ -292,7 +296,7 @@ export async function runAnchorEvalForWorkgroup(
   const passages = await fetchChapterPassages(draftRef);
   const results: EvalOutcome[] = [];
   for (const candidate of todo) {
-    results.push(await evaluateOne({ workgroupId, dpId, draftRef, passages, candidate }));
+    results.push(await evaluateOne({ caller: opts.caller, workgroupId, dpId, draftRef, passages, candidate }));
   }
   return { dpId, results, skipped: cands.length - todo.length };
 }

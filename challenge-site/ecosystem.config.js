@@ -164,6 +164,12 @@ module.exports = {
         ...styleCheckEnv,
         // Review tab only: Ask Deepi and the anchor check use Claude (src/lib/review-claude.server.ts).
         REVIEW_ANTHROPIC_API_KEY: localEnv.REVIEW_ANTHROPIC_API_KEY || '',
+        // The owner's own requests and the automatic checks, on the owner's Claude plan through Baton
+        // (src/lib/claude-plan-core.ts; written to .env.local by ops/claude-plan/setup.sh).
+        REVIEW_PLAN_BATON: localEnv.REVIEW_PLAN_BATON || '',
+        REVIEW_PLAN_BATON_HOME: localEnv.REVIEW_PLAN_BATON_HOME || '',
+        REVIEW_PLAN_OWNER_EMAIL: localEnv.REVIEW_PLAN_OWNER_EMAIL || '',
+        REVIEW_PLAN_AUTOMATIC: localEnv.REVIEW_PLAN_AUTOMATIC || '',
         REVIEW_ASK_DAILY_LIMIT: localEnv.REVIEW_ASK_DAILY_LIMIT || '',
         DP_HERMES_API_KEY: localEnv.DP_HERMES_API_KEY || hermesSharedSecret || '',
         ONCHAIN_ADMIN_SECRET: localEnv.ONCHAIN_ADMIN_SECRET || '',

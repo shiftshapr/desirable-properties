@@ -40,7 +40,7 @@ export async function GET(_request: Request, ctx: RouteContext) {
   ]);
   return NextResponse.json({
     ok: true,
-    enabled: reviewClaudeConfigured(),
+    enabled: reviewClaudeConfigured({ email: p.session.email }),
     check,
     current: Boolean(check && !check.error && working && check.workingHash === workingHash(working.body)),
   });
@@ -51,7 +51,7 @@ export async function POST(_request: Request, ctx: RouteContext) {
   const { id: workgroupId } = await ctx.params;
   const p = await publisher(workgroupId);
   if (p.error) return p.error;
-  if (!reviewClaudeConfigured()) {
+  if (!reviewClaudeConfigured({ email: p.session.email })) {
     return NextResponse.json({ error: 'The pre-publish check is not configured on this server yet.' }, { status: 503 });
   }
   const working = await fetchWorkingRevisionBody(p.draftRef, p.session.idToken).catch(() => null);
@@ -64,6 +64,7 @@ export async function POST(_request: Request, ctx: RouteContext) {
     return NextResponse.json({ error: err instanceof Error ? err.message : 'Chapter unavailable' }, { status: 502 });
   }
   const check = await runPrepublishCheck({
+    caller: { email: p.session.email },
     workgroupId,
     dpId: extractDpId(summary?.name || ''),
     draftRef: p.draftRef,

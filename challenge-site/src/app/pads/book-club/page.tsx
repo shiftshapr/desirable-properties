@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import BookClubWaitlist from '@/components/pads/BookClubWaitlist';
+import { GovHubPadCanopi } from '@/components/pads/PadCanopi';
 import PadInvite from '@/components/pads/PadInvite';
 import NextSessionProposals from '@/components/sessions/NextSessionProposals';
 import SessionAskDeepi from '@/components/sessions/SessionAskDeepi';
@@ -404,6 +405,7 @@ export default async function BookClubPadPage({ searchParams }: Props) {
 
   return (
     <main className="mx-auto max-w-3xl px-4 py-10 text-slate-200 sm:py-12">
+      <GovHubPadCanopi layer={BOOK_CLUB.badge.govHubLayer} slug={BOOK_CLUB.badge.govHubPad} />
       <p className="text-sm">
         <Link href="/pads" className={linkClass}>
           Pads

@@ -76,3 +76,14 @@ test('21 December reads the applications chapter in the book (owner, 18 Dec 2026
   assert.ok(![...dec21.featured, ...dec21.badgeActivities].some((l) => /github\.com/i.test(l.href ?? '')), 'no GitHub links');
   assert.equal(currentBookClubMeeting(BOOK_CLUB.meetings, at('2026-12-18T20:00:00Z')).id, '2026-12-21');
 });
+
+test('28 December reads the applications chapter, moved from 21 December', () => {
+  const dec28 = findBookClubMeeting(BOOK_CLUB.meetings, '2026-12-28');
+  assert.ok(dec28);
+  assert.ok(dec28.featured.some((f) => f.href === 'https://book.desirableproperties.org/viewer/applications'));
+  assert.match(findBookClubMeeting(BOOK_CLUB.meetings, '2026-12-21').summary[0], /^Not held/);
+  // The ballot thank-you email on box #2 needs an upcoming reading; it runs the weekend before.
+  const saturday = at('2026-12-26T08:00:00-08:00');
+  assert.equal(currentBookClubMeeting(BOOK_CLUB.meetings, saturday).id, '2026-12-28');
+  assert.equal(bookClubPhase(dec28, saturday), 'before');
+});

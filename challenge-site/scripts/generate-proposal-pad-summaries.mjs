@@ -19,11 +19,14 @@
 //     [--max <n>] [--budget <usd>] [--env-file <path>]
 // --env-file reads only REVIEW_ANTHROPIC_API_KEY, DP_DATABASE_URL, DATABASE_URL and GOVHUB_BASE_URL from that file
 // (the app's .env.local), without overriding variables already set, and never prints them.
+// With REVIEW_PLAN_BATON set and REVIEW_PLAN_AUTOMATIC=on, --db runs write on the owner's Claude plan through Baton
+// (src/lib/claude-plan-core.ts) instead of the key; the REVIEW_PLAN_* names are read from the env file too.
 // GOVHUB_BASE_URL defaults to https://interfacehub.net (production Gov Hub). Lists are read one document at a time.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import Anthropic from '@anthropic-ai/sdk';
 import pg from 'pg';
+import { askPlanJson, PLAN_ENV_KEYS, PLAN_MODEL, PlanUnavailable, reviewRoute } from '../src/lib/claude-plan-core.ts';
 import { summaryInput } from '../src/lib/pads/proposal-pad-core.ts';
 import {
   ensureSummarySchema,
@@ -48,7 +51,7 @@ const FRONT = [
   ['ML-Draft-032', 'Acknowledgements'],
   ['ML-Draft-033', 'Cover'],
 ];
-const ENV_KEYS = ['REVIEW_ANTHROPIC_API_KEY', 'DP_DATABASE_URL', 'DATABASE_URL', 'GOVHUB_BASE_URL'];
+const ENV_KEYS = [...PLAN_ENV_KEYS, 'REVIEW_ANTHROPIC_API_KEY', 'DP_DATABASE_URL', 'DATABASE_URL', 'GOVHUB_BASE_URL'];
 // Pause between Gov Hub list reads, so a run is a gentle trickle of one request per document.
 const GOVHUB_PAUSE_MS = 500;
 
@@ -153,23 +156,31 @@ if (dryRun || !todo.length) {
   process.exit(0);
 }
 
+// Only the scheduled --db run is one of the automatic checks; the seed mode stays on the key.
+const onPlan = toDb && reviewRoute('automatic') === 'plan';
 const apiKey = process.env.REVIEW_ANTHROPIC_API_KEY?.trim();
-if (!apiKey) throw new Error('REVIEW_ANTHROPIC_API_KEY is not set');
-const client = new Anthropic({ apiKey, baseURL: 'https://api.anthropic.com', maxRetries: 3, timeout: 180_000 });
+if (!onPlan && !apiKey) throw new Error('REVIEW_ANTHROPIC_API_KEY is not set');
+const client = onPlan ? null : new Anthropic({ apiKey, baseURL: 'https://api.anthropic.com', maxRetries: 3, timeout: 180_000 });
 if (pool) await ensureSummarySchema(pool);
 
 const usage = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 };
 const state = { started: 0, spent: 0, finished: 0 };
 let done = 0;
 let stoppedBy = null;
-async function one(t) {
+
+/** The summary as JSON text, and the model that wrote it. */
+async function write(t) {
+  const prompt = `<proposal>\n${t.input}\n</proposal>`;
+  if (onPlan) {
+    return { text: await askPlanJson({ system: INSTRUCTIONS, user: prompt, automatic: true, schema: SCHEMA }), model: PLAN_MODEL };
+  }
   const res = await client.beta.messages.create({
     model: MODEL,
     max_tokens: 4000,
     betas: ['server-side-fallback-2026-07-01'],
     fallbacks: 'default',
     system: [{ type: 'text', text: INSTRUCTIONS, cache_control: { type: 'ephemeral' } }],
-    messages: [{ role: 'user', content: `<proposal>\n${t.input}\n</proposal>` }],
+    messages: [{ role: 'user', content: prompt }],
     output_config: { effort: 'medium', format: { type: 'json_schema', schema: SCHEMA } },
   });
   usage.input += res.usage.input_tokens || 0;
@@ -177,14 +188,18 @@ async function one(t) {
   usage.cacheRead += res.usage.cache_read_input_tokens || 0;
   usage.cacheWrite += res.usage.cache_creation_input_tokens || 0;
   if (res.stop_reason === 'refusal') throw new Error(`${t.id}: refused`);
-  const text = res.content.filter((b) => b.type === 'text').map((b) => b.text).join('');
+  return { text: res.content.filter((b) => b.type === 'text').map((b) => b.text).join(''), model: res.model };
+}
+
+async function one(t) {
+  const { text, model } = await write(t);
   const out = JSON.parse(text);
   const row = {
     title: String(out.title).trim().replace(/\.$/, ''),
     summary: String(out.summary).trim(),
     inputHash: t.inputHash,
     generatedAt: new Date().toISOString(),
-    servedBy: res.model,
+    servedBy: model,
     ml: t.ml,
   };
   if (pool) {
@@ -193,7 +208,7 @@ async function one(t) {
       title: row.title,
       summary: row.summary,
       sourceHash: row.inputHash,
-      model: res.model || MODEL,
+      model: model || MODEL,
       generatedAt: row.generatedAt,
       mlNumber: row.ml,
     });
@@ -209,13 +224,19 @@ const failures = [];
 await Promise.all(
   Array.from({ length: toDb ? 2 : 4 }, async () => {
     while (queue.length) {
-      const estimate = estimateCallCost(queue[0].input.length, INSTRUCTIONS.length);
+      const estimate = onPlan ? 0 : estimateCallCost(queue[0].input.length, INSTRUCTIONS.length);
       if (!mayStart(state, estimate, { max, budget })) break;
       const t = queue.shift();
       state.started += 1;
       try {
         await one(t);
       } catch (err) {
+        if (err instanceof PlanUnavailable) {
+          // The plan is at its limit or signed out: leave the rest for the next run.
+          stoppedBy = 'plan';
+          queue.length = 0;
+          continue;
+        }
         failures.push(`${t.id.slice(0, 8)}: ${err instanceof Error ? err.message : err}`);
       } finally {
         state.finished += 1;
@@ -229,7 +250,7 @@ if (queue.length) stoppedBy = state.started >= max ? 'cap' : 'budget';
 const cost = usageCost(usage);
 if (pool) {
   await pool.end();
-  const line = resultLine({ wrote: done, pending, todo: todo.length, failed: failures.length, skippedDocs, cost, stoppedBy });
+  const line = resultLine({ wrote: done, pending, todo: todo.length, failed: failures.length, skippedDocs, cost, stoppedBy, onPlan });
   console.log(`${line}${failures.length ? ` (${failures.join('; ')})` : ''}`);
   if (failures.length) process.exitCode = 1;
 } else {
