@@ -242,10 +242,22 @@ export default function SiteHeaderNav({ links = SITE_NAV_LINKS }: { links?: Site
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const navRef = useRef<HTMLDivElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     setMenuOpen(false);
   }, [pathname]);
+
+  // The full menu can come back while this one is open (the window grows, or the Canopi sidebar closes).
+  // Close it then, or the page stays locked against scrolling behind a menu nobody sees.
+  useEffect(() => {
+    if (!menuOpen || !navRef.current || typeof ResizeObserver === 'undefined') return;
+    const watch = new ResizeObserver(() => {
+      if (menuButtonRef.current && menuButtonRef.current.offsetWidth === 0) setMenuOpen(false);
+    });
+    watch.observe(navRef.current);
+    return () => watch.disconnect();
+  }, [menuOpen]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -301,8 +313,9 @@ export default function SiteHeaderNav({ links = SITE_NAV_LINKS }: { links?: Site
       </nav>
 
       <button
+        ref={menuButtonRef}
         type="button"
-        className="inline-flex h-9 w-9 items-center justify-center rounded-md text-slate-300 hover:bg-slate-800 hover:text-white lg:hidden"
+        className="site-header-menu-button inline-flex h-9 w-9 items-center justify-center rounded-md text-slate-300 hover:bg-slate-800 hover:text-white lg:hidden"
         aria-expanded={menuOpen}
         aria-controls="site-mobile-nav"
         aria-label={menuOpen ? 'Close menu' : 'Open menu'}
@@ -332,7 +345,7 @@ export default function SiteHeaderNav({ links = SITE_NAV_LINKS }: { links?: Site
       {menuOpen ? (
         <div
           id="site-mobile-nav"
-          className="absolute inset-x-0 top-full z-50 border-b border-slate-800 bg-slate-950/98 backdrop-blur lg:hidden"
+          className="site-header-menu-panel absolute inset-x-0 top-full z-50 border-b border-slate-800 bg-slate-950/98 backdrop-blur lg:hidden"
         >
           <nav className="mx-auto max-w-6xl px-4 py-3 sm:px-6" aria-label="Main">
             <ul className="flex flex-col gap-2">
