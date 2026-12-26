@@ -5,6 +5,7 @@ import { readSession } from '@/lib/auth-session';
 import { isEmailAdmin } from '@/lib/dp-admin-auth';
 import { hermesUpstreamHeaders } from '@/lib/hermes-proxy';
 import { getHermesChatUrl } from '@/lib/web3auth-config';
+import { contributionRows, contributionSummary } from '@/lib/contribution-activity';
 import { swr } from '@/lib/swr-cache';
 
 export const metadata: Metadata = {
@@ -60,13 +61,8 @@ async function readActivity(url: string, headers: Record<string, string>, isAdmi
   }
   return {
     ok: true as const,
-    rows: data.rows || [],
-    summary: data.summary || {
-      contributorCount: 0,
-      setsFiled: 0,
-      dpsTouched: 0,
-      threadsWithFiling: 0,
-    },
+    rows: contributionRows(data.rows, { admin: isAdmin }),
+    summary: contributionSummary(data.summary),
     isAdmin,
     showContributors: true,
   };

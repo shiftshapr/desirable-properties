@@ -2,39 +2,7 @@
 
 import { useCallback, useMemo, useState } from 'react';
 import UserDateTime from '@/components/UserDateTime';
-
-export type ContributionActivityDiscussLink = {
-  label: string;
-  href: string;
-  messageId?: string | null;
-};
-
-export type ContributionActivityRow = {
-  id: string;
-  source: 'ledger' | 'orphan' | 'discuss';
-  activitySource?: 'hermes' | 'discuss';
-  sourceApp?: string | null;
-  contributorEmail: string;
-  contributorName: string | null;
-  draftRef: string;
-  mode: 'draft' | 'publish';
-  tagType?: string | null;
-  proposalCount: number;
-  proposalLabels: string[];
-  filedAt: string | null;
-  discussLinks: ContributionActivityDiscussLink[];
-  status: string;
-  orphan: boolean;
-};
-
-export type ContributionActivitySummary = {
-  contributorCount: number;
-  setsFiled: number;
-  dpsTouched: number;
-  threadsWithFiling: number;
-  hermesPosts?: number;
-  discussPosts?: number;
-};
+import type { ContributionActivityRow, ContributionActivitySummary } from '@/lib/contribution-activity';
 
 export type ContributionActivityScope = 'hermes' | 'all';
 
@@ -45,10 +13,6 @@ type Props = {
   showContributors?: boolean;
   initialScope?: ContributionActivityScope;
 };
-
-function contributorLabel(row: ContributionActivityRow) {
-  return row.contributorName || row.contributorEmail || 'Unknown';
-}
 
 export default function ContributionActivityClient({
   initialRows,
@@ -114,8 +78,7 @@ export default function ContributionActivityClient({
   const contributors = useMemo(() => {
     const map = new Map<string, string>();
     for (const row of rows) {
-      const key = row.contributorEmail || contributorLabel(row);
-      map.set(key, contributorLabel(row));
+      map.set(row.contributorKey, row.contributorName);
     }
     return [...map.entries()].sort((a, b) => a[1].localeCompare(b[1]));
   }, [rows]);
@@ -125,7 +88,7 @@ export default function ContributionActivityClient({
       if (roundFilter && row.draftRef !== roundFilter) return false;
       if (modeFilter !== 'all' && row.mode !== modeFilter) return false;
       if (sourceFilter !== 'all' && row.activitySource !== sourceFilter) return false;
-      if (contributorFilter && row.contributorEmail !== contributorFilter) return false;
+      if (contributorFilter && row.contributorKey !== contributorFilter) return false;
       return true;
     });
   }, [rows, roundFilter, modeFilter, sourceFilter, contributorFilter]);
@@ -258,8 +221,8 @@ export default function ContributionActivityClient({
                 className="rounded-md border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white"
               >
                 <option value="">All contributors</option>
-                {contributors.map(([email, label]) => (
-                  <option key={email} value={email}>
+                {contributors.map(([key, label]) => (
+                  <option key={key} value={key}>
                     {label}
                   </option>
                 ))}
@@ -303,8 +266,10 @@ export default function ContributionActivityClient({
                 <tr key={row.id} className="align-top text-slate-200">
                   {showContributors ? (
                     <td className="px-4 py-3">
-                      <div className="font-medium text-white">{contributorLabel(row)}</div>
-                      <div className="text-xs text-slate-500">{row.contributorEmail}</div>
+                      <div className="font-medium text-white">{row.contributorName}</div>
+                      {row.contributorEmail ? (
+                        <div className="text-xs text-slate-500">{row.contributorEmail}</div>
+                      ) : null}
                     </td>
                   ) : null}
                   <td className="px-4 py-3">

@@ -3,6 +3,7 @@ import { readSession } from '@/lib/auth-session';
 import { isEmailAdmin } from '@/lib/dp-admin-auth';
 import { hermesUpstreamHeaders } from '@/lib/hermes-proxy';
 import { getHermesChatUrl } from '@/lib/web3auth-config';
+import { contributionRows, contributionSummary } from '@/lib/contribution-activity';
 
 export async function GET(request: Request) {
   const session = await readSession();
@@ -44,10 +45,16 @@ export async function GET(request: Request) {
       signal: AbortSignal.timeout(30000),
     });
     const data = await upstream.json();
-    return NextResponse.json(
-      { ...data, viewerIsAdmin: isAdmin },
-      { status: upstream.status },
-    );
+    if (!upstream.ok) {
+      return NextResponse.json({ error: data.error || 'Could not load contribution activity' }, { status: upstream.status });
+    }
+    return NextResponse.json({
+      ok: true,
+      scope,
+      rows: contributionRows(data.rows, { admin: Boolean(isAdmin) }),
+      summary: contributionSummary(data.summary),
+      viewerIsAdmin: isAdmin,
+    });
   } catch (err) {
     const message = err instanceof Error ? err.message : 'Could not load contribution activity';
     return NextResponse.json({ error: message }, { status: 500 });
