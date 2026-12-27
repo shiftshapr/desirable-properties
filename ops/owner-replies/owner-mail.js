@@ -9,6 +9,10 @@
  *
  * Token: JOBS_TOKEN in ~/.config/owner-replies/env (600). Never printed.
  *
+ * Every mail the relay sends is saved to ~/owner-replies/sent/ keyed by its Message-ID, so when Daveed replies
+ * without the quoted text, owner-replies.js finds the original through the reply's In-Reply-To header.
+ * (Resend fallback mails are not saved: Resend returns its own id, not the Message-ID.)
+ *
  *   const { sendOwnerMail } = require('/home/ubuntu/owner-replies/owner-mail.js');
  *   await sendOwnerMail({ subject, text, inReplyTo })  ->  { ok, via, message_id?, error? }
  */
@@ -21,6 +25,25 @@ const REPLY_ADDRESS = 'claude@reply.shiftshapr.com';
 const RELAY = process.env.OWNER_MAIL_RELAY || 'https://relay.shiftshapr.com';
 const ENV_FILE = process.env.OWNER_REPLIES_ENV || path.join(os.homedir(), '.config', 'owner-replies', 'env');
 const CANOPI_ROOT = process.env.OWNER_NOTIFY_EMAIL_ROOT || '/home/ubuntu/canopi-prod';
+const SENT_DIR = process.env.OWNER_MAIL_SENT_DIR || path.join(os.homedir(), 'owner-replies', 'sent');
+
+const sentFile = (messageId, dir = SENT_DIR) => path.join(dir, `${String(messageId).replace(/[^A-Za-z0-9_.@-]/g, '_')}.json`);
+
+/** Save a sent mail by Message-ID. Never throws: a failed save must not fail the send. */
+function saveSent({ message_id, subject, text, inReplyTo }, dir = SENT_DIR) {
+  if (!message_id) return false;
+  try {
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(sentFile(message_id, dir), JSON.stringify({ message_id, subject, text, in_reply_to: inReplyTo || '', sent_at: new Date().toISOString() }, null, 2));
+    return true;
+  } catch { return false; }
+}
+
+/** The mail box #2 sent with this Message-ID (a reply's In-Reply-To), or null. */
+function findSent(messageId, dir = SENT_DIR) {
+  if (!/^<[^<>\s]+@[^<>\s]+>$/.test(String(messageId || '').trim())) return null;
+  try { return JSON.parse(fs.readFileSync(sentFile(String(messageId).trim(), dir), 'utf8')); } catch { return null; }
+}
 
 function readEnvFile(p) {
   const out = {};
@@ -70,10 +93,10 @@ async function sendOwnerMail({ subject, text, inReplyTo, footer = true }, deps =
   const body = footer && !text.includes('Reply to this email') ? text + FOOTER : text;
   const token = deps.token !== undefined ? deps.token : readEnvFile(ENV_FILE).JOBS_TOKEN;
   const r = await viaRelay({ subject: String(subject).slice(0, 300), text: body, inReplyTo }, { fetchImpl: deps.fetchImpl, token });
-  if (r.ok) return r;
+  if (r.ok) { saveSent({ message_id: r.message_id, subject: String(subject).slice(0, 300), text: body, inReplyTo }, deps.sentDir); return r; }
   if (deps.noFallback) return r;
   const f = await (deps.resend || viaResend)({ subject: String(subject).slice(0, 200), text: body });
   return f.ok ? { ...f, relay_error: r.error } : { ok: false, error: `${r.error}; ${f.error}` };
 }
 
-module.exports = { sendOwnerMail, readEnvFile, OWNER_EMAIL, REPLY_ADDRESS, ENV_FILE };
+module.exports = { sendOwnerMail, readEnvFile, saveSent, findSent, OWNER_EMAIL, REPLY_ADDRESS, ENV_FILE, SENT_DIR };

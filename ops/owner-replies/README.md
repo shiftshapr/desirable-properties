@@ -16,13 +16,16 @@ box #2 owner-replies.timer (5 min) ── GET /jobs/inbox ──▶ ~/owner-repl
 - Every reply ends with an email back: the report, or a failure notice after two tries.
 - `prompt.md` holds the rules for the unattended run (PRs into staging only, irreversible steps only when the reply
   names them, never daveroom@gmail.com).
+- Every mail sent through the relay is saved in `~/owner-replies/sent/` by its Message-ID (kept 180 days). When a
+  reply's In-Reply-To matches one, the run gets that mail as an "ORIGINAL JOB EMAIL" section, so Daveed can cut the
+  quoted text. Forwards don't match and run on their quoted text. Only mails sent from box #2 are saved there.
 - If the relay is down, `owner-mail.js` falls back to Canopi's Resend sender with `Reply-To: claude@reply.shiftshapr.com`.
 
 ## Install (box #2)
 
 ```
 mkdir -p ~/owner-replies ~/.config/owner-replies
-cp owner-replies.js owner-mail.js prompt.md ~/owner-replies/
+cp owner-replies.js owner-mail.js send-cli.js prompt.md ~/owner-replies/
 printf 'JOBS_TOKEN=%s\n' "<token>" > ~/.config/owner-replies/env && chmod 600 ~/.config/owner-replies/env
 cp owner-replies.service owner-replies.timer ~/.config/systemd/user/
 systemctl --user daemon-reload && systemctl --user enable --now owner-replies.timer
