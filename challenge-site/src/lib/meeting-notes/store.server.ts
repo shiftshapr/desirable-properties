@@ -13,7 +13,7 @@ import { publicBase, sendPadEmail } from '@/lib/pads/pad-email.server';
 import { fetchGovHubUserEmails, isGovHubUserId } from '@/lib/dp-govhub-user';
 import { fetchCanopiUserEmail } from '@/lib/dp-canopi-user';
 import { councilSeats, primeCouncilSeats } from '@/lib/pad-votes/govhub.server';
-import { nextNoteTarget, NOTE_LIMITS, notesView, type NoteDeps, type NoteRow, type NotesView, type NoteTarget, type ReplyRow } from '@/lib/meeting-notes/core';
+import { nextNoteTarget, NOTE_LIMITS, notesPageHref, notesView, type NoteDeps, type NoteRow, type NotesView, type NoteTarget, type ReplyRow } from '@/lib/meeting-notes/core';
 import { MEETING_NOTES_SCHEMA_SQL } from '@/lib/meeting-notes/schema';
 
 const iso = (v: unknown): string | null => (v == null ? null : v instanceof Date ? v.toISOString() : String(v));
@@ -275,7 +275,8 @@ const notifyReply: NonNullable<NoteDeps['notifyReply']> = async (s, noteId, repl
   }
   if (!allowHit(`meeting-notes-reply-email:${noteId}`, NOTE_LIMITS.replyEmailsPerNotePerDay, 86_400_000)) return;
   const base = publicBase();
-  const page = `${base}${s.href.startsWith('/') ? s.href : `/${s.href}`}#notes`;
+  const path = notesPageHref(noteTargets(), s);
+  const page = `${base}${path.startsWith('/') ? path : `/${path}`}`;
   const stop = `${base}/api/sessions/notes/stop-emails?t=${encodeURIComponent(String(note.notify_token))}`;
   const who = reply.name ?? 'Someone';
   const day = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${s.date}T12:00:00Z`));

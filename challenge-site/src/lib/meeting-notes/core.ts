@@ -19,6 +19,11 @@
  * address, optional and never shown, to be emailed each reply to their note, with a link that stops them. A
  * signed-in sender who leaves none gets them at their account email. The DP email opt-out list is respected.
  *
+ * Which page shows them (Daveed, 27 Dec 2026: "the session page should only show notes sent during the week, not last
+ * week"): a session is the week that starts with its meeting, and notes written in that week are for the NEXT meeting.
+ * So once its meeting has ended, a session page shows the notes for the meeting that follows, and links to the page
+ * of the week before for the notes its own meeting received (sessionPageNotes).
+ *
  * Pure (no runtime imports), so scripts/meeting-notes.test.mjs drives the handlers with fake deps.
  */
 
@@ -158,6 +163,41 @@ export function nextNoteTarget(targets: readonly NoteTarget[], now: Date): NoteT
 }
 
 export const acceptsNotes = (s: NoteTarget, now: Date) => now.getTime() < Date.parse(s.endsAt);
+
+const byDate = (a: NoteTarget, b: NoteTarget) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0);
+const hasSessionPage = (s: NoteTarget | null | undefined): s is NoteTarget => Boolean(s?.href.startsWith('/events/'));
+
+/** The session before `date`, when it has a page: notes to `date`'s meeting are sent in that session's week. */
+function weekBefore(targets: readonly NoteTarget[], date: string): NoteTarget | null {
+  const prev = targets.filter((s) => s.date < date).sort(byDate).at(-1);
+  return hasSessionPage(prev) ? prev : null;
+}
+
+export type SessionPageNotes = {
+  /** The meeting whose notes this page lists: the notes sent during its week. */
+  show: NoteTarget | null;
+  /** This page's own meeting, once it has ended: its notes were sent the week before. */
+  own: NoteTarget | null;
+  /** The session page that lists them. Null when that week has no page: list them on this page, so none is lost. */
+  ownOn: NoteTarget | null;
+};
+
+/**
+ * What the page of the session that met on `date` shows. Until the meeting ends: the notes for it. From its end on:
+ * the notes for the next meeting, which are the ones people send during this session's week. That stays true for good,
+ * so an older page keeps the notes of its own week and never picks up a later one's.
+ */
+export function sessionPageNotes(targets: readonly NoteTarget[], date: string, now: Date): SessionPageNotes {
+  const own = targets.find((s) => s.date === date) ?? null;
+  if (own && acceptsNotes(own, now)) return { show: own, own: null, ownOn: null };
+  const next = targets.filter((s) => s.date > date).sort(byDate)[0] ?? null;
+  return { show: next, own, ownOn: own ? weekBefore(targets, date) : null };
+}
+
+/** The page where the notes to one meeting can be read and answered (the link in reply emails). */
+export function notesPageHref(targets: readonly NoteTarget[], session: NoteTarget): string {
+  return `${(weekBefore(targets, session.date) ?? session).href}#notes`;
+}
 
 /** Squash case, spacing and punctuation, so a resent copy of the same note counts as a repeat. */
 export const noteFingerprint = (text: string) => text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();

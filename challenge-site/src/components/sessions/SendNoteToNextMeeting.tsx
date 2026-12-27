@@ -4,16 +4,15 @@ import { sessionDayLabel } from '@/components/sessions/ProposeForNextSession';
 import { upcomingNoteTarget } from '@/lib/meeting-notes/store.server';
 
 /**
- * "Can't make it? Send a note": on every session page and at /send-a-note (Daveed, 14 Dec 2026). Targets the
+ * "Can't make it? Send a note": at /send-a-note and on the page of an announced meeting (Daveed, 14 Dec 2026). Session
+ * pages (/events/<slug>) carry the same form in SessionNotes. Targets the
  * earliest session that has not ended (so it works during the meeting too); renders nothing when none is planned.
  * `date` pins it to one session (that session's own page).
  */
-export default function SendNoteToNextMeeting({ date, standalone = false, skipDate }: { date?: string; standalone?: boolean; skipDate?: string }) {
+export default function SendNoteToNextMeeting({ date, standalone = false }: { date?: string; standalone?: boolean }) {
   const target = upcomingNoteTarget();
   const pinned = date ?? target?.date;
   if (!pinned || (!date && !target)) return null;
-  // On a session's own page its notes already show in SessionNotes; don't show the same list twice.
-  if (skipDate && pinned === skipDate) return null;
   const label = `the ${sessionDayLabel(pinned)} session`;
   const Heading = standalone ? 'h1' : 'h2';
   return (
@@ -24,7 +23,8 @@ export default function SendNoteToNextMeeting({ date, standalone = false, skipDa
       <p className="mt-3 text-slate-300">
         Anyone can send a short note to the next meeting, with your name or anonymously. The host reads it aloud or
         posts it in the meeting chat, whichever you choose. You can send one during the meeting too, and anyone can
-        reply under a note. Notes also show on that session&apos;s own page.
+        reply under a note. Notes also stay on the
+        session page of the week they were sent.
         {standalone ? null : (
           <>
             {' '}

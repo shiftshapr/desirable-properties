@@ -8,9 +8,11 @@ import {
   handleNotesPost,
   nextNoteTarget,
   noteFingerprint,
+  notesPageHref,
   parseNote,
   parseNoteName,
   parseNotifyEmail,
+  sessionPageNotes,
   spamReason,
   toPublicNotes,
 } from '../src/lib/meeting-notes/core.ts';
@@ -340,4 +342,52 @@ test('the view says whether the viewer is signed in (their replies then go to th
   assert.equal(out.viewer.signedIn, false);
   const inn = await (await handleNotesGet(get(), '2026-12-21', fakeDeps(() => READER))).json();
   assert.equal(inn.viewer.signedIn, true);
+});
+
+// Daveed, 27 Dec 2026: "The session page should only show notes sent during the week, not last week as it is doing now".
+const P7 = { date: '2026-12-07', title: 'Part two', startsAt: '2026-12-07T18:00:00Z', endsAt: '2026-12-07T19:30:00Z', href: '/events/listening-2026-12-07' };
+const P21 = { ...S21, href: '/events/listening-2026-12-21' };
+const N28 = { date: '2026-12-28', title: 'Year in retrospect', startsAt: '2026-12-28T18:00:00Z', endsAt: '2026-12-28T19:30:00Z', href: '/send-a-note' };
+const N04 = { date: '2027-01-04', title: 'The bridge', startsAt: '2027-01-04T18:00:00Z', endsAt: '2027-01-04T19:30:00Z', href: '/send-a-note' };
+const ALL = [N04, P21, P7, N28, S14];
+const shown = (date, at) => {
+  const { show, own, ownOn } = sessionPageNotes(ALL, date, new Date(at));
+  return [show?.date ?? null, own?.date ?? null, ownOn?.date ?? null];
+};
+
+test('a session page lists the notes sent during its week: those for the next meeting, not those its own meeting got', () => {
+  // The reported case: Sunday 27 December, on the December 21-27 page.
+  assert.deepEqual(shown('2026-12-21', '2026-12-27T19:56:00Z'), ['2026-12-28', '2026-12-21', '2026-12-14']);
+  // The notes of 15 and 18 December, for the 21 December meeting, are on the December 14-20 page.
+  assert.deepEqual(shown('2026-12-14', '2026-12-27T19:56:00Z'), ['2026-12-21', '2026-12-14', '2026-12-07']);
+});
+
+test('the change of week: a page keeps its own week once the next meeting ends, and the new page starts the next', () => {
+  assert.equal(shown('2026-12-21', '2026-12-21T19:29:59Z')[0], '2026-12-21', 'until its meeting ends, a page takes the notes for it');
+  assert.equal(shown('2026-12-21', '2026-12-21T19:30:00Z')[0], '2026-12-28', 'the next week starts when the meeting ends');
+  for (const at of ['2026-12-28T18:45:00Z', '2026-12-28T19:30:01Z', '2027-01-10T00:00:00Z']) assert.equal(shown('2026-12-21', at)[0], '2026-12-28', at);
+  assert.equal(shown('2026-12-28', '2026-12-28T19:30:01Z')[0], '2027-01-04');
+  assert.equal(shown('2027-01-04', '2027-01-05T00:00:00Z')[0], null, 'no later meeting planned');
+});
+
+test('every meeting\'s notes are always listed on some session page once it has one, so none disappears', () => {
+  const pages = ALL.filter((s) => s.href.startsWith('/events/'));
+  for (const at of ['2026-12-27T19:56:00Z', '2026-12-28T18:45:00Z', '2027-02-01T00:00:00Z']) {
+    for (const s of pages) {
+      const listedOn = pages.filter((p) => {
+        const r = sessionPageNotes(ALL, p.date, new Date(at));
+        return r.show?.date === s.date || (r.own?.date === s.date && !r.ownOn);
+      });
+      assert.ok(listedOn.length >= 1, `${s.date} at ${at}`);
+    }
+  }
+  // A week whose session has no page: the meeting's own page lists them itself.
+  const gap = [{ ...S14, href: '/send-a-note' }, P21, N28];
+  assert.equal(sessionPageNotes(gap, '2026-12-21', new Date('2026-12-27T00:00:00Z')).ownOn, null);
+});
+
+test('reply emails link to the page that lists the note', () => {
+  assert.equal(notesPageHref(ALL, P21), '/events/listening-2026-12-14#notes');
+  assert.equal(notesPageHref(ALL, N28), '/events/listening-2026-12-21#notes');
+  assert.equal(notesPageHref(ALL, N04), '/send-a-note#notes', 'the 28 December session has no page yet');
 });
