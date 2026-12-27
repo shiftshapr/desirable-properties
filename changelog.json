@@ -4,6 +4,19 @@
   "site": "desirableproperties.org",
   "entries": [
     {
+      "id": "session-notes-by-week-2026-12-27",
+      "date": "2026-12-27",
+      "status": "open",
+      "title": "A session page shows only the notes sent during its week",
+      "summary": "Once a meeting has ended, its session page lists the notes for the next meeting, with the form to send one. The notes the meeting itself received were written the week before, so they are on that week's page, and one line links to them and says how many still wait to be read or posted. People can still reply under them.",
+      "changes": [
+        "challenge-site/src/lib/meeting-notes/core.ts: which meeting's notes a page shows",
+        "challenge-site/src/components/sessions/SessionNotes.tsx",
+        "challenge-site/src/lib/meeting-notes/store.server.ts: reply emails link to the page that lists the note",
+        "challenge-site/scripts/meeting-notes.test.mjs"
+      ]
+    },
+    {
       "id": "v11-landing-cerf-wording-2026-12-26",
       "date": "2026-12-26",
       "status": "open",
