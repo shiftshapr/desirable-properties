@@ -6,9 +6,11 @@ makes a second one for the same date. weekly_deck.py calls this module before it
 
 What gets filled: lines that still hold "[PLACEHOLDER...]" and are a result or turnout line, for example
 "Q1 result: [PLACEHOLDER]", "...? Result: [PLACEHOLDER]" or "Turnout: [PLACEHOLDER]. Quorum is 19 of 76.".
+Also the ballot's own questions, where the slide holds "[PLACEHOLDER: question]", so a deck copied from last week gets
+its questions and their results together (Daveed, 27 Dec 2026). Only on a slide that names the ballot's date.
 Only the "[PLACEHOLDER...]" part is replaced, in place, so the line keeps its style. Every other placeholder (topic,
 reading) and every other slide stays as it is. A line whose question can't be matched to the published ballot is left
-alone and reported, so an old question never gets a new result.
+alone and reported, so an old question never gets a new result. So is a ballot question the slide has no line for.
 
 What it can see: box2's own Drive sign-in (scope drive.file) only sees files box2 made. Decks made by Claude or by
 Daveed are invisible to it, so a service account that the "DP decks" folder is shared with (as Editor) does the
@@ -26,6 +28,8 @@ SLIDES = 'https://slides.googleapis.com/v1/presentations'
 FILE_FIELDS = 'id,name,webViewLink,createdTime,trashed,mimeType,capabilities(canEdit)'
 TITLE = 'DP Listening Session'
 PLACEHOLDER = re.compile(r'\[PLACEHOLDER[^\]]*\]', re.I)
+QUESTION_HOLE = re.compile(r'\[PLACEHOLDER\s*:?\s*(?:the |ballot )*question[^\]]*\]', re.I)
+RESULT_LINE = re.compile(r'\s*Q\s?(\d+)\b[^:]*result\s*:', re.I)
 SAME_QUESTION = 0.75
 MAX_AGE_DAYS = 90
 
@@ -238,9 +242,10 @@ def names_date(text, date):
     return bool(re.search(rf'\b(?:{mon}|{full})\.? {d}(?!\d)|(?<!\d){d} (?:{mon}|{full})\b', text, re.I))
 
 
-def match_question(line, before, slide_lines, questions, on_topic):
-    """The ballot question that a result line belongs to, or None. `before` is the line above it in the same box."""
-    m = re.match(r'\s*Q\s?(\d+)\b[^:]*result\s*:', line, re.I)
+def match_question(line, head, before, slide_lines, questions, on_topic):
+    """The ballot question that a result belongs to, or None. `head` is the line up to the blank, `before` the line
+    above it in the same box."""
+    m = RESULT_LINE.match(line)
     if m:
         n = int(m.group(1))
         q = next((q for q in questions if q.get('n') == n), None)
@@ -251,7 +256,7 @@ def match_question(line, before, slide_lines, questions, on_topic):
         if shown:
             return q if any(same_question(t, q['question']) for t in shown) else None
         return q if on_topic else None
-    head = re.split(r'\b(?:result|winner)\s*:\s*$', line[:PLACEHOLDER.search(line).start()], flags=re.I)[0]
+    head = re.split(r'\b(?:result|winner)\s*:\s*$', head, flags=re.I)[0]
     for text in (head, before or ''):
         text = re.sub(r'^\s*(?:Q\s?)?\d+\s*[.:)]\s*', '', text, flags=re.I)
         hits = [q for q in questions if same_question(text, q['question'])]
@@ -262,40 +267,76 @@ def match_question(line, before, slide_lines, questions, on_topic):
     return None
 
 
+def place_questions(rows, questions):
+    """{(row, start of the blank): question} for a slide's "[PLACEHOLDER: question]" blanks, in slide order. The number
+    comes from the line itself ("Q2. [...]", "2) [...]"), else from the "Q2 result:" line that follows it. With no
+    numbers at all, blanks and questions pair up in order, and only when there are as many of one as of the other.
+    A question is placed once; anything unsure is left out."""
+    by_n = {q.get('n'): q for q in questions}
+    blanks = [(i, m) for i, line in enumerate(rows) for m in QUESTION_HOLE.finditer(line)]
+    numbers = []
+    for k, (i, m) in enumerate(blanks):
+        own = re.search(r'(?:^|\s)(?:Q\s?)?(\d+)\s*[.:)]\s*$', rows[i][:m.start()], re.I)
+        stop = blanks[k + 1][0] if k + 1 < len(blanks) else len(rows)
+        after = next((r for r in map(RESULT_LINE.match, rows[i + 1:stop]) if r), None)
+        numbers.append(int(own.group(1)) if own else int(after.group(1)) if after else None)
+    if blanks and not any(numbers) and len(blanks) == len(questions):
+        numbers = [q.get('n') for q in questions]
+    return {(i, m.start()): by_n[n] for (i, m), n in zip(blanks, numbers) if n in by_n and numbers.count(n) == 1}
+
+
 def plan_edits(deck, results, prev_date):
-    """(edits, left). An edit is one placeholder and its replacement; `left` are result lines not matched. Pure."""
+    """(edits, left). An edit is one blank and its replacement; `left` are the ballot's blanks not matched. Pure."""
     edits, left = [], []
     questions = results.get('questions') or []
     for number, slide in enumerate(deck.get('slides') or [], 1):
-        boxes = [(oid, cell, lines_of(body)) for oid, cell, body in text_boxes(slide.get('pageElements'))]
-        slide_lines = [t for _, _, lines in boxes for t, _ in lines]
-        on_topic = names_date(' \n '.join(slide_lines), prev_date)
+        rows = [(oid, cell, k, line, at) for oid, cell, body in text_boxes(slide.get('pageElements'))
+                for k, (line, at) in enumerate(lines_of(body))]
+        on_topic = names_date(' \n '.join(r[3] for r in rows), prev_date)
+        placed = place_questions([r[3] for r in rows], questions) if on_topic else {}
+
+        def with_questions(i, line):
+            """The line as it reads once its questions are in, to match results against."""
+            for m in reversed(list(QUESTION_HOLE.finditer(line))):
+                q = placed.get((i, m.start()))
+                if q:
+                    line = line[:m.start()] + clean(q['question']) + line[m.end():]
+            return line
+        reads = [with_questions(i, r[3]) for i, r in enumerate(rows)]
         found, turnouts = [], []
-        for oid, cell, lines in boxes:
-            for k, (line, at) in enumerate(lines):
-                holes = list(PLACEHOLDER.finditer(line))
-                if not holes:
-                    continue
-                is_turnout = re.match(r'\s*turnout\b', line, re.I)
-                is_result = re.search(r'\b(?:result|winner)\s*:\s*$', line[:holes[0].start()], re.I)
-                if not is_turnout and not is_result:
-                    continue  # another kind of placeholder (topic, reading): not ours
-                h = holes[0]
+        for i, (oid, cell, k, line, at) in enumerate(rows):
+            for h in PLACEHOLDER.finditer(line):
                 edit = {'slide': number, 'objectId': oid, 'cell': cell, 'line': line,
                         'start': at[h.start()], 'end': at[h.end() - 1] + 1}
-                if len(holes) > 1:
-                    left.append(edit)
-                elif is_turnout:
+                if QUESTION_HOLE.fullmatch(h.group()):
+                    q = placed.get((i, h.start()))
+                    if q:
+                        found.append(dict(edit, text=clean(q['question']), what=f"Q{q.get('n')} question"))
+                    else:
+                        left.append(edit)
+                elif re.match(r'\s*turnout\b', line, re.I):
                     turnouts.append(dict(edit, text=turnout_text(results), what='Turnout'))
-                else:
-                    q = match_question(line, lines[k - 1][0] if k else None, slide_lines, questions, on_topic)
+                elif re.search(r'\b(?:result|winner)\s*:\s*$', line[:h.start()], re.I):
+                    head = reads[i][:len(reads[i]) - len(line[h.start():])]
+                    q = match_question(line, head, reads[i - 1] if k else None, reads, questions, on_topic)
                     if q:
                         found.append(dict(edit, text=result_text(q), what=f"Q{q.get('n')}"))
                     else:
                         left.append(edit)
+                # another kind of placeholder (topic, reading) isn't ours
         edits += found
         (edits if on_topic or found else left).extend(turnouts)
     return edits, left
+
+
+def not_shown(deck, results, edits):
+    """The ballot questions that no slide has a result for once the edits are in. Pure."""
+    filled = {e['what'] for e in edits}
+    if not filled:
+        return []
+    texts = [t for s in deck.get('slides') or [] for _, _, body in text_boxes(s.get('pageElements')) for t, _ in lines_of(body)]
+    return [q for q in results.get('questions') or [] if f"Q{q.get('n')}" not in filled
+            and not any(same_question(re.sub(r'^\s*(?:Q\s?)?\d+\s*[.:)]\s*', '', t, flags=re.I), q['question']) for t in texts)]
 
 
 def requests_for(edits):
@@ -343,12 +384,13 @@ def read_deck(s, file_id):
 
 
 def fill(s, file_id, results, prev_date, dry_run=False):
-    """Fill one deck. Returns {'filled': [...], 'left': [...]}. With nothing waiting it writes nothing. The write is
+    """Fill one deck. Returns {'filled': [...], 'left': [...], 'missing': [...]}. With nothing waiting it writes nothing. The write is
     tied to the revision that was read, so an edit Daveed makes at the same moment stops it and the next run tries
     again. Raises if the deck afterwards isn't exactly the old text plus the results."""
     deck = read_deck(s, file_id)
     edits, left = plan_edits(deck, results, prev_date)
     out = {'filled': [f"{e['what']}: {e['text']}" for e in edits],
+           'missing': [f"Q{q.get('n')}: {result_text(q)}" for q in not_shown(deck, results, edits)],
            'left': [f"slide {e['slide']}: {e['line'].strip()[:120]}" for e in left]}
     if not edits or dry_run:
         return out
