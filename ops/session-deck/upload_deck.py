@@ -71,14 +71,20 @@ def quote(name):
     return name.replace('\\', '\\\\').replace("'", "\\'")
 
 
-def ensure_folder(s, name):
-    """The id of box2's own folder of that name in My Drive, made once. drive.file only lists box2's own files."""
+def find_folder(s, name):
+    """The id of box2's own folder of that name in My Drive, or None. drive.file only lists box2's own files."""
     q = f"name = '{quote(name)}' and mimeType = '{FOLDER}' and 'root' in parents and trashed = false"
     r = s.get(API, params={'q': q, 'fields': 'files(id,name)', 'spaces': 'drive'})
     r.raise_for_status()
     found = r.json().get('files', [])
+    return found[0]['id'] if found else None
+
+
+def ensure_folder(s, name):
+    """find_folder(), made once if it isn't there."""
+    found = find_folder(s, name)
     if found:
-        return found[0]['id']
+        return found
     r = s.post(API, params={'fields': 'id'}, json={'name': name, 'mimeType': FOLDER})
     r.raise_for_status()
     return r.json()['id']
