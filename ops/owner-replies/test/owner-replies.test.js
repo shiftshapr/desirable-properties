@@ -7,8 +7,9 @@ const path = require('path');
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'owner-replies-'));
 process.env.OWNER_REPLIES_DIR = tmp;
-const { processOne, fetchQueue } = require('../owner-replies.js');
-const { sendOwnerMail } = require('../owner-mail.js');
+process.env.OWNER_MAIL_SENT_DIR = path.join(tmp, 'sent');
+const { processOne, fetchQueue, originalSection, pruneSent } = require('../owner-replies.js');
+const { sendOwnerMail, findSent } = require('../owner-mail.js');
 for (const d of ['queue', 'done', 'failed', 'logs']) fs.mkdirSync(path.join(tmp, d), { recursive: true });
 
 function queued(name, extra = {}) {
@@ -73,4 +74,39 @@ test('sendOwnerMail uses the relay, adds the reply footer, and falls back to Res
   assert.equal(fb.via, 'resend');
   assert.equal(fb.relay_error, 'relay_503');
   assert.match(resent.text, /Reply to this email/);
+});
+
+test('a relay send is saved by Message-ID, and a reply finds it through In-Reply-To', async () => {
+  const r = await sendOwnerMail({ subject: 'Merged #20', text: 'I merged it. Reply yes to build the lookup.' }, { token: 'k', fetchImpl: async () => new Response('{"message_id":"<abc-1@reply.shiftshapr.com>"}') });
+  assert.equal(r.ok, true);
+  const saved = findSent('<abc-1@reply.shiftshapr.com>');
+  assert.equal(saved.subject, 'Merged #20');
+  assert.match(saved.text, /build the lookup/);
+  const section = originalSection({ in_reply_to: '<abc-1@reply.shiftshapr.com>' });
+  assert.match(section, /ORIGINAL JOB EMAIL/);
+  assert.match(section, /Subject: Merged #20/);
+  assert.match(section, /build the lookup/);
+});
+
+test('a forward or unknown In-Reply-To adds nothing, and bad ids never touch the disk', () => {
+  assert.equal(originalSection({ in_reply_to: '<someone-else@gmail.com>' }), '');
+  assert.equal(originalSection({}), '');
+  assert.equal(findSent('../../etc/passwd'), null);
+});
+
+test('a Resend fallback is not saved', async () => {
+  const before = fs.readdirSync(path.join(tmp, 'sent')).length;
+  await sendOwnerMail({ subject: 'S', text: 'T' }, { token: 'k', fetchImpl: async () => new Response('{}', { status: 503 }), resend: async () => ({ ok: true, via: 'resend', message_id: 'resend-id' }) });
+  assert.equal(fs.readdirSync(path.join(tmp, 'sent')).length, before);
+});
+
+test('pruneSent drops saved mails older than 180 days only', () => {
+  const dir = path.join(tmp, 'sent');
+  const old = path.join(dir, 'old.json');
+  fs.writeFileSync(old, '{}');
+  const t = (Date.now() - 200 * 864e5) / 1000;
+  fs.utimesSync(old, t, t);
+  assert.equal(pruneSent(dir), 1);
+  assert.ok(!fs.existsSync(old));
+  assert.ok(findSent('<abc-1@reply.shiftshapr.com>'));
 });
