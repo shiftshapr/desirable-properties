@@ -11,6 +11,9 @@ makes one only when there is none.
 | Two or more | Changes none, makes none, and tells Daveed once, with the links. |
 | One it can't edit, or a folder it can't see in full | Changes nothing, makes nothing, and tells Daveed once. |
 
+Blank ballot questions, "[PLACEHOLDER: question]", are filled in too, on a slide that names the ballot's date. If the
+ballot has a question the slide has no line for, the message says so with its result.
+
 A blank line is one that still holds `[PLACEHOLDER]` after "Q1 result:", "Result:", "Winner:" or "Turnout:". A line whose
 question isn't on the published ballot stays blank and is named in the message. A second run changes nothing.
 

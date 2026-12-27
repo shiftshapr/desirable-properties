@@ -261,11 +261,17 @@ def main(argv):
         write_json(state, {'date': date.isoformat(), 'id': deck['id'], 'name': deck.get('name'), 'url': link(deck),
                            'built_at': now.isoformat(), 'why': 'used the deck that was already there', **done})
         if done['filled']:
-            msg = f"Results are in your {date.isoformat()} deck: {link(deck)}. " + '. '.join(done['filled']) + '.'
+            msg = f"Results are in your {date.isoformat()} deck: {link(deck)}. "
+            msg += '. '.join(x for x in done['filled'] if ' question: ' not in x) + '.'
+            asked = sum(' question: ' in x for x in done['filled'])
+            if asked:
+                msg += f" I filled in {asked} ballot question{'' if asked == 1 else 's'} too."
         else:
             msg = f"Your {date.isoformat()} deck had no blank result lines left to fill, so I changed nothing: {link(deck)}."
         if done['left']:
             msg += " Still blank, because I couldn't match them to the ballot: " + '; '.join(done['left']) + '.'
+        if done['missing']:
+            msg += ' The slide has no line for these: ' + '; '.join(done['missing']) + '.'
         tell(msg, a.notify_cmd)
         return 0
     if verdict == 'wait':

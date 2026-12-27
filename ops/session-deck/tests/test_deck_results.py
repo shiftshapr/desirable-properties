@@ -104,7 +104,7 @@ class Fill(unittest.TestCase):
         styles = {st for c, st in self.g.find_body('deck', 'p2_r1', None)['chars'][len('Q1 result: '):-1]}
         self.assertEqual(styles, {'gold'})
         snapshot = copy.deepcopy(self.g.decks)
-        self.assertEqual(d.fill(self.s, 'deck', GOOD, PREV), {'filled': [], 'left': []})
+        self.assertEqual(d.fill(self.s, 'deck', GOOD, PREV), {'filled': [], 'missing': [], 'left': []})
         self.assertEqual((self.g.decks, self.g.writes), (snapshot, ['deck']))
 
     def test_dry_run_writes_nothing(self):
@@ -139,6 +139,53 @@ class Fill(unittest.TestCase):
         self.assertEqual(after['tab.0.1'], 'Turnout: 25 people voted, quorum met')
         self.assertEqual(after['in'], 'Q2 result: Kept open for review, 10 Yes, 9 No')
         self.assertEqual(len(out['left']), 1)
+
+    def copied(self, *shapes, title='Results of the Dec 21 ballot'):
+        self.g.decks['deck']['slides'] = [g.slide('p', g.shape('t', title), *[g.shape(f's{i}', x) for i, x in enumerate(shapes)])]
+
+    def test_a_deck_copied_from_last_week_gets_its_questions_and_results(self):
+        rows = {
+            'numbered': ['Q1. [PLACEHOLDER: question]', 'Q1 result: [PLACEHOLDER]', 'Q2. [PLACEHOLDER: question]', 'Q2 result: [PLACEHOLDER]'],
+            'number on the result only': ['[PLACEHOLDER: question]', 'Q1 result: [PLACEHOLDER]', '[PLACEHOLDER: question]', 'Q2 result: [PLACEHOLDER]'],
+            'no numbers': ['[PLACEHOLDER: question] Result: [PLACEHOLDER]', '[PLACEHOLDER: question]\nResult: [PLACEHOLDER]'],
+        }
+        r1, r2 = 'Passed, 20 Yes, 3 No, 2 abstain', 'Kept open for review, 10 Yes, 9 No'
+        want = {
+            'numbered': [f'Q1. {Q1}', f'Q1 result: {r1}', f'Q2. {Q2}', f'Q2 result: {r2}'],
+            'number on the result only': [Q1, f'Q1 result: {r1}', Q2, f'Q2 result: {r2}'],
+            'no numbers': [f'{Q1} Result: {r1}', f'{Q2}\nResult: {r2}'],
+        }
+        for name, shapes in rows.items():
+            with self.subTest(name):
+                self.copied(*shapes, 'Turnout: [PLACEHOLDER]', 'Next reading: [PLACEHOLDER: reading]')
+                out = d.fill(self.s, 'deck', GOOD, PREV)
+                after = g.texts(self.g, 'deck')
+                self.assertEqual([after[f's{i}'] for i in range(len(shapes))], want[name])
+                self.assertEqual((len(out['filled']), out['left'], out['missing']), (5, [], []))
+                self.assertEqual(after[f's{len(shapes) + 1}'], 'Next reading: [PLACEHOLDER: reading]')
+                n = len(self.g.writes)
+                self.assertEqual(d.fill(self.s, 'deck', GOOD, PREV)['filled'], [])
+                self.assertEqual(len(self.g.writes), n)
+
+    def test_questions_only_go_on_the_slide_that_names_the_ballot(self):
+        self.copied('Q1. [PLACEHOLDER: question]', 'Q1 result: [PLACEHOLDER]', title='Results of the Dec 14 ballot')
+        out = d.fill(self.s, 'deck', GOOD, PREV)
+        self.assertEqual((out['filled'], len(out['left']), self.g.writes), ([], 2, []))
+
+    def test_more_or_fewer_questions_than_lines(self):
+        self.copied('Q1. [PLACEHOLDER: question]', 'Q1 result: [PLACEHOLDER]')
+        out = d.fill(self.s, 'deck', GOOD, PREV)
+        self.assertEqual((len(out['filled']), out['missing']), (2, ['Q2: Kept open for review, 10 Yes, 9 No']))
+        self.copied('Q1. [PLACEHOLDER: question]', 'Q1 result: [PLACEHOLDER]', 'Q2. [PLACEHOLDER: question]', 'Q2 result: [PLACEHOLDER]')
+        out = d.fill(self.s, 'deck', results(GOOD['questions'][0]), PREV)
+        self.assertEqual((len(out['filled']), len(out['left']), out['missing']), (2, 2, []))
+        self.copied('[PLACEHOLDER: question]', '[PLACEHOLDER: question]', '[PLACEHOLDER: question]')
+        self.assertEqual(d.fill(self.s, 'deck', GOOD, PREV)['filled'], [])
+
+    def test_a_question_held_back_by_the_council_keeps_its_number(self):
+        self.copied('Q1. [PLACEHOLDER: question]', 'Q1 result: [PLACEHOLDER]', 'Q3. [PLACEHOLDER: question]', 'Q3 result: [PLACEHOLDER]')
+        d.fill(self.s, 'deck', results(yes_no(1, Q1, 20, 3), yes_no(3, Q2, 20, 1)), PREV)
+        self.assertEqual(g.texts(self.g, 'deck')['s2'], f'Q3. {Q2}')
 
     def test_an_edit_at_the_same_moment_stops_the_write(self):
         real = self.s.get
