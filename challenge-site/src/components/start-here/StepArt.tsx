@@ -4,7 +4,7 @@ import { F1 } from './food1';
 const display = localFont({ src: '../../fonts/bricolage-grotesque-latin-wght-normal.woff2', weight: '200 800', display: 'swap' });
 const T = { fontFamily: 'inherit', fontWeight: 800 } as const;
 
-function Frame({ label, children }: { label: string; children: React.ReactNode }) {
+export function Frame({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <svg viewBox="0 0 320 150" role="img" aria-label={label} className={`${display.className} block h-auto w-full`}>
       <rect x={0} y={0} width={320} height={150} rx={12} fill={F1.surface} />

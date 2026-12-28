@@ -23,6 +23,7 @@ import TrustLayerVisual from '@/components/start-here/TrustLayerVisual';
 import RoleRingsTeaser from '@/components/find-your-role/RoleRingsTeaser';
 import { IdeaArt, MondayArt, YesArt } from '@/components/start-here/StepArt';
 import { dpBadgeImageSrc } from '@/lib/dp-images';
+import { YEAR_PATH } from '@/data/year-in-review-2026';
 
 export const dynamic = 'force-dynamic';
 
@@ -285,6 +286,12 @@ export default function StartHerePage() {
               </div>
             </li>
           </ol>
+          <p className="mt-6 text-slate-300">
+            Want the short version first?{' '}
+            <Link href={YEAR_PATH} className="font-semibold text-cyan-300 hover:text-cyan-200">
+              See what 2026 made possible →
+            </Link>
+          </p>
         </div>
       </section>
 
