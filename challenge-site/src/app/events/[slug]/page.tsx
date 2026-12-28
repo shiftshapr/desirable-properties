@@ -11,6 +11,7 @@ import BookClubStartsBlock from '@/components/sessions/BookClubStartsBlock';
 import DraftForReview from '@/components/sessions/DraftForReview';
 import { splitBySecond } from '@/lib/sessions/seconding-core';
 import NeedsSecond from '@/components/sessions/NeedsSecond';
+import { readIdeasView } from '@/lib/session-ideas/store.server';
 import { readSecondingView } from '@/lib/sessions/session-seconds-store.server';
 import { reviewDocChannels } from '@/components/sessions/ReviewActions';
 import HowThisWorks from '@/components/sessions/HowThisWorks';
@@ -26,6 +27,7 @@ import { listNewcomerNotes } from '@/lib/introductions-store.server';
 import BallotCountdown from '@/components/sessions/BallotCountdown';
 import SessionAskDeepi from '@/components/sessions/SessionAskDeepi';
 import SessionChat from '@/components/sessions/SessionChat';
+import SessionIdeas from '@/components/sessions/SessionIdeas';
 import SessionCollapsible from '@/components/sessions/SessionCollapsible';
 import SessionInvite from '@/components/sessions/SessionInvite';
 import SessionLabel from '@/components/sessions/SessionLabel';
@@ -229,6 +231,7 @@ export default async function SessionPage({ params, searchParams }: Props) {
         })
       : Promise.resolve(null);
   const newcomerNotesPending = listNewcomerNotes().catch(() => []);
+  const ideasPending = visible || staging ? readIdeasView(SESSION.slug).catch(() => null) : Promise.resolve(null);
   // The vote store's view: an outage can extend the close, and publishing the results records the decision.
   const ballotOverride = await ballotOverridePending;
   const votingClosesAt = BALLOT ? votingCloseAt(BALLOT.closesAt, ballotOverride) : undefined;
@@ -296,6 +299,10 @@ export default async function SessionPage({ params, searchParams }: Props) {
         ]
       : record.lead;
   const leads = leadList.map((l) => leadBlock(l, turns));
+  // Ideas people raised, what Claude can make a first version of, and what needs an answer (Daveed, 28 Dec 2026).
+  // Shown from the community review on, like the draft; on staging always, as a review copy.
+  const ideasView = await ideasPending;
+  const ideas = ideasView && (ideasView.ideas.length || ideasView.held.length) ? ideasView : null;
 
   return (
     <SessionPageShell
@@ -393,6 +400,8 @@ export default async function SessionPage({ params, searchParams }: Props) {
 
       <SessionLearningPads date={MEETING.date} alreadyLinked={JSON.stringify(record)} />
 
+      {ideas ? <SessionIdeas view={ideas} turns={turns} pagePath={PATH} /> : null}
+
       <SessionNotes date={MEETING.date} now={now} />
 
       <ProposeForNextSession pagePath={PATH} />
@@ -407,6 +416,7 @@ export default async function SessionPage({ params, searchParams }: Props) {
         {leads.map((l) => (
           <a key={l.id} href={`#${l.id}`} className={linkClass}>{l.navLabel}</a>
         ))}
+        {ideas ? <a href="#ideas" className={linkClass}>Ideas from this session</a> : null}
         <a href="#propose-next" className={linkClass}>Propose for next session</a>
         <a href="#notes" className={linkClass}>Notes to the meeting</a>
         {video ? <a href="#video" className={linkClass}>Meeting video</a> : null}
