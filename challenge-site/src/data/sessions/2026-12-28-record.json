@@ -1,0 +1,125 @@
+{
+  "slug": "listening-2026-12-28",
+  "date": "2026-12-28",
+  "description": "DP Listening Session, December 28, 2026 – January 3, 2027: a look back at 2026, roles and how people take part, democracy, sociocracy and consent, whether we need a quorum, membership, and what still needs follow-up. The record, the draft ballot, the community review, council screening and the vote, all on one page.",
+  "dateLabel": "Monday 28 December 2026",
+  "timeLabel": "10:00–11:30 a.m. Pacific Time",
+  "lumaUrl": "https://luma.com/dqg9y2hz",
+  "transcriptSource": "Transcript from Zoom’s own meeting transcript, lightly cleaned. Speakers as Zoom named them, with real names.",
+  "transcriptNote": "From Zoom’s meeting transcript (about 91 minutes; times are the timeline of Zoom’s meeting transcript, from the start of the meeting). Deepi did not join this meeting, so speakers come from Zoom’s transcript alone. One entry per speaker turn, with the host’s longer turns split where the topic changes; talk before the start (including the Zoom passcode), small talk, a family member mentioned in passing, one crude aside, a garbled line and goodbyes left out; misheard names corrected; section titles added; “[partly unclear]” marks a passage Zoom did not catch well. Chat messages appear only where they were read out.",
+  "reviewDocTitle": "DP listening session, 28 December",
+  "open": {
+    "summary": true,
+    "decided": true,
+    "transcript": true
+  },
+  "lead": [],
+  "visuals": [
+    {
+      "id": "commits-growth",
+      "afterSummary": 4,
+      "eyebrow": "A year of building",
+      "heading": "Commits a month across our repositories",
+      "caption": "The host (00:24:43): from 86 commits in January to about 1,400 a month, across Canopi, the Desirable Properties site, the Gov Hub, the Metaweb book and other sites.",
+      "alt": "Two bars: 86 commits in January 2026, and about 1,400 commits a month by December.",
+      "figure": {
+        "form": "growth",
+        "stages": [
+          {
+            "count": 86,
+            "label": "January"
+          },
+          {
+            "count": 1400,
+            "label": "December"
+          }
+        ]
+      }
+    },
+    {
+      "id": "consensus-consent",
+      "afterSummary": 8,
+      "eyebrow": "Ways to decide",
+      "heading": "Consensus and consent",
+      "caption": "Rick Botelho (00:56:07): consensus asks everyone to agree; consent asks whether it is good enough to move forward, and keeps dissent in play.",
+      "alt": "Two columns. Consensus: everyone completely agrees, which can take a long time. Consent: good enough to move forward, differences of opinion kept as gifts, a dissenter may turn out to be right.",
+      "figure": {
+        "form": "contrast",
+        "left": {
+          "title": "Consensus",
+          "items": [
+            "Everyone completely agrees",
+            "Can take a long time to reach"
+          ]
+        },
+        "right": {
+          "title": "Consent",
+          "items": [
+            "Is this good enough to move forward?",
+            "Differences of opinion are kept as gifts",
+            "A dissenter may turn out to be right"
+          ]
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Welcome and agenda (00:12:35 to 00:16:01): the host planned introductions, a look back at the year, the 21 December results and follow-ups, next week’s ballot, and the book club on the Applications chapter (00:14:13). No one new introduced themselves. The book club was not reached.",
+    "The year in retrospect (00:16:01 to 00:21:08): the host walked through 2026 month by month (00:16:01): an Internet Society chapter application turned down in January (topical chapters were dropped after we applied; we keep engaging for one more year), and nine or ten daily Learning Planet Festival events; Gov Hub roles, votes and work groups in February; Canopi bookmarks in March, then smart tags and seeing who is on the same page in April; the hybrid workshop on collective intelligence and AI in San Francisco in May (240 registered, 83 on Zoom, 35 in person, at Frontier Tower); the Metaweb certification cohort from June (13 people certified at Level 1, with public pages from August); the Nevada group becoming an official Internet Society chapter on 30 July, led by Dee Frewert with our support; the review draft of the Layered Web book in September; the Pro-Human Assembly in Washington, DC, the first DP roundups and 157 Canopi posts by 25 October; Version 1.0 of the Desirable Properties in November (24 properties, over 1,600 proposals decided); and in December the weekly session cycle (five so far), with Version 1.1 in progress. Figures as the host gave them.",
+    "More ways into the Metaweb certification (00:21:08 to 00:24:43): the host is thinking about different routes to certification (a project, or going deep on several themes) and different levels, and asked who wants to help; Joel Okomoli, Rajesh Ravisankar, Leandra Preston, Aldo Velázquez and Salwa El Mais put up their hands (00:21:08). Rajesh Ravisankar asked where to find the completed Level 1 certification: on each person’s Canopi profile (00:23:51, 00:24:12).",
+    "Canopi and a year of building (00:24:43 to 00:27:34): Canopi has 186 registered accounts, almost all new this year. Commits across our repositories (Canopi, the Desirable Properties site, the Gov Hub, the Metaweb book and other sites) went from 86 a month in January to about 1,400, which the host put down to better AI coding tools; the pieces are connecting (00:24:43).",
+    "A benefits-first year in review (00:27:34 to 00:29:51): Rick Botelho suggested treating orienting, engaging and onboarding people as three phases, and writing a short, benefit-focused executive summary of the year, with a second document for the details, as an attractor for newcomers (00:27:34, 00:28:56, 00:29:25). The host agreed to put a year-in-review page together before the end of the year (00:28:44, 00:29:18).",
+    "Tools and learning (00:29:51 to 00:35:45): the host showed the AI tools behind the work and noted Deepi was missing from the meeting (00:29:51); Salwa El Mais and Leandra Preston said such an assistant has been very helpful (00:31:46, 00:32:15). Rick Botelho suggested a professional development series, for example on using Canopi well, as another attractor (00:33:15); the host is trying one-page learning pads (00:34:02). The Zoom passcode had not reached everyone: the host will put it with the Zoom details on Luma, and Salwa El Mais asked that it go out with the recording (00:35:45, 00:36:22, 00:36:49).",
+    "Roles (00:36:59 to 00:47:49): the host showed a rings diagram of levels of participation, made into an interactive page from a picture Hilda Campbell sent in through the session pad (00:36:59). Rick Botelho said the wording matters and could be co-designed in a session, adding roles such as change agent and co-designer; commitment changes over time (00:38:27, 00:40:11). The host said roles are at the forefront for early 2027: stewardship roles that people choose, or create (00:40:44). Phahsa valued consistent language and asked what someone agrees to when taking on a role the community depends on, and how they can step back without breaking trust (00:41:46). Rick Botelho said people hold several roles; some are missing, above all a governance council of committed people for an agreed time; lurking can be an active, meta-level role (00:43:30). Phahsa described reaching first and second movers through a community infrastructure round table, and said administrative roles still need to be taken seriously (00:45:27). Rick Botelho suggested a meta-network council of liaisons to other networks, to avoid rabbit holes (00:46:15).",
+    "Democracy, sociocracy and consent (00:47:49 to 00:57:13): Phahsa warned that democratic setups in Web3 drifted to “first people in, biggest money in” (00:47:49). Rick Botelho prefers sociocracy, which is consent-based, may invite John Buck, who writes on it, and said every group has some hierarchy (00:48:41, 00:49:31). Asked whether pro-democracy means anti-sociocracy (00:50:20), Rick Botelho said no, but would not lead with pro-democracy, and wants a blend of models chosen for what we are trying to achieve (00:50:37, 00:52:25). Phahsa said people, not AI, have to work this out, using AI to find blind spots (00:51:44). The host said we are talking with groups working on online citizen-led democracies, and that the Overweb should have no opinion on how a community decides (democracy, sociocracy or holacracy) and only provide tools that make each work (00:53:22). Rick Botelho explained consent: good enough to move forward, with dissent kept in play (00:55:39, 00:56:07).",
+    "Choosing roles (00:57:13 to 01:03:44): the host read out Salwa El Mais’s chat suggestions: a session where people choose their roles, or a survey, perhaps with a new version of the rings diagram (00:57:13). Phahsa asked whether roles are fixed or open to new ones (00:58:52); Rick Botelho said people’s own roles matter for creativity, naming Rick Botelho’s own role, an equity muse (00:59:15). The host proposed a mix of set and new roles, is preparing a roles pad, suggested roles as a January priority, and recalled the idea of three people sharing each role (01:00:35); Rick Botelho supported cells of three (01:02:14). Benn Konsynski proposed a January objective: at least a primary, amendable taxonomy of roles (01:02:56); Rick Botelho seconded it as a living document built from this meeting and brought back to iterate on (01:03:25), and Benn Konsynski agreed (01:03:43).",
+    "The 21 December results (01:03:44 to 01:05:54): the ballot fell short of quorum: 17 voted and 19 were needed. Both questions had strong support (open source: 15 Yes, 1 No, 1 Abstain; measurable goals: 14 Yes, 3 No), and the host said they carry over to this week (01:03:44). Counts from the published results.",
+    "Should we keep a quorum? (01:05:54 to 01:17:52): Rick Botelho suggested accepting a vote as it stands and asking people who vote No why (01:05:54, 01:06:18, 01:06:59). Stefan Berres suggested also asking people who vote Yes whether they will help carry the decision out (01:07:19); the host called both editorial and said we can add them (01:07:43). Rick Botelho proposed a vote on abolishing the quorum requirement, and suggested a learning design council of six to ten people to share planning with the host (01:08:38). Joel Okomoli said the quorum was decided after long discussion and more time lets others weigh in, and asked whether question 1 shares our method or our content; the host: the process and the code, not our content (01:10:06, 01:11:13). The host asked for a rubric on very low turnout (01:12:25). Rick Botelho and Joel Okomoli disagreed on whether a threshold protects the group or holds back a few who want to act (01:13:04, 01:13:56, 01:14:08); the host said work done by a small group would come back if it pushes the Desirable Properties forward (01:15:00, 01:15:48).",
+    "Membership and engagement (01:17:52 to 01:23:17): the host asked what makes someone a member and who can vote (01:17:52). Rick Botelho: anyone registered on Canopi; the host: that is roughly how it works now (01:19:04, 01:19:14). The host recalled members in principle, judged by their actions, and asked what makes an actual member: taking a role, or agreeing to the Metaweb Charter (01:19:21). Phahsa proposed a repository that tracks engagement, including engagement in each role (01:20:35); the host will audit what is captured today (01:22:24).",
+    "What still needs follow-up (01:23:17 to 01:27:42): Version 1.1 aims to publish by 31 December; open proposals are down from about 500 to about 90, to finish by Thursday. Ambassadors (decided on 30 November) have not started; the global learning community (Renad Baomar and Allison Gustavson), the two kinds of membership, and orientation and agreements need people. The Rights and Applications chapters are drafted, with a first version hoped for by Thursday (01:23:17).",
+    "Examples and close (from 01:27:42): Benn Konsynski suggested collecting examples and instances that show what we mean, to inform the vocabulary and the glossary (01:27:52); Leandra Preston said case studies and pilots would help ambassadors, and Leandra Preston’s approach to a university (01:28:44). The host thanked everyone (“it’s our project”) and shared a roles and badges pad, still on staging (01:29:34)."
+  ],
+  "decided": [
+    "Nothing was put to the room for a decision. Two proposals were made: a January roles taxonomy (Benn Konsynski, 01:02:56; seconded by Rick Botelho, 01:03:25) and removing the quorum (Rick Botelho, 01:08:38; not seconded in the room). Both are on the draft ballot, with the two 21 December questions that carry over."
+  ],
+  "followUps": [
+    "Daveed Benjamin: a benefits-first year-in-review page, with the details in a second document, before the end of the year (00:28:44, 00:29:18).",
+    "Daveed Benjamin: circulate the roles pad and the roles and badges pad (now on staging) for input; roles as a January priority (01:00:35, 01:29:34).",
+    "Daveed Benjamin: find out why Deepi was not in the meeting, and put the Zoom passcode with the Luma details and the recording (00:29:51, 00:36:22, 00:36:49).",
+    "Daveed Benjamin: add a way to vote “yes, and I will help carry it out”, and invite people who vote No to say why (01:07:43).",
+    "Joel Okomoli and Rick Botelho, or anyone interested: a rubric for ballots with very low turnout (01:12:25).",
+    "Daveed Benjamin: audit how engagement and contributions are captured today (01:22:24).",
+    "Rick Botelho: see whether John Buck will come to talk about sociocracy (00:49:31).",
+    "Joel Okomoli, Rajesh Ravisankar, Leandra Preston, Aldo Velázquez and Salwa El Mais: join the conversation on more ways into the Metaweb certification (00:21:08).",
+    "Steering group: finish the remaining Version 1.1 proposals and a first version of the Rights and Applications chapters by Thursday, for publication by 31 December (01:23:17).",
+    "Volunteers wanted for ambassadors, the global learning community, the two kinds of membership, and orientation and agreements: say so in the chat or bring work to the next meeting (01:23:17).",
+    "Everyone: check the summary, and correct the record or add options in the review doc during the community review."
+  ],
+  "speakers": [
+    "Daveed Benjamin (host)",
+    "Rajesh Ravisankar",
+    "Rick Botelho",
+    "Salwa El Mais",
+    "Leandra Preston",
+    "Joel Okomoli",
+    "Phahsa",
+    "Benn Konsynski",
+    "Stefan Berres"
+  ],
+  "decisions": [
+    "Carried over from 21 December: should we make our weekly session cycle available as open source?",
+    "Carried over from 21 December: should we set measurable goals and benchmarks for the weekly cycle?",
+    "Should we set out a first working set of roles as a January objective?",
+    "Should we remove the quorum requirement from our ballots?"
+  ],
+  "openQuestions": [
+    "What makes someone an actual member: taking a role, agreeing to the Metaweb Charter, or something else? And who can vote? Raised by Daveed Benjamin (01:17:52, 01:19:21); Rick Botelho suggested anyone registered on Canopi (01:19:04).",
+    "What does someone agree to when taking on a role the community depends on, and how can they step back without breaking trust? Raised by Phahsa (00:41:46).",
+    "Which roles are set and which can people create, and how are they named? Raised by Phahsa (00:58:52) and Rick Botelho (00:38:27); the host suggested a mix (01:00:35).",
+    "Should we call the Overweb pro-democracy, or stay neutral on how communities decide (democracy, sociocracy, holacracy) and only provide the tools? Raised by Daveed Benjamin (00:50:20, 00:53:22) and Rick Botelho (00:50:37).",
+    "How do we keep the early, the wealthy or the best-resourced from capturing decisions, as happened in parts of Web3? Raised by Phahsa (00:47:49).",
+    "When a small group acts on a low-turnout vote, when does its work become part of the Desirable Properties? Raised by Daveed Benjamin (01:15:00) and Rick Botelho (01:15:32).",
+    "When does the book club on the Applications chapter meet? It was on today’s agenda but not reached (00:14:13).",
+    "Should we collect examples, instances and case studies as a sidebar to the glossary? Raised by Benn Konsynski (01:27:52), supported by Leandra Preston (01:28:44)."
+  ]
+}
