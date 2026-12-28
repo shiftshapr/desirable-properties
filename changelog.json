@@ -4,6 +4,19 @@
   "site": "desirableproperties.org",
   "entries": [
     {
+      "id": "year-in-review-2026-2026-12-28",
+      "date": "2026-12-28",
+      "status": "open",
+      "title": "2026 in review, for people who are new",
+      "summary": "A page at /2026 says what 2026 made possible for you: four things you can do now, a ten-minute way to start and the year in four numbers. A second page, /2026/months, goes through the year month by month. Start here and the footer link to it. The December line changes by itself when Version 1.1 is published.",
+      "changes": [
+        "challenge-site/src/app/2026/page.tsx, challenge-site/src/app/2026/months/page.tsx",
+        "challenge-site/src/data/year-in-review-2026.ts: the months, the numbers and what changes with Version 1.1",
+        "challenge-site/src/components/year-in-review/YearArt.tsx",
+        "challenge-site/src/app/start-here/page.tsx, challenge-site/src/lib/footer-links.ts"
+      ]
+    },
+    {
       "id": "session-ideas-first-versions-2026-12-28",
       "date": "2026-12-28",
       "status": "open",
