@@ -5,7 +5,7 @@
       {
         "id": "year-in-review-page",
         "title": "A one-page year in review for newcomers",
-        "group": "make",
+        "group": "under",
         "said": [
           {
             "name": "Rick Botelho",
@@ -17,8 +17,8 @@
             "t": 1724
           }
         ],
-        "text": "One page on what 2026 makes possible for you, with a second page of details.",
-        "pad": "The page, with a place to react to it"
+        "text": "One page on what 2026 makes possible for you, with a second page of details. It is made by hand, so Claude makes no other first version.",
+        "page": "/2026"
       },
       {
         "id": "yes-and-i-will-help",
