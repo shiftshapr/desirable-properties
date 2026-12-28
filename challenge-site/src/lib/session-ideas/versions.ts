@@ -84,7 +84,7 @@ export function waiting(rows: IdeaRows, made: ReadonlySet<string>): SessionIdea[
   return rows.ideas.filter((idea) => {
     const st = rows.status[idea.id] ?? {};
     if (idea.group !== 'make' && !st.started) return false;
-    return !made.has(idea.id) && !st.padHref && !st.held && (st.tries ?? 0) < MAX_TRIES && standing(idea, rows.choices).stays;
+    return !idea.page && !made.has(idea.id) && !st.padHref && !st.held && (st.tries ?? 0) < MAX_TRIES && standing(idea, rows.choices).stays;
   });
 }
 

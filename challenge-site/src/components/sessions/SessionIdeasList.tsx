@@ -113,7 +113,7 @@ export default function SessionIdeasList({ initial, turns, signInHref }: { initi
 
   function card(x: PublicIdea) {
     const helping = x.helpers.some((h) => h.mine);
-    const status = x.outcome ? 'What came back is below' : x.padHref ? 'Ready to try' : x.version === 'coming' ? 'Claude is making a first version' : x.version === 'closed' ? 'Its pad is closed' : null;
+    const status = x.outcome ? 'What came back is below' : x.padHref ? 'Ready to try' : x.page ? 'On its own page' : x.version === 'coming' ? 'Claude is making a first version' : x.version === 'closed' ? 'Its pad is closed' : null;
     return (
       <li key={x.id} id={`idea-${x.id}`} className="scroll-mt-24 rounded-xl border border-slate-700/80 bg-slate-900/40 px-4 py-4">
         {status ? <p className="text-xs font-semibold uppercase tracking-wide text-cyan-300">{status}</p> : null}
@@ -160,6 +160,9 @@ export default function SessionIdeasList({ initial, turns, signInHref }: { initi
         ) : null}
 
         <div className="mt-3 flex flex-wrap items-center gap-2">
+          {x.page ? (
+            <a href={x.page} className={`${btn} border-cyan-300 bg-cyan-300 text-slate-950 no-underline hover:bg-cyan-200`}>Open its page</a>
+          ) : null}
           {x.padHref ? (
             <a href={x.padHref} className={`${btn} border-cyan-300 bg-cyan-300 text-slate-950 no-underline hover:bg-cyan-200`} rel="noopener noreferrer">Try it on its pad</a>
           ) : null}
@@ -191,7 +194,7 @@ export default function SessionIdeasList({ initial, turns, signInHref }: { initi
         {viewer.council || viewer.admin ? (
           <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
             <button type="button" className={small} onClick={() => toggle({ idea: x.id, kind: 'hold' })}>Hold this idea</button>
-            {x.admin && !x.padHref && x.version !== 'closed' && (x.version !== 'coming' || x.admin.failed) ? (
+            {x.admin && !x.padHref && !x.page && x.version !== 'closed' && (x.version !== 'coming' || x.admin.failed) ? (
               <button type="button" className={small} disabled={busy} onClick={() => void send(x.id, { action: 'start' }, 'Claude starts on it within a few minutes, and its pad opens by itself.')}>
                 {x.admin.failed ? 'Try the first version again' : 'Have Claude make a first version'}
               </button>

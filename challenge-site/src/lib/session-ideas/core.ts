@@ -54,6 +54,8 @@ export type SessionIdea = {
   waitsFor?: string;
   /** Raised before: the session where it first came up. */
   firstRaised?: string;
+  /** Its page on this site, when somebody makes it by hand: the card links there, and no first version is made. */
+  page?: string;
 };
 
 export type IdeaStatus = {
@@ -105,6 +107,7 @@ export const LIMITS = {
 const oneLine = (v: unknown) => (typeof v === 'string' ? v.replace(/\s+/g, ' ').trim() : '');
 const SLUG_RE = /^[a-z0-9](?:[a-z0-9-]{0,58}[a-z0-9])?$/;
 const SESSION_RE = /^[a-z0-9-]{3,80}$/;
+const PAGE_RE = /^(\/[a-z0-9][a-z0-9-]*)+$/;
 const CONTACT_RE = /[\w.+-]+@[\w-]+\.\w|https?:|www\.|\+?\d[\d ()-]{8,}\d/i;
 
 /** A person as a key: case, accents and punctuation dropped. */
@@ -170,13 +173,15 @@ export function readIdeas(body: unknown):
       if (from && !SESSION_RE.test(from)) bad('said: session slug');
       said.push({ name, t, ...(quote ? { quote } : {}), ...(from && from !== session ? { session: from } : {}) });
     }
+    const page = oneLine(r.page);
+    if (page && !PAGE_RE.test(page)) bad('page: a path on this site');
     // Names stand beside the idea only, so that taking a name off takes all of it off.
     const prose = ` ${personKey([title, text, pad, question, waitsFor].join(' '))} `;
     if (said.some((v) => v.name !== HOST_NAME && prose.includes(` ${personKey(v.name)} `))) bad('no credited names in the text');
     ideas.push({
       id, title, group, said,
       ...(text ? { text } : {}), ...(pad ? { pad } : {}), ...(question ? { question } : {}),
-      ...(waitsFor ? { waitsFor } : {}), ...(firstRaised ? { firstRaised } : {}),
+      ...(waitsFor ? { waitsFor } : {}), ...(firstRaised ? { firstRaised } : {}), ...(page ? { page } : {}),
     });
   });
   if (ideas.filter((x) => x.group === 'make').length > MAX_FIRST_VERSIONS) {
@@ -265,7 +270,7 @@ export function toPublicIdeas(session: string, rows: IdeaRows, viewer: Viewer | 
       })),
       quote: said.find((v) => v.quote && !v.unnamed)?.quote ?? null,
       padHref: st.padClosed ? null : (st.padHref ?? null),
-      version: st.padClosed ? 'closed' : !st.padHref && (idea.group === 'make' || st.started) ? 'coming' : null,
+      version: st.padClosed ? 'closed' : !st.padHref && !idea.page && (idea.group === 'make' || st.started) ? 'coming' : null,
       admin: admin ? { ownPad: Boolean(st.padSlug), failed: !st.padHref && Boolean(st.problem) } : null,
       outcome: st.outcome ?? null,
       notes: mine
@@ -443,6 +448,7 @@ export async function handleIdeasPost(request: Request, session: string, deps: I
     if (!admin) return fail(403, 'Only a site admin can do this.', 'not_member');
     if (action === 'start') {
       if (status.padHref) return fail(409, 'This idea has a pad already.', 'already');
+      if (idea.page) return fail(409, 'This idea has its own page.', 'already');
       if (status.held || !standing(idea, rows.choices).stays) return fail(409, 'This idea is on hold.', 'closed');
       await deps.saveStatus(session, idea.id, { ...status, started: now.toISOString(), tries: 0, problem: undefined }, viewer.userId);
     } else if (action === 'closepad' || action === 'openpad') {

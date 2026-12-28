@@ -8,7 +8,7 @@
       "date": "2026-12-28",
       "status": "open",
       "title": "Claude makes first versions of session ideas, and their pads open by themselves",
-      "summary": "As soon as the ideas from a session are sorted, Claude makes a first version of the week's picks, three at most, and each opens on its own pad where anyone can try it and say what to change. A site admin can have Claude make one for any other idea, and can close and reopen a pad. Each pad says that Claude made it and that nobody checked it first. A pad closes when its idea is put on hold or taken back.",
+      "summary": "As soon as the ideas from a session are sorted, Claude makes a first version of the week's picks, three at most, and each opens on its own pad where anyone can try it and say what to change. A site admin can have Claude make one for any other idea, and can close and reopen a pad. Each pad says that Claude made it and that nobody checked it first. A pad closes when its idea is put on hold or taken back. An idea somebody makes a page for by hand links to that page instead: the year in review from 28 December is the first.",
       "changes": [
         "challenge-site/src/lib/session-ideas/versions.ts, govhub.server.ts, store.server.ts, core.ts, schema.ts",
         "challenge-site/src/app/api/internal/session-ideas/versions",

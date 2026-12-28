@@ -113,7 +113,7 @@ test('anyone can read; only signed-in people can write, in JSON, while it is ope
   const deps = fake();
   const view = await get(deps);
   assert.equal(view.ideas.length, 15);
-  assert.equal(view.ideas.filter((x) => x.group === 'make').length, 3);
+  assert.equal(view.ideas.filter((x) => x.group === 'make').length, 2);
   assert.equal((await handleIdeasGet('listening-1999-01-01', deps)).status, 404);
   assert.equal((await post(deps, { action: 'help', idea: 'year-in-review-page', name: 'Ana Ruiz' })).status, 401);
   assert.equal((await post(deps.as(ANA), { action: 'help', idea: 'year-in-review-page', name: 'Ana Ruiz' }, { 'Content-Type': 'text/plain' })).status, 415);
@@ -189,8 +189,8 @@ test('a site admin starts any idea, and only an admin', async () => {
   const deps = fake({ viewer: LEANDRA });
   const id = 'consent-tools';
   const queue = () => waiting(deps.state, new Set()).map((x) => x.id);
-  assert.deepEqual(queue(), ['year-in-review-page', 'yes-and-i-will-help', 'examples-and-case-studies'], 'the week’s picks wait by themselves');
-  assert.equal(find(await get(deps), 'year-in-review-page').version, 'coming');
+  assert.deepEqual(queue(), ['yes-and-i-will-help', 'examples-and-case-studies'], 'the week’s picks wait by themselves');
+  assert.equal(find(await get(deps), 'yes-and-i-will-help').version, 'coming');
   assert.equal(find(await get(deps), id).admin, null, 'the buttons are for site admins');
   assert.equal((await post(deps, { action: 'start', idea: id })).status, 403);
   const x = find((await post(deps.as(ANA, true), { action: 'start', idea: id })).body, id);
@@ -202,6 +202,17 @@ test('a site admin starts any idea, and only an admin', async () => {
   await post(deps, { action: 'start', idea: id });
   assert.ok(queue().includes(id), 'and tried again when an admin says so');
   assert.equal(waiting(deps.state, new Set([id])).some((i) => i.id === id), false, 'made once');
+});
+
+test('an idea with its own page links there, and no first version is made', async () => {
+  const ideas = [idea({ group: 'make', page: '/year-in-review/2026' })];
+  const r = readIdeas({ session: S, ideas });
+  assert.equal(r.ideas[0].page, '/year-in-review/2026');
+  for (const bad of ['https://x.test/', '//x.test', '/a?b=1', 'javascript:alert(1)', '/../x']) assert.match(problems({ page: bad })[0], /page/, bad);
+  const deps = fake({ viewer: ANA, admin: true, ideas });
+  assert.deepEqual(waiting(deps.state, new Set()), []);
+  assert.equal((await get(deps)).ideas[0].version, null);
+  assert.equal((await post(deps, { action: 'start', idea: 'one' })).status, 409);
 });
 
 test('the pad closes with its idea, and nothing changes here while Gov Hub does not answer', async () => {
