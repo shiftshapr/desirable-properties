@@ -202,6 +202,20 @@ const sessions: readonly SessionInput[] = [
     pageContents: 'The record, the draft for review and the session chat.',
     ballotResults: { slug: 'listening-2026-12-14', pageHref: '/events/listening-2026-12-14', heading: 'Results of the 14 December ballot' },
   },
+  {
+    // Planned only in src/data/session-plan.json (subject confirmed 14 Dec); added with its session page on 28 Dec.
+    reviewDocUrl: 'https://docs.google.com/document/d/154U4JClnXAg_25zo62Er7ZyKbFAjXN2ESLioIP_O4YE/edit',
+    kind: 'gathering', date: '2026-12-28', focus: 'DP Listening Session',
+    // Same as SESSION_2026_12_28 (src/data/sessions/2026-12-28.ts); the test checks they match.
+    meetingTitle: 'Year in retrospect',
+    objective: 'Year in retrospect.',
+    lumaUrl: 'https://luma.com/dqg9y2hz',
+    startsAt: '2026-12-28T10:00:00-08:00', endsAt: '2026-12-28T11:30:00-08:00',
+    timeLabel: META_GOVERNANCE_TIME_LABEL, clockShort: META_GOVERNANCE_CLOCK_SHORT,
+    pageHref: '/events/listening-2026-12-28', chatAnchor: 'session-chat',
+    pageContents: 'The record, the draft for review and the session chat.',
+    ballotResults: { slug: 'listening-2026-12-21', pageHref: '/events/listening-2026-12-21', heading: 'Results of the 21 December ballot' },
+  },
 ];
 
 function pacificOffset(date: string) {

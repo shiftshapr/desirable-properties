@@ -9,7 +9,7 @@ export type ProvenanceEvidence =
   | {
       kind: 'transcript';
       /** Session whose transcript holds the turn. */
-      session: 'meta-governance-2026-11-16' | 'listening-2026-11-23' | 'listening-2026-11-30' | 'listening-2026-12-07' | 'listening-2026-12-14' | 'listening-2026-12-21';
+      session: 'meta-governance-2026-11-16' | 'listening-2026-11-23' | 'listening-2026-11-30' | 'listening-2026-12-07' | 'listening-2026-12-14' | 'listening-2026-12-21' | 'listening-2026-12-28';
       /** Start time of the speaker turn, hh:mm:ss on the recording. */
       at: string;
       quote?: string;
@@ -45,6 +45,8 @@ export type ProvenanceStatus =
   | 'tie'
   /** A Yes/No question with at least 50% and under 60% Yes (two-tier rule): neither passed nor declined. */
   | 'open_for_review'
+  /** Fewer voted than the quorum: nothing decided; the question carries on to the next week's ballot. */
+  | 'below_quorum'
   | 'decided_in_meeting'
   | 'on_agenda';
 
@@ -58,6 +60,7 @@ export const PROVENANCE_STATUS_LABEL: Record<ProvenanceStatus, string> = {
   not_approved: 'Not approved',
   tie: 'Tie',
   open_for_review: 'Kept open for review',
+  below_quorum: 'Below quorum, carried on',
   decided_in_meeting: 'Decided in the meeting',
   on_agenda: 'On the agenda',
 };
@@ -70,7 +73,7 @@ export type ProvenanceOutcome = {
   /** Abstentions on the question. */
   abstain: number;
   /** The question's result, as published. */
-  result: 'passed' | 'failed' | 'winner' | 'tie' | 'open_for_review' | 'none';
+  result: 'passed' | 'failed' | 'winner' | 'tie' | 'open_for_review' | 'below_quorum' | 'none';
 };
 
 export type OptionProvenance = {
@@ -168,6 +171,7 @@ const SESSION_PAGE: Record<string, string> = {
   'listening-2026-12-07': '/events/listening-2026-12-07',
   'listening-2026-12-14': '/events/listening-2026-12-14',
   'listening-2026-12-21': '/events/listening-2026-12-21',
+  'listening-2026-12-28': '/events/listening-2026-12-28',
 };
 
 /** Link to the evidence: the transcript turn on its session page, or the source's public page. */
