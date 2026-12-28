@@ -149,7 +149,7 @@ export function thisWeekFrom(session: CurrentSession, resolved: SessionWithBallo
       tag: 'Results in',
       eyebrow: `${over ? sessionWeekLabel(session.date) : 'This week'} · the vote has closed`,
       detail: over
-        ? 'See what passed. The results are on the session page.'
+        ? 'See how the vote came out. The results are on the session page.'
         : 'See what passed. The results are read out at the next Monday session.',
       ctaLabel: 'See the results',
       ctaHref: `${session.href}#vote`,
