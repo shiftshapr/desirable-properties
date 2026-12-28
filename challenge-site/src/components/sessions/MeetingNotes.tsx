@@ -327,7 +327,7 @@ export default function MeetingNotes({ date, sessionLabel, initial }: Props) {
           </button>
         </form>
       ) : (
-        <p className="mt-3 text-sm text-slate-400">This meeting has ended; notes for it are closed.</p>
+        <p className="mt-3 text-sm text-slate-400">{sessionLabel.charAt(0).toUpperCase() + sessionLabel.slice(1)} has ended; notes for it are closed.</p>
       )}
 
       {done ? <p className="mt-2 text-sm text-emerald-300">{done}</p> : null}

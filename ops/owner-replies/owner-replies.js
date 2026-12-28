@@ -6,6 +6,8 @@
  *    saves each to ~/owner-replies/queue/, and deletes it from the relay.
  * 2. For each saved reply: emails "Got it, working on it" in the same thread, runs Claude Code (claude -p) with
  *    prompt.md + the reply, and emails Claude's report back in the thread.
+ *    If his reply answers a mail box #2 sent (In-Reply-To found in ~/owner-replies/sent/), that mail is added to
+ *    the prompt, so he can cut the quoted text. Forwards have no such mail and run on their quoted text as before.
  * 3. A failed run is retried once on the next tick; after that Daveed gets a failure email. Nothing is dropped
  *    silently: every reply ends with an email to him.
  *
@@ -16,7 +18,7 @@ const fs = require('fs');
 const path = require('path');
 const os = require('os');
 const { spawnSync } = require('child_process');
-const { sendOwnerMail, readEnvFile, ENV_FILE } = require('./owner-mail.js');
+const { sendOwnerMail, readEnvFile, findSent, ENV_FILE } = require('./owner-mail.js');
 
 const HOME = os.homedir();
 const DIR = process.env.OWNER_REPLIES_DIR || path.join(HOME, 'owner-replies');
@@ -27,6 +29,7 @@ const LOGS = path.join(DIR, 'logs');
 const RELAY = process.env.OWNER_MAIL_RELAY || 'https://relay.shiftshapr.com';
 const CLAUDE_ENV = path.join(HOME, '.config', 'dp-batch', 'claude.env');
 const MAX_ATTEMPTS = 2;
+const SENT_KEEP_DAYS = 180;
 // systemd's PATH has no ~/.local/bin, where Claude Code lives on box #2.
 const CLAUDE_BIN = process.env.CLAUDE_BIN || (fs.existsSync(path.join(HOME, '.local', 'bin', 'claude')) ? path.join(HOME, '.local', 'bin', 'claude') : 'claude');
 
@@ -54,8 +57,16 @@ function claudeToken() {
   return env.CLAUDE_CODE_OAUTH_TOKEN || '';
 }
 
-function runClaude(item, { spawn = spawnSync } = {}) {
-  const prompt = fs.readFileSync(path.join(__dirname, 'prompt.md'), 'utf8') + '\n' + item.text;
+/** The job email he replied to, from box #2's own copy, as a prompt section ('' if none). */
+function originalSection(item, sentDir) {
+  const sent = findSent(item.in_reply_to, sentDir);
+  if (!sent) return '';
+  return `\n\n=== ORIGINAL JOB EMAIL (box #2's saved copy of the email he replied to; Message-ID ${sent.message_id}, sent ${sent.sent_at}) ===\n`
+    + `Subject: ${sent.subject}\n\n${sent.text}\n`;
+}
+
+function runClaude(item, { spawn = spawnSync, sentDir } = {}) {
+  const prompt = fs.readFileSync(path.join(__dirname, 'prompt.md'), 'utf8') + '\n' + item.text + originalSection(item, sentDir);
   const logFile = path.join(LOGS, `${safeId(item.id)}.log`);
   const r = spawn(CLAUDE_BIN, ['-p', prompt, '--permission-mode', 'bypassPermissions', '--output-format', 'text'], {
     cwd: HOME, encoding: 'utf8', timeout: 2 * 60 * 60 * 1000, maxBuffer: 32 * 1024 * 1024,
@@ -99,6 +110,17 @@ async function processOne(file, deps = {}) {
   return 'retry';
 }
 
+function pruneSent(dir = path.join(DIR, 'sent'), now = Date.now()) {
+  let names = [];
+  try { names = fs.readdirSync(dir).filter((f) => f.endsWith('.json')); } catch { return 0; }
+  let n = 0;
+  for (const f of names) {
+    const p = path.join(dir, f);
+    if (now - fs.statSync(p).mtimeMs > SENT_KEEP_DAYS * 864e5) { fs.unlinkSync(p); n++; }
+  }
+  return n;
+}
+
 async function main(argv = process.argv.slice(2)) {
   for (const d of [QUEUE, DONE, FAILED, LOGS]) fs.mkdirSync(d, { recursive: true });
   const dry = argv.includes('--dry-run');
@@ -109,7 +131,8 @@ async function main(argv = process.argv.slice(2)) {
   if (dry) return;
   const files = fs.readdirSync(QUEUE).filter((f) => f.endsWith('.json')).sort();
   for (const f of files) log(f, await processOne(path.join(QUEUE, f)));
+  pruneSent();
 }
 
 if (require.main === module) main().catch((e) => { console.error(new Date().toISOString(), e.message); process.exitCode = 1; });
-module.exports = { processOne, fetchQueue, main };
+module.exports = { processOne, fetchQueue, main, originalSection, pruneSent };
