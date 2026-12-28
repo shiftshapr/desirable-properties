@@ -1,0 +1,243 @@
+{
+  "$comment": "Ideas from a session, sorted by hand before the box2 job ran (28 Dec 2026). Once the job has posted a session's ideas, those replace the list here. Checked by scripts/session-ideas.test.mjs.",
+  "sessions": {
+    "listening-2026-12-28": [
+      {
+        "id": "year-in-review-page",
+        "title": "A one-page year in review for newcomers",
+        "group": "make",
+        "said": [
+          {
+            "name": "Rick Botelho",
+            "t": 1654,
+            "quote": "Have an executive summary of the achievements of the year that’s high-level and benefit-focused"
+          },
+          {
+            "name": "Daveed Benjamin",
+            "t": 1724
+          }
+        ],
+        "text": "One page on what 2026 makes possible for you, with a second page of details.",
+        "pad": "The page, with a place to react to it"
+      },
+      {
+        "id": "yes-and-i-will-help",
+        "title": "“Yes, and I will help”, and a way to say why not",
+        "group": "make",
+        "said": [
+          {
+            "name": "Stefan Berres",
+            "t": 4039,
+            "quote": "also ask those who said yes how they would help implement it"
+          },
+          {
+            "name": "Rick Botelho",
+            "t": 3978
+          },
+          {
+            "name": "Daveed Benjamin",
+            "t": 4063
+          }
+        ],
+        "text": "A clickable picture of one extra question, asked after people save their votes. Votes stay secret.",
+        "pad": "Support or object to each part, with a reason"
+      },
+      {
+        "id": "examples-and-case-studies",
+        "title": "A collection of examples and case studies",
+        "group": "make",
+        "said": [
+          {
+            "name": "Benn Konsynski",
+            "t": 5272,
+            "quote": "We might collect instances, examples and fragments people have"
+          },
+          {
+            "name": "Leandra Preston",
+            "t": 5324
+          }
+        ],
+        "text": "A starter set gathered from the public records of past sessions.",
+        "pad": "Add an example of your own"
+      },
+      {
+        "id": "canopi-how-to-series",
+        "title": "A how-to series on using Canopi well",
+        "group": "next",
+        "said": [
+          {
+            "name": "Rick Botelho",
+            "t": 1995,
+            "quote": "A professional development series could be an attractor."
+          }
+        ],
+        "text": "One learning pad to begin with."
+      },
+      {
+        "id": "working-set-of-roles",
+        "title": "A first working set of roles",
+        "group": "guide",
+        "said": [
+          {
+            "name": "Benn Konsynski",
+            "t": 3776,
+            "quote": "at least a primary taxonomy of roles, which can be amended further on"
+          },
+          {
+            "name": "Rick Botelho",
+            "t": 3805
+          },
+          {
+            "name": "Salwa El Mais",
+            "t": 3433
+          },
+          {
+            "name": "Daveed Benjamin",
+            "t": 3635
+          }
+        ],
+        "text": "With a role interview, and three people to a role, which were raised beside it.",
+        "waitsFor": "question 3 on this week’s ballot"
+      },
+      {
+        "id": "record-of-taking-part",
+        "title": "A record of how people take part",
+        "group": "guide",
+        "said": [
+          {
+            "name": "Phahsa",
+            "t": 4835,
+            "quote": "I think there should be a repository to track engagement."
+          }
+        ],
+        "question": "What should count as taking part, and what should stay private to each person?"
+      },
+      {
+        "id": "consent-tools",
+        "title": "Tools for groups that decide by consent",
+        "group": "guide",
+        "said": [
+          {
+            "name": "Daveed Benjamin",
+            "t": 3202,
+            "quote": "I would want us to provide support that allows groups to make decentralized decisions together."
+          },
+          {
+            "name": "Rick Botelho",
+            "t": 3367
+          }
+        ],
+        "question": "Which community would try it first, and what counts as an objection there?"
+      },
+      {
+        "id": "map-of-networks",
+        "title": "A map of the other networks people belong to",
+        "group": "guide",
+        "said": [
+          {
+            "name": "Rick Botelho",
+            "t": 2775,
+            "quote": "would you be willing to act as a liaison to the organizations you have a vested interest in?"
+          }
+        ],
+        "question": "Would you share the networks you belong to, and who should be able to see them?"
+      },
+      {
+        "id": "low-turnout-guide",
+        "title": "A guide for ballots with very low turnout",
+        "group": "people",
+        "said": [
+          {
+            "name": "Daveed Benjamin",
+            "t": 4345,
+            "quote": "if there are very few votes, is there some cutoff?"
+          }
+        ],
+        "text": "Anyone interested can take this on. Claude can bring the turnout of the past ballots on one sheet."
+      },
+      {
+        "id": "learning-design-council",
+        "title": "A learning design council of six to ten people",
+        "group": "people",
+        "said": [
+          {
+            "name": "Rick Botelho",
+            "t": 4118,
+            "quote": "a small cadre of maybe six to ten people who meet regularly, for half an hour before a major event"
+          }
+        ],
+        "text": "It needs its first members."
+      },
+      {
+        "id": "sociocracy-guest",
+        "title": "A guest to talk about sociocracy",
+        "group": "people",
+        "said": [
+          {
+            "name": "Rick Botelho",
+            "t": 2971
+          }
+        ],
+        "text": "The offer to ask somebody has been made."
+      },
+      {
+        "id": "ways-to-the-certificate",
+        "title": "More ways to earn the Metaweb certificate",
+        "group": "under",
+        "said": [
+          {
+            "name": "Daveed Benjamin",
+            "t": 1268
+          }
+        ],
+        "text": "Five people raised a hand to help think it through."
+      },
+      {
+        "id": "open-source-cycle",
+        "title": "The weekly cycle as open source",
+        "group": "under",
+        "said": [
+          {
+            "name": "Phahsa",
+            "t": 5032,
+            "session": "listening-2026-12-21"
+          },
+          {
+            "name": "Daveed Benjamin",
+            "t": 4273
+          }
+        ],
+        "text": "On this week’s ballot as question 1.",
+        "firstRaised": "listening-2026-12-21"
+      },
+      {
+        "id": "newcomer-orientation",
+        "title": "Orientation and agreements for newcomers",
+        "group": "under",
+        "said": [
+          {
+            "name": "Daveed Benjamin",
+            "t": 4997
+          }
+        ],
+        "text": "Passed on the December 14 ballot. It needs people."
+      },
+      {
+        "id": "zoom-passcode",
+        "title": "The Zoom passcode with the Luma details and the recording",
+        "group": "under",
+        "said": [
+          {
+            "name": "Joel Okomoli",
+            "t": 2145
+          },
+          {
+            "name": "Salwa El Mais",
+            "t": 2209
+          }
+        ],
+        "text": "The passcode was turned off after the meeting."
+      }
+    ]
+  }
+}

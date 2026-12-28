@@ -3,6 +3,21 @@
   "project": "desirable-properties",
   "site": "desirableproperties.org",
   "entries": [
+    {
+      "id": "session-ideas-2026-12-28",
+      "date": "2026-12-28",
+      "status": "open",
+      "title": "Ideas from a session, and what happens next",
+      "summary": "A session page now lists the ideas people raised, each with who said it and a link to the moment in the transcript. They are sorted by what happens next: up to three a week that Claude makes a first version of, the next in line, those that need an answer or a vote first, those that need people, and those already under way. Anyone signed in can write under an idea or offer to help. The people credited can take their name off or take their idea back, and when a first version is ready its pad is linked there. A weekly job sorts the ideas after the meeting; the 28 December ideas are there already.",
+      "changes": [
+        "challenge-site/src/lib/session-ideas/: the checks, the handlers and the store",
+        "challenge-site/src/components/sessions/SessionIdeas.tsx, SessionIdeasList.tsx",
+        "challenge-site/src/app/api/sessions/[slug]/ideas, challenge-site/src/app/api/internal/session-ideas",
+        "challenge-site/src/data/session-ideas.json: the 28 December ideas",
+        "challenge-site/src/data/workflows/dp-weekly-cycle.json: the new weekly step",
+        "ops/session-ideas/: the box2 job"
+      ]
+    },
     {"id": "session-page-2026-12-28", "date": "2026-12-28", "status": "open", "title": "28 December session page: the year in retrospect", "summary": "The 28 December listening session has its own page: the transcript from Zoom, a summary of our look back at 2026 (what we built and who joined), the long conversation on roles and how people take part, democracy, sociocracy and consent, whether we need a quorum, membership, and what still needs follow-up, with open questions and the 21 December results. The draft ballot has four questions: the two 21 December questions, which carry on because that ballot fell short of quorum, a first working set of roles as a January objective, and removing the quorum (this one still needs a second during the review). It waits for the community review, which opens by itself on the evening of the meeting day."},
     {
       "id": "session-notes-by-week-2026-12-27",

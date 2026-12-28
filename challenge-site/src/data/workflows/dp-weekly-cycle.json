@@ -73,6 +73,13 @@
       "evidence": { "report": true }
     },
     {
+      "id": "ideas-sorted", "phase": "draft",
+      "label": "Ideas from the session sorted, up to three picked for a first version",
+      "runner": "box2", "job": "dp-session-ideas.timer (every 30 min, Mon noon to Tue)",
+      "due": { "anchor": "meetingEnd", "plusMinutes": 270 },
+      "evidence": { "report": true }
+    },
+    {
       "id": "page-live", "phase": "draft",
       "label": "Session page live on the site",
       "runner": "person", "job": "draft PR into staging, release PR merged by Daveed, box1 pull-deploy",
