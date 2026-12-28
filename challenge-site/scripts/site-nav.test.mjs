@@ -100,6 +100,30 @@ test('review open, then screening, then vote, then results', () => {
   assert.equal(thisWeekFrom(ended, r, new Date('2026-12-27T05:00:00Z')).tone, 'results');
 });
 
+test('once the next Monday meeting starts, last week\'s results carry their dates, not "This week"', () => {
+  const ended = { ...SESSION, upcoming: false };
+  const r = { occurrence: occurrence([]), ballot: BALLOT };
+  const before = thisWeekFrom(ended, r, new Date('2026-12-28T17:59:59Z'));
+  assert.equal(before.eyebrow, 'This week · the vote has closed');
+  assert.match(before.detail, /read out at the next Monday session/);
+  const after = thisWeekFrom(ended, r, new Date('2026-12-28T18:00:00Z'));
+  assert.equal(after.eyebrow, 'December 21–27 · the vote has closed');
+  assert.doesNotMatch(after.detail, /next Monday/);
+  assert.equal(after.tag, 'Results in');
+  assert.equal(after.ctaHref, `${SESSION.href}#vote`);
+
+  // A week that crosses the year, and one where the clocks change (14 Mar 2027): 10 AM Pacific both Mondays.
+  const week = (date, startsAt, closesAt, now) =>
+    thisWeekFrom({ ...ended, date, startsAt }, { ...r, ballot: { ...BALLOT, closesAt } }, new Date(now)).eyebrow;
+  assert.equal(
+    week('2026-12-28', '2026-12-28T18:00:00Z', '2027-01-04T04:00:00Z', '2027-01-04T18:00:00Z'),
+    'December 28, 2026 – January 3, 2027 · the vote has closed',
+  );
+  const march = ['2027-03-08', '2027-03-08T18:00:00Z', '2027-03-15T03:00:00Z'];
+  assert.equal(week(...march, '2027-03-15T16:59:59Z'), 'This week · the vote has closed');
+  assert.equal(week(...march, '2027-03-15T17:00:00Z'), 'March 8–14 · the vote has closed');
+});
+
 test('timeLeft words', () => {
   const now = new Date('2026-12-20T00:00:00Z');
   assert.equal(timeLeft('2026-12-22T00:00:00Z', now), '2 days');
