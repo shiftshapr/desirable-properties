@@ -6,7 +6,7 @@ import { LocalTime } from '@/components/time/LocalTime';
 import { LIMITS, voiceHref, type IdeaGroup, type IdeasView, type PublicIdea } from '@/lib/session-ideas/core';
 
 const GROUPS: { id: IdeaGroup; name: string; about: string; tone: string }[] = [
-  { id: 'make', name: 'Claude makes a first version', about: 'At most three a week. When one is ready, its pad is linked here.', tone: 'border-cyan-700/70 text-cyan-200' },
+  { id: 'make', name: 'Claude makes a first version', about: 'Up to three a week, started as soon as the ideas are sorted. Each opens on its own pad, linked here.', tone: 'border-cyan-700/70 text-cyan-200' },
   { id: 'next', name: 'Next in line', about: 'Claude could start these. This week’s three places are taken.', tone: 'border-sky-700/70 text-sky-200' },
   { id: 'guide', name: 'Needs an answer or a vote first', about: 'Claude could help with these once somebody answers the question, or the ballot decides.', tone: 'border-amber-700/70 text-amber-200' },
   { id: 'people', name: 'For people to do', about: 'These need people, not software. Claude can prepare the background.', tone: 'border-emerald-700/70 text-emerald-200' },
@@ -113,7 +113,7 @@ export default function SessionIdeasList({ initial, turns, signInHref }: { initi
 
   function card(x: PublicIdea) {
     const helping = x.helpers.some((h) => h.mine);
-    const status = x.outcome ? 'What came back is below' : x.padHref ? 'Ready to try' : x.group === 'make' ? 'First version not ready yet' : null;
+    const status = x.outcome ? 'What came back is below' : x.padHref ? 'Ready to try' : x.version === 'coming' ? 'Claude is making a first version' : x.version === 'closed' ? 'Its pad is closed' : null;
     return (
       <li key={x.id} id={`idea-${x.id}`} className="scroll-mt-24 rounded-xl border border-slate-700/80 bg-slate-900/40 px-4 py-4">
         {status ? <p className="text-xs font-semibold uppercase tracking-wide text-cyan-300">{status}</p> : null}
@@ -191,10 +191,24 @@ export default function SessionIdeasList({ initial, turns, signInHref }: { initi
         {viewer.council || viewer.admin ? (
           <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
             <button type="button" className={small} onClick={() => toggle({ idea: x.id, kind: 'hold' })}>Hold this idea</button>
-            {viewer.admin ? <button type="button" className={small} onClick={() => toggle({ idea: x.id, kind: 'pad' }, x.padHref ?? '')}>Pad address</button> : null}
+            {x.admin && !x.padHref && x.version !== 'closed' && (x.version !== 'coming' || x.admin.failed) ? (
+              <button type="button" className={small} disabled={busy} onClick={() => void send(x.id, { action: 'start' }, 'Claude starts on it within a few minutes, and its pad opens by itself.')}>
+                {x.admin.failed ? 'Try the first version again' : 'Have Claude make a first version'}
+              </button>
+            ) : null}
+            {x.admin?.ownPad ? (
+              x.version === 'closed' ? (
+                <button type="button" className={small} disabled={busy} onClick={() => void send(x.id, { action: 'openpad' }, 'The pad is open again.')}>Open its pad again</button>
+              ) : (
+                <button type="button" className={small} disabled={busy} onClick={() => void send(x.id, { action: 'closepad' }, 'The pad is closed. What people wrote on it is kept.')}>Close its pad</button>
+              )
+            ) : viewer.admin ? (
+              <button type="button" className={small} onClick={() => toggle({ idea: x.id, kind: 'pad' }, x.padHref ?? '')}>Pad address</button>
+            ) : null}
             {viewer.admin ? <button type="button" className={small} onClick={() => toggle({ idea: x.id, kind: 'outcome' }, x.outcome ?? '')}>What came back</button> : null}
           </p>
         ) : null}
+        {x.admin?.failed ? <p className="mt-2 text-sm text-amber-200">Claude’s last try at a first version did not work.</p> : null}
         {editor(x)}
         {message?.idea === x.id ? (
           <p role={message.error ? 'alert' : 'status'} className={`mt-2 text-sm ${message.error ? 'text-rose-300' : 'text-emerald-300'}`}>{message.text}</p>

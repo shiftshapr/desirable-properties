@@ -5,6 +5,9 @@ import type pg from 'pg';
 import seedFile from '@/data/session-ideas.json';
 import { resolvedSession } from '@/data/sessions/registry';
 import { resolveAdminEmail } from '@/lib/dp-admin-auth';
+import { govHubPad } from '@/lib/session-ideas/govhub.server';
+import { fresh, padRequest, sessionLabel, waiting, type FirstVersion } from '@/lib/session-ideas/versions';
+import { getGovHubBaseUrl } from '@/lib/web3auth-config';
 import { readSession } from '@/lib/auth-session';
 import { getDpPool } from '@/lib/dp-db';
 import { allowHit } from '@/lib/listening/rate-limit.server';
@@ -108,10 +111,8 @@ export async function saveIdeas(session: string, ideas: SessionIdea[], by: strin
 
 /** Every idea so far, for the job: what was raised before, and what must not come back because it was taken back. */
 export async function earlierIdeas(): Promise<{ session: string; id: string; title: string; group: string; gone: boolean }[]> {
-  const pool = await readPool();
-  const stored = pool ? (await pool.query(`SELECT DISTINCT session FROM dp_session_idea`)).rows.map((r) => String(r.session)) : [];
   const out = [];
-  for (const session of [...new Set([...Object.keys(SEED), ...stored])].sort()) {
+  for (const session of (await sessionsWithIdeas()).reverse()) {
     const r = await rows(session);
     for (const idea of r.ideas) {
       const gone = !standing(idea, r.choices).stays || Boolean(r.status[idea.id]?.held);
@@ -186,6 +187,7 @@ const deps: IdeasDeps = {
       [session, ideaId, person, choice, by],
     );
   },
+  setPadOpen: async (slug, open) => (await govHubPad(open ? 'reopen' : 'close', { slug })).ok,
   saveStatus: async (session, ideaId, status, by) => {
     const pool = await writePool();
     await pool.query(
@@ -215,4 +217,102 @@ export async function readIdeasView(session: string): Promise<IdeasView | null> 
     }),
   };
   return ideasView(session, safe, viewer, admin);
+}
+
+/* ---------------- first versions ---------------- */
+
+async function sessionsWithIdeas(): Promise<string[]> {
+  const pool = await readPool();
+  const stored = pool ? (await pool.query(`SELECT DISTINCT session FROM dp_session_idea`)).rows.map((r) => String(r.session)) : [];
+  return [...new Set([...Object.keys(SEED), ...stored])].sort().reverse();
+}
+
+async function versionsOf(session: string): Promise<Map<string, FirstVersion>> {
+  const pool = await readPool();
+  if (!pool || !(await pool.query(`SELECT to_regclass('public.dp_session_idea_version') IS NOT NULL AS ok`)).rows[0]?.ok) return new Map();
+  const r = await pool.query(`SELECT idea_id, version FROM dp_session_idea_version WHERE session = $1`, [session]);
+  return new Map(r.rows.map((x) => [String(x.idea_id), x.version as FirstVersion]));
+}
+
+/** The clickable page of an idea's first version, while its pad is open. */
+export async function readPrototype(session: string, ideaId: string): Promise<{ title: string; html: string; padHref: string } | null> {
+  await primeSessionState();
+  if (!resolvedSession(session)) return null;
+  const r = await rows(session);
+  const idea = r.ideas.find((i) => i.id === ideaId);
+  const st = r.status[ideaId];
+  if (!idea || !st?.padHref || !st.padSlug || st.padClosed || st.held || !standing(idea, r.choices).stays) return null;
+  const v = (await versionsOf(session)).get(ideaId);
+  return v?.prototype ? { title: v.title, html: v.prototype, padHref: st.padHref } : null;
+}
+
+const MAKER = 'box2 (first versions)';
+
+/**
+ * Opens the pads of versions that are made and not open yet: at once, or on the job's next look when Gov Hub did not
+ * answer or the session's own page is not live yet (the pad links to it).
+ */
+export async function openMadePads(origin: string): Promise<{ opened: string[]; problems: string[] }> {
+  const opened: string[] = [];
+  const problems: string[] = [];
+  await primeSessionState();
+  for (const session of await sessionsWithIdeas()) {
+    const made = await versionsOf(session);
+    if (!made.size || !resolvedSession(session)) continue;
+    const r = await rows(session);
+    for (const [ideaId, version] of made) {
+      const idea = r.ideas.find((i) => i.id === ideaId);
+      const st = r.status[ideaId] ?? {};
+      if (!idea || st.padHref || st.held || !standing(idea, r.choices).stays) continue;
+      const got = await govHubPad('open', padRequest(origin, session, idea, version));
+      if (!got.ok) {
+        problems.push(`${session}/${ideaId}: ${got.error}`);
+        continue;
+      }
+      const pad = { padSlug: got.slug, padHref: `${getGovHubBaseUrl()}${got.path}` };
+      await deps.saveStatus(session, ideaId, { ...st, ...pad, tries: undefined, problem: undefined }, MAKER);
+      // Held or taken back while the pad was being opened: close it again.
+      const now = await rows(session);
+      if (now.status[ideaId]?.held || !standing(idea, now.choices).stays) await deps.setPadOpen(got.slug, false);
+      opened.push(`${session}/${ideaId}`);
+    }
+  }
+  return { opened, problems };
+}
+
+/** What the job makes next, with what people added under each idea since. */
+export async function versionQueue(now: Date) {
+  const out = [];
+  for (const session of await sessionsWithIdeas()) {
+    const r = await rows(session);
+    const made = new Set((await versionsOf(session)).keys());
+    for (const idea of waiting(r, made)) {
+      const st = r.status[idea.id] ?? {};
+      if (!st.started && !fresh(session, now)) continue;
+      const notes = r.responses.filter((x) => x.idea_id === idea.id && x.kind === 'note' && !x.withdrawn_at && !x.hidden_at).map((x) => x.body);
+      out.push({ session, sessionLabel: sessionLabel(session), idea, notes, problem: st.problem ?? null });
+    }
+  }
+  return out;
+}
+
+export type VersionSaved = { ok: true } | { ok: false; code: 'not_waiting' | 'no_database' };
+
+export async function saveVersion(session: string, ideaId: string, version: FirstVersion): Promise<VersionSaved> {
+  if (!getDpPool()) return { ok: false, code: 'no_database' };
+  const pool = await writePool();
+  // Held, taken back or linked by hand while Claude was making it: it is dropped.
+  if (!waiting(await rows(session), new Set((await versionsOf(session)).keys())).some((i) => i.id === ideaId)) return { ok: false, code: 'not_waiting' };
+  await pool.query(`INSERT INTO dp_session_idea_version (session, idea_id, version) VALUES ($1, $2, $3::jsonb) ON CONFLICT DO NOTHING`, [
+    session, ideaId, JSON.stringify(version),
+  ]);
+  return { ok: true };
+}
+
+/** A try that failed. After a few the idea waits until a site admin starts it again. */
+export async function noteFailedTry(session: string, ideaId: string, problem: string): Promise<void> {
+  const r = await rows(session);
+  if (!r.ideas.some((i) => i.id === ideaId)) return;
+  const st = r.status[ideaId] ?? {};
+  await deps.saveStatus(session, ideaId, { ...st, tries: (st.tries ?? 0) + 1, problem: problem.slice(0, 500) }, MAKER);
 }
