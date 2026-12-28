@@ -6,6 +6,7 @@ import { test } from 'node:test';
 import {
   acceptsResponses, clock, handleIdeasGet, handleIdeasPost, personKey, readIdeas, readPadHref, standing, voiceHref,
 } from '../src/lib/session-ideas/core.ts';
+import { MAX_TRIES, fresh, padRequest, prototypeDocument, readVersion, waiting } from '../src/lib/session-ideas/versions.ts';
 
 const data = (p) => new URL(`../src/data/${p}`, import.meta.url);
 const SEED = JSON.parse(readFileSync(data('session-ideas.json'), 'utf8')).sessions;
@@ -56,7 +57,7 @@ test('a posted list is refused whole, with the reasons', () => {
 const OPENS = '2026-12-29T04:00:00Z';
 const ENDED = '2026-12-28T19:31:00Z';
 function fake({ viewer = null, admin = false, now = '2026-12-29T05:00:00Z', ideas } = {}) {
-  const state = { ideas: ideas ?? structuredClone(SEED[S]), status: {}, choices: [], responses: [] };
+  const state = { ideas: ideas ?? structuredClone(SEED[S]), status: {}, choices: [], responses: [], pads: [], govHub: true };
   let n = 0;
   const live = (r) => !r.withdrawn_at;
   return {
@@ -92,6 +93,7 @@ function fake({ viewer = null, admin = false, now = '2026-12-29T05:00:00Z', idea
       state.choices = state.choices.filter((c) => !(c.ideaId === ideaId && c.person === person));
       if (choice) state.choices.push({ ideaId, person, choice });
     },
+    setPadOpen: async (slug, open) => { if (state.govHub) state.pads.push(`${open ? 'open' : 'close'} ${slug}`); return state.govHub; },
     saveStatus: async (_s, ideaId, status) => { state.status[ideaId] = status; },
     allowHit: () => true,
     now: () => new Date(now),
@@ -181,6 +183,83 @@ test('only a site admin links a pad, on our own sites, never by its private test
   for (const bad of ['http://interfacehub.net/pads/x', 'https://interfacehub.net/pads/x?token=1', 'https://interfacehub.net.evil.example/pads/x', 'https://interfacehub.net/login', 'javascript:alert(1)']) {
     assert.equal(readPadHref(bad), null, bad);
   }
+});
+
+test('a site admin starts any idea, and only an admin', async () => {
+  const deps = fake({ viewer: LEANDRA });
+  const id = 'consent-tools';
+  const queue = () => waiting(deps.state, new Set()).map((x) => x.id);
+  assert.deepEqual(queue(), ['year-in-review-page', 'yes-and-i-will-help', 'examples-and-case-studies'], 'the week’s picks wait by themselves');
+  assert.equal(find(await get(deps), 'year-in-review-page').version, 'coming');
+  assert.equal(find(await get(deps), id).admin, null, 'the buttons are for site admins');
+  assert.equal((await post(deps, { action: 'start', idea: id })).status, 403);
+  const x = find((await post(deps.as(ANA, true), { action: 'start', idea: id })).body, id);
+  assert.equal(x.version, 'coming');
+  assert.ok(queue().includes(id));
+  Object.assign(deps.state.status[id], { tries: MAX_TRIES, problem: 'no' });
+  assert.equal(queue().includes(id), false, 'left alone after a few failed tries');
+  assert.equal(find(await get(deps), id).admin.failed, true);
+  await post(deps, { action: 'start', idea: id });
+  assert.ok(queue().includes(id), 'and tried again when an admin says so');
+  assert.equal(waiting(deps.state, new Set([id])).some((i) => i.id === id), false, 'made once');
+});
+
+test('the pad closes with its idea, and nothing changes here while Gov Hub does not answer', async () => {
+  const id = 'year-in-review-page';
+  const deps = fake({ viewer: LEANDRA });
+  const pad = { padSlug: 'idea-2026-12-28-year', padHref: 'https://interfacehub.net/pads/the-overweb/idea-2026-12-28-year/' };
+  deps.state.status[id] = { ...pad };
+  await post(deps, { action: 'hold', idea: id, reason: 'Ask Rick first' });
+  await post(deps, { action: 'release', idea: id });
+  await post(deps.as(RICK), { action: 'takeback', idea: id });
+  await post(deps, { action: 'restore', idea: id });
+  assert.deepEqual(deps.state.pads, ['close', 'open', 'close', 'open'].map((x) => `${x} ${pad.padSlug}`));
+  assert.equal((await post(deps.as(LEANDRA), { action: 'closepad', idea: id })).status, 403);
+  let x = find((await post(deps.as(ANA, true), { action: 'closepad', idea: id })).body, id);
+  assert.deepEqual([x.padHref, x.version], [null, 'closed']);
+  await post(deps.as(LEANDRA), { action: 'hold', idea: id, reason: 'Ask Rick first' });
+  deps.state.pads.length = 0;
+  await post(deps, { action: 'release', idea: id });
+  assert.deepEqual(deps.state.pads, [], 'a pad an admin closed stays closed when the idea comes back');
+  x = find((await post(deps.as(ANA, true), { action: 'openpad', idea: id })).body, id);
+  assert.equal(x.padHref, pad.padHref);
+  assert.equal((await post(deps, { action: 'pad', idea: id, href: '' })).status, 409, 'its own pad is closed, not unlinked');
+  deps.state.govHub = false;
+  assert.equal((await post(deps, { action: 'hold', idea: id, reason: 'Ask Rick first' })).status, 502);
+  assert.ok(find(await get(deps), id), 'still there, with its pad');
+  assert.equal((await post(deps.as(RICK), { action: 'takeback', idea: id })).status, 502);
+});
+
+test('a first version is checked, and its clickable page can reach nothing', () => {
+  const text = { type: 'text', title: 'It', content: { markdown: 'Hello' } };
+  const bad = (over) => { const r = readVersion({ title: 'One', sections: [text], ...over }); return r.ok ? '' : r.problems.join(' '); };
+  assert.equal(bad({}), '');
+  assert.match(bad({ title: '' }), /title/);
+  assert.match(bad({ sections: [] }), /nothing to show/);
+  assert.match(bad({ sections: [{ type: 'embed', content: {} }] }), /not a section/);
+  for (const p of ['<img src="https://x.test/a.png">', '<script src="//x.test/a.js"></script>', '<iframe></iframe>', '<form action="/x"></form>', "<script>fetch('/api/me')</script>",
+    "<script>location.href='/x'</script>", '<script>window.top.location="/x"</script>', '<input type="password">', '<meta http-equiv="refresh" content="0">', 'x'.repeat(60_001)]) {
+    assert.match(bad({ prototype: p }), /prototype/, p.slice(0, 60));
+  }
+  const page = '<style>p{color:#111}</style><p>Sample</p><button onclick="this.textContent=1">Go</button>';
+  assert.equal(bad({ prototype: page, sections: [] }), '');
+  const doc = prototypeDocument(page);
+  assert.ok(doc.indexOf("default-src 'none'") < doc.indexOf('<style>'), 'the policy comes before anything of the model’s');
+  const frame = readFileSync(new URL('../src/app/events/[slug]/ideas/[idea]/page.tsx', import.meta.url), 'utf8');
+  assert.match(frame, /sandbox="allow-scripts"/);
+  assert.match(frame, /made by Claude/);
+});
+
+test('what Gov Hub is asked to open names nobody', () => {
+  const x = SEED[S].find((i) => i.id === 'yes-and-i-will-help');
+  const { version } = readVersion({ title: 'One', guesses: ['A'], sections: [], prototype: '<p>Sample</p>' });
+  const body = padRequest('https://desirableproperties.org', S, x, version);
+  assert.match(body.slug, /^idea-2026-12-28-[a-z0-9-]{1,59}$/);
+  assert.equal(body.sessionLabel, 'the December 28 listening session');
+  assert.equal(body.tryUrl, `https://desirableproperties.org/events/${S}/ideas/${x.id}`);
+  for (const v of x.said) assert.equal(JSON.stringify(body).includes(v.name), false);
+  assert.equal(fresh(S, new Date('2027-01-05T00:00:00Z')), true);
+  assert.equal(fresh(S, new Date('2027-03-01T00:00:00Z')), false);
 });
 
 test('times and names', () => {

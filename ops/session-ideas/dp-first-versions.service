@@ -1,0 +1,9 @@
+[Unit]
+Description=Claude's first versions of DP session ideas -> pads
+
+[Service]
+Type=oneshot
+EnvironmentFile=%h/.config/dp-session-jobs.env
+WorkingDirectory=%h/handoff/session-ideas/code
+ExecStart=/usr/bin/python3 %h/handoff/session-ideas/code/first_versions.py --cron
+TimeoutStartSec=5400

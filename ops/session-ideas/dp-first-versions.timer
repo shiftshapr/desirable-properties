@@ -1,0 +1,9 @@
+[Unit]
+Description=Make first versions of the session ideas that wait for one (every 5 min; does nothing when none waits)
+
+[Timer]
+OnCalendar=*:2/5:00
+Persistent=false
+
+[Install]
+WantedBy=timers.target

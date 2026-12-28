@@ -9,7 +9,8 @@ export default function SessionIdeas({ view, turns, pagePath }: { view: IdeasVie
       <h2 id="ideas-heading" className="text-2xl font-semibold text-white">Ideas from this session, and what happens next</h2>
       <p className="mt-3 text-slate-300">
         Claude read the transcript and sorted what people raised. It makes a first version of up to three ideas a week, each on
-        its own pad where you can try it and say what to change. A first version is something to react to, not a decision.
+        its own pad where you can try it and say what to change. Nobody checks a first version before it opens: it is something
+        to react to, not a decision.
       </p>
       <SessionIdeasList
         initial={view}

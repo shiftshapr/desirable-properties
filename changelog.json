@@ -4,6 +4,20 @@
   "site": "desirableproperties.org",
   "entries": [
     {
+      "id": "session-ideas-first-versions-2026-12-28",
+      "date": "2026-12-28",
+      "status": "open",
+      "title": "Claude makes first versions of session ideas, and their pads open by themselves",
+      "summary": "As soon as the ideas from a session are sorted, Claude makes a first version of the week's picks, three at most, and each opens on its own pad where anyone can try it and say what to change. A site admin can have Claude make one for any other idea, and can close and reopen a pad. Each pad says that Claude made it and that nobody checked it first. A pad closes when its idea is put on hold or taken back.",
+      "changes": [
+        "challenge-site/src/lib/session-ideas/versions.ts, govhub.server.ts, store.server.ts, core.ts, schema.ts",
+        "challenge-site/src/app/api/internal/session-ideas/versions",
+        "challenge-site/src/app/events/[slug]/ideas/[idea]: the clickable page of a first version, in a sandbox",
+        "challenge-site/src/components/sessions/SessionIdeasList.tsx, SessionIdeas.tsx",
+        "ops/session-ideas/: first_versions.py, its prompt and timer"
+      ]
+    },
+    {
       "id": "session-ideas-2026-12-28",
       "date": "2026-12-28",
       "status": "open",

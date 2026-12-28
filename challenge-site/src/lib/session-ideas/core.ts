@@ -10,7 +10,8 @@
  * On the page: anyone signed in can write a note under an idea (an answer, a correction, feedback) or offer to help,
  * with their name. A person credited with an idea can take their name off or take their part back; an idea nobody but
  * the host still stands behind leaves the page. The council or a site admin can hold an idea, with a public reason.
- * A site admin adds the pad's address once the pad is open, and later what came back.
+ * Claude's first versions open on their own pads (versions.ts). A site admin can start one for any other idea, close and
+ * reopen its pad, link a pad made by hand, and add what came back. A pad closes with its idea: held, or taken back.
  *
  * Pure (no runtime imports beyond the shared name check), so scripts/session-ideas.test.mjs drives it with fake deps.
  */
@@ -59,6 +60,14 @@ export type IdeaStatus = {
   padHref?: string;
   outcome?: string;
   held?: { by: string; reason: string; at: string };
+  /** A site admin asked for a first version of an idea outside the week's picks. */
+  started?: string;
+  /** The pad Claude's first version opened on, and whether a site admin closed it. */
+  padSlug?: string;
+  padClosed?: boolean;
+  /** Failed tries at a first version, and why the last one failed. */
+  tries?: number;
+  problem?: string;
 };
 
 export type VoiceChoice = { ideaId: string; person: string; choice: 'unnamed' | 'withdrawn' };
@@ -184,6 +193,10 @@ export type PublicIdea = Omit<SessionIdea, 'said'> & {
   voices: PublicVoice[];
   quote: string | null;
   padHref: string | null;
+  /** coming: Claude is making a first version. closed: its pad was closed. */
+  version: 'coming' | 'closed' | null;
+  /** For site admins: the pad was opened by this pipeline, and whether the last tries failed. */
+  admin: { ownPad: boolean; failed: boolean } | null;
   outcome: string | null;
   notes: PublicNote[];
   helpers: { name: string; mine: boolean }[];
@@ -227,7 +240,7 @@ export function standing(idea: SessionIdea, choices: readonly VoiceChoice[]) {
   return { stays, said: said.map((v) => ({ ...v, unnamed: choice(v.name) === 'unnamed' })) };
 }
 
-export function toPublicIdeas(session: string, rows: IdeaRows, viewer: Viewer | null): Pick<IdeasView, 'ideas' | 'held'> {
+export function toPublicIdeas(session: string, rows: IdeaRows, viewer: Viewer | null, admin = false): Pick<IdeasView, 'ideas' | 'held'> {
   const me = viewer?.displayName ? personKey(viewer.displayName) : '';
   const ideas: PublicIdea[] = [];
   const held: IdeasView['held'] = [];
@@ -251,7 +264,9 @@ export function toPublicIdeas(session: string, rows: IdeaRows, viewer: Viewer | 
         clock: clock(v.t),
       })),
       quote: said.find((v) => v.quote && !v.unnamed)?.quote ?? null,
-      padHref: st.padHref ?? null,
+      padHref: st.padClosed ? null : (st.padHref ?? null),
+      version: st.padClosed ? 'closed' : !st.padHref && (idea.group === 'make' || st.started) ? 'coming' : null,
+      admin: admin ? { ownPad: Boolean(st.padSlug), failed: !st.padHref && Boolean(st.problem) } : null,
       outcome: st.outcome ?? null,
       notes: mine
         .filter((r) => r.kind === 'note')
@@ -308,6 +323,8 @@ export type IdeasDeps = {
   withdrawHelp: (session: string, ideaId: string, userId: string) => Promise<WriteResult>;
   hideResponse: (session: string, id: string, by: { userId: string; name: string }, reason: string) => Promise<WriteResult>;
   chooseVoice: (session: string, ideaId: string, person: string, choice: VoiceChoice['choice'] | null, by: string) => Promise<void>;
+  /** Opens or closes the pad on Gov Hub. False when Gov Hub did not do it. */
+  setPadOpen: (slug: string, open: boolean) => Promise<boolean>;
   saveStatus: (session: string, ideaId: string, status: IdeaStatus, by: string) => Promise<void>;
   allowHit: (key: string, max: number, windowMs: number) => boolean;
   now?: () => Date;
@@ -336,7 +353,7 @@ export async function ideasView(session: string, deps: IdeasDeps, viewer: Viewer
       council: Boolean(viewer) && deps.council().some((m) => m.userId === viewer?.userId),
       admin,
     },
-    ...toPublicIdeas(session, rows, viewer),
+    ...toPublicIdeas(session, rows, viewer, admin),
   };
 }
 
@@ -358,7 +375,7 @@ const RESULT: Record<Exclude<WriteResult, { ok: true }>['code'], [number, string
  *   note {name, body} | help {name} | unhelp | remove {id}                       anyone signed in, while open
  *   unname | takeback | restore                                                  the person credited (by account name)
  *   hide {id, reason} | hold {reason} | release                                  the council, or a site admin
- *   pad {href} | outcome {text}                                                  a site admin
+ *   start | closepad | openpad | pad {href} | outcome {text}                     a site admin
  */
 export async function handleIdeasPost(request: Request, session: string, deps: IdeasDeps): Promise<Response> {
   const times = deps.times(session);
@@ -381,6 +398,9 @@ export async function handleIdeasPost(request: Request, session: string, deps: I
   const action = String(body.action || '');
   const reasonOf = () => oneLine(body.reason);
   let result: WriteResult = { ok: true };
+  /** The pad follows its idea. Done before the change is saved, so a change is never shown while the pad stays open. */
+  const padFollows = async (open: boolean) => !status.padSlug || (await deps.setPadOpen(status.padSlug, open).catch(() => false));
+  const PAD_FAILED = 'Its pad could not be changed on Gov Hub, so nothing was changed. Try again in a minute.';
 
   if (action === 'note' || action === 'help') {
     if (!acceptsResponses(times, now)) return fail(409, 'This is not open for answers right now.', 'closed');
@@ -401,21 +421,37 @@ export async function handleIdeasPost(request: Request, session: string, deps: I
     if (!wanted || !idea.said.some((v) => personKey(v.name) === wanted)) {
       return fail(403, 'Your account carries a different name from the one here. Ask in the session chat below and the host will do it.', 'not_yours');
     }
-    await deps.chooseVoice(session, idea.id, wanted, action === 'unname' ? 'unnamed' : action === 'takeback' ? 'withdrawn' : null, viewer.userId);
+    const choice = action === 'unname' ? 'unnamed' : action === 'takeback' ? 'withdrawn' : null;
+    const after = [...rows.choices.filter((c) => c.ideaId !== idea.id || c.person !== wanted), ...(choice ? [{ ideaId: idea.id, person: wanted, choice } as VoiceChoice] : [])];
+    const [was, is] = [standing(idea, rows.choices).stays, standing(idea, after).stays];
+    if (was !== is && !(await padFollows(is && !status.held && !status.padClosed))) return fail(502, PAD_FAILED);
+    await deps.chooseVoice(session, idea.id, wanted, choice, viewer.userId);
   } else if (action === 'hide' || action === 'hold' || action === 'release') {
     if (!seat && !admin) return fail(403, 'Only the council or a site admin can do this.', 'not_member');
     const by = seat ?? { userId: viewer.userId, name: prefillName(viewer.displayName) ?? 'The host' };
     if (action === 'release') {
+      if (standing(idea, rows.choices).stays && !status.padClosed && !(await padFollows(true))) return fail(502, PAD_FAILED);
       await deps.saveStatus(session, idea.id, { ...status, held: undefined }, viewer.userId);
     } else {
       const reason = reasonOf();
       if (reason.length < LIMITS.reasonMin || reason.length > LIMITS.reason) return fail(400, 'Give a short reason. It is shown publicly.', 'invalid');
       if (action === 'hide') result = await deps.hideResponse(session, String(body.id || ''), by, reason);
+      else if (!(await padFollows(false))) return fail(502, PAD_FAILED);
       else await deps.saveStatus(session, idea.id, { ...status, held: { by: by.name, reason, at: now.toISOString() } }, viewer.userId);
     }
-  } else if (action === 'pad' || action === 'outcome') {
+  } else if (['start', 'closepad', 'openpad', 'pad', 'outcome'].includes(action)) {
     if (!admin) return fail(403, 'Only a site admin can do this.', 'not_member');
-    if (action === 'pad') {
+    if (action === 'start') {
+      if (status.padHref) return fail(409, 'This idea has a pad already.', 'already');
+      if (status.held || !standing(idea, rows.choices).stays) return fail(409, 'This idea is on hold.', 'closed');
+      await deps.saveStatus(session, idea.id, { ...status, started: now.toISOString(), tries: 0, problem: undefined }, viewer.userId);
+    } else if (action === 'closepad' || action === 'openpad') {
+      if (!status.padSlug) return fail(409, 'Claude opened no pad for this idea.', 'not_found');
+      if (action === 'openpad' && (status.held || !standing(idea, rows.choices).stays)) return fail(409, 'This idea is on hold.', 'closed');
+      if (!(await padFollows(action === 'openpad'))) return fail(502, PAD_FAILED);
+      await deps.saveStatus(session, idea.id, { ...status, padClosed: action === 'closepad' || undefined }, viewer.userId);
+    } else if (action === 'pad') {
+      if (status.padSlug) return fail(409, 'Claude’s own pad is linked here. Close it instead.', 'already');
       const raw = oneLine(body.href);
       const href = raw ? readPadHref(raw) : undefined;
       if (raw && !href) return fail(400, 'Give the open pad’s own address, not its test link.', 'invalid');

@@ -4,7 +4,7 @@
 Runs on box2 (no laptop). Reads Zoom's transcript (~/repos/dp-meeting-digest/in/<date>/transcript.vtt), asks Claude, on
 the owner's plan and with no tools, which ideas were raised and what can happen next with each, checks every quote word
 for word against that speaker's own turns, and posts what passes to POST {site}/api/internal/session-ideas. At most
-three are picked for a first version. This job sorts; it builds nothing, opens no pad and writes to nobody.
+three are picked for a first version, which first_versions.py then makes. This job only sorts, and writes to nobody.
 
   session_ideas.py --date 2027-01-04 [--dry-run] [--force] [--vtt PATH | --transcript-json PATH] [--model-output FILE]
   session_ideas.py --cron      # Mon 12:00 PT to Tue 23:59 PT: the latest Monday, if not done yet
@@ -45,13 +45,13 @@ def build_input(turns, earlier):
     return f'EARLIER IDEAS\n{ex}\n\nTRANSCRIPT\n{lines}\n'
 
 
-def ask_model(text):
+def ask_model(text, prompt='prompt.md'):
     """Claude with no tools, no settings and no connectors, on the plan: a paid key in the environment is dropped."""
     env = {k: v for k, v in os.environ.items() if not k.startswith('ANTHROPIC_') and k != 'METAWEB_OPS_SECRET'}
     with tempfile.TemporaryDirectory() as empty:
         r = subprocess.run(
             [CLAUDE, '-p', '--tools', '', '--setting-sources', '', '--strict-mcp-config', '--no-session-persistence',
-             '--output-format', 'text', '--system-prompt-file', os.path.join(HERE, 'prompt.md')],
+             '--output-format', 'text', '--system-prompt-file', os.path.join(HERE, prompt)],
             input=text, capture_output=True, text=True, timeout=1500, env=env, cwd=empty)
     if r.returncode != 0:
         raise RuntimeError(f'claude -p failed ({r.returncode}): {r.stderr.strip()[:300]}')
