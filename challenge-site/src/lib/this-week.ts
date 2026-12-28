@@ -1,5 +1,6 @@
 import { currentSession, type CurrentSession } from '@/lib/current-session';
 import { resolvedSessions } from '@/data/sessions/registry';
+import { sessionWeekLabel } from '@/lib/sessions/session-labels';
 import { phaseRows, type SessionOccurrence } from '@/lib/sessions/session-phases';
 import type { ThisWeekTone } from '@/lib/this-week-tones';
 
@@ -19,7 +20,7 @@ export type ThisWeekStatus = {
   tone: ThisWeekTone;
   /** Short tag for the header: "Vote open · 2 days", "Meets Mon 21 Dec". */
   tag: string;
-  /** Card eyebrow: "This week · voting is open". */
+  /** Card eyebrow: "This week · voting is open"; a week that is over gives its dates ("December 21–27 · the vote has closed"). */
   eyebrow: string;
   headline: string;
   /** One sentence on what to do now. */
@@ -67,6 +68,21 @@ function shortDay(iso: string): string {
   const day = d.toLocaleString('en-US', { day: 'numeric', timeZone: 'America/Los_Angeles' });
   const month = d.toLocaleString('en-US', { month: 'short', timeZone: 'America/Los_Angeles' });
   return `${weekday} ${day} ${month}`;
+}
+
+const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
+
+/** The Pacific clock at `d` as a number, so two moments a week apart compare by the clock across a daylight saving change. */
+function pacificClock(d: Date): number {
+  return Date.parse(`${d.toLocaleString('sv-SE', { timeZone: 'America/Los_Angeles' }).replace(' ', 'T')}Z`);
+}
+
+/**
+ * True once the next Monday's meeting time has come: `session` is then last week's. The page can still be on it,
+ * because the new session takes over only when its own page is released, after its meeting (Daveed, 28 Dec 2026).
+ */
+function weekIsOver(session: CurrentSession, now: Date): boolean {
+  return pacificClock(now) - pacificClock(new Date(session.startsAt)) >= WEEK_MS;
 }
 
 function sessionFor(href: string, sessions: readonly SessionWithBallot[]): SessionWithBallot | undefined {
@@ -126,12 +142,15 @@ export function thisWeekFrom(session: CurrentSession, resolved: SessionWithBallo
     };
   }
   if (phase === 'Decision recorded' || phase === 'Implementation and follow-up' || (closes && t >= Date.parse(closes))) {
+    const over = weekIsOver(session, now);
     return {
       ...base,
       tone: 'results',
       tag: 'Results in',
-      eyebrow: 'This week · the vote has closed',
-      detail: 'See what passed. The results are read out at the next Monday session.',
+      eyebrow: `${over ? sessionWeekLabel(session.date) : 'This week'} · the vote has closed`,
+      detail: over
+        ? 'See what passed. The results are on the session page.'
+        : 'See what passed. The results are read out at the next Monday session.',
       ctaLabel: 'See the results',
       ctaHref: `${session.href}#vote`,
       until: null,

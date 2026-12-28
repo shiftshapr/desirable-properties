@@ -4,6 +4,17 @@
   "site": "desirableproperties.org",
   "entries": [
     {
+      "id": "this-week-past-week-label-2026-12-28",
+      "date": "2026-12-28",
+      "status": "open",
+      "title": "Last week's vote no longer says \"This week\"",
+      "summary": "After a Monday meeting, the This week card can still show the week before until the new session's page is up. From the meeting's start it now gives that week's dates, for example \"December 21–27 · the vote has closed\", and says that the results are on the session page. It no longer says that they will be read out at the next Monday session. The home page shows the same card.",
+      "changes": [
+        "challenge-site/src/lib/this-week.ts",
+        "challenge-site/scripts/site-nav.test.mjs"
+      ]
+    },
+    {
       "id": "session-ideas-first-versions-2026-12-28",
       "date": "2026-12-28",
       "status": "open",
