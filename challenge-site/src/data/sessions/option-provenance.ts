@@ -19,6 +19,10 @@ import type { OptionProvenance } from '@/lib/sessions/option-provenance-core';
  * 21 Dec: the 14 Dec options carry their published outcomes (2026-12-14-results.json); the 21 Dec session added its
  * draft ballot, the decision in the room and the raised ideas by hand.
  *
+ * 28 Dec: the 21 Dec options carry their published outcomes (2026-12-21-results.json: 17 voters, quorum 19, both
+ * questions below quorum and carried on); 21 Dec question 1 is Phahsa's proposal (the host's correction of 22 Dec); the
+ * 28 Dec session added its draft ballot (two carried-over questions and two new ones) and the raised ideas by hand.
+ *
  * Real names only. Seconders need evidence; "support" means someone spoke for the option without seconding it.
  */
 export const OPTION_PROVENANCE: readonly OptionProvenance[] = [
@@ -3583,23 +3587,23 @@ export const OPTION_PROVENANCE: readonly OptionProvenance[] = [
     "questionText": "Should we make our weekly session cycle (the session page, the community review, council screening and the vote) available as open source, so members can bring it to other communities they belong to and practise with it there?",
     "option": "yes",
     "optionLabel": "Yes",
-    "origin": "host",
-    "proposer": "Daveed Benjamin",
+    "origin": "participant",
+    "proposer": "Phahsa",
     "proposerEvidence": {
       "kind": "transcript",
       "session": "listening-2026-12-21",
-      "at": "01:25:25",
-      "quote": "put out a open source"
+      "at": "01:23:52",
+      "quote": "Could I bring this tool"
     },
     "contributors": [
       {
-        "name": "Phahsa",
-        "what": "Asked whether members could bring the tool into a community they belong to and practise voting with it there",
+        "name": "Daveed Benjamin",
+        "what": "Offered an open-source repository other groups could use, and put it to the room for a second",
         "evidence": {
           "kind": "transcript",
           "session": "listening-2026-12-21",
-          "at": "01:23:52",
-          "quote": "Could I bring this tool"
+          "at": "01:25:25",
+          "quote": "put out a open source"
         }
       },
       {
@@ -3635,9 +3639,14 @@ export const OPTION_PROVENANCE: readonly OptionProvenance[] = [
         }
       }
     ],
-    "status": "on_draft_ballot",
-    "outcome": null,
-    "notes": "Grew out of Phahsa’s question (01:23:52) and Stefan Berres’s point in Room 2; the host made it a proposal for this week’s ballot and asked “Does anyone wanna second it?”. Deepi’s seconded.json also has Daveed Benjamin as proposer and Stefan Berres as seconder. Right after the second, Zoom heard Phahsa (“I’m checking that”) and Lord M.E.G.A Zion (“Bye”), and the host said “we got seconds and thirds”; those lines are unclear, so they are not counted as seconds (host to confirm)."
+    "status": "below_quorum",
+    "outcome": {
+      "votes": 15,
+      "ballots": 17,
+      "abstain": 1,
+      "result": "below_quorum"
+    },
+    "notes": "Proposed by Phahsa (host’s correction of the draft, 22 Dec: “the open source question is Phahsa’s proposal”); the host offered an open-source repository for it and asked “Does anyone wanna second it?”. Grew out of Phahsa’s question (01:23:52) and Stefan Berres’s point in Room 2. Deepi’s seconded.json has Daveed Benjamin as proposer; the host’s correction is followed. Right after the second, Zoom heard Phahsa (“I’m checking that”) and Lord M.E.G.A Zion (“Bye”), and the host said “we got seconds and thirds”; those lines are unclear, so they are not counted as seconds. Below quorum (17 voted, 19 needed): carried on to the 28 Dec draft ballot as question 1."
   },
   {
     "id": "listening-2026-12-21/q1/no",
@@ -3653,9 +3662,14 @@ export const OPTION_PROVENANCE: readonly OptionProvenance[] = [
     "proposer": null,
     "proposerEvidence": null,
     "seconders": [],
-    "status": "on_draft_ballot",
-    "outcome": null,
-    "notes": "The standard \"No\" of a Yes/No question; nobody proposes it."
+    "status": "below_quorum",
+    "outcome": {
+      "votes": 1,
+      "ballots": 17,
+      "abstain": 1,
+      "result": "below_quorum"
+    },
+    "notes": "The standard \"No\" of a Yes/No question; nobody proposes it. Below quorum: carried on to the 28 Dec draft ballot."
   },
   {
     "id": "listening-2026-12-21/q2/yes",
@@ -3677,6 +3691,17 @@ export const OPTION_PROVENANCE: readonly OptionProvenance[] = [
     },
     "seconders": [
       {
+        "name": "Leandra Preston",
+        "kind": "second",
+        "evidence": {
+          "kind": "source",
+          "label": "Seconded on the 21 Dec session page during the review (public seconds API)",
+          "file": "src/data/sessions/2026-12-21-results.json",
+          "at": "2026-12-22T23:02:37Z",
+          "quote": "Leandra Preston"
+        }
+      },
+      {
         "name": "Lord M.E.G.A Zion",
         "kind": "support",
         "evidence": {
@@ -3687,9 +3712,14 @@ export const OPTION_PROVENANCE: readonly OptionProvenance[] = [
         }
       }
     ],
-    "status": "on_draft_ballot",
-    "outcome": null,
-    "notes": "No one said they seconded it; the host said it could be a proposal and invited a second in the meeting or on the session page (01:23:34). Deepi’s seconded.json agrees. Phahsa added the list of what we need AI for and what we need people for (01:22:04)."
+    "status": "below_quorum",
+    "outcome": {
+      "votes": 14,
+      "ballots": 17,
+      "abstain": 0,
+      "result": "below_quorum"
+    },
+    "notes": "No one said they seconded it; the host said it could be a proposal and invited a second in the meeting or on the session page (01:23:34). Deepi’s seconded.json agrees. Phahsa added the list of what we need AI for and what we need people for (01:22:04). Seconded on the session page during the review by Leandra Preston (and by one account with no public name), so it went to screening and the ballot. Below quorum (17 voted, 19 needed): carried on to the 28 Dec draft ballot as question 2."
   },
   {
     "id": "listening-2026-12-21/q2/no",
@@ -3705,9 +3735,14 @@ export const OPTION_PROVENANCE: readonly OptionProvenance[] = [
     "proposer": null,
     "proposerEvidence": null,
     "seconders": [],
-    "status": "on_draft_ballot",
-    "outcome": null,
-    "notes": "The standard \"No\" of a Yes/No question; nobody proposes it."
+    "status": "below_quorum",
+    "outcome": {
+      "votes": 3,
+      "ballots": 17,
+      "abstain": 0,
+      "result": "below_quorum"
+    },
+    "notes": "The standard \"No\" of a Yes/No question; nobody proposes it. Below quorum: carried on to the 28 Dec draft ballot."
   },
   {
     "id": "listening-2026-12-21/decided/book-club-next-week",
@@ -3970,5 +4005,693 @@ export const OPTION_PROVENANCE: readonly OptionProvenance[] = [
     "status": "proposed",
     "outcome": null,
     "notes": "The host asked for a written budget proposal for the next meeting (01:36:52); not counted as support. Not a ballot option."
+  },
+  {
+    "id": "listening-2026-12-28/q1/yes",
+    "session": "listening-2026-12-28",
+    "sessionLabel": "28 Dec 2026: Year in retrospect",
+    "sessionHref": "/events/listening-2026-12-28",
+    "question": "q1",
+    "questionN": 1,
+    "questionText": "Should we make our weekly session cycle (the session page, the community review, council screening and the vote) available as open source, so members can bring it to other communities they belong to and practise with it there?",
+    "option": "yes",
+    "optionLabel": "Yes",
+    "origin": "participant",
+    "proposer": "Phahsa",
+    "proposerEvidence": {
+      "kind": "transcript",
+      "session": "listening-2026-12-21",
+      "at": "01:23:52",
+      "quote": "Could I bring this tool"
+    },
+    "presentedBy": {
+      "name": "Daveed Benjamin",
+      "evidence": {
+        "kind": "transcript",
+        "session": "listening-2026-12-28",
+        "at": "01:03:44",
+        "quote": "These questions will carry over to next week"
+      }
+    },
+    "contributors": [
+      {
+        "name": "Daveed Benjamin",
+        "what": "On 21 Dec, offered an open-source repository other groups could use",
+        "evidence": {
+          "kind": "transcript",
+          "session": "listening-2026-12-21",
+          "at": "01:25:25",
+          "quote": "put out a open source"
+        }
+      },
+      {
+        "name": "Joel Okomoli",
+        "what": "Asked whether it shares our method or our content; the host: the process and the code, not our content (01:11:13)",
+        "evidence": {
+          "kind": "transcript",
+          "session": "listening-2026-12-28",
+          "at": "01:10:06",
+          "quote": "My question: question one had me thinking"
+        }
+      }
+    ],
+    "seconders": [
+      {
+        "name": "Stefan Berres",
+        "kind": "second",
+        "evidence": {
+          "kind": "transcript",
+          "session": "listening-2026-12-21",
+          "at": "01:26:44",
+          "quote": "Yes, I will second it"
+        }
+      },
+      {
+        "name": "Lord M.E.G.A Zion",
+        "kind": "support",
+        "evidence": {
+          "kind": "transcript",
+          "session": "listening-2026-12-21",
+          "at": "01:24:28",
+          "quote": "That’s good. I like that."
+        }
+      }
+    ],
+    "status": "on_draft_ballot",
+    "outcome": null,
+    "notes": "Carried over from the 21 Dec ballot (question 1), which fell short of quorum: 15 Yes, 1 No, 1 Abstain of 17 voters, 19 needed (2026-12-21-results.json). The quorum rule carries a question below quorum on to the next week; the host said these would carry over (01:03:44). Worded exactly as on 21 Dec."
+  },
+  {
+    "id": "listening-2026-12-28/q1/no",
+    "session": "listening-2026-12-28",
+    "sessionLabel": "28 Dec 2026: Year in retrospect",
+    "sessionHref": "/events/listening-2026-12-28",
+    "question": "q1",
+    "questionN": 1,
+    "questionText": "Should we make our weekly session cycle (the session page, the community review, council screening and the vote) available as open source, so members can bring it to other communities they belong to and practise with it there?",
+    "option": "no",
+    "optionLabel": "No",
+    "origin": "standard",
+    "proposer": null,
+    "proposerEvidence": null,
+    "seconders": [],
+    "status": "on_draft_ballot",
+    "outcome": null,
+    "notes": "The standard \"No\" of a Yes/No question; nobody proposes it."
+  },
+  {
+    "id": "listening-2026-12-28/q2/yes",
+    "session": "listening-2026-12-28",
+    "sessionLabel": "28 Dec 2026: Year in retrospect",
+    "sessionHref": "/events/listening-2026-12-28",
+    "question": "q2",
+    "questionN": 2,
+    "questionText": "Should we set measurable goals for the weekly cycle, with benchmarks we check at each retrospective, and a list of what we need AI for and what we need people for?",
+    "option": "yes",
+    "optionLabel": "Yes",
+    "origin": "participant",
+    "proposer": "Phahsa",
+    "proposerEvidence": {
+      "kind": "transcript",
+      "session": "listening-2026-12-21",
+      "at": "01:20:59",
+      "quote": "Determining what works"
+    },
+    "presentedBy": {
+      "name": "Daveed Benjamin",
+      "evidence": {
+        "kind": "transcript",
+        "session": "listening-2026-12-28",
+        "at": "01:03:44",
+        "quote": "These questions will carry over to next week"
+      }
+    },
+    "seconders": [
+      {
+        "name": "Leandra Preston",
+        "kind": "second",
+        "evidence": {
+          "kind": "source",
+          "label": "Seconded on the 21 Dec session page during the review (public seconds API)",
+          "file": "src/data/sessions/2026-12-21-results.json",
+          "at": "2026-12-22T23:02:37Z",
+          "quote": "Leandra Preston"
+        }
+      },
+      {
+        "name": "Lord M.E.G.A Zion",
+        "kind": "support",
+        "evidence": {
+          "kind": "transcript",
+          "session": "listening-2026-12-21",
+          "at": "01:24:28",
+          "quote": "What is the measure of outcomes"
+        }
+      }
+    ],
+    "status": "on_draft_ballot",
+    "outcome": null,
+    "notes": "Carried over from the 21 Dec ballot (question 2), which fell short of quorum: 14 Yes, 3 No of 17 voters, 19 needed (2026-12-21-results.json). Seconded on the 21 Dec session page by Leandra Preston. The host said these would carry over (01:03:44). Worded exactly as on 21 Dec."
+  },
+  {
+    "id": "listening-2026-12-28/q2/no",
+    "session": "listening-2026-12-28",
+    "sessionLabel": "28 Dec 2026: Year in retrospect",
+    "sessionHref": "/events/listening-2026-12-28",
+    "question": "q2",
+    "questionN": 2,
+    "questionText": "Should we set measurable goals for the weekly cycle, with benchmarks we check at each retrospective, and a list of what we need AI for and what we need people for?",
+    "option": "no",
+    "optionLabel": "No",
+    "origin": "standard",
+    "proposer": null,
+    "proposerEvidence": null,
+    "seconders": [],
+    "status": "on_draft_ballot",
+    "outcome": null,
+    "notes": "The standard \"No\" of a Yes/No question; nobody proposes it."
+  },
+  {
+    "id": "listening-2026-12-28/q3/yes",
+    "session": "listening-2026-12-28",
+    "sessionLabel": "28 Dec 2026: Year in retrospect",
+    "sessionHref": "/events/listening-2026-12-28",
+    "question": "q3",
+    "questionN": 3,
+    "questionText": "Should we make it a January objective to set out a first working set of roles (a taxonomy that can be amended later), compiled as a living document from this session’s discussion and brought back to the group to iterate on?",
+    "option": "yes",
+    "optionLabel": "Yes",
+    "origin": "participant",
+    "proposer": "Benn Konsynski",
+    "proposerEvidence": {
+      "kind": "transcript",
+      "session": "listening-2026-12-28",
+      "at": "01:02:56",
+      "quote": "I was agreeing with the point of a January objective"
+    },
+    "contributors": [
+      {
+        "name": "Daveed Benjamin",
+        "what": "Suggested roles as a January priority, with a mix of set and new roles, and is preparing a roles pad",
+        "evidence": {
+          "kind": "transcript",
+          "session": "listening-2026-12-28",
+          "at": "01:00:35",
+          "quote": "make this a priority for January"
+        }
+      },
+      {
+        "name": "Rick Botelho",
+        "what": "A living document compiled from the AI analysis of this meeting, brought back to iterate on",
+        "evidence": {
+          "kind": "transcript",
+          "session": "listening-2026-12-28",
+          "at": "01:03:25",
+          "quote": "as a living document"
+        }
+      }
+    ],
+    "seconders": [
+      {
+        "name": "Rick Botelho",
+        "kind": "second",
+        "evidence": {
+          "kind": "transcript",
+          "session": "listening-2026-12-28",
+          "at": "01:03:25",
+          "quote": "Yes, I’d like to second that"
+        }
+      }
+    ],
+    "status": "on_draft_ballot",
+    "outcome": null,
+    "notes": "Benn Konsynski said this agreed with the host’s point about a January objective; the host answered “That sounds like a proposal to me. Does someone want to second that?” (01:03:16). Rick Botelho seconded it with the living-document addition, and Benn Konsynski accepted it (01:03:43). Deepi did not join this meeting, so there is no seconded.json to compare."
+  },
+  {
+    "id": "listening-2026-12-28/q3/no",
+    "session": "listening-2026-12-28",
+    "sessionLabel": "28 Dec 2026: Year in retrospect",
+    "sessionHref": "/events/listening-2026-12-28",
+    "question": "q3",
+    "questionN": 3,
+    "questionText": "Should we make it a January objective to set out a first working set of roles (a taxonomy that can be amended later), compiled as a living document from this session’s discussion and brought back to the group to iterate on?",
+    "option": "no",
+    "optionLabel": "No",
+    "origin": "standard",
+    "proposer": null,
+    "proposerEvidence": null,
+    "seconders": [],
+    "status": "on_draft_ballot",
+    "outcome": null,
+    "notes": "The standard \"No\" of a Yes/No question; nobody proposes it."
+  },
+  {
+    "id": "listening-2026-12-28/q4/yes",
+    "session": "listening-2026-12-28",
+    "sessionLabel": "28 Dec 2026: Year in retrospect",
+    "sessionHref": "/events/listening-2026-12-28",
+    "question": "q4",
+    "questionN": 4,
+    "questionText": "Should we remove the quorum requirement from our ballots, so that each question is decided by the votes cast, however many people vote?",
+    "option": "yes",
+    "optionLabel": "Yes",
+    "origin": "participant",
+    "proposer": "Rick Botelho",
+    "proposerEvidence": {
+      "kind": "transcript",
+      "session": "listening-2026-12-28",
+      "at": "01:08:38",
+      "quote": "Then I would like to propose that we have a vote on abolishing the quorum requirement"
+    },
+    "contributors": [
+      {
+        "name": "Stefan Berres",
+        "what": "What matters is not the quorum but whether enough of those voting yes will help carry it out",
+        "evidence": {
+          "kind": "transcript",
+          "session": "listening-2026-12-28",
+          "at": "01:07:19",
+          "quote": "I would not only ask those"
+        }
+      }
+    ],
+    "seconders": [],
+    "status": "on_draft_ballot",
+    "outcome": null,
+    "notes": "No one said they seconded it. The host said “I took what you said about the quorum as being a second to what Rick said” to Joel Okomoli (01:12:25), but Joel Okomoli only agreed in part and argued for giving it time and keeping a threshold (01:10:06, 01:13:56), so no second is recorded and the draft question waits for a second during the review (host to confirm with Joel Okomoli). Governs the quorum setting: if it passes, no quorum."
+  },
+  {
+    "id": "listening-2026-12-28/q4/no",
+    "session": "listening-2026-12-28",
+    "sessionLabel": "28 Dec 2026: Year in retrospect",
+    "sessionHref": "/events/listening-2026-12-28",
+    "question": "q4",
+    "questionN": 4,
+    "questionText": "Should we remove the quorum requirement from our ballots, so that each question is decided by the votes cast, however many people vote?",
+    "option": "no",
+    "optionLabel": "No",
+    "origin": "standard",
+    "proposer": null,
+    "proposerEvidence": null,
+    "seconders": [],
+    "status": "on_draft_ballot",
+    "outcome": null,
+    "notes": "The standard \"No\" of a Yes/No question; nobody proposes it."
+  },
+  {
+    "id": "listening-2026-12-28/raised/year-in-review-summary",
+    "session": "listening-2026-12-28",
+    "sessionLabel": "28 Dec 2026: Year in retrospect",
+    "sessionHref": "/events/listening-2026-12-28",
+    "question": "raised",
+    "questionN": null,
+    "questionText": "Raised, not on the draft ballot",
+    "option": "year-in-review-summary",
+    "optionLabel": "A short, benefit-focused executive summary of the year for newcomers, with a second document for the details",
+    "origin": "participant",
+    "proposer": "Rick Botelho",
+    "proposerEvidence": {
+      "kind": "transcript",
+      "session": "listening-2026-12-28",
+      "at": "00:27:34",
+      "quote": "I have a suggestion, because"
+    },
+    "seconders": [
+      {
+        "name": "Daveed Benjamin",
+        "kind": "support",
+        "evidence": {
+          "kind": "transcript",
+          "session": "listening-2026-12-28",
+          "at": "00:28:44",
+          "quote": "Point well taken"
+        }
+      }
+    ],
+    "status": "proposed",
+    "outcome": null,
+    "notes": "The host agreed to put a year-in-review page together before the end of the year (00:28:44, 00:29:18): a follow-up, not a ballot option."
+  },
+  {
+    "id": "listening-2026-12-28/raised/professional-development",
+    "session": "listening-2026-12-28",
+    "sessionLabel": "28 Dec 2026: Year in retrospect",
+    "sessionHref": "/events/listening-2026-12-28",
+    "question": "raised",
+    "questionN": null,
+    "questionText": "Raised, not on the draft ballot",
+    "option": "professional-development",
+    "optionLabel": "A professional development series (for example on using Canopi well) as an attractor",
+    "origin": "participant",
+    "proposer": "Rick Botelho",
+    "proposerEvidence": {
+      "kind": "transcript",
+      "session": "listening-2026-12-28",
+      "at": "00:33:15",
+      "quote": "One thing you could offer people"
+    },
+    "seconders": [
+      {
+        "name": "Daveed Benjamin",
+        "kind": "support",
+        "evidence": {
+          "kind": "transcript",
+          "session": "listening-2026-12-28",
+          "at": "00:34:02",
+          "quote": "Absolutely. I’m playing with that idea"
+        }
+      }
+    ],
+    "status": "proposed",
+    "outcome": null,
+    "notes": "The host is trying one-page learning pads. Not a ballot option."
+  },
+  {
+    "id": "listening-2026-12-28/raised/roles-co-design",
+    "session": "listening-2026-12-28",
+    "sessionLabel": "28 Dec 2026: Year in retrospect",
+    "sessionHref": "/events/listening-2026-12-28",
+    "question": "raised",
+    "questionN": null,
+    "questionText": "Raised, not on the draft ballot",
+    "option": "roles-co-design",
+    "optionLabel": "A session where everyone co-designs the language of roles",
+    "origin": "participant",
+    "proposer": "Rick Botelho",
+    "proposerEvidence": {
+      "kind": "transcript",
+      "session": "listening-2026-12-28",
+      "at": "00:40:11",
+      "quote": "You could have a session where you involve everyone"
+    },
+    "seconders": [
+      {
+        "name": "Phahsa",
+        "kind": "support",
+        "evidence": {
+          "kind": "transcript",
+          "session": "listening-2026-12-28",
+          "at": "00:45:27",
+          "quote": "And I like what you said about having workshops"
+        }
+      }
+    ],
+    "status": "proposed",
+    "outcome": null,
+    "notes": "Part of the roles discussion; question 3 covers a first working set of roles. Not a ballot option."
+  },
+  {
+    "id": "listening-2026-12-28/raised/governance-council-role",
+    "session": "listening-2026-12-28",
+    "sessionLabel": "28 Dec 2026: Year in retrospect",
+    "sessionHref": "/events/listening-2026-12-28",
+    "question": "raised",
+    "questionN": null,
+    "questionText": "Raised, not on the draft ballot",
+    "option": "governance-council-role",
+    "optionLabel": "A governance council at the centre of the roles: committed people for an agreed block of time",
+    "origin": "participant",
+    "proposer": "Rick Botelho",
+    "proposerEvidence": {
+      "kind": "transcript",
+      "session": "listening-2026-12-28",
+      "at": "00:43:30",
+      "quote": "One that I think should be in the center is the governance council"
+    },
+    "seconders": [],
+    "status": "proposed",
+    "outcome": null,
+    "notes": "Not a ballot option."
+  },
+  {
+    "id": "listening-2026-12-28/raised/meta-network-council",
+    "session": "listening-2026-12-28",
+    "sessionLabel": "28 Dec 2026: Year in retrospect",
+    "sessionHref": "/events/listening-2026-12-28",
+    "question": "raised",
+    "questionN": null,
+    "questionText": "Raised, not on the draft ballot",
+    "option": "meta-network-council",
+    "optionLabel": "A meta-network council of liaisons to other networks and organizations",
+    "origin": "participant",
+    "proposer": "Rick Botelho",
+    "proposerEvidence": {
+      "kind": "transcript",
+      "session": "listening-2026-12-28",
+      "at": "00:46:15",
+      "quote": "have a meta-network council"
+    },
+    "seconders": [],
+    "status": "proposed",
+    "outcome": null,
+    "notes": "Not a ballot option."
+  },
+  {
+    "id": "listening-2026-12-28/raised/roles-session-survey",
+    "session": "listening-2026-12-28",
+    "sessionLabel": "28 Dec 2026: Year in retrospect",
+    "sessionHref": "/events/listening-2026-12-28",
+    "question": "raised",
+    "questionN": null,
+    "questionText": "Raised, not on the draft ballot",
+    "option": "roles-session-survey",
+    "optionLabel": "A session, or a survey, where people choose their roles, perhaps with a new version of the rings diagram",
+    "origin": "participant",
+    "proposer": "Salwa El Mais",
+    "proposerEvidence": {
+      "kind": "transcript",
+      "session": "listening-2026-12-28",
+      "at": "00:57:13",
+      "quote": "Salwa said, let’s make a session"
+    },
+    "presentedBy": {
+      "name": "Daveed Benjamin",
+      "evidence": {
+        "kind": "transcript",
+        "session": "listening-2026-12-28",
+        "at": "00:57:13",
+        "quote": "Salwa said, let’s make a session"
+      }
+    },
+    "seconders": [],
+    "status": "proposed",
+    "outcome": null,
+    "notes": "Written in the Zoom chat, which did not arrive as a file; known only from the host reading it out (00:57:13). Not a ballot option."
+  },
+  {
+    "id": "listening-2026-12-28/raised/three-per-role",
+    "session": "listening-2026-12-28",
+    "sessionLabel": "28 Dec 2026: Year in retrospect",
+    "sessionHref": "/events/listening-2026-12-28",
+    "question": "raised",
+    "questionN": null,
+    "questionText": "Raised, not on the draft ballot",
+    "option": "three-per-role",
+    "optionLabel": "Three people share each role, taking turns and keeping the load light",
+    "origin": "host",
+    "proposer": "Daveed Benjamin",
+    "proposerEvidence": {
+      "kind": "transcript",
+      "session": "listening-2026-12-28",
+      "at": "01:00:35",
+      "quote": "any role could have three people"
+    },
+    "seconders": [
+      {
+        "name": "Rick Botelho",
+        "kind": "support",
+        "evidence": {
+          "kind": "transcript",
+          "session": "listening-2026-12-28",
+          "at": "01:02:14",
+          "quote": "I think it’s a brilliant idea to have cells"
+        }
+      }
+    ],
+    "status": "proposed",
+    "outcome": null,
+    "notes": "An idea from earlier in the year, recalled by the host. Not a ballot option."
+  },
+  {
+    "id": "listening-2026-12-28/raised/yes-and-help",
+    "session": "listening-2026-12-28",
+    "sessionLabel": "28 Dec 2026: Year in retrospect",
+    "sessionHref": "/events/listening-2026-12-28",
+    "question": "raised",
+    "questionN": null,
+    "questionText": "Raised, not on the draft ballot",
+    "option": "yes-and-help",
+    "optionLabel": "When voting Yes, a way to say “yes, and I will help carry it out”",
+    "origin": "participant",
+    "proposer": "Stefan Berres",
+    "proposerEvidence": {
+      "kind": "transcript",
+      "session": "listening-2026-12-28",
+      "at": "01:07:19",
+      "quote": "also ask those who said yes how they would help implement it"
+    },
+    "seconders": [
+      {
+        "name": "Daveed Benjamin",
+        "kind": "support",
+        "evidence": {
+          "kind": "transcript",
+          "session": "listening-2026-12-28",
+          "at": "01:07:43",
+          "quote": "I think that’s an editorial thing"
+        }
+      }
+    ],
+    "status": "proposed",
+    "outcome": null,
+    "notes": "The host called it editorial and said we can add it (01:07:43): a follow-up, not a ballot option."
+  },
+  {
+    "id": "listening-2026-12-28/raised/no-voters-why",
+    "session": "listening-2026-12-28",
+    "sessionLabel": "28 Dec 2026: Year in retrospect",
+    "sessionHref": "/events/listening-2026-12-28",
+    "question": "raised",
+    "questionN": null,
+    "questionText": "Raised, not on the draft ballot",
+    "option": "no-voters-why",
+    "optionLabel": "Invite people who vote No to say why (optional)",
+    "origin": "participant",
+    "proposer": "Rick Botelho",
+    "proposerEvidence": {
+      "kind": "transcript",
+      "session": "listening-2026-12-28",
+      "at": "01:06:18",
+      "quote": "when somebody says no, also ask them why"
+    },
+    "seconders": [
+      {
+        "name": "Daveed Benjamin",
+        "kind": "support",
+        "evidence": {
+          "kind": "transcript",
+          "session": "listening-2026-12-28",
+          "at": "01:07:43",
+          "quote": "we can implement those"
+        }
+      }
+    ],
+    "status": "proposed",
+    "outcome": null,
+    "notes": "The host called it editorial and said we can add it (01:07:43): a follow-up, not a ballot option."
+  },
+  {
+    "id": "listening-2026-12-28/raised/learning-design-council",
+    "session": "listening-2026-12-28",
+    "sessionLabel": "28 Dec 2026: Year in retrospect",
+    "sessionHref": "/events/listening-2026-12-28",
+    "question": "raised",
+    "questionN": null,
+    "questionText": "Raised, not on the draft ballot",
+    "option": "learning-design-council",
+    "optionLabel": "A learning design council of six to ten people who plan the learning experience with the host before major events",
+    "origin": "participant",
+    "proposer": "Rick Botelho",
+    "proposerEvidence": {
+      "kind": "transcript",
+      "session": "listening-2026-12-28",
+      "at": "01:08:38",
+      "quote": "a small cadre of maybe six to ten people"
+    },
+    "seconders": [],
+    "status": "proposed",
+    "outcome": null,
+    "notes": "The host answered “Sounds good” (01:09:57) to the whole turn, which also held the quorum proposal; not counted as support. Not a ballot option."
+  },
+  {
+    "id": "listening-2026-12-28/raised/engagement-repository",
+    "session": "listening-2026-12-28",
+    "sessionLabel": "28 Dec 2026: Year in retrospect",
+    "sessionHref": "/events/listening-2026-12-28",
+    "question": "raised",
+    "questionN": null,
+    "questionText": "Raised, not on the draft ballot",
+    "option": "engagement-repository",
+    "optionLabel": "A repository that tracks engagement and contributions, including engagement in each role",
+    "origin": "participant",
+    "proposer": "Phahsa",
+    "proposerEvidence": {
+      "kind": "transcript",
+      "session": "listening-2026-12-28",
+      "at": "01:20:35",
+      "quote": "I think there should be a repository to track engagement"
+    },
+    "seconders": [
+      {
+        "name": "Daveed Benjamin",
+        "kind": "support",
+        "evidence": {
+          "kind": "transcript",
+          "session": "listening-2026-12-28",
+          "at": "01:22:24",
+          "quote": "Let’s make sure that happens"
+        }
+      }
+    ],
+    "status": "proposed",
+    "outcome": null,
+    "notes": "The host will audit what is captured today (01:22:24): a follow-up, not a ballot option."
+  },
+  {
+    "id": "listening-2026-12-28/raised/examples-case-studies",
+    "session": "listening-2026-12-28",
+    "sessionLabel": "28 Dec 2026: Year in retrospect",
+    "sessionHref": "/events/listening-2026-12-28",
+    "question": "raised",
+    "questionN": null,
+    "questionText": "Raised, not on the draft ballot",
+    "option": "examples-case-studies",
+    "optionLabel": "Collect examples, instances and case studies as a sidebar to the vocabulary and the glossary",
+    "origin": "participant",
+    "proposer": "Benn Konsynski",
+    "proposerEvidence": {
+      "kind": "transcript",
+      "session": "listening-2026-12-28",
+      "at": "01:27:52",
+      "quote": "We might collect instances, examples and fragments"
+    },
+    "seconders": [
+      {
+        "name": "Leandra Preston",
+        "kind": "support",
+        "evidence": {
+          "kind": "transcript",
+          "session": "listening-2026-12-28",
+          "at": "01:28:44",
+          "quote": "The examples all seem valuable"
+        }
+      }
+    ],
+    "status": "proposed",
+    "outcome": null,
+    "notes": "Listed under open questions. Not a ballot option."
+  },
+  {
+    "id": "listening-2026-12-28/raised/canopi-registered-vote",
+    "session": "listening-2026-12-28",
+    "sessionLabel": "28 Dec 2026: Year in retrospect",
+    "sessionHref": "/events/listening-2026-12-28",
+    "question": "raised",
+    "questionN": null,
+    "questionText": "Raised, not on the draft ballot",
+    "option": "canopi-registered-vote",
+    "optionLabel": "Anyone registered on Canopi can vote",
+    "origin": "participant",
+    "proposer": "Rick Botelho",
+    "proposerEvidence": {
+      "kind": "transcript",
+      "session": "listening-2026-12-28",
+      "at": "01:19:04",
+      "quote": "if you registered on Canopi, you can vote"
+    },
+    "seconders": [],
+    "status": "proposed",
+    "outcome": null,
+    "notes": "The host said that is roughly how it works now (01:19:14). Not a ballot option."
   }
 ];

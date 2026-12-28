@@ -1,0 +1,676 @@
+{
+ "source": "Zoom’s own meeting transcript of 28 December 2026 (about 91 minutes), timeline of Zoom’s meeting transcript. Speakers as Zoom named them, with real names (Leandra (Lela) Preston as Leandra Preston). Deepi did not join this meeting, so there are no live notes.",
+ "duration": 5462,
+ "sections": [
+  {
+   "t": 755,
+   "title": "Welcome, and today’s agenda"
+  },
+  {
+   "t": 961,
+   "title": "The year in retrospect: 2026 month by month"
+  },
+  {
+   "t": 1268,
+   "title": "Metaweb certification: more ways in"
+  },
+  {
+   "t": 1483,
+   "title": "Canopi accounts and a year of commits"
+  },
+  {
+   "t": 1654,
+   "title": "A benefits-first year in review, to attract newcomers"
+  },
+  {
+   "t": 1791,
+   "title": "The tools behind the work, and professional development"
+  },
+  {
+   "t": 2145,
+   "title": "The Zoom passcode"
+  },
+  {
+   "t": 2219,
+   "title": "Roles: Hilda Campbell’s rings of participation"
+  },
+  {
+   "t": 2610,
+   "title": "Many roles, a governance council, and lurkers"
+  },
+  {
+   "t": 2869,
+   "title": "Democracy, sociocracy and consent"
+  },
+  {
+   "t": 3433,
+   "title": "Choosing roles: a session, a survey, open roles"
+  },
+  {
+   "t": 3635,
+   "title": "Three people per role, and a January roles taxonomy"
+  },
+  {
+   "t": 3824,
+   "title": "The 21 December ballot: short of quorum"
+  },
+  {
+   "t": 3954,
+   "title": "Should we keep a quorum?"
+  },
+  {
+   "t": 4206,
+   "title": "Open source: the process, not our content"
+  },
+  {
+   "t": 4672,
+   "title": "Membership and who votes"
+  },
+  {
+   "t": 4835,
+   "title": "Tracking engagement"
+  },
+  {
+   "t": 4997,
+   "title": "What still needs follow-up"
+  },
+  {
+   "t": 5262,
+   "title": "Collecting examples and case studies"
+  },
+  {
+   "t": 5374,
+   "title": "Close"
+  }
+ ],
+ "turns": [
+  {
+   "id": "t-755",
+   "t": 755,
+   "speaker": "Daveed Benjamin",
+   "text": "Good to see you all here. I have a little bit planned for today, so let’s just jump into it. We’re going to talk a little bit about what happened in the last year, and have some conversations about what we want to do next year as well. Let me jump into this presentation that our process has created for us. Hey, Rajesh, it’s been a while. Good to see you. And hi, Joel."
+  },
+  {
+   "id": "t-853",
+   "t": 853,
+   "speaker": "Daveed Benjamin",
+   "text": "I’m going to jump into this presentation; feel free to interrupt if you have a question, or put up your hand. We can be very informal about this. Today I thought we’d talk a little bit about what happened in 2026, which has been, I’d say, a benchmark year for the meta-layer. We made so much progress. We’ll start out with introductions, if there are any new people, or if somebody who’s been here before has something that has changed that they want to bring up. Then we’re going to jump into this year in retrospect, and I’d love to hear what you all think and get your perspective on it as well. We’ll go into the results of the last ballot, follow up any earlier decisions that need more work, and talk a little bit about next week’s ballot. Today’s book club is on the Applications chapter, and we need to check in about the book club. Is there anyone new here today? I can’t see the chat. If anyone’s new, put up your hand; we’d love to have you say something. If not, I’ll assume it’s the OGs, people who’ve been around before. If anything has really changed substantially for you going into 2027, this would be the time to bring it up."
+  },
+  {
+   "id": "t-961",
+   "t": 961,
+   "speaker": "Daveed Benjamin",
+   "text": "Let’s talk about the year in retrospect. In January, we tried to start an Internet Society chapter, but we got turned down: they had shifted the goalposts to say that topical chapters were no longer available, and they did that after we applied. Nevertheless, we are still engaging with the Internet Society; we’re going to give it one more year. Later in the month we did the Learning Planet Festival, where we met a number of new people: about ten daily events in a row, maybe nine, on Zoom, so that was a really fun thing. In February we did the AI Noosphere lab [partly unclear], and we did some work on the Gov Hub: we added ways to do roles, votes and work groups, so we did a lot of the infrastructure we’re actually using now. In March we had some conversations around the AI doc, which came from the Center for Humane Technology, and Canopi got updated to add a bookmark. In April we had a number of different meetings and moved things forward; Canopi added smart tags, and the ability to show who’s on the same page. In May we did the hybrid workshop in San Francisco on collective intelligence and AI: 240 people registered, 83 joined on Zoom, 35 came in person. This was at Frontier Tower, on the human flourishing floor; it was a very good discussion. In June our Metaweb certification cohort started. We had 40 or 41 people registered; fewer went through, but we had a strong group. In July, people started gathering around the Desirable Properties, and on July 30th the Nevada group became an official Internet Society chapter, led by Dee Frewert, with our support. In August, work groups sent in their changes, and we did public pages for people certified at Metaweb certification level one; 13 people went through. In September we did the review draft of the Layered Web book, which we’ve been working on since. We also went to the Pro-Human Assembly in Washington, DC (I guess it was me, Dee and Suzanne) in October. We started our DP roundups, and it was one of the busiest building months of Canopi: we had 157 Canopi posts by October 25th, so we were starting to see use of Canopi, most of it in the context of the Metaweb book, but also beyond it. Then in November we did version 1.0 of the Desirable Properties of a layered web. Thank you all for your input on that: we have 24 properties, and over 1,600 proposals were decided. And now we’re in December. We’ve completed a four-week experiment where we have a meeting and talk about potential proposals, people verify them in the next couple of days, then the voting starts, and we report the voting results in the next meeting. We’ve actually done five of those now. And we’re looking to get version 1.1 out. So a lot was done. I’m really happy and proud of us all. This has certainly been a benchmark year for the meta-layer, in terms of building out both the vision of where it could go and the first version of it: the first full meta-layer application, with Canopi, and us getting a chance to really try it out."
+  },
+  {
+   "id": "t-1268",
+   "t": 1268,
+   "speaker": "Daveed Benjamin",
+   "text": "As I was saying, we have 13 people certified at Level 1 today. The thing I want to mention around the Metaweb certification is that I’ve been thinking, and really talking with Claude, about how we could expand it and have different ways to get certified. Maybe there’s a certification where you’re just doing a project. Maybe there’s another one where you go deep on several themes, learn about them and help evolve them. So rather than having one way to do it, having different entry points, and different levels as well. Is there anyone who’s interested in that side of things? There is some thinking going on around it, and I’d love to bring you into the conversation if you’re interested in the Metaweb Academy, different certification levels and different ways of getting certified. So, Joel and Rajesh and Leandra. Anyone else, put your hands up virtually. And Aldo. Anyone else? Just let me know or put it in the chat. And Salwa as well. Great. We’ve got a great group of people to think about that."
+  },
+  {
+   "id": "t-1431",
+   "t": 1431,
+   "speaker": "Rajesh Ravisankar",
+   "text": "Great question, Daveed. The Level 1 that we did, where can I find it? Is it in Luma?"
+  },
+  {
+   "id": "t-1446",
+   "t": 1446,
+   "speaker": "Daveed Benjamin",
+   "text": "To find the certification course, or…"
+  },
+  {
+   "id": "t-1452",
+   "t": 1452,
+   "speaker": "Rajesh Ravisankar",
+   "text": "No, the one that we already completed."
+  },
+  {
+   "id": "t-1453",
+   "t": 1453,
+   "speaker": "Daveed Benjamin",
+   "text": "Okay. Everyone who has completed the certification has a Canopi profile, which is Canopi slash p slash your handle. When you go there, you’ll be able to see your certification."
+  },
+  {
+   "id": "t-1483",
+   "t": 1483,
+   "speaker": "Daveed Benjamin",
+   "text": "Let me know if that is not working for you, and I will help get it working. In terms of Canopi, we have 186 registered accounts. Almost all of those are new this year, and I expect we’re going to do much, much more next year, because we’ve been tinkering most of this year. If we look back at the repos, we can see the activity and how it’s changed; I think this reflects the increase in the power of AI coding tools. In January we had just 86 commits. Commits are when we say, this piece of code, we want to save it in our repository, the place where we keep the code for the different projects. We’re tracking Canopi, the Desirable Properties site, the Gov Hub, the Metaweb book, and some other sites, such as our meta-layer site and the Overweb site. Canopi has the most commits, Desirable Properties comes second, then the Gov Hub, then the Metaweb book. But the interesting thing is, we’ve gone from 86 commits a month to 1,400 commits. So we’re getting a lot done. It feels good, because things are coalescing: Canopi is connecting to the Desirable Properties, to the Gov Hub, to the Metaweb book. All these sites are connecting together in a way that’s very powerful. It wasn’t all planned this way; it’s just the way it’s working out, and I think it speaks to the robustness of the vision we set forward over the last couple of years, and to how these pieces are really pieces of a puzzle that have been wanting to come together for a long time. Oh, hey, Rick."
+  },
+  {
+   "id": "t-1654",
+   "t": 1654,
+   "speaker": "Rick Botelho",
+   "text": "I said this last time, but I’m going to give a different take on it. I’m the newbie of newbies, and I think this year in review is extremely helpful. I have a suggestion, because it speaks to how you orient people who might be interested, how you engage them and how you onboard them, as three separate phases. Have an executive summary of the achievements of the year that’s high-level and benefit-focused (you can ask AI to do the first draft), and then a follow-up document that goes into detail on any aspect of the one-pager people are interested in. The question is, how do you hook people with the benefits of what you’re trying to do, so that they might be interested in reading more about the features? If you can really think through those three phases, it might help your potential for growing. My two cents as the newbie of newbies."
+  },
+  {
+   "id": "t-1724",
+   "t": 1724,
+   "speaker": "Daveed Benjamin",
+   "text": "Point well taken. Let’s do it. We’ll put together a page on the year in review and have it done before the end of the year. That’s a great idea."
+  },
+  {
+   "id": "t-1736",
+   "t": 1736,
+   "speaker": "Rick Botelho",
+   "text": "Yes, but focusing on the benefits. You want the benefits, not the details, and then the second document goes into the details. If you hook people’s attention with the benefits, they say, well, what’s under the hood? Just explaining what Canopi is: there were a number of things you said where I thought a newbie wouldn’t be able to understand what you were talking about."
+  },
+  {
+   "id": "t-1758",
+   "t": 1758,
+   "speaker": "Daveed Benjamin",
+   "text": "That’s great. So we’ll have it in two parts: one, the executive summary focused on the benefits. Yes, that’s a great idea."
+  },
+  {
+   "id": "t-1765",
+   "t": 1765,
+   "speaker": "Rick Botelho",
+   "text": "Exactly. Really focus on marketing: you can ask your AI to focus on presenting the benefits and create marketing hooks for newbies. It could set the right tone to attract. You need an attractor, basically. That’s it, thanks."
+  },
+  {
+   "id": "t-1791",
+   "t": 1791,
+   "speaker": "Daveed Benjamin",
+   "text": "I like it a lot. I’m not sure why Deepi isn’t in the meeting today, so I need to look into that. By the way, this is the backend I work from, so you have a bit more of an understanding. I use Claude Duet [as heard], which is an interesting app: it’s on the phone and on the computer, and it’s an everything window. I can talk to it about any idea I’m working on, and it knows how to start new conversations and threads when they’re needed, or find an existing one, so it manages everything. I also use Claude’s own app and its projects feature: I have projects for Canopi, Desirable Properties, the Substacks, the meta-layer, inquiries, Moltlayer (a project I’m building on top of Canopi for agents), and a RegenWorld partnership. I’m finding the tooling really helpful and useful. Salwa."
+  },
+  {
+   "id": "t-1906",
+   "t": 1906,
+   "speaker": "Salwa El Mais",
+   "text": "Yes, I have experience with it. When you give it your projects, your insights, everything you work on, it helps you. It’s a real personal assistant."
+  },
+  {
+   "id": "t-1935",
+   "t": 1935,
+   "speaker": "Leandra Preston",
+   "text": "I wanted to second that. I mentioned it to you last week, because I just started using it. I connect it to my email, and it finds things I forgot about that I need to work on; today it found a subscription that should have been cancelled. My only issue is that I can’t connect it to my work email, so I forward some work emails to my personal email as a workaround. It’s been very, very helpful; it’s really helping me keep all of my worlds in check, so I definitely recommend it if you’re using AI, or Claude specifically."
+  },
+  {
+   "id": "t-1995",
+   "t": 1995,
+   "speaker": "Rick Botelho",
+   "text": "I’m not familiar with it, and there are so many things out there that it’s difficult to keep up with what’s the best of the best. One thing you could offer people is a professional development session on specific areas where you’re at the cutting edge. The same applies to Canopi: how to use it most effectively. A professional development series could be an attractor. I don’t know what hierarchy of membership you have, from lurkers to evangelists, but something that brings people in."
+  },
+  {
+   "id": "t-2042",
+   "t": 2042,
+   "speaker": "Daveed Benjamin",
+   "text": "Absolutely. I’m playing with that idea: one-page learning pads, like the session pads, and seeing whether those could be an attractor as well. I totally agree with what you’re saying, and I would like us to continue experimenting with that."
+  },
+  {
+   "id": "t-2077",
+   "t": 2077,
+   "speaker": "Leandra Preston",
+   "text": "Sorry to jump in, but it reminds me of the thing you made the other day with the different levels of commitment, the circle thing."
+  },
+  {
+   "id": "t-2092",
+   "t": 2092,
+   "speaker": "Daveed Benjamin",
+   "text": "Oh, right, from Hilda. Hilda came up with that."
+  },
+  {
+   "id": "t-2094",
+   "t": 2094,
+   "speaker": "Leandra Preston",
+   "text": "That was really cool. If Rick hasn’t seen it, it seems like that’s what he’s speaking to."
+  },
+  {
+   "id": "t-2145",
+   "t": 2145,
+   "speaker": "Joel Okomoli",
+   "text": "Daveed, I put something in the chat: today’s meeting required a passcode, which I think wasn’t in the email. Is Deepi able to do this? I doubt whether, with the passcode, the AI would get through."
+  },
+  {
+   "id": "t-2171",
+   "t": 2171,
+   "speaker": "Salwa El Mais",
+   "text": "I tried to enter the call from my personal computer, and it didn’t ask for a passcode."
+  },
+  {
+   "id": "t-2182",
+   "t": 2182,
+   "speaker": "Daveed Benjamin",
+   "text": "I don’t know why. I think they did something different. We’ll look into how we can get the passcode to people more easily, and whether Deepi can help with that. Going forward, I think we need to put the passcode in the Zoom details on Luma; Deepi is the one who puts those together."
+  },
+  {
+   "id": "t-2209",
+   "t": 2209,
+   "speaker": "Salwa El Mais",
+   "text": "It’s confusing. And when you post the recording of today, I think you should include the passcode."
+  },
+  {
+   "id": "t-2219",
+   "t": 2219,
+   "speaker": "Daveed Benjamin",
+   "text": "Point well taken. Oh, here it is. Rick, you did find it. This came about because we put a feature on the session pads that says, if you’re not able to make the meeting, leave a message. Hilda wasn’t able to make it, but she said she thinks something is missing in helping people figure out what their role is, and she sent over a PDF with this picture on it. I fed it into Claude and asked how we could do this, and make it even better with overlays: in the original, the information was off to the side, all in one space, whereas now you pick a ring, click it, and it shows you what your next steps could be for that one, as an overlay. So, Rick, you see there are these different levels."
+  },
+  {
+   "id": "t-2307",
+   "t": 2307,
+   "speaker": "Rick Botelho",
+   "text": "I think this is one where it’s well worth brainstorming the framing. A quick reaction: uncertain, I would just call them lurkers. The wording is important. If you’re wedded to this language, that’s fine, but any framework can be tweaked. You could add change agent, for example, or co-designer. Some people are designers, some are creators. It’s getting at the nuances of how different people can share their gifts, so to speak. Beneficiary is a little ambiguous to me, between a promoter and a co-creator. I’m sure you have definitions for it, but test how well people respond to a framework and get their feedback, or even have a session discussing it, so you develop a common language and everyone knows what it means. You can have ambassadors, even evangelists if you so choose. It’s a question of finding the language people resonate with, to clarify what level of participation people may want."
+  },
+  {
+   "id": "t-2380",
+   "t": 2380,
+   "speaker": "Daveed Benjamin",
+   "text": "This is the language from, I think, COPE Scotland; it’s more generic language. As you’re saying, there’s probably another version that uses more role-based, meta-layer language, like building, designing and so on."
+  },
+  {
+   "id": "t-2411",
+   "t": 2411,
+   "speaker": "Rick Botelho",
+   "text": "Exactly. You could have a session where you involve everyone in co-creating it, because that very process helps people develop a common language. Then it becomes easier to explain how people can change their roles over time: they may become an ambassador, or whatever. It’s a dynamic framework; people’s commitment varies over time, and sometimes people drop out and are lurkers for a while, then come back involved again."
+  },
+  {
+   "id": "t-2444",
+   "t": 2444,
+   "speaker": "Daveed Benjamin",
+   "text": "This whole conversation around roles is really at the forefront for me right now. I think we need to be moving towards it in 2027, early on: people having their own role and understanding what that role is and what that responsibility is. These are stewardship roles that we can choose to take on, and we can even create them: any of us can create a role that we intend to play over time. Phahsa and I were having a conversation about roles just a couple of days ago. Phahsa, is there anything you want to say about roles, or about that conversation?"
+  },
+  {
+   "id": "t-2506",
+   "t": 2506,
+   "speaker": "Phahsa",
+   "text": "I think it’s something that started a while ago. Sometimes we plant seeds in the ground and they grow eventually, so very few conversations that have been had about this subject aren’t going to be useful later on down the road. Consistent language is extremely important: when we talk about roles, we can go back and find documentation that may already outline what some of the early roles looked like, and how those things have changed over time. These are small milestones that communities have, where you keep evolving language and thinking about how roles may change. The one thing I wasn’t sure about, Rick: you said somebody could take on a more important role and then go back to being a lurker. I would be concerned about people dropping responsibility. When you think about stewardship, the community leans in, with a certain degree of dependence, on the individuals holding that space. When you take on certain roles, what are you agreeing to that allows there to be trust that somebody is going to uphold those positions? And then maybe something happens and they need to take a back seat for a few months and play a different position. Go ahead."
+  },
+  {
+   "id": "t-2610",
+   "t": 2610,
+   "speaker": "Rick Botelho",
+   "text": "Exactly. I think we all do this to varying degrees: our energy peaks and we get really involved, and other times life gets in the way and you back off. And it’s not a single role, it’s multiple roles, and some roles are missing. One that I think should be in the center is the governance council: a group of highly committed people who are willing to put in sweat equity for an agreed block of time. It’s like a board of directors, except it’s a governance council. I think a governance council is incredibly important. Then you have stewardship, then leadership roles, and change agent roles, which are different from leadership roles. And we take on multiple roles. You could even ask Claude to create an interview that helps you identify which roles you currently take and which you might aspire to. So it’s a developmental framework for how people can evolve over time. I feel like I take on multiple roles, depending on the context. I quite enjoy lurking: I like being the silent player in a group, and I learn a lot. It’s not a passive role; it can be very active. Lurkers can take a meta-perspective on what’s going on in a way that participants can’t, so I don’t see lurkers as having a lesser role. Deep listeners of what’s going on, what’s not going on and what could be going on can add something the participants can’t see because they’re too involved."
+  },
+  {
+   "id": "t-2727",
+   "t": 2727,
+   "speaker": "Phahsa",
+   "text": "I like what you’re saying. With the data sovereignty work, we’re working on getting some of the first movers and second movers more involved; that’s what I was talking to Daveed about: identifying communities that would be more involved. We have a community infrastructure round table, which is how we reach out into the community. And I do think that even in a non-hierarchical situation you’ll have administrative roles that need to be taken seriously, and sometimes you have too many people doing that versus one person. Thinking about that would be really good. And I like what you said about having workshops or meetings around it."
+  },
+  {
+   "id": "t-2775",
+   "t": 2775,
+   "speaker": "Rick Botelho",
+   "text": "Absolutely. You could take the transcript of this meeting and ask the AI to reformulate the framework, as a launching pad for further discussion. Another thing that came to mind: above the governance council, have a meta-network council, whatever word you want for it. I’ll share briefly an experience from a professional organization over 30 years ago, when I was on the committee of professional liaison for the Society of Behavioral Medicine. I asked everyone: which is your next most important professional organization, and would you be willing to act as a liaison to the organizations you have a vested interest in? We have to avoid the rabbit-hole phenomenon, where we get into our little rabbit holes and don’t proactively reach out. That’s a way of facilitating cross-fertilization between networks, which I think is the essence of what meta-frameworks are about, particularly if we want to take down technocratic utopianism, because we need a digital people’s movement to counter the concentration of power and escalating inequities. Reactions?"
+  },
+  {
+   "id": "t-2869",
+   "t": 2869,
+   "speaker": "Phahsa",
+   "text": "This is the last thing I’d say, and I like everything you’re saying: in the Web3 space, what we’ve seen is that even when you try to do things in a democratic way, it ends up first people in, biggest money in, largest infrastructure, and later on there are other ways people can leverage and marginalize others in the system. That’s something to definitely think about. I think the way it’s been approached so far makes sense, and the goal would be to remove any of that from even being part of it, but new things may pop up that we aren’t expecting, because we simply can’t see past the horizon."
+  },
+  {
+   "id": "t-2921",
+   "t": 2921,
+   "speaker": "Rick Botelho",
+   "text": "If I can quickly respond: I’m wary of democracy as part of the process, and I prefer to think in terms of sociocracy, which is consent-based rather than majority rule. It’s a very different framework. I happen to know somebody who has written a book on this and is developing a platform for sociocratic online communities, which is a very different way of decision-making. He might be a good person to come in. This is what the governance council has to do: guide the stewardship of these processes of how we share decision-making and power."
+  },
+  {
+   "id": "t-2965",
+   "t": 2965,
+   "speaker": "Phahsa",
+   "text": "Is that Sociocracy 2.0 or something?"
+  },
+  {
+   "id": "t-2971",
+   "t": 2971,
+   "speaker": "Rick Botelho",
+   "text": "There is one. I might see if John Buck will come to this group; I’ve been chatting with him maybe twice a month for some time. It’s not the be-all and end-all by any stretch, but its applications are particularly useful for networks that are less hierarchical. There’s always some dynamic hierarchy in any group; the question is how tall the hierarchy is and how rigid. There are always social hierarchies. To say that something is non-hierarchical underestimates the complexity of how we work."
+  },
+  {
+   "id": "t-3020",
+   "t": 3020,
+   "speaker": "Daveed Benjamin",
+   "text": "So I have a question. If we were to say that we are pro-democracy, in your mind, does that mean anti-sociocracy?"
+  },
+  {
+   "id": "t-3037",
+   "t": 3037,
+   "speaker": "Rick Botelho",
+   "text": "No, I see it as a smaller framework. To me this is a framing question we all need to discuss together: which frames do we feel comfortable with as the leading edge. Personally, I wouldn’t put pro-democracy as the leading edge, because our experience of democracy in the United States has been a pretty diabolical failure as far as I’m concerned, and our constitution, while it was appropriate 250 years ago, just look at the mess we’re in now. History cycles in and out, but we need better mechanisms. We need to decentralize power, but we also need centralized power to make sure the decentralization process stays at high fidelity to our professed governance principles."
+  },
+  {
+   "id": "t-3104",
+   "t": 3104,
+   "speaker": "Phahsa",
+   "text": "I recently heard about Sociocracy 2.0; somebody had asked us to look it up. I agree with what you’re saying: there is still hierarchy, and it will still exist in different places. What I like about what you’re saying is that AI can’t do this part. People actually have to sit in and do this part, then give it to the AI and use it as a tool, potentially to find blind spots. It would be some kind of hybrid that has to be talked about and workshopped, and it’s probably going to be broken before it can be fixed."
+  },
+  {
+   "id": "t-3145",
+   "t": 3145,
+   "speaker": "Rick Botelho",
+   "text": "Let me give you a quick take on that. I’m not wedded to any particular model. I think it needs a variety of models: democracy may be appropriate in certain contexts, sociocracy or something else in others. You have to ask: what are you trying to achieve, what’s the vision, and what blend of methods is most appropriate to get there? I have no attachment to any particular framework. Look at them all, the upsides and downsides, and then ask what blend or hybrid helps us move forward and reduce the severity of our wicked problems."
+  },
+  {
+   "id": "t-3184",
+   "t": 3184,
+   "speaker": "Daveed Benjamin",
+   "text": "Anyone else have any thoughts on this? Anything getting stirred up by the conversation between Phahsa and Rick?"
+  },
+  {
+   "id": "t-3198",
+   "t": 3198,
+   "speaker": "Rick Botelho",
+   "text": "Somebody put holacracy in the chat. Let them speak about that one."
+  },
+  {
+   "id": "t-3202",
+   "t": 3202,
+   "speaker": "Daveed Benjamin",
+   "text": "Thank you. I do want to share that we’re in conversations with people around online citizen-led democracies, and I think it could really push us forward: they seem very interested in using the tooling, and maybe in coming to these meetings and weighing in. I’ve been thinking about the Overweb as a pro-democracy layer, and we definitely need to think about the different ways consensus-based decision-making goes into it. If we’re pro-democracy, I think we could qualify that and say we’re pro-sociocracy and holacracy as well. These are governance methods we want to support within communities: a community being able to say we want to operate as a democracy, or as a sociocracy, or as a holacracy. In my mind, the Overweb should have no opinion at all about that, except wanting to provide the tooling that makes any of those work. I wouldn’t want to tell any group how they should make their decisions, but I would want us to provide support that allows groups to make decentralized decisions together."
+  },
+  {
+   "id": "t-3339",
+   "t": 3339,
+   "speaker": "Rick Botelho",
+   "text": "Just to second that: it’s DEI for governance models, so you’re not wedding yourself to one. I want to nitpick one thing you said, which you may already know: what matters in sociocracy is the process of consent rather than consensus."
+  },
+  {
+   "id": "t-3361",
+   "t": 3361,
+   "speaker": "Daveed Benjamin",
+   "text": "Maybe explain it to the rest of the group; it’ll probably help me as well."
+  },
+  {
+   "id": "t-3367",
+   "t": 3367,
+   "speaker": "Rick Botelho",
+   "text": "Consensus is if we all had to completely agree with, say, the reformulation of the model we were just discussing, and it can take a long time to reach consensus, as you well know. Consent is different. Consent is: is this good enough to move forward, while we recognize that many of us have differences of opinion about it? The differences of opinion are considered gifts to the community; they’re not excluded. You don’t disregard them; you hold them on the sidelines, so to speak. As you move forward, you might find that a dissenter had a point that the majority who were willing to go forward with consent had overlooked. It keeps everything in the field of play, so you can be agile and adaptive depending on how well something is emerging, hopefully doing more good than harm."
+  },
+  {
+   "id": "t-3433",
+   "t": 3433,
+   "speaker": "Daveed Benjamin",
+   "text": "I think it’s a really interesting process, and we should think about how we can support it, because it is a valid way of making decisions. And to be clear, groups can work on a consensus basis, or on a rough consensus basis. Right now we’re saying 60%, which is not anywhere near consensus. There are a lot of ways groups and communities can do it, and it would be great if we could support at least the leading ways that seem to help people with decentralized decision-making. There’s been an interesting thread in the chat. Salwa said, let’s make a session that gathers all people and lets them choose their roles. She also said maybe we can send out a survey where people say what kind of role they would like or choose; it could use the attributes of the ring diagram we’re looking at, and maybe a new version of the ring diagram that’s more focused on what Rick was saying. And she said we could ask for further ideas. Then Phahsa said our roles are predetermined, and Salwa asked what Phahsa meant by that. Phahsa, do you want to speak to that?"
+  },
+  {
+   "id": "t-3532",
+   "t": 3532,
+   "speaker": "Phahsa",
+   "text": "I meant: have all the roles already been set up, or could somebody come in and introduce a role they think is missing? Just starting to think about how flexible it is. I like what Rick said about some of these things being more rigid than others. There has to be some structure."
+  },
+  {
+   "id": "t-3555",
+   "t": 3555,
+   "speaker": "Rick Botelho",
+   "text": "Structure is one end of the polarity. People coming in with their own unique roles or archetypes is incredibly important for creativity. The one I didn’t mention, which is how I regard myself, is an equity muse. Equity is the social virtue of fairness, and a muse inspires people to create fairer systems. That’s a more circumscribed role than, say, a change agent. So allowing people to be positive deviants who don’t fit into the framework is just as important. If you haven’t seen it, there’s a Netflix series called Rogue Heroes, about a unit in North Africa before the SAS whose positive deviants broke all the rules of war and helped Churchill stop Germany closing off the Suez Canal. They are the positive deviants who defy categorization. So I second what you just said."
+  },
+  {
+   "id": "t-3635",
+   "t": 3635,
+   "speaker": "Daveed Benjamin",
+   "text": "Please put the link in the chat, Rick. I think there will be some predetermined roles that probably need people, and we should obviously allow for new roles we haven’t thought of that people want to take on. So let’s have a mix. I’m putting together a pad for roles based on what we have already, and I will circulate it; it’ll be a way for us to get more input and figure out how we want to move forward. If it’s okay with people, I think we should make this a priority for January. Anyone else have thoughts before we move on from roles? Oh, one thing we had been thinking about earlier in the year: any role could have three people. If you give three people a role and they work together on it, they can take turns handling things and spread it out; if someone goes on vacation, there’s someone to handle it, and it has three minds on it. That seems like a good way to do it, especially for stewards: this is really a volunteer thing, and we can keep the load light if we work together. Okay, Benn."
+  },
+  {
+   "id": "t-3734",
+   "t": 3734,
+   "speaker": "Rick Botelho",
+   "text": "If I can build on that: I think it’s a brilliant idea to have cells, if you want to use that word, of three people. They may have similar roles, or different ones that complement one another, but they agree to keep in contact as a small group, so we’re not all working as individual roles. The more interactions you create, the more social capital you create within the community."
+  },
+  {
+   "id": "t-3762",
+   "t": 3762,
+   "speaker": "Daveed Benjamin",
+   "text": "Awesome. And, Benn, do you want to speak a little to this? You were saying, with the pad, that we can start developing…"
+  },
+  {
+   "id": "t-3776",
+   "t": 3776,
+   "speaker": "Benn Konsynski",
+   "text": "I was agreeing with the point of a January objective to establish at least a primary taxonomy of roles, which can be amended further on, but at least a fully fostered working set."
+  },
+  {
+   "id": "t-3796",
+   "t": 3796,
+   "speaker": "Daveed Benjamin",
+   "text": "That sounds like a proposal to me. Does someone want to second that?"
+  },
+  {
+   "id": "t-3805",
+   "t": 3805,
+   "speaker": "Rick Botelho",
+   "text": "Yes, I’d like to second that, as a living document that can be compiled from the AI analysis of this meeting, and brought back so that we can iterate on it."
+  },
+  {
+   "id": "t-3817",
+   "t": 3817,
+   "speaker": "Daveed Benjamin",
+   "text": "Awesome. Benn, are you okay with that being brought in?"
+  },
+  {
+   "id": "t-3823",
+   "t": 3823,
+   "speaker": "Benn Konsynski",
+   "text": "Yes."
+  },
+  {
+   "id": "t-3824",
+   "t": 3824,
+   "speaker": "Daveed Benjamin",
+   "text": "Awesome. We spent a lot of time on this, and I actually think it was really worthwhile; as you can see, I’m not great at keeping a schedule, especially when things are generative. Let me get back to the presentation for a moment. I don’t think there’s a huge amount to talk about on last week’s ballot, but let’s look at where we’re at. Last week we did not make quorum. We needed 19; we got to 17. It’s totally okay. Strangely, it didn’t bother me at all that we didn’t make quorum in the week when people are most busy or checked out or focusing on family. These questions will carry over to next week. We had a question that said: should we make our weekly session cycle available as open source, so members can bring it to communities they belong to and practise there? Overwhelmingly we want to do this, but we didn’t get quorum, so this can be brought on to next week, and I’m sure it will pass. And another one: should we set measurable goals for the weekly cycle, with benchmarks we check at each retrospective, and a list of what we need AI for and what we need people for? That also got overwhelming support; we just didn’t get enough votes, which is fine."
+  },
+  {
+   "id": "t-3954",
+   "t": 3954,
+   "speaker": "Rick Botelho",
+   "text": "I’d like to throw in a different perspective. Instead of thinking quorum, you could just accept the vote as it is: it gives enough to say we’re going to go forward. You can repeat it after you’ve done more work on it and re-engage people, to see whether voter turnout increases."
+  },
+  {
+   "id": "t-3976",
+   "t": 3976,
+   "speaker": "Phahsa",
+   "text": "So that’s sociocracy, right?"
+  },
+  {
+   "id": "t-3978",
+   "t": 3978,
+   "speaker": "Rick Botelho",
+   "text": "Yes, it is. I’m not sure you need quorum. That’s enough for me to say there are no significant objections. One thing I would say: when somebody says no, also ask them why. You have to respect the people who say no, respect their opinions and document them. In the voting process, if somebody objects and says no, ask them to share their objections, because it might help you refine how you phrase what you’re proposing."
+  },
+  {
+   "id": "t-4009",
+   "t": 4009,
+   "speaker": "Daveed Benjamin",
+   "text": "Would you require someone who says no to give an explanation, or is that optional?"
+  },
+  {
+   "id": "t-4019",
+   "t": 4019,
+   "speaker": "Rick Botelho",
+   "text": "I think it’s optional, but if it’s pitched as: if you say no, please make your suggestions for improvement or refinement. If they don’t, you can’t make them. But you can certainly invite them to say why they said no."
+  },
+  {
+   "id": "t-4034",
+   "t": 4034,
+   "speaker": "Daveed Benjamin",
+   "text": "Stefan."
+  },
+  {
+   "id": "t-4039",
+   "t": 4039,
+   "speaker": "Stefan Berres",
+   "text": "I would not only ask those who said no why they said no, but also ask those who said yes how they would help implement it. Having the quorum would not help if there was nobody to implement it. In my opinion, the most crucial thing is not the quorum, not the vote, but that out of these 15 we need, for example, five people who are willing to implement it."
+  },
+  {
+   "id": "t-4063",
+   "t": 4063,
+   "speaker": "Daveed Benjamin",
+   "text": "That’s interesting. For votes that require additional work, having some other button or way to indicate not only “I’m saying yes to this” but “yes, and I will help implement it” is a great idea. I think that’s an editorial thing, and we can implement those. Right now I think we are bound to use a quorum, but if someone wanted to put up a proposal for next week about not using quorum, that is something we could consider."
+  },
+  {
+   "id": "t-4118",
+   "t": 4118,
+   "speaker": "Rick Botelho",
+   "text": "Then I would like to propose that we have a vote on abolishing the quorum requirement, so the community can say for or against it. I think it becomes an obstacle, because it puts things on pause. As Stefan said, if there were three people out there who were gung-ho about doing something, you’re putting the brakes on what they could do. One last suggestion: I was involved in an AI group for over a year and served on their AI learning design council: a small cadre of maybe six to ten people who meet regularly, for half an hour before a major event, to plan how to set up the learning experience. So it doesn’t rest entirely on your shoulders, Daveed; you have a group of people sharing it. It’s like a professional development group. Not everyone can make a weekly call, but even if only half of them make it, it creates a cadre of people who can steward the learning process."
+  },
+  {
+   "id": "t-4197",
+   "t": 4197,
+   "speaker": "Daveed Benjamin",
+   "text": "Sounds good. Joel?"
+  },
+  {
+   "id": "t-4206",
+   "t": 4206,
+   "speaker": "Joel Okomoli",
+   "text": "Mine is a question, actually, but first: I agree with Rick to an extent, especially on the issue of quorum, but we live in semi-ideal situations. Postponing it, giving it a little more time, lets us hear the opinions of others and see whether they come around, as opposed to rushing it through. The quorum took us quite some time to decide; remember we had 60%, three quarters, or just 50 plus one, and all that. So let’s give it some thought, and one way to do that is to give it a little time. My question: question one had me thinking a bit. What do we bring to the community? Is it the methodology, or the content of what is being voted on?"
+  },
+  {
+   "id": "t-4273",
+   "t": 4273,
+   "speaker": "Daveed Benjamin",
+   "text": "I think it’s simply the process. My interpretation of question one was that we would make the process and the code available, and people could apply a Desirable Properties type of analysis to whatever their interest is: online citizen-led democracies could do a Desirable Properties analysis using our tools, or a group that needs to do governance and vote on things, even if they’re not working on the Desirable Properties, might use the tools to go through a voting process weekly, or bi-weekly, or monthly, however they want. They could adjust the code to fit them. It doesn’t necessarily have anything to do with our content."
+  },
+  {
+   "id": "t-4342",
+   "t": 4342,
+   "speaker": "Joel Okomoli",
+   "text": "Okay. That is clear. Thank you."
+  },
+  {
+   "id": "t-4345",
+   "t": 4345,
+   "speaker": "Daveed Benjamin",
+   "text": "And I took what you said about the quorum as a second to what Rick said. What I would be interested in, from both you and Rick, or whoever is interested in these quorum issues, is a rubric for how we think about it: if there are very few votes, is there some cutoff? Some more thinking around that would be helpful."
+  },
+  {
+   "id": "t-4384",
+   "t": 4384,
+   "speaker": "Rick Botelho",
+   "text": "I would return to what Stefan said. Even with a low turnout, if you have a small cadre of people who are gung-ho about getting something done, why stand in the way? And if a spin-off group is working in a dysfunctional way, that doesn’t stop the community from raising a question about that group’s activities. It’s a question of how you create a framework of mutual and transparent accountability. If you have a small group of positive deviants who can get things done, the quorum could stand in the way."
+  },
+  {
+   "id": "t-4436",
+   "t": 4436,
+   "speaker": "Joel Okomoli",
+   "text": "The flip side is that next time we only have nine people voting, and we still move on. That’s why we set the rules, so we have a threshold."
+  },
+  {
+   "id": "t-4448",
+   "t": 4448,
+   "speaker": "Rick Botelho",
+   "text": "I understand the desire for a threshold, but a vote doesn’t tell you the quality of the input of the nine people who are willing to contribute. This is where the majority can hold back a minority who could really help, and this is where the idea of sociocracy comes in: if three positive deviants want to focus on something in depth and run with it, they don’t need to seek the approval of a quorum. There are pros and cons; I’m just pointing them out. This is so early stage, from my point of view, that I would be more agile, and if you need to move to a formal quorum because of what you learn, then so be it."
+  },
+  {
+   "id": "t-4500",
+   "t": 4500,
+   "speaker": "Daveed Benjamin",
+   "text": "I certainly agree that if three people want to do something, they should go ahead and do it, and bring it to us. I’m wondering whether the quorum vote in some way makes something officially part of the project. So three people go off and build something, and bring it back and say, is this part…"
+  },
+  {
+   "id": "t-4532",
+   "t": 4532,
+   "speaker": "Rick Botelho",
+   "text": "Why bring it back? I might just go off with these three people and do things. If it requires a quorum to get something done and nobody supports it, why should I come back to this group?"
+  },
+  {
+   "id": "t-4548",
+   "t": 4548,
+   "speaker": "Daveed Benjamin",
+   "text": "Let’s say some people want to work on something and want the group’s imprint on it: yes, this is great, go ahead and work on it and come back, we want this. And there’s a super low turnout: five people vote, four of them want to work on it, so they go ahead. Why would they bring it back? Because it pushes the Desirable Properties work forward, and they’d like it to be part of the corpus of work included in the Desirable Properties. That would be the reason to bring it back. If it doesn’t push the Desirable Properties forward but pushes something else forward, then I agree with you: maybe it wouldn’t need to come back here. Anyone else have thoughts on this? Go ahead, Rick."
+  },
+  {
+   "id": "t-4632",
+   "t": 4632,
+   "speaker": "Rick Botelho",
+   "text": "I can’t help telling a very short story about quorum, from a church I was affiliated with, which shall remain nameless. They required quorum, but they had a bylaw saying you could vote to override the quorum, so when the pastor disagreed with a decision, he invoked the bylaw that allowed him to overrule it. Anyway, for something at an early stage, I’m not so keen on quorum, but I’ve said enough on the topic."
+  },
+  {
+   "id": "t-4672",
+   "t": 4672,
+   "speaker": "Daveed Benjamin",
+   "text": "We have 10 or 15 minutes left. Are there things people would like us to bring into the new year and really focus on in January? We’ve already said we want to focus on roles. Something similar is the question of what a member is. What does it mean to be a member? What does it take to be able to vote: do you have to be a member, or can you be someone who’s following along? These are some of the issues I’ve been thinking about. Are there other issues people think we should resolve sooner rather than later?"
+  },
+  {
+   "id": "t-4744",
+   "t": 4744,
+   "speaker": "Rick Botelho",
+   "text": "I would keep it really simple and suggest that if you registered on Canopi, you can vote. Something like that, so it’s inclusive. What do you think?"
+  },
+  {
+   "id": "t-4754",
+   "t": 4754,
+   "speaker": "Daveed Benjamin",
+   "text": "That’s how it works right now, more or less."
+  },
+  {
+   "id": "t-4759",
+   "t": 4759,
+   "speaker": "Rick Botelho",
+   "text": "Exactly. If people want to vote, they have to join. That’s it."
+  },
+  {
+   "id": "t-4761",
+   "t": 4761,
+   "speaker": "Daveed Benjamin",
+   "text": "And there was also the distinction we decided on: there can be members in principle. Anyone can say they’re a member in principle because they agree with what we’re doing, and members in principle are generally judged by their actions: if your actions are in alignment, people will say yes, they are a member in principle. But we also talked about an actual membership, and there have been different ideas: maybe there’s an agreement, and we also have the Metaweb Charter. We may want to decide what makes someone an actual member of this group, this guild, this learning community, this steward community. Is it taking a role? Is it agreeing to the Metaweb Charter? That’s another thing that’s up in the air, at least for me."
+  },
+  {
+   "id": "t-4835",
+   "t": 4835,
+   "speaker": "Phahsa",
+   "text": "If I could suggest anything, and this goes all the way back to presence: you’re speaking to it, and Rick is talking about it, and it’s happening with some of the measurement tools you’re using to track engagement. I think there should be a repository to track engagement. In the future, if something becomes tokenized, or there are ecosystem rewards or other things that could come into play, we should find ways to gamify, which we’re already kind of doing: I’m on a voting streak right now, which is pretty cool. That’s one type of engagement. But with the flexibility Rick was talking about around different types of roles, there would be different types of engagement around the different roles, which could become goals for being good at that role. You might be a lurker, but how good a lurker are you? You might be an admin person or a co-creator, but how engaged are you in the ecosystem, based on what the community has designed for itself to be successful? Since you’re already doing it, look at the legacy information and engagement, and think about what future engagement might look like, and find a way to keep tracking it."
+  },
+  {
+   "id": "t-4944",
+   "t": 4944,
+   "speaker": "Daveed Benjamin",
+   "text": "Let’s make sure that happens in a full way. I think we’re already doing some of it, but it really makes sense to do an audit of what’s in place and make sure we’re capturing people’s engagement and contributions across the board, whether in the Desirable Properties, activity in Canopi, or wherever. That’s a really good point."
+  },
+  {
+   "id": "t-4997",
+   "t": 4997,
+   "speaker": "Daveed Benjamin",
+   "text": "One last slide I want to show: what still needs follow-up. The first is Version 1.1. Our aim is to publish it by December 31. We have made significant progress. Thank you, Leandra. We’ve taken it from 500 open proposals, mostly glossary items, down to fewer than 100. The 90 or so that are left need to be completed by the end of the week, by Thursday, so that’s going to be my big focus in the next couple of days; we’re looking to knock those out as a steering group. On November 30th we decided we would have ambassadors. That has not started. Once again, we need to get people on these tasks, and this goes to what Stefan was just saying: as things are now, people can say yes, but we’re not getting a sense of who actually wants to work on these things, so if we add that, maybe it will help. So we need people for ambassadors, and people to think about the global learning community; I know Renad and Allison were both interested in that and had an early conversation. We haven’t heard back yet, but hopefully we’ll hear more soon. The Rights and Applications chapters have both been drafted. We’re going over them; they’ve got some proposals to improve them as well, and we will have a first version, hopefully by Thursday, to include in the book. This needs to be carried into the book as the latest state of things. How we see ourselves should go into the book as well. I’ve mentioned the two kinds of membership, members in principle and members; that also needs refining. And orientation, agreements and the learning cycle: I think LaRahna brought that up. If we can nail what our agreements are, what our orientation is and how we bring people in, in January, that would be really powerful too. As you look at this list, I hope you’re thinking about where you might want to plug in and help, because your input is needed so we can develop some strong proposals. The Rights and Applications chapters don’t need anything right now: you can make proposals to change them, though they may not be addressed until the next version. But ambassadors, the global learning community, the two kinds of membership, orientation and agreements all need additional work. If you’re interested in any of those, make a note in the chat, or let me know, or just get started on it and bring it to the next meeting. Those are the things I wanted to cover. We have a few more minutes. Is anything coming up for you that you want to bring to the group?"
+  },
+  {
+   "id": "t-5262",
+   "t": 5262,
+   "speaker": "Leandra Preston",
+   "text": "Benn is writing something in the chat that seems worthy."
+  },
+  {
+   "id": "t-5272",
+   "t": 5272,
+   "speaker": "Benn Konsynski",
+   "text": "Just a thought: we’re discussing principles and elements that influence design. We might collect instances, examples and fragments people have, to say, here’s what I meant by this instance of a situation we need to address. Just collect those as a sidebar, as people come up with examples and instances that may influence the discourse, the vocabulary and the glossary going forward."
+  },
+  {
+   "id": "t-5316",
+   "t": 5316,
+   "speaker": "Daveed Benjamin",
+   "text": "Leandra, do you want to comment on that? What’s your takeaway?"
+  },
+  {
+   "id": "t-5324",
+   "t": 5324,
+   "speaker": "Leandra Preston",
+   "text": "The examples all seem valuable. We’ve talked in some of the meetings about case studies, or ways for people to imagine how this could be applied, and I think that would be helpful, especially for being an ambassador and bringing people in. As I’m about to embark on getting some buy-in from the university, these could be really useful: instances, case studies or pilots, how we see this implemented. So I thought that was an important comment, Benn."
+  },
+  {
+   "id": "t-5374",
+   "t": 5374,
+   "speaker": "Daveed Benjamin",
+   "text": "Absolutely. Anyone else have thoughts they want to bring into the space before we sign off? Well, I want to say Happy New Year. It’s been really lovely connecting with you all and pushing this forward. It’s a collective effort: it’s not my project, it’s our project. I think it has the potential to really scale in the next year, especially since we now have software, and there are groups looking at what we’re doing with this version 1.1. Let’s see where we can take it. I’m about to drop a roles and badges pad in the chat; it’s on staging at the moment, but I will bring it into production shortly, and you can take a look. When you want to get off, get on the mic and say Happy New Year."
+  },
+  {
+   "id": "t-5439",
+   "t": 5439,
+   "speaker": "Phahsa",
+   "text": "Happy New Year, y’all. 2027."
+  },
+  {
+   "id": "t-5444",
+   "t": 5444,
+   "speaker": "Daveed Benjamin",
+   "text": "Hopefully we’ll see you on Monday. Be safe, everybody."
+  },
+  {
+   "id": "t-5458",
+   "t": 5458,
+   "speaker": "Daveed Benjamin",
+   "text": "See you next year. All right, go Meta, everyone."
+  }
+ ]
+}
