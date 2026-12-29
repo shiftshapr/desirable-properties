@@ -21,3 +21,16 @@ test('finds the reworded sentence inside its paragraph, and nothing when no pass
   );
   assert.equal(closestPassage('Tokens are issued weekly by the treasury board.', passages), null);
 });
+
+test('a passage that starts with a heading is found with its heading', () => {
+  const passages = [
+    '### **1.3 Rights Beside Law**',
+    'Rights in law stay in force.',
+    '### **1.4 Why This Chapter Comes First**',
+    'The Introduction explains why the properties begin with trust. That is where the *how* begins. Read this chapter as the answer to "what for?"',
+    '## **2. Next**',
+  ];
+  const original =
+    '1.4 Why This Chapter Comes First\n\nThe Introduction explains why the properties begin with trust. That is where the how begins. Read this chapter as the answer to "what for?"';
+  assert.equal(closestPassage(original, passages), `${passages[2]}\n\n${passages[3]}`);
+});
