@@ -26,7 +26,7 @@ export const DECISION_LABEL: Record<string, string> = {
 export const STATE_LABEL: Record<SteeringState, string> = {
   none: 'No votes',
   one: 'One vote, needs a second',
-  split: 'Split, another vote settles it',
+  split: 'Votes differ: a member can switch, or another can settle it',
   ready: 'Two agree, being carried out',
   done: 'Done',
 };
