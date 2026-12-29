@@ -1,0 +1,9 @@
+[Unit]
+Description=DP session ideas -> the session page on desirableproperties.org
+
+[Service]
+Type=oneshot
+EnvironmentFile=%h/.config/dp-session-jobs.env
+WorkingDirectory=%h/handoff/session-ideas/code
+ExecStart=/usr/bin/python3 %h/handoff/session-ideas/code/session_ideas.py --cron
+TimeoutStartSec=1800

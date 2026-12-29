@@ -21,7 +21,7 @@ import {
   statusChanges,
   tallyAdvisory,
 } from '../src/lib/pads/pad-community-core.ts';
-import { DECISION_RULE_COPY, padDecisionRule, padFollowEmailsOn } from '../src/lib/pads/pad-settings.ts';
+import { advisoryCopy, DECISION_RULE_COPY, padDecisionRule, padFollowEmailsOn } from '../src/lib/pads/pad-settings.ts';
 
 const ID = '3275bc04-4415-467d-9b6a-f9ef7dfffcb8';
 const PASSAGES = [
@@ -174,6 +174,8 @@ test('settings: co-editors decide by default; follow emails only when switched o
   assert.equal(padDecisionRule(undefined), 'co_editors');
   assert.equal(padDecisionRule('community_vote'), 'community_vote');
   assert.equal(DECISION_RULE_COPY.co_editors.badge, 'Advisory: co-editors decide.');
+  assert.equal(advisoryCopy('co_editors', false), DECISION_RULE_COPY.co_editors);
+  assert.doesNotMatch(Object.values(advisoryCopy('co_editors', true)).join(' '), /co-editor/);
   assert.equal(padFollowEmailsOn(undefined), false);
   assert.equal(padFollowEmailsOn('on'), true);
 });

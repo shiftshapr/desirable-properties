@@ -35,6 +35,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
       { label: 'Council', href: '/council' },
       { label: 'Events and DP Roundups', href: '/events' },
       { label: 'Calendar', href: '/calendar' },
+      { label: '2026 in review', href: '/2026' },
       { label: 'Contribution activity', href: '/contribution-activity' },
       { label: 'V1 readiness board', href: '/v1-readiness' },
       { label: 'On-chain provenance', href: '/onchain' },

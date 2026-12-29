@@ -3,6 +3,48 @@
   "project": "desirable-properties",
   "site": "desirableproperties.org",
   "entries": [
+    {
+      "id": "year-in-review-2026-2026-12-28",
+      "date": "2026-12-28",
+      "status": "open",
+      "title": "2026 in review, for people who are new",
+      "summary": "A page at /2026 says what 2026 made possible for you: four things you can do now, a ten-minute way to start and the year in four numbers. A second page, /2026/months, goes through the year month by month. Start here and the footer link to it. The December line changes by itself when Version 1.1 is published.",
+      "changes": [
+        "challenge-site/src/app/2026/page.tsx, challenge-site/src/app/2026/months/page.tsx",
+        "challenge-site/src/data/year-in-review-2026.ts: the months, the numbers and what changes with Version 1.1",
+        "challenge-site/src/components/year-in-review/YearArt.tsx",
+        "challenge-site/src/app/start-here/page.tsx, challenge-site/src/lib/footer-links.ts"
+      ]
+    },
+    {
+      "id": "session-ideas-first-versions-2026-12-28",
+      "date": "2026-12-28",
+      "status": "open",
+      "title": "Claude makes first versions of session ideas, and their pads open by themselves",
+      "summary": "As soon as the ideas from a session are sorted, Claude makes a first version of the week's picks, three at most, and each opens on its own pad where anyone can try it and say what to change. A site admin can have Claude make one for any other idea, and can close and reopen a pad. Each pad says that Claude made it and that nobody checked it first. A pad closes when its idea is put on hold or taken back. An idea somebody makes a page for by hand links to that page instead: the year in review from 28 December is the first.",
+      "changes": [
+        "challenge-site/src/lib/session-ideas/versions.ts, govhub.server.ts, store.server.ts, core.ts, schema.ts",
+        "challenge-site/src/app/api/internal/session-ideas/versions",
+        "challenge-site/src/app/events/[slug]/ideas/[idea]: the clickable page of a first version, in a sandbox",
+        "challenge-site/src/components/sessions/SessionIdeasList.tsx, SessionIdeas.tsx",
+        "ops/session-ideas/: first_versions.py, its prompt and timer"
+      ]
+    },
+    {
+      "id": "session-ideas-2026-12-28",
+      "date": "2026-12-28",
+      "status": "open",
+      "title": "Ideas from a session, and what happens next",
+      "summary": "A session page now lists the ideas people raised, each with who said it and a link to the moment in the transcript. They are sorted by what happens next: up to three a week that Claude makes a first version of, the next in line, those that need an answer or a vote first, those that need people, and those already under way. Anyone signed in can write under an idea or offer to help. The people credited can take their name off or take their idea back, and when a first version is ready its pad is linked there. A weekly job sorts the ideas after the meeting; the 28 December ideas are there already.",
+      "changes": [
+        "challenge-site/src/lib/session-ideas/: the checks, the handlers and the store",
+        "challenge-site/src/components/sessions/SessionIdeas.tsx, SessionIdeasList.tsx",
+        "challenge-site/src/app/api/sessions/[slug]/ideas, challenge-site/src/app/api/internal/session-ideas",
+        "challenge-site/src/data/session-ideas.json: the 28 December ideas",
+        "challenge-site/src/data/workflows/dp-weekly-cycle.json: the new weekly step",
+        "ops/session-ideas/: the box2 job"
+      ]
+    },
     {"id": "session-page-2026-12-28", "date": "2026-12-28", "status": "open", "title": "28 December session page: the year in retrospect", "summary": "The 28 December listening session has its own page: the transcript from Zoom, a summary of our look back at 2026 (what we built and who joined), the long conversation on roles and how people take part, democracy, sociocracy and consent, whether we need a quorum, membership, and what still needs follow-up, with open questions and the 21 December results. The draft ballot has four questions: the two 21 December questions, which carry on because that ballot fell short of quorum, a first working set of roles as a January objective, and removing the quorum (this one still needs a second during the review). It waits for the community review, which opens by itself on the evening of the meeting day."},
     {
       "id": "session-notes-by-week-2026-12-27",

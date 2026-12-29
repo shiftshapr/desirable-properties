@@ -26,6 +26,15 @@ export const DECISION_RULE_COPY: Record<PadDecisionRule, { badge: string; line: 
   },
 };
 
+/** Pads the steering committee decides (front matter, Rights, Applications, Contents) have no co-editors to name. */
+export function advisoryCopy(rule: PadDecisionRule, bySteering: boolean): { badge: string; line: string } {
+  if (rule !== 'co_editors' || !bySteering) return DECISION_RULE_COPY[rule];
+  return {
+    badge: 'Advisory: the steering committee decides.',
+    line: 'Support and Concern tell the steering committee what readers think. They do not decide the proposal: two steering members have to agree.',
+  };
+}
+
 export function padFollowEmailsOn(raw: string | undefined | null): boolean {
   return String(raw || '').trim().toLowerCase() === 'on';
 }

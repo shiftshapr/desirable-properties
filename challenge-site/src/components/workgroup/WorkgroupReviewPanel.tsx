@@ -35,7 +35,7 @@ import {
   type ReviewViewer,
 } from '@/lib/workgroup-review-focus';
 import { STYLE_GUIDE, STYLE_GUIDE_VERSION } from '@/data/dp-style-guide';
-import { VERSION_MARKER_LABEL } from '@/lib/dp-v11';
+import { VERSION_MARKER_LABEL, versionMarkerLabel } from '@/lib/dp-v11';
 import { DEFER_LABEL, VERSION_IN_REVIEW } from '@/lib/version-in-review';
 import { padHref } from '@/lib/pads/proposal-pad-core';
 
@@ -1375,7 +1375,7 @@ const CLOSED_LABEL: Record<string, string> = {
 
 /** A deferral still closed as considered reads as carried to the version it waits for, not as modified. */
 function closedLabel(item: ReviewQueueItem): string {
-  if (item.versionMarker === 'carried_v11' || item.versionMarker === 'carried_v12') return VERSION_MARKER_LABEL[item.versionMarker];
+  if (item.versionMarker && item.versionMarker !== 'reopened_v11') return versionMarkerLabel(item.versionMarker);
   return CLOSED_LABEL[String(item.status).toLowerCase()] || item.status;
 }
 

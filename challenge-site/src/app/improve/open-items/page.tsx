@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { pageOpenGraph } from '@/lib/site-metadata';
 import { dpDetailHref } from '@/lib/dp-links';
 import { dpWorkgroupSlug } from '@/lib/dp-workgroup-slugs';
-import { VERSION_MARKER_LABEL } from '@/lib/dp-v11';
+import { VERSION_MARKER_LABEL, versionMarkerLabel } from '@/lib/dp-v11';
 import { loadOpenItems, type OpenItem, type OpenItemsDoc } from '@/lib/dp-v11-open-items.server';
 import { padHref } from '@/lib/pads/proposal-pad-core';
 import { storedTitles } from '@/lib/pads/proposal-pad.server';
@@ -63,7 +63,7 @@ function ItemRow({ doc, item, title }: { doc: OpenItemsDoc; item: OpenItem; titl
       <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-xs">
         <span className="rounded border border-amber-600/80 px-1.5 py-0.5 text-amber-200">Open</span>
         {item.marker ? (
-          <span className="rounded border border-sky-700/70 px-1.5 py-0.5 text-sky-200">{VERSION_MARKER_LABEL[item.marker]}</span>
+          <span className="rounded border border-sky-700/70 px-1.5 py-0.5 text-sky-200">{versionMarkerLabel(item.marker)}</span>
         ) : null}
         <span className="rounded border border-slate-700 px-1.5 py-0.5 text-slate-300">{KIND[item.patchMode] || 'Change'}</span>
         {ANCHOR_NOTE[item.applicability] ? (

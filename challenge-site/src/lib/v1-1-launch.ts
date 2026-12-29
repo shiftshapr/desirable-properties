@@ -74,7 +74,7 @@ export const V1_1_CHANGES: readonly V11Change[] = [
     key: 'chapters',
     title: 'Clearer chapters',
     text: 'Changes that readers and co-editors proposed since Version 1.0, each one on the record with its reason.',
-    href: '/steering/v1-1',
+    href: '/steering?show=front',
     cta: 'See the record',
     confirmed: false,
   },

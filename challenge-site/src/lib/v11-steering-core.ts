@@ -9,7 +9,7 @@
 
 export type V11Kind = 'glossary' | 'mtp' | 'title' | 'text';
 export type V11DecidedBy = 'steering' | 'co_editors';
-export type V11Filter = 'all' | 'mine' | 'second' | 'glossary' | 'mtp' | 'text' | 'steering' | 'co_editors' | 'front';
+export type V11Filter = 'all' | 'mine' | 'second' | 'glossary' | 'mtp' | 'text' | 'steering' | 'co_editors' | 'front' | 'refit';
 
 export const KIND_LABEL: Record<V11Kind, string> = {
   glossary: 'Glossary term',
@@ -39,6 +39,28 @@ export type V11Item = {
   viewerDecision: string | null;
   viewerDecidedAt: string | null;
   approvedBy: string[];
+  /** This person's comment on their own vote. */
+  viewerNote: string | null;
+  /** The contributor this was filed for, when another account filed it. */
+  creditedName: string;
+  /** 'changed': the passage it edits has been reworded since, so it cannot go in until somebody points it at the new text. */
+  passageState: 'ok' | 'changed' | 'unknown';
+  stuckReason: string | null;
+  /** Comments and own wordings left with votes and approvals; Gov Hub sends them to steering members only. */
+  comments: Array<{ name: string; decision: string; note: string; revisedText: string; mine: boolean; at: string | null }>;
+};
+
+/** A proposal waiting for a later version. */
+export type V11Held = {
+  id: string;
+  version: string;
+  key: string;
+  mlNumber: string;
+  documentTitle: string;
+  kind: V11Kind;
+  text: string;
+  authorName: string;
+  canBringBack: boolean;
 };
 
 /** A proposal this person decided on for Version 1.1 that is no longer open. */
@@ -85,6 +107,7 @@ export type V11Todo = {
   source: string | null;
   viewerIsSteering: boolean;
   viewerFinished: V11Finished[];
+  held: V11Held[];
   documents: V11Doc[];
   totals: V11Totals;
 };
@@ -125,6 +148,14 @@ function normalizeItem(raw: unknown): V11Item | null {
     viewerDecision: str(r.viewer_decision) || null,
     viewerDecidedAt: str(r.viewer_decided_at) || null,
     approvedBy: arr(r.approved_by).map(str).filter(Boolean),
+    viewerNote: str(r.viewer_note) || null,
+    creditedName: str(r.credited_name),
+    passageState: r.passage_state === 'changed' ? 'changed' : r.passage_state === 'ok' ? 'ok' : 'unknown',
+    stuckReason: str(r.stuck_reason) || null,
+    comments: arr(r.comments)
+      .map(obj)
+      .filter((c) => str(c.note) || str(c.revised_text))
+      .map((c) => ({ name: str(c.name) || 'Steering member', decision: str(c.decision), note: str(c.note), revisedText: str(c.revised_text), mine: c.mine === true, at: str(c.at) || null })),
   };
 }
 
@@ -171,6 +202,20 @@ export function normalizeV11Todo(raw: unknown): V11Todo {
         decidedAt: str(f.viewer_decided_at) || null,
         status: str(f.status),
       })),
+    held: arr(r.held)
+      .map(obj)
+      .filter((h) => str(h.id) && str(h.version))
+      .map((h) => ({
+        id: str(h.id),
+        version: str(h.version),
+        key: str(h.key),
+        mlNumber: str(h.ml_number),
+        documentTitle: str(h.document_title),
+        kind: kindOf(h.kind),
+        text: str(h.proposed_text) || str(h.original_text),
+        authorName: str(h.author_name),
+        canBringBack: h.can_bring_back === true,
+      })),
     documents,
     totals: {
       open: num(t.open),
@@ -195,7 +240,8 @@ export const FILTERS: Array<{ key: V11Filter; label: string; steeringOnly?: bool
   { key: 'text', label: 'Text and titles' },
   { key: 'steering', label: 'Steering decides' },
   { key: 'co_editors', label: 'Co-editors decide' },
-  { key: 'front', label: 'Front matter' },
+  { key: 'front', label: 'Front matter and Contents' },
+  { key: 'refit', label: 'Needs a new place' },
 ];
 
 export function parseFilter(raw: string | string[] | undefined | null): V11Filter {
@@ -212,6 +258,11 @@ export function openingFilter(todo: V11Todo | null, raw: string | string[] | und
   if (!todo) return 'all';
   const decides = todo.viewerIsSteering || todo.documents.some((d) => d.items.some((i) => i.viewerCanAct || i.viewerHasActed));
   return decides ? 'mine' : 'all';
+}
+
+/** Its passage was reworded by another accepted change, so accepting it as it stands would fail. */
+export function needsRefit(item: Pick<V11Item, 'passageState'>): boolean {
+  return item.passageState === 'changed';
 }
 
 /** One approval or vote away from being carried out. */
@@ -238,6 +289,8 @@ export function matchesFilter(doc: V11Doc, item: V11Item, filter: V11Filter): bo
       return item.decidedBy === 'co_editors';
     case 'front':
       return doc.kind === 'front_matter';
+    case 'refit':
+      return needsRefit(item);
     default:
       return true;
   }
@@ -268,10 +321,12 @@ export function decideHref(doc: V11Doc, item: V11Item): string | null {
   return `/workgroups/${doc.workgroupSlug}?tab=${item.kind === 'glossary' ? 'glossary' : 'review'}&proposal=${encodeURIComponent(item.id)}`;
 }
 
+const stuck = (item: V11Item) => needsRefit(item) || Boolean(item.stuckReason);
+
 /** Short progress text: "1 of 2 co-editor approvals", "1 of 2 steering votes", "Ready to carry out". */
 export function progressText(item: V11Item): string {
   if (item.decidedBy === 'steering') {
-    if (item.steeringState === 'ready') return 'Agreed, being carried out';
+    if (item.steeringState === 'ready') return stuck(item) ? 'Agreed, but it could not go in' : 'Agreed, being carried out';
     if (item.steeringState === 'split') return `${item.steeringVotes} steering votes, not yet in agreement`;
     return `${item.steeringVotes} of ${item.steeringVotesNeeded || 2} steering votes`;
   }
@@ -311,7 +366,9 @@ const more = (n: number) => `${n} more ${n === 1 ? 'approval' : 'approvals'}`;
 /** What an item this person already acted on is waiting for. */
 export function waitingOn(item: V11Item): string {
   if (item.decidedBy === 'steering') {
-    if (item.steeringState === 'ready') return 'agreed, being carried out';
+    if (item.steeringState === 'ready') {
+      return stuck(item) ? 'agreed, but it could not go in because its passage has changed' : 'agreed, being carried out';
+    }
     if (item.steeringState === 'split') return 'waiting for another member, because the votes differ';
     return 'waiting for a second steering member';
   }
@@ -378,4 +435,28 @@ export function fullTextFromList(item: Texts): FullText {
     rationale: item.rationale || '',
     changes: [{ mode: add ? 'glossary_add' : 'replace', original: item.originalText, proposed: item.proposedText }],
   };
+}
+
+/** A version after 1.1, written like 1.2 or 2.0 (Gov Hub checks it again). */
+export function isLaterVersion(v: string): boolean {
+  const m = /^(\d{1,2})\.(\d)$/.exec(String(v || '').trim());
+  return Boolean(m) && (Number(m![1]) > 1 || (Number(m![1]) === 1 && Number(m![2]) > 1));
+}
+
+/** The steps a steering member can take on an item, in the order they are shown. */
+export type SteeringStep = 'accept' | 'edit' | 'decline' | 'refit' | 'comment' | 'hold';
+
+export function steeringSteps(item: V11Item): SteeringStep[] {
+  const steps: SteeringStep[] = [];
+  const moved = needsRefit(item) && item.kind !== 'glossary';
+  // Accepting a passage that has moved would fail, so fitting it to the new text comes first.
+  if (moved) steps.push('refit');
+  if (item.decidedBy === 'steering') {
+    // Someone who has voted comes here to comment; changing the vote stays on the document's steering view.
+    if (!moved && !item.viewerHasActed) steps.push('accept', 'edit');
+    if (!item.viewerHasActed) steps.push('decline');
+  }
+  if (item.viewerHasActed) steps.push('comment');
+  steps.push('hold');
+  return steps;
 }

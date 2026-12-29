@@ -31,7 +31,7 @@ const OPTIONS: HubOption[] = [
   {
     title: 'The council’s review',
     text: 'The front matter and the Contents for 1.1, with the council’s votes as steering committee.',
-    href: '/steering/v1-1',
+    href: '/steering?show=front',
     cta: 'See the review',
   },
   {
