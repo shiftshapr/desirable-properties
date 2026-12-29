@@ -435,7 +435,7 @@ export function waitingOn(item: V11Item): string {
     if (item.steeringState === 'ready') {
       return stuck(item) ? 'agreed, but it could not go in because its passage has changed' : 'agreed, being carried out';
     }
-    if (item.steeringState === 'split') return 'waiting for another member, because the votes differ';
+    if (item.steeringState === 'split') return 'and the votes differ: a member can switch, or another member can settle it';
     return 'waiting for a second steering member';
   }
   return `waiting for ${more(Math.max(1, (item.coEditorApprovalsNeeded || 2) - item.coEditorApprovals))}`;

@@ -8,7 +8,7 @@
       "date": "2026-12-29",
       "status": "open",
       "title": "Steering members can change a vote where they see it",
-      "summary": "On /steering and on a proposal's own page, a steering member who has voted can switch to accept, accept with changes, or decline. On a document's steering page, Change vote shows without opening the item first, and the wording box starts from the text members already voted for.",
+      "summary": "On /steering and on a proposal's own page, a steering member who has voted can switch to accept, accept with changes, or decline. On a document's steering page, Change vote shows without opening the item first, and the wording box starts from the text members already voted for. A member's own wording is shown openly on the card, with one button to accept exactly that wording.",
       "changes": [
         "challenge-site/src/lib/v11-steering-core.ts: steeringSteps",
         "challenge-site/src/components/steering/SteeringActions.tsx",
