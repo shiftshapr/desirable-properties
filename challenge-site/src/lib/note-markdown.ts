@@ -15,8 +15,10 @@ export function inlineNoteSource(note: string): string {
 export function plainSnippet(text: string, max: number): string {
   const flat = String(text || '')
     .replace(/^\s*(?:#{1,6}|>)\s+/gm, '')
+    .replace(/\s#{2,6}\s+/g, ' ') // Gov Hub joins paragraphs, so a heading can sit mid-line
     .replace(/\*\*|__|`/g, '')
     .replace(/(^|[\s("“])\*(\S(?:[^*]*\S)?)\*/g, '$1$2')
+    .replace(/\\([\\.*_#[\]()~>+-])/g, '$1')
     .replace(/\s+/g, ' ')
     .trim();
   return flat.length > max ? `${flat.slice(0, max - 1)}…` : flat;
