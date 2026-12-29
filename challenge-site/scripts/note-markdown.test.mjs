@@ -25,3 +25,8 @@ test('a one-line snippet carries no markup', () => {
   assert.equal(plainSnippet('3 * 4 * 5', 80), '3 * 4 * 5');
   assert.equal(plainSnippet('abcdef', 4), 'abc…');
 });
+
+test('a snippet shows no markup from headings that were joined into one line', () => {
+  const joined = '## **4\\. A New Right, Proposed for Version 1.2** ### **4.1 Why It Is Proposed** The ten rights above';
+  assert.equal(plainSnippet(joined, 200), '4. A New Right, Proposed for Version 1.2 4.1 Why It Is Proposed The ten rights above');
+});

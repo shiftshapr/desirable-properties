@@ -4,6 +4,16 @@
   "site": "desirableproperties.org",
   "entries": [
     {
+      "id": "steering-plain-snippets-2026-12-29",
+      "date": "2026-12-29",
+      "status": "open",
+      "title": "Steering cards show plain text, without stray markup",
+      "summary": "The short preview of a proposal on /steering no longer shows characters such as ### and \\ when the proposal starts with a heading.",
+      "changes": [
+        "challenge-site/src/lib/note-markdown.ts: plainSnippet"
+      ]
+    },
+    {
       "id": "steering-one-item-fixes-2026-12-29",
       "date": "2026-12-29",
       "status": "open",
