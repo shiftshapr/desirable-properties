@@ -39,5 +39,15 @@ export function closestPassage(original: string, passages: string[], least = 0.6
       }
     }
   }
+  // A passage over several paragraphs, such as a heading and its text, is looked for whole. Without this the heading
+  // was left out, and accepting the change would have kept a heading with nothing of its own under it.
+  const count = original.trim().split(/\n\s*\n/).length;
+  if (count > 1) {
+    for (let i = 0; i + count <= passages.length; i += 1) {
+      const text = passages.slice(i, i + count).join('\n\n').trim();
+      const score = wordOverlap(original, text);
+      if (score > (best?.score ?? 0)) best = { text, score };
+    }
+  }
   return best && best.score >= least ? best.text : null;
 }
