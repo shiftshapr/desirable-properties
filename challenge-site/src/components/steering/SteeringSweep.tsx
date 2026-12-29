@@ -744,8 +744,11 @@ export function ItemCard({
   const a = item.analysis;
   const [note, setNote] = useState('');
   const [revising, setRevising] = useState(false);
-  const [revised, setRevised] = useState(a?.revisedText || p.proposed_text || '');
   const mine = item.votes.find((v) => v.mine) || null;
+  // Wording a member already voted for comes first (their own, then a colleague's), so changing a vote never drops it.
+  const votedText = mine?.revisedText || item.votes.find((v) => v.revisedText)?.revisedText || null;
+  const startText = votedText || a?.revisedText || p.proposed_text || '';
+  const [revised, setRevised] = useState(startText);
   // Once you have voted, the card shows your vote; the buttons return only to change it.
   const mineKey = mine ? `${mine.decision}:${mine.revisedText || ''}` : '';
   const [changingFor, setChangingFor] = useState<string | null>(null);
@@ -771,6 +774,7 @@ export function ItemCard({
         title={`${shortId(item.proposalId)} · ${String(p.proposed_text || p.original_text || '').replace(/\s+/g, ' ').slice(0, 140)}`}
         status={`${yours} · ${STATE_LABEL[item.state]}`}
         onExpand={() => setExpanded(true)}
+        onChange={mine && !isDone ? () => { setExpanded(true); setChangingFor(mineKey); } : undefined}
       />
     );
   }
@@ -863,7 +867,11 @@ export function ItemCard({
         </div>
       )}
 
-      <Votes item={item} />
+      <Votes
+        item={item}
+        disabled={disabled}
+        onAccept={isDone || isBundle ? undefined : (text) => void onVote(item, 'accept_revised', { revisedText: text })}
+      />
 
       {item.outcome ? (
         <p className={`mt-3 text-sm ${item.outcome.error ? 'text-rose-200' : 'text-emerald-200'}`}>
@@ -879,7 +887,7 @@ export function ItemCard({
             Your vote: <strong>{DECISION_LABEL[mine.decision] || mine.decision}</strong>
             {mine.batchId ? <span className="text-slate-400"> (via batch)</span> : null}
             <span className="text-slate-400">
-              {item.state === 'split' ? ' · the votes differ, so another member settles it' : ' · waiting for a second member'}
+              {item.state === 'split' ? ' · the votes differ: either member can change theirs, or another member can settle it' : ' · waiting for a second member'}
             </span>
           </span>
           <button
@@ -937,7 +945,10 @@ export function ItemCard({
               active={mine?.decision === 'accept_revised' || revising}
               disabled={disabled}
               tone="violet"
-              onClick={() => setRevising((r) => !r)}
+              onClick={() => {
+                if (!revising) setRevised(startText);
+                setRevising((r) => !r);
+              }}
             />
             {rec !== 'decline' ? (
               <VoteButton label="Reject" active={mine?.decision === 'decline'} disabled={disabled} tone="rose" onClick={() => void onVote(item, 'decline', { note: note.trim() })} />
@@ -994,6 +1005,12 @@ const TONES = {
   sky: { on: 'border-sky-600 bg-sky-950/40 text-sky-100', hover: 'hover:border-sky-700' },
 };
 
+/** Gov Hub compares wordings this way: spacing does not count. */
+function sameText(a: string | null | undefined, b: string | null | undefined): boolean {
+  const flat = (t: string | null | undefined) => (t || '').split(/\s+/).filter(Boolean).join(' ');
+  return flat(a) === flat(b);
+}
+
 function VoteButton({
   label,
   active,
@@ -1022,7 +1039,9 @@ function VoteButton({
   );
 }
 
-function Votes({ item }: { item: SteeringItem }) {
+/** The votes, with each member's own wording in the open and one button to accept exactly that wording. */
+function Votes({ item, disabled, onAccept }: { item: SteeringItem; disabled: boolean; onAccept?: (revisedText: string) => void }) {
+  const mine = item.votes.find((v) => v.mine);
   if (!item.votes.length) return <p className="mt-3 text-xs text-slate-500">No steering votes yet.</p>;
   return (
     <ul className="mt-3 space-y-1 rounded-lg border border-slate-800 bg-slate-950/60 px-3 py-2 text-sm">
@@ -1038,10 +1057,20 @@ function Votes({ item }: { item: SteeringItem }) {
           {v.batchId ? <span className="text-slate-500"> · via batch</span> : null}
           {v.note ? <span className="block text-slate-400">“{v.note}”</span> : null}
           {v.decision === 'accept_revised' && v.revisedText ? (
-            <details className="text-xs">
-              <summary className="cursor-pointer text-slate-500">Their revised text</summary>
-              <p className="mt-1 whitespace-pre-wrap rounded bg-emerald-950/30 px-2 py-1 text-emerald-100">{v.revisedText}</p>
-            </details>
+            <div className="my-2 space-y-2">
+              <p className="text-xs text-slate-400">{v.mine ? 'Your wording' : `${v.voterName}’s wording`}</p>
+              <p className="whitespace-pre-wrap rounded bg-emerald-950/30 px-2 py-1 text-emerald-100">{v.revisedText}</p>
+              {onAccept && !v.mine && !sameText(mine?.decision === 'accept_revised' ? mine.revisedText : null, v.revisedText) ? (
+                <button
+                  type="button"
+                  disabled={disabled}
+                  onClick={() => onAccept(v.revisedText as string)}
+                  className="rounded-lg bg-emerald-700 px-3 py-1.5 text-sm font-medium text-white hover:bg-emerald-600 disabled:opacity-50"
+                >
+                  {mine ? 'Change my vote to accept this wording' : 'Accept this wording'}
+                </button>
+              ) : null}
+            </div>
           ) : null}
         </li>
       ))}
@@ -1140,6 +1169,7 @@ export function AnsweredRow({
   title,
   status,
   onExpand,
+  onChange,
 }: {
   id?: string;
   as?: 'li' | 'div' | 'section';
@@ -1147,6 +1177,8 @@ export function AnsweredRow({
   title: string;
   status: string;
   onExpand: () => void;
+  /** Opens the card with the voting buttons showing. */
+  onChange?: () => void;
 }) {
   const Tag = as;
   return (
@@ -1159,6 +1191,11 @@ export function AnsweredRow({
       <button type="button" onClick={onExpand} className="text-xs text-cyan-300 underline hover:text-cyan-200">
         Show
       </button>
+      {onChange ? (
+        <button type="button" onClick={onChange} className="text-xs text-violet-300 underline hover:text-violet-200">
+          Change vote
+        </button>
+      ) : null}
     </Tag>
   );
 }

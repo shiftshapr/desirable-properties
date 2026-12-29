@@ -20,6 +20,13 @@ const LABEL: Record<SteeringStep, string> = {
   hold: 'Move to a later version',
 };
 
+/** The same steps for someone who has voted: saving one replaces their vote. */
+const CHANGE_LABEL: Partial<Record<SteeringStep, string>> = {
+  accept: 'Change your vote to accept',
+  edit: 'Change your vote: accept with changes',
+  decline: 'Change your vote to decline',
+};
+
 const TONE: Record<SteeringStep, string> = {
   accept: 'bg-emerald-600 text-white hover:bg-emerald-500',
   edit: 'border border-teal-600 text-teal-100 hover:bg-teal-900/40',
@@ -66,7 +73,8 @@ export default function SteeringActions({
   const [result, setResult] = useState<Result>(null);
   // When another member voted with their own wording, start from it: two members have to agree on the same text.
   const other = item.comments.find((c) => c.revisedText && !c.mine);
-  const theirs = other?.revisedText || null;
+  // Someone changing their own wording starts from what they wrote.
+  const theirs = other?.revisedText || item.comments.find((c) => c.revisedText && c.mine)?.revisedText || null;
 
   // A long text is read in full before it can be edited, so saving can never shorten it.
   useEffect(() => {
@@ -141,7 +149,7 @@ export default function SteeringActions({
   }
 
   const label = (s: SteeringStep) =>
-    s === 'comment' && item.viewerNote ? 'Edit your comment' : s === 'edit' && other && !item.viewerHasActed ? `Review ${other.name}’s wording` : LABEL[s];
+    s === 'comment' && item.viewerNote ? 'Edit your comment' : s === 'edit' && other ? `Review ${other.name}’s wording` : (item.viewerHasActed && CHANGE_LABEL[s]) || LABEL[s];
   const needsText = step === 'edit' || step === 'refit';
   const blocked =
     busy ||
