@@ -1,10 +1,9 @@
 /**
- * Version 1.1 open items: every pending proposal on the 28 documents, read live from Gov Hub's public
+ * Version 1.1 open items: every pending proposal on the front matter and the 24 DPs, read live from Gov Hub's public
  * proposal API (/api/doc/draft/<ML>/proposals/), grouped by document. Co-editors decide them.
  */
 import 'server-only';
-import dpMlDraftMap from '@/data/dp-ml-draft-map.json';
-import { FRONT_MATTER } from '@/lib/dp-steering';
+import { padDocs, type PadDoc } from '@/lib/pads/proposal-pad.server';
 import { versionMarkerOf, type VersionMarker } from '@/lib/dp-v11';
 import { GOVHUB_PUBLIC_BASE_URL, type GovHubDraftProposal } from '@/lib/govhub';
 import { swr } from '@/lib/swr-cache';
@@ -35,17 +34,6 @@ export type OpenItemsDoc = {
   /** When the items shown were fetched (ISO), or null when never loaded. */
   fetchedAt: string | null;
 };
-
-const DP_DOCS: Array<{ key: string; label: string; mlNumber: string; dpId: string | null }> = Object.entries(
-  (dpMlDraftMap as { map: Record<string, { mlNumber: string; label: string }> }).map,
-)
-  .map(([dpId, e]) => ({ key: dpId, label: e.label, mlNumber: e.mlNumber, dpId }))
-  .sort((a, b) => Number(a.key.slice(2)) - Number(b.key.slice(2)));
-
-const DOCS = [
-  ...FRONT_MATTER.map((f) => ({ key: f.title, label: f.title, mlNumber: f.ml, dpId: null })),
-  ...DP_DOCS,
-];
 
 const str = (v: unknown) => (typeof v === 'string' ? v : '');
 
@@ -92,7 +80,7 @@ async function fetchDocItems(mlNumber: string, timeoutMs: number): Promise<OpenI
   }
 }
 
-async function loadDoc(doc: (typeof DOCS)[number], timeoutMs = TIMEOUT_MS): Promise<OpenItemsDoc> {
+async function loadDoc(doc: PadDoc, timeoutMs = TIMEOUT_MS): Promise<OpenItemsDoc> {
   const items = await fetchDocItems(doc.mlNumber, timeoutMs);
   if (items) {
     const fetchedAt = new Date().toISOString();
@@ -128,8 +116,9 @@ export async function loadOpenItems(): Promise<OpenItemsDoc[]> {
 }
 
 async function sweepOpenItems(): Promise<OpenItemsDoc[]> {
-  const docs = await mapLimited(DOCS, CONCURRENCY, (d) => loadDoc(d));
-  const failed = DOCS.filter((_, i) => docs[i].stale || !docs[i].loaded);
+  const all = await padDocs();
+  const docs = await mapLimited(all, CONCURRENCY, (d) => loadDoc(d));
+  const failed = all.filter((_, i) => docs[i].stale || !docs[i].loaded);
   const retried = await mapLimited(failed, RETRY_CONCURRENCY, (d) => loadDoc(d, RETRY_TIMEOUT_MS));
   return docs.map((d) => retried.find((r) => r.mlNumber === d.mlNumber && r.loaded && !r.stale) ?? d);
 }

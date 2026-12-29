@@ -1,0 +1,43 @@
+/**
+ * Where a proposal's passage went (owner, 29 Dec 2026: "there were instances where we were not able to implement"):
+ * when another accepted change reworded it, find the closest wording in the current text, as a starting point somebody
+ * checks. Pure.
+ */
+const words = (s: string) => s.toLowerCase().replace(/[’]/g, "'").match(/[a-z0-9']+/g) || [];
+
+/** Share of words two texts have in common, 0 to 1 (repeated words count as often as both have them). */
+export function wordOverlap(a: string, b: string): number {
+  const wa = words(a);
+  const wb = words(b);
+  if (!wa.length || !wb.length) return 0;
+  const left = new Map<string, number>();
+  for (const w of wa) left.set(w, (left.get(w) || 0) + 1);
+  let both = 0;
+  for (const w of wb) {
+    const n = left.get(w) || 0;
+    if (n > 0) {
+      both += 1;
+      left.set(w, n - 1);
+    }
+  }
+  return (2 * both) / (wa.length + wb.length);
+}
+
+const sentences = (s: string) => s.match(/[^.!?]+(?:[.!?]+["”')\]]*|$)\s*/g) || [s];
+
+/** The run of sentences in the current text closest to `original`, or null when nothing shares most of its words. */
+export function closestPassage(original: string, passages: string[], least = 0.6): string | null {
+  const size = sentences(original.trim()).length;
+  let best: { text: string; score: number } | null = null;
+  for (const p of passages) {
+    const parts = sentences(p);
+    for (let n = Math.max(1, size - 1); n <= size + 1; n += 1) {
+      for (let i = 0; i + n <= Math.max(n, parts.length); i += 1) {
+        const text = parts.slice(i, i + n).join('').trim();
+        const score = wordOverlap(original, text);
+        if (text && score > (best?.score ?? 0)) best = { text, score };
+      }
+    }
+  }
+  return best && best.score >= least ? best.text : null;
+}

@@ -65,6 +65,7 @@ test('proposal copy: plain title, short summary, action by status', () => {
   assert.equal(PROPOSAL.key, ID);
   assert.match(PROPOSAL.action, /add your view/);
   assert.match(PROPOSAL.subject, /^A proposed change to DP1: /);
+  assert.match(proposalInvite({ id: ID, path: '/p', title: 'T', summary: null, where: 'Rights', status: 'pending', decidedBy: 'steering' }).action, /before the steering committee decides$/);
   const closed = proposalInvite({ id: ID, path: '/p', title: 'T', summary: null, where: 'DP1', status: 'incorporated' });
   assert.match(closed.action, /how it was decided/);
   assert.match(closed.summary, /DP1/);

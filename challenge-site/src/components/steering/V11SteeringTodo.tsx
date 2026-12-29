@@ -1,11 +1,16 @@
 import { plainSnippet } from '@/lib/note-markdown';
 import Link from 'next/link';
+import AckRequestsBlock from '@/components/steering/AckRequestsBlock';
+import SteeringActions, { BringBackButton } from '@/components/steering/SteeringActions';
+import SteeringItemNotes from '@/components/steering/SteeringItemNotes';
 import V11ApproveButton from '@/components/steering/V11ApproveButton';
 import V11ChangeText from '@/components/steering/V11ChangeText';
 import V11DeclineButton from '@/components/steering/V11DeclineButton';
 import V11EditGlossaryTerm from '@/components/steering/V11EditGlossaryTerm';
 import { parseTerm } from '@/lib/dp-glossary';
+import { DP_BOOK_ORIGIN, GOVHUB_PUBLIC_BASE_URL } from '@/lib/govhub';
 import { padHref } from '@/lib/pads/proposal-pad-core';
+import { railForKey, sortFrontMatter, type AckRequestsReview } from '@/lib/v11-front-matter-core';
 import {
   FILTERS,
   FINISHED_LABEL,
@@ -16,6 +21,7 @@ import {
   filterTodo,
   isOneFromDone,
   listHasWholeText,
+  needsRefit,
   progressText,
   waitingOn,
   whatYouDid,
@@ -92,7 +98,7 @@ function ItemRow({ todo, doc, item, title }: { todo: V11Todo; doc: V11Doc; item:
       {item.viewerCanAct ? <p className="mt-1.5 text-sm text-cyan-100">{yourCall(item)}</p> : null}
       <V11ChangeText ml={doc.mlNumber} item={item} title={title} />
       <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500">
-        {item.authorName ? <span>{item.authorName}</span> : null}
+        {item.authorName ? <span>{item.creditedName ? `${item.creditedName}, filed by ${item.authorName}` : item.authorName}</span> : null}
         <Link href={padHref(item.id)} className="text-cyan-300 hover:text-cyan-200">
           Open pad
         </Link>
@@ -101,7 +107,7 @@ function ItemRow({ todo, doc, item, title }: { todo: V11Todo; doc: V11Doc; item:
             {item.decidedBy === 'steering' ? 'Review and decide' : item.kind === 'glossary' ? 'Glossary tab' : 'Review tab'}
           </Link>
         ) : null}
-        {item.viewerCanAct ? <V11ApproveButton ml={doc.mlNumber} proposalId={item.id} label={approveLabel(todo, item)} /> : null}
+        {item.viewerCanAct && item.decidedBy === 'co_editors' && !needsRefit(item) ? <V11ApproveButton ml={doc.mlNumber} proposalId={item.id} label={approveLabel(todo, item)} /> : null}
         {item.decidedBy === 'co_editors' && todo.viewerIsSteering && !item.viewerHasActed && item.proposedText ? (
           <V11EditGlossaryTerm ml={doc.mlNumber} proposalId={item.id} text={listHasWholeText(item) ? item.proposedText : null} />
         ) : null}
@@ -109,6 +115,8 @@ function ItemRow({ todo, doc, item, title }: { todo: V11Todo; doc: V11Doc; item:
           <V11DeclineButton ml={doc.mlNumber} proposalId={item.id} />
         ) : null}
       </span>
+      <SteeringItemNotes item={item} />
+      {todo.viewerIsSteering ? <SteeringActions ml={doc.mlNumber} item={item} /> : null}
     </li>
   );
 }
@@ -119,7 +127,7 @@ function itemTitle(item: Pick<V11Item, 'kind' | 'proposedText' | 'originalText' 
 }
 
 /** An open item this person has already decided on: one line, with what they did and what it waits for. */
-function ActedRow({ doc, item, title }: { doc: V11Doc; item: V11Item; title: string | null }) {
+function ActedRow({ todo, doc, item, title }: { todo: V11Todo; doc: V11Doc; item: V11Item; title: string | null }) {
   return (
     <li className="rounded-lg border border-slate-800 bg-slate-900/30 px-3 py-2 text-sm">
       <span className="text-emerald-200">
@@ -130,6 +138,8 @@ function ActedRow({ doc, item, title }: { doc: V11Doc; item: V11Item; title: str
       <Link href={padHref(item.id)} className="text-slate-400 hover:text-white">
         {doc.key}: {title || itemTitle(item)}
       </Link>
+      <SteeringItemNotes item={item} />
+      {todo.viewerIsSteering ? <SteeringActions ml={doc.mlNumber} item={item} /> : null}
     </li>
   );
 }
@@ -183,6 +193,15 @@ function Stat({ label, value, href, tone }: { label: string; value: number; href
   );
 }
 
+function AckRequests({ review }: { review: AckRequestsReview }) {
+  return (
+    <AckRequestsBlock
+      items={review.items}
+      reviewUrl={`${GOVHUB_PUBLIC_BASE_URL}${review.reviewPath || '/dp/acknowledgements/requests/'}`}
+    />
+  );
+}
+
 function filterHref(key: V11Filter): string {
   return `/steering?show=${key}`;
 }
@@ -192,11 +211,14 @@ export default function V11SteeringTodo({
   filter,
   signedIn,
   titleOf,
+  ackRequests = null,
 }: {
   todo: V11Todo | null;
   filter: V11Filter;
   signedIn: boolean;
   titleOf: (id: string) => string | null;
+  /** Open requests from the acknowledgements form, for steering members. */
+  ackRequests?: AckRequestsReview | null;
 }) {
   if (!todo) {
     return (
@@ -209,13 +231,23 @@ export default function V11SteeringTodo({
       </p>
     );
   }
-  const docs = filterTodo(todo, filter);
+  // The front matter shows every document, with or without open proposals, so the whole review is in one place.
+  const docs =
+    filter === 'front'
+      ? sortFrontMatter(todo.documents.filter((d) => d.kind === 'front_matter')).map(
+          (d) => filterTodo({ ...todo, documents: [d] }, filter)[0] ?? { ...d, items: [] },
+        )
+      : filterTodo(todo, filter);
+  const openRequests = ackRequests?.items.length ? ackRequests : null;
   const mine = filter === 'mine';
   const acted = actedItems(todo);
   const decides = signedIn && (todo.viewerIsSteering || acted.length > 0 || todo.totals.viewerToAct > 0);
   const shown = docs.reduce((n, d) => n + d.items.length, 0);
   // On "waiting on me" the other filters are noise: only the way back to everything stays.
-  const filters = FILTERS.filter((f) => (mine ? f.key === 'mine' || f.key === 'all' : !f.signedIn || signedIn));
+  const filters = FILTERS.filter((f) => {
+    if (f.key === 'refit' && !countFor(todo, 'refit')) return false;
+    return mine ? f.key === 'mine' || f.key === 'all' : !f.signedIn || signedIn;
+  });
   const freeze = todo.freezeAt ? new Date(todo.freezeAt) : null;
   const freezeText =
     freeze && !Number.isNaN(freeze.getTime())
@@ -303,11 +335,21 @@ export default function V11SteeringTodo({
                       {doc.items.length} open{glossary ? `, ${glossary} glossary` : ''}
                     </span>
                   </h2>
-                  <span className="flex gap-3 text-sm">
+                  <span className="flex flex-wrap gap-x-3 gap-y-1 text-sm">
                     {doc.workgroupSlug ? (
                       <Link href={`/workgroups/${doc.workgroupSlug}?tab=review`} className="text-cyan-300 hover:text-cyan-200">
                         Review tab
                       </Link>
+                    ) : null}
+                    {doc.kind === 'front_matter' && railForKey(doc.key) ? (
+                      <a href={`${DP_BOOK_ORIGIN}/viewer/${railForKey(doc.key)}`} className="text-cyan-300 hover:text-cyan-200">
+                        Read it in the book
+                      </a>
+                    ) : null}
+                    {doc.kind === 'front_matter' ? (
+                      <a href={`${GOVHUB_PUBLIC_BASE_URL}/doc/draft/${doc.mlNumber}/`} className="text-cyan-300 hover:text-cyan-200">
+                        Propose a change
+                      </a>
                     ) : null}
                     {doc.decidedBy === 'steering' || doc.kind === 'front_matter' ? (
                       <Link href={`/steering/${doc.mlNumber}`} className="text-cyan-300 hover:text-cyan-200">
@@ -319,12 +361,13 @@ export default function V11SteeringTodo({
                 <ul className="mt-3 space-y-2">
                   {doc.items.map((item) =>
                     item.viewerHasActed ? (
-                      <ActedRow key={item.id} doc={doc} item={item} title={titleOf(item.id)} />
+                      <ActedRow key={item.id} todo={todo} doc={doc} item={item} title={titleOf(item.id)} />
                     ) : (
                       <ItemRow key={item.id} todo={todo} doc={doc} item={item} title={titleOf(item.id)} />
                     ),
                   )}
                 </ul>
+                {doc.key === 'Acknowledgements' && openRequests && filter === 'front' ? <AckRequests review={openRequests} /> : null}
               </section>
             );
           })}
@@ -334,6 +377,30 @@ export default function V11SteeringTodo({
           {filter === 'all' ? 'Nothing is open for Version 1.1.' : 'Nothing open matches this filter.'}
         </p>
       )}
+      {openRequests && filter !== 'front' ? (
+        <section className="mt-8" aria-label="Requests about the Acknowledgements">
+          <AckRequests review={openRequests} />
+        </section>
+      ) : null}
+      {todo.held.length && !mine ? (
+        <div className="mt-8">
+          <Fold
+            title="Waiting for a later version"
+            count={todo.held.length}
+            help="Not part of Version 1.1. Each keeps the votes and approvals it had, and a steering member can bring it back."
+          >
+            {todo.held.map((h) => (
+              <li key={h.id} className="rounded-lg border border-slate-800 bg-slate-900/30 px-3 py-2 text-sm">
+                <span className="rounded border border-sky-700/70 px-1.5 py-0.5 text-xs text-sky-200">Version {h.version}</span>{' '}
+                <Link href={padHref(h.id)} className="text-slate-200 hover:text-white">
+                  {h.key}: {titleOf(h.id) || itemTitle({ kind: h.kind, proposedText: h.text, originalText: '', rationale: '' })}
+                </Link>{' '}
+                {todo.viewerIsSteering && h.canBringBack ? <BringBackButton ml={h.mlNumber} proposalId={h.id} /> : null}
+              </li>
+            ))}
+          </Fold>
+        </div>
+      ) : null}
       {mine ? (
         <div className="mt-8 space-y-3">
           <Fold
@@ -342,7 +409,7 @@ export default function V11SteeringTodo({
             help="Nothing more is needed from you on these. Each line says what it is waiting for."
           >
             {acted.map(({ doc, item }) => (
-              <ActedRow key={item.id} doc={doc} item={item} title={titleOf(item.id)} />
+              <ActedRow key={item.id} todo={todo} doc={doc} item={item} title={titleOf(item.id)} />
             ))}
           </Fold>
           <Fold

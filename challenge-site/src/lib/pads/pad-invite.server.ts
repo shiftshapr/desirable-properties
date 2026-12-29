@@ -103,6 +103,7 @@ export function proposalInviteFromLoaded(loaded: LoadedPad): InviteContent {
     summary: summary?.summary || null,
     where: pad.dpId || pad.docLabel,
     status: pad.status,
+    decidedBy: pad.decidedBy,
   });
 }
 

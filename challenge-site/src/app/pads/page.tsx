@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { publicMeetingPads } from '@/data/meeting-pads';
-import { VERSION_MARKER_LABEL } from '@/lib/dp-v11';
+import { versionMarkerLabel } from '@/lib/dp-v11';
 import { loadOpenItems, type OpenItemsDoc } from '@/lib/dp-v11-open-items.server';
 import { MEETING_PAD_STATUS_LABEL, meetingPadCounts, meetingPadHref, type MeetingPad } from '@/lib/meeting-pads/types';
 import { padHref, shortId } from '@/lib/pads/proposal-pad-core';
@@ -164,7 +164,7 @@ function ProposalPadsSection({ docs, storedTitle }: { docs: OpenItemsDoc[]; stor
                     <span className="flex flex-wrap items-center gap-1.5 text-xs">
                       <span className="font-mono text-slate-500">{shortId(item.id)}</span>
                       {item.marker ? (
-                        <span className="rounded border border-sky-700/70 px-1.5 text-sky-200">{VERSION_MARKER_LABEL[item.marker]}</span>
+                        <span className="rounded border border-sky-700/70 px-1.5 text-sky-200">{versionMarkerLabel(item.marker)}</span>
                       ) : null}
                       {item.applicability !== 'applies' ? (
                         <span className="rounded border border-rose-800/70 px-1.5 text-rose-200">Needs re-anchoring</span>
