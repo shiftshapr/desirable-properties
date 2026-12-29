@@ -16,6 +16,7 @@ import {
   countFor,
   decideHref,
   filterTodo,
+  fixesMatch,
   isLaterVersion,
   isOneFromDone,
   needsRefit,
@@ -23,6 +24,7 @@ import {
   normalizeV11Todo,
   parseFilter,
   progressText,
+  splitFixes,
 } from '../src/lib/v11-steering-core.ts';
 import { signInTokenStale } from '../src/lib/signin-token.ts';
 
@@ -166,4 +168,30 @@ test('an expired sign-in is told apart from a member who is not on the committee
   const now = Math.floor(Date.now() / 1000);
   assert.equal(signInTokenStale(token(now - 10)), true);
   assert.equal(signInTokenStale(token(now + 3000)), false);
+});
+
+test('the edit sets from a book-wide check are one item with one vote', () => {
+  const set = (id, mode, text, extra = {}) => ({
+    id, kind: 'text', patch_mode: mode, decided_by: 'co_editors', proposed_text: text, passage_state: 'ok',
+    co_editor_approvals: 0, co_editor_approvals_needed: 2, viewer_can_act: true, ...extra,
+  });
+  const raw = {
+    ...RAW,
+    documents: [
+      { ...RAW.documents[0], items: [...RAW.documents[0].items, set('s1', 'editorial_bundle', 'Style check on DP1: 1 line edit. dash (1).')] },
+      { ...RAW.documents[1], items: [...RAW.documents[1].items, set('s2', 'editorial_bundle', 'Style check on Introduction: 30 line edits.'), set('c1', 'dedup_bundle', 'Conflicts in DP5: 1 finding, 2 edits.')] },
+    ],
+    totals: { open: 7, kinds: { glossary: 1, mtp: 1, title: 0, text: 5 }, steering: 2, co_editors: 5, viewer_to_act: 4 },
+  };
+  const { todo, fixes } = splitFixes(normalizeV11Todo(raw));
+  assert.deepEqual(fixes.sets.map((s) => s.item.id), ['c1', 's1', 's2']);
+  assert.deepEqual(fixes.edits, { conflict: 2, style: 31 });
+  assert.equal(todo.totals.open, 5);
+  assert.equal(todo.totals.viewerToAct, 2);
+  assert.equal(countFor(todo, 'all'), 4);
+  assert.ok(fixesMatch(fixes, 'mine') && fixesMatch(fixes, 'all') && !fixesMatch(fixes, 'glossary') && !fixesMatch(fixes, 'second'));
+
+  const plain = normalizeV11Todo(RAW);
+  assert.equal(splitFixes(plain).fixes, null);
+  assert.equal(splitFixes(plain).todo, plain);
 });

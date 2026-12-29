@@ -21,6 +21,7 @@ export const KIND_LABEL: Record<V11Kind, string> = {
 export type V11Item = {
   id: string;
   kind: V11Kind;
+  patchMode: string;
   decidedBy: V11DecidedBy;
   originalText: string;
   proposedText: string;
@@ -131,6 +132,7 @@ function normalizeItem(raw: unknown): V11Item | null {
   return {
     id,
     kind: kindOf(r.kind),
+    patchMode: str(r.patch_mode),
     decidedBy: r.decided_by === 'steering' ? 'steering' : 'co_editors',
     originalText: str(r.original_text),
     proposedText: str(r.proposed_text),
@@ -312,6 +314,70 @@ export function filterTodo(todo: V11Todo, filter: V11Filter): V11Doc[] {
 
 export function countFor(todo: V11Todo, filter: V11Filter): number {
   return todo.documents.reduce((n, d) => n + d.items.filter((i) => matchesFilter(d, i, filter)).length, 0);
+}
+
+export type V11FixSet = { doc: V11Doc; item: V11Item; edits: number; check: 'conflict' | 'style' };
+
+/** The edit sets from the book-wide checks, shown and approved as one item. */
+export type V11Fixes = {
+  sets: V11FixSet[];
+  /** The ones this person can still approve. */
+  waiting: V11FixSet[];
+  edits: { conflict: number; style: number };
+};
+
+const BUNDLE_CHECK: Record<string, 'conflict' | 'style'> = { dedup_bundle: 'conflict', editorial_bundle: 'style' };
+
+/**
+ * One book-wide check files one edit set per chapter, because Gov Hub keeps a proposal inside one document. To the
+ * people deciding, that is a single item (owner, 29 Dec 2026: "all create a new bundle"; 36 separate rows were not
+ * that). Takes the sets out of the list and counts them as one. A lone set stays an ordinary row.
+ */
+export function splitFixes(todo: V11Todo): { todo: V11Todo; fixes: V11Fixes | null } {
+  const sets = todo.documents.flatMap((doc) =>
+    doc.items
+      .filter((i) => BUNDLE_CHECK[i.patchMode] && !needsRefit(i))
+      .map((item) => ({
+        doc,
+        item,
+        edits: Number(/(\d+) (?:line )?edits?\b/.exec(item.proposedText)?.[1] || 1),
+        check: BUNDLE_CHECK[item.patchMode],
+      })),
+  );
+  if (sets.length < 2) return { todo, fixes: null };
+  // Changes of substance first, so they are read first and go in before the punctuation.
+  sets.sort((a, b) => Number(a.check === 'style') - Number(b.check === 'style'));
+  const ids = new Set(sets.map((s) => s.item.id));
+  const waiting = sets.filter((s) => s.item.viewerCanAct);
+  const sum = (check: string) => sets.reduce((n, s) => n + (s.check === check ? s.edits : 0), 0);
+  const steering = sets.filter((s) => s.item.decidedBy === 'steering').length;
+  const t = todo.totals;
+  return {
+    fixes: { sets, waiting, edits: { conflict: sum('conflict'), style: sum('style') } },
+    todo: {
+      ...todo,
+      documents: todo.documents.map((d) => {
+        const items = d.items.filter((i) => !ids.has(i.id));
+        return { ...d, items, open: items.length };
+      }),
+      totals: {
+        ...t,
+        open: t.open - sets.length + 1,
+        kinds: { ...t.kinds, text: t.kinds.text - sets.length + 1 },
+        steering: t.steering - steering,
+        coEditors: t.coEditors - (sets.length - steering),
+        viewerToAct: t.viewerToAct - waiting.length + (waiting.length ? 1 : 0),
+      },
+    },
+  };
+}
+
+/** Whether the one book-wide item belongs under a filter. */
+export function fixesMatch(fixes: V11Fixes | null, filter: V11Filter): boolean {
+  if (!fixes) return false;
+  if (filter === 'mine') return fixes.waiting.length > 0;
+  if (filter === 'second') return fixes.sets.every((s) => isOneFromDone(s.item));
+  return filter === 'all' || filter === 'text';
 }
 
 /** Where a person goes to decide an item: the steering page for steering items, the DP's Review tab otherwise. */

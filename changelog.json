@@ -4,6 +4,18 @@
   "site": "desirableproperties.org",
   "entries": [
     {
+      "id": "steering-one-item-fixes-2026-12-29",
+      "date": "2026-12-29",
+      "status": "open",
+      "title": "Book-wide fixes are one decision on the steering page",
+      "summary": "The edits from the final conflict and style checks for Version 1.1 show as one item with one approval on /steering, instead of a row for every chapter. The edits for each chapter can still be read, and decided separately.",
+      "changes": [
+        "challenge-site/src/lib/v11-steering-core.ts: splitFixes",
+        "challenge-site/src/components/steering/V11SteeringTodo.tsx, V11ApproveFixes.tsx",
+        "challenge-site/scripts/v11-steering.test.mjs"
+      ]
+    },
+    {
       "id": "year-in-review-2026-2026-12-28",
       "date": "2026-12-28",
       "status": "open",
