@@ -744,8 +744,11 @@ export function ItemCard({
   const a = item.analysis;
   const [note, setNote] = useState('');
   const [revising, setRevising] = useState(false);
-  const [revised, setRevised] = useState(a?.revisedText || p.proposed_text || '');
   const mine = item.votes.find((v) => v.mine) || null;
+  // Wording a member already voted for comes first (their own, then a colleague's), so changing a vote never drops it.
+  const votedText = mine?.revisedText || item.votes.find((v) => v.revisedText)?.revisedText || null;
+  const startText = votedText || a?.revisedText || p.proposed_text || '';
+  const [revised, setRevised] = useState(startText);
   // Once you have voted, the card shows your vote; the buttons return only to change it.
   const mineKey = mine ? `${mine.decision}:${mine.revisedText || ''}` : '';
   const [changingFor, setChangingFor] = useState<string | null>(null);
@@ -771,6 +774,7 @@ export function ItemCard({
         title={`${shortId(item.proposalId)} · ${String(p.proposed_text || p.original_text || '').replace(/\s+/g, ' ').slice(0, 140)}`}
         status={`${yours} · ${STATE_LABEL[item.state]}`}
         onExpand={() => setExpanded(true)}
+        onChange={mine && !isDone ? () => { setExpanded(true); setChangingFor(mineKey); } : undefined}
       />
     );
   }
@@ -937,7 +941,10 @@ export function ItemCard({
               active={mine?.decision === 'accept_revised' || revising}
               disabled={disabled}
               tone="violet"
-              onClick={() => setRevising((r) => !r)}
+              onClick={() => {
+                if (!revising) setRevised(startText);
+                setRevising((r) => !r);
+              }}
             />
             {rec !== 'decline' ? (
               <VoteButton label="Reject" active={mine?.decision === 'decline'} disabled={disabled} tone="rose" onClick={() => void onVote(item, 'decline', { note: note.trim() })} />
@@ -1140,6 +1147,7 @@ export function AnsweredRow({
   title,
   status,
   onExpand,
+  onChange,
 }: {
   id?: string;
   as?: 'li' | 'div' | 'section';
@@ -1147,6 +1155,8 @@ export function AnsweredRow({
   title: string;
   status: string;
   onExpand: () => void;
+  /** Opens the card with the voting buttons showing. */
+  onChange?: () => void;
 }) {
   const Tag = as;
   return (
@@ -1159,6 +1169,11 @@ export function AnsweredRow({
       <button type="button" onClick={onExpand} className="text-xs text-cyan-300 underline hover:text-cyan-200">
         Show
       </button>
+      {onChange ? (
+        <button type="button" onClick={onChange} className="text-xs text-violet-300 underline hover:text-violet-200">
+          Change vote
+        </button>
+      ) : null}
     </Tag>
   );
 }

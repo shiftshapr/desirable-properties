@@ -518,9 +518,11 @@ export function steeringSteps(item: V11Item): SteeringStep[] {
   // Accepting a passage that has moved would fail, so fitting it to the new text comes first.
   if (moved) steps.push('refit');
   if (item.decidedBy === 'steering') {
-    // Someone who has voted comes here to comment; changing the vote stays on the document's steering view.
-    if (!moved && !item.viewerHasActed) steps.push('accept', 'edit');
-    if (!item.viewerHasActed) steps.push('decline');
+    // After voting, the other decisions stay on offer, so a vote can be changed here (owner, 29 Dec 2026).
+    const voted = item.viewerHasActed ? item.viewerDecision : null;
+    if (!moved && voted !== 'accept') steps.push('accept');
+    if (!moved) steps.push('edit');
+    if (voted !== 'decline') steps.push('decline');
   }
   if (item.viewerHasActed) steps.push('comment');
   steps.push('hold');

@@ -137,7 +137,7 @@ test('Show more: when it is offered, and when the text must be read in full firs
   assert.equal(changeLabels({ mode: 'insert_after', original: 'x', proposed: 'y' }).was, 'Goes in after this passage');
 });
 
-test('steps a steering member is offered: a moved passage is fitted first, a cast vote takes a comment', () => {
+test('steps a steering member is offered: a moved passage is fitted first, a cast vote takes a comment or a change', () => {
   const raw = structuredClone(RAW);
   const [approve, , steering] = raw.documents[0].items;
   const front = raw.documents[1].items[0];
@@ -150,7 +150,10 @@ test('steps a steering member is offered: a moved passage is fitted first, a cas
   assert.deepEqual(steeringSteps(item(approve.id)), ['hold']);
   assert.deepEqual(steeringSteps(item(steering.id)), ['refit', 'decline', 'hold']);
   assert.deepEqual(steeringSteps({ ...item(steering.id), passageState: 'found' }), ['accept', 'edit', 'decline', 'hold']);
-  assert.deepEqual(steeringSteps(item(front.id)), ['comment', 'hold']);
+  // A cast vote can be changed in place: every decision but the one already given.
+  assert.deepEqual(steeringSteps(item(front.id)), ['edit', 'decline', 'comment', 'hold']);
+  assert.deepEqual(steeringSteps({ ...item(front.id), viewerDecision: 'decline' }), ['accept', 'edit', 'comment', 'hold']);
+  assert.deepEqual(steeringSteps({ ...item(front.id), viewerDecision: 'accept_revised' }), ['accept', 'edit', 'decline', 'comment', 'hold']);
   assert.equal(needsRefit(item(steering.id)), true);
   assert.deepEqual(filterTodo(todo, 'refit').flatMap((d) => d.items.map((i) => i.id)), [steering.id]);
   assert.equal(parseFilter('refit'), 'refit');
