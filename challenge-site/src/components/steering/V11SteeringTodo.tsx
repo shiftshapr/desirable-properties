@@ -3,6 +3,7 @@ import Link from 'next/link';
 import AckRequestsBlock from '@/components/steering/AckRequestsBlock';
 import SteeringActions, { BringBackButton } from '@/components/steering/SteeringActions';
 import SteeringItemNotes from '@/components/steering/SteeringItemNotes';
+import V11ApproveFixes from '@/components/steering/V11ApproveFixes';
 import V11ApproveButton from '@/components/steering/V11ApproveButton';
 import V11ChangeText from '@/components/steering/V11ChangeText';
 import V11DeclineButton from '@/components/steering/V11DeclineButton';
@@ -19,15 +20,18 @@ import {
   countFor,
   decideHref,
   filterTodo,
+  fixesMatch,
   isOneFromDone,
   listHasWholeText,
   needsRefit,
   progressText,
+  splitFixes,
   waitingOn,
   whatYouDid,
   yourCall,
   type V11Doc,
   type V11Filter,
+  type V11Fixes,
   type V11Item,
   type V11Todo,
 } from '@/lib/v11-steering-core';
@@ -157,16 +161,62 @@ function Fold({ title, count, help, children }: { title: string; count: number; 
   );
 }
 
+const docName = (doc: V11Doc) => (doc.kind === 'front_matter' ? doc.title : doc.key);
+
+/** The book-wide checks as one item with one vote; the sets behind it open underneath. */
+function FixesCard({ fixes }: { fixes: V11Fixes }) {
+  const { conflict, style } = fixes.edits;
+  const documents = new Set(fixes.sets.map((s) => s.doc.mlNumber)).size;
+  const approved = fixes.sets.filter((s) => s.item.viewerHasActed).length;
+  return (
+    <section className="mt-6 rounded-xl border border-cyan-800/70 bg-cyan-950/20 p-4" aria-labelledby="v11-fixes">
+      <h2 id="v11-fixes" className="text-lg font-semibold text-white">
+        Fixes across the book: {conflict + style} edits in {documents} documents, one decision
+      </h2>
+      <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-300">
+        {conflict ? <li>{conflict} fix places where chapters contradict or repeat each other, sit in the wrong section, or lost their formatting.</li> : null}
+        {style ? <li>{style} are house style: commas in lists, punctuation inside quotation marks, and dashes.</li> : null}
+      </ul>
+      {fixes.waiting.length ? (
+        <V11ApproveFixes sets={fixes.waiting.map((s) => ({ ml: s.doc.mlNumber, id: s.item.id, name: docName(s.doc) }))} />
+      ) : approved ? (
+        <p className="mt-3 text-sm text-emerald-200">You approved these. They go in once one more person does.</p>
+      ) : (
+        <p className="mt-3 text-sm text-slate-400">Two approvals put them in.</p>
+      )}
+      <details className="mt-3 text-sm">
+        <summary className="cursor-pointer text-cyan-300 hover:text-cyan-200">Read the edits, chapter by chapter</summary>
+        <ul className="mt-2 space-y-1">
+          {fixes.sets.map((s) => (
+            <li key={s.item.id} className="text-slate-300">
+              <Link href={padHref(s.item.id)} className="text-cyan-300 hover:text-cyan-200">
+                {docName(s.doc)}
+              </Link>
+              : {s.edits} {s.check === 'style' ? 'style' : 'conflict or placement'} {s.edits === 1 ? 'edit' : 'edits'}
+              {decideHref(s.doc, s.item) ? (
+                <Link href={decideHref(s.doc, s.item)!} className="ml-2 text-slate-400 hover:text-white">
+                  Decide separately
+                </Link>
+              ) : null}
+            </li>
+          ))}
+        </ul>
+      </details>
+    </section>
+  );
+}
+
 /** Top of the page for whoever decides: how many things need them, or that nothing does. */
-function FocusBanner({ todo }: { todo: V11Todo }) {
+function FocusBanner({ todo, fixesWaiting }: { todo: V11Todo; fixesWaiting: boolean }) {
   const items = todo.documents.flatMap((d) => d.items.filter((i) => i.viewerCanAct));
   const glossary = items.filter((i) => i.kind === 'glossary').length;
   const last = items.filter(isOneFromDone).length;
-  const n = items.length;
-  const rest = n - glossary;
+  const n = items.length + (fixesWaiting ? 1 : 0);
+  const rest = items.length - glossary;
   const parts = [
     rest ? `${rest} ${rest === 1 ? 'proposal' : 'proposals'}` : '',
     glossary ? `${glossary} glossary ${glossary === 1 ? 'term' : 'terms'}` : '',
+    fixesWaiting ? 'one set of fixes across the book' : '',
   ].filter(Boolean);
   return (
     <section
@@ -177,7 +227,7 @@ function FocusBanner({ todo }: { todo: V11Todo }) {
       </h2>
       <p className="mt-1 text-sm text-slate-300">
         {n
-          ? `${parts.join(' and ')}. ${last ? (last === n ? (n === 1 ? 'Your approval is the last one it needs. ' : 'On each, your approval is the last one needed. ') : `On ${last} of them, your approval is the last one needed. `) : ''}Once you decide, an item moves out of this list.`
+          ? `${[parts.slice(0, -1).join(', '), parts[parts.length - 1]].filter(Boolean).join(' and ')}. ${last ? (last === n ? (n === 1 ? 'Your approval is the last one it needs. ' : 'On each, your approval is the last one needed. ') : `On ${last} of them, your approval is the last one needed. `) : ''}Once you decide, an item moves out of this list.`
           : 'Nothing for Version 1.1 is waiting for you right now. New proposals show up here.'}
       </p>
     </section>
@@ -207,7 +257,7 @@ function filterHref(key: V11Filter): string {
 }
 
 export default function V11SteeringTodo({
-  todo,
+  todo: whole,
   filter,
   signedIn,
   titleOf,
@@ -220,7 +270,7 @@ export default function V11SteeringTodo({
   /** Open requests from the acknowledgements form, for steering members. */
   ackRequests?: AckRequestsReview | null;
 }) {
-  if (!todo) {
+  if (!whole) {
     return (
       <p className="mt-8 rounded-xl border border-amber-800/60 bg-amber-950/20 px-4 py-3 text-sm text-amber-100">
         Gov Hub did not answer with the Version 1.1 list. Reload to try again, or use{' '}
@@ -231,6 +281,9 @@ export default function V11SteeringTodo({
       </p>
     );
   }
+  const { todo, fixes } = splitFixes(whole);
+  const count = (key: V11Filter) => countFor(todo, key) + (fixesMatch(fixes, key) ? 1 : 0);
+  const showFixes = fixesMatch(fixes, filter);
   // The front matter shows every document, with or without open proposals, so the whole review is in one place.
   const docs =
     filter === 'front'
@@ -242,7 +295,7 @@ export default function V11SteeringTodo({
   const mine = filter === 'mine';
   const acted = actedItems(todo);
   const decides = signedIn && (todo.viewerIsSteering || acted.length > 0 || todo.totals.viewerToAct > 0);
-  const shown = docs.reduce((n, d) => n + d.items.length, 0);
+  const shown = docs.reduce((n, d) => n + d.items.length, showFixes ? 1 : 0);
   // On "waiting on me" the other filters are noise: only the way back to everything stays.
   const filters = FILTERS.filter((f) => {
     if (f.key === 'refit' && !countFor(todo, 'refit')) return false;
@@ -255,13 +308,13 @@ export default function V11SteeringTodo({
       : null;
   return (
     <div>
-      {decides ? <FocusBanner todo={todo} /> : null}
+      {decides ? <FocusBanner todo={todo} fixesWaiting={Boolean(fixes?.waiting.length)} /> : null}
       {mine ? null : (
       <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
         <Stat label="Open items" value={todo.totals.open} href={filterHref('all')} />
         <Stat
           label="One approval from done"
-          value={countFor(todo, 'second')}
+          value={count('second')}
           href={filterHref('second')}
           tone="border-emerald-800/70"
         />
@@ -316,12 +369,13 @@ export default function V11SteeringTodo({
                 active ? 'border-cyan-400 bg-cyan-500/15 text-white' : 'border-slate-700 text-slate-300 hover:border-slate-500'
               }`}
             >
-              {f.label} <span className="text-slate-400">{countFor(todo, f.key)}</span>
+              {f.label} <span className="text-slate-400">{count(f.key)}</span>
             </Link>
           );
         })}
       </nav>
 
+      {fixes && showFixes ? <FixesCard fixes={fixes} /> : null}
       {docs.length ? (
         <div className="mt-6 space-y-8">
           {docs.map((doc) => {
@@ -372,7 +426,7 @@ export default function V11SteeringTodo({
             );
           })}
         </div>
-      ) : mine && decides ? null : (
+      ) : (mine && decides) || showFixes ? null : (
         <p className="mt-8 text-slate-300">
           {filter === 'all' ? 'Nothing is open for Version 1.1.' : 'Nothing open matches this filter.'}
         </p>
@@ -401,6 +455,7 @@ export default function V11SteeringTodo({
           </Fold>
         </div>
       ) : null}
+      {mine && fixes && !showFixes ? <FixesCard fixes={fixes} /> : null}
       {mine ? (
         <div className="mt-8 space-y-3">
           <Fold
