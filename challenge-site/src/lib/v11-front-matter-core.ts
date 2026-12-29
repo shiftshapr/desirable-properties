@@ -1,5 +1,4 @@
 import { normalizeMl } from '@/lib/dp-steering';
-import type { RawProposal } from '@/lib/pads/proposal-pad-core';
 
 /** Pure parts of the Version 1.1 front-matter review (see v11-front-matter.server.ts). */
 
@@ -9,17 +8,14 @@ export type FrontMatterDoc = {
   title: string;
   open: number;
   rail: string | null;
-  proposals: RawProposal[];
 };
 
-export type FrontMatterReview = {
+export type FrontMatterList = {
   documents: FrontMatterDoc[];
   members: string[];
   source: 'council' | 'list' | null;
   votesNeeded: number;
   viewerIsSteering: boolean;
-  /** False when Gov Hub had no front-matter list (older Gov Hub): the static list was used. */
-  live: boolean;
 };
 
 const RAIL_BY_KEY: Record<string, string> = {
@@ -29,12 +25,13 @@ const RAIL_BY_KEY: Record<string, string> = {
   Acknowledgements: 'acknowledgements',
   Introduction: 'ml-draft-026',
   Contents: 'contents',
+  Rights: 'rights',
   // Gov Hub's steering key for the closing chapter (What Becomes Possible), the book's last rail.
   Applications: 'applications',
 };
 
-/** Book order: cover, foreword, about, acknowledgements, introduction, the Contents page, then the closing chapter. */
-const ORDER = ['Cover', 'Foreword', 'About', 'Acknowledgements', 'Introduction', 'Contents', 'Applications'];
+/** Book order: cover, foreword, about, acknowledgements, introduction, the Rights chapter, the Contents page, then the closing chapter. */
+const ORDER = ['Cover', 'Foreword', 'About', 'Acknowledgements', 'Introduction', 'Rights', 'Contents', 'Applications'];
 
 export function railForKey(key: string): string | null {
   return RAIL_BY_KEY[key] ?? null;
@@ -53,8 +50,6 @@ export type FrontMatterRaw = {
   viewer_is_steering?: boolean;
 };
 
-export type FrontMatterList = Omit<FrontMatterReview, 'live' | 'documents'> & { documents: Omit<FrontMatterDoc, 'proposals'>[] };
-
 export function normalizeFrontMatter(raw: FrontMatterRaw): FrontMatterList {
   const documents = (raw.documents || [])
     .map((d) => {
@@ -63,7 +58,7 @@ export function normalizeFrontMatter(raw: FrontMatterRaw): FrontMatterList {
       if (!ml || !key) return null;
       return { key, mlNumber: ml, title: String(d.title || key), open: Number(d.open) || 0, rail: railForKey(key) };
     })
-    .filter((d): d is Omit<FrontMatterDoc, 'proposals'> => d !== null);
+    .filter((d): d is FrontMatterDoc => d !== null);
   return {
     documents: sortFrontMatter(documents),
     members: (raw.members || []).map((m) => String(m.name || '').trim()).filter(Boolean),

@@ -37,6 +37,10 @@ export const steeringPaths = {
   votes: (ml: string) => `/api/doc/draft/${encodeURIComponent(ml)}/steering/votes/`,
   vote: (ml: string, proposalId: string) =>
     `/api/doc/draft/${encodeURIComponent(ml)}/steering/votes/${encodeURIComponent(proposalId)}/`,
+  voteNote: (ml: string, proposalId: string) =>
+    `/api/doc/draft/${encodeURIComponent(ml)}/steering/votes/${encodeURIComponent(proposalId)}/note/`,
+  futureVersion: (ml: string, proposalId: string) =>
+    `/api/doc/draft/${encodeURIComponent(ml)}/proposals/${encodeURIComponent(proposalId)}/future-version/`,
   approveBatch: (batchId: string) => `/api/doc/steering/batches/${encodeURIComponent(batchId)}/approve/`,
   audit: () => '/api/doc/steering/audit/',
   stages: () => '/api/doc/steering/stages/',

@@ -5,13 +5,14 @@ import { AnchorMissing, ChangeInContext } from '@/components/pads/PadChangeView'
 import { PadAdvisory, PadFollowButton } from '@/components/pads/PadCommunity';
 import PadEditorialNotes from '@/components/pads/PadEditorialNotes';
 import PadCoEditorActions from '@/components/pads/PadCoEditorActions';
+import PadSteeringActions from '@/components/pads/PadSteeringActions';
 import { SitePadCanopi } from '@/components/pads/PadCanopi';
 import PadChat from '@/components/pads/PadChat';
 import PadInvite from '@/components/pads/PadInvite';
 import { dpDetailHref } from '@/lib/dp-links';
-import { VERSION_MARKER_LABEL } from '@/lib/dp-v11';
+import { versionMarkerLabel } from '@/lib/dp-v11';
 import { editorialContext } from '@/lib/pads/pad-editorial-core';
-import { DECISION_RULE_COPY, padDecisionRule } from '@/lib/pads/pad-settings';
+import { advisoryCopy, padDecisionRule } from '@/lib/pads/pad-settings';
 import { publicBase } from '@/lib/pads/pad-email.server';
 import { proposalInviteFromLoaded } from '@/lib/pads/pad-invite.server';
 import { GovHubUnavailableError, loadProposalPad, type LoadedPad } from '@/lib/pads/proposal-pad.server';
@@ -47,7 +48,7 @@ const STATUS_TONE: Record<string, string> = {
 const RECOMMENDATION: Record<string, string> = {
   accept: 'Accept',
   decline: 'Decline',
-  defer: 'Carry to Version 1.1',
+  defer: 'Carry to a later version',
   revise: 'Accept with revisions',
 };
 
@@ -139,9 +140,10 @@ export default async function ProposalPadPage({ params }: { params: Params }) {
     );
   }
   if (!loaded) notFound();
-  const { pad, summary, editorial, workgroupId, workgroupSlug } = loaded;
+  const { pad, summary, editorial, workgroupId, workgroupSlug, steeringItem } = loaded;
+  const bySteering = pad.decidedBy === 'steering';
+  const rule = advisoryCopy(padDecisionRule(process.env.PAD_DECISION_RULE), bySteering);
   const title = summary?.title || fallbackTitle(pad);
-  const rule = DECISION_RULE_COPY[padDecisionRule(process.env.PAD_DECISION_RULE)];
   const dpNumber = pad.dpId ? Number(pad.dpId.slice(2)) : null;
   const dpLabelTitle = pad.docLabel.replace(/^DP\d+\s*[–-]\s*/, '');
   const open = pad.status === 'pending';
@@ -185,7 +187,7 @@ export default async function ProposalPadPage({ params }: { params: Params }) {
         <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
           <span className={`rounded border px-2 py-0.5 ${STATUS_TONE[pad.status]}`}>{pad.statusLabel}</span>
           {pad.marker ? (
-            <span className="rounded border border-sky-700/70 px-2 py-0.5 text-sky-200">{VERSION_MARKER_LABEL[pad.marker]}</span>
+            <span className="rounded border border-sky-700/70 px-2 py-0.5 text-sky-200">{versionMarkerLabel(pad.marker)}</span>
           ) : null}
           <span className="rounded border border-slate-700 px-2 py-0.5 text-slate-300">{pad.kindLabel}</span>
           {pad.anchorGone ? (
@@ -197,9 +199,17 @@ export default async function ProposalPadPage({ params }: { params: Params }) {
         </div>
         <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
           <div>
-            <p className="text-base font-semibold text-white">{approvalsLine(pad.approvals.length, pad.approvalsNeeded)}</p>
+            <p className="text-base font-semibold text-white">
+              {!bySteering
+                ? approvalsLine(pad.approvals.length, pad.approvalsNeeded)
+                : steeringItem
+                  ? approvalsLine(steeringItem.steeringVotes, steeringItem.steeringVotesNeeded || 2, 'steering')
+                  : 'The steering committee decides'}
+            </p>
             <p className="text-sm text-slate-400">
-              {open
+              {open && bySteering
+                ? 'Two steering members have to agree, and on the same wording for an edit.'
+                : open
                 ? pad.approvals.length
                   ? `So far: ${pad.approvals.map((a) => a.name).join(', ')}. ${pad.approvalsNeeded - pad.approvals.length > 0 ? `${pad.approvalsNeeded - pad.approvals.length} more incorporates it.` : ''}`
                   : `${pad.approvalsNeeded} co-editor approvals incorporate it.`
@@ -243,7 +253,9 @@ export default async function ProposalPadPage({ params }: { params: Params }) {
         <Section id="record" title="The record">
           <dl className="grid gap-x-6 gap-y-3 text-sm sm:grid-cols-[10rem_1fr]">
             <dt className="text-slate-400">Proposed by</dt>
-            <dd className="text-slate-100">{pad.authorName}</dd>
+            <dd className="text-slate-100">
+              {pad.creditedName ? `${pad.creditedName} (filed by ${pad.authorName})` : pad.authorName}
+            </dd>
             <dt className="text-slate-400">Filed</dt>
             <dd className="text-slate-100">
               {shortDate(pad.createdAt)}
@@ -335,7 +347,14 @@ export default async function ProposalPadPage({ params }: { params: Params }) {
 
         <Section id="weigh-in" title={open ? 'Decide and weigh in' : 'Weigh in'}>
           <div className="space-y-4">
-            <PadCoEditorActions workgroupId={workgroupId} workgroupSlug={workgroupSlug} proposalId={pad.id} dpId={pad.dpId} open={open} options={editorial?.options} />
+            {bySteering ? (
+              <PadSteeringActions ml={pad.mlNumber} proposalId={pad.id} />
+            ) : (
+              <PadCoEditorActions workgroupId={workgroupId} workgroupSlug={workgroupSlug} proposalId={pad.id} dpId={pad.dpId} open={open} options={editorial?.options} />
+            )}
+            {!bySteering && (open || pad.status === 'considered') ? (
+              <PadSteeringActions ml={pad.mlNumber} proposalId={pad.id} withCoEditor={false} />
+            ) : null}
             <PadAdvisory padId={pad.id} ml={pad.mlNumber} ruleBadge={rule.badge} ruleLine={rule.line} />
           </div>
         </Section>

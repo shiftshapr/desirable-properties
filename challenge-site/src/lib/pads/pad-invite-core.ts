@@ -104,6 +104,7 @@ export function proposalInvite(input: {
   summary: string | null;
   where: string;
   status: string;
+  decidedBy?: 'steering' | 'co_editors';
 }): InviteContent {
   const open = String(input.status || '').toLowerCase() === 'pending';
   const summary = shorten(input.summary || `A proposed change to ${input.where} in The Layered Web.`, 240);
@@ -113,7 +114,7 @@ export function proposalInvite(input: {
     path: input.path,
     title: shorten(input.title, 120),
     summary,
-    action: open ? 'Read it and add your view before the co-editors decide' : 'See what was proposed and how it was decided',
+    action: open ? `Read it and add your view before ${input.decidedBy === 'steering' ? 'the steering committee decides' : 'the co-editors decide'}` : 'See what was proposed and how it was decided',
     subject: shorten(`A proposed change to ${input.where}: ${input.title}`, 140),
   };
 }

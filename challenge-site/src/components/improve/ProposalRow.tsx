@@ -1,5 +1,5 @@
 import { SOURCE_LABEL, STATUS_TONE, shortDate, statusLabel, type IndexedProposal } from '@/components/improve/improve-shared';
-import { VERSION_MARKER_LABEL, versionMarkerOf } from '@/lib/dp-v11';
+import { versionMarkerLabel, versionMarkerOf } from '@/lib/dp-v11';
 
 type Props = { p: IndexedProposal; showDoc?: boolean };
 
@@ -15,7 +15,7 @@ export default function ProposalRow({ p, showDoc = true }: Props) {
         <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-xs">
           <span className={`rounded border px-1.5 py-0.5 ${STATUS_TONE[p.status] || 'border-slate-700 text-slate-300'}`}>{statusLabel(p)}</span>
           {marker ? (
-            <span className="rounded border border-sky-700/70 px-1.5 py-0.5 text-sky-200">{VERSION_MARKER_LABEL[marker]}</span>
+            <span className="rounded border border-sky-700/70 px-1.5 py-0.5 text-sky-200">{versionMarkerLabel(marker)}</span>
           ) : null}
           {showDoc ? <span className="font-semibold text-white">{p.docKey}</span> : null}
           {p.section ? <span className="min-w-0 truncate text-slate-400">{p.section}</span> : null}

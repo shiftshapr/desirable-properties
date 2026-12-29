@@ -19,6 +19,8 @@ export type RawProposal = {
   proposed_text?: string | null;
   rationale?: string | null;
   author_name?: string | null;
+  /** The contributor this was filed for, when another account filed it and they agreed to the credit. */
+  credited_name?: string | null;
   created_at?: string | null;
   reviewed_at?: string | null;
   reviewed_by_name?: string | null;
@@ -115,12 +117,15 @@ export type ProposalPad = {
   kindLabel: string;
   bundle: boolean;
   authorName: string;
+  creditedName: string | null;
   createdAt: string | null;
   createdOnRevisionLabel: string | null;
   rationale: string;
   reviewNote: string | null;
   approvals: Array<{ name: string; at: string | null; note: string | null }>;
   approvalsNeeded: number;
+  /** Front matter, Rights and Applications have no co-editors: the steering committee's votes decide them. */
+  decidedBy: 'co_editors' | 'steering';
   titleChange: boolean;
   applicability: string;
   applicabilityHint: string | null;
@@ -228,7 +233,7 @@ export function locateChange(passages: string[], original: string): ChangeLocati
   return {
     start,
     end,
-    section: trail.length ? trail.join(' › ') : null,
+    section: trail.length ? trail.join(' › ').replace(/\\([.#*_-])/g, '$1') : null,
     contextBefore: start > 0 ? passages[start - 1] : null,
     blocks,
     contextAfter: end + 1 < passages.length ? passages[end + 1] : null,
@@ -462,6 +467,7 @@ export function buildProposalPad(input: {
     kindLabel: kindLabel(patchMode, p.edits?.length || 0),
     bundle: /_bundle$/.test(patchMode),
     authorName: str(p.author_name) || 'Someone',
+    creditedName: str(p.credited_name) || null,
     createdAt: p.created_at || null,
     createdOnRevisionLabel: p.created_on_revision_label || null,
     rationale: str(p.rationale),
@@ -472,6 +478,7 @@ export function buildProposalPad(input: {
       note: a.note ? String(a.note) : null,
     })),
     approvalsNeeded: input.approvalsNeeded,
+    decidedBy: input.dpId ? 'co_editors' : 'steering',
     titleChange: Boolean(p.title_change),
     applicability,
     applicabilityHint: p.applicability_hint ? String(p.applicability_hint) : null,
@@ -485,7 +492,8 @@ export function buildProposalPad(input: {
 }
 
 /** "1 of 2 co-editor approvals". */
-export function approvalsLine(have: number, needed: number): string {
+export function approvalsLine(have: number, needed: number, by: ProposalPad['decidedBy'] = 'co_editors'): string {
+  if (by === 'steering') return `${have} of ${needed} steering votes`;
   return `${have} of ${needed} co-editor approval${needed === 1 ? '' : 's'}`;
 }
 
@@ -521,7 +529,7 @@ export function padChatContext(pad: ProposalPad, title: string, summary: string 
   const lines = [
     `# Proposal pad: ${title}`,
     `Chapter: ${pad.docLabel} (${pad.mlNumber}). Proposal id ${pad.id}.`,
-    `Status: ${pad.statusLabel}${pad.marker === 'reopened_v11' ? ', reopened for Version 1.1' : ''}. ${approvalsLine(pad.approvals.length, pad.approvalsNeeded)}. The DP's co-editors decide it.`,
+    `Status: ${pad.statusLabel}${pad.marker === 'reopened_v11' ? ', reopened for Version 1.1' : ''}. ${pad.decidedBy === 'steering' ? 'The steering committee decides it: two members have to agree.' : `${approvalsLine(pad.approvals.length, pad.approvalsNeeded)}. The DP's co-editors decide it.`}`,
     `Kind: ${pad.kindLabel}. Proposed by ${pad.authorName}${pad.createdAt ? ` on ${pad.createdAt.slice(0, 10)}` : ''}.`,
     pad.anchorGone ? 'The passage it points at is no longer in the current chapter: it needs re-anchoring.' : '',
     summary ? `\n## Plain-language summary (AI-generated)\n${summary}` : '',

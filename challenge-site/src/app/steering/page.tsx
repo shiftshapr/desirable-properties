@@ -6,12 +6,13 @@ import Link from 'next/link';
 import { readSession } from '@/lib/auth-session';
 import { viewerIsSteering } from '@/lib/steering-notes.server';
 import { fetchAckRequestSummary } from '@/lib/ack-request.server';
+import { loadAckRequests } from '@/lib/v11-front-matter.server';
 import V11SteeringTodo from '@/components/steering/V11SteeringTodo';
 import { storedTitles } from '@/lib/pads/proposal-pad.server';
 import { openingFilter } from '@/lib/v11-steering-core';
 import { loadV11Todo } from '@/lib/v11-steering.server';
 import V11SignInRefresh from '@/components/steering/V11SignInRefresh';
-import { decodeJwt } from 'jose';
+import { signInTokenStale } from '@/lib/signin-token';
 
 export const metadata: Metadata = {
   title: 'Steering – Desirable Properties',
@@ -48,22 +49,12 @@ function VersionSwitch({ version }: { version: '1.1' | '1.0' }) {
   );
 }
 
-/** True when the stored Web3Auth idToken has expired or expires within a minute (it lasts about an hour). */
-function signInTokenStale(idToken: string | undefined | null): boolean {
-  if (!idToken) return false;
-  try {
-    const exp = Number(decodeJwt(idToken).exp || 0);
-    return exp > 0 && exp * 1000 < Date.now() + 60_000;
-  } catch {
-    return false;
-  }
-}
-
 async function V11Page({ show }: { show: string | string[] | undefined }) {
   const session = await readSession();
-  const [todo, titleOf] = await Promise.all([
+  const [todo, titleOf, ackRequests] = await Promise.all([
     loadV11Todo(session?.idToken ?? null),
     storedTitles().catch(() => () => null),
+    loadAckRequests(session?.idToken ?? null),
   ]);
   return (
     <main className="mx-auto w-full min-w-0 max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
@@ -72,7 +63,7 @@ async function V11Page({ show }: { show: string | string[] | undefined }) {
         <p className="text-sm font-medium uppercase tracking-[0.15em] text-violet-300">Version 1.1 · steering</p>
         <h1 className="mt-3 text-3xl font-bold text-white sm:text-4xl">What is left for Version 1.1</h1>
         <p className="mt-4 max-w-3xl text-base text-slate-300">
-          Every proposal still open on the 24 Desirable Properties and the front matter, in one list. Each one says
+          Every proposal still open on the 24 Desirable Properties, the front matter, and the Contents, in one list. Each one says
           what kind of change it is, who decides it, and how close it is to done. If you decide, you see what is
           waiting on you first. Glossary terms are marked in teal.
         </p>
@@ -84,14 +75,9 @@ async function V11Page({ show }: { show: string | string[] | undefined }) {
             to see what is waiting on you and approve from this page.
           </p>
         )}
-        <p className="mt-4 text-sm">
-          <Link href="/steering/v1-1" className="text-cyan-300 underline hover:text-cyan-200">
-            Front matter and Contents review →
-          </Link>
-        </p>
       </header>
       {session?.userId && signInTokenStale(session.idToken) ? <V11SignInRefresh /> : null}
-      <V11SteeringTodo todo={todo} filter={openingFilter(todo, show)} signedIn={Boolean(session?.userId)} titleOf={titleOf} />
+      <V11SteeringTodo todo={todo} filter={openingFilter(todo, show)} signedIn={Boolean(session?.userId)} titleOf={titleOf} ackRequests={ackRequests} />
     </main>
   );
 }

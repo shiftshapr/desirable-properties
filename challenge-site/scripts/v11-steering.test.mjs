@@ -16,11 +16,15 @@ import {
   countFor,
   decideHref,
   filterTodo,
+  isLaterVersion,
   isOneFromDone,
+  needsRefit,
+  steeringSteps,
   normalizeV11Todo,
   parseFilter,
   progressText,
 } from '../src/lib/v11-steering-core.ts';
+import { signInTokenStale } from '../src/lib/signin-token.ts';
 
 const RAW = {
   frozen: false,
@@ -129,4 +133,37 @@ test('Show more: when it is offered, and when the text must be read in full firs
   assert.deepEqual(changeLabels(fullTextFromList(edit).changes[0]), { was: 'Now', now: 'Proposed' });
   assert.deepEqual(changeLabels(fullTextFromList(removal).changes[0]), { was: 'Removes', now: null });
   assert.equal(changeLabels({ mode: 'insert_after', original: 'x', proposed: 'y' }).was, 'Goes in after this passage');
+});
+
+test('steps a steering member is offered: a moved passage is fitted first, a cast vote takes a comment', () => {
+  const raw = structuredClone(RAW);
+  const [approve, , steering] = raw.documents[0].items;
+  const front = raw.documents[1].items[0];
+  Object.assign(steering, { passage_state: 'changed' });
+  Object.assign(front, { viewer_has_acted: true, viewer_decision: 'accept' });
+  raw.held = [{ id: 'ffffffff-6', version: '1.2', ml_number: 'ML-Draft-058', document_title: 'Rights', kind: 'text',
+    proposed_text: 'A new right', can_bring_back: true }, {}];
+  const todo = normalizeV11Todo(raw);
+  const item = (id) => todo.documents.flatMap((d) => d.items).find((i) => i.id === id);
+  assert.deepEqual(steeringSteps(item(approve.id)), ['hold']);
+  assert.deepEqual(steeringSteps(item(steering.id)), ['refit', 'decline', 'hold']);
+  assert.deepEqual(steeringSteps({ ...item(steering.id), passageState: 'found' }), ['accept', 'edit', 'decline', 'hold']);
+  assert.deepEqual(steeringSteps(item(front.id)), ['comment', 'hold']);
+  assert.equal(needsRefit(item(steering.id)), true);
+  assert.deepEqual(filterTodo(todo, 'refit').flatMap((d) => d.items.map((i) => i.id)), [steering.id]);
+  assert.equal(parseFilter('refit'), 'refit');
+  assert.equal(todo.held.length, 1);
+  assert.equal(todo.held[0].version, '1.2');
+  assert.equal(todo.held[0].canBringBack, true);
+});
+
+test('a later version is a number after 1.1', () => {
+  assert.deepEqual(['1.2', '2.0', '1.1', '1.0', '', 'next'].map(isLaterVersion), [true, true, false, false, false, false]);
+});
+
+test('an expired sign-in is told apart from a member who is not on the committee', () => {
+  const token = (exp) => `h.${Buffer.from(JSON.stringify({ exp })).toString('base64url')}.s`;
+  const now = Math.floor(Date.now() / 1000);
+  assert.equal(signInTokenStale(token(now - 10)), true);
+  assert.equal(signInTokenStale(token(now + 3000)), false);
 });

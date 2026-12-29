@@ -7,7 +7,7 @@
       "title": "Proposal pads filed before the V1.1 freeze",
       "summary": "Proposal pads that their authors had not claimed or finished were filed automatically one day before the Version 1.1 freeze. Authors who agreed are named; others are cited by a link to their public comment.",
       "links": [
-        { "label": "Steering Version 1.1", "href": "/steering/v1-1" },
+        { "label": "Steering Version 1.1", "href": "/steering?show=front" },
         { "label": "Help shape Version 1.1", "href": "/improve" }
       ]
     }

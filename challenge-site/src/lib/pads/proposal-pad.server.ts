@@ -11,6 +11,8 @@ import { FRONT_MATTER } from '@/lib/dp-steering';
 import { dpWorkgroupSlug } from '@/lib/dp-workgroup-slugs';
 import { GOVHUB_PUBLIC_BASE_URL } from '@/lib/govhub';
 import editorialSeed from '@/data/proposal-pad-editorial-notes.json';
+import { normalizeFrontMatter, type FrontMatterRaw } from '@/lib/v11-front-matter-core';
+import { normalizeV11Todo, type V11Item } from '@/lib/v11-steering-core';
 import { pickEditorialNotes, type EditorialNotes, type EditorialSeed } from '@/lib/pads/pad-editorial-core';
 import { sourceHash } from '@/lib/pads/pad-summary-core';
 import { summaryLookup } from '@/lib/pads/pad-summary-store.server';
@@ -36,6 +38,20 @@ export const PAD_DOCS: PadDoc[] = [
     .map(([dpId, e]) => ({ key: dpId, label: e.label, mlNumber: e.mlNumber, dpId }))
     .sort((a, b) => Number(a.key.slice(2)) - Number(b.key.slice(2))),
 ];
+
+/**
+ * Every document with pads. Gov Hub's front-matter list comes first: it names the Rights and Applications chapters and
+ * the Contents, whose ML numbers the static list lacks, which is why their pads said "not found" (29 Dec 2026).
+ */
+export async function padDocs(): Promise<PadDoc[]> {
+  const raw = await getJson<FrontMatterRaw>('/api/doc/steering/front-matter/', 300);
+  const live: PadDoc[] = raw
+    ? normalizeFrontMatter(raw).documents.map((d) => ({ key: d.key, // The static label where there is one: stored summaries and notes are keyed on it.
+        label: PAD_DOCS.find((p) => p.mlNumber === d.mlNumber)?.label ?? d.title, mlNumber: d.mlNumber, dpId: null }))
+    : [];
+  const have = new Set(live.map((d) => d.mlNumber));
+  return [...live, ...PAD_DOCS.filter((d) => !have.has(d.mlNumber))];
+}
 
 export const ML_TO_DP: Record<string, string> = Object.fromEntries(Object.entries(MAP).map(([dp, e]) => [e.mlNumber, dp]));
 
@@ -81,7 +97,7 @@ export async function fetchDocProposals(mlNumber: string): Promise<RawProposal[]
   return body ? body.proposals || [] : null;
 }
 
-async function fetchPassages(mlNumber: string): Promise<string[]> {
+export async function fetchPassages(mlNumber: string): Promise<string[]> {
   const body = await getJson<{ passages?: unknown[] }>(`/api/doc/draft/${encodeURIComponent(mlNumber)}/chapter-passages/`);
   return (body?.passages || []).filter((p): p is string => typeof p === 'string');
 }
@@ -157,10 +173,11 @@ export async function findPadProposal(
   mlHint?: string | null,
 ): Promise<{ doc: PadDoc; proposal: RawProposal; all: RawProposal[] } | null> {
   if (!normalizePadId(rawId)) return null;
-  const first = [mlHint, await indexedMl(rawId)].filter((m): m is string => Boolean(m && PAD_DOCS.some((d) => d.mlNumber === m)));
+  const docs = await padDocs();
+  const first = [mlHint, await indexedMl(rawId)].filter((m): m is string => Boolean(m && docs.some((d) => d.mlNumber === m)));
   const order = [
-    ...first.map((m) => PAD_DOCS.find((d) => d.mlNumber === m) as PadDoc),
-    ...PAD_DOCS.filter((d) => !first.includes(d.mlNumber)),
+    ...first.map((m) => docs.find((d) => d.mlNumber === m) as PadDoc),
+    ...docs.filter((d) => !first.includes(d.mlNumber)),
   ];
   let unanswered = 0;
   const tryDoc = async (doc: PadDoc) => {
@@ -206,17 +223,27 @@ export type LoadedPad = {
   editorial: EditorialNotes | null;
   workgroupId: string | null;
   workgroupSlug: string | null;
+  /** Where the steering committee's votes stand, for a proposal it decides that is still open. */
+  steeringItem: V11Item | null;
 };
+
+/** This proposal on the public Version 1.1 steering list; null when it is not open there. */
+async function fetchSteeringItem(proposalId: string): Promise<V11Item | null> {
+  const raw = await getJson<unknown>('/api/doc/steering/v11/');
+  if (!raw) return null;
+  return normalizeV11Todo(raw).documents.flatMap((d) => d.items).find((i) => i.id === proposalId) ?? null;
+}
 
 export async function loadProposalPad(rawId: string): Promise<LoadedPad | null> {
   const found = await findPadProposal(rawId);
   if (!found) return null;
   const { doc, proposal, all } = found;
-  const [passages, seats, steering, summary] = await Promise.all([
+  const [passages, seats, steering, summary, steeringItem] = await Promise.all([
     fetchPassages(doc.mlNumber),
     fetchApprovalsNeeded(doc.dpId),
     fetchSteering(doc.mlNumber, proposal.id),
     storedSummary(proposal, doc.label),
+    doc.dpId || String(proposal.status) !== 'pending' ? null : fetchSteeringItem(proposal.id),
   ]);
   const pad = buildProposalPad({
     proposal,
@@ -235,6 +262,7 @@ export async function loadProposalPad(rawId: string): Promise<LoadedPad | null> 
     editorial: pickEditorialNotes(editorialSeed as EditorialSeed, proposal.id, summaryHash(proposal, doc.label)),
     workgroupId: seats.workgroupId,
     workgroupSlug: dpWorkgroupSlug(doc.dpId),
+    steeringItem,
   };
 }
 

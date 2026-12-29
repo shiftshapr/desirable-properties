@@ -21,7 +21,7 @@ import { isCanopiUserId } from '@/lib/dp-canopi-user';
 import { followEmail, statusChanges } from '@/lib/pads/pad-community-core';
 import { padFollowEmailsOn } from '@/lib/pads/pad-settings';
 import { allFollows, markNotified } from '@/lib/pads/pad-store.server';
-import { currentStatuses, PAD_DOCS, storedTitles } from '@/lib/pads/proposal-pad.server';
+import { currentStatuses, padDocs, storedTitles } from '@/lib/pads/proposal-pad.server';
 import { padHref, shortId } from '@/lib/pads/proposal-pad-core';
 import { publicBase, sendPadEmail } from '@/lib/pads/pad-email.server';
 
@@ -48,11 +48,11 @@ export async function sweepPadFollows(): Promise<{ checked: number; sent: number
     for (const f of follows) byMl.set(f.ml_number, [...(byMl.get(f.ml_number) || []), f]);
     let sent = 0;
     let skipped = 0;
-    const storedTitle = await storedTitles();
+    const [storedTitle, docs] = await Promise.all([storedTitles(), padDocs()]);
     for (const [ml, rows] of byMl) {
       const current = await currentStatuses(ml);
       if (!current) continue;
-      const docLabel = PAD_DOCS.find((d) => d.mlNumber === ml)?.label || ml;
+      const docLabel = docs.find((d) => d.mlNumber === ml)?.label || ml;
       for (const { follow, to } of statusChanges(rows, current)) {
         const optedOut =
           (isCanopiUserId(follow.user_id) && (await isUserOptedOut(follow.user_id))) || (await isEmailOptedOut(follow.email));

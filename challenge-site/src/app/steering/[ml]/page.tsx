@@ -56,7 +56,7 @@ function CouncilDecides() {
         two members must agree on the same decision, and on the same wording for an edit.
       </p>
       <p className="mt-2">
-        <Link href="/steering/v1-1" className="text-cyan-300 underline hover:text-cyan-200">
+        <Link href="/steering?show=front" className="text-cyan-300 underline hover:text-cyan-200">
           All front matter and the Contents
         </Link>
       </p>
