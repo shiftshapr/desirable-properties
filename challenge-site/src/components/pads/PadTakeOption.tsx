@@ -94,7 +94,7 @@ export default function PadTakeOption({
       </button>
       <p className="mt-1.5 text-xs text-slate-400">
         Files this text{option.passage ? ' in the suggested place' : ''} as the new version, with your approval.
-        {approvedBy.length ? ` ${approvedBy.join(' and ')} approved the current version and would need to approve the new one.` : ' A second approval puts it in the next draft.'}
+        {approvedBy.length ? ` ${approvedBy.join(' and ')} approved the current version, not this text, so it needs a second approval again.` : ' A second approval puts it in the next draft.'}
       </p>
       {error ? (
         <p className="mt-1.5 text-sm text-rose-300" role="alert">
