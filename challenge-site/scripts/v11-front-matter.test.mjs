@@ -77,3 +77,18 @@ test('Acknowledgements form requests: steering only, open statuses, unsafe links
   assert.equal(out.items[1].kindLabel, 'Change request');
   assert.equal(out.reviewPath, '/dp/acknowledgements/requests/');
 });
+
+test('A settled acknowledgements request is a record: what was done and the note, no next step', () => {
+  const item = { id: 'a1', reference: 'ACK-A', next_step: 'File a patch' };
+  const outcome = { done: ['Moved up.', 3], note: 'Active from the start.', published: false };
+  const read = (over) => normalizeAckRequests({ ok: true, viewer_can_review: true, items: [{ ...item, ...over }] }).items;
+  for (const status of ['accepted', 'done']) {
+    const [r] = read({ status, outcome });
+    assert.deepEqual(r.outcome, { done: ['Moved up.'], note: 'Active from the start.', published: false });
+    assert.equal(r.nextStep, null);
+  }
+  assert.deepEqual(read({ status: 'done' }), []);
+  const [open] = read({ status: 'accepted' });
+  assert.equal(open.outcome, null);
+  assert.equal(open.nextStep, 'File a patch');
+});
