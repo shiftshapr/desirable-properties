@@ -4,6 +4,17 @@
   "site": "desirableproperties.org",
   "entries": [
     {
+      "id": "steering-one-vote-covers-declined-sets-2026-12-30",
+      "date": "2026-12-30",
+      "status": "open",
+      "title": "One vote on the book-wide fixes covers every edit",
+      "summary": "On the steering page, approving the one item of book-wide fixes also replaces the votes a member cast on parts of it before they were shown as one item. The page says so before the click.",
+      "changes": [
+        "challenge-site/src/lib/v11-steering-core.ts: declined sets",
+        "challenge-site/src/components/steering/V11SteeringTodo.tsx, V11ApproveFixes.tsx"
+      ]
+    },
+    {
       "id": "steering-vote-on-new-wording-2026-12-30",
       "date": "2026-12-30",
       "status": "open",
