@@ -168,6 +168,10 @@ function FixesCard({ fixes }: { fixes: V11Fixes }) {
   const { conflict, style } = fixes.edits;
   const documents = new Set(fixes.sets.map((s) => s.doc.mlNumber)).size;
   const approved = fixes.sets.filter((s) => s.item.viewerHasActed).length;
+  // One item, one vote (owner, 29 Dec 2026): a set declined on its own is part of the press, never silently left out.
+  const covered = fixes.sets.filter((s) => fixes.waiting.includes(s) || fixes.declined.includes(s));
+  const { declined } = fixes;
+  const declinedEdits = declined.reduce((n, s) => n + s.edits, 0);
   return (
     <section className="mt-6 rounded-xl border border-cyan-800/70 bg-cyan-950/20 p-4" aria-labelledby="v11-fixes">
       <h2 id="v11-fixes" className="text-lg font-semibold text-white">
@@ -177,8 +181,22 @@ function FixesCard({ fixes }: { fixes: V11Fixes }) {
         {conflict ? <li>{conflict} fix places where chapters contradict or repeat each other, sit in the wrong section, or lost their formatting.</li> : null}
         {style ? <li>{style} are house style: commas in lists, punctuation inside quotation marks, and dashes.</li> : null}
       </ul>
-      {fixes.waiting.length ? (
-        <V11ApproveFixes sets={fixes.waiting.map((s) => ({ ml: s.doc.mlNumber, id: s.item.id, name: docName(s.doc) }))} />
+      {declined.length ? (
+        <p className="mt-3 text-sm text-amber-200">
+          You declined {declinedEdits} of these edits earlier, in {declined.map((s) => docName(s.doc)).join(', ')}.
+          {fixes.waiting.length ? ' ' : ' You approved the rest. '}
+          Approving changes {declined.length === 1 ? 'that vote' : `those ${declined.length} votes`} to accept.
+        </p>
+      ) : null}
+      {covered.length ? (
+        <V11ApproveFixes
+          sets={covered.map((s) => ({ ml: s.doc.mlNumber, id: s.item.id, name: docName(s.doc) }))}
+          label={
+            declined.length
+              ? `${fixes.waiting.length ? `Approve all ${conflict + style} edits` : `Approve these ${declinedEdits} edits too`}, replacing my ${declined.length === 1 ? 'decline' : `${declined.length} declines`}`
+              : undefined
+          }
+        />
       ) : approved ? (
         <p className="mt-3 text-sm text-emerald-200">You approved these. They go in once one more person does.</p>
       ) : (

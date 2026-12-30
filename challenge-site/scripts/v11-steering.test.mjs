@@ -21,6 +21,7 @@ import {
   isOneFromDone,
   needsRefit,
   steeringSteps,
+  votedOnEarlierWording,
   normalizeV11Todo,
   parseFilter,
   progressText,
@@ -194,7 +195,37 @@ test('the edit sets from a book-wide check are one item with one vote', () => {
   assert.equal(countFor(todo, 'all'), 4);
   assert.ok(fixesMatch(fixes, 'mine') && fixesMatch(fixes, 'all') && !fixesMatch(fixes, 'glossary') && !fixesMatch(fixes, 'second'));
 
+  // A set this member declined on its own is named, so one press can cover it too (29 Dec 2026).
+  assert.deepEqual(fixes.declined, []);
+  const own = raw.documents.flatMap((d) => d.items).find((i) => i.id === 's2');
+  Object.assign(own, { decided_by: 'steering', viewer_can_act: false, viewer_has_acted: true, viewer_decision: 'decline' });
+  const again = splitFixes(normalizeV11Todo(raw)).fixes;
+  assert.deepEqual(again.declined.map((s) => s.item.id), ['s2']);
+  assert.ok(!again.waiting.some((s) => s.item.id === 's2'));
+
   const plain = normalizeV11Todo(RAW);
   assert.equal(splitFixes(plain).fixes, null);
   assert.equal(splitFixes(plain).todo, plain);
+});
+
+test('new wording by one member: whoever voted before it is asked to vote on the new version', () => {
+  const raw = structuredClone(RAW);
+  const front = raw.documents[1].items[0];
+  Object.assign(front, {
+    viewer_has_acted: false, viewer_can_act: true, steering_state: 'one',
+    current_wording: { text: 'New, better wording.', by: 'Daveed', at: '2026-12-29T23:33:35' },
+    earlier_votes: [{ name: 'Leandra Preston', decision: 'decline', note: 'comma', mine: true }],
+    comments: [{ name: 'Daveed', decision: 'accept_revised', revised_text: 'New, better wording.' }],
+  });
+  const read = () => normalizeV11Todo(raw).documents[1].items[0];
+  assert.equal(votedOnEarlierWording(read()), true);
+  assert.match(yourCall(read()), /changed since you voted/);
+  assert.equal(read().earlierVotes[0].note, 'comma');
+  assert.deepEqual(steeringSteps(read()), ['accept', 'edit', 'decline', 'hold']);
+  // The member whose wording it is has already accepted it.
+  Object.assign(front, { viewer_has_acted: true, viewer_decision: 'accept_revised' });
+  front.comments[0].mine = true;
+  front.earlier_votes[0].mine = false;
+  assert.equal(votedOnEarlierWording(read()), false);
+  assert.deepEqual(steeringSteps(read()), ['edit', 'decline', 'comment', 'hold']);
 });

@@ -745,9 +745,9 @@ export function ItemCard({
   const [note, setNote] = useState('');
   const [revising, setRevising] = useState(false);
   const mine = item.votes.find((v) => v.mine) || null;
-  // Wording a member already voted for comes first (their own, then a colleague's), so changing a vote never drops it.
-  const votedText = mine?.revisedText || item.votes.find((v) => v.revisedText)?.revisedText || null;
-  const startText = votedText || a?.revisedText || p.proposed_text || '';
+  // The newest wording a member voted for is what everyone votes on now; accepting and rewording both start from it.
+  const current = item.currentWording;
+  const startText = current?.text || a?.revisedText || p.proposed_text || '';
   const [revised, setRevised] = useState(startText);
   // Once you have voted, the card shows your vote; the buttons return only to change it.
   const mineKey = mine ? `${mine.decision}:${mine.revisedText || ''}` : '';
@@ -757,7 +757,8 @@ export function ItemCard({
   const disabled = Boolean(busy);
   const isDone = readOnly || item.state === 'done' || Boolean(item.outcome?.executedAt);
   const rec = a?.recommendation || null;
-  const canAgree = Boolean(rec && rec !== 'needs_person' && (rec !== 'accept_revised' || a?.revisedText));
+  // The analysis was written about the wording first proposed, so it cannot be agreed with once that has changed.
+  const canAgree = Boolean(!current && rec && rec !== 'needs_person' && (rec !== 'accept_revised' || a?.revisedText));
   const mode = String(p.patch_mode || '').toLowerCase();
   const isBundle = mode === 'editorial_bundle' || mode === 'dedup_bundle' || Boolean(p.edits?.length);
   const insertPosition = mode === 'insert_after' ? 'below' : mode === 'insert' ? 'above' : null;
@@ -771,7 +772,7 @@ export function ItemCard({
       <AnsweredRow
         id={`item-${item.proposalId}`}
         badge={item.state === 'done' ? 'Done' : 'Voted'}
-        title={`${shortId(item.proposalId)} · ${String(p.proposed_text || p.original_text || '').replace(/\s+/g, ' ').slice(0, 140)}`}
+        title={`${shortId(item.proposalId)} · ${String(current?.text || p.proposed_text || p.original_text || '').replace(/\s+/g, ' ').slice(0, 140)}`}
         status={`${yours} · ${STATE_LABEL[item.state]}`}
         onExpand={() => setExpanded(true)}
         onChange={mine && !isDone ? () => { setExpanded(true); setChangingFor(mineKey); } : undefined}
@@ -830,12 +831,23 @@ export function ItemCard({
       {isBundle ? (
         <BundleEdits item={item} />
       ) : (
-        <ActivityPatchPreview
-          removed={p.original_text || null}
-          added={p.proposed_text || null}
-          mode={insertPosition ? 'insert' : 'patch'}
-          insertPosition={insertPosition}
-        />
+        <>
+          {current ? (
+            <p className="mt-3 text-sm text-emerald-200">New wording by {current.by}. This is the version to vote on.</p>
+          ) : null}
+          <ActivityPatchPreview
+            removed={p.original_text || null}
+            added={current?.text || p.proposed_text || null}
+            mode={insertPosition ? 'insert' : 'patch'}
+            insertPosition={insertPosition}
+          />
+          {current ? (
+            <details className="mt-2 text-sm text-slate-400">
+              <summary className="cursor-pointer text-cyan-300 hover:text-cyan-200">The wording first proposed</summary>
+              <p className="mt-1 whitespace-pre-wrap">{p.proposed_text}</p>
+            </details>
+          ) : null}
+        </>
       )}
       {rec === 'accept_revised' && a?.revisedText ? (
         <div className="mt-3">
@@ -937,7 +949,15 @@ export function ItemCard({
                 : 'Agree with recommendation'}
             </button>
             {/* The Agree button already casts the recommended vote, so its plain twin is hidden. */}
-            {rec !== 'accept' ? (
+            {current ? (
+              <VoteButton
+                label="Accept this wording"
+                active={sameText(mine?.revisedText, current.text)}
+                disabled={disabled}
+                tone="emerald"
+                onClick={() => void onVote(item, 'accept_revised', { revisedText: current.text, note: note.trim() })}
+              />
+            ) : rec !== 'accept' ? (
               <VoteButton label="Accept" active={mine?.decision === 'accept'} disabled={disabled} tone="emerald" onClick={() => void onVote(item, 'accept', { note: note.trim() })} />
             ) : null}
             <VoteButton
@@ -1042,9 +1062,10 @@ function VoteButton({
 /** The votes, with each member's own wording in the open and one button to accept exactly that wording. */
 function Votes({ item, disabled, onAccept }: { item: SteeringItem; disabled: boolean; onAccept?: (revisedText: string) => void }) {
   const mine = item.votes.find((v) => v.mine);
-  if (!item.votes.length) return <p className="mt-3 text-xs text-slate-500">No steering votes yet.</p>;
   return (
-    <ul className="mt-3 space-y-1 rounded-lg border border-slate-800 bg-slate-950/60 px-3 py-2 text-sm">
+    <>
+      {item.votes.length ? null : <p className="mt-3 text-xs text-slate-500">No steering votes yet.</p>}
+      <ul hidden={!item.votes.length} className="mt-3 space-y-1 rounded-lg border border-slate-800 bg-slate-950/60 px-3 py-2 text-sm">
       {item.votes.map((v, i) => (
         <li key={v.id || `${v.userId}-${i}`} className="text-slate-300">
           <span className="text-slate-100">
@@ -1060,7 +1081,7 @@ function Votes({ item, disabled, onAccept }: { item: SteeringItem; disabled: boo
             <div className="my-2 space-y-2">
               <p className="text-xs text-slate-400">{v.mine ? 'Your wording' : `${v.voterName}’s wording`}</p>
               <p className="whitespace-pre-wrap rounded bg-emerald-950/30 px-2 py-1 text-emerald-100">{v.revisedText}</p>
-              {onAccept && !v.mine && !sameText(mine?.decision === 'accept_revised' ? mine.revisedText : null, v.revisedText) ? (
+              {onAccept && !v.mine && (mine || !sameText(v.revisedText, item.currentWording?.text)) && !sameText(mine?.decision === 'accept_revised' ? mine.revisedText : null, v.revisedText) ? (
                 <button
                   type="button"
                   disabled={disabled}
@@ -1074,7 +1095,25 @@ function Votes({ item, disabled, onAccept }: { item: SteeringItem; disabled: boo
           ) : null}
         </li>
       ))}
-    </ul>
+      </ul>
+      {item.earlierVotes.length ? (
+        <details className="mt-2 text-sm text-slate-400">
+          <summary className="cursor-pointer text-cyan-300 hover:text-cyan-200">
+            Votes on the earlier wording ({item.earlierVotes.length}), no longer counted
+          </summary>
+          <ul className="mt-1 space-y-1 border-l-2 border-slate-700 pl-3">
+            {item.earlierVotes.map((v, i) => (
+              <li key={v.id || i}>
+                {v.voterName}
+                {v.mine ? ' (you)' : ''}: {DECISION_LABEL[v.decision] || v.decision}
+                {v.note ? <span className="block">“{v.note}”</span> : null}
+                {v.revisedText ? <p className="whitespace-pre-wrap text-slate-300">{v.revisedText}</p> : null}
+              </li>
+            ))}
+          </ul>
+        </details>
+      ) : null}
+    </>
   );
 }
 
