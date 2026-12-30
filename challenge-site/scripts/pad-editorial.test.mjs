@@ -1,7 +1,7 @@
 // Editorial pass notes on proposal pads: shown only for the text they were written from, and an option pre-fills Revise.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { editorialContext, optionDraft, optionRevision, pickEditorialNotes } from '../src/lib/pads/pad-editorial-core.ts';
+import { editorialContext, includedOptions, optionDraft, optionRevision, pickEditorialNotes } from '../src/lib/pads/pad-editorial-core.ts';
 
 const SEED = {
   model: 'claude-fable-5-2',
@@ -82,4 +82,12 @@ test('one press files the option text in its suggested place; advice without wor
   });
   assert.deepEqual(Object.keys(optionRevision({ ...base, text: 'New.' })), ['proposedText', 'note']);
   assert.equal(optionRevision({ ...base, passage: 'Somewhere.' }), null);
+});
+
+test('an option says when it already includes another one in the same place', () => {
+  const move = { id: 'a', type: 'move', title: 'Move', why: 'w', text: 'One.', passage: 'P', mode: 'insert_after' };
+  const strong = { ...move, id: 'b', type: 'strengthen', text: 'One. Two.' };
+  assert.deepEqual(includedOptions(strong, [move, strong]).map((o) => o.id), ['a']);
+  assert.deepEqual(includedOptions(move, [move, strong]), []);
+  assert.deepEqual(includedOptions(strong, [{ ...move, passage: 'Q' }, strong]), []);
 });

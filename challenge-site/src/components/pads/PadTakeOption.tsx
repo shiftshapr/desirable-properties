@@ -39,12 +39,15 @@ export default function PadTakeOption({
   proposalId,
   option,
   approvedBy,
+  includes = [],
 }: {
   workgroupId: string;
   proposalId: string;
   option: EditorialOption;
   /** Who approved the current version: their approval does not carry over to new wording. */
   approvedBy: string[];
+  /** Other options this one already carries, so nobody uses both. */
+  includes?: string[];
 }) {
   const decides = useContext(Decides);
   const router = useRouter();
@@ -93,6 +96,7 @@ export default function PadTakeOption({
         {busy ? 'Saving…' : 'Use this and approve it'}
       </button>
       <p className="mt-1.5 text-xs text-slate-400">
+        {includes.length ? `This already includes ${includes.join(' and ')}, so use only this one. ` : ''}
         Files this text{option.passage ? ' in the suggested place' : ''} as the new version, with your approval.
         {approvedBy.length ? ` ${approvedBy.join(' and ')} approved the current version, not this text, so it needs a second approval again.` : ' A second approval puts it in the next draft.'}
       </p>

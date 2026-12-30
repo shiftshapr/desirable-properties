@@ -116,6 +116,15 @@ export function optionRevision(option: EditorialOption): { proposedText: string;
   };
 }
 
+/** The options this one already carries: their text is part of its text and goes in the same place. */
+export function includedOptions(option: EditorialOption, all: EditorialOption[]): EditorialOption[] {
+  const text = option.text?.trim();
+  if (!text) return [];
+  return all.filter(
+    (o) => o.id !== option.id && o.text?.trim() && o.text.trim() !== text && text.includes(o.text.trim()) && o.passage === option.passage && o.mode === option.mode,
+  );
+}
+
 /** The notes as Markdown for the pad's chat context. */
 export function editorialContext(n: EditorialNotes): string {
   const lines = ['\n## Editorial pass notes (AI-generated; co-editors decide)'];

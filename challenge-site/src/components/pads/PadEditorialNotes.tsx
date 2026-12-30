@@ -1,5 +1,5 @@
 import PadTakeOption, { PadOptionsFor } from '@/components/pads/PadTakeOption';
-import { OPTION_TYPE_LABEL, type EditorialNotes } from '@/lib/pads/pad-editorial-core';
+import { includedOptions, OPTION_TYPE_LABEL, type EditorialNotes } from '@/lib/pads/pad-editorial-core';
 
 /**
  * The editorial pass on a proposal pad: conflicts found, options to reduce them, and notes on fit, placement and
@@ -91,7 +91,7 @@ export default function PadEditorialNotes({
                       </p>
                     </details>
                   ) : null}
-                  {open && workgroupId ? <PadTakeOption workgroupId={workgroupId} proposalId={proposalId} option={o} approvedBy={approvedBy} /> : null}
+                  {open && workgroupId ? <PadTakeOption workgroupId={workgroupId} proposalId={proposalId} option={o} approvedBy={approvedBy} includes={includedOptions(o, notes.options).map((x) => `“${OPTION_TYPE_LABEL[x.type]}”`)} /> : null}
                 </li>
               ))}
             </ul>
