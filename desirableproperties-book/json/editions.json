@@ -3,12 +3,12 @@
   "work": "desirableproperties-book",
   "description": "Edition record of The Layered Web, generated from Gov Hub by the rail sync. Do not edit: see docs/EDITIONS.md.",
   "generatedBy": "scripts/govhub_sync_rails_from_hub.py",
-  "generatedAt": "2026-12-30T13:24:45Z",
+  "generatedAt": "2026-12-30T23:58:08Z",
   "source": {
     "kind": "govhub-api",
     "url": "https://interfacehub.net/api/doc/editions/?work=desirableproperties-book",
-    "fetchedAt": "2026-12-30T13:24:45Z",
-    "responseSha256": "13c023a1cfc369cc274ce759c53dc8688e8b69de216b9ed7b184d2953267b670"
+    "fetchedAt": "2026-12-30T23:58:08Z",
+    "responseSha256": "aa9782b598d88a407eb1c6d0d5b1a0632507657b194c403dd2741d499729fbc3"
   },
   "currentEdition": "1.1",
   "liveEdition": {
@@ -909,13 +909,13 @@
         {
           "railKey": "acknowledgements",
           "mlNumber": "ML-Draft-032",
-          "revision": "04",
-          "submissionId": "19a6f536-6c5a-4947-8c42-9ebb6acb6e11",
-          "sha256": "8e0b3942ba1b25b267666745c60e5d011e779a2613dd6823c8cfcaaa0b4e4ab7",
-          "revisionEdition": "1.0",
+          "revision": "05",
+          "submissionId": "e49b9279-3bb8-45fe-bc20-7c332b0a07ca",
+          "sha256": "f202835d8e9004f53c4a803ed4e371f1c23906ec6487e2b70dca2c8a1e8dfb86",
+          "revisionEdition": "1.1",
           "source": "govhub",
           "localPath": "/content/local/acknowledgements.md",
-          "localSha256": "8dd30eb2b33dc054e7310833d4d766b0490aa136bb15391c2c930b2c8f528cf7",
+          "localSha256": "f4a29e2da13eb79f0562cdcba7cbd94081dd64a90ef18560a789e6b3c8f113d3",
           "archiveKey": null,
           "archiveRev": null,
           "inscriptionId": null,
