@@ -79,7 +79,7 @@ export default function PadEditorialNotes({
                   <p className="mt-1.5 text-slate-300">{o.why}</p>
                   {o.passage ? (
                     <p className="mt-2 text-xs text-slate-400">
-                      Suggested place: {o.mode === 'replace' ? 'in place of' : o.mode === 'insert' ? 'above' : 'below'} “
+                      Suggested place: {o.chapter ? `in ${o.chapter}, ` : ''}{o.mode === 'replace' ? 'in place of' : o.mode === 'insert' ? 'above' : 'below'} “
                       {o.passage.replace(/[#*_`>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 180)}”
                     </p>
                   ) : null}
@@ -98,7 +98,7 @@ export default function PadEditorialNotes({
           </PadOptionsFor>
           {open ? (
             <p className="mt-2 text-xs text-slate-500">
-              This chapter&apos;s co-editors and steering members can use an option here. To edit it first, go to <a href="#weigh-in" className="text-cyan-300 hover:text-cyan-200">Decide and weigh in</a>, which opens the revise form filled in.
+              This chapter&apos;s co-editors and steering members can use an option here.{notes.options.some((o) => !o.chapter && (o.text || o.passage)) ? (<> To edit it first, go to <a href="#weigh-in" className="text-cyan-300 hover:text-cyan-200">Decide and weigh in</a>, which opens the revise form filled in.</>) : null}
             </p>
           ) : null}
         </div>

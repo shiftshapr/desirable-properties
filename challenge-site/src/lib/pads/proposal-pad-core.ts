@@ -35,6 +35,9 @@ export type RawProposal = {
   version_marker?: string | null;
   revised_from_id?: string | null;
   revised_by_name?: string | null;
+  /** Set when it was moved to, or came from, another chapter. */
+  moved_to?: { id: string; label: string } | null;
+  moved_from?: { id: string; label: string } | null;
   edits?: Array<{ seq?: number; rule?: string | null; original_text?: string; proposed_text?: string; note?: string | null }> | null;
 };
 
@@ -333,10 +336,16 @@ export function buildHistory(
     });
   }
 
+  if (p.moved_from) {
+    events.push({ at: null, text: `First filed on ${p.moved_from.label}`, href: padHref(p.moved_from.id) });
+  }
+
   const rev = p.created_on_revision_label ? ` on ${p.created_on_revision_label}` : '';
   events.push({
     at: p.created_at || null,
-    text: p.revised_from_id
+    text: p.moved_from
+      ? `Moved here from ${p.moved_from.label}${p.revised_by_name ? ` by ${p.revised_by_name}` : ''}, credited to ${str(p.credited_name) || str(p.author_name) || 'the author'}`
+      : p.revised_from_id
       ? `Revised version filed${p.revised_by_name ? ` by ${p.revised_by_name}` : ''}${rev}, credited to ${str(p.author_name) || 'the author'}`
       : `Filed by ${str(p.author_name) || 'someone'}${rev}`,
   });
@@ -380,6 +389,10 @@ export function buildHistory(
     });
   }
 
+  if (p.moved_to) {
+    // Just after the decision that closed it here.
+    events.push({ at: p.reviewed_at || null, text: `Moved to ${p.moved_to.label}`, href: padHref(p.moved_to.id) });
+  }
   for (const next of all.filter((x) => x.revised_from_id === p.id)) {
     events.push({
       at: next.created_at || null,

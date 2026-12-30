@@ -67,7 +67,7 @@ export default function PadCoEditorActions({ workgroupId, workgroupSlug, proposa
   const item: ReviewQueueItem | undefined = queue.items.find((i) => i.govhubProposalId === proposalId);
   if (!item) return null;
   // An option is actionable when it carries a revised text or a new place; the rest are advice on the pad.
-  const actionable = options.filter((o) => o.text || o.passage);
+  const actionable = options.filter((o) => !o.chapter && (o.text || o.passage));
   const chosen = actionable.find((o) => o.id === optionId) || null;
   const mineApproved = item.approvals.some((a) => a.userId && a.userId === queue.viewerGovhubUserId);
 

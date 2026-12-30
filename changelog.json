@@ -4,6 +4,30 @@
   "site": "desirableproperties.org",
   "entries": [
     {
+      "id": "pad-move-to-another-chapter-2026-12-30",
+      "date": "2026-12-30",
+      "status": "open",
+      "title": "Move a proposal to another chapter with one press",
+      "summary": "When the editorial notes recommend moving a proposal to another chapter, its page has a button that does it in one step. The text is filed there with the mover's approval and the same author's credit, and the first proposal closes with a link to it.",
+      "changes": [
+        "challenge-site/src/components/pads/PadTakeOption.tsx, PadEditorialNotes.tsx",
+        "challenge-site/src/app/api/workgroups/[id]/review/revise/route.ts",
+        "challenge-site/src/lib/pads/proposal-pad-core.ts: the move in both proposals' history"
+      ]
+    },
+    {
+      "id": "pad-back-to-steering-2026-12-30",
+      "date": "2026-12-30",
+      "status": "open",
+      "title": "Back to steering from a proposal's page",
+      "summary": "A proposal page opened from the steering list now has a Back to steering link, at the top and next to the decision. It returns to the same filter and the same item, or to the next one still listed if the item has been decided.",
+      "changes": [
+        "challenge-site/src/lib/steering-place.ts: where the reader was",
+        "challenge-site/src/components/steering/SteeringPlaceKeeper.tsx, V11SteeringTodo.tsx",
+        "challenge-site/src/components/pads/PadBackToSteering.tsx"
+      ]
+    },
+    {
       "id": "pad-options-one-press-2026-12-30",
       "date": "2026-12-30",
       "status": "open",

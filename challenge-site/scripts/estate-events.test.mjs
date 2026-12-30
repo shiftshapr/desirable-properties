@@ -146,7 +146,10 @@ test('socials: a site with its own accounts shows those first, and Meta-Layer ac
   assert.deepEqual(socialsOf('www.bridgit.io').by, {
     substack: PUB_HOME.gometa, ...META_LAYER, x: 'https://x.com/bridgitdao', instagram: 'https://www.instagram.com/bridgitdao/',
   });
-  assert.deepEqual(socialsOf('metawebpunks.xyz').by, { substack: PUB_HOME.layers, ...META_LAYER, x: 'https://x.com/metawebpunks' });
+  // Metaweb Punks is moving to metawebpunks.com; both addresses show the band's accounts.
+  for (const host of ['metawebpunks.com', 'metawebpunks.xyz']) {
+    assert.deepEqual(socialsOf(host).by, { substack: PUB_HOME.layers, ...META_LAYER, x: 'https://x.com/metawebpunks' }, host);
+  }
   const own = socialsOf('daveedbenjamin.com');
   assert.deepEqual(own.keys, [...SIX, 'facebook']);
   assert.equal(own.by.x, 'https://x.com/shiftshapr');

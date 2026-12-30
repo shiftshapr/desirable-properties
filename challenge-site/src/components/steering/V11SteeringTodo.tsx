@@ -2,6 +2,7 @@ import { plainSnippet } from '@/lib/note-markdown';
 import Link from 'next/link';
 import AckRequestsBlock from '@/components/steering/AckRequestsBlock';
 import SteeringActions, { BringBackButton } from '@/components/steering/SteeringActions';
+import SteeringPlaceKeeper from '@/components/steering/SteeringPlaceKeeper';
 import SteeringItemNotes from '@/components/steering/SteeringItemNotes';
 import V11ApproveFixes from '@/components/steering/V11ApproveFixes';
 import V11ApproveButton from '@/components/steering/V11ApproveButton';
@@ -10,7 +11,7 @@ import V11DeclineButton from '@/components/steering/V11DeclineButton';
 import V11EditGlossaryTerm from '@/components/steering/V11EditGlossaryTerm';
 import { parseTerm } from '@/lib/dp-glossary';
 import { DP_BOOK_ORIGIN, GOVHUB_PUBLIC_BASE_URL } from '@/lib/govhub';
-import { padHref } from '@/lib/pads/proposal-pad-core';
+import { padHref, shortId } from '@/lib/pads/proposal-pad-core';
 import { railForKey, sortFrontMatter, type AckRequestsReview } from '@/lib/v11-front-matter-core';
 import {
   FILTERS,
@@ -71,6 +72,7 @@ function ItemRow({ todo, doc, item, title }: { todo: V11Todo; doc: V11Doc; item:
   const decide = decideHref(doc, item);
   return (
     <li
+      data-steering-item={shortId(item.id)}
       className={`rounded-lg border px-3 py-2.5 ${
         item.kind === 'glossary' ? 'border-teal-800/70 bg-teal-950/20' : 'border-slate-800 bg-slate-900/40'
       }`}
@@ -133,7 +135,7 @@ function itemTitle(item: Pick<V11Item, 'kind' | 'proposedText' | 'originalText' 
 /** An open item this person has already decided on: one line, with what they did and what it waits for. */
 function ActedRow({ todo, doc, item, title }: { todo: V11Todo; doc: V11Doc; item: V11Item; title: string | null }) {
   return (
-    <li className="rounded-lg border border-slate-800 bg-slate-900/30 px-3 py-2 text-sm">
+    <li data-steering-item={shortId(item.id)} className="rounded-lg border border-slate-800 bg-slate-900/30 px-3 py-2 text-sm">
       <span className="text-emerald-200">
         {whatYouDid(item.viewerDecision, item.decidedBy === 'steering')}
         {item.viewerDecidedAt ? ` on ${shortDate(item.viewerDecidedAt)}` : ''}
@@ -206,7 +208,7 @@ function FixesCard({ fixes }: { fixes: V11Fixes }) {
         <summary className="cursor-pointer text-cyan-300 hover:text-cyan-200">Read the edits, chapter by chapter</summary>
         <ul className="mt-2 space-y-1">
           {fixes.sets.map((s) => (
-            <li key={s.item.id} className="text-slate-300">
+            <li key={s.item.id} data-steering-item={shortId(s.item.id)} className="text-slate-300">
               <Link href={padHref(s.item.id)} className="text-cyan-300 hover:text-cyan-200">
                 {docName(s.doc)}
               </Link>
@@ -325,7 +327,7 @@ export default function V11SteeringTodo({
       ? freeze.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
       : null;
   return (
-    <div>
+    <SteeringPlaceKeeper>
       {decides ? <FocusBanner todo={todo} fixesWaiting={Boolean(fixes?.waiting.length)} /> : null}
       {mine ? null : (
       <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
@@ -462,7 +464,7 @@ export default function V11SteeringTodo({
             help="Not part of Version 1.1. Each keeps the votes and approvals it had, and a steering member can bring it back."
           >
             {todo.held.map((h) => (
-              <li key={h.id} className="rounded-lg border border-slate-800 bg-slate-900/30 px-3 py-2 text-sm">
+              <li key={h.id} data-steering-item={shortId(h.id)} className="rounded-lg border border-slate-800 bg-slate-900/30 px-3 py-2 text-sm">
                 <span className="rounded border border-sky-700/70 px-1.5 py-0.5 text-xs text-sky-200">Version {h.version}</span>{' '}
                 <Link href={padHref(h.id)} className="text-slate-200 hover:text-white">
                   {h.key}: {titleOf(h.id) || itemTitle({ kind: h.kind, proposedText: h.text, originalText: '', rationale: '' })}
@@ -491,7 +493,7 @@ export default function V11SteeringTodo({
             help="What you decided on for Version 1.1 that is now settled, newest first."
           >
             {todo.viewerFinished.map((f) => (
-              <li key={f.id} className="rounded-lg border border-slate-800 bg-slate-900/30 px-3 py-2 text-sm">
+              <li key={f.id} data-steering-item={shortId(f.id)} className="rounded-lg border border-slate-800 bg-slate-900/30 px-3 py-2 text-sm">
                 <span className="text-slate-200">
                   {whatYouDid(f.decision)}
                   {f.decidedAt ? ` on ${shortDate(f.decidedAt)}` : ''}
@@ -516,6 +518,6 @@ export default function V11SteeringTodo({
         ) : null}{' '}
         Live from Gov Hub.
       </p>
-    </div>
+    </SteeringPlaceKeeper>
   );
 }

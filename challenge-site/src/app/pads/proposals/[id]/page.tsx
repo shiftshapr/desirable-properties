@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { AnchorMissing, ChangeInContext } from '@/components/pads/PadChangeView';
 import { PadAdvisory, PadFollowButton } from '@/components/pads/PadCommunity';
 import PadEditorialNotes from '@/components/pads/PadEditorialNotes';
+import PadBackToSteering from '@/components/pads/PadBackToSteering';
 import PadCoEditorActions from '@/components/pads/PadCoEditorActions';
 import PadSteeringActions from '@/components/pads/PadSteeringActions';
 import { SitePadCanopi } from '@/components/pads/PadCanopi';
@@ -151,6 +152,7 @@ export default async function ProposalPadPage({ params }: { params: Params }) {
   return (
     <main className="mx-auto w-full min-w-0 max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
       <SitePadCanopi path={padHref(pad.id)} />
+      <PadBackToSteering padId={pad.id} className="mb-4" />
       <nav aria-label="Breadcrumb" className="text-sm text-slate-400">
         <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
           <li>
@@ -362,6 +364,7 @@ export default async function ProposalPadPage({ params }: { params: Params }) {
               <PadSteeringActions ml={pad.mlNumber} proposalId={pad.id} withCoEditor={false} />
             ) : null}
             <PadAdvisory padId={pad.id} ml={pad.mlNumber} ruleBadge={rule.badge} ruleLine={rule.line} />
+            <PadBackToSteering padId={pad.id} />
           </div>
         </Section>
 

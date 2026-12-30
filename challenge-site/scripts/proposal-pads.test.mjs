@@ -286,3 +286,12 @@ test('glossary term adds point at "## Glossary" and are never "needs re-anchorin
 
 // Editorial pass notes run with the pad tests (kept in their own file).
 import './pad-editorial.test.mjs';
+
+test('a move to another chapter shows in both histories, with a link', () => {
+  const other = { id: 'bbbbbbbb-0000-4000-8000-000000000000', label: 'DP24' };
+  const left = pad({ status: 'considered', moved_to: other });
+  assert.ok(left.history.some((h) => h.text === 'Moved to DP24' && h.href === '/pads/proposals/bbbbbbbb'));
+  const arrived = pad({ revised_from_id: other.id, revised_by_name: 'Daveed', moved_from: { ...other, label: 'DP16' } });
+  assert.ok(arrived.history.some((h) => h.text.startsWith('Moved here from DP16 by Daveed, credited to ')));
+  assert.equal(arrived.history[0].href, '/pads/proposals/bbbbbbbb');
+});
