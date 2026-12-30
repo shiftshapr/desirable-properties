@@ -32,6 +32,8 @@ export type EditorialOption = {
   /** A chapter block (exact Markdown) to move the proposal to; absent keeps it where it is. */
   passage?: string;
   mode?: 'replace' | 'insert' | 'insert_after';
+  /** Another chapter ("DP24") the text moves to; `passage` is then a block of that chapter. */
+  chapter?: string;
 };
 
 export type EditorialConflict = {
@@ -107,12 +109,13 @@ export function optionDraft(
  * What one press on an option files: its text, in its suggested place, with the reason as the note the author reads.
  * Null for advice without new wording: that needs somebody to write the text.
  */
-export function optionRevision(option: EditorialOption): { proposedText: string; note: string; originalText?: string; patchMode?: string } | null {
-  if (!option.text?.trim()) return null;
+export function optionRevision(option: EditorialOption): { proposedText: string; note: string; originalText?: string; patchMode?: string; chapter?: string } | null {
+  if (!option.text?.trim() || (option.chapter && !option.passage)) return null;
   return {
     proposedText: option.text,
     note: `${option.title}. ${option.why}`,
     ...(option.passage ? { originalText: option.passage, patchMode: option.mode || 'insert_after' } : {}),
+    ...(option.chapter ? { chapter: option.chapter } : {}),
   };
 }
 
@@ -121,7 +124,7 @@ export function includedOptions(option: EditorialOption, all: EditorialOption[])
   const text = option.text?.trim();
   if (!text) return [];
   return all.filter(
-    (o) => o.id !== option.id && o.text?.trim() && o.text.trim() !== text && text.includes(o.text.trim()) && o.passage === option.passage && o.mode === option.mode,
+    (o) => o.id !== option.id && o.text?.trim() && o.text.trim() !== text && text.includes(o.text.trim()) && o.passage === option.passage && o.mode === option.mode && o.chapter === option.chapter,
   );
 }
 

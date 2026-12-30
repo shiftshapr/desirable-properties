@@ -91,3 +91,18 @@ test('an option says when it already includes another one in the same place', ()
   assert.deepEqual(includedOptions(move, [move, strong]), []);
   assert.deepEqual(includedOptions(strong, [{ ...move, passage: 'Q' }, strong]), []);
 });
+
+test('an option for another chapter moves there, and needs a place in it', () => {
+  const move = { id: 'a', type: 'move', title: 'Move it to DP24', why: 'It is about overlays.', text: 'New.', chapter: 'DP24', passage: 'The path.', mode: 'insert_after' };
+  assert.deepEqual(optionRevision(move), {
+    proposedText: 'New.', note: 'Move it to DP24. It is about overlays.', originalText: 'The path.', patchMode: 'insert_after', chapter: 'DP24',
+  });
+  assert.equal(optionRevision({ ...move, passage: undefined }), null);
+});
+
+test('the DP16 standards-venue proposal can be moved to DP24 with one press', async () => {
+  const { default: fs } = await import('node:fs');
+  const bundled = JSON.parse(fs.readFileSync(new URL('../src/data/proposal-pad-editorial-notes.json', import.meta.url), 'utf8'));
+  const row = Object.entries(bundled.items).find(([id]) => id.startsWith('21fc9a86'))[1];
+  assert.equal(optionRevision(row.options[0]).chapter, 'DP24');
+});

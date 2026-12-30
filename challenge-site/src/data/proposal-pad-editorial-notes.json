@@ -659,8 +659,12 @@
     {
      "id": "a",
      "type": "move",
-     "title": "Decline here and file it in DP24, Section 20, using DP24's word \"launcher\"",
-     "why": "A pad can only move text within its own chapter, so this needs a new proposal on DP24, credited to the same author. Suggested wording: \"Cross-browser overlay work could use an open standards venue, such as a proposed W3C Community Group, to develop the launcher registration and coexistence specifications in Section 7. This is a route for collaboration, not evidence of W3C endorsement or a prerequisite for independent conforming implementations.\""
+     "title": "Move it to DP24, Section 20, using DP24's word \"launcher\"",
+     "why": "Overlay registration lives in DP24 (Section 7), and DP24's own Path Toward ML-RFC (Section 20) is the natural home. DP24 calls it the launcher, not the tray.",
+     "text": "Cross-browser overlay work could use an open standards venue, such as a proposed W3C Community Group, to develop the launcher registration and coexistence specifications in Section 7. This is a route for collaboration, not evidence of W3C endorsement or a prerequisite for independent conforming implementations.",
+     "chapter": "DP24",
+     "passage": "- Publish a threat model template that implementations fill in against the layer model (Section 6).\n- Specify the shared launcher registration and handover protocol, with signed registrations (Section 7).\n- Build an adversarial test page and conformance suite covering the criteria in Section 13.\n- Run the first demonstration: a deliberately malicious webpage attacking a signed-in Meta-Layer interaction, with two or more independent clients on the same page.\n- Define a signed advisory format for federated vulnerability sharing.\n- Specify the anchor format – selectors, fingerprint, confidence – and the page capability levels (Section 8), with a test corpus of pages known to break anchors.\n- Iterate with extension, SDK, and federation implementers; progress is measured by working, tested systems.",
+     "mode": "insert_after"
     }
    ]
   },

@@ -79,7 +79,7 @@ export default function PadTakeOption({
         {filed.message}{' '}
         {filed.id ? (
           <Link href={padHref(filed.id)} className="text-cyan-300 hover:text-cyan-200">
-            Open the new version
+            {option.chapter ? `Open it in ${option.chapter}` : 'Open the new version'}
           </Link>
         ) : null}
       </p>
@@ -93,12 +93,19 @@ export default function PadTakeOption({
         disabled={busy}
         className="rounded-md bg-emerald-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-emerald-500 disabled:opacity-60"
       >
-        {busy ? 'Saving…' : 'Use this and approve it'}
+        {busy ? 'Saving…' : option.chapter ? `Move it to ${option.chapter} and approve it` : 'Use this and approve it'}
       </button>
       <p className="mt-1.5 text-xs text-slate-400">
+        {option.chapter ? (
+          <>
+            {`One step: this text is filed in ${option.chapter} with your approval and the same author’s credit, and this proposal closes with a link to it. `}
+            {approvedBy.length ? `${approvedBy.join(' and ')} approved the text here, not there, so it needs one more approval in ${option.chapter}.` : `It needs one more approval in ${option.chapter}.`}
+          </>
+        ) : (<>
         {includes.length ? `This already includes ${includes.join(' and ')}, so use only this one. ` : ''}
         Files this text{option.passage ? ' in the suggested place' : ''} as the new version, with your approval.
         {approvedBy.length ? ` ${approvedBy.join(' and ')} approved the current version, not this text, so it needs a second approval again.` : ' A second approval puts it in the next draft.'}
+        </>)}
       </p>
       {error ? (
         <p className="mt-1.5 text-sm text-rose-300" role="alert">
