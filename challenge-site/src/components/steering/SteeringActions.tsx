@@ -72,10 +72,9 @@ export default function SteeringActions({
   const [version, setVersion] = useState('1.2');
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<Result>(null);
-  // When another member voted with their own wording, start from it: two members have to agree on the same text.
-  const other = item.comments.find((c) => c.revisedText && !c.mine);
-  // Someone changing their own wording starts from what they wrote.
-  const theirs = other?.revisedText || item.comments.find((c) => c.revisedText && c.mine)?.revisedText || null;
+  // The newest wording a member voted for is what everyone votes on now, so accepting accepts it, and changes start from it.
+  const wording = item.currentWording;
+  const theirs = wording?.text || null;
 
   // A long text is read in full before it can be edited, so saving can never shorten it.
   useEffect(() => {
@@ -129,12 +128,13 @@ export default function SteeringActions({
         await send('/api/steering/v11/revise', 'POST', { ...id, proposed_text: text, original_text: passage, note: note.trim() || 'Fitted to the current text of the chapter.' });
         done = 'Filed again on the new text, with your vote to accept it.';
       } else {
-        const decision = step === 'accept' ? 'accept' : step === 'edit' ? 'accept_revised' : 'decline';
+        const revised = step === 'edit' ? text : step === 'accept' ? theirs : null;
+        const decision = step === 'decline' ? 'decline' : revised ? 'accept_revised' : 'accept';
         const d = await send(`/api/steering/${encodeURIComponent(ml)}/votes`, 'POST', {
           proposal_id: item.id,
           decision,
           note,
-          ...(step === 'edit' ? { revised_text: text } : {}),
+          ...(revised ? { revised_text: revised } : {}),
         });
         done = d.state === 'done' ? 'Voted. Two members agree, so it is carried out.' : 'Your vote is in.';
       }
@@ -150,7 +150,7 @@ export default function SteeringActions({
   }
 
   const label = (s: SteeringStep) =>
-    s === 'comment' && item.viewerNote ? 'Edit your comment' : s === 'edit' && other ? `Review ${other.name}’s wording` : (item.viewerHasActed && CHANGE_LABEL[s]) || LABEL[s];
+    s === 'comment' && item.viewerNote ? 'Edit your comment' : s === 'accept' && wording ? `Accept ${wording.by}’s wording` : (item.viewerHasActed && CHANGE_LABEL[s]) || LABEL[s];
   const needsText = step === 'edit' || step === 'refit';
   // Some proposals add text next to a passage that stays; the form has to say so (owner, 29 Dec 2026).
   const adds = addsText(item.patchMode);
@@ -199,8 +199,8 @@ export default function SteeringActions({
                 ? adds
                   ? `Text to add ${adds} it (only the new text)`
                   : 'What it should say'
-                : other
-                  ? `This is ${other.name}’s wording. Save it as it is to agree with it.`
+                : wording
+                  ? 'Your wording. If you change it, everyone who voted before is asked again.'
                   : 'Your wording. A second member has to agree on the same text.'}
               <textarea
                 value={text}

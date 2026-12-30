@@ -18,6 +18,8 @@ export const KIND_LABEL: Record<V11Kind, string> = {
   text: 'Text change',
 };
 
+export type V11Said = { name: string; decision: string; note: string; revisedText: string; mine: boolean; at: string | null };
+
 export type V11Item = {
   id: string;
   kind: V11Kind;
@@ -48,7 +50,11 @@ export type V11Item = {
   passageState: 'ok' | 'changed' | 'unknown';
   stuckReason: string | null;
   /** Comments and own wordings left with votes and approvals; Gov Hub sends them to steering members only. */
-  comments: Array<{ name: string; decision: string; note: string; revisedText: string; mine: boolean; at: string | null }>;
+  comments: V11Said[];
+  /** The newest wording a member voted for, which everyone votes on now; null while the original stands. */
+  currentWording: { text: string; by: string; at: string | null } | null;
+  /** Votes given before that wording: history, they no longer count. */
+  earlierVotes: V11Said[];
 };
 
 /** A proposal waiting for a later version. */
@@ -125,6 +131,23 @@ function kindOf(v: unknown): V11Kind {
   return KINDS.includes(v as V11Kind) ? (v as V11Kind) : 'text';
 }
 
+const said = (raw: unknown): V11Said[] =>
+  arr(raw).map(obj).map((c) => ({
+    name: str(c.name) || 'Steering member', decision: str(c.decision), note: str(c.note),
+    revisedText: str(c.revised_text), mine: c.mine === true, at: str(c.at) || null,
+  }));
+
+/** Two wordings are the same when only their spacing differs, as Gov Hub compares them. */
+export function sameWording(a: string | null | undefined, b: string | null | undefined): boolean {
+  const flat = (t: string | null | undefined) => (t || '').split(/\s+/).filter(Boolean).join(' ');
+  return flat(a) === flat(b);
+}
+
+/** This person voted before the wording changed, so the new version needs their vote (owner, 29 Dec 2026). */
+export function votedOnEarlierWording(item: V11Item): boolean {
+  return !item.viewerHasActed && item.earlierVotes.some((v) => v.mine);
+}
+
 function normalizeItem(raw: unknown): V11Item | null {
   const r = obj(raw);
   const id = str(r.id);
@@ -154,10 +177,11 @@ function normalizeItem(raw: unknown): V11Item | null {
     creditedName: str(r.credited_name),
     passageState: r.passage_state === 'changed' ? 'changed' : r.passage_state === 'ok' ? 'ok' : 'unknown',
     stuckReason: str(r.stuck_reason) || null,
-    comments: arr(r.comments)
-      .map(obj)
-      .filter((c) => str(c.note) || str(c.revised_text))
-      .map((c) => ({ name: str(c.name) || 'Steering member', decision: str(c.decision), note: str(c.note), revisedText: str(c.revised_text), mine: c.mine === true, at: str(c.at) || null })),
+    comments: said(r.comments).filter((c) => c.note || c.revisedText),
+    currentWording: str(obj(r.current_wording).text)
+      ? { text: str(obj(r.current_wording).text), by: str(obj(r.current_wording).by) || 'A steering member', at: str(obj(r.current_wording).at) || null }
+      : null,
+    earlierVotes: said(r.earlier_votes),
   };
 }
 
@@ -444,6 +468,7 @@ export function waitingOn(item: V11Item): string {
 /** What this person's decision would do, said before they decide. */
 export function yourCall(item: V11Item): string {
   if (item.decidedBy === 'steering') {
+    if (votedOnEarlierWording(item)) return 'The wording has changed since you voted, so the new version needs your vote.';
     if (item.steeringState === 'split') return 'The votes differ, so your vote settles it.';
     if (item.steeringState === 'one') return 'One member has voted. If you agree, it is carried out.';
     return `No votes yet. ${item.steeringVotesNeeded || 2} members have to agree.`;
@@ -520,7 +545,9 @@ export function steeringSteps(item: V11Item): SteeringStep[] {
   if (item.decidedBy === 'steering') {
     // After voting, the other decisions stay on offer, so a vote can be changed here (owner, 29 Dec 2026).
     const voted = item.viewerHasActed ? item.viewerDecision : null;
-    if (!moved && voted !== 'accept') steps.push('accept');
+    // 'accept' is a vote for the newest wording, so whoever is already on it is not offered it again.
+    const onIt = Boolean(item.currentWording && item.comments.some((c) => c.mine && sameWording(c.revisedText, item.currentWording?.text)));
+    if (!moved && voted !== 'accept' && !onIt) steps.push('accept');
     if (!moved) steps.push('edit');
     if (voted !== 'decline') steps.push('decline');
   }
