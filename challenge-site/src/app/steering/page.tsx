@@ -7,6 +7,8 @@ import { readSession } from '@/lib/auth-session';
 import { viewerIsSteering } from '@/lib/steering-notes.server';
 import { fetchAckRequestSummary } from '@/lib/ack-request.server';
 import { loadAckRequests } from '@/lib/v11-front-matter.server';
+import BookReviewPanel from '@/components/steering/BookReviewPanel';
+import { loadBookReview } from '@/lib/book-review.server';
 import V11SteeringTodo from '@/components/steering/V11SteeringTodo';
 import { storedTitles } from '@/lib/pads/proposal-pad.server';
 import { openingFilter } from '@/lib/v11-steering-core';
@@ -51,10 +53,11 @@ function VersionSwitch({ version }: { version: '1.1' | '1.0' }) {
 
 async function V11Page({ show }: { show: string | string[] | undefined }) {
   const session = await readSession();
-  const [todo, titleOf, ackRequests] = await Promise.all([
+  const [todo, titleOf, ackRequests, bookReview] = await Promise.all([
     loadV11Todo(session?.idToken ?? null),
     storedTitles().catch(() => () => null),
     loadAckRequests(session?.idToken ?? null),
+    loadBookReview(session?.idToken ?? null).catch(() => null),
   ]);
   return (
     <main className="mx-auto w-full min-w-0 max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
@@ -77,6 +80,7 @@ async function V11Page({ show }: { show: string | string[] | undefined }) {
         )}
       </header>
       {session?.userId && signInTokenStale(session.idToken) ? <V11SignInRefresh /> : null}
+      {bookReview ? <BookReviewPanel initial={bookReview} signedIn={Boolean(session?.userId)} /> : null}
       <V11SteeringTodo todo={todo} filter={openingFilter(todo, show)} signedIn={Boolean(session?.userId)} titleOf={titleOf} ackRequests={ackRequests} />
     </main>
   );

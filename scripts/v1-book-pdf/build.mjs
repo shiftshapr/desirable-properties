@@ -24,6 +24,10 @@
  * Options: --edition <id> (required) · --manifest <file> · --out-dir <dir> · --build-date YYYY-MM-DD (else
  * SOURCE_DATE_EPOCH, else today, UTC) · --rebuilt (the edition page says "rebuilt") · --texts-dir <dir>
  * (read <submissionId>.txt from here instead of Gov Hub: tests) · --no-chapters · --html-only ·
+ * --review-draft (the edition in progress only: every rail's unpublished working text, as Gov Hub's
+ * chapter-passages serves it without an edition, printed as a review draft on the title page and every footer;
+ * the exact texts and their sha256s go into <out>/review-manifest.json for the gate) · --edition-page <file>
+ * (with --review-draft: proposed Edition page wording to print instead of the file in the book) ·
  * --cover-png <file> · --chrome <path> (or CHROME_PATH) · --hub <url> (default https://interfacehub.net) ·
  * --preview <pages> (PNGs of these pages, e.g. 1-8,end, into <out>/png/).
  *
@@ -66,7 +70,8 @@ const INSCRIPTION_MIRRORS = ['https://static.unisat.io/content/', 'https://cdn.o
 
 function parseArgs(argv) {
   const a = { htmlOnly: false, chapters: true, rebuilt: false, outDir: null, coverPng: null, manifest: EDITIONS_MANIFEST,
-    chrome: process.env.CHROME_PATH || null, preview: null, hub: 'https://interfacehub.net', textsDir: null, buildDate: null };
+    chrome: process.env.CHROME_PATH || null, preview: null, hub: 'https://interfacehub.net', textsDir: null, buildDate: null,
+    reviewDraft: false, editionPage: null };
   for (let i = 0; i < argv.length; i++) {
     const k = argv[i];
     const next = () => argv[++i];
@@ -76,6 +81,8 @@ function parseArgs(argv) {
     else if (k === '--build-date') a.buildDate = next();
     else if (k === '--rebuilt') a.rebuilt = true;
     else if (k === '--texts-dir') a.textsDir = path.resolve(next());
+    else if (k === '--review-draft') a.reviewDraft = true;
+    else if (k === '--edition-page') a.editionPage = path.resolve(next());
     else if (k === '--no-chapters') a.chapters = false;
     else if (k === '--html-only') a.htmlOnly = true;
     else if (k === '--cover-png') a.coverPng = path.resolve(next());
@@ -86,6 +93,7 @@ function parseArgs(argv) {
     else throw new Error(`Unknown option ${k}`);
   }
   if (!a.edition) throw new Error('--edition <id> is required (an edition in desirableproperties-book/json/editions.json)');
+  if (a.editionPage && !a.reviewDraft) throw new Error('--edition-page is only for --review-draft');
   return a;
 }
 
@@ -170,6 +178,18 @@ export function fetchListedText(row, { hub, editionId, textsDir, fetcher = curl 
     throw new Error(`STOP: ${row.railKey} ${row.mlNumber} revision ${row.revision} (${row.submissionId}) has sha256 ${got}, ` +
       `but the edition list says ${row.sha256}`);
   }
+  return buf;
+}
+
+/**
+ * A rail's working text for a review draft: the blocks proposals are placed against, unpublished changes included.
+ * The row is changed to describe that text, so nothing in the report claims it is the listed revision.
+ */
+export function fetchWorkingText(row, { hub, fetcher = curl }) {
+  const data = JSON.parse(fetcher(`${hub}/api/doc/draft/${encodeURIComponent(row.mlNumber)}/chapter-passages/`, false));
+  if (!Array.isArray(data.passages) || !data.passages.length) throw new Error(`STOP: Gov Hub served no working text for ${row.railKey}`);
+  const buf = Buffer.from(`${data.passages.join('\n\n')}\n`, 'utf8');
+  Object.assign(row, { sha256: sha256(buf), revision: 'review draft', revisionEdition: null });
   return buf;
 }
 
@@ -449,7 +469,7 @@ const PILLAR_ICONS = {
 const icon = (k) => `<svg class="pillar-icon" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="#e7b74a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${PILLAR_ICONS[k]}</svg>`;
 
 function coverHtml(coverImage) {
-  if (coverImage) return `<section class="cover cover-image"><img src="${pathToFileURL(coverImage).href}" alt="${esc(TITLE)} cover"></section>`;
+  if (coverImage) return `<section class="cover cover-image"><img src="${pathToFileURL(coverImage).href}" alt="${esc(TITLE)} cover">${PREVIEW_LINE ? `<div class="cover-preview">${esc(PREVIEW_LINE)}</div>` : ''}</section>`;
   return `<section class="cover">
   <div class="cover-kicker">Building the civic layer<br>of a trustworthy Internet</div>
   <div class="cover-emblem-row"><span class="cover-rule"></span>${sphereSvg(120, 'emblem')}<span class="cover-rule"></span></div>
@@ -538,10 +558,13 @@ function tocHtml(plan) {
 </section>`;
 }
 
+/** The edition page's line on a copy that is not a release (the gate finds that page by it). */
+const reviewLine = (builtAt) => `Review copy, built ${builtAt} from the Gov Hub text at that time. This is not the final text.`;
+
 function titlePagesHtml(final, builtAt, editionRail) {
   const status = final
     ? `<p>${EDITION} · ${EDITION_DATE}</p>`
-    : `<p class="review">Review copy, built ${builtAt} from the Gov Hub text at that time.<br>This is not the final ${EDITION} text.</p>`;
+    : `<p class="review">${esc(reviewLine(builtAt))}</p>`;
   return `<section class="titlepage">
   ${PREVIEW_LINE ? `<div class="tp-preview">${esc(PREVIEW_LINE)}</div>` : ''}
   <div class="tp-title">${TITLE}</div>
@@ -551,7 +574,7 @@ function titlePagesHtml(final, builtAt, editionRail) {
   <div class="tp-edition">${EDITION}</div>
   <div class="tp-pub">Meta-Layer Initiative</div>
 </section>
-<section class="edition${editionRail ? ' from-rail' : ''}">
+<section class="edition${editionRail ? ' from-rail' : ''}" id="edition-notice">
   ${editionRail ? `${final ? '' : status}${editionRail.subtitle ? `<p><i>${esc(editionRail.subtitle)}</i></p>` : ''}${marked.parse(editionRail.body)}${REBUILT_LINE ? `<p class="rebuilt">${esc(REBUILT_LINE)}</p>` : ''}</section>` : `<p><i>${TITLE}: ${SUBTITLE}</i></p>
   ${status}
   <p>Developed in the open by the Meta-Layer community through the Desirable Properties Challenge and its workgroups, and approved by the Desirable Properties steering committee.</p>
@@ -706,7 +729,7 @@ function buildHtml(plan, { builtAt, coverImage }) {
   const parts = [];
   parts.push(coverHtml(coverImage));
   IMAGE_LOG = plan.editionPage ? (plan.editionPage.images = []) : null;
-  parts.push(titlePagesHtml(true, builtAt, plan.editionPage ? plan.editionPage.rail : null));
+  parts.push(titlePagesHtml(!PREVIEW_LINE, builtAt, plan.editionPage ? plan.editionPage.rail : null));
   parts.push(tocHtml(plan));
   for (const m of plan.front) parts.push(matter(m));
   if (plan.intro) { IMAGE_LOG = plan.intro.images = []; parts.push(introHtml(plan.intro.rail, validDps)); }
@@ -733,7 +756,7 @@ ${parts.join('\n')}
 function previewCss() {
   if (!PREVIEW_LINE) return '';
   const box = `@bottom-center { content: ${JSON.stringify(PREVIEW_LINE)}; font-family: Inter, sans-serif; font-size: 6.5pt; color: #9b2c1f; }`;
-  return `\n@page { ${box} }\n@page :left { ${box} }\n@page :right { ${box} }\n@page :blank { ${box} }\n@page cover { ${box} }\n@page bare { ${box} }\n@page opener { ${box} }\n.tp-preview { margin-bottom: 0.4in; font: 600 8pt Inter, sans-serif; color: #9b2c1f; letter-spacing: 0.04em; }`;
+  return `\n@page { ${box} }\n@page :left { ${box} }\n@page :right { ${box} }\n@page :blank { ${box} }\n@page cover { @bottom-center { content: none; } }\n@page bare { ${box} }\n@page opener { ${box} }\n.cover-image { position: relative; }\n.cover-preview { position: absolute; left: 0; right: 0; top: 0.2in; padding: 4pt 0.4in; background: #9b2c1f; color: #fff; text-align: center; font: 600 8pt Inter, sans-serif; }\n.tp-preview { margin-bottom: 0.4in; font: 600 8pt Inter, sans-serif; color: #9b2c1f; letter-spacing: 0.04em; }`;
 }
 
 /**
@@ -911,7 +934,11 @@ export function editionFileNames(editionId, chapterKeys) {
 function loadRail(entry, opts) {
   const { row } = entry;
   let buf;
-  if (row.submissionId) buf = fetchListedText(row, opts);
+  if (opts.reviewDraft && row.railKey === EDITION_RAIL && opts.editionPage) {
+    buf = fs.readFileSync(opts.editionPage);
+    Object.assign(row, { sha256: sha256(buf), localSha256: sha256(buf), localPath: null });
+  } else if (opts.reviewDraft && row.submissionId) buf = fetchWorkingText(row, opts);
+  else if (row.submissionId) buf = fetchListedText(row, opts);
   else if (row.localPath && (row.localSha256 || row.sha256)) buf = readListedLocal(row);
   else throw new Error(`STOP: ${row.railKey} has neither a Gov Hub revision nor a book-repo file on the list`);
   const text = buf.toString('utf8');
@@ -960,25 +987,31 @@ async function main() {
   const plan = planEdition(manifest, sat, args.edition);
   const { edition } = plan;
   const preview = edition.status !== 'released';
+  if (args.reviewDraft && !preview) throw new Error(`--review-draft is for the edition in progress; ${edition.label} is released`);
   const built = resolveBuildDate(args.buildDate);
   const builtDay = longDate(built);
-  EDITION = preview ? `${edition.label}, in progress` : edition.label;
+  EDITION = args.reviewDraft ? `${edition.label}, review draft` : preview ? `${edition.label}, in progress` : edition.label;
   EDITION_DATE = edition.releasedAt ? longDate(new Date(edition.releasedAt)) : '';
-  PREVIEW_LINE = preview ? `${edition.label}, in progress, built ${builtDay}, not a released edition` : '';
+  PREVIEW_LINE = args.reviewDraft ? `REVIEW DRAFT of ${edition.label}, built ${builtDay} from unpublished text, not a released edition` : preview ? `${edition.label}, in progress, built ${builtDay}, not a released edition` : '';
   REBUILT_LINE = preview ? '' : `${edition.label} · ${args.rebuilt ? 'rebuilt' : 'built'} ${builtDay} from the ${edition.label} edition list`;
   const names = editionFileNames(edition.editionId, plan.chapters.map((c) => c.railKey));
   BOOK_PDF_URL = `${SITE_URL}/downloads/${edition.editionId}/${names.book}`;
   const outDir = args.outDir || path.join(HERE, 'out', `${preview ? 'preview' : 'edition'}-${edition.editionId}`);
   fs.rmSync(outDir, { recursive: true, force: true });
   fs.mkdirSync(outDir, { recursive: true });
-  const opts = { hub: args.hub, editionId: edition.editionId, textsDir: args.textsDir, textsOut: path.join(outDir, 'texts') };
+  const opts = { hub: args.hub, editionId: edition.editionId, textsDir: args.textsDir, textsOut: path.join(outDir, 'texts'),
+    reviewDraft: args.reviewDraft, editionPage: args.editionPage };
 
-  console.log(`${edition.label}${preview ? ' (in progress: preview)' : ''}: ${plan.rows.length} rails from the edition list`);
+  console.log(`${edition.label}${args.reviewDraft ? ' (review draft)' : preview ? ' (in progress: preview)' : ''}: ${plan.rows.length} rails from the edition list`);
   for (const e of plan.rows) {
     const target = plan.chapters.find((c) => c.railKey === e.railKey) || plan.front.find((m) => m.railKey === e.railKey) ||
       plan.back.find((m) => m.railKey === e.railKey) || e;
     loadRail(target, opts);
     if (target !== e) Object.assign(e, { textFile: target.textFile });
+  }
+  if (args.reviewDraft) {
+    edition.manifestSha256 = null;
+    fs.writeFileSync(path.join(outDir, 'review-manifest.json'), JSON.stringify({ ...manifest, editions: [edition] }, null, 1));
   }
   const coverImage = args.htmlOnly ? null : await renderCoverPng(args.coverPng || path.join(outDir, 'cover.png'), findChrome(args.chrome));
   const html = buildHtml(plan, { builtAt: builtDay, coverImage }).replace('</head>', `<script>${FOLIO_SCRIPT}</script>\n</head>`);
@@ -1028,14 +1061,14 @@ ${chapterHtml(ch, validDps, true).replace(/<\/section>\s*$/, `${colophon}\n</sec
     dropped: entry.dropped || [], furniture: furniture(entry, kind), images: entry.images || [],
   });
   const sections = [];
-  if (plan.editionPage) sections.push(section(plan.editionPage, 'edition', null));
+  if (plan.editionPage) sections.push(section(plan.editionPage, 'edition', 'edition-notice'));
   for (const m of plan.front) sections.push(section(m, 'front', m.anchor));
   if (plan.intro) sections.push(section(plan.intro, 'intro', 'introduction'));
   for (const c of plan.chapters) sections.push(section(c, 'chapter', c.railKey));
   for (const m of plan.back) sections.push(section(m, 'back', m.anchor));
   const report = {
     editionId: edition.editionId, label: edition.label, status: edition.status, preview, builtDate: built.toISOString().slice(0, 10),
-    editionLine: REBUILT_LINE || PREVIEW_LINE, manifestSha256: edition.manifestSha256 || null,
+    editionLine: REBUILT_LINE || reviewLine(builtDay), manifestSha256: edition.manifestSha256 || null,
     book: { file: path.basename(bookFile), pages: layout.pages, folios: layout.folios, toc: layout.toc, sections,
       sectionStarts: layout.sections },
     chapters: chapterReports, files: names,
