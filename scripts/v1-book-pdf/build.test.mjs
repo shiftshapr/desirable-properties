@@ -50,3 +50,10 @@ test('a review draft prints the working text and says so, never the listed revis
   assert.equal(row.revision, 'review draft');
   assert.throws(() => fetchWorkingText({ ...row }, { hub: 'https://hub.test', fetcher: () => '{"passages":[]}' }), /STOP: Gov Hub served no working text for dp01/);
 });
+
+test('the printed cover draws a valid ISBN barcode and refuses a wrong one', async () => {
+  const { barcodeSvg } = await import('./isbn-barcode.mjs');
+  const svg = barcodeSvg('978-3-16-148410-0');
+  assert.match(svg, /ISBN 978-3-16-148410-0/);
+  assert.throws(() => barcodeSvg('978-3-16-148410-1'), /STOP: .* is not a valid 13-digit ISBN/);
+});

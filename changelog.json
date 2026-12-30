@@ -4,6 +4,18 @@
   "site": "desirableproperties.org",
   "entries": [
     {
+      "id": "v11-release-button-and-print-2026-12-30",
+      "date": "2026-12-30",
+      "status": "open",
+      "title": "Publish Version 1.1 from the steering page, and print and Kindle files",
+      "summary": "When comments have closed and are all answered, two steering members have approved, and nothing is open, a steering member can publish Version 1.1 from the steering page. Until then the page lists what is left. The book can also be built for print (7 x 10 inches, with a full cover) and for e-readers.",
+      "changes": [
+        "challenge-site/src/components/steering/BookReviewPanel.tsx and /api/steering/book-review/release: the publish step",
+        "scripts/v1-book-pdf: build.mjs --print, print-cover.mjs, cover_cmyk.py and epub.py",
+        "desirableproperties-book/content/local/back-cover.md: the back cover text"
+      ]
+    },
+    {
       "id": "v11-book-review-2026-12-30",
       "date": "2026-12-30",
       "status": "open",

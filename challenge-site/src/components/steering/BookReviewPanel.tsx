@@ -9,6 +9,7 @@ import {
   readBookReview,
   sortParts,
   type BookReview,
+  type ReleaseAnswer,
   type ReviewComment,
   type ReviewEdits,
 } from '@/lib/book-review-core';
@@ -17,7 +18,8 @@ import { fetchWithFreshSignIn } from '@/lib/fetch-fresh-signin';
 /**
  * The review of the edition in progress on /steering (Daveed, 30 Dec 2026): a steering member makes the PDF once
  * nothing is open; anyone signed in downloads it and comments until the deadline; steering members approve the whole
- * edition with a note and answer every comment; every edit made after the first PDF is listed.
+ * edition with a note and answer every comment; every edit made after the first PDF is listed; then one steering member
+ * releases the edition, once Gov Hub finds nothing left to do.
  */
 const API = '/api/steering/book-review';
 const FIELD = 'rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500';
@@ -150,6 +152,7 @@ export default function BookReviewPanel({ initial, signedIn }: { initial: BookRe
           <Approvals review={review} busy={busy} act={act} problem={problem} />
           <Comments review={review} signedIn={signedIn} busy={busy} act={act} problem={problem} />
           {signedIn ? <Edits /> : null}
+          {review.release ? <Release label={edition.label} release={review.release} /> : null}
         </>
       ) : null}
     </section>
@@ -363,5 +366,72 @@ function Edits() {
         </div>
       ))}
     </details>
+  );
+}
+
+/** Publish the edition. Gov Hub publishes drafts for up to 40 seconds a request, so ask until it says it is released. */
+function Release({ label, release }: { label: string; release: NonNullable<BookReview['release']> }) {
+  const [sure, setSure] = useState(false);
+  const [state, setState] = useState<{ left: number } | null>(null);
+  const [done, setDone] = useState('');
+  const [error, setError] = useState('');
+
+  async function run() {
+    setError('');
+    setState({ left: release.draftsLeft });
+    try {
+      for (let i = 0; i < 20; i++) {
+        const res = await fetchWithFreshSignIn(`${API}/release`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ confirm: 'release' }),
+        });
+        const data = (await res.json().catch(() => ({}))) as Partial<ReleaseAnswer> & { error?: string };
+        if (!res.ok) throw new Error(data.error || 'The release stopped part way. Press the button again to go on.');
+        if (data.released) return setDone(data.released);
+        setState({ left: data.draftsLeft ?? 0 });
+      }
+      throw new Error('The release is not finished. Press the button again to go on.');
+    } catch (e) {
+      setError(e instanceof TypeError ? 'Could not reach the server. Press the button again to go on.' : (e as Error).message);
+    } finally {
+      setState(null);
+    }
+  }
+
+  return (
+    <div id="release" className="mt-6 scroll-mt-24 border-t border-slate-800 pt-5">
+      <h3 className="font-semibold text-white">Publish {label}</h3>
+      {done ? (
+        <p className="mt-2 text-emerald-200" role="status">
+          {label} is published. The website and the final PDFs follow by themselves, usually within an hour.
+        </p>
+      ) : release.blockers.length ? (
+        <>
+          <p className="mt-2 text-sm text-slate-300">Before it can be published:</p>
+          <ul className="mt-1 list-disc pl-5 text-sm text-slate-200">
+            {release.blockers.map((b) => (
+              <li key={b}>{b}</li>
+            ))}
+          </ul>
+        </>
+      ) : (
+        <>
+          <p className="mt-2 text-sm text-slate-200">
+            Everything is settled. This publishes the {release.draftsLeft} changed {release.draftsLeft === 1 ? 'part' : 'parts'} of the
+            book and closes {label}. It cannot be undone; later changes go into the next version.
+          </p>
+          <label className="mt-3 flex items-center gap-2 text-sm text-slate-200">
+            <input type="checkbox" checked={sure} onChange={(e) => setSure(e.target.checked)} className="h-4 w-4" />
+            Publish {label} now
+          </label>
+          <button type="button" disabled={!sure || Boolean(state)} onClick={run} className={`mt-3 ${PRIMARY}`}>
+            {state ? `Publishing, ${state.left} ${state.left === 1 ? 'part' : 'parts'} to go…` : `Publish ${label}`}
+          </button>
+          {state ? <p className="mt-2 text-sm text-slate-400">Keep this page open.</p> : null}
+        </>
+      )}
+      {error ? <p className="mt-2 text-sm text-rose-300">{error}</p> : null}
+    </div>
   );
 }
