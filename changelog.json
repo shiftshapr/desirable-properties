@@ -4,6 +4,18 @@
   "site": "desirableproperties.org",
   "entries": [
     {
+      "id": "pad-options-one-press-2026-12-30",
+      "date": "2026-12-30",
+      "status": "open",
+      "title": "Use a suggested option with one press",
+      "summary": "On a proposal's page, each suggested option that has new wording now carries a button. A co-editor or steering member can file that text, in its suggested place, as the new version with their approval.",
+      "changes": [
+        "challenge-site/src/components/pads/PadTakeOption.tsx: new button",
+        "challenge-site/src/components/pads/PadEditorialNotes.tsx",
+        "challenge-site/src/app/api/pads/proposals/[id]/viewer/route.ts: an expired sign-in is renewed instead of hiding the decision panel"
+      ]
+    },
+    {
       "id": "steering-one-vote-covers-declined-sets-2026-12-30",
       "date": "2026-12-30",
       "status": "open",

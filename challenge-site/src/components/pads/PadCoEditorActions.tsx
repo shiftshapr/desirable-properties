@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/lib/auth-context';
+import { fetchWithFreshSignIn } from '@/lib/fetch-fresh-signin';
 import AnchorSuggestion from '@/components/workgroup/AnchorSuggestion';
 import ReviewReviseForm from '@/components/workgroup/ReviewReviseForm';
 import { OPTION_TYPE_LABEL, optionDraft, type EditorialOption } from '@/lib/pads/pad-editorial-core';
@@ -48,7 +49,7 @@ export default function PadCoEditorActions({ workgroupId, workgroupSlug, proposa
     if (!checked || !user || !open || !workgroupId) return;
     let cancelled = false;
     // Only co-editors load the Review queue (it is heavy); everyone else sees nothing here.
-    fetch(`/api/pads/proposals/${encodeURIComponent(proposalId)}/viewer?wg=${encodeURIComponent(workgroupId)}`, { cache: 'no-store' })
+    fetchWithFreshSignIn(`/api/pads/proposals/${encodeURIComponent(proposalId)}/viewer?wg=${encodeURIComponent(workgroupId)}`, { cache: 'no-store' })
       .then(async (res) => {
         const viewer = (await res.json().catch(() => ({}))) as { isCoEditor?: boolean };
         if (!viewer.isCoEditor || cancelled) return;

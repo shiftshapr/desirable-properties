@@ -1,10 +1,24 @@
-import { OPTION_TYPE_LABEL, type EditorialNotes } from '@/lib/pads/pad-editorial-core';
+import PadTakeOption, { PadOptionsFor } from '@/components/pads/PadTakeOption';
+import { includedOptions, OPTION_TYPE_LABEL, type EditorialNotes } from '@/lib/pads/pad-editorial-core';
 
 /**
  * The editorial pass on a proposal pad: conflicts found, options to reduce them, and notes on fit, placement and
- * strength. Read-only here; co-editors take an option from "Decide and weigh in", which opens Revise filled in.
+ * strength. Whoever decides the proposal can file an option as it stands with one press; to edit it first, "Decide and
+ * weigh in" opens Revise filled in.
  */
-export default function PadEditorialNotes({ notes, open }: { notes: EditorialNotes; open: boolean }) {
+export default function PadEditorialNotes({
+  notes,
+  open,
+  proposalId,
+  workgroupId,
+  approvedBy = [],
+}: {
+  notes: EditorialNotes;
+  open: boolean;
+  proposalId: string;
+  workgroupId: string | null;
+  approvedBy?: string[];
+}) {
   const conflict = notes.kind === 'conflict';
   const resolves = notes.kind === 'resolves';
   return (
@@ -52,36 +66,39 @@ export default function PadEditorialNotes({ notes, open }: { notes: EditorialNot
           <h3 className="text-base font-semibold text-white">
             {conflict ? 'Options to reduce the conflict' : resolves ? 'Other ways to word the fix' : 'Options to strengthen it'}
           </h3>
-          <ul className="mt-2 space-y-3">
-            {notes.options.map((o) => (
-              <li key={o.id} className="rounded-lg border border-slate-800 bg-slate-900/40 p-3 text-sm sm:p-4">
-                <p className="font-medium text-white">
-                  <span className="mr-2 rounded border border-violet-700/70 px-1.5 py-0.5 text-xs font-normal text-violet-200">
-                    {OPTION_TYPE_LABEL[o.type]}
-                  </span>
-                  {o.title}
-                </p>
-                <p className="mt-1.5 text-slate-300">{o.why}</p>
-                {o.passage ? (
-                  <p className="mt-2 text-xs text-slate-400">
-                    Suggested place: {o.mode === 'replace' ? 'in place of' : o.mode === 'insert' ? 'above' : 'below'} “
-                    {o.passage.replace(/[#*_`>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 180)}”
+          <PadOptionsFor workgroupId={workgroupId} proposalId={proposalId} open={open}>
+            <ul className="mt-2 space-y-3">
+              {notes.options.map((o) => (
+                <li key={o.id} className="rounded-lg border border-slate-800 bg-slate-900/40 p-3 text-sm sm:p-4">
+                  <p className="font-medium text-white">
+                    <span className="mr-2 rounded border border-violet-700/70 px-1.5 py-0.5 text-xs font-normal text-violet-200">
+                      {OPTION_TYPE_LABEL[o.type]}
+                    </span>
+                    {o.title}
                   </p>
-                ) : null}
-                {o.text ? (
-                  <details className="mt-2">
-                    <summary className="cursor-pointer text-xs text-cyan-300 hover:text-cyan-200">Show the revised text</summary>
-                    <p className="mt-2 whitespace-pre-wrap break-words rounded-lg border border-slate-800 bg-slate-950/60 p-3 text-sm leading-relaxed text-slate-200">
-                      {o.text}
+                  <p className="mt-1.5 text-slate-300">{o.why}</p>
+                  {o.passage ? (
+                    <p className="mt-2 text-xs text-slate-400">
+                      Suggested place: {o.mode === 'replace' ? 'in place of' : o.mode === 'insert' ? 'above' : 'below'} “
+                      {o.passage.replace(/[#*_`>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 180)}”
                     </p>
-                  </details>
-                ) : null}
-              </li>
-            ))}
-          </ul>
+                  ) : null}
+                  {o.text ? (
+                    <details className="mt-2">
+                      <summary className="cursor-pointer text-xs text-cyan-300 hover:text-cyan-200">Show the revised text</summary>
+                      <p className="mt-2 whitespace-pre-wrap break-words rounded-lg border border-slate-800 bg-slate-950/60 p-3 text-sm leading-relaxed text-slate-200">
+                        {o.text}
+                      </p>
+                    </details>
+                  ) : null}
+                  {open && workgroupId ? <PadTakeOption workgroupId={workgroupId} proposalId={proposalId} option={o} approvedBy={approvedBy} includes={includedOptions(o, notes.options).map((x) => `“${OPTION_TYPE_LABEL[x.type]}”`)} /> : null}
+                </li>
+              ))}
+            </ul>
+          </PadOptionsFor>
           {open ? (
             <p className="mt-2 text-xs text-slate-500">
-              Co-editors of this chapter can take an option under <a href="#weigh-in" className="text-cyan-300 hover:text-cyan-200">Decide and weigh in</a>: it opens the revise form filled in, to edit before saving.
+              This chapter&apos;s co-editors and steering members can use an option here. To edit it first, go to <a href="#weigh-in" className="text-cyan-300 hover:text-cyan-200">Decide and weigh in</a>, which opens the revise form filled in.
             </p>
           ) : null}
         </div>

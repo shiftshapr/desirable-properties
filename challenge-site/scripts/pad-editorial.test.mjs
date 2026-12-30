@@ -1,7 +1,7 @@
 // Editorial pass notes on proposal pads: shown only for the text they were written from, and an option pre-fills Revise.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { editorialContext, optionDraft, pickEditorialNotes } from '../src/lib/pads/pad-editorial-core.ts';
+import { editorialContext, includedOptions, optionDraft, optionRevision, pickEditorialNotes } from '../src/lib/pads/pad-editorial-core.ts';
 
 const SEED = {
   model: 'claude-fable-5-2',
@@ -73,4 +73,21 @@ test('the bundled notes are well formed: every option has an id, a title and a r
     if (row.kind !== 'clear') assert.ok(row.conflicts?.length, id);
     for (const o of row.options || []) assert.ok(o.id && o.title && o.why, `${id} ${o.id}`);
   }
+});
+
+test('one press files the option text in its suggested place; advice without wording has nothing to file', () => {
+  const base = { id: 'b', type: 'strengthen', title: 'Say it is a requirement', why: 'DP24 lists it.' };
+  assert.deepEqual(optionRevision({ ...base, text: 'New.', passage: 'The tray paragraph.', mode: 'insert_after' }), {
+    proposedText: 'New.', note: 'Say it is a requirement. DP24 lists it.', originalText: 'The tray paragraph.', patchMode: 'insert_after',
+  });
+  assert.deepEqual(Object.keys(optionRevision({ ...base, text: 'New.' })), ['proposedText', 'note']);
+  assert.equal(optionRevision({ ...base, passage: 'Somewhere.' }), null);
+});
+
+test('an option says when it already includes another one in the same place', () => {
+  const move = { id: 'a', type: 'move', title: 'Move', why: 'w', text: 'One.', passage: 'P', mode: 'insert_after' };
+  const strong = { ...move, id: 'b', type: 'strengthen', text: 'One. Two.' };
+  assert.deepEqual(includedOptions(strong, [move, strong]).map((o) => o.id), ['a']);
+  assert.deepEqual(includedOptions(move, [move, strong]), []);
+  assert.deepEqual(includedOptions(strong, [{ ...move, passage: 'Q' }, strong]), []);
 });

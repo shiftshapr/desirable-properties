@@ -246,7 +246,13 @@ export default async function ProposalPadPage({ params }: { params: Params }) {
 
         {editorial ? (
           <Section id="editorial" title={editorial.kind === 'conflict' ? 'Conflicts and options' : editorial.kind === 'resolves' ? 'What this fixes, and options' : 'Editorial notes'}>
-            <PadEditorialNotes notes={editorial} open={open} />
+            <PadEditorialNotes
+              notes={editorial}
+              open={open}
+              proposalId={pad.id}
+              workgroupId={bySteering ? null : workgroupId}
+              approvedBy={pad.approvals.map((a) => a.name)}
+            />
           </Section>
         ) : null}
 
