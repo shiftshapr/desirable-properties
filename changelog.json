@@ -4,6 +4,17 @@
   "site": "desirableproperties.org",
   "entries": [
     {
+      "id": "settled-acknowledgements-requests-2026-12-30",
+      "date": "2026-12-30",
+      "status": "open",
+      "title": "Settled acknowledgements requests are shown as a record",
+      "summary": "On the steering page, a request about the Acknowledgements that has been settled now says what was done and why, with no next step to act on.",
+      "changes": [
+        "challenge-site/src/components/steering/AckRequestsBlock.tsx",
+        "challenge-site/src/lib/v11-front-matter-core.ts: the outcome Gov Hub sends with a settled request"
+      ]
+    },
+    {
       "id": "pad-move-to-another-chapter-2026-12-30",
       "date": "2026-12-30",
       "status": "open",
