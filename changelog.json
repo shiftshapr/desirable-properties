@@ -4,6 +4,28 @@
   "site": "desirableproperties.org",
   "entries": [
     {
+      "id": "steering-vote-on-new-wording-2026-12-30",
+      "date": "2026-12-30",
+      "status": "open",
+      "title": "New wording comes back to the steering members who voted before it",
+      "summary": "When a steering member votes for new wording, the page shows that wording as the version to vote on, asks everyone who voted earlier to vote on it, and keeps their earlier votes and comments as history.",
+      "changes": [
+        "challenge-site/src/lib/v11-steering-core.ts: currentWording, earlierVotes",
+        "challenge-site/src/components/steering/SteeringSweep.tsx, SteeringActions.tsx, SteeringItemNotes.tsx"
+      ]
+    },
+    {
+      "id": "steering-refit-added-text-2026-12-30",
+      "date": "2026-12-30",
+      "status": "open",
+      "title": "The form for fitting a proposal says when it adds text",
+      "summary": "Fit it to the new text now says when a proposal adds text above or below a passage that stays, and stops a save that would put the passage in the chapter twice.",
+      "changes": [
+        "challenge-site/src/lib/v11-refit-core.ts: addsText, repeatsPassage",
+        "challenge-site/src/components/steering/SteeringActions.tsx"
+      ]
+    },
+    {
       "id": "steering-change-vote-2026-12-29",
       "date": "2026-12-29",
       "status": "open",

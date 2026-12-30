@@ -137,6 +137,10 @@ export type SteeringItem = {
   analysis: SteeringAnalysis | null;
   stale: boolean;
   votes: SteeringVoteRow[];
+  /** Votes on wording that has been replaced since: history, they no longer count. */
+  earlierVotes: SteeringVoteRow[];
+  /** The newest wording a member voted for, which the votes are now about; null while the original stands. */
+  currentWording: { text: string; by: string; at: string | null } | null;
   state: SteeringState;
   outcome: SteeringOutcome | null;
   /** Gov Hub's tab for the item (always sent for a closed stage). */
@@ -432,12 +436,17 @@ export function normalizeItem(raw: unknown, viewerUserId: string | null): Steeri
   if (!proposalId) return null;
   const votes = arr(it.votes ?? it.active_votes).map((v) => normalizeVote(v, viewerUserId));
   const outcome = normalizeOutcome(it.outcome);
+  const wording = obj(it.current_wording);
   return {
     proposalId,
     proposal: { ...proposal, id: proposalId, status: str(proposal.status) || 'pending' },
     analysis: normalizeAnalysis(it.analysis),
     stale: Boolean(it.stale ?? obj(it.analysis).stale),
     votes,
+    earlierVotes: arr(it.earlier_votes).map((v) => normalizeVote(v, viewerUserId)),
+    currentWording: str(wording.text)
+      ? { text: str(wording.text), by: str(wording.by) || 'a steering member', at: strOrNull(wording.at) }
+      : null,
     state: toState(it.state, votes, outcome),
     outcome,
     tab: isSteeringTab(it.tab) ? it.tab : null,

@@ -56,6 +56,8 @@ export function resolveSteeringTarget(doc: SteeringDocument, raw: string): Steer
             analysis: c.analysis || c.earlier.analysis,
             stale: false,
             votes: c.earlier.votes,
+            earlierVotes: [],
+            currentWording: null,
             state: 'done',
             outcome: c.earlier.outcome,
             tab: c.tab,
@@ -126,6 +128,9 @@ function itemBlock(item: SteeringItem, full: boolean): string {
     }
   } else {
     lines.push('', 'No analysis.');
+  }
+  if (item.currentWording) {
+    lines.push('', `New wording by ${item.currentWording.by}, the version members vote on now:`, item.currentWording.text);
   }
   if (item.votes.length) {
     lines.push('', 'Steering votes so far:');

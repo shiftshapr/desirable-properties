@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { readFullText } from '@/components/steering/v11-full-text';
 import { fetchWithFreshSignIn } from '@/lib/fetch-fresh-signin';
+import { addsText, repeatsPassage } from '@/lib/v11-refit-core';
 import { isLaterVersion, steeringSteps, type SteeringStep, type V11Item } from '@/lib/v11-steering-core';
 
 /**
@@ -71,10 +72,9 @@ export default function SteeringActions({
   const [version, setVersion] = useState('1.2');
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<Result>(null);
-  // When another member voted with their own wording, start from it: two members have to agree on the same text.
-  const other = item.comments.find((c) => c.revisedText && !c.mine);
-  // Someone changing their own wording starts from what they wrote.
-  const theirs = other?.revisedText || item.comments.find((c) => c.revisedText && c.mine)?.revisedText || null;
+  // The newest wording a member voted for is what everyone votes on now, so accepting accepts it, and changes start from it.
+  const wording = item.currentWording;
+  const theirs = wording?.text || null;
 
   // A long text is read in full before it can be edited, so saving can never shorten it.
   useEffect(() => {
@@ -128,12 +128,13 @@ export default function SteeringActions({
         await send('/api/steering/v11/revise', 'POST', { ...id, proposed_text: text, original_text: passage, note: note.trim() || 'Fitted to the current text of the chapter.' });
         done = 'Filed again on the new text, with your vote to accept it.';
       } else {
-        const decision = step === 'accept' ? 'accept' : step === 'edit' ? 'accept_revised' : 'decline';
+        const revised = step === 'edit' ? text : step === 'accept' ? theirs : null;
+        const decision = step === 'decline' ? 'decline' : revised ? 'accept_revised' : 'accept';
         const d = await send(`/api/steering/${encodeURIComponent(ml)}/votes`, 'POST', {
           proposal_id: item.id,
           decision,
           note,
-          ...(step === 'edit' ? { revised_text: text } : {}),
+          ...(revised ? { revised_text: revised } : {}),
         });
         done = d.state === 'done' ? 'Voted. Two members agree, so it is carried out.' : 'Your vote is in.';
       }
@@ -149,12 +150,15 @@ export default function SteeringActions({
   }
 
   const label = (s: SteeringStep) =>
-    s === 'comment' && item.viewerNote ? 'Edit your comment' : s === 'edit' && other ? `Review ${other.name}’s wording` : (item.viewerHasActed && CHANGE_LABEL[s]) || LABEL[s];
+    s === 'comment' && item.viewerNote ? 'Edit your comment' : s === 'accept' && wording ? `Accept ${wording.by}’s wording` : (item.viewerHasActed && CHANGE_LABEL[s]) || LABEL[s];
   const needsText = step === 'edit' || step === 'refit';
+  // Some proposals add text next to a passage that stays; the form has to say so (owner, 29 Dec 2026).
+  const adds = addsText(item.patchMode);
+  const repeats = step === 'refit' && repeatsPassage(item.patchMode, passage, text);
   const blocked =
     busy ||
     (needsText && !text.trim()) ||
-    (step === 'refit' && !passage.trim()) ||
+    (step === 'refit' && (!passage.trim() || repeats)) ||
     (step === 'decline' && !note.trim()) ||
     (step === 'hold' && !isLaterVersion(version));
 
@@ -166,8 +170,9 @@ export default function SteeringActions({
           {step === 'refit' ? (
             <>
               <p className="text-slate-300">
-                Another approved change reworded the passage this proposal edits, so it cannot go in as it is. Check the
-                passage it should apply to now, and the new wording.
+                {adds
+                  ? `This proposal adds text ${adds} a passage, and the passage stays as it is. Another approved change reworded that passage, so check where the new text goes now.`
+                  : 'Another approved change reworded the passage this proposal edits, so it cannot go in as it is. Check the passage it should apply to now, and the new wording.'}
               </p>
               {was ? (
                 <div className="border-l-2 border-slate-700 pl-3 text-slate-400">
@@ -176,7 +181,7 @@ export default function SteeringActions({
                 </div>
               ) : null}
               <label className="block text-slate-300">
-                The passage in the chapter now, word for word
+                {adds ? `The passage it goes ${adds}, word for word (this passage stays)` : 'The passage in the chapter now, word for word'}
                 <textarea value={passage} onChange={(e) => setPassage(e.target.value)} rows={3} className={`mt-1 ${FIELD}`} />
               </label>
               {was ? (
@@ -191,9 +196,11 @@ export default function SteeringActions({
           {needsText ? (
             <label className="block text-slate-300">
               {step === 'refit'
-                ? 'What it should say'
-                : other
-                  ? `This is ${other.name}’s wording. Save it as it is to agree with it.`
+                ? adds
+                  ? `Text to add ${adds} it (only the new text)`
+                  : 'What it should say'
+                : wording
+                  ? 'Your wording. If you change it, everyone who voted before is asked again.'
                   : 'Your wording. A second member has to agree on the same text.'}
               <textarea
                 value={text}
@@ -203,6 +210,11 @@ export default function SteeringActions({
                 className={`mt-1 ${FIELD}`}
               />
             </label>
+          ) : null}
+          {repeats ? (
+            <p role="alert" className="text-xs text-amber-200">
+              The passage is in the new text too, so it would appear twice in the chapter. Take it out of the box above to save.
+            </p>
           ) : null}
           {step === 'hold' ? (
             <label className="block text-slate-300">

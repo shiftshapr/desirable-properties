@@ -51,3 +51,15 @@ export function closestPassage(original: string, passages: string[], least = 0.6
   }
   return best && best.score >= least ? best.text : null;
 }
+
+/** Where a proposal that adds text puts it, next to a passage that stays; null when it replaces the passage. */
+export function addsText(patchMode: string): 'above' | 'below' | null {
+  if (patchMode === 'insert_after') return 'below';
+  return patchMode === 'insert' || patchMode === 'insert_before' ? 'above' : null;
+}
+
+/** The added text already holds the passage it goes next to, so saving it would put that passage in the chapter twice. */
+export function repeatsPassage(patchMode: string, passage: string, text: string): boolean {
+  const flat = (t: string) => t.split(/\s+/).filter(Boolean).join(' ');
+  return Boolean(addsText(patchMode) && flat(passage) && flat(text).includes(flat(passage)));
+}
