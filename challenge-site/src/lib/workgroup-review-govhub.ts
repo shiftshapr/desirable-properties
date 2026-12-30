@@ -346,6 +346,35 @@ export async function reviseGovHubProposal(
   };
 }
 
+/** Move a proposal to another chapter: Gov Hub files the text there, credited to the same author, and closes this one. */
+export async function moveGovHubProposal(
+  draftRef: string,
+  proposalId: string,
+  idToken: string,
+  input: ReviseProposalInput & { target: string },
+): Promise<{ ok: boolean; status: number; error?: string; data: GovHubJson }> {
+  const result = await govHubAuthed(
+    `/api/doc/draft/${encodeURIComponent(draftRef)}/proposals/${encodeURIComponent(proposalId)}/move/`,
+    idToken,
+    {
+      method: 'POST',
+      body: JSON.stringify({
+        target: input.target,
+        original_text: input.originalText,
+        proposed_text: input.proposedText,
+        patch_mode: input.patchMode || 'insert_after',
+        note: input.note,
+      }),
+    },
+  );
+  return {
+    ok: result.ok,
+    status: result.status,
+    error: result.ok ? undefined : String(result.data.error || `Move failed (${result.status})`),
+    data: result.data,
+  };
+}
+
 export type SplitPartInput = {
   /** The passage this part replaces or goes next to. */
   originalText: string;

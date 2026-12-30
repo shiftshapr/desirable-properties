@@ -1,3 +1,4 @@
+import dpMlDraftMap from '@/data/dp-ml-draft-map.json';
 import { publicName } from '@/lib/public-name';
 import { NextResponse } from 'next/server';
 import { readSession } from '@/lib/auth-session';
@@ -7,6 +8,7 @@ import { recordWorkgroupActivityEvent } from '@/lib/workgroup-activity-event-sto
 import {
   draftRefForWorkgroup,
   fetchViewerCoEditor,
+  moveGovHubProposal,
   reviseGovHubProposal,
   type ReviseProposalInput,
 } from '@/lib/workgroup-review-govhub';
@@ -39,6 +41,7 @@ export async function POST(request: Request, ctx: RouteContext) {
     originalText?: string;
     patchMode?: string;
     note?: string;
+    chapter?: string;
   } = {};
   try {
     body = (await request.json()) as typeof body;
@@ -62,6 +65,13 @@ export async function POST(request: Request, ctx: RouteContext) {
     return NextResponse.json({ error: 'patchMode must be replace, insert or insert_after' }, { status: 400 });
   }
 
+  // Another chapter's id ("DP24") moves the proposal there instead of revising it here.
+  const chapter = String(body.chapter || '').trim().toUpperCase();
+  const target = (dpMlDraftMap as { map: Record<string, { mlNumber: string }> }).map[chapter]?.mlNumber;
+  if (chapter && (!target || !String(body.originalText || '').trim())) {
+    return NextResponse.json({ error: 'Choose a chapter and the place in it' }, { status: 400 });
+  }
+
   const draftRef = await draftRefForWorkgroup(workgroupId, session.idToken);
   if (!draftRef) {
     return NextResponse.json({ error: 'This workgroup has no linked Gov Hub draft' }, { status: 409 });
@@ -72,7 +82,9 @@ export async function POST(request: Request, ctx: RouteContext) {
     originalText: String(body.originalText || '').trim() || undefined,
     patchMode: (patchMode || undefined) as ReviseProposalInput['patchMode'],
   };
-  const result = await reviseGovHubProposal(draftRef, proposalId, session.idToken, input);
+  const result = target
+    ? await moveGovHubProposal(draftRef, proposalId, session.idToken, { ...input, target })
+    : await reviseGovHubProposal(draftRef, proposalId, session.idToken, input);
   if (!result.ok) {
     return NextResponse.json({ error: result.error || 'Gov Hub update failed' }, { status: result.status || 502 });
   }
@@ -91,7 +103,9 @@ export async function POST(request: Request, ctx: RouteContext) {
     eventType: 'review_revise',
     actorUserId: session.userId,
     actorName,
-    summary: result.data.steering_vote
+    summary: target
+      ? `${actorName} moved a Review proposal to ${chapter}`
+      : result.data.steering_vote
       ? `${actorName} revised a Review proposal and voted to accept the new version (waiting for a second steering member)`
       : `${actorName} revised a Review proposal and approved the new version (waiting for the other co-editor)`,
     detail: { proposalId, draftRef, href: `/workgroups/${workgroupId}?tab=review` },
