@@ -5,7 +5,13 @@ import { useState } from 'react';
 import { fetchWithFreshSignIn } from '@/lib/fetch-fresh-signin';
 
 /** One click approves every edit set from the book-wide checks, one after another (Gov Hub keeps one per document). */
-export default function V11ApproveFixes({ sets }: { sets: Array<{ ml: string; id: string; name: string }> }) {
+export default function V11ApproveFixes({
+  sets,
+  label = 'Approve all of them',
+}: {
+  sets: Array<{ ml: string; id: string; name: string }>;
+  label?: string;
+}) {
   const router = useRouter();
   const [done, setDone] = useState<number | null>(null);
   const [failed, setFailed] = useState<string[]>([]);
@@ -47,7 +53,7 @@ export default function V11ApproveFixes({ sets }: { sets: Array<{ ml: string; id
         disabled={busy || finished}
         className="rounded-md bg-emerald-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-emerald-500 disabled:opacity-60"
       >
-        {busy ? `Approving… ${done} of ${sets.length} documents` : finished ? 'Approved' : 'Approve all of them'}
+        {busy ? `Approving… ${done} of ${sets.length} documents` : finished ? 'Approved' : label}
       </button>
       {busy ? <span className="ml-3 text-sm text-slate-300">Keep this page open until it finishes.</span> : null}
       {failed.length ? (

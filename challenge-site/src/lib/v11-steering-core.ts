@@ -347,6 +347,8 @@ export type V11Fixes = {
   sets: V11FixSet[];
   /** The ones this person can still approve. */
   waiting: V11FixSet[];
+  /** The ones this steering member declined on their own. Approving the item replaces those votes. */
+  declined: V11FixSet[];
   edits: { conflict: number; style: number };
 };
 
@@ -373,11 +375,12 @@ export function splitFixes(todo: V11Todo): { todo: V11Todo; fixes: V11Fixes | nu
   sets.sort((a, b) => Number(a.check === 'style') - Number(b.check === 'style'));
   const ids = new Set(sets.map((s) => s.item.id));
   const waiting = sets.filter((s) => s.item.viewerCanAct);
+  const declined = sets.filter((s) => s.item.decidedBy === 'steering' && s.item.viewerDecision === 'decline');
   const sum = (check: string) => sets.reduce((n, s) => n + (s.check === check ? s.edits : 0), 0);
   const steering = sets.filter((s) => s.item.decidedBy === 'steering').length;
   const t = todo.totals;
   return {
-    fixes: { sets, waiting, edits: { conflict: sum('conflict'), style: sum('style') } },
+    fixes: { sets, waiting, declined, edits: { conflict: sum('conflict'), style: sum('style') } },
     todo: {
       ...todo,
       documents: todo.documents.map((d) => {

@@ -195,6 +195,14 @@ test('the edit sets from a book-wide check are one item with one vote', () => {
   assert.equal(countFor(todo, 'all'), 4);
   assert.ok(fixesMatch(fixes, 'mine') && fixesMatch(fixes, 'all') && !fixesMatch(fixes, 'glossary') && !fixesMatch(fixes, 'second'));
 
+  // A set this member declined on its own is named, so one press can cover it too (29 Dec 2026).
+  assert.deepEqual(fixes.declined, []);
+  const own = raw.documents.flatMap((d) => d.items).find((i) => i.id === 's2');
+  Object.assign(own, { decided_by: 'steering', viewer_can_act: false, viewer_has_acted: true, viewer_decision: 'decline' });
+  const again = splitFixes(normalizeV11Todo(raw)).fixes;
+  assert.deepEqual(again.declined.map((s) => s.item.id), ['s2']);
+  assert.ok(!again.waiting.some((s) => s.item.id === 's2'));
+
   const plain = normalizeV11Todo(RAW);
   assert.equal(splitFixes(plain).fixes, null);
   assert.equal(splitFixes(plain).todo, plain);
