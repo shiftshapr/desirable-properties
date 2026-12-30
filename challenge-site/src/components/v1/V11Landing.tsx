@@ -62,7 +62,7 @@ export default function V11Landing({
                 Download the PDF
               </a>
             </div>
-            <p className="mt-5 text-sm text-slate-400">Foreword by Vint Cerf · CC BY 4.0 · Published by the Meta-Layer Initiative</p>
+            <p className="mt-5 text-sm text-slate-400">Foreword by Vint Cerf · CC BY 4.0 · Published by Bridgit DAO</p>
           </div>
           <div className="order-1 flex justify-center lg:order-2">
             {/* eslint-disable-next-line @next/next/no-img-element */}

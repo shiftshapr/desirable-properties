@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { test } from 'node:test';
-import { editionFileNames, fetchListedText, planEdition, splitPassages } from './build.mjs';
+import { editionFileNames, fetchListedText, fetchWorkingText, planEdition, splitPassages } from './build.mjs';
 
 const FIX = new URL('../fixtures/edition-pdfs/', import.meta.url);
 const manifest = JSON.parse(fs.readFileSync(new URL('manifest.json', FIX)));
@@ -37,4 +37,16 @@ test('a source whose sha256 is not the list\'s stops the build', () => {
   assert.equal(fetchListedText(row, { hub: 'https://hub.test', editionId: '9.9', fetcher: ok }).toString(), good.toString());
   const other = (url) => (url.includes('chapter-passages') ? JSON.stringify({ submission_id: 'someone-else', passages: [] }) : good);
   assert.throws(() => fetchListedText(row, { hub: 'https://hub.test', editionId: '9.9', fetcher: other }), /STOP: Gov Hub's 9.9 text of dp01 is submission someone-else/);
+});
+
+test('a review draft prints the working text and says so, never the listed revision', () => {
+  const row = { ...manifest.editions[0].rails.find((r) => r.railKey === 'dp01') };
+  const listed = row.sha256;
+  const seen = [];
+  const buf = fetchWorkingText(row, { hub: 'https://hub.test', fetcher: (url) => { seen.push(url); return JSON.stringify({ passages: ['# DP1', 'Unpublished words.'] }); } });
+  assert.equal(buf.toString(), '# DP1\n\nUnpublished words.\n');
+  assert.deepEqual(seen, [`https://hub.test/api/doc/draft/${row.mlNumber}/chapter-passages/`]);
+  assert.notEqual(row.sha256, listed);
+  assert.equal(row.revision, 'review draft');
+  assert.throws(() => fetchWorkingText({ ...row }, { hub: 'https://hub.test', fetcher: () => '{"passages":[]}' }), /STOP: Gov Hub served no working text for dp01/);
 });
