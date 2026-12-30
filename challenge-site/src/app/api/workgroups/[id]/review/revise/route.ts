@@ -1,6 +1,7 @@
 import { publicName } from '@/lib/public-name';
 import { NextResponse } from 'next/server';
 import { readSession } from '@/lib/auth-session';
+import { signInTokenStale } from '@/lib/signin-token';
 import { extractDpId, GOVHUB_PUBLIC_BASE_URL } from '@/lib/govhub';
 import { recordWorkgroupActivityEvent } from '@/lib/workgroup-activity-event-store';
 import {
@@ -23,6 +24,9 @@ export async function POST(request: Request, ctx: RouteContext) {
   const session = await readSession();
   if (!session?.userId || !session.idToken) {
     return NextResponse.json({ error: 'Sign in required' }, { status: 401 });
+  }
+  if (signInTokenStale(session.idToken)) {
+    return NextResponse.json({ error: 'Your sign-in has expired. Reload to renew it.' }, { status: 401 });
   }
   const { isCoEditor } = await fetchViewerCoEditor(workgroupId, session.idToken);
   if (!isCoEditor) {
