@@ -4,6 +4,18 @@
   "site": "desirableproperties.org",
   "entries": [
     {
+      "id": "v11-book-review-2026-12-30",
+      "date": "2026-12-30",
+      "status": "open",
+      "title": "Read and comment on the whole of Version 1.1 before it is published",
+      "summary": "Once nothing is open for Version 1.1, a steering member can make a review PDF of the whole book on the steering page. Anyone signed in can download it and comment until Thursday, December 31, 11:00 AM PT. Steering members approve the whole edition with a note, and answer each comment. Every edit made after the review PDF is listed.",
+      "changes": [
+        "challenge-site/src/components/steering/BookReviewPanel.tsx and /api/steering/book-review: the review panel",
+        "scripts/edition_pdfs.py: makes the review PDF from the unpublished drafts, and tries again when Gov Hub answers slowly",
+        "scripts/v1-book-pdf/build.mjs: a review draft marked on the cover and every page; an edition page longer than one page now passes the check"
+      ]
+    },
+    {
       "id": "settled-acknowledgements-requests-2026-12-30",
       "date": "2026-12-30",
       "status": "open",

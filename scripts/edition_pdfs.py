@@ -108,10 +108,24 @@ def now_iso() -> str:
     return datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
 
 
+HTTP_TRIES = 3
+HTTP_WAIT_S = 5
+
+
 def http_json(url: str, timeout: float = 30) -> dict:
+    """GET, tried three times when Gov Hub is slow or restarting: one slow answer ended the 29 Dec 2026 run
+    with a traceback. A 4xx is an answer, not a hiccup, and is raised at once."""
     req = urllib.request.Request(url, headers={'Accept': 'application/json', 'User-Agent': UA})
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return json.loads(resp.read().decode('utf-8'))
+    for attempt in range(1, HTTP_TRIES + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return json.loads(resp.read().decode('utf-8'))
+        except OSError as e:  # URLError, HTTPError, timeouts and dropped connections
+            code = getattr(e, 'code', None)
+            if attempt == HTTP_TRIES or (code is not None and code < 500):
+                raise
+            log(f'{url}: {e}, trying again')
+            time.sleep(HTTP_WAIT_S * attempt)
 
 
 def log(msg: str) -> None:
@@ -387,19 +401,23 @@ def run_gate(build_dir: Path, manifest: dict, *, previous: dict | None = None, c
         raise GateFailure('structure', 'parts are not in the expected order in the book')
     # the edition page
     edition_sec = next((s for s in report['book']['sections'] if s['kind'] == 'edition'), None)
-    edition_page = None
+    edition_page = edition_end = None
     if edition_sec is not None:
         line = norm(report.get('editionLine') or '')
         edition_page = next((i + 1 for i in range(min(8, npages)) if line and line in norm(texts[i])), None)
         if edition_page is None:
             raise GateFailure('structure', 'the edition page with its "built from the edition list" line was not found')
+        # The notice may run over more than one page: from where it starts to the page before the next part.
+        edition_start = edition_sec.get('startPage') or edition_page
+        later = [p for p in (report['book'].get('sectionStarts') or {}).values() if p > edition_start]
+        edition_page, edition_end = edition_start, max(edition_page, min(later) - 1 if later else edition_page)
     # text of each part
     bounds = []
     for k, s in enumerate(seq):
         end = (seq[k + 1]['startPage'] - 1) if k + 1 < len(seq) else npages
         bounds.append((s, s['startPage'], end))
     if edition_sec is not None:
-        bounds.insert(0, (edition_sec, edition_page, edition_page))
+        bounds.insert(0, (edition_sec, edition_page, edition_end))
     for s, a, b in bounds:
         stream = norm(''.join(texts[a - 1:b]))
         fur = s.get('furniture') or {}
@@ -453,7 +471,7 @@ def run_gate(build_dir: Path, manifest: dict, *, previous: dict | None = None, c
         t = norm(texts[i])
         has_img = page_has_image(reader.pages[i])
         if not t and not has_img:
-            if page_no == 1 or (page_no + 1) in start_pages or (edition_page and page_no == edition_page + 1):
+            if page_no == 1 or (page_no + 1) in start_pages or (edition_page and page_no == edition_end + 1):
                 continue
             raise GateFailure('structure', f'page {page_no} is blank and does not precede a part')
         if 0 < len(t) < 60 and not has_img and page_no not in start_pages and page_no > 3:
@@ -566,6 +584,8 @@ def book_manifest(env: Env, response: dict) -> dict:
     return gen.manifest
 
 
+# The Edition page's wording for the edition in progress, until its release puts it in edition.md.
+NEXT_EDITION_PAGE = Path('content') / 'local' / 'edition-next.md'
 ARCHIVE_DIR = REPO / 'desirableproperties-book' / 'downloads' / 'editions'
 
 
@@ -600,7 +620,7 @@ def adopt_archive(build_dir: Path, archive: Path) -> None:
 
 
 def run_builder(env: Env, manifest_path: Path, edition_id: str, out_dir: Path, build_date: str | None = None,
-                texts_dir: str | None = None) -> None:
+                texts_dir: str | None = None, extra: list[str] | None = None) -> None:
     tool_build = env.tool / 'build.mjs'
     if (env.tool / 'node_modules').exists():
         # The tool folder holds the node modules; the builder itself always comes from this checkout.
@@ -612,7 +632,7 @@ def run_builder(env: Env, manifest_path: Path, edition_id: str, out_dir: Path, b
     proc_env = dict(os.environ, DP_REPO_DIR=str(REPO), DP_BOOK_DIR=str(env.book_dir), DP_SITE_PUBLIC=str(env.site_public),
                     DP_PDF_CACHE=str(env.work / 'cache'))
     cmd = ['node', str(build), '--edition', edition_id, '--manifest', str(manifest_path), '--out-dir', str(out_dir),
-           '--hub', env.hub] + (['--build-date', build_date] if build_date else []) + (['--texts-dir', texts_dir] if texts_dir else [])
+           '--hub', env.hub] + (['--build-date', build_date] if build_date else []) + (['--texts-dir', texts_dir] if texts_dir else []) + (extra or [])
     log(' '.join(cmd))
     res = subprocess.run(cmd, env=proc_env, capture_output=True, text=True)
     sys.stdout.write(res.stdout[-4000:])
@@ -754,6 +774,34 @@ def process_edition(env: Env, manifest: dict, edition_id: str, *, fixture: bool,
     return True
 
 
+def process_review(env: Env, manifest: dict, req: dict) -> bool:
+    """Make the review PDF a steering member asked for on /steering: the edition in progress from its unpublished
+    drafts, gated against exactly those texts, then handed to Gov Hub, which keeps it for people who are signed in."""
+    env.govhub('review-state', '--id', req['id'], '--state', 'building')
+    env.work.mkdir(parents=True, exist_ok=True)
+    out = env.work / f'review-{req["editionId"]}-{int(time.time())}'
+    mpath = env.work / 'manifest-review.json'
+    mpath.write_text(json.dumps(manifest, indent=1))
+    page = Path(env.book_dir) / NEXT_EDITION_PAGE
+    try:
+        run_builder(env, mpath, req['editionId'], out, extra=['--review-draft', '--no-chapters'] +
+                    (['--edition-page', str(page)] if page.exists() else []))
+        reviewed = json.loads((out / 'review-manifest.json').read_text(encoding='utf-8'))
+        gate = run_gate(out, reviewed, check_external=False)
+        for name, msg in gate['checks'].items():
+            log(f'  ok {name}: {msg}')
+        report = json.loads((out / 'build-report.json').read_text(encoding='utf-8'))
+        env.govhub('review-ready', '--id', req['id'], '--file', str(out / report['book']['file']),
+                   '--texts', str(out / 'texts'), '--pages', str(report['book']['pages']))
+    except Exception as e:  # noqa: BLE001
+        log(f'REVIEW PDF FAILED {e}')
+        env.govhub('review-state', '--id', req['id'], '--state', 'failed', '--reason', str(e)[:1000])
+        return False
+    shutil.rmtree(out, ignore_errors=True)
+    log(f'review PDF of {req["editionId"]} is on /steering ({report["book"]["pages"]} pages)')
+    return True
+
+
 def previous_published(pdfs: dict, manifest: dict, edition_id: str) -> dict | None:
     """The predecessor edition's published set (the sanity check compares with it), else none."""
     ed = next((e for e in manifest['editions'] if e['editionId'] == edition_id), {})
@@ -780,6 +828,8 @@ def cmd_run(env: Env, args) -> int:
         ok &= process_edition(env, manifest, ed['editionId'], fixture=False, previous=previous_published(pdfs, manifest, ed['editionId']),
                               check_external=not args.no_external)
         pdfs = env.pdfs()  # the next edition compares with this one
+    if pdfs.get('reviewBuild'):
+        ok &= process_review(env, manifest, pdfs['reviewBuild'])
     archive_pending(env)
     return 0 if ok else 1
 

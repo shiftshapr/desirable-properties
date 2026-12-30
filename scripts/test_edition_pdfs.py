@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import copy
 import hashlib
+import io
 import json
 import os
 import shutil
@@ -13,7 +14,9 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import urllib.error
 from pathlib import Path
+from unittest import mock
 
 SCRIPTS = Path(__file__).resolve().parent
 sys.path.insert(0, str(SCRIPTS))
@@ -71,8 +74,8 @@ class FixtureEditionBuildTests(unittest.TestCase):
         shutil.rmtree(cls.tmp, ignore_errors=True)
 
     @classmethod
-    def build(cls, out: Path, manifest: Path | None = None, texts: Path | None = None) -> subprocess.CompletedProcess:
-        env = dict(os.environ, DP_BOOK_DIR=str(FIX / 'book'), DP_PDF_CACHE=str(cls.tmp / 'cache'))
+    def build(cls, out: Path, manifest: Path | None = None, texts: Path | None = None, book: Path | None = None) -> subprocess.CompletedProcess:
+        env = dict(os.environ, DP_BOOK_DIR=str(book or FIX / 'book'), DP_PDF_CACHE=str(cls.tmp / 'cache'))
         res = subprocess.run(['node', str(BUILD), '--edition', '9.9', '--manifest', str(manifest or FIX / 'manifest.json'),
                               '--texts-dir', str(texts or FIX / 'texts'), '--out-dir', str(out), '--build-date', '2026-12-01'],
                              env=env, capture_output=True, text=True)
@@ -96,6 +99,21 @@ class FixtureEditionBuildTests(unittest.TestCase):
         res = E.run_gate(self.out, self.manifest, check_external=False)
         self.assertTrue(res['passed'])
         self.assertIn('text', res['checks'])
+
+    def test_an_edition_page_that_runs_over_two_pages_passes(self):
+        # Since "How this book was built" was added the real one does; the gate used to read one page only.
+        book = self.tmp / 'book-long'
+        shutil.copytree(FIX / 'book', book)
+        m = copy.deepcopy(self.manifest)
+        row = next(r for e in m['editions'] if e['editionId'] == '9.9' for r in e['rails'] if r['railKey'] == 'edition')
+        page = book / row['localPath'].lstrip('/')
+        page.write_text(page.read_text() + ''.join(f'\nLine {i} of how this book was built, in the open and by people.\n' for i in range(60)))
+        row['sha256'] = row['localSha256'] = hashlib.sha256(page.read_bytes()).hexdigest()
+        mp, out = self.tmp / 'm-long.json', self.tmp / 'long'
+        mp.write_text(json.dumps(m))
+        res = self.build(out, manifest=mp, book=book)
+        self.assertEqual(res.returncode, 0, res.stderr)
+        self.assertTrue(E.run_gate(out, m, check_external=False)['passed'])
 
     def test_changed_word_is_stopped(self):
         bad = self.tmp / 'changed'
@@ -148,6 +166,72 @@ class FixtureEditionBuildTests(unittest.TestCase):
             self.assertEqual(E.page_texts(self.out / name), E.page_texts(again / name), name)
         # Not byte-identical: Chrome writes the creation time into each PDF (and the stamp's info dictionary
         # keeps it); everything printed is pinned by --build-date / SOURCE_DATE_EPOCH.
+
+
+class GovHubAnswers(unittest.TestCase):
+    """One slow Gov Hub answer must not end the 15-minute job (29 Dec 2026)."""
+
+    def run_with(self, answers):
+        calls = []
+
+        def fake(req, timeout):
+            calls.append(req.full_url)
+            a = answers[len(calls) - 1]
+            if isinstance(a, Exception):
+                raise a
+            return io.BytesIO(a)
+        with mock.patch.object(E.urllib.request, 'urlopen', fake), mock.patch.object(E, 'HTTP_WAIT_S', 0):
+            try:
+                return E.http_json('https://hub.test/x'), len(calls)
+            except Exception as e:  # noqa: BLE001
+                return e, len(calls)
+
+    def test_a_timeout_is_tried_again(self):
+        self.assertEqual(self.run_with([TimeoutError('The read operation timed out'), b'{"ok": 1}']), ({'ok': 1}, 2))
+
+    def test_it_gives_up_after_three_tries_and_never_repeats_a_refusal(self):
+        err, n = self.run_with([TimeoutError('slow')] * 3)
+        self.assertIsInstance(err, TimeoutError)
+        self.assertEqual(n, 3)
+        err, n = self.run_with([urllib.error.HTTPError('https://hub.test/x', 404, 'no', {}, None)])
+        self.assertEqual((err.code, n), (404, 1))
+
+
+class ReviewPdfTests(unittest.TestCase):
+    """The review PDF asked for on /steering: gated against its own texts, then handed to Gov Hub (30 Dec 2026)."""
+
+    def run_review(self, gate=None):
+        tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, tmp, True)
+        page = tmp / 'book' / E.NEXT_EDITION_PAGE
+        page.parent.mkdir(parents=True)
+        page.write_text('# Edition')
+        calls, extras = [], []
+        env = mock.Mock(work=tmp / 'work', book_dir=tmp / 'book')
+        env.govhub.side_effect = lambda *cli: calls.append(cli)
+
+        def builder(env, manifest, edition, out, extra):
+            extras.append(extra)
+            (out / 'texts').mkdir(parents=True)
+            (out / 'review-manifest.json').write_text('{"editions": []}')
+            (out / 'build-report.json').write_text(json.dumps({'book': {'file': 'book.pdf', 'pages': 897}}))
+        with mock.patch.object(E, 'run_builder', builder), mock.patch.object(E, 'run_gate', gate or (lambda *a, **k: {'checks': {}})):
+            ok = E.process_review(env, {'editions': []}, {'id': 'r1', 'editionId': '1.1'})
+        return ok, calls, extras[0], page
+
+    def test_built_from_the_drafts_and_handed_over(self):
+        ok, calls, extra, page = self.run_review()
+        self.assertTrue(ok)
+        self.assertEqual(extra, ['--review-draft', '--no-chapters', '--edition-page', str(page)])
+        self.assertEqual([c[0] for c in calls], ['review-state', 'review-ready'])
+        self.assertEqual(calls[1][-2:], ('--pages', '897'))
+
+    def test_a_failed_check_says_why_and_hands_nothing_over(self):
+        def gate(*a, **k):
+            raise E.GateFailure('text', 'dp01 differs')
+        ok, calls, _, _ = self.run_review(gate)
+        self.assertFalse(ok)
+        self.assertEqual(calls[-1], ('review-state', '--id', 'r1', '--state', 'failed', '--reason', 'text: dp01 differs'))
 
 
 if __name__ == '__main__':
