@@ -25,7 +25,7 @@ dpi = int(sys.argv[sys.argv.index('--dpi') + 1]) if '--dpi' in sys.argv else 600
 if dpi != 600:
     im = im.resize((round(im.width * dpi / 600), round(im.height * dpi / 600)), Image.LANCZOS)
 jpg = d / 'cover-print.cmyk.jpg'
-im.save(jpg, 'JPEG', quality=95 if dpi == 600 else 91, subsampling=0)
+im.save(jpg, 'JPEG', quality=95 if dpi == 600 else 88, subsampling=0)
 data = jpg.read_bytes()
 W, H = size['width'] * 72, size['height'] * 72
 draw = f'q {W:.4f} 0 0 {H:.4f} 0 0 cm /I Do Q'.encode()

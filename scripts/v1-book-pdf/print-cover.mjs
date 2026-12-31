@@ -24,6 +24,7 @@ if (!book || !out || !(pages > 0) || !chrome) { console.error('--book, --pages, 
 const spine = Number(arg('spine', pages * 0.002252));
 
 const isbn = arg('isbn', '');
+const edge = isbn ? 0.525 : 0.375; // a drawn barcode stays clear of Lulu's safety margin; KDP puts its own in the corner
 
 const coverDoc = fs.readFileSync(path.join(book, 'cover.html'), 'utf8');
 const css = coverDoc.match(/<style>([\s\S]*?)<\/style>/)[1].replace(/@page[^{]*\{(?:[^{}]|\{[^{}]*\})*\}/g, '');
@@ -55,7 +56,7 @@ html, body { margin: 0; }
 .back li b { flex: 0 0 3.2em; color: #d4af37; font-weight: 600; }
 .back .foot { position: absolute; left: 0.8in; bottom: 0.5in; width: 3in; font: 8.8pt/1.5 Inter, sans-serif; color: #d9d4c7; }
 .back .foot p { margin: 0 0 0.35em; }
-.barcode { position: absolute; right: 0.375in; bottom: 0.375in; width: 2in; height: 1.2in; background: #fff; }
+.barcode { position: absolute; right: ${edge}in; bottom: ${edge}in; width: 2in; height: 1.2in; background: #fff; }
 </style></head><body><div class="wrap">
 <div class="back">${marked.parse(lead)}<ol>${dps.map((m) => `<li><b>${m[1]}</b><span>${m[2]}</span></li>`).join('')}</ol><div class="foot">${marked.parse(foot || '')}</div><div class="barcode">${isbn ? barcodeSvg(isbn) : ''}</div></div>
 <div class="spine"><div><div><div class="t">The Layered Web</div><div class="s">The Desirable Properties of a Meta-Layer</div></div><div class="p">Foreword by<br>Vint Cerf</div></div></div>
