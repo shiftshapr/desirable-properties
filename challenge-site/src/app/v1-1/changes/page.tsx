@@ -52,15 +52,15 @@ export default function EditorialChangesPage() {
       <h1 className="mt-6 text-4xl font-bold text-white">{title}</h1>
       <p className="mt-4 text-lg text-slate-300">
         {record.changes.length} changes were made after the first review copy of December 30, 2026. They fix facts,
-        credits, and references. Changes to the Desirable Properties themselves went through proposals, which are on
+        credits, references, and layout. Changes to the Desirable Properties themselves went through proposals, which are on
         each chapter’s own page.
       </p>
       {parts.map(({ part, changes }) => (
         <section key={part} className="mt-10">
           <h2 className="text-2xl font-semibold text-violet-200">{part}</h2>
           <ul className="mt-4 space-y-4">
-            {changes.map((c) => (
-              <ChangeItem key={c.reason} c={c} />
+            {changes.map((c, i) => (
+              <ChangeItem key={i} c={c} />
             ))}
           </ul>
         </section>

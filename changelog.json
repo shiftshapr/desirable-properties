@@ -15,6 +15,17 @@
       ]
     },
     {
+      "id": "v11-chapter-openers-2026-12-31",
+      "date": "2026-12-31",
+      "status": "open",
+      "title": "Version 1.1 book: no empty title pages, no online lines in the chapters",
+      "summary": "In the PDF and e-reader files, Rights and Applications start their text right under the title, and the lines pointing to the online discussion are gone from every chapter. The Contents page still says where to find it. The black and white paperback can print the Applications figures in dark text on white.",
+      "changes": [
+        "scripts/v1-book-pdf: chapter openers, online lines, light figures for print",
+        "desirableproperties-book/content/local/assets/apps: light copies of the five figures"
+      ]
+    },
+    {
       "id": "v11-edition-page-and-print-files-2026-12-31",
       "date": "2026-12-31",
       "status": "open",
