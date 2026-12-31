@@ -295,6 +295,11 @@ function resolveImageFile(src) {
   // An image referenced by its Bitcoin inscription (the 14 Nov in-place edits): a verified sharper copy of
   // the same picture when there is one, else the inscribed bytes.
   const ins = String(src).match(/^\/content\/([0-9a-f]{64}i\d+)$/);
+  // The Applications figures are near-black panels; black ink on paper gets light copies (same words and shapes).
+  const light = PRINT && String(src).match(/\/assets\/apps\/(apps-[a-z-]+)\.png$/);
+  if (light && fs.existsSync(path.join(BOOK_ASSETS, '..', 'apps', `${light[1]}-print.png`))) {
+    return pathToFileURL(path.join(BOOK_ASSETS, '..', 'apps', `${light[1]}-print.png`)).href;
+  }
   if (ins && PRINT && ins[1] === ROADMAP_FIGURE) return pathToFileURL(path.join(BOOK_ASSETS, 'roadmap-print.png')).href;
   if (ins && SHARPER_COPIES[ins[1]] && fs.existsSync(SHARPER_COPIES[ins[1]])) return pathToFileURL(SHARPER_COPIES[ins[1]]).href;
   if (ins) {
@@ -506,8 +511,6 @@ function chapterHtml(ch, validDps, first) {
   const anchor = ch.railKey;
   const shortTitle = isDp ? ch.title.replace(/^DP\d+\s*[–\-:]\s*/, '') : ch.title;
   const kicker = isDp ? `Desirable Property ${Number(ch.dp.slice(2))}` : (ch.kicker || 'Chapter');
-  const name = isDp ? ch.dp : shortTitle;
-  const online = `${BOOK_URL}/viewer/${ch.railKey}`;
   const img = ch.image ? ch.image.match(/^!\[([^\]]*)\]\(([^)]+)\)$/) : null;
   const body = polish(linkDpRefs(marked.parse(ch.body), ch.dp, validDps));
   return `<section class="chapter${first ? ' first' : ''}" id="${anchor}" data-dp="${esc(ch.dp || ch.railKey)}">
@@ -517,10 +520,8 @@ function chapterHtml(ch, validDps, first) {
     <h1 class="chapter-title">${isDp ? `<span class="dp-num">${ch.dp}</span>` : ''}${esc(shortTitle)}</h1>
     ${ch.subtitle ? `<p class="chapter-sub">${marked.parseInline(ch.subtitle)}</p>` : ''}
     ${img ? `<figure class="illustration"><img src="${esc(resolveImage(img[2]))}" alt="${esc(img[1])}"></figure>` : ''}
-    <p class="online">Read, annotate and discuss this chapter online:<br><a href="${online}">${online.replace(/^https:\/\//, '')}</a></p>
   </div>
-  <div class="chapter-body">${body}
-  <p class="chapter-end"><a href="${online}">Continue the conversation on ${esc(name)} online →</a></p></div>
+  <div class="chapter-body">${body}</div>
 </section>`;
 }
 
@@ -542,7 +543,6 @@ function introHtml(rail, validDps) {
   <div class="dp-label">Introduction</div>
   <h1 class="matter-title">${esc(rail.title || SUBTITLE)}</h1>
   ${body}
-  <p class="chapter-end"><a href="${BOOK_URL}/viewer/ml-draft-026">Read the Introduction online →</a></p>
 </section>`;
 }
 
@@ -625,7 +625,7 @@ body { margin: 0; font-variant-ligatures: no-common-ligatures; } /* Chrome write
 p { margin: 0 0 0.62em; text-align: justify; hyphens: manual; /* Paged.js loses text when a hyphenated word breaks across pages (the edition gate found lines missing in 1.0) */ orphans: 2; widows: 2; }
 a { color: inherit; text-decoration: none; }
 a.xref { color: #7a5b16; }
-.chapter-body a[href^="http"], .matter a[href^="http"], .edition a, .online a, .toc-online a { color: #7a5b16; }
+.chapter-body a[href^="http"], .matter a[href^="http"], .edition a, .toc-online a { color: #7a5b16; }
 strong { font-weight: 600; }
 .running { string-set: running content(text); height: 0; overflow: hidden; font-size: 0; line-height: 0; margin: 0; }
 
@@ -728,10 +728,7 @@ img { max-width: 100%; }
 .chapter-sub { font: italic 11pt/1.45 'Source Serif 4', serif; color: #3a3d42; text-align: left; margin-bottom: 0.2in; }
 .illustration { margin: 0.1in 0 0.14in; text-align: center; }
 .illustration img { width: 3.55in; height: 3.55in; object-fit: cover; border-radius: 3px; }
-.online { font: 7.8pt/1.45 Inter, sans-serif; color: var(--muted); text-align: left; margin: 0; }
 .chapter-body > h2:first-child { margin-top: 0; }
-.chapter-end { font: 500 8pt/1.4 Inter, sans-serif; text-align: right; margin-top: 1.6em; color: #7a5b16; }
-.chapter-end a { color: #7a5b16; }
 `;
 
 /**
@@ -755,7 +752,6 @@ html { font-size: 10pt; line-height: 1.44; }
 body { color: #000; }
 .edition, .chapter-sub, blockquote, h4 { color: #000; }
 code, pre { background: #f0f0f0; }
-.chapter-end { display: none; }
 .pagedjs_margin-top-left, .pagedjs_margin-top-right, .pagedjs_margin-top-center, .pagedjs_margin-bottom-center { font-size: 7.6pt; }
 .edition .rebuilt { font-size: 7.6pt; }`;
 }
@@ -1014,16 +1010,15 @@ function loadRail(entry, opts) {
 function furniture(entry, kind) {
   if (kind === 'chapter') {
     const isDp = /^DP\d+$/.test(entry.dp || '');
-    const name = isDp ? entry.dp : entry.title;
     // The opener prints "DPn" before the title; when the title does not start with it, that is template text too.
     const dpPrefix = isDp && !new RegExp(`^${entry.dp}\\b`).test(entry.title || '') ? [entry.dp] : [];
     return {
       before: [isDp ? `Desirable Property ${Number(entry.dp.slice(2))}` : (entry.kicker || 'Chapter'), ...dpPrefix],
-      afterHead: ['Read, annotate and discuss this chapter online:', `${BOOK_URL.replace('https://', '')}/viewer/${entry.railKey}`],
-      after: [`Continue the conversation on ${name} online →`],
+      afterHead: [],
+      after: [],
     };
   }
-  if (kind === 'intro') return { before: ['Introduction'], afterHead: [], after: ['Read the Introduction online →'] };
+  if (kind === 'intro') return { before: ['Introduction'], afterHead: [], after: [] };
   return { before: [], afterHead: [], after: [] };
 }
 
