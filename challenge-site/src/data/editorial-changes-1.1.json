@@ -43,6 +43,26 @@
       "approved_at": "Dec 31, 10:34 AM PT"
     },
     {
+      "part": "Acknowledgements",
+      "document": "ML-Draft-032",
+      "before": "2. Daveed Benjamin – orchestration; co-hosted",
+      "after": "2. Daveed Benjamin – orchestration; co-wrote Introduction; co-hosted",
+      "reason": "Daveed Benjamin credited for co-writing the Introduction.",
+      "raised_by": "Daveed Benjamin",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 11:17 AM PT"
+    },
+    {
+      "part": "Acknowledgements",
+      "document": "ML-Draft-032",
+      "before": "25. Michael Witmore – Second Call",
+      "after": "25. Michael Witmore – co-wrote Introduction; Second Call",
+      "reason": "Michael Witmore credited for co-writing the Introduction.",
+      "raised_by": "Daveed Benjamin",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 11:17 AM PT"
+    },
+    {
       "part": "Applications",
       "document": "ML-Draft-060",
       "before": "make informed decisions, and solve future challenges?",
@@ -51,6 +71,166 @@
       "raised_by": "Alex Payton (review comment)",
       "approved_by": "Daveed Benjamin",
       "approved_at": "Dec 31, 9:54 AM PT"
+    },
+    {
+      "part": "Applications",
+      "document": "ML-Draft-060",
+      "before": "*Added in Version 1.1 of The Layered Web as its closing chapter, after DP24. The community voted for this chapter on the 30 November 2026 ballot (24 to 0; results read out on 7 December), and the Version 1.1 steering committee approved its text.*",
+      "after": "",
+      "reason": "Opening note removed.",
+      "raised_by": "Daveed Benjamin",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 1:48 PM PT"
+    },
+    {
+      "part": "Applications",
+      "document": "ML-Draft-060",
+      "before": "each proposed or presented in the community's sessions. It traces which properties each one draws on, how they combine, and what each still leaves open. On 30 November the community voted",
+      "after": "each proposed or presented by members of the community. It traces which properties each one draws on and how they combine. In November 2026 the community voted",
+      "reason": "Purpose: no session reference; not every application has open questions now.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 1:48 PM PT"
+    },
+    {
+      "part": "Applications",
+      "document": "ML-Draft-060",
+      "before": "- **Open questions**: what its proposer has asked, or what the chapters it relies on leave open.",
+      "after": "- **Open questions**: what its proposer still asks the community, if anything.",
+      "reason": "1.3: matches the applications as they now stand.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 1:48 PM PT"
+    },
+    {
+      "part": "Applications",
+      "document": "ML-Draft-060",
+      "before": "The open questions come only from the proposer's own words or from the text of the Desirable Properties. This",
+      "after": "The open questions come only from the proposer's own words. This",
+      "reason": "1.3: same reason.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 1:48 PM PT"
+    },
+    {
+      "part": "Applications",
+      "document": "ML-Draft-060",
+      "before": "### **2.6 Open Questions**\n\n- DP19 asks whether Metaweb, Overweb, and related terms are clearly distinguished. The book's glossary defines each, but readers may still meet the names used loosely.\n- DP24 §19 asks: \"Should the Meta-Layer honor a signal from a site that does not want to be annotated, and if so, which signal, and with what exceptions?\" The answer decides how far any layer above the page can reach.",
+      "after": "",
+      "reason": "2.6 Open Questions removed: DP24 already asks one of its two questions, and the other is a small naming point.",
+      "raised_by": "Daveed Benjamin",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 1:48 PM PT"
+    },
+    {
+      "part": "Applications",
+      "document": "ML-Draft-060",
+      "before": "The opening statement of the 7 December session put the cost plainly: a claim",
+      "after": "The cost is plain: a claim",
+      "reason": "3.1: no session reference.",
+      "raised_by": "Daveed Benjamin",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 1:48 PM PT"
+    },
+    {
+      "part": "Applications",
+      "document": "ML-Draft-060",
+      "before": "### **3.5 Open Questions**\n\n- The same DP24 §19 question applies here: whether notes may be anchored on a page whose site has signalled that it does not want to be annotated.\n- In the 7 December session, participants asked for a place where people can say what they are working on. Whether that belongs in an application like this, or elsewhere, was left open.",
+      "after": "",
+      "reason": "3.5 Open Questions removed.",
+      "raised_by": "Daveed Benjamin",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 1:48 PM PT"
+    },
+    {
+      "part": "Applications",
+      "document": "ML-Draft-060",
+      "before": "*Proposed as a case study by Micah Nyatindo (30 November and 7 December 2026).*",
+      "after": "",
+      "reason": "Note on Micah Nyatindo's proposal removed.",
+      "raised_by": "Daveed Benjamin",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 1:48 PM PT"
+    },
+    {
+      "part": "Applications",
+      "document": "ML-Draft-060",
+      "before": "*Proposed by Laura Del Campo as an insert to DP12, under this title (October 2026). In the 30 November session she described it as \"a community outreach program where we turn these principles into practice and actually put them into action.\"*",
+      "after": "",
+      "reason": "Note on Laura Del Campo's proposal removed.",
+      "raised_by": "Daveed Benjamin",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 1:48 PM PT"
+    },
+    {
+      "part": "Applications",
+      "document": "ML-Draft-060",
+      "before": "Reviewing this section in December 2026, Laura Del Campo named",
+      "after": "Laura Del Campo later named",
+      "reason": "5.5: no review date.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 1:48 PM PT"
+    },
+    {
+      "part": "Applications",
+      "document": "ML-Draft-060",
+      "before": "quote its proposer for the problem and the open questions,",
+      "after": "quote its proposer for the problem and any open questions,",
+      "reason": "Section 7: not every application has open questions.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 1:48 PM PT"
+    },
+    {
+      "part": "Applications",
+      "document": "ML-Draft-060",
+      "before": "1. The 30 November ballot question read:",
+      "after": "1. The question on the community ballot of 30 November 2026 read:",
+      "reason": "Note 1: explains itself.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 1:48 PM PT"
+    },
+    {
+      "part": "Applications",
+      "document": "ML-Draft-060",
+      "before": "It passed 24 to 0. The results were read out at the 7 December session.",
+      "after": "It passed 24 to 0.",
+      "reason": "Note 1: no session reference.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 1:48 PM PT"
+    },
+    {
+      "part": "Applications",
+      "document": "ML-Draft-060",
+      "before": "are from the session transcripts of 30 November (his presentation of Early Warning) and 7 December (his proposal of it as a case study).",
+      "after": "are from the transcripts of the community's online sessions on 30 November 2026 (his presentation of Early Warning) and 7 December 2026 (his proposal of it as a case study).",
+      "reason": "Note 2: explains what the sessions are.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 1:48 PM PT"
+    },
+    {
+      "part": "Applications",
+      "document": "ML-Draft-060",
+      "before": "(full text supplied by the author in December 2026), and from the 30 November session transcript.",
+      "after": "(full text supplied by the author in December 2026).",
+      "reason": "Note 3: the session quote is no longer in the chapter.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 1:48 PM PT"
+    },
+    {
+      "part": "Applications",
+      "document": "ML-Draft-060",
+      "before": "DP22 §7.1",
+      "after": "DP22, Section 7.1",
+      "reason": "Section references written as in the DP chapters, in 15 places.",
+      "raised_by": "Daveed Benjamin",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 1:48 PM PT"
     },
     {
       "part": "Rights",
@@ -91,6 +271,16 @@
       "raised_by": "Leandra Preston (review comment)",
       "approved_by": "Daveed Benjamin",
       "approved_at": "Dec 31, 10:16 AM PT"
+    },
+    {
+      "part": "Rights",
+      "document": "ML-Draft-058",
+      "before": "DP1 §4 and §7.4",
+      "after": "DP1, Sections 4 and 7.4",
+      "reason": "Section references written as in the DP chapters, in all 139 places. Note 3 no longer mentions the sign.",
+      "raised_by": "Daveed Benjamin",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:10 PM PT"
     },
     {
       "part": "DP15 Security and Provenance",
@@ -283,26 +473,6 @@
       "approved_at": "Dec 31, 10:44 AM PT"
     },
     {
-      "part": "Acknowledgements",
-      "document": "ML-Draft-032",
-      "before": "2. Daveed Benjamin – orchestration; co-hosted",
-      "after": "2. Daveed Benjamin – orchestration; co-wrote Introduction; co-hosted",
-      "reason": "Daveed Benjamin credited for co-writing the Introduction.",
-      "raised_by": "Daveed Benjamin",
-      "approved_by": "Daveed Benjamin",
-      "approved_at": "Dec 31, 11:17 AM PT"
-    },
-    {
-      "part": "Acknowledgements",
-      "document": "ML-Draft-032",
-      "before": "25. Michael Witmore – Second Call",
-      "after": "25. Michael Witmore – co-wrote Introduction; Second Call",
-      "reason": "Michael Witmore credited for co-writing the Introduction.",
-      "raised_by": "Daveed Benjamin",
-      "approved_by": "Daveed Benjamin",
-      "approved_at": "Dec 31, 11:17 AM PT"
-    },
-    {
       "part": "Contents and order",
       "document": "book layout",
       "before": "The last two links of About This Digital Monument alone on a page.",
@@ -331,6 +501,16 @@
       "raised_by": "Daveed Benjamin",
       "approved_by": "Daveed Benjamin",
       "approved_at": "Dec 31, 1:34 PM PT"
+    },
+    {
+      "part": "Contents and order",
+      "document": "book layout",
+      "before": "The five Applications figures printed as dark panels in the paperback.",
+      "after": "Dark text on white in the paperback. The Kindle book and the PDF keep the dark figures.",
+      "reason": "The dark panels would print heavy, with faint text.",
+      "raised_by": "Daveed Benjamin",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 1:48 PM PT"
     }
   ]
 }

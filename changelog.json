@@ -4,6 +4,17 @@
   "site": "desirableproperties.org",
   "entries": [
     {
+      "id": "v11-final-edition-page-2026-12-31",
+      "date": "2026-12-31",
+      "status": "open",
+      "title": "The online book's edition page is the Version 1.1 page",
+      "summary": "The edition page of the online book is now the one steering approved for Version 1.1, released on December 31, 2026.",
+      "changes": [
+        "desirableproperties-book/content/local/edition.md: the text of edition-next.md",
+        "desirableproperties-book/json/editions.json: regenerated"
+      ]
+    },
+    {
       "id": "v11-editorial-changes-page-2026-12-31",
       "date": "2026-12-31",
       "status": "open",
