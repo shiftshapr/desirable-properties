@@ -4,6 +4,17 @@
   "site": "desirableproperties.org",
   "entries": [
     {
+      "id": "cadence-book-edition-2026-12-30",
+      "date": "2026-12-30",
+      "status": "open",
+      "title": "Admin: the stages of a book edition, on one page",
+      "summary": "Site admins can follow an edition of the book through its ten stages, from collecting proposals to the Kindle and print editions: where it is now, who acts next, and when each step happened. Version 1.1 is the first, and the next edition gets the same stages by itself.",
+      "changes": [
+        "challenge-site/src/app/admin/edition: the page, read from Gov Hub's edition workflow",
+        "Links to it from the weekly cycle page and the session phases panel"
+      ]
+    },
+    {
       "id": "settled-ack-requests-off-steering-2026-12-30",
       "date": "2026-12-30",
       "status": "open",
