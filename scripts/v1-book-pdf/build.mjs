@@ -700,6 +700,7 @@ img { max-width: 100%; }
 /* contents */
 .toc, .matter { page: front; break-before: right; }
 .matter.back, .matter.intro { page: auto; }
+.matter.preface > ul:last-child { break-inside: avoid; } /* its closing links stay together, under their heading */
 .matter.intro .dp-label { margin-top: 0.9in; }
 .matter.intro .matter-title { margin-top: 0.12in; }
 .matter-title { font: 700 20pt/1.15 Montserrat, Inter, sans-serif; letter-spacing: 0.02em; margin: 0.9in 0 0.45in; color: var(--ink); }

@@ -12,6 +12,7 @@
       "changes": [
         "desirableproperties-book/content/local/edition-next.md: the edition page of Version 1.1",
         "scripts/v1-book-pdf: image-alt.json, lulu_bleed.py, and smaller print covers",
+        "scripts/v1-book-pdf: the links that end About This Digital Monument stay together on a page",
         "scripts/v1-book-pdf: from Version 1.1 the Acknowledgements stand before the Introduction, and Rights and Applications are not indented in the Contents",
         "The edition page says who approved the changes, as the records show; the Kindle book and the paperback each name only their own ISBN"
       ]
