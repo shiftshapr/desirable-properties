@@ -203,6 +203,26 @@
       "approved_at": "Dec 31, 2:51 PM PT"
     },
     {
+      "part": "Edition page",
+      "document": "edition-next.md",
+      "before": "Each Desirable Property has a workgroup on interfacehub.net and two co-editors.",
+      "after": "Each Desirable Property has a workgroup on interfacehub.net, with up to three co-editors.",
+      "reason": "The number of co-editors differs by chapter.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 3:26 PM PT"
+    },
+    {
+      "part": "Edition page",
+      "document": "edition-next.md",
+      "before": "The Introduction, Rights, and Applications chapters had no co-editors in this version; …",
+      "after": "DP24 and the Introduction, Rights, and Applications chapters had no co-editors in this version; …",
+      "reason": "DP24 had no co-editors either.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 3:26 PM PT"
+    },
+    {
       "part": "About this Monument",
       "document": "ML-Draft-031",
       "before": "Version 1.0, released on November 13, 2026,",
@@ -601,6 +621,16 @@
       "raised_by": "Claude (own check)",
       "approved_by": "Daveed Benjamin",
       "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "All DP chapters",
+      "document": "DP1 to DP24",
+      "before": "1. Purpose of This Draft. This draft articulates Desirable Property 7 (DP7) as …",
+      "after": "1. Purpose of This Chapter. This chapter articulates Desirable Property 7 (DP7) as …",
+      "reason": "In the released book, a chapter calls itself a chapter, not a draft, in all 60 places.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 3:26 PM PT"
     },
     {
       "part": "DP1",
