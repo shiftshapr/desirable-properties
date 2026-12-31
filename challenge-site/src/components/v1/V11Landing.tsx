@@ -159,6 +159,9 @@ export default function V11Landing({
             <Link href="/steering" className={CTA}>
               See how it was decided →
             </Link>
+            <Link href="/v1-1/changes" className={CTA}>
+              See the last editorial changes →
+            </Link>
             <Link href="/this-week" className={CTA}>
               Come on Monday →
             </Link>

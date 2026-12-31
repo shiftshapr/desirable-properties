@@ -142,6 +142,11 @@ function FollowV11() {
         </Link>{' '}
         (23 yes, 2 no).
       </p>
+      <p className="mt-2 text-sm text-slate-400">
+        <Link href="/v1-1/changes" className="text-cyan-300 hover:text-cyan-200">
+          Every editorial change made after the review copy
+        </Link>
+      </p>
     </main>
   );
 }

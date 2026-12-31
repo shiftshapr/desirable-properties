@@ -19,7 +19,7 @@ h3 { font-size: 1.1em; margin: 1.2em 0 0.4em; } h4 { font-size: 1em; margin: 1em
 h1, h2, h3, h4 { page-break-after: avoid; break-after: avoid; }
 p { margin: 0 0 0.7em; } li { margin: 0.2em 0; } a { color: inherit; }
 .dp-num { display: block; font-size: 1.5em; } .dp-label { font-size: 0.8em; text-transform: uppercase; margin-top: 1.5em; }
-.chapter-sub { font-style: italic; } .online, .chapter-end, .caption, .rebuilt { font-size: 0.85em; }
+.chapter-sub { font-style: italic; } .caption, .rebuilt { font-size: 0.85em; }
 figure { margin: 1em 0; text-align: center; } img { max-width: 100%; height: auto; }
 blockquote { margin: 1em 0 1em 1em; padding-left: 0.8em; border-left: 2px solid #999; font-style: italic; }
 table { border-collapse: collapse; width: 100%; font-size: 0.85em; } th, td { border-bottom: 1px solid #999; padding: 0.3em; text-align: left; vertical-align: top; }
