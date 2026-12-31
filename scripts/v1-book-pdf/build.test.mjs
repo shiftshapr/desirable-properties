@@ -14,8 +14,8 @@ test('the plan follows the list: a new chapter is placed, a removed one is gone,
   assert.equal(plan.chapters[0].dp, null);
   assert.equal(plan.chapters[0].kicker, 'Rights');
   assert.equal(plan.intro.railKey, 'ml-draft-026');
-  assert.deepEqual(plan.front, []);
-  assert.deepEqual(plan.back.map((m) => m.railKey), ['acknowledgements']);
+  assert.deepEqual(plan.front.map((m) => m.railKey), ['acknowledgements']);
+  assert.deepEqual(plan.back, []);
   assert.ok(!plan.rows.some((r) => r.railKey === 'dp24'));
 });
 

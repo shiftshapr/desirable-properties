@@ -550,17 +550,21 @@ function tocHtml(plan) {
   const row = (href, label, title, cls = '') => `<li class="${cls}"><a href="#${href}"><span class="toc-id">${esc(label)}</span><span class="toc-title">${esc(title)}</span><span class="toc-pg"></span></a></li>`;
   const front = plan.front.map((m) => row(m.anchor, '', m.tocTitle, 'front'));
   const intro = plan.intro ? [row('introduction', '', 'Introduction', 'front')] : [];
-  const chapters = plan.chapters.map((c) => row(c.railKey, c.dp || '', /^DP\d+$/.test(c.dp || '') ? c.title.replace(/^DP\d+\s*[–\-:]\s*/, '') : c.title));
+  // Chapters that are not a Desirable Property (Rights, Applications) stand outside that heading, not indented.
+  const isDp = (c) => /^DP\d+$/.test(c.dp || '');
+  const line = (c) => (isDp(c) ? row(c.railKey, c.dp, c.title.replace(/^DP\d+\s*[–\-:]\s*/, '')) : row(c.railKey, '', c.title, 'noid'));
+  const start = plan.chapters.findIndex(isDp);
+  const end = plan.chapters.findLastIndex(isDp) + 1;
   const back = plan.back.map((m) => row(m.anchor, '', m.tocTitle, 'noid'));
   return `<section class="toc" id="contents">
   <div class="running">Contents</div>
   <h1 class="matter-title">Contents</h1>
   <ol>
-    ${[...front, ...intro].join('\n    ')}
+    ${[...front, ...intro, ...plan.chapters.slice(0, Math.max(start, 0)).map(line)].join('\n    ')}
     <li class="toc-part">The Desirable Properties</li>
-    ${chapters.join('\n    ')}
+    ${plan.chapters.slice(Math.max(start, 0), end || undefined).map(line).join('\n    ')}
     <li class="toc-part"></li>
-    ${back.join('\n    ')}
+    ${[...plan.chapters.slice(end || plan.chapters.length).map(line), ...back].join('\n    ')}
   </ol>
   <p class="toc-online">Every chapter is also published online at <a href="${BOOK_URL}">${BOOK_URL.replace('https://', '')}</a>, where it can be annotated and discussed.</p>
 </section>`;
@@ -757,7 +761,7 @@ function buildHtml(plan, { builtAt, coverImage }) {
   const validDps = new Set(plan.chapters.map((c) => c.dp).filter(Boolean));
   const matter = (m) => {
     IMAGE_LOG = m.images = [];
-    const rail = m.kind === 'back' ? { ...m.rail, body: linkDpRefs(m.rail.body, null, validDps) } : m.rail;
+    const rail = m.railKey === 'acknowledgements' ? { ...m.rail, body: linkDpRefs(m.rail.body, null, validDps) } : m.rail;
     return matterHtml(m.cls, rail).replace(`id="${m.cls}"`, `id="${m.anchor}"`);
   };
   const parts = [];
@@ -946,7 +950,12 @@ export function planEdition(manifest, sat, editionId) {
     plan.rows.push(entry);
     if (row.railKey === EDITION_RAIL) plan.editionPage = entry;
     else if (row.railKey === INTRO_RAIL) plan.intro = entry;
-    else if (MATTER[row.railKey]) (MATTER[row.railKey].kind === 'front' ? plan.front : plan.back).push({ ...entry, ...MATTER[row.railKey] });
+    else if (MATTER[row.railKey]) {
+      const m = { ...entry, ...MATTER[row.railKey] };
+      // From Version 1.1 the Acknowledgements stand before the Introduction, as in the online book.
+      if (row.railKey === 'acknowledgements' && !['0.77', '1.0'].includes(editionId)) Object.assign(m, { kind: 'front', cls: 'acknowledgements' });
+      (m.kind === 'front' ? plan.front : plan.back).push(m);
+    }
     else plan.chapters.push({ ...entry, dp: src.dp || null, kicker: src.kicker || null });
   }
   return plan;
