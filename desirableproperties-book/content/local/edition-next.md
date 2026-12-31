@@ -19,7 +19,7 @@ Developed in the open by the Meta-Layer community through two Calls for Input (2
 
 ## How this book was built
 
-This book was written by people, in the open, with AI as an assistant at every stage and a person deciding every change.
+AI drafted the first text of each property. People then debated, revised, and decided it in the open, with AI as an assistant at every stage.
 
 1. **Calls for Input.** Two public Calls for Input (2024 and 2025) gathered proposals from researchers, builders and communities. An AI model read every submission, mapped where they agreed and differed, and drafted the first text of each Desirable Property. Those drafts were proposals, not conclusions.
 2. **Workgroups and co-editors.** Each Desirable Property has a workgroup on [interfacehub.net](https://interfacehub.net) and two co-editors. Anyone can discuss, patch or insert text on the exact passage in the online edition; those proposals are filed under their authors' names. A proposal enters the book only when both co-editors approve it, and every decline carries a reason.
@@ -37,6 +37,8 @@ AI assists; people decide. These AI systems contributed to this book:
 - **Astra** ran the editorial passes that reconcile batches of community proposals into one change per idea, crediting every source.
 - **Fable 5.2** made a full pass over every open proposal in the first and second editorial freezes.
 - **Opus 5.5** reviews contributors' inputs: it assesses fit, edits for style and narrows scope where needed, and finds the best place for each in the book.
+
+The chapter illustrations were generated with ChatGPT.
 
 No AI system approved a change. Every passage in this book was proposed, reviewed and accepted by people: the co-editors of each chapter, the Steering Committee, and the community by ballot. AI-drafted text is labelled as such where it is proposed, and contributors are credited in the [Acknowledgements](/viewer/acknowledgements).
 
