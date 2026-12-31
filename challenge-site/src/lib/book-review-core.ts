@@ -28,7 +28,10 @@ export type BookReview = {
   approvalCount: number;
   comments: ReviewComment[] | null;
   approvals: ReviewApproval[] | null;
+  /** Steering members only, once there is a PDF. An older Gov Hub leaves it out. */
+  release?: { blockers: string[]; draftsLeft: number } | null;
 };
+export type ReleaseAnswer = { released: string | null; next?: string; draftsLeft: number };
 export type ReviewEdits = Array<{
   railKey: string;
   mlNumber: string | null;

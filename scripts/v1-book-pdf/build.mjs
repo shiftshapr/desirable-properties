@@ -28,6 +28,8 @@
  * chapter-passages serves it without an edition, printed as a review draft on the title page and every footer;
  * the exact texts and their sha256s go into <out>/review-manifest.json for the gate) · --edition-page <file>
  * (with --review-draft: proposed Edition page wording to print instead of the file in the book) ·
+ * --print (the interior for a printed book: 7 x 10 in, no cover, black and grey only, static fonts, no links or
+ * bookmarks, an even number of pages; the web PDF is unchanged) ·
  * --cover-png <file> · --chrome <path> (or CHROME_PATH) · --hub <url> (default https://interfacehub.net) ·
  * --preview <pages> (PNGs of these pages, e.g. 1-8,end, into <out>/png/).
  *
@@ -62,6 +64,7 @@ let EDITION_DATE = '';    // the release date, for a released edition
 let REBUILT_LINE = '';    // the edition page's "built … from the … edition list" line
 let PREVIEW_LINE = '';    // the in-progress preview's footer and title-page line
 let BOOK_PDF_URL = '';    // where the book PDF is published
+let PRINT = false;        // --print: the printed book's interior
 let IMAGE_LOG = null;     // images used by the section being rendered (for the gate)
 // Mirrors that serve an inscription's raw content (ordinals.com blocks scripted clients).
 const INSCRIPTION_MIRRORS = ['https://static.unisat.io/content/', 'https://cdn.ordiscan.com/inscriptions/', 'https://ordinals.com/content/'];
@@ -71,7 +74,7 @@ const INSCRIPTION_MIRRORS = ['https://static.unisat.io/content/', 'https://cdn.o
 function parseArgs(argv) {
   const a = { htmlOnly: false, chapters: true, rebuilt: false, outDir: null, coverPng: null, manifest: EDITIONS_MANIFEST,
     chrome: process.env.CHROME_PATH || null, preview: null, hub: 'https://interfacehub.net', textsDir: null, buildDate: null,
-    reviewDraft: false, editionPage: null };
+    reviewDraft: false, editionPage: null, print: false };
   for (let i = 0; i < argv.length; i++) {
     const k = argv[i];
     const next = () => argv[++i];
@@ -83,6 +86,7 @@ function parseArgs(argv) {
     else if (k === '--texts-dir') a.textsDir = path.resolve(next());
     else if (k === '--review-draft') a.reviewDraft = true;
     else if (k === '--edition-page') a.editionPage = path.resolve(next());
+    else if (k === '--print') a.print = true;
     else if (k === '--no-chapters') a.chapters = false;
     else if (k === '--html-only') a.htmlOnly = true;
     else if (k === '--cover-png') a.coverPng = path.resolve(next());
@@ -266,6 +270,9 @@ function prepareRail(passages) {
  * The roadmap figure in About (21a600b6…i0) has no matching copy (overweb-roadmap.jpg and v1/roadmap.webp
  * are different drawings), so the inscribed image is printed.
  */
+// About, figure 2: the inscribed picture is 600 pixels wide, too few for paper. roadmap-print.png is the same figure
+// redrawn (same boxes, words and order) for the printed book and the EPUB.
+const ROADMAP_FIGURE = '21a600b6ecb82647dd80c80f2e25f30f681fc2ab79b72701d2c47bb66eb2b54ci0';
 const SHARPER_COPIES = {
   // About, figure 1: layered-web-coordination-layer.jpg (1650 x 953), corr 0.9921, diff 3.43/255
   '0535566bf0363fafebaa4b87ebc2b917bf67eaba5544a7071bec535e3e9610f4i0': path.join(BOOK_ASSETS, 'layered-web-coordination-layer.jpg'),
@@ -288,6 +295,7 @@ function resolveImageFile(src) {
   // An image referenced by its Bitcoin inscription (the 14 Nov in-place edits): a verified sharper copy of
   // the same picture when there is one, else the inscribed bytes.
   const ins = String(src).match(/^\/content\/([0-9a-f]{64}i\d+)$/);
+  if (ins && PRINT && ins[1] === ROADMAP_FIGURE) return pathToFileURL(path.join(BOOK_ASSETS, 'roadmap-print.png')).href;
   if (ins && SHARPER_COPIES[ins[1]] && fs.existsSync(SHARPER_COPIES[ins[1]])) return pathToFileURL(SHARPER_COPIES[ins[1]]).href;
   if (ins) {
     fs.mkdirSync(CACHE_DIR, { recursive: true });
@@ -719,6 +727,32 @@ img { max-width: 100%; }
 .chapter-end a { color: #7a5b16; }
 `;
 
+/**
+ * The printed interior (KDP and Lulu, black ink, 7 x 10 in): inside margin 1 in for a book of this length, no type
+ * under 7 pt, no colour. Static fonts, because Chrome embeds variable ones as Type 3, which printers dislike.
+ */
+function printCss() {
+  const face = (pkg, w, style = '') => fs.readFileSync(path.join(HERE, 'node_modules', '@fontsource', pkg, `${w}${style}.css`), 'utf8')
+    .replace(/url\(\.\/files\//g, `url(${pathToFileURL(path.join(HERE, 'node_modules', '@fontsource', pkg, 'files')).href}/`)
+    .replace(/font-display: swap/g, 'font-display: block');
+  const fonts = [['source-serif-4', 400], ['source-serif-4', 400, '-italic'], ['source-serif-4', 600], ['source-serif-4', 600, '-italic'],
+    ['source-serif-4', 700], ['inter', 400], ['inter', 500], ['inter', 600], ['inter', 700], ['montserrat', 600], ['montserrat', 700],
+    ['montserrat', 800], ['jetbrains-mono', 400]].map((f) => face(...f)).join('\n');
+  return `${fonts}
+${CSS.replace(/@import url\('[^']*'\);/, '').replace(/6\.69in 9\.61in/g, '7in 10in')
+    .replace(/#(7a5b16|c98a1e|9b2c1f)\b/g, '#000')}
+:root { --gold: #333; --gold-bright: #555; --ink: #000; --muted: #444; --rule: #999; }
+@page { margin: 0.8in 0.6in 0.75in 1in; }
+@page :left { margin-left: 0.6in; margin-right: 1in; }
+html { font-size: 10pt; line-height: 1.44; }
+body { color: #000; }
+.edition, .chapter-sub, blockquote, h4 { color: #000; }
+code, pre { background: #f0f0f0; }
+.chapter-end { display: none; }
+.pagedjs_margin-top-left, .pagedjs_margin-top-right, .pagedjs_margin-top-center, .pagedjs_margin-bottom-center { font-size: 7.6pt; }
+.edition .rebuilt { font-size: 7.6pt; }`;
+}
+
 function buildHtml(plan, { builtAt, coverImage }) {
   const validDps = new Set(plan.chapters.map((c) => c.dp).filter(Boolean));
   const matter = (m) => {
@@ -727,7 +761,7 @@ function buildHtml(plan, { builtAt, coverImage }) {
     return matterHtml(m.cls, rail).replace(`id="${m.cls}"`, `id="${m.anchor}"`);
   };
   const parts = [];
-  parts.push(coverHtml(coverImage));
+  if (!PRINT) parts.push(coverHtml(coverImage));
   IMAGE_LOG = plan.editionPage ? (plan.editionPage.images = []) : null;
   parts.push(titlePagesHtml(!PREVIEW_LINE, builtAt, plan.editionPage ? plan.editionPage.rail : null));
   parts.push(tocHtml(plan));
@@ -744,7 +778,7 @@ function buildHtml(plan, { builtAt, coverImage }) {
 <meta name="author" content="Meta-Layer Initiative">
 <meta name="description" content="${esc(EDITION)} of ${TITLE}: ${SUBTITLE}.">
 <meta name="keywords" content="Meta-Layer, Desirable Properties, Layered Web, Overweb">
-<style>${CSS}${previewCss()}</style>
+<style>${PRINT ? printCss() : `${CSS}${previewCss()}`}</style>
 </head>
 <body>
 ${parts.join('\n')}
@@ -817,19 +851,20 @@ async function renderPdf(htmlFile, outFile, chromePath, preview) {
     await page.evaluate(() => document.fonts.ready);
     // Chrome embeds WebP as lossless Flate (a 1200 px illustration costs ~4 MB); re-encode as JPEG,
     // which Chrome passes through to the PDF as-is.
-    await page.evaluate(async () => {
-      for (const img of document.querySelectorAll('img[src$=".webp"]')) {
+    await page.evaluate(async (print) => {
+      for (const img of document.querySelectorAll(print ? 'img' : 'img[src$=".webp"]')) {
         await img.decode();
         // 1000 px covers the 3.55 in opener illustration at ~280 dpi.
-        const k = Math.min(1, 1000 / Math.max(img.naturalWidth, img.naturalHeight));
+        const k = Math.min(1, (print ? 1700 : 1000) / Math.max(img.naturalWidth, img.naturalHeight));
         const c = document.createElement('canvas');
         c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
         const g = c.getContext('2d'); g.imageSmoothingQuality = 'high';
+        if (print) g.filter = 'grayscale(1)';
         g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
-        img.src = c.toDataURL('image/jpeg', 0.86);
+        img.src = c.toDataURL('image/jpeg', print ? 0.92 : 0.86);
         await img.decode();
       }
-    });
+    }, PRINT);
     await page.addScriptTag({ path: path.join(HERE, 'node_modules', 'pagedjs', 'dist', 'paged.polyfill.js') });
     const t0 = Date.now();
     await page.waitForFunction(() => document.querySelector('.pagedjs_pages') && window.__pagedDone === true, { timeout: 0, polling: 1000 });
@@ -847,7 +882,7 @@ async function renderPdf(htmlFile, outFile, chromePath, preview) {
       return { folios: window.__folios || [], sections, toc };
     });
     fs.mkdirSync(path.dirname(outFile), { recursive: true });
-    await page.pdf({ path: outFile, preferCSSPageSize: true, printBackground: true, outline: true, tagged: process.env.PDF_TAGGED !== '0', timeout: 0 });
+    await page.pdf({ path: outFile, preferCSSPageSize: true, printBackground: true, outline: !PRINT, tagged: !PRINT && process.env.PDF_TAGGED !== '0', timeout: 0 });
     return { pages, ...info };
   } finally {
     await browser.close();
@@ -987,6 +1022,7 @@ async function main() {
   const plan = planEdition(manifest, sat, args.edition);
   const { edition } = plan;
   const preview = edition.status !== 'released';
+  PRINT = args.print;
   if (args.reviewDraft && !preview) throw new Error(`--review-draft is for the edition in progress; ${edition.label} is released`);
   const built = resolveBuildDate(args.buildDate);
   const builtDay = longDate(built);
@@ -1013,7 +1049,7 @@ async function main() {
     edition.manifestSha256 = null;
     fs.writeFileSync(path.join(outDir, 'review-manifest.json'), JSON.stringify({ ...manifest, editions: [edition] }, null, 1));
   }
-  const coverImage = args.htmlOnly ? null : await renderCoverPng(args.coverPng || path.join(outDir, 'cover.png'), findChrome(args.chrome));
+  const coverImage = args.htmlOnly || PRINT ? null : await renderCoverPng(args.coverPng || path.join(outDir, 'cover.png'), findChrome(args.chrome));
   const html = buildHtml(plan, { builtAt: builtDay, coverImage }).replace('</head>', `<script>${FOLIO_SCRIPT}</script>\n</head>`);
   const htmlFile = path.join(outDir, 'book.html');
   fs.writeFileSync(htmlFile, html);
