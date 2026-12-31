@@ -73,7 +73,7 @@ export function normalizeFrontMatter(raw: FrontMatterRaw): FrontMatterList {
  * A request sent with the Acknowledgements request form (desirableproperties.org/acknowledgements/request), as Gov
  * Hub's /api/dp/acknowledgements/requests/steering/ lists it for the steering committee (owner, 14 Dec 2026). Open
  * means new (needs a decision) or accepted (decided, but the change is not in the text yet). Emails, notes and
- * images stay on Gov Hub's review page. A request the owner has settled carries an outcome: a record, nothing to do.
+ * images stay on Gov Hub's review page. A settled request (one that carries an outcome) is left out: nothing to do.
  */
 export type AckRequestItem = {
   id: string;
@@ -85,10 +85,9 @@ export type AckRequestItem = {
   targetList: string | null;
   contribution: string | null;
   contributionUrl: string | null;
-  status: 'new' | 'accepted' | 'done';
+  status: 'new' | 'accepted';
   createdAt: string | null;
   nextStep: string | null;
-  outcome: { done: string[]; note: string | null; published: boolean } | null;
 };
 
 export type AckRequestsReview = { items: AckRequestItem[]; reviewPath: string | null };
@@ -97,14 +96,6 @@ function str(v: unknown): string | null {
   return typeof v === 'string' && v.trim() ? v.trim() : null;
 }
 
-function ackOutcome(v: unknown): AckRequestItem['outcome'] {
-  if (!v || typeof v !== 'object') return null;
-  const o = v as Record<string, unknown>;
-  const done = (Array.isArray(o.done) ? o.done : []).map(str).filter((s): s is string => Boolean(s));
-  return done.length ? { done, note: str(o.note), published: o.published === true } : null;
-}
-
-/** Gov Hub's steering list of Acknowledgements requests, or null when the viewer may not see it. Pure. */
 export function normalizeAckRequests(raw: unknown): AckRequestsReview | null {
   if (!raw || typeof raw !== 'object') return null;
   const r = raw as Record<string, unknown>;
@@ -115,9 +106,7 @@ export function normalizeAckRequests(raw: unknown): AckRequestsReview | null {
     const i = it as Record<string, unknown>;
     const id = str(i.id);
     const reference = str(i.reference);
-    const outcome = ackOutcome(i.outcome);
-    const status =
-      i.status === 'new' || i.status === 'accepted' || (i.status === 'done' && outcome) ? i.status : null;
+    const status = (i.status === 'new' || i.status === 'accepted') && !i.outcome ? i.status : null;
     if (!id || !reference || !status) continue;
     const url = str(i.contribution_url);
     items.push({
@@ -132,8 +121,7 @@ export function normalizeAckRequests(raw: unknown): AckRequestsReview | null {
       contributionUrl: url && /^https?:\/\//i.test(url) ? url : null,
       status,
       createdAt: str(i.created_at),
-      nextStep: outcome ? null : str(i.next_step),
-      outcome,
+      nextStep: str(i.next_step),
     });
   }
   const path = str(r.review_path);
