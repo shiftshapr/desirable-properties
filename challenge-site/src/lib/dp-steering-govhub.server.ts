@@ -60,10 +60,10 @@ export const steeringPaths = {
   signoff: (ml: string) => `/api/doc/steering/stages/current/documents/${encodeURIComponent(ml)}/signoff/`,
 };
 
-/** A stage key as Gov Hub writes it (stage-1, stage-2, stage-3, final), or null. */
+/** A stage key as Gov Hub writes it (stage-1, stage-2, stage-3, final, final-1.1), or null. */
 export function stageKey(raw: string | null | undefined): string | null {
   const k = String(raw || '').trim().toLowerCase();
-  return /^(stage-\d{1,2}|final)$/.test(k) ? k : null;
+  return /^(stage-\d{1,2}|final(-\d+\.\d+)?)$/.test(k) ? k : null;
 }
 
 /** The signed-in viewer's token, or a 401 response to return. */

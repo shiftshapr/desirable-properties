@@ -7,6 +7,10 @@
     "build": "node build.mjs"
   },
   "dependencies": {
+    "@fontsource/inter": "^6.0.2",
+    "@fontsource/jetbrains-mono": "^6.0.2",
+    "@fontsource/montserrat": "^6.0.2",
+    "@fontsource/source-serif-4": "^6.0.3",
     "marked": "^14.1.4",
     "pagedjs": "0.4.3",
     "puppeteer-core": "^24.0.0"
