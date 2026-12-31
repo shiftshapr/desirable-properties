@@ -114,7 +114,7 @@ export const STYLE_GUIDE: ReadonlyArray<StyleSection> = [
       'Every chapter follows the DP chapter template, so a reader who knows one chapter can find their way in any other.',
     rules: [
       {
-        rule: 'Keep the template’s order: Purpose of This Draft, Problem Statement, Threats and Failure Modes, Core Principle, Primary Mechanisms and Structural Conditions, then the optional and DP-specific sections, then the six closing sections.',
+        rule: 'Keep the template’s order: Purpose of This Chapter, Problem Statement, Threats and Failure Modes, Core Principle, Primary Mechanisms and Structural Conditions, then the optional and DP-specific sections, then the six closing sections.',
       },
       {
         rule: 'The six closing sections are required in every chapter: Relationship to Other Desirable Properties, Non-Goals and Explicit Boundaries, Minimum DPn Alignment, Open Questions and Future Work, Path Toward ML-RFC, and Closing Orientation.',
@@ -124,9 +124,9 @@ export const STYLE_GUIDE: ReadonlyArray<StyleSection> = [
         why: 'The title is how every other chapter, the site and Gov Hub refer to the property (owner, 4 November 2026).',
       },
       {
-        rule: 'Open section 1, Purpose of This Draft, with “This draft articulates Desirable Property N (DPN) as …”. Call the chapter “this draft”, not “this ML-Draft”.',
-        why: 'Settled at the 2 November 2026 community meeting, so all chapters open the same way.',
-        do: 'This draft articulates Desirable Property 7 (DP7) as the condition under which …',
+        rule: 'Open section 1, Purpose of This Chapter, with “This chapter articulates Desirable Property N (DPN) as …”. Call the chapter “this chapter”, not “this draft” or “this ML-Draft”.',
+        why: 'All chapters open the same way (2 November 2026 community meeting). “Draft” became “chapter” for the Version 1.1 book (owner, 31 December 2026).',
+        do: 'This chapter articulates Desirable Property 7 (DP7) as the condition under which …',
         dont: 'This ML-Draft articulates Desirable Property 7 (DP7) as …',
       },
       {
