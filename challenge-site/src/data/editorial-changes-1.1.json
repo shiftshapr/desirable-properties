@@ -261,6 +261,26 @@
       "raised_by": "Daveed Benjamin",
       "approved_by": "Daveed Benjamin",
       "approved_at": "Dec 31, 10:15 AM PT"
+    },
+    {
+      "part": "Contents and order",
+      "document": "book layout",
+      "before": "Acknowledgements after the last chapter, on the last line of the Contents.",
+      "after": "Acknowledgements before the Introduction.",
+      "reason": "The Acknowledgements are easy to find, and in the same place as in the online book.",
+      "raised_by": "Daveed Benjamin",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 10:45 AM PT"
+    },
+    {
+      "part": "Contents and order",
+      "document": "book layout",
+      "before": "Rights listed, indented, under the heading \"The Desirable Properties\". Applications also indented.",
+      "after": "Rights above the heading. Rights and Applications not indented.",
+      "reason": "Rights and Applications are not Desirable Properties.",
+      "raised_by": "Daveed Benjamin",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 10:44 AM PT"
     }
   ]
 }
