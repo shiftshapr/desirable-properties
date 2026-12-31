@@ -4,6 +4,17 @@
   "site": "desirableproperties.org",
   "entries": [
     {
+      "id": "v11-co-editor-wording-2026-12-31",
+      "date": "2026-12-31",
+      "status": "open",
+      "title": "The Version 1.1 edition page states the co-editors correctly",
+      "summary": "The edition page prepared for Version 1.1 said every property had two co-editors. It now says up to three, and that DP24 had none. The changes page lists both, and the change from “this draft” to “this chapter” in the DP chapters.",
+      "changes": [
+        "desirableproperties-book/content/local/edition-next.md: co-editor wording",
+        "challenge-site/src/data/editorial-changes-1.1.json: three changes added"
+      ]
+    },
+    {
       "id": "v11-last-audit-2026-12-31",
       "date": "2026-12-31",
       "status": "open",
