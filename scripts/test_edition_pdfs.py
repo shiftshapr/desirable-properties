@@ -85,8 +85,8 @@ class FixtureEditionBuildTests(unittest.TestCase):
         report = json.loads((self.out / 'build-report.json').read_text())
         self.assertEqual(sorted(p.name for p in (self.out / 'chapters').iterdir()), ['dp01.pdf', 'dp02.pdf', 'rights.pdf'])
         kinds = [(s['railKey'], s['kind']) for s in report['book']['sections']]
-        self.assertEqual(kinds, [('edition', 'edition'), ('ml-draft-026', 'intro'), ('rights', 'chapter'),
-                                 ('dp01', 'chapter'), ('dp02', 'chapter'), ('acknowledgements', 'back')])
+        self.assertEqual(kinds, [('edition', 'edition'), ('acknowledgements', 'front'), ('ml-draft-026', 'intro'),
+                                 ('rights', 'chapter'), ('dp01', 'chapter'), ('dp02', 'chapter')])
         self.assertNotIn('dp24', json.dumps(report))
         self.assertEqual(report['editionLine'], 'Version 9.9 (test) · built December 1, 2026 from the Version 9.9 (test) edition list')
         # Contents numbers are the real folios (the introduction is page 1)
