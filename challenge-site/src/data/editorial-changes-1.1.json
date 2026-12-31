@@ -281,6 +281,26 @@
       "raised_by": "Daveed Benjamin",
       "approved_by": "Daveed Benjamin",
       "approved_at": "Dec 31, 10:44 AM PT"
+    },
+    {
+      "part": "Acknowledgements",
+      "document": "ML-Draft-032",
+      "before": "2. Daveed Benjamin – orchestration; co-hosted",
+      "after": "2. Daveed Benjamin – orchestration; co-wrote Introduction; co-hosted",
+      "reason": "Daveed Benjamin credited for co-writing the Introduction.",
+      "raised_by": "Daveed Benjamin",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 11:17 AM PT"
+    },
+    {
+      "part": "Acknowledgements",
+      "document": "ML-Draft-032",
+      "before": "25. Michael Witmore – Second Call",
+      "after": "25. Michael Witmore – co-wrote Introduction; Second Call",
+      "reason": "Michael Witmore credited for co-writing the Introduction.",
+      "raised_by": "Daveed Benjamin",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 11:17 AM PT"
     }
   ]
 }
