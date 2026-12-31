@@ -11,7 +11,8 @@
       "summary": "The edition page of Version 1.1 now has its release date, says how AI was used in the text and the pictures, and says who publishes the book and where money left after costs goes. The e-reader file describes every picture.",
       "changes": [
         "desirableproperties-book/content/local/edition-next.md: the edition page of Version 1.1",
-        "scripts/v1-book-pdf: image-alt.json, lulu_bleed.py, and smaller print covers"
+        "scripts/v1-book-pdf: image-alt.json, lulu_bleed.py, and smaller print covers",
+        "The edition page says who approved the changes, as the records show; the Kindle book and the paperback each name only their own ISBN"
       ]
     },
     {

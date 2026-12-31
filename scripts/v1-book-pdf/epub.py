@@ -70,6 +70,10 @@ def build(args):
         running = s.find(class_='running')
         for el in s.find_all(class_=['running', 'tp-rule', 'toc-pg']):
             el.decompose()
+        if key == 'edition-notice':
+            for p in s.find_all('p'):
+                if p.get_text().startswith('Paperback ISBN '):
+                    p.decompose()  # the Kindle book names only its own ISBN
         before = words(s.get_text(' '))
         h1 = s.find('h1')
         num = h1.find(class_='dp-num') if h1 else None
