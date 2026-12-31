@@ -4,6 +4,17 @@
   "site": "desirableproperties.org",
   "entries": [
     {
+      "id": "v11-last-audit-2026-12-31",
+      "date": "2026-12-31",
+      "status": "open",
+      "title": "The Version 1.1 changes page lists the last corrections",
+      "summary": "A last audit of the whole book found typos, a few wrong section references, and four places where the text contradicted itself. The changes page shows each correction with its reason, and the edition page prepared for Version 1.1 has its own corrections.",
+      "changes": [
+        "desirableproperties-book/content/local/edition-next.md: serial commas and American spelling",
+        "challenge-site/src/data/editorial-changes-1.1.json: the last audit added"
+      ]
+    },
+    {
       "id": "v11-editorial-changes-page-2026-12-31",
       "date": "2026-12-31",
       "status": "open",

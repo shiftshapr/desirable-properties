@@ -3,154 +3,14 @@
   "since": "The first review PDF, December 30, 2026, 4:16 PM PT",
   "changes": [
     {
-      "part": "Acknowledgements",
-      "document": "ML-Draft-032",
-      "before": "84. Haihao Liu – co-editor of DP13.",
-      "after": "84. Haihao Liu – co-editor of DP13.\n85. Alex Payton – workgroup comments in DP19 and DP20; review comments on Version 1.1.\n86. Carlo Monsanto – suggested a glossary for the book and terms for it.",
-      "reason": "Alex Payton added for workgroup comments in DP19 and DP20 and review comments on Version 1.1, and Carlo Monsanto for the glossary terms suggested in October.",
-      "raised_by": "Alex Payton (review comment); Daveed Benjamin",
-      "approved_by": "Daveed Benjamin",
-      "approved_at": "Dec 31, 11:06 AM PT"
-    },
-    {
-      "part": "Acknowledgements",
-      "document": "ML-Draft-032",
-      "before": "45. Salwa El Mais – proposals",
-      "after": "45. Salwa El Mais – suggested linking terms to the glossary; proposals",
-      "reason": "Salwa El Mais credited for the suggestion to link terms to the glossary.",
-      "raised_by": "Daveed Benjamin",
-      "approved_by": "Daveed Benjamin",
-      "approved_at": "Dec 31, 10:34 AM PT"
-    },
-    {
-      "part": "Acknowledgements",
-      "document": "ML-Draft-032",
-      "before": "55. Zanette Johnson – proposals",
-      "after": "55. Zanette Johnson – suggested a glossary for the book; proposals",
-      "reason": "Zanette Johnson credited for suggesting a glossary.",
-      "raised_by": "Daveed Benjamin",
-      "approved_by": "Daveed Benjamin",
-      "approved_at": "Dec 31, 10:34 AM PT"
-    },
-    {
-      "part": "Acknowledgements",
-      "document": "ML-Draft-032",
-      "before": "61. Leandra Preston – proposals",
-      "after": "61. Leandra Preston – suggested a glossary for the book; proposals",
-      "reason": "Leandra Preston credited for suggesting a glossary.",
-      "raised_by": "Daveed Benjamin",
-      "approved_by": "Daveed Benjamin",
-      "approved_at": "Dec 31, 10:34 AM PT"
-    },
-    {
-      "part": "Applications",
-      "document": "ML-Draft-060",
-      "before": "make informed decisions, and solve future challenges?",
-      "after": "make informed decisions, and solve future challenges?\n\nCommunities should also count the time and money spent setting up, maintaining, and moderating the system, and check whether it removed work or moved it onto unpaid community members.",
-      "reason": "5.3: count the costs of running the system.",
-      "raised_by": "Alex Payton (review comment)",
-      "approved_by": "Daveed Benjamin",
-      "approved_at": "Dec 31, 9:54 AM PT"
-    },
-    {
-      "part": "Rights",
-      "document": "ML-Draft-058",
-      "before": "*Proposed chapter for Version 1.1 of The Layered Web, placed after the Introduction and before DP1. Draft r00, open for community review.*",
-      "after": "",
-      "reason": "Removed the draft note under the title.",
-      "raised_by": "Claude (own check); Leandra Preston (review comment)",
-      "approved_by": "Daveed Benjamin",
-      "approved_at": "Dec 31, 9:54 AM PT"
-    },
-    {
-      "part": "Rights",
-      "document": "ML-Draft-058",
-      "before": "quoted from its approved text on the Interface Governance Hub.",
-      "after": "quoted from the draft text on the Interface Governance Hub as of December 31, 2026.",
-      "reason": "Note 2: the Charter is a draft, as the Introduction says.",
-      "raised_by": "Leandra Preston (review comment)",
-      "approved_by": "Daveed Benjamin",
-      "approved_at": "Dec 31, 10:16 AM PT"
-    },
-    {
-      "part": "Rights",
-      "document": "ML-Draft-058",
-      "before": "in the approved Version 1.0 text on the Interface Governance Hub.",
-      "after": "in Version 1.1.",
-      "reason": "Note 3: section references follow Version 1.1.",
-      "raised_by": "Leandra Preston (review comment)",
-      "approved_by": "Daveed Benjamin",
-      "approved_at": "Dec 31, 10:16 AM PT"
-    },
-    {
-      "part": "Rights",
-      "document": "ML-Draft-058",
-      "before": "- **Adopted changes enter an edition.** A change takes effect",
-      "after": "- **Adopted changes enter an edition.** This chapter has no co-editors, so the Steering Committee gives the final approval. A change takes effect",
-      "reason": "Section 6: who gives the final approval.",
-      "raised_by": "Leandra Preston (review comment)",
-      "approved_by": "Daveed Benjamin",
-      "approved_at": "Dec 31, 10:16 AM PT"
-    },
-    {
-      "part": "DP15 Security and Provenance",
-      "document": "ML-Draft-019",
-      "before": "as Section 12.10 allows",
-      "after": "as Section 14.10 allows",
-      "reason": "6.7: the reference to the Independence condition is Section 14.10.",
+      "part": "Foreword",
+      "document": "ML-Draft-057",
+      "before": "those desirable properties: that limit the actions",
+      "after": "those desirable properties that limit the actions",
+      "reason": "The colon breaks the sentence. This is Vint Cerf's text; only the colon goes.",
       "raised_by": "Claude (own check)",
       "approved_by": "Daveed Benjamin",
-      "approved_at": "Dec 31, 9:54 AM PT"
-    },
-    {
-      "part": "About this Monument",
-      "document": "ML-Draft-031",
-      "before": "Version 1.0, released on November 13, 2026,",
-      "after": "Version 1.1, released on December 31, 2026,",
-      "reason": "The version and release date.",
-      "raised_by": "Claude (own check); Leandra Preston (review comment)",
-      "approved_by": "Daveed Benjamin",
-      "approved_at": "Dec 31, 9:54 AM PT"
-    },
-    {
-      "part": "About this Monument",
-      "document": "ML-Draft-031",
-      "before": "This book is built with the BRC333 protocol",
-      "after": "The ordinal version of this book is built with the BRC333 protocol",
-      "reason": "Only the ordinal version is built with BRC333.",
-      "raised_by": "Daveed Benjamin",
-      "approved_by": "Daveed Benjamin",
-      "approved_at": "Dec 31, 9:54 AM PT"
-    },
-    {
-      "part": "About this Monument",
-      "document": "ML-Draft-031",
-      "before": "a place where text, images, HTML, JSON, and other formats",
-      "after": "a place where text, images, HTML, code, JSON, and other formats",
-      "reason": "Code added to the list of formats.",
-      "raised_by": "Daveed Benjamin",
-      "approved_by": "Daveed Benjamin",
-      "approved_at": "Dec 31, 10:15 AM PT"
-    },
-    {
-      "part": "About this Monument",
-      "document": "ML-Draft-031",
-      "before": "Press `i` while viewing any chapter to inspect",
-      "after": "When viewing the ordinal or the online version, press `i` while viewing any chapter to inspect",
-      "reason": "Where pressing i works.",
-      "raised_by": "Daveed Benjamin",
-      "approved_by": "Daveed Benjamin",
-      "approved_at": "Dec 31, 9:54 AM PT"
-    },
-    {
-      "part": "About this Monument",
-      "document": "ML-Draft-031",
-      "before": "In late 2022, developers began exploring a practical way to store arbitrary content directly on Bitcoin. The breakthrough built on SegWit, an upgrade that added a witness field to each transaction – space that could carry data beyond simple payment instructions. In January 2023, Casey Rodarmor introduced the Ordinals protocol, which numbers individual satoshis and allows content to be written into that witness data and linked to a specific sat on the chain.",
-      "after": "People had been finding ways to store data on Bitcoin for years, through projects such as Counterparty. In early 2022, Casey Rodarmor began developing Ordinals, a protocol that numbers individual satoshis. That December brought the first inscription: content written into a Bitcoin transaction and linked to a specific sat on the chain. Inscriptions use the witness field that the SegWit upgrade added to each transaction – space that could carry data beyond simple payment instructions. In January 2023, they opened to everyone.",
-      "reason": "The history of Ordinals.",
-      "raised_by": "Daveed Benjamin",
-      "approved_by": "Daveed Benjamin",
-      "approved_at": "Dec 31, 9:56 AM PT"
+      "approved_at": "Dec 31, 2:51 PM PT"
     },
     {
       "part": "Edition page",
@@ -263,6 +123,136 @@
       "approved_at": "Dec 31, 10:15 AM PT"
     },
     {
+      "part": "Edition page",
+      "document": "edition-next.md",
+      "before": "Challenge (2026) gathered proposals from researchers, builders and communities. An AI model read every",
+      "after": "Challenge (2026) gathered proposals from researchers, builders, and communities. An AI model read every",
+      "reason": "Missing serial comma.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "Edition page",
+      "document": "edition-next.md",
+      "before": "and two co-editors. Anyone can discuss, patch or insert text on the exact passage in",
+      "after": "and two co-editors. Anyone can discuss, patch, or insert text on the exact passage in",
+      "reason": "Missing serial comma.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "Edition page",
+      "document": "edition-next.md",
+      "before": "Since Version 1.0, the community meets weekly",
+      "after": "Since Version 1.0, the community has met weekly",
+      "reason": "'Since' needs the present perfect.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "Edition page",
+      "document": "edition-next.md",
+      "before": "and the full history of proposals, decisions and revisions is public.",
+      "after": "and the full history of proposals, decisions, and revisions is public.",
+      "reason": "Missing serial comma.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "Edition page",
+      "document": "edition-next.md",
+      "before": "Input: it read every submission, mapped alignments and drafted the initial text of the Desirable Properties.",
+      "after": "Input: it read every submission, mapped alignments, and drafted the initial text of the Desirable Properties.",
+      "reason": "Missing serial comma.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "Edition page",
+      "document": "edition-next.md",
+      "before": "contributors' inputs: it assessed fit, edited for style and narrowed scope where needed, and found the",
+      "after": "contributors' inputs: it assessed fit, edited for style, and narrowed scope where needed, and found the",
+      "reason": "Missing serial comma.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "Edition page",
+      "document": "edition-next.md",
+      "before": "passage in this book was proposed, reviewed and accepted by people: the co-editors of",
+      "after": "passage in this book was proposed, reviewed, and accepted by people: the co-editors of",
+      "reason": "Missing serial comma.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "Edition page",
+      "document": "edition-next.md",
+      "before": "by ballot. AI-drafted text is labelled as such where it is",
+      "after": "by ballot. AI-drafted text is labeled as such where it is",
+      "reason": "American spelling.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "About this Monument",
+      "document": "ML-Draft-031",
+      "before": "Version 1.0, released on November 13, 2026,",
+      "after": "Version 1.1, released on December 31, 2026,",
+      "reason": "The version and release date.",
+      "raised_by": "Claude (own check); Leandra Preston (review comment)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 9:54 AM PT"
+    },
+    {
+      "part": "About this Monument",
+      "document": "ML-Draft-031",
+      "before": "This book is built with the BRC333 protocol",
+      "after": "The ordinal version of this book is built with the BRC333 protocol",
+      "reason": "Only the ordinal version is built with BRC333.",
+      "raised_by": "Daveed Benjamin",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 9:54 AM PT"
+    },
+    {
+      "part": "About this Monument",
+      "document": "ML-Draft-031",
+      "before": "a place where text, images, HTML, JSON, and other formats",
+      "after": "a place where text, images, HTML, code, JSON, and other formats",
+      "reason": "Code added to the list of formats.",
+      "raised_by": "Daveed Benjamin",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 10:15 AM PT"
+    },
+    {
+      "part": "About this Monument",
+      "document": "ML-Draft-031",
+      "before": "Press `i` while viewing any chapter to inspect",
+      "after": "When viewing the ordinal or the online version, press `i` while viewing any chapter to inspect",
+      "reason": "Where pressing i works.",
+      "raised_by": "Daveed Benjamin",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 9:54 AM PT"
+    },
+    {
+      "part": "About this Monument",
+      "document": "ML-Draft-031",
+      "before": "In late 2022, developers began exploring a practical way to store arbitrary content directly on Bitcoin. The breakthrough built on SegWit, an upgrade that added a witness field to each transaction – space that could carry data beyond simple payment instructions. In January 2023, Casey Rodarmor introduced the Ordinals protocol, which numbers individual satoshis and allows content to be written into that witness data and linked to a specific sat on the chain.",
+      "after": "People had been finding ways to store data on Bitcoin for years, through projects such as Counterparty. In early 2022, Casey Rodarmor began developing Ordinals, a protocol that numbers individual satoshis. That December brought the first inscription: content written into a Bitcoin transaction and linked to a specific sat on the chain. Inscriptions use the witness field that the SegWit upgrade added to each transaction – space that could carry data beyond simple payment instructions. In January 2023, they opened to everyone.",
+      "reason": "The history of Ordinals.",
+      "raised_by": "Daveed Benjamin",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 9:56 AM PT"
+    },
+    {
       "part": "Contents and order",
       "document": "book layout",
       "before": "Acknowledgements after the last chapter, on the last line of the Contents.",
@@ -281,26 +271,6 @@
       "raised_by": "Daveed Benjamin",
       "approved_by": "Daveed Benjamin",
       "approved_at": "Dec 31, 10:44 AM PT"
-    },
-    {
-      "part": "Acknowledgements",
-      "document": "ML-Draft-032",
-      "before": "2. Daveed Benjamin – orchestration; co-hosted",
-      "after": "2. Daveed Benjamin – orchestration; co-wrote Introduction; co-hosted",
-      "reason": "Daveed Benjamin credited for co-writing the Introduction.",
-      "raised_by": "Daveed Benjamin",
-      "approved_by": "Daveed Benjamin",
-      "approved_at": "Dec 31, 11:17 AM PT"
-    },
-    {
-      "part": "Acknowledgements",
-      "document": "ML-Draft-032",
-      "before": "25. Michael Witmore – Second Call",
-      "after": "25. Michael Witmore – co-wrote Introduction; Second Call",
-      "reason": "Michael Witmore credited for co-writing the Introduction.",
-      "raised_by": "Daveed Benjamin",
-      "approved_by": "Daveed Benjamin",
-      "approved_at": "Dec 31, 11:17 AM PT"
     },
     {
       "part": "Contents and order",
@@ -331,6 +301,1456 @@
       "raised_by": "Daveed Benjamin",
       "approved_by": "Daveed Benjamin",
       "approved_at": "Dec 31, 1:34 PM PT"
+    },
+    {
+      "part": "Contents and order",
+      "document": "book layout",
+      "before": "The five Applications figures printed as dark panels in the paperback.",
+      "after": "Dark text on white in the paperback. The Kindle book and the PDF keep the dark figures.",
+      "reason": "The dark panels would print heavy, with faint text.",
+      "raised_by": "Daveed Benjamin",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 1:48 PM PT"
+    },
+    {
+      "part": "Acknowledgements",
+      "document": "ML-Draft-032",
+      "before": "84. Haihao Liu – co-editor of DP13.",
+      "after": "84. Haihao Liu – co-editor of DP13.\n85. Alex Payton – workgroup comments in DP19 and DP20; review comments on Version 1.1.\n86. Carlo Monsanto – suggested a glossary for the book and terms for it.",
+      "reason": "Alex Payton added for workgroup comments in DP19 and DP20 and review comments on Version 1.1, and Carlo Monsanto for the glossary terms suggested in October.",
+      "raised_by": "Alex Payton (review comment); Daveed Benjamin",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 11:06 AM PT"
+    },
+    {
+      "part": "Acknowledgements",
+      "document": "ML-Draft-032",
+      "before": "45. Salwa El Mais – proposals",
+      "after": "45. Salwa El Mais – suggested linking terms to the glossary; proposals",
+      "reason": "Salwa El Mais credited for the suggestion to link terms to the glossary.",
+      "raised_by": "Daveed Benjamin",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 10:34 AM PT"
+    },
+    {
+      "part": "Acknowledgements",
+      "document": "ML-Draft-032",
+      "before": "55. Zanette Johnson – proposals",
+      "after": "55. Zanette Johnson – suggested a glossary for the book; proposals",
+      "reason": "Zanette Johnson credited for suggesting a glossary.",
+      "raised_by": "Daveed Benjamin",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 10:34 AM PT"
+    },
+    {
+      "part": "Acknowledgements",
+      "document": "ML-Draft-032",
+      "before": "61. Leandra Preston – proposals",
+      "after": "61. Leandra Preston – suggested a glossary for the book; proposals",
+      "reason": "Leandra Preston credited for suggesting a glossary.",
+      "raised_by": "Daveed Benjamin",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 10:34 AM PT"
+    },
+    {
+      "part": "Acknowledgements",
+      "document": "ML-Draft-032",
+      "before": "2. Daveed Benjamin – orchestration; co-hosted",
+      "after": "2. Daveed Benjamin – orchestration; co-wrote Introduction; co-hosted",
+      "reason": "Daveed Benjamin credited for co-writing the Introduction.",
+      "raised_by": "Daveed Benjamin",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 11:17 AM PT"
+    },
+    {
+      "part": "Acknowledgements",
+      "document": "ML-Draft-032",
+      "before": "25. Michael Witmore – Second Call",
+      "after": "25. Michael Witmore – co-wrote Introduction; Second Call",
+      "reason": "Michael Witmore credited for co-writing the Introduction.",
+      "raised_by": "Daveed Benjamin",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 11:17 AM PT"
+    },
+    {
+      "part": "Introduction",
+      "document": "ML-Draft-026",
+      "before": "He was a systems thinker whose work anticipated the web, collaborative computing, and what we",
+      "after": "He was a systems thinker whose work anticipated the Web, collaborative computing, and what we",
+      "reason": "The chapter capitalizes the noun \"the Web\" everywhere else.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "Introduction",
+      "document": "ML-Draft-026",
+      "before": "through the first generation Meta-Layer Initiative site",
+      "after": "through the first-generation Meta-Layer Initiative site",
+      "reason": "Compound modifier before a noun needs a hyphen.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "Introduction",
+      "document": "ML-Draft-026",
+      "before": "a *context package*: a well-formed, referencable body of accumulated information about",
+      "after": "a *context package*: a well-formed, referenceable body of accumulated information about",
+      "reason": "Misspelling; DP22 has \"referenceable\".",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "Rights",
+      "document": "ML-Draft-058",
+      "before": "*Proposed chapter for Version 1.1 of The Layered Web, placed after the Introduction and before DP1. Draft r00, open for community review.*",
+      "after": "",
+      "reason": "Removed the draft note under the title.",
+      "raised_by": "Claude (own check); Leandra Preston (review comment)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 9:54 AM PT"
+    },
+    {
+      "part": "Rights",
+      "document": "ML-Draft-058",
+      "before": "quoted from its approved text on the Interface Governance Hub.",
+      "after": "quoted from the draft text on the Interface Governance Hub as of December 31, 2026.",
+      "reason": "Note 2: the Charter is a draft, as the Introduction says.",
+      "raised_by": "Leandra Preston (review comment)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 10:16 AM PT"
+    },
+    {
+      "part": "Rights",
+      "document": "ML-Draft-058",
+      "before": "in the approved Version 1.0 text on the Interface Governance Hub.",
+      "after": "in Version 1.1.",
+      "reason": "Note 3: section references follow Version 1.1.",
+      "raised_by": "Leandra Preston (review comment)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 10:16 AM PT"
+    },
+    {
+      "part": "Rights",
+      "document": "ML-Draft-058",
+      "before": "- **Adopted changes enter an edition.** A change takes effect",
+      "after": "- **Adopted changes enter an edition.** This chapter has no co-editors, so the Steering Committee gives the final approval. A change takes effect",
+      "reason": "Section 6: who gives the final approval.",
+      "raised_by": "Leandra Preston (review comment)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 10:16 AM PT"
+    },
+    {
+      "part": "Rights",
+      "document": "ML-Draft-058",
+      "before": "DP1 §4 and §7.4",
+      "after": "DP1, Sections 4 and 7.4",
+      "reason": "Section references written as in the DP chapters, in all 139 places. Note 3 no longer mentions the sign.",
+      "raised_by": "Daveed Benjamin",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:10 PM PT"
+    },
+    {
+      "part": "Rights",
+      "document": "ML-Draft-058",
+      "before": "chapter are not granted by a platform, a foundation or this book. No layer built over the",
+      "after": "chapter are not granted by a platform, a foundation, or this book. No layer built over the",
+      "reason": "Serial comma missing in a three-item list.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "Rights",
+      "document": "ML-Draft-058",
+      "before": "people meet content, each other and agents falls",
+      "after": "people meet content, each other, and agents falls",
+      "reason": "Serial comma missing in a three-item list.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "Rights",
+      "document": "ML-Draft-058",
+      "before": "what these spaces are for. The desirable properties that follow explain how they can be built",
+      "after": "what these spaces are for. The Desirable Properties that follow explain how they can be built",
+      "reason": "Defined term is capitalized everywhere else in the chapter.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "Rights",
+      "document": "ML-Draft-058",
+      "before": "is a real person in good standing\" or \"you fully",
+      "after": "is a real person in good standing,\" or \"you fully",
+      "reason": "Serial comma missing in a list of three quoted statements.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "Rights",
+      "document": "ML-Draft-058",
+      "before": "which purposes your data serves, who processes it and when it expires. You can participate through personas,",
+      "after": "which purposes your data serves, who processes it, and when it expires. You can participate through personas,",
+      "reason": "Serial comma missing in a three-item list.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "Rights",
+      "document": "ML-Draft-058",
+      "before": "You can leave a system \"with identity, history, balances, and rights intact\" (DP7).",
+      "after": "You can leave a system with your \"identity, history, balances, and rights intact\" (DP7).",
+      "reason": "DP7, Section 9.8, reads \"their identity, history, balances, and rights intact\", so \"with\" was not part of the quotation.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "Rights",
+      "document": "ML-Draft-058",
+      "before": "outputs shaped by engagement or retention goals are labelled. Agents are contained so they",
+      "after": "outputs shaped by engagement or retention goals are labeled. Agents are contained so they",
+      "reason": "American spelling, as the rest of the book.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "Rights",
+      "document": "ML-Draft-058",
+      "before": "3.6, and 5.12 (incentive disclosure, labelling of engagement-optimized outputs); DP13, Sections 4 and",
+      "after": "3.6, and 5.12 (incentive disclosure, labeling of engagement-optimized outputs); DP13, Sections 4 and",
+      "reason": "American spelling, as the rest of the book.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "Rights",
+      "document": "ML-Draft-058",
+      "before": "translation, a move between systems) the loss is signalled rather than hidden. Context is also",
+      "after": "translation, a move between systems) the loss is signaled rather than hidden. Context is also",
+      "reason": "American spelling, as the rest of the book.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "Rights",
+      "document": "ML-Draft-058",
+      "before": "5.13 (reputation as contextual memory; signalling degradation); DP22, Section 5.2 (context collapse",
+      "after": "5.13 (reputation as contextual memory; signaling degradation); DP22, Section 5.2 (context collapse",
+      "reason": "American spelling, as the rest of the book.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "Rights",
+      "document": "ML-Draft-058",
+      "before": "system behavior.\" In practice: AI-originated content and actions are labelled; you can see which agents",
+      "after": "system behavior.\" In practice: AI-originated content and actions are labeled; you can see which agents",
+      "reason": "American spelling, as the rest of the book.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "Rights",
+      "document": "ML-Draft-058",
+      "before": "9.8 and 12.1 (reconstructable governance; labelled AI content); DP11, Section 10.7 (the constitution",
+      "after": "9.8 and 12.1 (reconstructable governance; labeled AI content); DP11, Section 10.7 (the constitution",
+      "reason": "American spelling, as the rest of the book.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "Rights",
+      "document": "ML-Draft-058",
+      "before": "**Above the page.** Chapter 12 modelled free speech on the First Amendment of",
+      "after": "**Above the page.** Chapter 12 modeled free speech on the First Amendment of",
+      "reason": "American spelling, as the rest of the book.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "Rights",
+      "document": "ML-Draft-058",
+      "before": "is a matter of transparency (section 3.7), not a right. Should communities",
+      "after": "is a matter of transparency (Section 3.7), not a right. Should communities",
+      "reason": "Section reference in running text takes a capital S.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "Rights",
+      "document": "ML-Draft-058",
+      "before": "the 16 November and 23 November 2026 listening-session",
+      "after": "the November 16 and November 23, 2026, listening-session",
+      "reason": "Date format differs from Note 2 (\"December 31, 2026\") and from the edition page.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP1",
+      "document": "ML-Draft-008",
+      "before": "and each reappears as a testable condition under Section 19.",
+      "after": "and most reappear as testable conditions under Section 19.",
+      "reason": "Section 19 has conditions for continuity, replay, Sybil resistance, lineage, and responsibility, but none for semantic drift (8.5) or governance drift (12.3-12.4), so 'each' is not true.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP1",
+      "document": "ML-Draft-008",
+      "before": "system layer** carries continuity, integrity, non-transferability, sybil resistance, cross-context semantics, and lineage across",
+      "after": "system layer** carries continuity, integrity, non-transferability, Sybil resistance, cross-context semantics, and lineage across",
+      "reason": "\"Sybil\" is capitalized elsewhere in the book.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP1",
+      "document": "ML-Draft-008",
+      "before": "### 7.5 Privacy-preserving community discovery",
+      "after": "### 7.5 Privacy-Preserving Community Discovery",
+      "reason": "Other subsection headings in DP1 use title case.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP1",
+      "document": "ML-Draft-008",
+      "before": "A failure mode is **sybil saturation**, where large numbers of coordinated",
+      "after": "A failure mode is **Sybil saturation**, where large numbers of coordinated",
+      "reason": "\"Sybil\" is capitalized elsewhere in the book.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP1",
+      "document": "ML-Draft-008",
+      "before": "### 13.1 Reference implementation example: PDP-Connect (PDPP)",
+      "after": "### 13.1 Reference Implementation Example: PDP-Connect (PDPP)",
+      "reason": "Other subsection headings in DP1 use title case (the same heading is sentence case in other chapters).",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP1",
+      "document": "ML-Draft-008",
+      "before": "one workable form of cross-zone identity signalling under DP1, Section 8.5.",
+      "after": "one workable form of cross-zone identity signaling under DP1, Section 8.5.",
+      "reason": "American spelling; the chapter uses 'signaling' and 'signaled' elsewhere.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP1",
+      "document": "ML-Draft-008",
+      "before": "date windows) correspond to DP1's resistance to sybil and coordinated overreach by bounding what",
+      "after": "date windows) correspond to DP1's resistance to Sybil and coordinated overreach by bounding what",
+      "reason": "\"Sybil\" is capitalized elsewhere in the book.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP1",
+      "document": "ML-Draft-008",
+      "before": "**DP6** and **DP9** depend on anti-replay and sybil resistance, because value transfer and contribution",
+      "after": "**DP6** and **DP9** depend on anti-replay and Sybil resistance, because value transfer and contribution",
+      "reason": "\"Sybil\" is capitalized elsewhere in the book.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP1",
+      "document": "ML-Draft-008",
+      "before": "Failure mode: sybil saturation overwhelming incentives, governance, or visibility.",
+      "after": "Failure mode: Sybil saturation overwhelming incentives, governance, or visibility.",
+      "reason": "\"Sybil\" is capitalized elsewhere in the book.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP1",
+      "document": "ML-Draft-008",
+      "before": "that omit continuity, attribution, anti-replay guarantees, or sybil resistance SHOULD NOT be considered aligned",
+      "after": "that omit continuity, attribution, anti-replay guarantees, or Sybil resistance SHOULD NOT be considered aligned",
+      "reason": "\"Sybil\" is capitalized elsewhere in the book.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP1",
+      "document": "ML-Draft-008",
+      "before": "context exchange and agent coordination, such as Model Context Protocols (MCP), may offer useful design patterns for",
+      "after": "context exchange and agent coordination, such as the Model Context Protocol (MCP), may offer useful design patterns for",
+      "reason": "MCP is one named standard, and the chapter's own Glossary gives it in the singular.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP1",
+      "document": "ML-Draft-008",
+      "before": "19, including adversarial scenarios for replay, sybil saturation, and lineage loss",
+      "after": "19, including adversarial scenarios for replay, Sybil saturation, and lineage loss",
+      "reason": "\"Sybil\" is capitalized elsewhere in the book.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP2",
+      "document": "ML-Draft-009",
+      "before": "describes the shared-interface pattern, and DP24 (Section 7) sets the rules clients follow for this shared",
+      "after": "describes the shared-interface pattern, and DP24, Section 7, sets the rules clients follow for this shared",
+      "reason": "The book's form for section references; the target is correct.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP2",
+      "document": "ML-Draft-009",
+      "before": "Focus modes (8.4) govern when a participant is interrupted.",
+      "after": "Focus modes (Section 8.4) govern when a participant is interrupted.",
+      "reason": "The book's form for section references; the target is correct.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP2",
+      "document": "ML-Draft-009",
+      "before": "adaptation is logged, explained, and reversible (9.3, 9.6).",
+      "after": "adaptation is logged, explained, and reversible (Sections 9.3 and 9.6).",
+      "reason": "The book's form for section references; the targets are correct.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP2",
+      "document": "ML-Draft-009",
+      "before": "which rule hid it and the classifier's confidence",
+      "after": "which rule hid it, and the classifier's confidence",
+      "reason": "Missing serial comma.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP3",
+      "document": "ML-Draft-010",
+      "before": "### 5.1 Governance Layer: Execution, Memory, and Control",
+      "after": "### 5.1 Governance layer: execution, memory, and control",
+      "reason": "Every other subsection heading in DP3 is sentence case.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP3",
+      "document": "ML-Draft-010",
+      "before": "Communities have consistently requested this (see *Community Signals Informing DP3*), and it directly counters silent",
+      "after": "Communities have consistently requested this (see Section 9), and it directly counters silent",
+      "reason": "The book's form for section references; Section 9 is that section and lists the demand for term limits and rotation.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP4",
+      "document": "ML-Draft-011",
+      "before": "Example: A team's calls are transcribed, and assistants on",
+      "after": "**Example:** A team's calls are transcribed, and assistants on",
+      "reason": "Every other example label in the chapter is bold; this one is plain text.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP5",
+      "document": "ML-Draft-012",
+      "before": "Example:\n\n- `shiftshapr.web4`",
+      "after": "Examples:\n\n- `shiftshapr.web4`",
+      "reason": "The lead-in is singular but three examples follow.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP5",
+      "document": "ML-Draft-012",
+      "before": "### 22.6 Human-readable vs machine-secure naming",
+      "after": "### 22.6 Human-readable vs. machine-secure naming",
+      "reason": "\"vs.\" takes a period in the rest of the book.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP6",
+      "document": "ML-Draft-013",
+      "before": "agent-mediated and community commerce accountable. Anti-replay and sybil resistance matter most where value moves:",
+      "after": "agent-mediated and community commerce accountable. Anti-replay and Sybil resistance matter most where value moves:",
+      "reason": "\"Sybil\" is capitalized elsewhere in the book.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP7",
+      "document": "ML-Draft-014",
+      "before": "A failure mode is linkage attack, where cross-system data enables reconstruction of",
+      "after": "A failure mode is the linkage attack, where cross-system data enables reconstruction of",
+      "reason": "Missing article before a countable noun.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP7",
+      "document": "ML-Draft-014",
+      "before": "and terms of service shape inbound vs outbound flows",
+      "after": "and terms of service shape inbound vs. outbound flows",
+      "reason": "\"vs.\" takes a period in the rest of the book.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP7",
+      "document": "ML-Draft-014",
+      "before": "or friction are applied to export vs import paths",
+      "after": "or friction are applied to export vs. import paths",
+      "reason": "\"vs.\" takes a period in the rest of the book.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP7",
+      "document": "ML-Draft-014",
+      "before": "DP24 (Section 7) calls this tray a shared launcher and sets",
+      "after": "DP24, Section 7, calls this tray a shared launcher and sets",
+      "reason": "Book style is 'DP4, Section 5.1', without parentheses around the section; the reference itself is correct.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP7",
+      "document": "ML-Draft-014",
+      "before": "This section describes the pattern; DP24 (Section 18) makes registering with a shared launcher a",
+      "after": "This section describes the pattern; DP24, Section 18, makes registering with a shared launcher a",
+      "reason": "Book style is 'DP4, Section 5.1', without parentheses around the section; the reference itself is correct.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP7",
+      "document": "ML-Draft-014",
+      "before": "The interface contract under DP7, Section 10, separates",
+      "after": "The interface contract under DP7, Section 12.9, separates",
+      "reason": "Section 10 is the list this sentence sits in. Section 12.9 defines the interface contract.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP8",
+      "document": "ML-Draft-015",
+      "before": "- **amplification spoofing**: automation or sybil identities drive high-impact reach",
+      "after": "- **amplification spoofing**: automation or Sybil identities drive high-impact reach",
+      "reason": "The chapter capitalizes Sybil elsewhere (Sections 3.2 and 18.2 and the Glossary).",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP8",
+      "document": "ML-Draft-015",
+      "before": "Amplification and governance votes MUST resist sybil and automation dominance.",
+      "after": "Amplification and governance votes MUST resist Sybil and automation dominance.",
+      "reason": "Same capitalization fix as Section 3.1.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP8",
+      "document": "ML-Draft-015",
+      "before": "resolve via declared precedence (or fall back to stricter rule wins).",
+      "after": "resolve via declared precedence (or fall back to the stricter rule).",
+      "reason": "Ungrammatical as written.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP8",
+      "document": "ML-Draft-015",
+      "before": "are most legible and safe (stricter-wins vs user-selected vs negotiated)?",
+      "after": "are most legible and safe (stricter-wins vs. user-selected vs. negotiated)?",
+      "reason": "\"vs.\" takes a period in the rest of the book.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP8",
+      "document": "ML-Draft-015",
+      "before": "### 17.2 Reputation Portability vs Context (DP2, DP8)",
+      "after": "### 17.2 Reputation Portability vs. Context (DP2, DP8)",
+      "reason": "\"vs.\" takes a period in the rest of the book.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP8",
+      "document": "ML-Draft-015",
+      "before": "How to prevent semantic drift across implementations?",
+      "after": "How can semantic drift be prevented across implementations?",
+      "reason": "Sentence fragment punctuated as a question; the other questions in the list are complete.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP8",
+      "document": "ML-Draft-015",
+      "before": "Explicit signaling of **what is preserved vs degraded** during transfer",
+      "after": "Explicit signaling of **what is preserved vs. degraded** during transfer",
+      "reason": "\"vs.\" takes a period in the rest of the book.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP9",
+      "document": "ML-Draft-016",
+      "before": "is weak, predictable failures follow: burnout maintainers, underfunded commons, predatory grant programs,",
+      "after": "is weak, predictable failures follow: burned-out maintainers, underfunded commons, predatory grant programs,",
+      "reason": "\"Burnout\" is a noun; the adjective is needed.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP9",
+      "document": "ML-Draft-016",
+      "before": "the same participants Section 3.9 aims to include",
+      "after": "including the global majority builders described in Section 3.9",
+      "reason": "Section 3.9 describes a bias against these builders; it does not set out to include anyone.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP9",
+      "document": "ML-Draft-016",
+      "before": "access does not depend on language, timezone, or insider familiarity (DP10).",
+      "after": "access does not depend on language, time zone, or insider familiarity (DP10).",
+      "reason": "Two words; DP3 and DP18 use \"time zone\".",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP10",
+      "document": "ML-Draft-017",
+      "before": "displayed over web content that adds notes and context., and that a zone is a community",
+      "after": "displayed over web content that adds notes and context, and that a zone is a community",
+      "reason": "Stray period before the comma, mid-sentence in the chapter's opening example.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP10",
+      "document": "ML-Draft-017",
+      "before": "- meta-layer",
+      "after": "- Meta-Layer",
+      "reason": "The other terms in this list are capitalized, and the book writes \"Meta-Layer\".",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP11",
+      "document": "ML-Draft-002",
+      "before": "with access to the full text (Sections 5.12 and 6)",
+      "after": "with access to the full text (Sections 3.9 and 6)",
+      "reason": "Section 5.12 is about disclosing incentives. Section 3.9 is the one on rules that are not visible.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP12",
+      "document": "ML-Draft-003",
+      "before": "(local vs global, community vs platform, safety vs expression)",
+      "after": "(local vs. global, community vs. platform, safety vs. expression)",
+      "reason": "American style takes a period in \"vs.\", as in DP14–DP17; dp07 and dp08 also have a few without it.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP12",
+      "document": "ML-Draft-003",
+      "before": "consideration, authorized response, and revision (Sections 5.4, 10.7–10.9 and 16)",
+      "after": "consideration, authorized response, and revision (Sections 5.4, 10.7–10.9, and 16)",
+      "reason": "Missing serial comma in a three-item section list.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP13",
+      "document": "ML-Draft-004",
+      "before": "are permitted both within and from within the environment",
+      "after": "are permitted within the environment",
+      "reason": "\"Both within and from within\" is garbled and repeats itself.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP13",
+      "document": "ML-Draft-004",
+      "before": "Example (emerging standard): The Workload Authorization Grant (WAG), an open,",
+      "after": "**Example (emerging standard):** The Workload Authorization Grant (WAG), an open,",
+      "reason": "Every other example label in the chapter is bold; this one lost its markers.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP14",
+      "document": "ML-Draft-018",
+      "before": "provenance requirements this metadata supports are defined in DP15 (Sections 5.4 and 14.7).",
+      "after": "provenance requirements this metadata supports are defined in DP15, Sections 5.4 and 14.7.",
+      "reason": "Book style is \"DP15, Section N\"; both target sections do cover AI output provenance and labeling.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP14",
+      "document": "ML-Draft-018",
+      "before": "propagation discipline of DP4 (Section 5.5); an open",
+      "after": "propagation discipline of DP4, Section 5.5; an open",
+      "reason": "Book style is \"DP4, Section 5.5\"; the target section is correct.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP15",
+      "document": "ML-Draft-019",
+      "before": "as Section 12.10 allows",
+      "after": "as Section 14.10 allows",
+      "reason": "6.7: the reference to the Independence condition is Section 14.10.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 9:54 AM PT"
+    },
+    {
+      "part": "DP15",
+      "document": "ML-Draft-019",
+      "before": "attempt to hack, deceive, break in: compromising",
+      "after": "attempt to hack, deceive, or break in: compromising",
+      "reason": "The conjunction is missing from the three-item series.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP16",
+      "document": "ML-Draft-020",
+      "before": "Clear distinction between research, prototype, pilot, production, and scaled systems, with",
+      "after": "Roadmaps draw a clear distinction between research, prototype, pilot, production, and scaled systems, with",
+      "reason": "The sentence has no verb; every other Section 5 mechanism opens with a full sentence.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP16",
+      "document": "ML-Draft-020",
+      "before": "who is affected, and where material, triggers",
+      "after": "who is affected, and, where material, triggers",
+      "reason": "The inserted phrase \"where material\" has a closing comma but no opening one, so the sentence misreads.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP16",
+      "document": "ML-Draft-020",
+      "before": "**AI capability boundaries**: Clear labelling of whether an AI capability is",
+      "after": "**AI capability boundaries**: Clear labeling of whether an AI capability is",
+      "reason": "American spelling.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP16",
+      "document": "ML-Draft-020",
+      "before": "A measure of how reliably dependencies labelled as under the team's control really",
+      "after": "A measure of how reliably dependencies labeled as under the team's control really",
+      "reason": "American spelling.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP16",
+      "document": "ML-Draft-020",
+      "before": "A measure of how often work labelled as committed or funded actually had",
+      "after": "A measure of how often work labeled as committed or funded actually had",
+      "reason": "American spelling.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP17",
+      "document": "ML-Draft-021",
+      "before": "not the size of its financial holding (7.2).",
+      "after": "not the size of its financial holding (Section 7.2).",
+      "reason": "Reference lacks the word \"Section\"; the target is right (7.2 Governance separation: holdings must not silently convert into governance authority).",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP17",
+      "document": "ML-Draft-021",
+      "before": "reduce the equal say in DP3 Section 5.11.",
+      "after": "reduce the equal say in DP3, Section 5.11.",
+      "reason": "The book's form has a comma; the target is right (DP3, Section 5.11 requires an equal say in shared spaces).",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP18",
+      "document": "ML-Draft-022",
+      "before": "- Are coordinated attacks, sybil behavior, and reputation farming mitigated?",
+      "after": "- Are coordinated attacks, Sybil behavior, and reputation farming mitigated?",
+      "reason": "\"Sybil\" is capitalized elsewhere in the book.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP18",
+      "document": "ML-Draft-022",
+      "before": "DP18 depends on accountable identity to prevent sybil abuse, retaliation, and reputation laundering. DP1",
+      "after": "DP18 depends on accountable identity to prevent Sybil abuse, retaliation, and reputation laundering. DP1",
+      "reason": "\"Sybil\" is capitalized elsewhere in the book.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP18",
+      "document": "ML-Draft-022",
+      "before": "- protection against sybil attacks, brigading, and reputation farming",
+      "after": "- protection against Sybil attacks, brigading, and reputation farming",
+      "reason": "\"Sybil\" is capitalized elsewhere in the book.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP18",
+      "document": "ML-Draft-022",
+      "before": "- validated protections against gaming, sybil attacks, and amplification loops",
+      "after": "- validated protections against gaming, Sybil attacks, and amplification loops",
+      "reason": "\"Sybil\" is capitalized elsewhere in the book.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP19",
+      "document": "ML-Draft-023",
+      "before": "learning opportunities, and where appropriate, compensation",
+      "after": "learning opportunities, and, where appropriate, compensation",
+      "reason": "The parenthetical \"where appropriate\" has only its closing comma.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP19",
+      "document": "ML-Draft-023",
+      "before": "members could spend mentoring newcomers. See also: Spammy bounty dynamics.",
+      "after": "members could spend mentoring newcomers. *See also:* Spammy bounty dynamics.",
+      "reason": "\"See also:\" is italic in every other Glossary entry in the book.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP20",
+      "document": "ML-Draft-024",
+      "before": "matters:** DP3 adaptive governance and DP12 dialectic must resist ossified capture.",
+      "after": "matters:** DP3 adaptive governance and DP12 contestation must resist ossified capture.",
+      "reason": "DP12 never uses \"dialectic\"; its Section 5.4 is about contestation.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP20",
+      "document": "ML-Draft-024",
+      "before": "- DP5–DP7 enable portability of identity, assets, and ownership",
+      "after": "- DP5 and DP7 enable portability of identity, assets, and ownership",
+      "reason": "The range takes in DP6, which the next bullet covers separately.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP20",
+      "document": "ML-Draft-024",
+      "before": "**Provenance records**: Records of who asserted what, when and on what basis, so each assertion in a",
+      "after": "**Provenance records**: Records of who asserted what, when, and on what basis, so each assertion in a",
+      "reason": "Serial comma missing; Section 10.1 has it in the same phrase.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP21",
+      "document": "ML-Draft-025",
+      "before": "a system's messages appear inclusive to many people but quietly deliver an asynchronous response, giving people who rely on assistive technologies a poorer experience",
+      "after": "a system appears inclusive but quietly gives people who rely on assistive technologies a poorer experience",
+      "reason": "\"Asynchronous response\" does not fit; Section 3.2 defines this as a quietly degraded experience, not a timing problem.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP21",
+      "document": "ML-Draft-025",
+      "before": "provide an AI agent method for rerouting to a more robust method that allows",
+      "after": "provide the AI agent with a way to reroute to a more robust method that allows",
+      "reason": "Garbled grammar (\"provide an AI agent method for rerouting to a more robust method\").",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP21",
+      "document": "ML-Draft-025",
+      "before": "**Ambient manipulation**: Intentional Influence on participants through ambient cues, such as",
+      "after": "**Ambient manipulation**: Intentional influence on participants through ambient cues, such as",
+      "reason": "Stray capital.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP21",
+      "document": "ML-Draft-025",
+      "before": "do not consciously notice.  Use of ambient cues (including lighting, sound, haptic, or notification) must be acknowledged by an agent or platform provider.  Can be utilized but only if disclosed to a person and that person opts-in to receive.",
+      "after": "do not consciously notice. Use of ambient cues (including lighting, sound, haptic, or notification cues) must be acknowledged by an agent or platform provider. Such cues can be used only if they are disclosed to a person and that person opts in to receive them.",
+      "reason": "The last sentence has no subject and no object.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP21",
+      "document": "ML-Draft-025",
+      "before": "across modalities, so each tells a slightly different story A person must be able to identify",
+      "after": "across modalities, so each tells a slightly different story. A person must be able to identify",
+      "reason": "Missing period between sentences.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP21",
+      "document": "ML-Draft-025",
+      "before": "governance action they is likely missing the complete information (due to a connectivity issue or missing authentication etc.)  when full modality support is unavailable and offering",
+      "after": "governance action is likely missing complete information (due to a connectivity issue, missing authentication, etc.) when full modality support is unavailable, and offering",
+      "reason": "Garbled grammar (\"they is likely missing\") and a double space.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP21",
+      "document": "ML-Draft-025",
+      "before": "vendors of an end-user's devices (headset, smartphone, tablet, laptop)  or platform operators",
+      "after": "vendors of an end user's devices (headset, smartphone, tablet, or laptop) or by platform operators",
+      "reason": "Double space, wrongly hyphenated noun, and a list without its conjunction.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP21",
+      "document": "ML-Draft-025",
+      "before": "of sync, so a participant sees one state, hears another and acts on outdated information, and the",
+      "after": "of sync, so a participant sees one state, hears another, and acts on outdated information, and the",
+      "reason": "Serial comma missing; Section 3.10 has it.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP21",
+      "document": "ML-Draft-025",
+      "before": "**Modality silos**: Interface modes, such as voice, AR or text, that have grown into separate ecosystems,",
+      "after": "**Modality silos**: Interface modes, such as voice, AR, or text, that have grown into separate ecosystems,",
+      "reason": "Serial comma missing.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP21",
+      "document": "ML-Draft-025",
+      "before": "permissions, affordances and governance assumptions. While",
+      "after": "permissions, affordances, and governance assumptions. While",
+      "reason": "Serial comma missing; Section 3.1 has it in the same phrase.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP21",
+      "document": "ML-Draft-025",
+      "before": "governance assumptions. While these modes will exist in some or fashion, DP21 requires that they specifically",
+      "after": "governance assumptions. While these modes will exist in some form or fashion, DP21 requires that they specifically",
+      "reason": "Missing word.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP21",
+      "document": "ML-Draft-025",
+      "before": "for example a minor caution in one modality (e.g. a lower-third text-based message)  or AR experience",
+      "after": "for example, a minor caution in one modality (e.g., a lower-third text-based message) or AR experience",
+      "reason": "Double space and missing commas after \"for example\" and \"e.g.\".",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP21",
+      "document": "ML-Draft-025",
+      "before": "the choice of refusing the collection and storage for re-use.",
+      "after": "the choice of refusing the collection and storage for reuse.",
+      "reason": "The same sentence says \"reuses\" without a hyphen.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP21",
+      "document": "ML-Draft-025",
+      "before": "linear statements and drops, without notifying the recipient that some context is missing or the source is not verified, without providing recourse e.g. shift to a different modality.",
+      "after": "linear statements and drops context, without notifying the recipient that some context is missing or the source is not verified, and without providing recourse, e.g., a shift to a different modality.",
+      "reason": "\"Drops\" has no object and the sentence is garbled.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP23",
+      "document": "ML-Draft-030",
+      "before": "- Separate interface, contribution, and reading language",
+      "after": "- Separate interface, contribution, and reading languages",
+      "reason": "Three separate settings (Section 6.1), so the noun must be plural, as in 'supported contribution and reading languages' (Section 16.1).",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP24",
+      "document": "ML-Draft-056",
+      "before": "contestability rules as security advisories (Section 5.8)",
+      "after": "contestability rules as security advisories (Sections 5.8 and 11)",
+      "reason": "The rule that advisories can be contested is in Section 11.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP24",
+      "document": "ML-Draft-056",
+      "before": "security review, or advisories, and uses it to favour itself over participants or competitors.",
+      "after": "security review, or advisories, and uses it to favor itself over participants or competitors.",
+      "reason": "American spelling, as the rest of the book.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "Applications",
+      "document": "ML-Draft-060",
+      "before": "make informed decisions, and solve future challenges?",
+      "after": "make informed decisions, and solve future challenges?\n\nCommunities should also count the time and money spent setting up, maintaining, and moderating the system, and check whether it removed work or moved it onto unpaid community members.",
+      "reason": "5.3: count the costs of running the system.",
+      "raised_by": "Alex Payton (review comment)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 9:54 AM PT"
+    },
+    {
+      "part": "Applications",
+      "document": "ML-Draft-060",
+      "before": "*Added in Version 1.1 of The Layered Web as its closing chapter, after DP24. The community voted for this chapter on the 30 November 2026 ballot (24 to 0; results read out on 7 December), and the Version 1.1 steering committee approved its text.*",
+      "after": "",
+      "reason": "Opening note removed.",
+      "raised_by": "Daveed Benjamin",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 1:48 PM PT"
+    },
+    {
+      "part": "Applications",
+      "document": "ML-Draft-060",
+      "before": "each proposed or presented in the community's sessions. It traces which properties each one draws on, how they combine, and what each still leaves open. On 30 November the community voted",
+      "after": "each proposed or presented by members of the community. It traces which properties each one draws on and how they combine. In November 2026 the community voted",
+      "reason": "Purpose: no session reference; not every application has open questions now.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 1:48 PM PT"
+    },
+    {
+      "part": "Applications",
+      "document": "ML-Draft-060",
+      "before": "- **Open questions**: what its proposer has asked, or what the chapters it relies on leave open.",
+      "after": "- **Open questions**: what its proposer still asks the community, if anything.",
+      "reason": "1.3: matches the applications as they now stand.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 1:48 PM PT"
+    },
+    {
+      "part": "Applications",
+      "document": "ML-Draft-060",
+      "before": "The open questions come only from the proposer's own words or from the text of the Desirable Properties. This",
+      "after": "The open questions come only from the proposer's own words. This",
+      "reason": "1.3: same reason.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 1:48 PM PT"
+    },
+    {
+      "part": "Applications",
+      "document": "ML-Draft-060",
+      "before": "### **2.6 Open Questions**\n\n- DP19 asks whether Metaweb, Overweb, and related terms are clearly distinguished. The book's glossary defines each, but readers may still meet the names used loosely.\n- DP24 §19 asks: \"Should the Meta-Layer honor a signal from a site that does not want to be annotated, and if so, which signal, and with what exceptions?\" The answer decides how far any layer above the page can reach.",
+      "after": "",
+      "reason": "2.6 Open Questions removed: DP24 already asks one of its two questions, and the other is a small naming point.",
+      "raised_by": "Daveed Benjamin",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 1:48 PM PT"
+    },
+    {
+      "part": "Applications",
+      "document": "ML-Draft-060",
+      "before": "The opening statement of the 7 December session put the cost plainly: a claim",
+      "after": "The cost is plain: a claim",
+      "reason": "3.1: no session reference.",
+      "raised_by": "Daveed Benjamin",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 1:48 PM PT"
+    },
+    {
+      "part": "Applications",
+      "document": "ML-Draft-060",
+      "before": "### **3.5 Open Questions**\n\n- The same DP24 §19 question applies here: whether notes may be anchored on a page whose site has signalled that it does not want to be annotated.\n- In the 7 December session, participants asked for a place where people can say what they are working on. Whether that belongs in an application like this, or elsewhere, was left open.",
+      "after": "",
+      "reason": "3.5 Open Questions removed.",
+      "raised_by": "Daveed Benjamin",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 1:48 PM PT"
+    },
+    {
+      "part": "Applications",
+      "document": "ML-Draft-060",
+      "before": "*Proposed as a case study by Micah Nyatindo (30 November and 7 December 2026).*",
+      "after": "",
+      "reason": "Note on Micah Nyatindo's proposal removed.",
+      "raised_by": "Daveed Benjamin",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 1:48 PM PT"
+    },
+    {
+      "part": "Applications",
+      "document": "ML-Draft-060",
+      "before": "*Proposed by Laura Del Campo as an insert to DP12, under this title (October 2026). In the 30 November session she described it as \"a community outreach program where we turn these principles into practice and actually put them into action.\"*",
+      "after": "",
+      "reason": "Note on Laura Del Campo's proposal removed.",
+      "raised_by": "Daveed Benjamin",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 1:48 PM PT"
+    },
+    {
+      "part": "Applications",
+      "document": "ML-Draft-060",
+      "before": "Reviewing this section in December 2026, Laura Del Campo named",
+      "after": "Laura Del Campo later named",
+      "reason": "5.5: no review date.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 1:48 PM PT"
+    },
+    {
+      "part": "Applications",
+      "document": "ML-Draft-060",
+      "before": "quote its proposer for the problem and the open questions,",
+      "after": "quote its proposer for the problem and any open questions,",
+      "reason": "Section 7: not every application has open questions.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 1:48 PM PT"
+    },
+    {
+      "part": "Applications",
+      "document": "ML-Draft-060",
+      "before": "1. The 30 November ballot question read:",
+      "after": "1. The question on the community ballot of 30 November 2026 read:",
+      "reason": "Note 1: explains itself.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 1:48 PM PT"
+    },
+    {
+      "part": "Applications",
+      "document": "ML-Draft-060",
+      "before": "It passed 24 to 0. The results were read out at the 7 December session.",
+      "after": "It passed 24 to 0.",
+      "reason": "Note 1: no session reference.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 1:48 PM PT"
+    },
+    {
+      "part": "Applications",
+      "document": "ML-Draft-060",
+      "before": "are from the session transcripts of 30 November (his presentation of Early Warning) and 7 December (his proposal of it as a case study).",
+      "after": "are from the transcripts of the community's online sessions on 30 November 2026 (his presentation of Early Warning) and 7 December 2026 (his proposal of it as a case study).",
+      "reason": "Note 2: explains what the sessions are.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 1:48 PM PT"
+    },
+    {
+      "part": "Applications",
+      "document": "ML-Draft-060",
+      "before": "(full text supplied by the author in December 2026), and from the 30 November session transcript.",
+      "after": "(full text supplied by the author in December 2026).",
+      "reason": "Note 3: the session quote is no longer in the chapter.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 1:48 PM PT"
+    },
+    {
+      "part": "Applications",
+      "document": "ML-Draft-060",
+      "before": "DP22 §7.1",
+      "after": "DP22, Section 7.1",
+      "reason": "Section references written as in the DP chapters, in 15 places.",
+      "raised_by": "Daveed Benjamin",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 1:48 PM PT"
+    },
+    {
+      "part": "Applications",
+      "document": "ML-Draft-060",
+      "before": "the threats it answers and the mechanisms that carry it",
+      "after": "the threats it answers, and the mechanisms that carry it",
+      "reason": "Serial comma missing in a three-item list.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "Applications",
+      "document": "ML-Draft-060",
+      "before": "the chapter the same way (section 7).",
+      "after": "the chapter the same way (Section 7).",
+      "reason": "Section reference in running text takes a capital S.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "Applications",
+      "document": "ML-Draft-060",
+      "before": "Overweb substrate. It comes first because the other three sit on it, and because the way it",
+      "after": "Overweb substrate. It comes first because the three applications sit on it, and because the way it",
+      "reason": "\"The other three\" makes the Overweb one of four, but the same paragraph says it is not one of the applications.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "Applications",
+      "document": "ML-Draft-060",
+      "before": "The Metaweb is the web as it becomes with a Meta-Layer above it:",
+      "after": "The Metaweb is the Web as it becomes with a Meta-Layer above it:",
+      "reason": "\"Web\" is capitalized elsewhere in the chapter (\"today's Web\") and in the Introduction glossary's identical definition.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "Applications",
+      "document": "ML-Draft-060",
+      "before": "*Figure: The DP-to-code circuit (section 2.3). Each step is published, and",
+      "after": "*Figure: The DP-to-code circuit (Section 2.3). Each step is published, and",
+      "reason": "Section reference in running text takes a capital S.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "Applications",
+      "document": "ML-Draft-060",
+      "before": "proposals in Version 1.1, including the one behind section 5, began this way.",
+      "after": "proposals in Version 1.1, including the one behind Section 5, began this way.",
+      "reason": "Section reference in running text takes a capital S.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "Applications",
+      "document": "ML-Draft-060",
+      "before": "live public source per country, clearly labelled as testing, with a small group.",
+      "after": "live public source per country, clearly labeled as testing, with a small group.",
+      "reason": "American spelling, as the rest of the book. Not inside a quotation.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "Applications",
+      "document": "ML-Draft-060",
+      "before": "These are Micah Nyatindo's questions to the community:",
+      "after": "These are Micah Nyatindo's questions to the community, and one request:",
+      "reason": "The fourth list item is a request for introductions, not a question, so it does not fit the lead-in.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "Applications",
+      "document": "ML-Draft-060",
+      "before": "with bounds), 10 (proposal, deliberation, ratification, appeal) and 16 (live governance pilots).",
+      "after": "with bounds), 10 (proposal, deliberation, ratification, appeal), and 16 (live governance pilots).",
+      "reason": "Serial comma missing in a list of three section numbers.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "Applications",
+      "document": "ML-Draft-060",
+      "before": "| DP2 Participant Agency | ● | ● | ● |",
+      "after": "| DP2 Participant Agency | ● | ● | |",
+      "reason": "The table marks DP2 for the civic prototype, but Section 5.5 (six named properties plus DP23 and DP14) never mentions it; remove the mark or add DP2 to Section 5.5.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "Applications",
+      "document": "ML-Draft-060",
+      "before": "| DP12 Community-based AI Governance | | | ● |",
+      "after": "| DP8 Collaborative Environment and Meta-Communities | ● | | |\n| DP12 Community-based AI Governance | | | ● |",
+      "reason": "Section 3.3 lists DP8 among the elements Canopi demonstrates, and the caption says the Canopi column shows them, but the table has no DP8 row.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "Applications",
+      "document": "ML-Draft-060",
+      "before": "freeze. A proposal should follow the shape in section 1.3, quote its proposer for the",
+      "after": "freeze. A proposal should follow the shape in Section 1.3, quote its proposer for the",
+      "reason": "Section reference in running text takes a capital S.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "Applications",
+      "document": "ML-Draft-060",
+      "before": "1. The question on the community ballot of 30 November 2026 read: \"Should the book add",
+      "after": "1. The question on the community ballot of November 30, 2026 read: \"Should the book add",
+      "reason": "Dates in the rest of the book are written \"December 31, 2026\".",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "Applications",
+      "document": "ML-Draft-060",
+      "before": "transcripts of the community's online sessions on 30 November 2026 (his presentation of Early Warning)",
+      "after": "transcripts of the community's online sessions on November 30, 2026 (his presentation of Early Warning)",
+      "reason": "Dates in the rest of the book are written \"December 31, 2026\".",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "Applications",
+      "document": "ML-Draft-060",
+      "before": "(his presentation of Early Warning) and 7 December 2026 (his proposal of it as",
+      "after": "(his presentation of Early Warning) and December 7, 2026 (his proposal of it as",
+      "reason": "Dates in the rest of the book are written \"December 31, 2026\".",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "Applications",
+      "document": "ML-Draft-060",
+      "before": "ROI,\" filed from the book on 22 October 2026 (full text supplied by the",
+      "after": "ROI,\" filed from the book on October 22, 2026 (full text supplied by the",
+      "reason": "Dates in the rest of the book are written \"December 31, 2026\".",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:51 PM PT"
     }
   ]
 }
