@@ -273,6 +273,16 @@
       "approved_at": "Dec 31, 10:16 AM PT"
     },
     {
+      "part": "Rights",
+      "document": "ML-Draft-058",
+      "before": "DP1 §4 and §7.4",
+      "after": "DP1, Sections 4 and 7.4",
+      "reason": "Section references written as in the DP chapters, in all 139 places. Note 3 no longer mentions the sign.",
+      "raised_by": "Daveed Benjamin",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 2:10 PM PT"
+    },
+    {
       "part": "DP15 Security and Provenance",
       "document": "ML-Draft-019",
       "before": "as Section 12.10 allows",
