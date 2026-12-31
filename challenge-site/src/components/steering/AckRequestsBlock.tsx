@@ -3,46 +3,28 @@ import type { AckRequestItem } from '@/lib/v11-front-matter-core';
 /**
  * Requests sent with the Acknowledgements request form, for steering members only (they hold private details, so
  * Gov Hub lists them to reviewers alone). Deciding stays on Gov Hub's review page; an accepted request stays here
- * until its change is in the text and the request is marked Done. A settled one is a record of what was done.
+ * until its change is in the text and the request is marked Done.
  */
 export default function AckRequestsBlock({ items, reviewUrl }: { items: AckRequestItem[]; reviewUrl: string }) {
-  const open = items.filter((r) => !r.outcome);
-  const settled = items.filter((r) => r.outcome);
+  if (!items.length) return null;
   return (
-    <>
-      {open.length ? (
-        <div className="mt-4 rounded-lg border border-amber-800/60 bg-amber-950/20 p-4">
-          <h3 className="text-base font-semibold text-amber-100">
-            Requests from the acknowledgements form ({open.length})
-          </h3>
-          <p className="mt-1 text-sm text-amber-100/80">
-            Only steering members see these. Decide each one on Gov Hub; once accepted, its change still has to be made
-            in the text above, and the request is marked Done when it is.
-          </p>
-          <ul className="mt-3 divide-y divide-amber-900/50">
-            {open.map((r) => (
-              <RequestRow key={r.id} r={r} />
-            ))}
-          </ul>
-          <a href={reviewUrl} className="mt-2 inline-block font-semibold text-cyan-300 underline hover:text-cyan-200">
-            Decide on Gov Hub
-          </a>
-        </div>
-      ) : null}
-      {settled.length ? (
-        <div className="mt-4 rounded-lg border border-slate-700 bg-slate-900/40 p-4">
-          <h3 className="text-base font-semibold text-slate-100">Settled acknowledgements requests</h3>
-          <p className="mt-1 text-sm text-slate-400">
-            A record of what was done. There is nothing to decide here. Only steering members see it.
-          </p>
-          <ul className="mt-3 divide-y divide-slate-800">
-            {settled.map((r) => (
-              <RequestRow key={r.id} r={r} />
-            ))}
-          </ul>
-        </div>
-      ) : null}
-    </>
+    <div className="mt-4 rounded-lg border border-amber-800/60 bg-amber-950/20 p-4">
+      <h3 className="text-base font-semibold text-amber-100">
+        Requests from the acknowledgements form ({items.length})
+      </h3>
+      <p className="mt-1 text-sm text-amber-100/80">
+        Only steering members see these. Decide each one on Gov Hub; once accepted, its change still has to be made in
+        the text above, and the request is marked Done when it is.
+      </p>
+      <ul className="mt-3 divide-y divide-amber-900/50">
+        {items.map((r) => (
+          <RequestRow key={r.id} r={r} />
+        ))}
+      </ul>
+      <a href={reviewUrl} className="mt-2 inline-block font-semibold text-cyan-300 underline hover:text-cyan-200">
+        Decide on Gov Hub
+      </a>
+    </div>
   );
 }
 
@@ -54,7 +36,7 @@ function RequestRow({ r }: { r: AckRequestItem }) {
         <span className="text-slate-400">
           {' '}
           · {r.kindLabel}
-          {r.currentName && r.requestedName && r.currentName !== r.requestedName && !r.outcome
+          {r.currentName && r.requestedName && r.currentName !== r.requestedName
             ? ` (listed now as ${r.currentName})`
             : ''}
           {' '}· {r.reference}
@@ -64,7 +46,7 @@ function RequestRow({ r }: { r: AckRequestItem }) {
             r.status === 'new' ? 'bg-amber-500/20 text-amber-200' : 'bg-emerald-500/20 text-emerald-200'
           }`}
         >
-          {r.outcome ? 'Settled' : r.status === 'new' ? 'Needs a decision' : 'Accepted, not in the text yet'}
+          {r.status === 'new' ? 'Needs a decision' : 'Accepted, not in the text yet'}
         </span>
       </p>
       {r.callForInput || r.targetList ? (
@@ -79,22 +61,6 @@ function RequestRow({ r }: { r: AckRequestItem }) {
         </a>
       ) : null}
       {r.nextStep ? <p className="mt-1 text-xs text-slate-400">Next step: {r.nextStep}</p> : null}
-      {r.outcome ? (
-        <div className="mt-2 text-slate-200">
-          <p className="font-semibold">What was done</p>
-          <ul className="mt-1 list-disc pl-5">
-            {r.outcome.done.map((d) => (
-              <li key={d}>{d}</li>
-            ))}
-          </ul>
-          {r.outcome.note ? <p className="mt-2">Note: {r.outcome.note}</p> : null}
-          <p className="mt-2 text-slate-400">
-            {r.outcome.published
-              ? 'This is on the public Acknowledgements page.'
-              : 'The public Acknowledgements page shows this once the new credit lists are published.'}
-          </p>
-        </div>
-      ) : null}
     </li>
   );
 }

@@ -4,6 +4,16 @@
   "site": "desirableproperties.org",
   "entries": [
     {
+      "id": "settled-ack-requests-off-steering-2026-12-30",
+      "date": "2026-12-30",
+      "status": "open",
+      "title": "The steering page shows only acknowledgements requests that still need something",
+      "summary": "A request that has been settled no longer appears on the steering page. Open requests still do.",
+      "changes": [
+        "challenge-site/src/lib/v11-front-matter-core.ts and src/components/steering/AckRequestsBlock.tsx: settled requests are left out"
+      ]
+    },
+    {
       "id": "v11-release-button-and-print-2026-12-30",
       "date": "2026-12-30",
       "status": "open",
