@@ -511,7 +511,7 @@ function chapterHtml(ch, validDps, first) {
   const img = ch.image ? ch.image.match(/^!\[([^\]]*)\]\(([^)]+)\)$/) : null;
   const body = polish(linkDpRefs(marked.parse(ch.body), ch.dp, validDps));
   return `<section class="chapter${first ? ' first' : ''}" id="${anchor}" data-dp="${esc(ch.dp || ch.railKey)}">
-  <div class="opener">
+  <div class="opener${img ? '' : ' plain'}">
     <div class="running">${esc(isDp ? `${ch.dp} · ${shortTitle}` : shortTitle)}</div>
     <div class="dp-label">${esc(kicker)}</div>
     <h1 class="chapter-title">${isDp ? `<span class="dp-num">${ch.dp}</span>` : ''}${esc(shortTitle)}</h1>
@@ -719,7 +719,9 @@ img { max-width: 100%; }
 
 /* chapters */
 .chapter { break-before: right; }
-.opener { page: opener; break-after: page; text-align: left; }
+.opener { text-align: left; }
+.opener:not(.plain) { page: opener; break-after: page; }
+.opener.plain { margin-bottom: 0.45in; } /* no illustration: the text starts under the title */
 .dp-label { font: 600 8pt/1 Inter, sans-serif; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-top: 0.2in; }
 .chapter-title { font: 700 21pt/1.12 Montserrat, Inter, sans-serif; margin: 0.12in 0 0.16in; color: var(--ink); }
 .chapter-title .dp-num { display: block; font-size: 40pt; line-height: 1; color: var(--gold-bright); margin-bottom: 0.08in; letter-spacing: -0.01em; }
