@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""cover-print.png (print-cover.mjs) as a one-page CMYK PDF at 600 dpi, exact to the inch.
+"""cover-print.png (print-cover.mjs) as a one-page CMYK PDF at 600 dpi (or --dpi), exact to the inch.
 
-  python3 cover_cmyk.py <dir>
+  python3 cover_cmyk.py <dir> [--dpi 450]     (450 keeps the file under 10 MB; the printers ask for 300 or more)
 
 Full grey replacement: the dark ground is mostly black ink, so no spot carries more than about 200% ink.
 """
@@ -21,8 +21,11 @@ im = Image.fromarray((cmyk * 255 + 0.5).astype('uint8'), 'CMYK')
 w, h = round(size['width'] * 600), round(size['height'] * 600)
 if abs(im.width - w) > 6 or abs(im.height - h) > 6:
     sys.exit(f'STOP: the picture is {im.size}, expected about {(w, h)}')
+dpi = int(sys.argv[sys.argv.index('--dpi') + 1]) if '--dpi' in sys.argv else 600
+if dpi != 600:
+    im = im.resize((round(im.width * dpi / 600), round(im.height * dpi / 600)), Image.LANCZOS)
 jpg = d / 'cover-print.cmyk.jpg'
-im.save(jpg, 'JPEG', quality=95, subsampling=0)
+im.save(jpg, 'JPEG', quality=95 if dpi == 600 else 88, subsampling=0)
 data = jpg.read_bytes()
 W, H = size['width'] * 72, size['height'] * 72
 draw = f'q {W:.4f} 0 0 {H:.4f} 0 0 cm /I Do Q'.encode()

@@ -4,6 +4,17 @@
   "site": "desirableproperties.org",
   "entries": [
     {
+      "id": "v11-edition-page-and-print-files-2026-12-31",
+      "date": "2026-12-31",
+      "status": "open",
+      "title": "Version 1.1 edition page: release date, how AI was used, and who publishes the book",
+      "summary": "The edition page of Version 1.1 now has its release date, says how AI was used in the text and the pictures, and says who publishes the book and where money left after costs goes. The e-reader file describes every picture.",
+      "changes": [
+        "desirableproperties-book/content/local/edition-next.md: the edition page of Version 1.1",
+        "scripts/v1-book-pdf: image-alt.json, lulu_bleed.py, and smaller print covers"
+      ]
+    },
+    {
       "id": "settled-ack-requests-off-steering-2026-12-30",
       "date": "2026-12-30",
       "status": "open",

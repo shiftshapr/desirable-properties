@@ -6,7 +6,7 @@
 One file per part, linked contents, and the source's words unchanged: the run stops if any part's words differ.
 Check the result with `epubcheck`.
 """
-import argparse, datetime, html, io, os, re, sys, urllib.parse, uuid, zipfile
+import argparse, datetime, html, io, json, os, pathlib, re, sys, urllib.parse, uuid, zipfile
 from bs4 import BeautifulSoup, Doctype
 from PIL import Image
 
@@ -27,6 +27,20 @@ pre { white-space: pre-wrap; font-size: 0.8em; } .signature { text-align: right;
 .titlepage { text-align: center; padding-top: 20%; } .tp-title { font-size: 2em; font-weight: bold; } .tp-sub { font-size: 1.1em; margin: 0.5em 0 2em; }
 .tp-edition { margin-top: 3em; } .toc ol, nav ol { list-style: none; padding: 0; } nav ol ol { padding-left: 1.2em; } .toc-id { display: inline-block; min-width: 3.2em; font-weight: bold; } .front .toc-id, .noid .toc-id { display: none; } .toc-part { font-weight: bold; margin-top: 1em; }
 """
+
+
+ALT = json.loads(pathlib.Path(__file__).with_name('image-alt.json').read_text(encoding='utf-8'))
+
+
+def describe(alt):
+    """What the picture shows. The book's own alt text names only the chapter or the diagram; image-alt.json has the rest."""
+    dp = re.match(r'Illustration for Desirable Property (DP\d+)\b', alt)
+    if dp and dp[1] not in ALT:
+        sys.exit(f'STOP: image-alt.json has no description for the {dp[1]} picture')
+    text = ALT.get(dp[1] if dp else alt, alt)
+    if not text.strip():
+        sys.exit('STOP: a picture has no alternative text')
+    return text
 
 
 def words(text):
@@ -77,7 +91,7 @@ def build(args):
                 buf = io.BytesIO(); flat.save(buf, 'JPEG', quality=85)
                 images[src] = (f'img{len(images) + 1:02d}.jpg', buf.getvalue())
             img['src'] = images[src][0]
-            img['alt'] = img.get('alt', '')
+            img['alt'] = describe(img.get('alt', ''))
         for a in s.find_all('a', href=True):
             if a['href'].startswith('#'):
                 target = a['href'][1:]
