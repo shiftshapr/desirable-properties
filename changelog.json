@@ -4,6 +4,17 @@
   "site": "desirableproperties.org",
   "entries": [
     {
+      "id": "v11-editorial-changes-page-2026-12-31",
+      "date": "2026-12-31",
+      "status": "open",
+      "title": "Editorial changes in Version 1.1",
+      "summary": "A public page lists every change made to Version 1.1 after its first review copy: old text, new text, reason, who raised it, and who approved it.",
+      "changes": [
+        "challenge-site/src/app/v1-1/changes: the page",
+        "challenge-site/src/data/editorial-changes-1.1.json: the record"
+      ]
+    },
+    {
       "id": "v11-edition-page-and-print-files-2026-12-31",
       "date": "2026-12-31",
       "status": "open",

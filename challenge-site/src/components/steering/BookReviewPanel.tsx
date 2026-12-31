@@ -347,6 +347,9 @@ function Edits() {
   return (
     <details className="mt-6 border-t border-slate-800 pt-5" onToggle={(e) => e.currentTarget.open && load()}>
       <summary className="cursor-pointer font-semibold text-white">Edits made since the first review PDF</summary>
+      <p className="mt-2 text-sm text-slate-300">
+        <a href="/v1-1/changes" className="text-cyan-300 underline hover:text-cyan-200">Why each change was made, and who raised it</a>
+      </p>
       {failed ? <p className="mt-2 text-sm text-rose-300">The edits could not be read. Close this and open it again.</p> : null}
       {!edits && !failed ? <p className="mt-2 text-sm text-slate-400">Reading…</p> : null}
       {edits && !edits.length ? <p className="mt-2 text-sm text-slate-400">None. The text is the same as in the PDF.</p> : null}
