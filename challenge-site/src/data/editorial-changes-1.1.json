@@ -1,0 +1,266 @@
+{
+  "edition": "1.1",
+  "since": "The first review PDF, December 30, 2026, 4:16 PM PT",
+  "changes": [
+    {
+      "part": "Acknowledgements",
+      "document": "ML-Draft-032",
+      "before": "84. Haihao Liu – co-editor of DP13.",
+      "after": "84. Haihao Liu – co-editor of DP13.\n85. Alex Payton – review comments on Version 1.1.\n86. Carlo Monsanto – suggested terms for the glossary.",
+      "reason": "Alex Payton added for the review comments on Version 1.1, and Carlo Monsanto for the glossary terms suggested in October.",
+      "raised_by": "Alex Payton (review comment); Daveed Benjamin",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 10:34 AM PT"
+    },
+    {
+      "part": "Acknowledgements",
+      "document": "ML-Draft-032",
+      "before": "45. Salwa El Mais – proposals",
+      "after": "45. Salwa El Mais – suggested linking terms to the glossary; proposals",
+      "reason": "Salwa El Mais credited for the suggestion to link terms to the glossary.",
+      "raised_by": "Daveed Benjamin",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 10:34 AM PT"
+    },
+    {
+      "part": "Acknowledgements",
+      "document": "ML-Draft-032",
+      "before": "55. Zanette Johnson – proposals",
+      "after": "55. Zanette Johnson – suggested a glossary for the book; proposals",
+      "reason": "Zanette Johnson credited for suggesting a glossary.",
+      "raised_by": "Daveed Benjamin",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 10:34 AM PT"
+    },
+    {
+      "part": "Acknowledgements",
+      "document": "ML-Draft-032",
+      "before": "61. Leandra Preston – proposals",
+      "after": "61. Leandra Preston – suggested a glossary for the book; proposals",
+      "reason": "Leandra Preston credited for suggesting a glossary.",
+      "raised_by": "Daveed Benjamin",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 10:34 AM PT"
+    },
+    {
+      "part": "Applications",
+      "document": "ML-Draft-060",
+      "before": "make informed decisions, and solve future challenges?",
+      "after": "make informed decisions, and solve future challenges?\n\nCommunities should also count the time and money spent setting up, maintaining, and moderating the system, and check whether it removed work or moved it onto unpaid community members.",
+      "reason": "5.3: count the costs of running the system.",
+      "raised_by": "Alex Payton (review comment)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 9:54 AM PT"
+    },
+    {
+      "part": "Rights",
+      "document": "ML-Draft-058",
+      "before": "*Proposed chapter for Version 1.1 of The Layered Web, placed after the Introduction and before DP1. Draft r00, open for community review.*",
+      "after": "",
+      "reason": "Removed the draft note under the title.",
+      "raised_by": "Claude (own check); Leandra Preston (review comment)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 9:54 AM PT"
+    },
+    {
+      "part": "Rights",
+      "document": "ML-Draft-058",
+      "before": "quoted from its approved text on the Interface Governance Hub.",
+      "after": "quoted from the draft text on the Interface Governance Hub as of December 31, 2026.",
+      "reason": "Note 2: the Charter is a draft, as the Introduction says.",
+      "raised_by": "Leandra Preston (review comment)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 10:16 AM PT"
+    },
+    {
+      "part": "Rights",
+      "document": "ML-Draft-058",
+      "before": "in the approved Version 1.0 text on the Interface Governance Hub.",
+      "after": "in Version 1.1.",
+      "reason": "Note 3: section references follow Version 1.1.",
+      "raised_by": "Leandra Preston (review comment)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 10:16 AM PT"
+    },
+    {
+      "part": "Rights",
+      "document": "ML-Draft-058",
+      "before": "- **Adopted changes enter an edition.** A change takes effect",
+      "after": "- **Adopted changes enter an edition.** This chapter has no co-editors, so the Steering Committee gives the final approval. A change takes effect",
+      "reason": "Section 6: who gives the final approval.",
+      "raised_by": "Leandra Preston (review comment)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 10:16 AM PT"
+    },
+    {
+      "part": "DP15 Security and Provenance",
+      "document": "ML-Draft-019",
+      "before": "as Section 12.10 allows",
+      "after": "as Section 14.10 allows",
+      "reason": "6.7: the reference to the Independence condition is Section 14.10.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 9:54 AM PT"
+    },
+    {
+      "part": "About this Monument",
+      "document": "ML-Draft-031",
+      "before": "Version 1.0, released on November 13, 2026,",
+      "after": "Version 1.1, released on December 31, 2026,",
+      "reason": "The version and release date.",
+      "raised_by": "Claude (own check); Leandra Preston (review comment)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 9:54 AM PT"
+    },
+    {
+      "part": "About this Monument",
+      "document": "ML-Draft-031",
+      "before": "This book is built with the BRC333 protocol",
+      "after": "The ordinal version of this book is built with the BRC333 protocol",
+      "reason": "Only the ordinal version is built with BRC333.",
+      "raised_by": "Daveed Benjamin",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 9:54 AM PT"
+    },
+    {
+      "part": "About this Monument",
+      "document": "ML-Draft-031",
+      "before": "a place where text, images, HTML, JSON, and other formats",
+      "after": "a place where text, images, HTML, code, JSON, and other formats",
+      "reason": "Code added to the list of formats.",
+      "raised_by": "Daveed Benjamin",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 10:15 AM PT"
+    },
+    {
+      "part": "About this Monument",
+      "document": "ML-Draft-031",
+      "before": "Press `i` while viewing any chapter to inspect",
+      "after": "When viewing the ordinal or the online version, press `i` while viewing any chapter to inspect",
+      "reason": "Where pressing i works.",
+      "raised_by": "Daveed Benjamin",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 9:54 AM PT"
+    },
+    {
+      "part": "About this Monument",
+      "document": "ML-Draft-031",
+      "before": "In late 2022, developers began exploring a practical way to store arbitrary content directly on Bitcoin. The breakthrough built on SegWit, an upgrade that added a witness field to each transaction – space that could carry data beyond simple payment instructions. In January 2023, Casey Rodarmor introduced the Ordinals protocol, which numbers individual satoshis and allows content to be written into that witness data and linked to a specific sat on the chain.",
+      "after": "People had been finding ways to store data on Bitcoin for years, through projects such as Counterparty. In early 2022, Casey Rodarmor began developing Ordinals, a protocol that numbers individual satoshis. That December brought the first inscription: content written into a Bitcoin transaction and linked to a specific sat on the chain. Inscriptions use the witness field that the SegWit upgrade added to each transaction – space that could carry data beyond simple payment instructions. In January 2023, they opened to everyone.",
+      "reason": "The history of Ordinals.",
+      "raised_by": "Daveed Benjamin",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 9:56 AM PT"
+    },
+    {
+      "part": "Edition page",
+      "document": "edition-next.md",
+      "before": "Version 1.1 · [release date]",
+      "after": "Version 1.1 · December 31, 2026",
+      "reason": "The release date.",
+      "raised_by": "Daveed Benjamin",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 9:54 AM PT"
+    },
+    {
+      "part": "Edition page",
+      "document": "edition-next.md",
+      "before": "…and approved by the Version 1.1 Steering Committee: 1,013 proposals decided since Version 1.0, 615 of them adopted, and the finished book approved as a whole by at least two steering members.",
+      "after": "…and approved by the Version 1.1 Steering Committee: 615 proposals adopted since Version 1.0, each approved by two co-editors or steering members, and the finished book approved as a whole by at least two steering members.",
+      "reason": "Says who approved each proposal, as the records show.",
+      "raised_by": "Daveed Benjamin",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 10:26 AM PT"
+    },
+    {
+      "part": "Edition page",
+      "document": "edition-next.md",
+      "before": "This book was written by people, in the open, with AI as an assistant at every stage and a person deciding every change.",
+      "after": "AI drafted the first text of each property. People then debated, revised, and decided it in the open, with AI as an assistant at every stage.",
+      "reason": "Says plainly how AI was used.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 30, 8:04 PM PT"
+    },
+    {
+      "part": "Edition page",
+      "document": "edition-next.md",
+      "before": "Two public Calls for Input (2024 and 2025) gathered proposals… An AI model read every submission…",
+      "after": "Two public Calls for Input (2024 and 2025) and the Desirable Properties Challenge (2026) gathered proposals… An AI model read every submission to the Calls for Input…",
+      "reason": "The Challenge also gathered proposals.",
+      "raised_by": "Daveed Benjamin",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 10:26 AM PT"
+    },
+    {
+      "part": "Edition page",
+      "document": "edition-next.md",
+      "before": "A proposal enters the book only when both co-editors approve it, and every decline carries a reason.",
+      "after": "A proposal enters the book only when two co-editors or steering members approve it, and every decline carries a reason. If a co-editor or steering member changes a proposal's wording, earlier approvals no longer count: the new wording needs two approvals of its own, and that person's approval counts as one. The Introduction, Rights, and Applications chapters had no co-editors in this version; the Steering Committee gave the final approval there.",
+      "reason": "Who approves, what a wording change does to approvals, and the chapters without co-editors.",
+      "raised_by": "Daveed Benjamin; Leandra Preston (review comment)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 10:26 AM PT"
+    },
+    {
+      "part": "Edition page",
+      "document": "edition-next.md",
+      "before": "The Version 1.1 Steering Committee voted on the proposals toward this version: 1,013 decided, 615 of them adopted.",
+      "after": "Co-editors and the Version 1.1 Steering Committee decided 1,013 proposals toward this version and adopted 615 of them. Most of the others were earlier wordings, replaced by a clearer version of the same proposal.",
+      "reason": "Co-editors decided too, and most proposals not adopted were earlier wordings.",
+      "raised_by": "Daveed Benjamin",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 10:26 AM PT"
+    },
+    {
+      "part": "Edition page",
+      "document": "edition-next.md",
+      "before": "Opus 5.5 reviews contributors' inputs: it assesses fit, edits for style and narrows scope where needed, and finds the best place for each in the book.",
+      "after": "Opus 5.5 reviewed contributors' inputs: it assessed fit, edited for style and narrowed scope where needed, and found the best place for each in the book.",
+      "reason": "Past tense.",
+      "raised_by": "Daveed Benjamin",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 10:26 AM PT"
+    },
+    {
+      "part": "Edition page",
+      "document": "edition-next.md",
+      "before": "",
+      "after": "Opus 5.6 did the final screening, implemented editorial changes, and constructed the final book cover and manuscript files.",
+      "reason": "Names the AI system used at the end.",
+      "raised_by": "Daveed Benjamin",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 10:26 AM PT"
+    },
+    {
+      "part": "Edition page",
+      "document": "edition-next.md",
+      "before": "",
+      "after": "The chapter illustrations were generated with ChatGPT.",
+      "reason": "Says how the illustrations were made.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 30, 8:04 PM PT"
+    },
+    {
+      "part": "Edition page",
+      "document": "edition-next.md",
+      "before": "",
+      "after": "Bridgit DAO publishes this book and holds its ISBNs. Money left after printing and store costs goes to the Meta-Layer Initiative, and the Desirable Properties community decides how it is spent.",
+      "reason": "Who publishes the book and where the money goes.",
+      "raised_by": "Alex Payton (review comment)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 9:54 AM PT"
+    },
+    {
+      "part": "Edition page",
+      "document": "edition-next.md",
+      "before": "Both ISBNs in every copy",
+      "after": "The Kindle edition carries only the ebook ISBN, the paperback only the paperback ISBN. The free PDF carries both.",
+      "reason": "Each format has its own ISBN.",
+      "raised_by": "Daveed Benjamin",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 10:15 AM PT"
+    }
+  ]
+}
