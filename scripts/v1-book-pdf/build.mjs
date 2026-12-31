@@ -985,6 +985,8 @@ function loadRail(entry, opts) {
   if (row.railKey === EDITION_RAIL) {
     // The online page's navigation link is not part of the printed notice.
     entry.dropped = passages.filter((p) => /^\[Continue to [^\]]*\]\(\/viewer\/[^)]*\)$/.test(p));
+    // The paperback names only its own ISBN; the EPUB drops the paperback's (epub.py).
+    if (PRINT) entry.dropped.push(...passages.filter((p) => /^Ebook ISBN /.test(p)));
     passages = passages.filter((p) => !entry.dropped.includes(p));
   }
   entry.rail = prepareRail(passages);
