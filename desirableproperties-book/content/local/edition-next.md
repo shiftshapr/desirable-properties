@@ -2,7 +2,7 @@
 
 *The Layered Web: The Desirable Properties of a Meta-Layer*
 
-**Version 1.1 · [release date]**
+**Version 1.1 · December 31, 2026**
 
 Ebook ISBN 979-8-9836536-0-3
 
@@ -43,6 +43,8 @@ The chapter illustrations were generated with ChatGPT.
 No AI system approved a change. Every passage in this book was proposed, reviewed and accepted by people: the co-editors of each chapter, the Steering Committee, and the community by ballot. AI-drafted text is labelled as such where it is proposed, and contributors are credited in the [Acknowledgements](/viewer/acknowledgements).
 
 © 2026 the contributors to the Desirable Properties of a Meta-Layer. This book is licensed under the [Creative Commons Attribution 4.0 International License (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/): you may share and adapt it for any purpose, provided you give appropriate credit and indicate if changes were made.
+
+Bridgit DAO publishes this book and holds its ISBNs. Money left after printing and store costs goes to the Meta-Layer Initiative, and the Desirable Properties community decides how it is spent.
 
 The chapters of this book are inscribed on Bitcoin as part of a BRC333 digital monument. The online edition is the living reference: every page carries a discussion layer, and proposals toward the next version are open.
 
