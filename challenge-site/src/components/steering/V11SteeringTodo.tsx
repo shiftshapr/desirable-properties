@@ -38,7 +38,7 @@ import {
 } from '@/lib/v11-steering-core';
 
 /**
- * /steering, Version 1.1 (the default; owner, 17 Dec 2026): everything still open for Version 1.1 on one page, with
+ * /steering (the default; owner, 17 Dec 2026): everything still open for the version in progress on one page, with
  * glossary terms marked apart from text changes, who decides each item, how far it has got, and one-click approval
  * for whoever can give it now.
  */
@@ -122,7 +122,7 @@ function ItemRow({ todo, doc, item, title }: { todo: V11Todo; doc: V11Doc; item:
         ) : null}
       </span>
       <SteeringItemNotes item={item} />
-      {todo.viewerIsSteering ? <SteeringActions ml={doc.mlNumber} item={item} /> : null}
+      {todo.viewerIsSteering ? <SteeringActions ml={doc.mlNumber} item={item} current={todo.version} /> : null}
     </li>
   );
 }
@@ -145,7 +145,7 @@ function ActedRow({ todo, doc, item, title }: { todo: V11Todo; doc: V11Doc; item
         {doc.key}: {title || itemTitle(item)}
       </Link>
       <SteeringItemNotes item={item} />
-      {todo.viewerIsSteering ? <SteeringActions ml={doc.mlNumber} item={item} /> : null}
+      {todo.viewerIsSteering ? <SteeringActions ml={doc.mlNumber} item={item} current={todo.version} /> : null}
     </li>
   );
 }
@@ -248,7 +248,7 @@ function FocusBanner({ todo, fixesWaiting }: { todo: V11Todo; fixesWaiting: bool
       <p className="mt-1 text-sm text-slate-300">
         {n
           ? `${[parts.slice(0, -1).join(', '), parts[parts.length - 1]].filter(Boolean).join(' and ')}. ${last ? (last === n ? (n === 1 ? 'Your approval is the last one it needs. ' : 'On each, your approval is the last one needed. ') : `On ${last} of them, your approval is the last one needed. `) : ''}Once you decide, an item moves out of this list.`
-          : 'Nothing for Version 1.1 is waiting for you right now. New proposals show up here.'}
+          : 'Nothing is waiting for you right now. New proposals show up here.'}
       </p>
     </section>
   );
@@ -276,6 +276,33 @@ function filterHref(key: V11Filter): string {
   return `/steering?show=${key}`;
 }
 
+function HeldList({ todo, held, title, help, titleOf }: {
+  todo: V11Todo;
+  held: V11Todo['held'];
+  title: string;
+  help: string;
+  titleOf: (id: string) => string | null;
+}) {
+  if (!held.length) return null;
+  return (
+    <div className="mt-8">
+      <Fold title={title} count={held.length} help={help}>
+        {held.map((h) => (
+          <li key={h.id} data-steering-item={shortId(h.id)} className="rounded-lg border border-slate-800 bg-slate-900/30 px-3 py-2 text-sm">
+            <span className="rounded border border-sky-700/70 px-1.5 py-0.5 text-xs text-sky-200">Version {h.version}</span>{' '}
+            <Link href={padHref(h.id)} className="text-slate-200 hover:text-white">
+              {h.key}: {titleOf(h.id) || itemTitle({ kind: h.kind, proposedText: h.text, originalText: '', rationale: '' })}
+            </Link>{' '}
+            {todo.viewerIsSteering && h.canBringBack ? (
+              <BringBackButton ml={h.mlNumber} proposalId={h.id} version={todo.version} />
+            ) : null}
+          </li>
+        ))}
+      </Fold>
+    </div>
+  );
+}
+
 export default function V11SteeringTodo({
   todo: whole,
   filter,
@@ -293,7 +320,7 @@ export default function V11SteeringTodo({
   if (!whole) {
     return (
       <p className="mt-8 rounded-xl border border-amber-800/60 bg-amber-950/20 px-4 py-3 text-sm text-amber-100">
-        Gov Hub did not answer with the Version 1.1 list. Reload to try again, or use{' '}
+        Gov Hub did not answer with the list of open proposals. Reload to try again, or use{' '}
         <Link href="/improve/open-items" className="text-cyan-300 underline">
           the open items page
         </Link>{' '}
@@ -349,7 +376,7 @@ export default function V11SteeringTodo({
       )}
 
       <details className="mt-5 max-w-4xl rounded-xl border border-slate-800 bg-slate-900/40 px-4 py-3 text-sm text-slate-300">
-        <summary className="cursor-pointer font-semibold text-white">How an item gets approved in Version 1.1</summary>
+        <summary className="cursor-pointer font-semibold text-white">How an item gets approved in Version {todo.version}</summary>
         <ul className="mt-2 list-disc space-y-1 pl-5">
           <li>
             <span className="text-white">DP chapters</span>: each DP&apos;s co-editors decide its proposals, usually two
@@ -448,7 +475,7 @@ export default function V11SteeringTodo({
         </div>
       ) : (mine && decides) || showFixes ? null : (
         <p className="mt-8 text-slate-300">
-          {filter === 'all' ? 'Nothing is open for Version 1.1.' : 'Nothing open matches this filter.'}
+          {filter === 'all' ? `Nothing is open for Version ${todo.version}.` : 'Nothing open matches this filter.'}
         </p>
       )}
       {openRequests && filter !== 'front' ? (
@@ -456,25 +483,24 @@ export default function V11SteeringTodo({
           <AckRequests review={openRequests} />
         </section>
       ) : null}
-      {todo.held.length && !mine ? (
-        <div className="mt-8">
-          <Fold
+      {mine ? null : (
+        <>
+          <HeldList
+            todo={todo}
+            titleOf={titleOf}
+            held={todo.held.filter((h) => h.due)}
+            title={`Held for Version ${todo.version}, to bring in`}
+            help={`These were put off until Version ${todo.version}, which is now in progress. Nobody can decide on one until a steering member brings it back.`}
+          />
+          <HeldList
+            todo={todo}
+            titleOf={titleOf}
+            held={todo.held.filter((h) => !h.due)}
             title="Waiting for a later version"
-            count={todo.held.length}
-            help="Not part of Version 1.1. Each keeps the votes and approvals it had, and a steering member can bring it back."
-          >
-            {todo.held.map((h) => (
-              <li key={h.id} data-steering-item={shortId(h.id)} className="rounded-lg border border-slate-800 bg-slate-900/30 px-3 py-2 text-sm">
-                <span className="rounded border border-sky-700/70 px-1.5 py-0.5 text-xs text-sky-200">Version {h.version}</span>{' '}
-                <Link href={padHref(h.id)} className="text-slate-200 hover:text-white">
-                  {h.key}: {titleOf(h.id) || itemTitle({ kind: h.kind, proposedText: h.text, originalText: '', rationale: '' })}
-                </Link>{' '}
-                {todo.viewerIsSteering && h.canBringBack ? <BringBackButton ml={h.mlNumber} proposalId={h.id} /> : null}
-              </li>
-            ))}
-          </Fold>
-        </div>
-      ) : null}
+            help={`Not part of Version ${todo.version}. Each keeps the votes and approvals it had, and a steering member can bring it back.`}
+          />
+        </>
+      )}
       {mine && fixes && !showFixes ? <FixesCard fixes={fixes} /> : null}
       {mine ? (
         <div className="mt-8 space-y-3">
@@ -490,7 +516,7 @@ export default function V11SteeringTodo({
           <Fold
             title="Finished"
             count={todo.viewerFinished.length}
-            help="What you decided on for Version 1.1 that is now settled, newest first."
+            help="What you decided on for this version that is now settled, newest first."
           >
             {todo.viewerFinished.map((f) => (
               <li key={f.id} data-steering-item={shortId(f.id)} className="rounded-lg border border-slate-800 bg-slate-900/30 px-3 py-2 text-sm">

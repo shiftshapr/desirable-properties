@@ -25,7 +25,7 @@ function CoEditorsDecide({ ml }: { ml: string }) {
   return (
     <div className="mt-8 rounded-xl border border-sky-800/60 bg-sky-950/20 p-4 text-sm text-slate-300">
       <p>
-        No steering stage is open. Proposals for Version 1.1, including the Version 1.0 proposals reopened for it,
+        No steering stage is open. Proposals for the next version
         are decided by {dpId ? `${dpId}'s` : "this document's"} co-editors through the normal review.
       </p>
       <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
@@ -40,19 +40,19 @@ function CoEditorsDecide({ ml }: { ml: string }) {
           </Link>
         ) : null}
         <Link href="/improve/open-items" className="text-cyan-300 underline hover:text-cyan-200">
-          All Version 1.1 open items
+          All open items
         </Link>
       </p>
     </div>
   );
 }
 
-/** Front matter (Version 1.1, owner 11 Dec 2026): the council, as the steering committee, decides it at any time. */
+/** Front matter (since Version 1.1; owner 11 Dec 2026): the council, as the steering committee, decides it at any time. */
 function CouncilDecides() {
   return (
     <div className="mt-8 rounded-xl border border-violet-800/60 bg-violet-950/20 p-4 text-sm text-slate-300">
       <p>
-        For Version 1.1 the council acts as the steering committee, and it decides the front matter&apos;s proposals:
+        The council acts as the steering committee, and it decides the front matter&apos;s proposals:
         two members must agree on the same decision, and on the same wording for an edit.
       </p>
       <p className="mt-2">
@@ -121,7 +121,7 @@ export default async function SteeringDocumentPage({ params, searchParams }: Pag
           >
             Sign in
           </Link>{' '}
-          as a steering committee member (for Version 1.1, a council member) to decide this document&apos;s proposals.
+          as a steering committee member (a council member) to decide this document&apos;s proposals.
         </p>
       ) : null}
     </main>

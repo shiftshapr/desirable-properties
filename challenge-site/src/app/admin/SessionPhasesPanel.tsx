@@ -109,6 +109,7 @@ export default function SessionPhasesPanel() {
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="text-lg font-semibold text-white">Session phases</h2>
         <Link href="/admin/cycle" className="text-sm text-cyan-300 hover:text-cyan-200">Cadence: this week&apos;s cycle, every step, what ran, what was missed →</Link>
+        <Link href="/admin/edition" className="text-sm text-cyan-300 hover:text-cyan-200">Cadence: the book edition, stage by stage →</Link>
       </div>
       <p className="mt-1 mb-4 text-sm text-slate-400">
         A new session&apos;s review opens by itself at 8 PM PT on the meeting day. Move or cancel it here before then. The review close, council screening and the vote

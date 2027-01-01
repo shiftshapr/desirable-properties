@@ -19,6 +19,7 @@ export async function GET(request: Request) {
   return NextResponse.json(
     {
       isSteering: true,
+      version: todo.version,
       item: todo.documents.flatMap((d) => d.items).find((i) => i.id === id) ?? null,
       held: todo.held.find((h) => h.id === id) ?? null,
     },

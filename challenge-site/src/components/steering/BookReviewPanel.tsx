@@ -162,7 +162,7 @@ export default function BookReviewPanel({ initial, signedIn }: { initial: BookRe
         <>
           <Approvals review={review} busy={busy} act={act} problem={problem} />
           <Comments review={review} signedIn={signedIn} busy={busy} act={act} problem={problem} />
-          {signedIn ? <Edits /> : null}
+          {signedIn ? <Edits edition={edition.id} /> : null}
           {review.release ? <Release label={edition.label} release={review.release} /> : null}
         </>
       ) : null}
@@ -185,7 +185,7 @@ function Approvals({ review, busy, act, problem }: Part) {
         {review.approvals?.map((a) => (
           <li key={`${a.name}-${a.createdAt}`}>
             <span className="font-medium text-emerald-200">{a.name} approved</span>
-            {a.earlierPdf ? <span className="text-slate-400"> (on an earlier PDF)</span> : null}
+            {a.earlierPdf ? <span className="text-slate-400"> (before the text changed, so it does not count; they can approve the newest PDF)</span> : null}
             {a.note ? <span className="whitespace-pre-wrap">: {a.note}</span> : null}
           </li>
         ))}
@@ -345,7 +345,7 @@ function CommentRow({ c, review, busy, act, problem }: Part & { c: ReviewComment
 }
 
 /** Every edit since the first review PDF, read when someone opens it. */
-function Edits() {
+function Edits({ edition }: { edition: string }) {
   const [edits, setEdits] = useState<ReviewEdits | null>(null);
   const [failed, setFailed] = useState(false);
   async function load() {
@@ -358,9 +358,11 @@ function Edits() {
   return (
     <details className="mt-6 border-t border-slate-800 pt-5" onToggle={(e) => e.currentTarget.open && load()}>
       <summary className="cursor-pointer font-semibold text-white">Edits made since the first review PDF</summary>
-      <p className="mt-2 text-sm text-slate-300">
-        <a href="/v1-1/changes" className="text-cyan-300 underline hover:text-cyan-200">Why each change was made, and who raised it</a>
-      </p>
+      {edition === '1.1' ? (
+        <p className="mt-2 text-sm text-slate-300">
+          <a href="/v1-1/changes" className="text-cyan-300 underline hover:text-cyan-200">Why each change was made, and who raised it</a>
+        </p>
+      ) : null}
       {failed ? <p className="mt-2 text-sm text-rose-300">The edits could not be read. Close this and open it again.</p> : null}
       {!edits && !failed ? <p className="mt-2 text-sm text-slate-400">Reading…</p> : null}
       {edits && !edits.length ? <p className="mt-2 text-sm text-slate-400">None. The text is the same as in the PDF.</p> : null}

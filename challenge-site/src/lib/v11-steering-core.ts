@@ -57,10 +57,12 @@ export type V11Item = {
   earlierVotes: V11Said[];
 };
 
-/** A proposal waiting for a later version. */
+/** A proposal held for a version after the one it was filed in. */
 export type V11Held = {
   id: string;
   version: string;
+  /** Its version is the one being made now: it waits for a steering member to bring it onto the list. */
+  due: boolean;
   key: string;
   mlNumber: string;
   documentTitle: string;
@@ -70,7 +72,7 @@ export type V11Held = {
   canBringBack: boolean;
 };
 
-/** A proposal this person decided on for Version 1.1 that is no longer open. */
+/** A proposal this person decided on for the version in progress that is no longer open. */
 export type V11Finished = {
   id: string;
   mlNumber: string;
@@ -107,6 +109,8 @@ export type V11Totals = {
 };
 
 export type V11Todo = {
+  /** The edition in progress; the list moves on by itself when one is published. */
+  version: string;
   frozen: boolean;
   freezeAt: string | null;
   votesNeeded: number;
@@ -209,6 +213,7 @@ export function normalizeV11Todo(raw: unknown): V11Todo {
   const t = obj(r.totals);
   const kinds = obj(t.kinds);
   return {
+    version: str(r.version) || '1.1',
     frozen: r.frozen === true,
     freezeAt: str(r.freeze_at) || null,
     votesNeeded: num(r.votes_needed) || 2,
@@ -234,6 +239,7 @@ export function normalizeV11Todo(raw: unknown): V11Todo {
       .map((h) => ({
         id: str(h.id),
         version: str(h.version),
+        due: h.due === true,
         key: str(h.key),
         mlNumber: str(h.ml_number),
         documentTitle: str(h.document_title),
@@ -531,10 +537,17 @@ export function fullTextFromList(item: Texts): FullText {
   };
 }
 
-/** A version after 1.1, written like 1.2 or 2.0 (Gov Hub checks it again). */
-export function isLaterVersion(v: string): boolean {
+/** '1.2' -> '1.3'. */
+export function versionAfter(current: string): string {
+  const [major, minor] = current.split('.').map(Number);
+  return `${major || 1}.${(minor || 0) + 1}`;
+}
+
+/** A version after `current`, written like 1.3 or 2.0 (Gov Hub checks it against the edition in progress). */
+export function isLaterVersion(v: string, current = '1.1'): boolean {
   const m = /^(\d{1,2})\.(\d)$/.exec(String(v || '').trim());
-  return Boolean(m) && (Number(m![1]) > 1 || (Number(m![1]) === 1 && Number(m![2]) > 1));
+  const [major, minor] = current.split('.').map(Number);
+  return Boolean(m) && (Number(m![1]) > major || (Number(m![1]) === major && Number(m![2]) > minor));
 }
 
 /** The steps a steering member can take on an item, in the order they are shown. */
