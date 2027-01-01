@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { test } from 'node:test';
-import { curlQuotes, releaseDay, editionFileNames, fetchListedText, fetchWorkingText, planEdition, splitPassages } from './build.mjs';
+import { curlQuotes, groupHeadings, releaseDay, editionFileNames, fetchListedText, fetchWorkingText, planEdition, splitPassages } from './build.mjs';
 
 const FIX = new URL('../fixtures/edition-pdfs/', import.meta.url);
 const manifest = JSON.parse(fs.readFileSync(new URL('manifest.json', FIX)));
@@ -70,4 +70,9 @@ test('quotation marks are curled when the book is built, and code and addresses 
 test('an edition released on the evening of December 31, Pacific Time, prints December 31', () => {
   assert.equal(releaseDay('2027-01-01T06:30:00Z'), 'December 31, 2026');
   assert.equal(releaseDay('2026-11-13T07:36:03Z'), 'November 13, 2026'); // Version 1.0 keeps the day it printed
+});
+
+test('two headings in a row stay together on a page', () => {
+  assert.equal(groupHeadings('<h2 id="a">9. Tensions</h2>\n<h3>9.1 One</h3>\n<p>x</p><h2>10. Next</h2><p>y</p>'),
+    '<div class="heads"><h2 id="a">9. Tensions</h2>\n<h3>9.1 One</h3></div>\n<p>x</p><h2>10. Next</h2><p>y</p>');
 });

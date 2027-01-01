@@ -2201,6 +2201,16 @@
       "raised_by": "Leandra Preston (review notes)",
       "approved_by": "Daveed Benjamin",
       "approved_at": "Dec 31, 5:39 PM PT"
+    },
+    {
+      "part": "Applications",
+      "document": "ML-Draft-060",
+      "before": "The sentences on who proposed and who makes Canopi, in the middle of the paragraph in Section 3.2.",
+      "after": "The same sentences at the end of the paragraph.",
+      "reason": "They interrupted the description.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 6:24 PM PT"
     }
   ]
 }
