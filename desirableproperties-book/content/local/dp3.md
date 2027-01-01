@@ -5,13 +5,13 @@
 ![Illustration for Desirable Property DP3: Adaptive Governance Supporting an Exponentially Growing Community](/content/local/assets/dp/DP3.webp)
 
 <!-- dp-local-version: 1.0 | standardized: 2026-07-27 -->
-<!-- govhub-sync: ml=ML-Draft-010 revision=04 submission=9ac44fd5-6e2a-4b5a-b37a-fa2b12ff995f hash=ff178517b2112ec3 synced=2026-11-13T08:20:02Z -->
+<!-- govhub-sync: ml=ML-Draft-010 revision=05 submission=34a9aee6-7f0d-4360-9b68-68529695ffc9 hash=bcbb0a86545e7545 synced=2027-01-01T06:40:31Z -->
 
 ---
 
-## 1. Purpose of This Draft
+## 1. Purpose of This Chapter
 
-This draft articulates Desirable Property 3 (DP3) as the condition under which governance scales with participation and capability without collapsing into centralized fiat, procedural paralysis, or symbolic participation.
+This chapter articulates Desirable Property 3 (DP3) as the condition under which governance scales with participation and capability without collapsing into centralized fiat, procedural paralysis, or symbolic participation.
 
 DP3 defines how the Meta-Layer maintains legitimate, timely, and contestable rule-setting as communities, tools, and AI capabilities expand. It sits between DP1 (accountability), DP2 (participant agency), and DP12 (community governance of AI), and acts as the bridge between human deliberation and executable policy.
 
@@ -131,7 +131,7 @@ Rules must be able to change without becoming arbitrary. Emergency actions must 
 
 ## 5. Primary Mechanisms and Structural Conditions
 
-### 5.1 Governance Layer: Execution, Memory, and Control
+### 5.1 Governance layer: execution, memory, and control
 
 Adaptive governance requires more than the ability to change rules. It requires the ability to express, enforce, observe, and evolve those rules as part of a continuous operational system that persists across environments.
 
@@ -177,6 +177,8 @@ Participants must be able to see:
 - what effects resulted
 
 Silent rule replacement erodes legitimacy. Visible diffing preserves continuity and enables governance learning over time.
+
+Visible change is not enough when what changes is the agreement itself. Whoever operates or governs a space may change how its services are delivered within the authority participants have already granted. Unilateral changes to the rights and obligations of participants are different: they undermine the agreement under which people take part unless that original agreement authorized them. Where that line is crossed, participants have access to independent dispute resolution and enforceable remedies.
 
 #### 5.1.4 Zone governance profiles
 
@@ -289,6 +291,8 @@ As participation scales globally, governance must ensure that diverse perspectiv
 
 DP3 requires mechanisms that support geographic diversity, language accessibility, and asynchronous participation. Representation must reflect the actual composition of the community, not just those able to engage in specific formats.
 
+Some decisions set the terms of a space that many communities share. In those decisions, DP3 requires that people and communities have an equal say, whether it is counted by person, by community, or by both. No one gains a larger say through wealth, seniority, or control of infrastructure. The way of counting is stated before a decision is made and remains open to challenge. DP3 does not prescribe a voting method, and each community still chooses how to decide its own affairs (DP8).
+
 Freedom of expression depends in part on open information infrastructure through which people can contribute without a few actors monopolizing access or visibility. Protection of voice should operate alongside visible community rules and contestable moderation, rather than depend on a promise of an entirely ungoverned space.
 
 A failure mode is structural exclusion, where governance participation is limited by language, time zones, or access constraints, concentrating power among a narrow subset of participants.
@@ -311,7 +315,7 @@ This pattern absorbs growth by adding zones rather than adding participants to a
 
 ### 6.2 Rotation, term limits, and sortition
 
-Stewardship roles carry defined terms, with rotation or random selection used to prevent the accumulation of informal authority. Communities have consistently requested this (see *Community Signals Informing DP3*), and it directly counters silent entrenchment.
+Stewardship roles carry defined terms, with rotation or random selection used to prevent the accumulation of informal authority. Communities have consistently requested this (see Section 9), and it directly counters silent entrenchment.
 
 Rotation trades continuity for contestability. Sortition trades expertise for representativeness. Both are defensible; what DP3 requires is that the trade be explicit and that the resulting mandate be published with scope and duration.
 
@@ -373,6 +377,12 @@ In many systems, governance exists in theory but not in practice: decisions are 
 
 Without these surfaces, governance loses legitimacy. Participants may continue to engage, but without trust, recourse, or real influence, participation becomes performative rather than constitutive.
 
+The test of genuine authority is whether the people affected can exercise it over the decisions governing their shared conditions. That includes the collective ability to establish and change rules, challenge or stop decisions that violate fundamental protections, and recall or replace those entrusted with administering and enforcing those rules.
+
+The affected community determines its decision-making procedures, subject to safeguards that protect democratic participation and individual freedom. This does not imply an unrestricted individual veto or equal authority over every decision. The community must also be able to reconsider its own governing procedures as circumstances change.
+
+The essential test is whether the community's decisions are binding in practice, with implementation that those affected can verify and challenge. If an owner or operator can unilaterally disregard those decisions, the community has participation without genuine authority.
+
 Participants must be able to:
 
 - see who holds authority at any moment
@@ -385,6 +395,14 @@ Communities must be able to:
 - update governance structures without restarting from zero
 - audit whether decisions were executed as approved
 - fork governance when legitimacy breaks
+
+Democratic decisions must respect a shared foundation of basic human needs and freedoms. This floor establishes obligations that cannot be overridden by ordinary majority decisions.
+
+The floor must be sufficient to support meaningful freedom, not merely survival. While the obligation to protect it remains, our understanding of what it requires, and the institutions through which it is maintained, must remain open to examination, learning, and improvement.
+
+Determining who is affected by a decision is itself subject to democratic review. Affected people must be able to petition for inclusion, challenge exclusions, and seek independent review of how their standing has been determined. These determinations must remain open to reconsideration as consequences change.
+
+Formal membership cannot be used to exclude people who experience material consequences. Nor does absence from participation eliminate a person's interests. Decision-making arrangements must account for those unable to participate, for indirect and cumulative consequences, and for foreseeable effects on future generations.
 
 ---
 
@@ -518,6 +536,7 @@ DP3 defines conditions for adaptive governance. It does not prescribe a single i
 A DP3-aligned system should, at minimum:
 
 - define decision tiers with corresponding processes and thresholds
+- give people and communities an equal say in decisions about the spaces they share, and state how that say is counted
 - bind governance decisions to enforceable mechanisms (via policy objects and enforcement hooks)
 - produce governance receipts for material changes
 - maintain visible versioning and diff history for rules and policies
@@ -547,6 +566,9 @@ Key open questions for adaptive governance include:
 - how to balance global governance coherence with local autonomy and cultural context
 - how to measure governance health beyond participation counts (e.g., decision latency, reversal rates, appeal outcomes)
 - how to support forking and recomposition of governance systems without loss of continuity
+
+- what technical, organizational, and legal arrangements can make the decisions of affected communities binding when their shared activities depend on infrastructure they do not control
+- how conflicts between governing communities and infrastructure operators can be resolved without granting either party unlimited authority over the other
 
 Further questions concern the maintenance of a governance system over time, where accretion, underfunding, and illegibility accumulate faster than any single decision:
 
@@ -584,3 +606,25 @@ When adaptive governance is real, communities do not outgrow their ability to go
 When it is absent, growth concentrates power, erodes trust, and replaces coordination with control.
 
 ---
+
+## Glossary
+
+**Adaptive governance**: Governance in which authority evolves alongside scale, capability, and system interconnection while remaining visible, contestable, and bounded.
+
+**Capture by concentrated stakeholders**: A failure where early contributors, large stakeholders, or sponsors lock in rules that preserve their own advantage, so governance can no longer be credibly contested.
+
+**Cross-system governance divergence**: A failure where the same rule is enforced differently, or not at all, depending on which tool, integration, or environment a participant is using.
+
+**Emergency power drift**: A failure where powers granted for an emergency stay in force through inertia, with no review or sunset, rather than by a deliberate decision.
+
+**Governance fatigue and disengagement**: A failure where participants stop taking part because governance is too complex or their participation has no visible effect, leaving decisions to a small group.
+
+**Governance lag behind AI capability**: A failure where AI systems change faster than governance cycles can review and adapt the rules that apply to them, so automated agents can exploit gaps before the rules catch up.
+
+**Procedural overload**: A failure where governance procedures make a community too slow to respond to urgent issues, such as harm spreading while proposals wait for quorum.
+
+**Scale condition**: The circumstance under which a governance pattern starts to fail as a community grows; for example, subsidiarity failing when escalation thresholds are undefined.
+
+**Scale without representation**: A failure where a community grows but its new participants gain no meaningful voice, while incumbents keep control of decisions.
+
+**Symbolic decentralization**: A failure where governance looks decentralized while real control sits off-chain or outside the stated process; for example, operators keeping sole power to carry out decisions after a vote.

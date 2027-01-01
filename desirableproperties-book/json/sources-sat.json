@@ -7,7 +7,7 @@
   "title": "The Layered Web: The Desirable Properties of a Meta-Layer",
   "summary": "Sources sat for The Layered Web. Chapters are markdown ordinals already ingested in the Desirable Properties satplication.",
   "bookCoverInscriptionId": "3e7a8279c045187d7db87bdf12db05315580d63334da3047cd7490e2eee3341ai0",
-  "currentEdition": "1.1",
+  "currentEdition": "1.2",
   "editionsManifest": "/json/editions.json",
   "articleRails": [
     "book_cover",

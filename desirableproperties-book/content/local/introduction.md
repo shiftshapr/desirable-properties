@@ -1,15 +1,15 @@
-<!-- govhub-sync: ml=ML-Draft-026 revision=01 submission=04eb3200-d77f-43f0-8c2a-c20b2c405601 hash=ad501f1fb67817a1 synced=2026-11-13T08:34:22Z -->
+<!-- govhub-sync: ml=ML-Draft-026 revision=02 submission=3c14289f-e7df-4848-899b-fd2d4b71abf6 hash=45fe6acbe8628908 synced=2027-01-01T06:40:31Z -->
 # **The Desirable Properties of a Meta-Layer**
 
 ## **Purpose of This Chapter**
 
-This opening chapter frames the Desirable Properties (DPs) as a shared inquiry into what distinguishes a layered Web from today’s Web. When we refer to the Meta-Layer, we mean a coherent layer of community-governed overlays that enable people and agents to safely meet, interact, and collaborate with greater trust, consent, and context. The Meta-Layer can be understood as a distributed protocol for collaboration and interaction around digital assets and overlays, rather than a single platform or service. Because such a layer must be built deliberately and stewarded over time, a properties-based approach is appropriate. The Meta-Layer represents a qualitative shift in coordination, and its most significant upside is not infrastructure alone, but the possibility of collective intelligence at scale.
+This opening chapter frames the Desirable Properties (DPs) as a shared inquiry into what distinguishes a layered Web from today’s Web. When we refer to the Meta-Layer, we mean a coherent layer of community-governed overlays that enable people and agents to safely meet, interact, and collaborate with greater trust, consent, and context. The Meta-Layer can be understood as a distributed protocol for collaboration and interaction around digital assets and overlays, rather than a single platform or service. The Web as it becomes with such a layer above it – existing websites plus the shared overlay of spaces, names, communities, and tools that connects them – is what we call the Metaweb. The Overweb is an emerging zone of the Metaweb: a safe public space above the webpage, organized into purpose-aligned meta-communities, where trust, context, presence, and governance persist across platforms. Because such a layer must be built deliberately and stewarded over time, a properties-based approach is appropriate. The Meta-Layer represents a qualitative shift in coordination, and its most significant upside is not infrastructure alone, but the possibility of collective intelligence at scale.
 
 This chapter is intentionally non-normative, but also precise in terms of desired outcomes. It provides orientation, metaphor, and context rather than requirements or specifications. It also situates the Desirable Properties work within a longer intellectual lineage concerned with augmenting human and collective intelligence.
 
 ## **1\. Opening the Horizon: Engelbart and the Possibility of Collective Intelligence**
 
-Douglas Engelbart is one of the most consequential and yet persistently misunderstood figures in the history of modern computing. He was a systems thinker whose work anticipated the web, collaborative computing, and what we now call collective intelligence. Yet he is most commonly remembered for inventing the mouse, a reduction that is akin to crediting the inventor of the automobile with designing only the steering wheel.
+Douglas Engelbart is one of the most consequential and yet persistently misunderstood figures in the history of modern computing. He was a systems thinker whose work anticipated the Web, collaborative computing, and what we now call collective intelligence. Yet he is most commonly remembered for inventing the mouse, a reduction that is akin to crediting the inventor of the automobile with designing only the steering wheel.
 
 This narrowing of Engelbart’s legacy obscures the true ambition of his work. Engelbart was concerned with how humanity might improve its collective ability to understand complex problems, make better decisions, and respond intelligently to accelerating change. He believed that our greatest challenges were not technical in isolation, but cognitive and organizational, and that our tools needed to be designed explicitly to augment human and collective intelligence.
 
@@ -35,11 +35,11 @@ Crucially, Engelbart focused on augmentation rather than automation. The goal wa
 
 ### **1.3 From Engelbart’s Vision to the Meta-Layer**
 
-The Meta-Layer can be understood as the inevitable extension of Engelbart’s work. Engelbart’s later writings make clear that he was primarily concerned with what he called the *augmentation system*: an evolving co-development of humans, tools, language, methods, and organizational structures designed to raise a group’s ability to deal with complex, urgent problems. Like Francis Bacon’s dream of a *New Organon* that would help fire a revolution in the sciences, Engelbart was pointing to a novel way of creating, growing, and sharing knowledge. This vision also resonates strongly with Teilhard de Chardin’s concept of the Noosphere: a shared sphere of collective cognition and intelligence emerging through human cooperation and meaning-making.
+The Meta-Layer can be understood as a contemporary extension of Engelbart’s work. Engelbart’s later writings make clear that he was primarily concerned with what he called the *augmentation system*: an evolving co-development of humans, tools, language, methods, and organizational structures designed to raise a group’s ability to deal with complex, urgent problems. Like Francis Bacon’s dream of a *New Organon* that would help fire a revolution in the sciences, Engelbart was pointing to a novel way of creating, growing, and sharing knowledge. This vision also resonates strongly with Teilhard de Chardin’s concept of the Noosphere: a shared sphere of collective cognition and intelligence emerging through human cooperation and meaning-making.
 
 In Engelbart’s vision, improvement does not come from isolated innovation, but from increasing the *collective capability* of a community to understand its situation, coordinate action, and improve its own improvement processes. His focus on improving the process of improvement, sometimes described by Engelbart as bootstrapping, is a direct intellectual precursor to the Meta-Layer’s emphasis on durable context, coordination, and learning over time. He emphasized shared conceptual frameworks, explicit linking of knowledge, traceable reasoning, and the ability for groups to build upon prior work rather than constantly starting over. 
 
-Unlike cybernetics, which seeks to automate the creation of knowledge, an Engelbart-inspired approach seeks to enlarge human capacity by making the creation of knowledge more intentional. The Engelbartian approach enables “many think at once” rather than an automated “no one thinking at all.”
+Unlike approaches that seek to automate the creation of knowledge, an Engelbart-inspired approach seeks to enlarge human capacity by making the creation of knowledge more intentional. The Engelbartian approach enables “many think at once” rather than an automated “no one thinking at all.”
 
 The Meta-Layer extends this vision to the scale and conditions of the contemporary internet. Where Engelbart focused on organizations and research communities, the Meta-Layer applies the same principles to a plural, decentralized digital environment composed of many communities, agents, and institutions operating simultaneously.
 
@@ -89,23 +89,23 @@ During the first year following Cerf’s challenge, the Desirable Properties wor
 
 The first call engaged communities through the People Centered Internet, the Bridgit.io network, and aligned partners. Participants included organizers, builders, and stewards already navigating trust breakdowns, abuse dynamics, and governance stress. Their input emphasized legitimacy, accountability, and the need for durable coordination mechanisms.
 
-A second, broader call was conducted through the first generation Meta-Layer Initiative site and public channels, with AI assistance used to synthesize themes and lower barriers to participation. This surfaced concerns about AI agents, automation at scale, and new forms of manipulation and coordination failure.
+A second, broader call was conducted through the first-generation Meta-Layer Initiative site and public channels, with AI assistance used to synthesize themes and lower barriers to participation. This surfaced concerns about AI agents, automation at scale, and new forms of manipulation and coordination failure.
 
 To support transparency and shared sensemaking, a dedicated Desirable Properties web application aggregated submissions across both calls. Patterns emerged clearly: trust failures are systemic, coordination problems span social and technical domains, and any viable Meta-Layer must address human and AI participation together.
 
-## **4\. From a Single-Cell Organism to a Multilevel One**
+## **4\. From a Single-Cell Organism to a Multicellular One**
 
 ### **4.1 Biological Metaphor for Digital Systems**
 
-The transition from a single-cell organism to a multilevel organism offers a useful metaphor for understanding what is happening as the Web scales beyond its original design assumptions.
+The transition from a single-cell organism to a multicellular organism offers a useful metaphor for understanding what is happening as the Web scales beyond its original design assumptions.
 
-Single-cell organisms are highly autonomous. Each unit contains everything it needs to survive and act, and coordination is minimal because scale is limited. This simplicity is powerful at small sizes, but it does not scale. As complexity increases, single-cell systems quickly encounter limits in adaptability, resilience, and coordination.
+Single-cell organisms are highly autonomous. Each unit contains everything it needs to survive and act, and coordination is minimal because scale is limited. This simplicity is powerful at small sizes, but it does not scale. As complexity increases, single-cell systems quickly encounter limits in adaptability, resilience, and coordination. The metaphor simplifies: single-celled life is highly adaptable, and often cooperates.
 
-Multilevel organisms emerge when scale demands more than autonomy alone can provide. Cells differentiate, specialize, and coordinate through shared structures and signaling systems. Control is not centralized in a single cell, but distributed across layers, enabling the organism to act coherently while remaining adaptable.
+Multicellular organisms emerge when scale demands more than autonomy alone can provide. Cells differentiate, specialize, and coordinate through shared structures and signaling systems. Control is not centralized in a single cell, but distributed across layers, enabling the organism to act coherently while remaining adaptable.
 
 Digital systems follow a similar trajectory. Early web architectures privileged independence: pages, sites, and platforms operated largely as self-contained units. This worked when scale was limited and interactions were sparse. At planetary scale, however, autonomy without coordination produces fragmentation, brittleness, and systemic failure.
 
-The Meta-Layer reflects a transition toward a multilevel digital organism: an environment where local autonomy is preserved, but higher-order coordination becomes possible through shared conditions, interfaces, and governance primitives.
+The Meta-Layer reflects a transition toward a multicellular digital organism: an environment where local autonomy is preserved, but higher-order coordination becomes possible through shared conditions, interfaces, and governance primitives.
 
 ### **4.2 Scale, Differentiation, and Collective Capability**
 
@@ -113,7 +113,7 @@ Scale fundamentally changes the nature of coordination. As participation grows, 
 
 Single-level systems depend on uniformity and direct interaction. At small scales, this works well. At larger scales, it collapses. Differentiation becomes necessary so that different functions can be handled by different actors, and so that coordination does not overwhelm autonomy.
 
-In biological systems, this differentiation gives rise to tissues, organs, and regulatory systems. In social and digital systems, it gives rise to roles, institutions, interfaces, and governance mechanisms. These structures are signals that the system has crossed a threshold where higher-order coordination is required. The resulting ensemble can be understood as an autopoietic system, a concept from evolutionary biology and social systems theory that describes how complex systems maintain their own distinctive equilibria in response to new constraints imposed by both the environment and new states within the system.
+In biological systems, this differentiation gives rise to tissues, organs, and regulatory systems. In social and digital systems, it gives rise to roles, institutions, interfaces, and governance mechanisms. These structures are signals that the system has crossed a threshold where higher-order coordination is required. The resulting ensemble can be understood as an autopoietic system, a concept introduced by the biologists Humberto Maturana and Francisco Varela and later taken up in social systems theory. It describes how living systems continually produce the components they are made of, and so maintain their own organization. By analogy, a community can keep renewing its own roles, norms, and institutions.
 
 At internet scale, simplistic models of coordination collapse. Differentiation becomes unavoidable, governance emerges, and collective capability increases. The Meta-Layer acknowledges this reality and seeks to provide shared conditions under which differentiation and coordination can occur without centralization.
 
@@ -121,7 +121,7 @@ At internet scale, simplistic models of coordination collapse. Differentiation b
 
 What appears, at first glance, as increasing complexity is in fact an expansion of **degrees of freedom**. Single-cell systems feel simple because they have few possible configurations, but they are also brittle. They can adapt only within a narrow range before failing.
 
-Multilevel organisms introduce structure, differentiation, and constraint to enlarge the possibility space. By organizing complexity into layers, roles, and relationships, they unlock vastly more ways to respond to change, absorb shocks, and coordinate action. Freedom in such systems does not come from the absence of structure, but from having *enough structure* to support many possible paths forward.
+Multicellular organisms introduce structure, differentiation, and constraint to enlarge the possibility space. By organizing complexity into layers, roles, and relationships, they unlock vastly more ways to respond to change, absorb shocks, and coordinate action. Freedom in such systems does not come from the absence of structure, but from having *enough structure* to support many possible paths forward.
 
 The same principle applies to digital society. Low-complexity environments appear permissive, but they severely constrain what people can do individually and what groups can do together. They limit shared reality and understanding, collapse learning across time, and force coordination into brittle, short-term patterns.
 
@@ -133,7 +133,7 @@ The Meta-Layer is designed to expand this possibility space. By introducing laye
 
 ### **5.1 Earth Metaphor for Digital Systems**
 
-For much of human history, people understood the Earth as flat. Over time, this view expanded to recognize a spherical planet, and later a far richer reality: a planet composed of layers, including its core, strata, soils, oceans, atmosphere, and beyond.
+From where we stand, the Earth looks flat. A wider view shows a spherical planet, and a closer look shows a far richer reality: a planet composed of layers, including its core, strata, soils, oceans, atmosphere, and beyond.
 
 The Web follows a similar pattern. While it is often treated as a flat surface of pages and links, it is better understood as a layered environment with distinct functional and contextual strata.
 
@@ -149,7 +149,7 @@ In a contextless environment, trust is fragile. Governance decisions are made wi
 
 The Meta-Layer introduces context as infrastructure. By allowing shared context to persist above individual pages, platforms, or interactions, it creates the conditions for memory, learning, and continuity. Context in this sense is not content. It is the surrounding fabric that allows content to be interpreted, evaluated, and acted upon coherently over time.
 
-One way to understand durable context is as a *context package*: a well-formed, referencable body of accumulated information about participation, decisions, and meaning with provenance. Such packages are not static records. They can evolve, be tracked over time, and be selectively linked to other contexts through bridges. This allows understanding to travel without being flattened, and governance to operate on shared memory rather than isolated events.
+One way to understand durable context is as a *context package*: a well-formed, referenceable body of accumulated information about participation, decisions, and meaning with provenance. Such packages are not static records. They can evolve, be tracked over time, and be selectively linked to other contexts through bridges. This allows understanding to travel without being flattened, and governance to operate on shared memory rather than isolated events.
 
 The shift from contextlessness to structured context is foundational. It transforms trust from a one-time or binary judgment into a condition that accumulates through observable patterns of participation over time. Governance can then rely on shared memory and precedent, rather than being forced to re-adjudicate identity, intent, and legitimacy from scratch with each new incident.
 
@@ -209,7 +209,7 @@ Because these gains are diffuse, delayed, and often invisible at first, systems 
 
 Collective intelligence does not emerge automatically from connection or scale. It requires an environment in which knowledge can accumulate, disagreement can be processed productively, and decisions can be made with legitimacy over time.
 
-The Meta-Layer provides such an environment by establishing persistent context, shared memory, and legible governance as baseline conditions. Rather than the normative model of ideal participation proposed by philosopher Jürgen Habermas, the Meta-Layer offers user-curated onramps and offramps for debate and deliberation. Persistent context allows participants to understand not just isolated statements, but patterns of behavior, contribution, and intent. Shared memory ensures that learning is not lost at every boundary, enabling communities to adapt rather than repeat failures. Legitimate governance provides a basis for resolving conflict and making binding decisions without resorting to force or fragmentation.
+The Meta-Layer provides such an environment by establishing persistent context, shared memory, and legible governance as baseline conditions. Philosopher Jürgen Habermas described the conditions under which open argument can lead to mutual understanding. In support of such conditions, the Meta-Layer offers participant-curated onramps and offramps for debate and deliberation. Persistent context allows participants to understand not just isolated statements, but patterns of behavior, contribution, and intent. Shared memory ensures that learning is not lost at every boundary, enabling communities to adapt rather than repeat failures. Legitimate governance provides a basis for resolving conflict and making binding decisions without resorting to force or fragmentation.
 
 Together, these conditions transform intelligence from an individual attribute into a collective capability. Groups gain the ability to reason across time horizons, integrate diverse perspectives, and coordinate action in the face of uncertainty. The Meta-Layer does not guarantee wise outcomes, but it expands the space in which wiser outcomes become possible.
 
@@ -221,7 +221,7 @@ When AI is positioned as a decision authority, it collapses degrees of freedom b
 
 The Meta-Layer therefore emphasizes clear binding between AI agents, their operators, and the contexts in which they act by forcing explicit understanding of how agents “bridge” different parts of the knowledge and actor base. AI participation is differentiated from human participation, subject to asymmetric constraints, and embedded within interface-level governance. This ensures that human values, responsibility, and contestability remain central, even as cognitive capacity is amplified.
 
-In this configuration, human–AI collective intelligence becomes a force multiplier for coordination through complexity rather than a source of new systemic risk.
+In this configuration, human–AI collective intelligence can become a force multiplier for coordination through complexity rather than a source of new systemic risk.
 
 ## **8\. New Forms of Value Creation**
 
@@ -247,7 +247,7 @@ This revaluation of archival material supports entirely new knowledge economies.
 
 ### **8.4 Regenerative and Non-Extractive Value Models**
 
-Because the Meta-Layer supports long-horizon coordination, it enables value models that align individual incentives with collective wellbeing. Extractive dynamics that degrade trust and shared resources become less attractive when communities can coordinate restraint, reward care, and enforce norms transparently.
+Because the Meta-Layer supports long-horizon coordination, it enables value models that align individual incentives with collective well-being. Extractive dynamics that degrade trust and shared resources become less attractive when communities can coordinate restraint, reward care, and enforce norms transparently.
 
 These dynamics open pathways for regenerative economies in which value creation strengthens the underlying social and informational commons rather than depleting it. In this sense, the Meta-Layer does not merely enable new markets. It enables healthier ones, grounded in the same expansion of collective capability that Engelbart envisioned decades earlier.
 
@@ -286,6 +286,8 @@ This framing is intentionally flexible. It supports critique, comparison, and ad
 ### **10.4 ML-Drafts as a Living Process**
 
 The DP chapters are published as ML-Drafts to signal that they are works in progress. They are meant to evolve through critique, experimentation, and lived experience. Promotion toward more formal consensus documents, such as ML-RFCs, is expected to occur only where rough consensus emerges over time.
+
+How the Desirable Properties are kept alive is set out in a companion document, The Metaweb Charter (ML-Draft-029), a draft charter for stewardship of the Meta-Layer ecosystem. In its Article VI, Desirable Properties Stewardship, the Meta-Layer Guild undertakes to “maintain and evolve the DPs transparently,” “evaluate implementations against the DPs,” “facilitate public deliberation regarding the DPs,” “encourage experimental implementations,” “identify tensions and tradeoffs among DPs,” and “support participatory refinement processes.” The charter also recognizes that “no implementation will perfectly satisfy all DPs simultaneously. Balancing desirable properties requires ongoing civic deliberation.” The charter is itself a draft, open for comment at interfacehub.net/doc/draft/ML-Draft-029/.
 
 Different audiences may engage with these drafts in different ways. Policymakers may use them to reason about institutional safeguards and public interest. Builders may use them as architectural and governance lenses. Community stewards may use them to articulate norms and expectations. This diversity of use is intentional and reflects the Meta-Layer’s commitment to pluralism and federation.
 
@@ -326,3 +328,29 @@ The Meta-Layer is not a destination, but an evolving civic substrate. The Desira
 The work that follows should be understood as an invitation rather than a conclusion. Each Desirable Property represents a condition that must be stewarded over time, not merely implemented once. As technologies, actors, and social norms evolve, these properties will need to be interpreted, tested, and refined in practice.
 
 What follows begins with trust, not because trust is sufficient on its own, but because without it, higher-order coordination is not possible. The chapters that follow explore how additional properties build upon that foundation to support a trustworthy, adaptive, and collectively intelligent digital future. In this sense, the Desirable Properties are less a blueprint than a shared responsibility for shaping the conditions under which the Meta-Layer can evolve with purpose and integrity.
+
+## Glossary
+
+**Meta-Layer**: A coherent layer of community-governed overlays that lets people and agents safely meet, interact, and collaborate with greater trust, consent, and context. It is an environment for collaboration and interaction around digital assets and overlays, not a single protocol, platform, or service.
+
+**Metaweb**: The Web as it becomes with a Meta-Layer above it: existing websites plus the shared overlay of spaces, names, communities, and tools that connects them.
+
+**ML-Draft**: A Meta-Layer document published as a work in progress, meant to evolve through critique, experimentation, and lived experience. Each DP chapter is published as an ML-Draft.
+
+**ML-RFC**: A more formal Meta-Layer consensus document. An ML-Draft is promoted toward an ML-RFC only where rough consensus emerges over time.
+
+**Overweb**: An emerging zone of the Metaweb: a safe public space above the webpage, organized into purpose-aligned meta-communities, where trust, context, presence, and governance persist across platforms.
+
+**Rough consensus**: Broad agreement among participants, short of unanimity, that emerges over time. It is the bar for promoting an ML-Draft toward an ML-RFC.
+
+## References
+
+- Bacon, Francis. *The New Organon* (1620). Cambridge University Press, 2000.
+- Boeree, Liv. “The dark side of competition in AI.” Talk at TEDAI, 2023.
+- Bridgit DAO. *The Metaweb: The Next Level of the Internet*. CRC Press, 2024.
+- Engelbart, Douglas C. *Augmenting Human Intellect: A Conceptual Framework*. Stanford Research Institute, 1962.
+- Engelbart, Douglas C. “Toward Augmenting the Human Intellect and Boosting Our Collective IQ.” *Communications of the ACM* 38 (1995): 30–32.
+- Engelbart, Douglas C., and William K. English. “A Research Center for Augmenting Human Intellect.” *AFIPS Conference Proceedings* 33 (1968): 395–410.
+- Habermas, Jürgen. *The Theory of Communicative Action*. 2 volumes. Beacon Press, 1984 and 1987.
+- Maturana, Humberto R., and Francisco J. Varela. *Autopoiesis and Cognition: The Realization of the Living*. D. Reidel, 1980.
+- Teilhard de Chardin, Pierre. *The Phenomenon of Man*. Harper, 1959.

@@ -1,5 +1,5 @@
 {
-  "currentEdition": "1.1",
+  "currentEdition": "1.2",
   "editions": [
     {
       "decisionRef": null,
@@ -501,10 +501,10 @@
       "status": "released"
     },
     {
-      "decisionRef": null,
+      "decisionRef": "/api/doc/steering/stages/final-1.1/",
       "editionId": "1.1",
       "label": "Version 1.1",
-      "manifestSha256": null,
+      "manifestSha256": "33758b0750b6cc67c4679cd14956cd54e2f8f1befa5cb8ba458fa65db8230a00",
       "predecessorEditionId": "1.0",
       "rails": [
         {
@@ -529,271 +529,570 @@
           "mlNumber": "ML-Draft-057",
           "note": null,
           "railKey": "foreword",
-          "revision": "01",
-          "revisionEdition": "1.0",
-          "sha256": "60df5331c79c290811417e7d66f51e223553fb1bece8488b8a29b99ade6540fc",
-          "submissionId": "5785291a-785f-489b-a6bd-7f7f0a1b9b43"
+          "revision": "02",
+          "revisionEdition": "1.1",
+          "sha256": "e0b963e9694a4884a286405515f8f98189c513f47cc93bc2797190fd95c6fad7",
+          "submissionId": "d6fa499d-7737-4f18-8210-b2d1e99c35df"
         },
         {
           "mlNumber": "ML-Draft-031",
           "note": null,
           "railKey": "about",
-          "revision": "04",
-          "revisionEdition": "1.0",
-          "sha256": "54c288eb0871050c900ab45e2b555964802ee9f54f641001daefa34fcfaa626c",
-          "submissionId": "f79b02aa-b0b8-4366-a485-55f430c56f28"
+          "revision": "05",
+          "revisionEdition": "1.1",
+          "sha256": "9aef2b3bcdf71edaaa23a856981a3af275482531cbc5a91df0ab3f15ce3f5526",
+          "submissionId": "6eeff0a6-2a07-485f-bbd8-93300ed9231f"
         },
         {
           "mlNumber": "ML-Draft-032",
           "note": null,
           "railKey": "acknowledgements",
-          "revision": "05",
+          "revision": "06",
           "revisionEdition": "1.1",
-          "sha256": "f202835d8e9004f53c4a803ed4e371f1c23906ec6487e2b70dca2c8a1e8dfb86",
-          "submissionId": "e49b9279-3bb8-45fe-bc20-7c332b0a07ca"
+          "sha256": "fa8646258b82be9561aafcf895ddb3851e4abee95ef29b619c039b29ad59cfd9",
+          "submissionId": "47d0777f-0594-4e1d-a769-76454b4ee476"
         },
         {
           "mlNumber": "ML-Draft-026",
           "note": null,
           "railKey": "ml-draft-026",
-          "revision": "01",
-          "revisionEdition": "1.0",
-          "sha256": "88db08e0c1d05165c65380b733da162a6d89f2a50b61bf517e06f2158fb16a2a",
-          "submissionId": "04eb3200-d77f-43f0-8c2a-c20b2c405601"
+          "revision": "02",
+          "revisionEdition": "1.1",
+          "sha256": "154134dad0ecdb40adadb6e6f5233bcd3e084daaa69771919683f2c7e602597f",
+          "submissionId": "3c14289f-e7df-4848-899b-fd2d4b71abf6"
         },
         {
           "mlNumber": "ML-Draft-058",
           "note": null,
           "railKey": "rights",
-          "revision": "00",
+          "revision": "01",
           "revisionEdition": "1.1",
-          "sha256": "8c130daad6d4dbfff34976efef6d96b80ce79e9f51e96c80302ff03292bd7bd7",
-          "submissionId": "9bb795f9-e260-40b3-bfe8-ea54c4e41f78"
+          "sha256": "afb1b6b752d92cbc75618746eedd938443c08ad2152929c900f76680db724bac",
+          "submissionId": "ff178192-3dd2-4ba9-a5a4-ceee79340ea7"
         },
         {
           "mlNumber": "ML-Draft-008",
           "note": null,
           "railKey": "dp01",
-          "revision": "06",
-          "revisionEdition": "1.0",
-          "sha256": "510c91629ab3901df7743c04ad84247d416620cbbcb5dbe8995dd53fd4c51fac",
-          "submissionId": "3ae53ed4-dd6c-40fc-be19-231ff1e5e43d"
+          "revision": "07",
+          "revisionEdition": "1.1",
+          "sha256": "aef0e5ba4cc9c1802e175b02dd6ca77417c78d42df039c2dfc4c3cdcc3dfd1f1",
+          "submissionId": "9b1ee45d-a144-46f6-94e6-e27070a7124d"
         },
         {
           "mlNumber": "ML-Draft-009",
           "note": null,
           "railKey": "dp02",
-          "revision": "04",
-          "revisionEdition": "1.0",
-          "sha256": "10faf533138fe3d4706de7f6e4c93f9b4130a463a7fdc03fe4bdf6b27ecbf604",
-          "submissionId": "24d578ce-563e-4545-aa75-4263873d0214"
+          "revision": "05",
+          "revisionEdition": "1.1",
+          "sha256": "284e24168323c763c2e72617507818180d8e8c82480170274c386c0eb79a59f5",
+          "submissionId": "735c84a1-48fd-45e1-9e33-2aaf983b7bdb"
         },
         {
           "mlNumber": "ML-Draft-010",
           "note": null,
           "railKey": "dp03",
-          "revision": "04",
-          "revisionEdition": "1.0",
-          "sha256": "3cd2d7d782b68aa548e99a1343e24f9998a67884e155e435729e5ec4c0fd8c68",
-          "submissionId": "9ac44fd5-6e2a-4b5a-b37a-fa2b12ff995f"
+          "revision": "05",
+          "revisionEdition": "1.1",
+          "sha256": "cad3771f6b4fa85973acb654983f1602a09bc4cbc64a7460899fec34b9c1d6b5",
+          "submissionId": "34a9aee6-7f0d-4360-9b68-68529695ffc9"
         },
         {
           "mlNumber": "ML-Draft-011",
           "note": null,
           "railKey": "dp04",
-          "revision": "04",
-          "revisionEdition": "1.0",
-          "sha256": "3148566109da86fdc92c1b94e76cbfd3b538d8affb1c01a59698c461707b9bf3",
-          "submissionId": "5196ef71-4247-4a82-9a90-a668152c9c5f"
+          "revision": "05",
+          "revisionEdition": "1.1",
+          "sha256": "d1cd791c7fac682cc1e606142547a36bafb7a2f324b2bb4d9de5e36c820210d0",
+          "submissionId": "73a5e485-4f36-40d0-a656-0f7deb09dce0"
         },
         {
           "mlNumber": "ML-Draft-012",
           "note": null,
           "railKey": "dp05",
-          "revision": "04",
-          "revisionEdition": "1.0",
-          "sha256": "3312cda6f470fcfbce07b5532332ab05255b5e7d87bdc04b83df403ecfb8e06a",
-          "submissionId": "e8efd799-3aab-43e8-b0c5-a0eed6dfeea6"
+          "revision": "05",
+          "revisionEdition": "1.1",
+          "sha256": "0d0f9a1e3da741207bbabd88257590851571d660212b861364397dbc802baaa5",
+          "submissionId": "f5d177a4-1c4a-466c-ab36-f5ed02e5182f"
         },
         {
           "mlNumber": "ML-Draft-013",
           "note": null,
           "railKey": "dp06",
-          "revision": "04",
-          "revisionEdition": "1.0",
-          "sha256": "c0b21a61ec5922e93c083c4b1bd39bdfd4febe7db4b2ec1315f4178d3a2bd610",
-          "submissionId": "70099277-1c7e-494b-8f63-98cf947a2877"
+          "revision": "05",
+          "revisionEdition": "1.1",
+          "sha256": "bf14ba90cb98e66895e7463083e975a2b73992147355d7410c916fb4d1023cf1",
+          "submissionId": "29b6b483-d7a3-4eba-b66d-98298f93a041"
         },
         {
           "mlNumber": "ML-Draft-014",
           "note": null,
           "railKey": "dp07",
-          "revision": "04",
-          "revisionEdition": "1.0",
-          "sha256": "0659109d829ca4a4c3f9cd058d625c8fdeac5a8af7de30ed7852bc2f256b82ea",
-          "submissionId": "b75a751f-dccd-4e2a-8793-51acd96731e5"
+          "revision": "05",
+          "revisionEdition": "1.1",
+          "sha256": "2fb17421a5dad0e15b4203646bb31fd1bf1466c4d85cd586af0e6f2f51540936",
+          "submissionId": "09b9e4f2-4072-4b03-9062-56f258268d0b"
         },
         {
           "mlNumber": "ML-Draft-015",
           "note": null,
           "railKey": "dp08",
-          "revision": "04",
-          "revisionEdition": "1.0",
-          "sha256": "3e9299afcfa8b44a949904968435bbe54983a96e99575fa79afce76c98024a1f",
-          "submissionId": "15234a06-379f-4448-99ce-3e4976f6952b"
+          "revision": "05",
+          "revisionEdition": "1.1",
+          "sha256": "023ce9737c5c170efbeced09f1d554a754ab74f9e5453cfd1f34e59fb2b0d18f",
+          "submissionId": "5845aac2-7c85-4c0b-94dd-8eb80183fe91"
         },
         {
           "mlNumber": "ML-Draft-016",
           "note": null,
           "railKey": "dp09",
-          "revision": "04",
-          "revisionEdition": "1.0",
-          "sha256": "c6edc6d7dc43cc9f34a287026a313993e48f7fefa5561980cbeba2462e7a70b5",
-          "submissionId": "c242b41d-ac52-4865-9770-490c1bb1a84a"
+          "revision": "05",
+          "revisionEdition": "1.1",
+          "sha256": "66f68cf1c2d76ef1e0cc1b5fe3ed17ad104e7c3b8a6e5cbcd583f648f2e5d9b2",
+          "submissionId": "ff193b39-b733-4560-9051-f87be37dd774"
         },
         {
           "mlNumber": "ML-Draft-017",
           "note": null,
           "railKey": "dp10",
-          "revision": "04",
-          "revisionEdition": "1.0",
-          "sha256": "2dadb7b4b9c55e006085bea0ce068cc87e42d2f70edcc8e872bbb729eba14a98",
-          "submissionId": "a928e3ed-bfb7-419f-8e2d-76017eb99eff"
+          "revision": "05",
+          "revisionEdition": "1.1",
+          "sha256": "f6a8e74676ae1297656c7efc6ebc026a499030c4105d5a2796c7da8255a3d029",
+          "submissionId": "af11eb36-ec46-4974-a5ff-8a4182b12c7c"
         },
         {
           "mlNumber": "ML-Draft-002",
           "note": null,
           "railKey": "dp11",
-          "revision": "05",
-          "revisionEdition": "1.0",
-          "sha256": "003a5835739b42f9fef6a83fc93b3224ac3d7599349b06231986e29f2b6bfe34",
-          "submissionId": "35aa1f30-6921-49e7-ad6a-586e098a5069"
+          "revision": "06",
+          "revisionEdition": "1.1",
+          "sha256": "4c6a947364b099f948bb018f8f5725c4748664b5d7228c6d37d7180882630e33",
+          "submissionId": "e5933ba0-99bf-45f1-8827-aa3815deb5f9"
         },
         {
           "mlNumber": "ML-Draft-003",
           "note": null,
           "railKey": "dp12",
-          "revision": "05",
-          "revisionEdition": "1.0",
-          "sha256": "3c803c6911376aef1a5e22cf658e920b8ee1ce4bd58b08aef72fee15e8dfd0b2",
-          "submissionId": "e3f499ca-0a55-4627-9cce-16a6fab9327a"
+          "revision": "06",
+          "revisionEdition": "1.1",
+          "sha256": "11515e23cd6da91383667debaf3e09bdad0a8e6252101d55c0635aba4de81734",
+          "submissionId": "9cffc437-9d61-4b01-a3b6-f3aaa3643376"
         },
         {
           "mlNumber": "ML-Draft-004",
           "note": null,
           "railKey": "dp13",
-          "revision": "05",
-          "revisionEdition": "1.0",
-          "sha256": "8d7b8d47f4683678be68c558f4f764bf2feebdbdb5972d775e918e62e2ad95ef",
-          "submissionId": "85d5ea20-2a88-4d0c-a438-8a769e039851"
+          "revision": "06",
+          "revisionEdition": "1.1",
+          "sha256": "9092008425437f97de216a1c85e28b46f91f7b2cde89cd38ee28a18581ccd9d9",
+          "submissionId": "52540074-f0a1-4169-b521-f4353dbde767"
         },
         {
           "mlNumber": "ML-Draft-018",
           "note": null,
           "railKey": "dp14",
-          "revision": "04",
-          "revisionEdition": "1.0",
-          "sha256": "20edd610f0e7e81d0011ca587641a6c0e4d4df412e0dc20c06ec250106a34a17",
-          "submissionId": "ab45c5d9-6001-43e0-8d74-3a8f834887b0"
+          "revision": "05",
+          "revisionEdition": "1.1",
+          "sha256": "444ed997699fee6c51ae1ffb7aa063bf6fc3c9ae260328be362b142ca4587847",
+          "submissionId": "3536a8c5-3486-4cbb-a6ac-c77edf465a4e"
         },
         {
           "mlNumber": "ML-Draft-019",
           "note": null,
           "railKey": "dp15",
-          "revision": "04",
-          "revisionEdition": "1.0",
-          "sha256": "80e5f3ac9c2f6e25f72c317f6218d5d212116df5073b9e94d373727f5b707f58",
-          "submissionId": "d5d4ea07-2873-42f9-a6b8-9eca46072705"
+          "revision": "05",
+          "revisionEdition": "1.1",
+          "sha256": "a0ff77c18c53187fb675d97e909d0c2ab7c332e8bbea3e6e917bb98c55512204",
+          "submissionId": "439ebe99-f2e4-4a85-acac-271257b1a1da"
         },
         {
           "mlNumber": "ML-Draft-020",
           "note": null,
           "railKey": "dp16",
-          "revision": "04",
-          "revisionEdition": "1.0",
-          "sha256": "6af31094ca5b1d5485921bda555fb6012858b31d4b5ab630131dded4c5308a9a",
-          "submissionId": "d91b8266-668e-4e0a-b91a-101998a68836"
+          "revision": "05",
+          "revisionEdition": "1.1",
+          "sha256": "732e7f962a5e70b2ed104f269f791477407f57d4564e78ab9bf5b81ec5fd6f04",
+          "submissionId": "ab838e71-e644-4d21-8d7f-d0ee3751e425"
         },
         {
           "mlNumber": "ML-Draft-021",
           "note": null,
           "railKey": "dp17",
-          "revision": "04",
-          "revisionEdition": "1.0",
-          "sha256": "5da66bb25e87f182aebd3267fd366f2266daa29c87c83c707ece13590aa662a2",
-          "submissionId": "93929bca-6aaf-4a28-a669-21860bbf47ac"
+          "revision": "05",
+          "revisionEdition": "1.1",
+          "sha256": "12bd06ba796c10c6ea8f4e7ddc07cdd2e18743e64f90ee8d338eea2712a536c2",
+          "submissionId": "bd6b1bb9-ea82-4e5f-8914-af79f2140b24"
         },
         {
           "mlNumber": "ML-Draft-022",
           "note": null,
           "railKey": "dp18",
-          "revision": "04",
-          "revisionEdition": "1.0",
-          "sha256": "1255dacfdcfc1cae275ddc61eddd53a6964439d4bb7323efc47f0e3cb3ac5fa8",
-          "submissionId": "47b656ff-d0a1-4173-a07a-48f94f97d8b8"
+          "revision": "05",
+          "revisionEdition": "1.1",
+          "sha256": "d4ae32c60fd84896d6307310854dd5882a26810bd5d8857cf7aed7310d03796f",
+          "submissionId": "30addb27-d9ba-41a3-9d39-c7206c6813bf"
         },
         {
           "mlNumber": "ML-Draft-023",
           "note": null,
           "railKey": "dp19",
-          "revision": "04",
-          "revisionEdition": "1.0",
-          "sha256": "e2fe0c201a925b68a266d398f6a381580e7f1be7bdab61fb2342d66eae4adcb1",
-          "submissionId": "9912b60c-a348-4e61-a291-92f8b0be2093"
+          "revision": "05",
+          "revisionEdition": "1.1",
+          "sha256": "51eb50b5d5636c737f2c0169c9b4f30b3686daddef0b949ad973b98312f2c114",
+          "submissionId": "c20346e1-4630-437f-97b1-c028f115beb3"
         },
         {
           "mlNumber": "ML-Draft-024",
           "note": null,
           "railKey": "dp20",
-          "revision": "04",
-          "revisionEdition": "1.0",
-          "sha256": "6efa94904ba3bdcf1f372aef11bff52b13cf75c325feb83c47daa8d19a25788c",
-          "submissionId": "57e315ed-8344-4abf-aee4-e90a7cfa2905"
+          "revision": "05",
+          "revisionEdition": "1.1",
+          "sha256": "2956712c57b55f70380b768f26ef0755a34282c75ce021e03cd988dec222bd0f",
+          "submissionId": "3e686de4-6527-4673-b69e-905599477bac"
         },
         {
           "mlNumber": "ML-Draft-025",
           "note": null,
           "railKey": "dp21",
-          "revision": "04",
-          "revisionEdition": "1.0",
-          "sha256": "83a73e4b68f5ff8e4dde5aa9e61fc788caad7d976f7699250bccd5dd302e82da",
-          "submissionId": "7424fca7-b62c-411e-8c35-e9e1a2475a78"
+          "revision": "05",
+          "revisionEdition": "1.1",
+          "sha256": "e186452e8507bf008ca0a35dfc0d002dc3e00abb715ff4ab629ac862fce252ba",
+          "submissionId": "0eae7064-3584-4945-9118-ec6191f05cad"
         },
         {
           "mlNumber": "ML-Draft-028",
           "note": null,
           "railKey": "dp22",
-          "revision": "04",
-          "revisionEdition": "1.0",
-          "sha256": "174e92021c04e1134605fa90a1ec9119c4e2171b7fbb6888356a3340fd3f0714",
-          "submissionId": "6cb7add0-eba7-47fb-a3e8-d8559fe6fa60"
+          "revision": "05",
+          "revisionEdition": "1.1",
+          "sha256": "0e40fd9ca479b28324c70b54b5cba4074932adc73f02f80682f57e9c80dadbe2",
+          "submissionId": "2bcd3f80-8e08-4223-84e0-37417f646e0a"
         },
         {
           "mlNumber": "ML-Draft-030",
           "note": null,
           "railKey": "dp23",
-          "revision": "04",
-          "revisionEdition": "1.0",
-          "sha256": "4259180cc04c65e441d2345695c422f8c99c30a338525027043a656782d1a56d",
-          "submissionId": "1beb39a5-d1f7-4061-8bd7-109e8400cb93"
+          "revision": "05",
+          "revisionEdition": "1.1",
+          "sha256": "a7dba1b3e5b994dc18a2dcc4d47e63df4d63fad8db131fbb78d148f0877a5ea5",
+          "submissionId": "bcecbd7c-bf86-41d7-a0d4-c095c196ea8b"
         },
         {
           "mlNumber": "ML-Draft-056",
           "note": null,
           "railKey": "dp24",
-          "revision": "01",
-          "revisionEdition": "1.0",
-          "sha256": "b847b293b15bb7c7ee0c96674c9ca1cf3512b7b1a3b73f0a05e8f326a470bcff",
-          "submissionId": "f9395232-4c96-43f4-beb1-bd87229cecf8"
+          "revision": "02",
+          "revisionEdition": "1.1",
+          "sha256": "fa394c7ab76aaa6ffb4574b78591308bde01eff4bc2823c894b2b41cc99d8841",
+          "submissionId": "b64e313c-509c-43bc-ad9a-41474540f730"
         },
         {
           "mlNumber": "ML-Draft-060",
           "note": null,
           "railKey": "applications",
-          "revision": "00",
+          "revision": "01",
           "revisionEdition": "1.1",
-          "sha256": "ca9cf87dc3ace6a46e487d66382bebe207e2cd133cc16642c6d168426924ed08",
-          "submissionId": "cb34f7aa-7da3-49fa-b291-59d6e2a319ad"
+          "sha256": "c519368aa7f0730013e864fb38589efc4a7b74ba8572c6130f9554cc1a1e999d",
+          "submissionId": "f043dddc-f938-4878-ac83-7d0b87363d93"
+        }
+      ],
+      "releasedAt": "2027-01-01T06:27:48Z",
+      "status": "released"
+    },
+    {
+      "decisionRef": null,
+      "editionId": "1.2",
+      "label": "Version 1.2",
+      "manifestSha256": null,
+      "predecessorEditionId": "1.1",
+      "rails": [
+        {
+          "mlNumber": "ML-Draft-033",
+          "note": null,
+          "railKey": "book_cover",
+          "revision": "01",
+          "revisionEdition": "1.0",
+          "sha256": "17772beae8b62c188ca700614461c0d92eee9edb361b3db69d8bfad7420a7538",
+          "submissionId": "9b7c875e-c3d2-436a-bccb-cfccdea42ad1"
+        },
+        {
+          "mlNumber": null,
+          "note": null,
+          "railKey": "edition",
+          "revision": null,
+          "revisionEdition": null,
+          "sha256": null,
+          "submissionId": null
+        },
+        {
+          "mlNumber": "ML-Draft-057",
+          "note": null,
+          "railKey": "foreword",
+          "revision": "02",
+          "revisionEdition": "1.1",
+          "sha256": "e0b963e9694a4884a286405515f8f98189c513f47cc93bc2797190fd95c6fad7",
+          "submissionId": "d6fa499d-7737-4f18-8210-b2d1e99c35df"
+        },
+        {
+          "mlNumber": "ML-Draft-031",
+          "note": null,
+          "railKey": "about",
+          "revision": "05",
+          "revisionEdition": "1.1",
+          "sha256": "9aef2b3bcdf71edaaa23a856981a3af275482531cbc5a91df0ab3f15ce3f5526",
+          "submissionId": "6eeff0a6-2a07-485f-bbd8-93300ed9231f"
+        },
+        {
+          "mlNumber": "ML-Draft-032",
+          "note": null,
+          "railKey": "acknowledgements",
+          "revision": "06",
+          "revisionEdition": "1.1",
+          "sha256": "fa8646258b82be9561aafcf895ddb3851e4abee95ef29b619c039b29ad59cfd9",
+          "submissionId": "47d0777f-0594-4e1d-a769-76454b4ee476"
+        },
+        {
+          "mlNumber": "ML-Draft-026",
+          "note": null,
+          "railKey": "ml-draft-026",
+          "revision": "02",
+          "revisionEdition": "1.1",
+          "sha256": "154134dad0ecdb40adadb6e6f5233bcd3e084daaa69771919683f2c7e602597f",
+          "submissionId": "3c14289f-e7df-4848-899b-fd2d4b71abf6"
+        },
+        {
+          "mlNumber": "ML-Draft-058",
+          "note": null,
+          "railKey": "rights",
+          "revision": "01",
+          "revisionEdition": "1.1",
+          "sha256": "afb1b6b752d92cbc75618746eedd938443c08ad2152929c900f76680db724bac",
+          "submissionId": "ff178192-3dd2-4ba9-a5a4-ceee79340ea7"
+        },
+        {
+          "mlNumber": "ML-Draft-008",
+          "note": null,
+          "railKey": "dp01",
+          "revision": "07",
+          "revisionEdition": "1.1",
+          "sha256": "aef0e5ba4cc9c1802e175b02dd6ca77417c78d42df039c2dfc4c3cdcc3dfd1f1",
+          "submissionId": "9b1ee45d-a144-46f6-94e6-e27070a7124d"
+        },
+        {
+          "mlNumber": "ML-Draft-009",
+          "note": null,
+          "railKey": "dp02",
+          "revision": "05",
+          "revisionEdition": "1.1",
+          "sha256": "284e24168323c763c2e72617507818180d8e8c82480170274c386c0eb79a59f5",
+          "submissionId": "735c84a1-48fd-45e1-9e33-2aaf983b7bdb"
+        },
+        {
+          "mlNumber": "ML-Draft-010",
+          "note": null,
+          "railKey": "dp03",
+          "revision": "05",
+          "revisionEdition": "1.1",
+          "sha256": "cad3771f6b4fa85973acb654983f1602a09bc4cbc64a7460899fec34b9c1d6b5",
+          "submissionId": "34a9aee6-7f0d-4360-9b68-68529695ffc9"
+        },
+        {
+          "mlNumber": "ML-Draft-011",
+          "note": null,
+          "railKey": "dp04",
+          "revision": "05",
+          "revisionEdition": "1.1",
+          "sha256": "d1cd791c7fac682cc1e606142547a36bafb7a2f324b2bb4d9de5e36c820210d0",
+          "submissionId": "73a5e485-4f36-40d0-a656-0f7deb09dce0"
+        },
+        {
+          "mlNumber": "ML-Draft-012",
+          "note": null,
+          "railKey": "dp05",
+          "revision": "05",
+          "revisionEdition": "1.1",
+          "sha256": "0d0f9a1e3da741207bbabd88257590851571d660212b861364397dbc802baaa5",
+          "submissionId": "f5d177a4-1c4a-466c-ab36-f5ed02e5182f"
+        },
+        {
+          "mlNumber": "ML-Draft-013",
+          "note": null,
+          "railKey": "dp06",
+          "revision": "05",
+          "revisionEdition": "1.1",
+          "sha256": "bf14ba90cb98e66895e7463083e975a2b73992147355d7410c916fb4d1023cf1",
+          "submissionId": "29b6b483-d7a3-4eba-b66d-98298f93a041"
+        },
+        {
+          "mlNumber": "ML-Draft-014",
+          "note": null,
+          "railKey": "dp07",
+          "revision": "05",
+          "revisionEdition": "1.1",
+          "sha256": "2fb17421a5dad0e15b4203646bb31fd1bf1466c4d85cd586af0e6f2f51540936",
+          "submissionId": "09b9e4f2-4072-4b03-9062-56f258268d0b"
+        },
+        {
+          "mlNumber": "ML-Draft-015",
+          "note": null,
+          "railKey": "dp08",
+          "revision": "05",
+          "revisionEdition": "1.1",
+          "sha256": "023ce9737c5c170efbeced09f1d554a754ab74f9e5453cfd1f34e59fb2b0d18f",
+          "submissionId": "5845aac2-7c85-4c0b-94dd-8eb80183fe91"
+        },
+        {
+          "mlNumber": "ML-Draft-016",
+          "note": null,
+          "railKey": "dp09",
+          "revision": "05",
+          "revisionEdition": "1.1",
+          "sha256": "66f68cf1c2d76ef1e0cc1b5fe3ed17ad104e7c3b8a6e5cbcd583f648f2e5d9b2",
+          "submissionId": "ff193b39-b733-4560-9051-f87be37dd774"
+        },
+        {
+          "mlNumber": "ML-Draft-017",
+          "note": null,
+          "railKey": "dp10",
+          "revision": "05",
+          "revisionEdition": "1.1",
+          "sha256": "f6a8e74676ae1297656c7efc6ebc026a499030c4105d5a2796c7da8255a3d029",
+          "submissionId": "af11eb36-ec46-4974-a5ff-8a4182b12c7c"
+        },
+        {
+          "mlNumber": "ML-Draft-002",
+          "note": null,
+          "railKey": "dp11",
+          "revision": "06",
+          "revisionEdition": "1.1",
+          "sha256": "4c6a947364b099f948bb018f8f5725c4748664b5d7228c6d37d7180882630e33",
+          "submissionId": "e5933ba0-99bf-45f1-8827-aa3815deb5f9"
+        },
+        {
+          "mlNumber": "ML-Draft-003",
+          "note": null,
+          "railKey": "dp12",
+          "revision": "06",
+          "revisionEdition": "1.1",
+          "sha256": "11515e23cd6da91383667debaf3e09bdad0a8e6252101d55c0635aba4de81734",
+          "submissionId": "9cffc437-9d61-4b01-a3b6-f3aaa3643376"
+        },
+        {
+          "mlNumber": "ML-Draft-004",
+          "note": null,
+          "railKey": "dp13",
+          "revision": "06",
+          "revisionEdition": "1.1",
+          "sha256": "9092008425437f97de216a1c85e28b46f91f7b2cde89cd38ee28a18581ccd9d9",
+          "submissionId": "52540074-f0a1-4169-b521-f4353dbde767"
+        },
+        {
+          "mlNumber": "ML-Draft-018",
+          "note": null,
+          "railKey": "dp14",
+          "revision": "05",
+          "revisionEdition": "1.1",
+          "sha256": "444ed997699fee6c51ae1ffb7aa063bf6fc3c9ae260328be362b142ca4587847",
+          "submissionId": "3536a8c5-3486-4cbb-a6ac-c77edf465a4e"
+        },
+        {
+          "mlNumber": "ML-Draft-019",
+          "note": null,
+          "railKey": "dp15",
+          "revision": "05",
+          "revisionEdition": "1.1",
+          "sha256": "a0ff77c18c53187fb675d97e909d0c2ab7c332e8bbea3e6e917bb98c55512204",
+          "submissionId": "439ebe99-f2e4-4a85-acac-271257b1a1da"
+        },
+        {
+          "mlNumber": "ML-Draft-020",
+          "note": null,
+          "railKey": "dp16",
+          "revision": "05",
+          "revisionEdition": "1.1",
+          "sha256": "732e7f962a5e70b2ed104f269f791477407f57d4564e78ab9bf5b81ec5fd6f04",
+          "submissionId": "ab838e71-e644-4d21-8d7f-d0ee3751e425"
+        },
+        {
+          "mlNumber": "ML-Draft-021",
+          "note": null,
+          "railKey": "dp17",
+          "revision": "05",
+          "revisionEdition": "1.1",
+          "sha256": "12bd06ba796c10c6ea8f4e7ddc07cdd2e18743e64f90ee8d338eea2712a536c2",
+          "submissionId": "bd6b1bb9-ea82-4e5f-8914-af79f2140b24"
+        },
+        {
+          "mlNumber": "ML-Draft-022",
+          "note": null,
+          "railKey": "dp18",
+          "revision": "05",
+          "revisionEdition": "1.1",
+          "sha256": "d4ae32c60fd84896d6307310854dd5882a26810bd5d8857cf7aed7310d03796f",
+          "submissionId": "30addb27-d9ba-41a3-9d39-c7206c6813bf"
+        },
+        {
+          "mlNumber": "ML-Draft-023",
+          "note": null,
+          "railKey": "dp19",
+          "revision": "05",
+          "revisionEdition": "1.1",
+          "sha256": "51eb50b5d5636c737f2c0169c9b4f30b3686daddef0b949ad973b98312f2c114",
+          "submissionId": "c20346e1-4630-437f-97b1-c028f115beb3"
+        },
+        {
+          "mlNumber": "ML-Draft-024",
+          "note": null,
+          "railKey": "dp20",
+          "revision": "05",
+          "revisionEdition": "1.1",
+          "sha256": "2956712c57b55f70380b768f26ef0755a34282c75ce021e03cd988dec222bd0f",
+          "submissionId": "3e686de4-6527-4673-b69e-905599477bac"
+        },
+        {
+          "mlNumber": "ML-Draft-025",
+          "note": null,
+          "railKey": "dp21",
+          "revision": "05",
+          "revisionEdition": "1.1",
+          "sha256": "e186452e8507bf008ca0a35dfc0d002dc3e00abb715ff4ab629ac862fce252ba",
+          "submissionId": "0eae7064-3584-4945-9118-ec6191f05cad"
+        },
+        {
+          "mlNumber": "ML-Draft-028",
+          "note": null,
+          "railKey": "dp22",
+          "revision": "05",
+          "revisionEdition": "1.1",
+          "sha256": "0e40fd9ca479b28324c70b54b5cba4074932adc73f02f80682f57e9c80dadbe2",
+          "submissionId": "2bcd3f80-8e08-4223-84e0-37417f646e0a"
+        },
+        {
+          "mlNumber": "ML-Draft-030",
+          "note": null,
+          "railKey": "dp23",
+          "revision": "05",
+          "revisionEdition": "1.1",
+          "sha256": "a7dba1b3e5b994dc18a2dcc4d47e63df4d63fad8db131fbb78d148f0877a5ea5",
+          "submissionId": "bcecbd7c-bf86-41d7-a0d4-c095c196ea8b"
+        },
+        {
+          "mlNumber": "ML-Draft-056",
+          "note": null,
+          "railKey": "dp24",
+          "revision": "02",
+          "revisionEdition": "1.1",
+          "sha256": "fa394c7ab76aaa6ffb4574b78591308bde01eff4bc2823c894b2b41cc99d8841",
+          "submissionId": "b64e313c-509c-43bc-ad9a-41474540f730"
+        },
+        {
+          "mlNumber": "ML-Draft-060",
+          "note": null,
+          "railKey": "applications",
+          "revision": "01",
+          "revisionEdition": "1.1",
+          "sha256": "c519368aa7f0730013e864fb38589efc4a7b74ba8572c6130f9554cc1a1e999d",
+          "submissionId": "f043dddc-f938-4878-ac83-7d0b87363d93"
         }
       ],
       "releasedAt": null,

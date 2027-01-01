@@ -5,13 +5,13 @@
 ![Illustration for Desirable Property DP5: Decentralized Namespace](/content/local/assets/dp/DP5.webp)
 
 <!-- dp-local-version: 1.0 | standardized: 2026-07-27 -->
-<!-- govhub-sync: ml=ML-Draft-012 revision=04 submission=e8efd799-3aab-43e8-b0c5-a0eed6dfeea6 hash=7f0a9ef5cb3790c6 synced=2026-11-13T08:20:02Z -->
+<!-- govhub-sync: ml=ML-Draft-012 revision=05 submission=f5d177a4-1c4a-466c-ab36-f5ed02e5182f hash=65f58ba85f3f1a77 synced=2027-01-01T06:40:31Z -->
 
 ---
 
-## 1. Purpose of This Draft
+## 1. Purpose of This Chapter
 
-This draft articulates Desirable Property 5 (DP5) as the condition under which people, communities, agents, artifacts, and spaces can be named, addressed, discovered, traded, and governed across the Meta-Layer without dependency on a single platform or registry.
+This chapter articulates Desirable Property 5 (DP5) as the condition under which people, communities, agents, artifacts, and spaces can be named, addressed, discovered, traded, and governed across the Meta-Layer without dependency on a single platform or registry.
 
 DP5 introduces meta-domains and personal identifiers as sovereign, portable identity and addressability primitives. These identifiers allow participants to claim space in the Meta-Layer, link that space to existing web domains or decentralized identifiers, and use names as anchors for identity, ownership, trust, commerce, and governance.
 
@@ -136,7 +136,7 @@ DP5 is enacted through mechanism families that together turn a name from a label
 - **Registry architecture and registration rules** define *how names come into being*: ingest, candidate classification, canonicality, snapshots with checksums, pluggable indexers, and deterministic validation of labels.
 - **Tradeability with bounded trust** defines *how a name may change hands* without laundering its history, through transfer receipts, provenance preservation, and visible dispute state.
 
-The structural condition uniting these is that **a name must never assert more trust than it can demonstrate**. Every mechanism in this draft exists to close a gap between what a name appears to mean and what can actually be verified about it. Where verification is unavailable, the mechanism's obligation is to signal uncertainty rather than to default to trust – which is why explicit state, resolver provenance, and visible degradation recur throughout.
+The structural condition uniting these is that **a name must never assert more trust than it can demonstrate**. Every mechanism in this chapter exists to close a gap between what a name appears to mean and what can actually be verified about it. Where verification is unavailable, the mechanism's obligation is to signal uncertainty rather than to default to trust – which is why explicit state, resolver provenance, and visible degradation recur throughout.
 
 ---
 
@@ -168,7 +168,7 @@ Meta-domains can link seamlessly to the broader web while functioning within the
 
 Personal identifiers address participants and personas, similar to email addresses, handles, or DIDs, but portable across Meta-Layer contexts.
 
-Example:
+Examples:
 
 - `shiftshapr.web4`
 - `@jaime`
@@ -319,7 +319,7 @@ A reference resolution flow SHOULD include:
 
 1. **Normalize** the name into canonical form.
 2. **Validate** syntax, reserved status, and structural constraints.
-3. **Query** one or more resolvers or registries.
+3. **Query** one or more resolvers or registries. Section 12.3 covers the order in which a resolver returns inscriptions and how much of the record it shows.
 4. **Return state**: verified, provisional, disputed, forked, quarantined, retired, or unresolved.
 5. **Attach provenance**: resolver source, timestamp, signatures, registry snapshot, and confidence level.
 6. **Apply local policy**: zone rules, trust profiles, community reservations, and agent constraints.
@@ -535,6 +535,8 @@ A registry SHOULD provide:
 ### 12.3 Canonicality and ordering
 
 Where ordinal inscriptions are used, canonicality SHOULD be determined by documented ordering rules, such as lowest qualifying inscription number where adopted, rather than arbitrary string ordering.
+
+Where inscriptions are used, how much of the ordered record a resolver shows (its depth) is the resolver's choice. A resolver SHOULD surface inscriptions in the order the substrate determines: the order in which they are registered on the underlying chain, as that chain's protocol defines it. A resolver SHOULD NOT invent or reorder inscriptions. It MAY surface only the first-position record, the full stack, or any subset, and SHOULD publish its depth-selection logic. When a response includes depth, it SHOULD identify the substrate and the chain or namespace the depth applies to. Different resolvers surfacing different depths is the expected condition, not a failure. The participant selects, compares, and routes, and no single resolver is canonical. When the substrate is forked or under contention, the resolver SHOULD show the contention rather than flatten it. A response that hides a fork is a degradation path (Section 18).
 
 ### 12.4 Pluggable indexers
 
@@ -917,7 +919,7 @@ How should agent identities evolve as they gain autonomy, persistence, and econo
 
 What legitimacy models determine when a community can fork naming rules?
 
-### 22.6 Human-readable vs machine-secure naming
+### 22.6 Human-readable vs. machine-secure naming
 
 How do we balance usability with cryptographic robustness?
 
@@ -971,3 +973,17 @@ DP5 turns names into civic infrastructure.
 To claim your space in the Meta-Layer is not merely to register a label. It is to anchor presence, meaning, and accountability in a shared world.
 
 ---
+
+## Glossary
+
+**Namespace capture**: A failure where dominant registries or intermediaries control which names are valid, visible, or resolvable, so decentralized naming becomes centralized gatekeeping.
+
+**Namespace state machine**: The set of lifecycle states a name can be in, from available, claimed, and verified to active, disputed, transferred, retired, or forked, with receipts recorded for transitions that affect ownership, resolution, or trust.
+
+**Opaque resolution**: A failure where a name appears trustworthy but participants cannot inspect how that trust was produced.
+
+**Platform-rented identity**: A failure where participants build their identity on handles or pages that platform operators can revoke, hide, rename, or monetize, so its continuity depends on platform permission.
+
+**Publisher declaration**: A statement a publisher makes about itself in a publisher-controlled file such as a well-known trust.txt, for example its relationships with other publishers or its AI-training permissions, which counts only as a claim until independent evidence confirms it.
+
+**Semantic drift**: A failure where a name carries one meaning in one system and a different meaning elsewhere, with nothing to signal the difference, so identity, trust, or ownership claims are misread across contexts.
