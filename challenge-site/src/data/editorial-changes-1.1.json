@@ -935,6 +935,16 @@
     {
       "part": "DP2",
       "document": "ML-Draft-009",
+      "before": "…no zone, operator, or sponsor can force content through a participant's mute or hidden setting, ads included (DP6).",
+      "after": "…no zone, operator, or sponsor can force content through a participant's mute or hidden setting, ads included (DP6), apart from the notices and alerts described in Section 19.8.",
+      "reason": "Section 8.6 agrees with the exception in Section 19.8.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 4:33 PM PT"
+    },
+    {
+      "part": "DP2",
+      "document": "ML-Draft-009",
       "before": "override a participant's mute or hidden setting",
       "after": "override a participant's mute or hidden setting. This does not prevent a zone from delivering notices about a participant's own account, or emergency alerts the participant has not turned off",
       "reason": "Says what a mute does not cover.",
