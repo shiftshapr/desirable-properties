@@ -5,13 +5,13 @@
 ![Illustration for Desirable Property DP8: Collaborative Environment and Meta-Communities](/content/local/assets/dp/DP8.webp)
 
 <!-- dp-local-version: 1.0 | standardized: 2026-07-27 -->
-<!-- govhub-sync: ml=ML-Draft-015 revision=04 submission=15234a06-379f-4448-99ce-3e4976f6952b hash=69d5fd96f24f3615 synced=2026-11-13T08:20:02Z -->
+<!-- govhub-sync: ml=ML-Draft-015 revision=05 submission=5845aac2-7c85-4c0b-94dd-8eb80183fe91 hash=7af8ef0f7d8e7ba6 synced=2027-01-01T06:40:31Z -->
 
 ---
 
-## 1. Purpose of This Draft
+## 1. Purpose of This Chapter
 
-This draft articulates Desirable Property 8 (DP8) as the condition under which communities can **define, enforce, and evolve participation and governance at the interface layer of the Meta-Layer**.
+This chapter articulates Desirable Property 8 (DP8) as the condition under which communities can **define, enforce, and evolve participation and governance at the interface layer of the Meta-Layer**.
 
 DP8 establishes that governance is not inherited from platforms, but constructed by communities operating within zones. It defines how participation, influence, and intelligence are structured so that trust remains contextual, enforceable, and resistant to manipulation.
 
@@ -71,7 +71,7 @@ DP8 names its failure modes inline throughout the sections that follow, because 
 
 - **tier gaming** and **fast-track escalation**: influence accrues without verifiable contribution
 - **privilege ossification**: roles never decay, entrenching early participants
-- **amplification spoofing**: automation or sybil identities drive high-impact reach
+- **amplification spoofing**: automation or Sybil identities drive high-impact reach
 - **reputation laundering**: signals are reshaped across contexts to manufacture trust
 - **cross-zone escalation**: standing in one zone confers illegitimate power in another
 - **throughput abuse**: volume substitutes for trust
@@ -354,7 +354,7 @@ Failure mode: **tier gaming** / **privilege ossification**.
 ### 9.4 Human-Centric Trust Anchoring (Proof-Gated; DP1)
 High-impact actions SHOULD require **proofs tied to unique humans**.
 
-- Amplification and governance votes MUST resist sybil and automation dominance.
+- Amplification and governance votes MUST resist Sybil and automation dominance.
 
 AI-driven accounts are not independent actors. Each maps to an accountable human or organization (DP1), and accounts that share an operator count as one participant for amplification and governance votes, so automation cannot multiply a single operator's voice. Because attacks combine, defenses are tested against combined vectors, such as many accounts plus brigading plus generated content, not one vector at a time.
 
@@ -397,15 +397,37 @@ Failure mode: **fail-open under stress**.
 
 Governance operates at the interface layer through overlays (browser extensions, native integrations, or overlay apps), not within platform silos.
 
+Participants can attach a contribution to a specific part of any page they can reach, without the page owner's permission or cooperation. DP24, Section 5.9 sets that requirement, and Sections 8.2 and 8.4 set its limits.
+
 ### 10.2 Core Primitives
 
 - Identity (DP1)
 - Agency (DP2)
 - Data (DP4)
+- Communities (Section 10.2.1)
 - Zones
 - Governance Modules
 
 Shared decentralized storage can support collaborative editing and distributed knowledge bases under participant- or community-chosen custody. Storage, concurrent editing, permissions, and retention remain distinct responsibilities; the choice of storage topology does not settle them all.
+
+#### 10.2.1 Communities as First-Class Objects
+
+Zones are where rules apply; communities are the groups that write them. DP8 treats the community itself as a first-class object: it exists in its own right, not as a feature of the platform, zone, or ecosystem that happens to host it.
+
+A community defines itself through whatever process it chooses, whether direct democracy, consensus, rotating leadership, or another model. Its self-definition, membership, governance configuration, and memory belong to the community and travel with it. People choose which communities to take part in, and may belong to several at once.
+
+A community may operate in several ecosystems at the same time, and may withdraw from any of them. Withdrawal is distinct from forking: the community does not split, it leaves as a whole and remains itself, with its members, rules, and history intact. The larger network facilitates cooperation through shared infrastructure, interoperability, and mutually agreed protections; it does not require communities to converge on one governance model (Section 15). The goal is not one system everyone must agree on, but the conditions under which many self-governing communities can coexist, experiment, evolve, and separate without requiring everyone else to follow suit.
+
+Communities must be able to:
+
+- hold a self-description (purpose, constitution, decision process, membership rules) that the ecosystems they join can read and rely on but cannot rewrite
+- state the terms on which they join an ecosystem, including which shared protections they accept
+- operate in more than one ecosystem without any one of them holding exclusive custody of the community's membership, governance configuration, or memory
+- withdraw from an ecosystem with membership, governance configuration, and memory intact, with members told what changes and what does not
+
+Withdrawal preserves obligations the community owes to others, ongoing remedies, and others' data rights (DP12, Section 10.8), and it is not a shield against the baseline safety, identity, data, and AI constraints defined elsewhere in the stack (Section 15).
+
+Failure mode: **host-bound community**, where a community exists only as a record inside one platform or ecosystem, so it cannot leave without dissolving.
 
 ### 10.3 Zone Model (DP1 Integration)
 
@@ -678,7 +700,7 @@ Failure modes:
 ### 13.3 Precedence and Policy Graph
 
 - Systems SHOULD maintain a **policy graph** where modules declare inputs, outputs, and precedence.
-- Conflicts between modules MUST resolve via declared precedence (or fall back to stricter rule wins).
+- Conflicts between modules MUST resolve via declared precedence (or fall back to the stricter rule).
 
 Failure mode: **composition ambiguity**, where multiple modules conflict without resolution.
 
@@ -763,7 +785,7 @@ Failure mode: **participation gaming**
 
 ### 16.3 Governance Continuity
 
-- Governance state (roles, permissions, reputation) MUST persist across pages, sessions, and supported systems
+- A zone's governance state (roles, permissions, reputation) MUST persist across the pages, sessions, and supported systems that zone spans; movement of reputation between zones follows DP18
 - Systems MUST signal when continuity breaks
 
 Failure mode: **governance fragmentation**
@@ -814,10 +836,10 @@ Partial implementations that omit enforcement, continuity, or capture resistance
 Open questions focus on cross-DP integration and operationalization:
 
 ### 17.1 Cross-Zone Conflict Models (DP1, DP4)
-- What precedence models are most legible and safe (stricter-wins vs user-selected vs negotiated)?
+- What precedence models are most legible and safe (stricter-wins vs. user-selected vs. negotiated)?
 - How should conflicts be surfaced without overload?
 
-### 17.2 Reputation Portability vs Context (DP2, DP8)
+### 17.2 Reputation Portability vs. Context (DP2, DP8)
 - What minimal signals can travel without enabling laundering?
 - How should decay and re-qualification work across zones?
 
@@ -827,7 +849,7 @@ Open questions focus on cross-DP integration and operationalization:
 
 ### 17.4 Governance Module Standards (DP7)
 - Which module interfaces should be standardized for interoperability?
-- How to prevent semantic drift across implementations?
+- How can semantic drift be prevented across implementations?
 
 ### 17.5 Data–Governance Coupling (DP4)
 - How should consent and purpose binding propagate with governance actions (e.g., moderation, ranking)?
@@ -871,7 +893,7 @@ Results MUST be documented and reproducible.
 Governance systems MUST demonstrate:
 
 - Transfer of governance state (roles, signals, constraints) between at least two independent implementations
-- Explicit signaling of **what is preserved vs degraded** during transfer
+- Explicit signaling of **what is preserved vs. degraded** during transfer
 - No silent reinterpretation of governance semantics across systems
 
 This ensures governance is not platform-bound.
@@ -931,3 +953,33 @@ Without enforceable governance, trust collapses into manipulation.
 With it, the Meta-Layer becomes a **civic substrate for collective intelligence**.
 
 ---
+
+## Glossary
+
+**AI amplification**: A threat in which automated agents are used to push content, actors, or outcomes to more reach or influence than the zone's rules allow.
+
+**Brigading**: A coordinated surge of activity that overwhelms legitimate participation in order to sway an outcome.
+
+**Collaborative environment**: The set of conditions in which the communities, people, and agents of a meta-community can contribute, disagree, learn, and coordinate without having to become identical, treating differences of scale, speed, and practice as capacity rather than obstacles.
+
+**Contextual governance**: Governance whose rules are scoped to a zone and fitted to its domain, risk, and norms, so that they do not carry over silently into other zones.
+
+**Cross-zone escalation**: A failure where standing, status, or signals earned in one zone are carried into another to gain power there or get around its local rules. *See also:* Zone.
+
+**Governance capture**: A failure where a small group or an opaque process takes control of a community's decisions, through coordinated influence, entrenched roles, or hidden concentration of power.
+
+**Perverse incentives**: A failure where abuse pays, so the rewards it earns fund further attacks.
+
+**Phantom governance**: A failure where a zone's rules exist on paper but do not change what actually happens to visibility, amplification, or access.
+
+**Safe degradation**: A system's move to stricter defaults, such as reduced amplification and higher proof requirements, under load, uncertainty, or attack, while it keeps running and discloses the change.
+
+**Self-determination**: A community's ability to set its own participation and governance rules and have those rules actually bind what happens at the interface layer.
+
+**Steward capture**: A failure where a small group of stewards gathers adjudication authority over time, because turnover goes unrewarded and competence depends on continuity.
+
+**Sybil attack**: An attack in which one actor or a small group controls many identities to gain outsized influence over votes, reach, or rewards.
+
+**Uncontestable decisions**: A failure where participants have no way to audit or appeal the governance actions that affect them.
+
+**Zone**: The space where a community's rules apply, on one site or across many. Each zone sets its own participation thresholds, governance rules, AI permissions, and trust signals. *See also:* Cross-zone escalation.

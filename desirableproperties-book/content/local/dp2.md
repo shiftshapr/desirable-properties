@@ -5,13 +5,13 @@
 ![Illustration for Desirable Property DP2: Participant Agency and Empowerment](/content/local/assets/dp/DP2.webp)
 
 <!-- dp-local-version: 1.0 | standardized: 2026-07-27 -->
-<!-- govhub-sync: ml=ML-Draft-009 revision=04 submission=24d578ce-563e-4545-aa75-4263873d0214 hash=eff9441c2e1cba97 synced=2026-11-13T08:20:02Z -->
+<!-- govhub-sync: ml=ML-Draft-009 revision=05 submission=735c84a1-48fd-45e1-9e33-2aaf983b7bdb hash=7b0be89b79801b81 synced=2027-01-01T06:40:31Z -->
 
 ---
 
-## 1. Purpose of This Draft
+## 1. Purpose of This Chapter
 
-This draft articulates Desirable Property 2 (DP2) as the Meta-Layer's commitment that participants can meaningfully steer their digital lives. Beyond authentication (DP1) and governance (DP3), DP2 establishes that people and accountable agents hold real, usable power over presence, data flows, automation, and the conditions under which they are seen, acted upon, and counted.
+This chapter articulates Desirable Property 2 (DP2) as the Meta-Layer's commitment that participants can meaningfully steer their digital lives. Beyond authentication (DP1) and governance (DP3), DP2 establishes that people and accountable agents hold real, usable power over presence, data flows, automation, and the conditions under which they are seen, acted upon, and counted.
 
 DP2 responds to recurring failures of the contemporary web:
 
@@ -20,7 +20,7 @@ DP2 responds to recurring failures of the contemporary web:
 - **Structural dependency**: exit and portability exist nominally but are costly or illusory
 - **Delegated opacity**: agents act on a participant's behalf without durable, legible control
 
-This draft guides implementation, governance design, and future ML-RFC development. It is exploratory scaffolding, not a finalized specification.
+This chapter guides implementation, governance design, and future development of the Meta-Layer Request for Comments (ML-RFC). It is exploratory scaffolding, not a finalized specification.
 
 ---
 
@@ -58,7 +58,7 @@ A system lacking any one of these is not empowering, regardless of interface pol
 
 ## 3. Threats and Failure Modes
 
-Agency fails in patterned ways. The failure modes below are named throughout this draft as consequences of specific mechanism gaps; collected here, they form the adversarial model against which a DP2 implementation should be tested. None of them requires a malicious operator. Most emerge from ordinary optimization pressure, interface convenience, or the accumulation of integrations over time.
+Agency fails in patterned ways. The failure modes below are named throughout this chapter as consequences of specific mechanism gaps; collected here, they form the adversarial model against which a DP2 implementation should be tested. None of them requires a malicious operator. Most emerge from ordinary optimization pressure, interface convenience, or the accumulation of integrations over time.
 
 ### 3.1 Agency theater
 
@@ -226,6 +226,8 @@ Strategic friction (confirmations, cooling-off periods for irreversible acts) pr
 
 Protective friction should invite reflection on consequences and reaffirmation of intent. Its design should be assessed as part of the experience of agency: participants need to understand the prompt and retain the ability to exercise their own judgment.
 
+Protective friction can also apply to the pace and volume of posting, to end the excesses of flamewars, doomscrolling, and bot or bot-like posting: for example, a minimum delay between uploading a post or comment and the moment it becomes visible, and a maximum number of comments per participant per day. These limits are each community's choice until its ecosystem specifies a baseline. Once there is a baseline, a community can set stricter limits, but not weaker ones. Participants can always set stricter limits for themselves. The right values require evaluation and are not fixed here.
+
 ### 8.3 Progressive disclosure without burial
 
 Advanced controls may be layered, but never removed from accountability: search, assistive onboarding, and machine-readable policy summaries are part of agency infrastructure.
@@ -238,9 +240,25 @@ Interfaces should offer focus-enabling modes that reduce interruption and cognit
 
 Participants should be able to choose how multiple overlays coexist. An overlay is a tool that appears on top of a web page, such as an annotation panel, a discussion thread, or an AI assistant. These choices include which tools are pinned, expanded, reordered, or available on demand.
 
-A shared tray can expose these choices without imposing a fixed screen position. A tool's own claim to priority does not override the participant's arrangement. For example, a participant could keep a fact-checking overlay pinned open while a shopping assistant stays collapsed until called (hypothetical). DP7 specifies the shared-interface pattern.
+A shared tray can expose these choices without imposing a fixed screen position. A tool's own claim to priority does not override the participant's arrangement. For example, a participant could keep a fact-checking overlay pinned open while a shopping assistant stays collapsed until called. DP7 describes the shared-interface pattern, and DP24, Section 7, sets the rules clients follow for this shared surface, which it calls the shared launcher.
 
-Participants should also be able to author, share, and remix navigational flows – guided sequences of pages and steps for tasks, learning, and collaborative work. A Navigator User Interface is a shared panel where participants choose these flows and adapt AI-guided exploration to their own purposes. For example, a teacher could publish a flow through sources on a local election, and students could adapt it for their own research (hypothetical).
+Participants should also be able to author, share, and remix navigational flows – guided sequences of pages and steps for tasks, learning, and collaborative work. A Navigator User Interface is a shared panel where participants choose these flows and adapt AI-guided exploration to their own purposes. For example, a teacher could publish a flow through sources on a local election, and students could adapt it for their own research.
+
+### 8.6 Personal filters
+
+Focus modes (Section 8.4) govern when a participant is interrupted. Personal filters govern what reaches them at all. Ranking and moderation act on every participant, but on today's web their settings belong to the operator. DP2 holds that the filter acting on a participant's view belongs to the participant, as with the smart filter described in *The Metaweb*.
+
+Personal filters combine five participant-held controls:
+
+- **Gradient filters** set how much of a topic, source, person, format, or label reaches the participant, on a scale rather than a switch: full, fewer, summary only, folded, or hidden.
+- **Mutes** remove a person, source, topic, keyword, or thread from view, permanently or for a set time, everywhere or in named zones. A mute is private and notifies no one.
+- **Feed rules** order and shape what remains, such as "people I know first" or "show disagreement on topics I follow," each with a strength setting and a visible order of precedence.
+- **Adaptive filtering with consent.** A filter learns from behavior only after the participant opts in, for the scope they choose. By default it proposes changes rather than making them, and every adaptation is logged, explained, and reversible (Sections 9.3 and 9.6).
+- **A screened-out view on demand** shows, wherever filtering happens, what was hidden, how much, which rule hid it, and the classifier's confidence where one was used, with a way to let any item through.
+
+A saved configuration of these controls is a lens. A participant may keep several. Any layer, whether a community, organization, or enterprise, may publish lenses for participants to choose, stack, and adjust, and a shared lens carries its publisher, version, and change log.
+
+Personal filters change what one participant sees, never what exists or what others see. They sit above zone moderation (DP8): a personal filter cannot restore content a zone removed, and no zone, operator, or sponsor can force content through a participant's mute or hidden setting, ads included (DP6), apart from the notices and alerts described in Section 19.8. A mute is never a signal against the muted person's reputation or reach (DP18), and filter settings and lens data are personal data under DP4. For example, a participant could keep local election coverage at full strength, sports at summary level, and two accounts muted for a week, then open the screened-out view to see which items were hidden on a page and why.
 
 ---
 
@@ -637,6 +655,16 @@ Failure mode: **agency fragmentation**, where control is lost across system boun
 
 Failure mode: **agency opacity**, where participants cannot understand or challenge system behavior.
 
+### 19.8 Participant-held filtering
+
+- Participants MUST be able to set gradient filters, mutes, and feed rules that apply to everything displayed to them, sponsored content included
+- Systems MUST NOT let any operator, zone recommendation, or sponsor override a participant's mute or hidden setting. This does not prevent a zone from delivering notices about a participant's own account, or emergency alerts the participant has not turned off
+- Systems that filter MUST offer a screened-out view naming the rule or lens behind each hidden item
+- Adaptive filtering MUST be off until the participant opts in, and every adaptation MUST be logged and reversible
+- Mutes and personal filter actions MUST NOT affect the muted party's reputation or reach
+
+Failure mode: **someone else's filter**, where the participant's view is edited by rules they cannot see or change.
+
 These conditions define the **minimum viable agency layer** of the Meta-Layer.
 
 Partial implementations that omit outcome control, delegation integrity, consent enforcement, or exit MUST NOT be considered aligned with DP2.
@@ -704,3 +732,55 @@ It is the difference between having settings and having a steering wheel.
 **DP1 asks who may act with integrity. DP2 asks whether participants hold the wheel – or only the liability.**
 
 ---
+
+## Glossary
+
+**Agency**: A participant's real, usable power to shape outcomes that affect them, such as defaults, reach, automation, data use, and the rules that allocate visibility and risk, as distinct from authorization, which only says what a login or token allows.
+
+**Agency opacity**: A failure where participants cannot reconstruct what was done on their behalf, when, or under what authority.
+
+**Agency substrates**: The underlying mechanisms that tie data use and automation to a declared scope with a reachable interrupt: purpose-limited processing, the agent delegation graph, and human-in-the-loop gradients.
+
+**Agency theater**: Settings and consent flows that do not change outcomes.
+
+**Agency-bearing surfaces**: Settings that decide real outcomes for a participant, such as who may amplify them, under what proofs, and with what caps, which DP2 places under the participant's control.
+
+**Agent inventory**: A single view, held by the participant, of every agent that has their delegated authority, consent, data, or standing permissions.
+
+**Automation overrun**: A failure where agent activity outpaces a person's ability to observe, intervene, or revoke, so agency is lost without ever being formally removed.
+
+**Capability**: A participant's power to change actual outcomes, not just stated preferences; with legibility and recourse, one of the three parts of empowerment in DP2.
+
+**Capture**: A failure where a small group entrenches power over community mechanisms and overrides members' agency; for example, a steward role that gains permanent authority.
+
+**Coercive configuration**: Defaults, flow design, and unequal friction that steer participants toward choices that work against them.
+
+**Collective overreach**: A failure where community-level settings override legitimate individual choices with no way to challenge them.
+
+**Consent decay**: A failure where permissions outlive the participant's awareness and become "zombie consent" that no one remembers granting and no interface shows.
+
+**Control drift**: A failure where new processing is added without being tied to existing participant settings, so the same switch governs a shrinking share of what the system actually does.
+
+**Degraded export**: An export that is technically delivered but unusable elsewhere, for example because it lacks thread structure, permission history, or stable identifiers.
+
+**Delegation drift**: A failure where agents act beyond the scope they were granted, either by gathering permissions bit by bit or by reading a mandate too broadly.
+
+**Delegation sprawl**: A failure where a participant has granted authority to more agents, in more places, than they can recall or meaningfully revoke.
+
+**Exit obstruction**: A failure where leaving is allowed on paper but made impractical by artificial friction, stalling, or hidden dependencies.
+
+**Interop deception**: A failure where portability or integration is advertised but core agency protections, such as delegation states, are silently lost when data or accounts move.
+
+**Kill switch**: A control, reachable from the main interface, that lets a participant stop an agent or automated process acting for them; DP2 requires the control and DP13 guarantees that it halts execution.
+
+**Legibility**: The participant's ability to see and understand how systems act on their behalf; with capability and recourse, one of the three parts of empowerment in DP2.
+
+**Lens**: A saved configuration of personal filters that a participant can keep, adjust, stack, or adopt from a publisher.
+
+**Mandate**: A published grant of authority that says who may act for a participant or community, within what scope and for how long, whether for a steward role or a delegated agent.
+
+**Overlay**: A visual or interactive layer displayed over web content without altering the underlying content or navigating to a new page, such as an annotation panel, a discussion thread, or an AI assistant.
+
+**Personal filters**: Participant-held controls over what reaches them, which change only their own view.
+
+**Recourse**: The participant's ability to contest, reverse, or exit what a system does to them; with capability and legibility, one of the three parts of empowerment in DP2.

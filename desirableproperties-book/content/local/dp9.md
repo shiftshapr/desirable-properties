@@ -5,19 +5,19 @@
 ![Illustration for Desirable Property DP9: Developer and Community Incentives](/content/local/assets/dp/DP9.webp)
 
 <!-- dp-local-version: 1.0 | standardized: 2026-07-27 -->
-<!-- govhub-sync: ml=ML-Draft-016 revision=04 submission=c242b41d-ac52-4865-9770-490c1bb1a84a hash=6fbbe88c22887d02 synced=2026-11-13T08:20:02Z -->
+<!-- govhub-sync: ml=ML-Draft-016 revision=05 submission=ff193b39-b733-4560-9051-f87be37dd774 hash=88c20e1a7eb60b2c synced=2027-01-01T06:40:31Z -->
 
 ---
 
-## 1. Purpose of This Draft
+## 1. Purpose of This Chapter
 
 The Meta-Layer is a shared layer across existing websites where overlay apps, smart tags, agents, and communities operate on shared interfaces rather than inside a single platform. Incentive programs in it involve four main roles: the funder who supplies the money, the administrator who runs the program, the reviewer who judges the work, and the contributor who does it and gets paid. This chapter asks developers to expect published rules and portable receipts, asks community organizers to run programs others can check and appeal, and asks funders to disclose their role and keep rules stable once work begins.
 
-This draft articulates Desirable Property 9 (DP9) as the condition under which developers and communities receive credible, legible incentives to build, maintain, and improve Meta-Layer capabilities, without collapsing into extraction, engagement-only rewards, or token theater that severs contribution from accountability.
+This chapter articulates Desirable Property 9 (DP9) as the condition under which developers and communities receive credible, legible incentives to build, maintain, and improve Meta-Layer capabilities, without collapsing into extraction, engagement-only rewards, or token theater that severs contribution from accountability.
 
 DP9 is how interoperability (DP7), meta-communities (DP8), education (DP10), commerce (DP6), and ownership (DP20) become sustained rather than hobbyist. It connects to DP4 (privacy-preserving attribution where needed), DP2 (participant agency over incentives they accept), DP17 (financial sustainability), and DP11–DP13 (safe incentives for AI-assisted development and operations).
 
-If DP9 is weak, predictable failures follow: burnout maintainers, underfunded commons, predatory grant programs, misaligned metrics (growth over safety), capture of incentive systems by whales, and automated spam farms gaming rewards.
+If DP9 is weak, predictable failures follow: burned-out maintainers, underfunded commons, predatory grant programs, misaligned metrics (growth over safety), capture of incentive systems by whales, and automated spam farms gaming rewards.
 
 DP9 does not prescribe a single tokenomics paper. It defines minimum legitimacy conditions for incentive systems: clarity, fairness, auditability, exit, and alignment with the Meta-Layer's human-first goals.
 
@@ -163,7 +163,7 @@ Rewards must be bound to verifiable contributions rather than surface-level sign
 
 This requires linkage to identity (DP1), traceability of actions, and resistance to duplication or replay.
 
-For small rewards, programs should offer a lower-assurance identity path so that tying rewards to a verified identity does not shut out students, immigrants, and builders outside the US, the same participants Section 3.9 aims to include.
+For small rewards, programs should offer a lower-assurance identity path so that tying rewards to a verified identity does not shut out students, immigrants, and builders outside the US, including the global majority builders described in Section 3.9.
 
 Contribution binding ensures that value flows to actual work rather than its simulation.
 
@@ -469,7 +469,7 @@ Define in advance the anomaly thresholds that pause a pool, who may trigger a fr
 
 ### 9.11 Reachable on-ramps
 
-Provide mentorship pairing, translated rubrics, asynchronous participation, regional eligibility, and small first-contribution bounties so that program access does not depend on language, timezone, or insider familiarity (DP10).
+Provide mentorship pairing, translated rubrics, asynchronous participation, regional eligibility, and small first-contribution bounties so that program access does not depend on language, time zone, or insider familiarity (DP10).
 
 ### 9.12 Post-round impact reporting
 
@@ -682,7 +682,7 @@ A DP9-aligned incentive system should, at minimum:
 - bind incentives to enforceable mechanisms and containment systems (DP12, DP13)
 - produce auditable records of reward allocation (receipts) with lineage (DP15)
 - include anti-gaming measures with visible outcomes and appeal pathways
-- align incentives with governance and ownership pathways (DP3, DP20)
+- align incentives with governance (DP3) and, where a program offers ownership pathways, with those pathways (DP20)
 - signal how incentives behave across systems and where guarantees degrade (DP7)
 
 These conditions must hold **before** scale. Systems that postpone enforcement, auditability, or cross-system clarity will accumulate hidden debt that surfaces as exploitation.
@@ -739,3 +739,25 @@ When incentives are legible and fair, interoperability and community stop being 
 Builders and communities deserve to see the scoreboard, understand how it works, and trust that it cannot be quietly rewritten after the game begins.
 
 ---
+
+## Glossary
+
+**Education and onboarding gaps**: A failure where incentive programs assume skills participants have not had the chance to learn, which shuts out builders from the global majority.
+
+**Geographical and language bias**: A failure where incentive programs use rules, such as English-first rubrics or US-centric eligibility, that exclude talent from the global majority.
+
+**Incentive laundering**: A failure where rewards meant for contributors end up with intermediaries or shell identities.
+
+**Maintainer extraction without support**: A failure where companies build on a shared commons without contributing back the maintenance, security, or governance work it needs, so its maintainers burn out.
+
+**Metric capture**: A failure where teams optimize whatever is measured, often engagement, at the expense of safety, truth, and inclusion.
+
+**Opaque allocation**: A failure where funding or ranking decisions are made without showing participants why someone was funded or ranked, so suspicion corrodes cooperation.
+
+**Reach**: The extent to which a tool or other contribution, built once, can operate across contexts, be discovered on merit, and build reputation that stays with its author.
+
+**Reviewer burnout and queue collapse**: A failure where an underfunded program sends reviewers more work than they can handle, so review decisions become random or go to whoever pushes hardest.
+
+**Sponsored open source capture**: A failure where corporate sponsors steer an open-source commons toward their own vendor stacks, with incentives that reward integrations which reduce portability.
+
+**Token-based confusion**: A failure where tokens stand in for clearly defined rights and work, creating regulatory and usability hazards.

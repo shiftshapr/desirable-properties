@@ -1,7 +1,7 @@
-<!-- govhub-sync: ml=ML-Draft-031 revision=04 submission=f79b02aa-b0b8-4366-a485-55f430c56f28 hash=85d679c538d7af6b synced=2026-11-14T03:21:14Z -->
+<!-- govhub-sync: ml=ML-Draft-031 revision=05 submission=6eeff0a6-2a07-485f-bbd8-93300ed9231f hash=a8653dc4f222637e synced=2027-01-01T06:40:31Z -->
 # About This Digital Monument
 
-This edition of *The Layered Web: The Desirable Properties of a Meta-Layer*, Version 1.0, released on November 13, 2026, is not a conventional ebook. It is a digital monument – a civic record inscribed on Bitcoin and intended to be read by people who were not in the room when the work began, including generations not yet born.
+This edition of *The Layered Web: The Desirable Properties of a Meta-Layer*, Version 1.1, released on December 31, 2026, is not a conventional ebook. It is a digital monument – a civic record inscribed on Bitcoin and intended to be read by people who were not in the room when the work began, including generations not yet born.
 
 This book exists to help define the foundational properties of a trustworthy Meta-Layer for the Internet – a global collaboration to build a human-aligned, decentralized, AI-assisted coordination layer that supports trust, agency, accountability, and human flourishing.
 
@@ -23,9 +23,9 @@ Getting the "what" right is the community's first and most important architectur
 
 ## A new information layer on Bitcoin
 
-In late 2022, developers began exploring a practical way to store arbitrary content directly on Bitcoin. The breakthrough built on SegWit, an upgrade that added a witness field to each transaction – space that could carry data beyond simple payment instructions. In January 2023, Casey Rodarmor introduced the Ordinals protocol, which numbers individual satoshis and allows content to be written into that witness data and linked to a specific sat on the chain.
+People had been finding ways to store data on Bitcoin for years, through projects such as Counterparty. In early 2022, Casey Rodarmor began developing Ordinals, a protocol that numbers individual satoshis. That December brought the first inscription: content written into a Bitcoin transaction and linked to a specific sat on the chain. Inscriptions build on two upgrades: SegWit, which added a witness field to each transaction, and Taproot, which made it practical to store larger content there. In January 2023, they opened to everyone.
 
-That combination opened an information layer on Bitcoin: a place where text, images, HTML, JSON, and other formats can become part of the ledger itself – not hosted on a server that can be switched off, but recorded in blocks that replicate across a global network.
+That combination opened an information layer on Bitcoin: a place where text, images, HTML, code, JSON, and other formats can become part of the ledger itself – not hosted on a server that can be switched off, but recorded in blocks that replicate across a global network.
 
 ## What are Ordinals?
 
@@ -37,13 +37,13 @@ Ordinals do not replace Bitcoin's role as money. They add a durable publishing s
 
 ## The BRC333 Digital Monument protocol
 
-This book is built with the BRC333 protocol – specifically the BRC333-BOOK model for living documents, within the broader digital monument pattern for works intended as enduring public record.
+The ordinal version of this book is built with the BRC333 protocol – specifically the BRC333-BOOK model for living documents, within the broader digital monument pattern for works intended as enduring public record.
 
 A BRC333 monument is organized as a satplication: a graph of dedicated satoshis, each assigned a role in the work – configuration, sources inventory, layout shell, shared scripts, oracle data, and individual chapter rails. Content on a sat can be reinscribed when the community updates a chapter or policy, preserving history while allowing the monument to evolve in the open.
 
 That structure is what lets this book behave like a living edition rather than a frozen PDF. The Desirable Properties Challenge, workgroups on [interfacehub.net](https://interfacehub.net), and future reinscriptions can refine the text while the chain retains a trace of how the work changed over time.
 
-Press `i` while viewing any chapter to inspect inscription metadata and explore the satplication graph that connects this monument's parts.
+When viewing the ordinal or the online version, press `i` while viewing any chapter to inspect inscription metadata and explore the satplication graph that connects this monument's parts.
 
 ## Intended to last
 

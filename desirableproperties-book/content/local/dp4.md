@@ -5,13 +5,13 @@
 ![Illustration for Desirable Property DP4: Data Sovereignty and Privacy](/content/local/assets/dp/DP4.webp)
 
 <!-- dp-local-version: 1.0 | standardized: 2026-07-27 -->
-<!-- govhub-sync: ml=ML-Draft-011 revision=04 submission=5196ef71-4247-4a82-9a90-a668152c9c5f hash=3fdafd64ebe13c5b synced=2026-11-13T08:20:02Z -->
+<!-- govhub-sync: ml=ML-Draft-011 revision=05 submission=73a5e485-4f36-40d0-a656-0f7deb09dce0 hash=146523ecb855624f synced=2027-01-01T06:40:31Z -->
 
 ---
 
-## 1. Purpose of This Draft
+## 1. Purpose of This Chapter
 
-This draft articulates Desirable Property 4 (DP4) as the condition under which participants and communities can meaningfully govern data about themselves and their activity in the Meta-Layer.
+This chapter articulates Desirable Property 4 (DP4) as the condition under which participants and communities can meaningfully govern data about themselves and their activity in the Meta-Layer.
 
 DP4 does not treat privacy as a settings menu, a compliance ritual, or a legal disclaimer. It defines the conditions under which claims of ownership, consent, confidentiality, deletion, and portability remain meaningful in practice.
 
@@ -322,11 +322,13 @@ Without these conditions, participants may be asked to surrender more informatio
 
 Permission must be layered, granular, and revocable, with separate scopes for distinct categories of data use.
 
-This draft uses **consent stack** as a mechanism-level abstraction: a structured set of permissions that distinguish service provision, analytics, sharing, automation, and training from one another.
+This chapter uses **consent stack** as a mechanism-level abstraction: a structured set of permissions that distinguish service provision, analytics, sharing, automation, and training from one another.
 
 **Example:** A participant permits AI-assisted summarization of their workspace but declines training use and third-party analytics. Revoking training permission does not disable the summarization feature they actually wanted.
 
 The consent stack makes partial participation possible without forcing blanket surrender.
+
+Some records hold several people's contributions at once: a call, a meeting transcript, a shared workspace, or memory that several AI assistants write to. Each contributor holds their own layer of the consent stack over their part. Recording begins only after each present participant has agreed, stays visibly on while it runs, and asks late joiners before capturing them. A participant who declines is not captured, or the record is limited to summaries they have approved. Where a zone must keep records of public governance sessions (DP22, Section 7.5), recording is announced in advance as a zone policy, and the policy states how a participant can take part without being identified. When a participant withdraws, their contributions leave further use and the withdrawal propagates downstream (Section 5.5), while the record notes that a withdrawal occurred.
 
 The consent stack provides a structured mechanism for expressing, managing, and enforcing permissions across distinct uses of participant information. Authorization for one purpose must not be treated as blanket permission for unrelated collection, processing, sharing, or reuse. Permissions must remain sufficiently granular to reflect meaningful differences between purposes, features, recipients, and participation contexts.
 
@@ -378,7 +380,7 @@ Without these conditions, participants and communities may remain dependent on a
 
 Retention must be bounded by event-driven or purpose-bound clocks, not indefinite convenience. Deletion, correction, and revocation requests must propagate to known downstream systems with auditable outcomes.
 
-This draft uses **retention clocks** as a mechanism-level abstraction: visible timers tied to categories of data and stated purposes.
+This chapter uses **retention clocks** as a mechanism-level abstraction: visible timers tied to categories of data and stated purposes.
 
 **Example:** A participant can see that support logs expire in 30 days, abuse-review evidence in 180 days, and AI training exclusion tags apply immediately going forward. When deletion is requested, the system generates a receipt chain showing which processors complied, which are pending, and which limits remain technically unresolved.
 
@@ -426,7 +428,7 @@ Without these conditions, systems can create consequential personal information 
 
 Communities must be able to define stricter privacy norms within their zones while remaining interoperable with broader infrastructure.
 
-This draft uses **privacy profile** as a mechanism-level abstraction: a machine-readable expression of the data rules that apply inside a zone.
+This chapter uses **privacy profile** as a mechanism-level abstraction: a machine-readable expression of the data rules that apply inside a zone.
 
 A privacy profile may specify, for example:
 
@@ -483,6 +485,8 @@ Without these conditions, participants and communities may be asked to trust tha
 Where participant or community content could enter model training, fine-tuning, embedding pipelines, or retrieval systems, those pathways must be separately governed.
 
 **Example:** A public discussion zone allows search indexing but defaults to no training use. Participants can grant corpus-level permission for research or model improvement on a renewable basis, and declined content carries an exclusion marker through the training pipeline.
+
+**Example:** A team's calls are transcribed, and assistants on several platforms keep a shared memory of the team's decisions. Permission to record, summarize, or hand off that material is not permission to train on it. Training on any item requires a separate, revocable grant from every person whose words or voice it contains, and the grant states that completed training may not be reversible. An attempt to train without a grant is refused and logged where the affected participants can see it.
 
 This is a direct dependency between DP4 and later AI properties. Ethical AI claims are weak if model access to human data is structurally obscure.
 
@@ -950,3 +954,29 @@ When DP4 is strong, trust in governance, AI, commerce, and collaboration becomes
 When DP4 is weak, every higher-order property is forced to fight against a substrate that quietly converts participation into extraction.
 
 ---
+
+## Glossary
+
+**Consent theater**: A failure where a system records consent that the participant never meaningfully gave, for example by bundling unrelated kinds of processing into a single act of acceptance.
+
+**Cross-context correlation**: The linking of a participant's activity across settings they experienced as separate, through shared identifiers, device graphs, or fingerprinting, without their knowledge or authorization.
+
+**False anonymity and weak de-identification**: A failure where data is presented as anonymous or de-identified although individuals can still plausibly be re-identified, or downstream contracts allow it.
+
+**Illusory portability**: A failure where participants can export their data, but the export leaves out the relationships, permissions, provenance, and structure needed to use it elsewhere.
+
+**Inference without accountability**: A failure where systems draw high-stakes conclusions about participants from behavioral traces with no clear rules for how those inferences are created, used, challenged, or removed.
+
+**Operational control**: The condition in which participants and communities have meaningful, ongoing authority over how their information is collected, accessed, processed, shared, retained, and removed.
+
+**Partner sprawl without propagation**: A failure where data spreads to partners and processors, but deletion, revocation, and correction stop at the first system and never reach the downstream copies.
+
+**Persona**: A bounded presentation of a participant within a context: what is visible, what is linkable, and what may be inferred. *See also:* Persona collapse.
+
+**Persona collapse**: A failure where contexts a participant deliberately kept apart are merged, through shared infrastructure, an integration that resolves both to one account, or a vault exposed as a single undifferentiated store. *See also:* Persona.
+
+**Retention without sunset**: A failure where personal data, its copies, and its derived artifacts stay stored after their purpose has ended, with no time limit or verifiable deletion pathway.
+
+**Vault**: A participant-controlled store in which data, credentials, and derived artifacts reside with their purpose bindings, retention clocks, and permission history attached.
+
+**Youth and vulnerable-context overexposure**: A failure where defaults built for adult engagement expose minors and other vulnerable participants to data-intensive practices they are less able to assess or contest.

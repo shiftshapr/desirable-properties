@@ -5,13 +5,13 @@
 ![Illustration for Desirable Property DP1: Federated Authentication & Accountability](/content/local/assets/dp/DP1.webp)
 
 <!-- dp-local-version: 1.0 | standardized: 2026-07-27 -->
-<!-- govhub-sync: ml=ML-Draft-008 revision=06 submission=3ae53ed4-dd6c-40fc-be19-231ff1e5e43d hash=086131dd21864744 synced=2026-11-13T08:20:02Z -->
+<!-- govhub-sync: ml=ML-Draft-008 revision=07 submission=9b1ee45d-a144-46f6-94e6-e27070a7124d hash=aade6ecec935f2d7 synced=2027-01-01T06:40:31Z -->
 
 ---
 
-## 1. Purpose of This Draft
+## 1. Purpose of This Chapter
 
-This draft articulates **Desirable Property 1 (DP1)** as a foundational condition for trust in the Meta-Layer. It expands DP1 beyond federated authentication to encompass accountability, adaptive intelligence integration, and foresight-driven governance.
+This chapter articulates **Desirable Property 1 (DP1)** as a foundational condition for trust in the Meta-Layer. It expands DP1 beyond federated authentication to encompass accountability, adaptive intelligence integration, and foresight-driven governance.
 
 DP1 responds to multiple, overlapping needs:
 
@@ -20,7 +20,7 @@ DP1 responds to multiple, overlapping needs:
 - The need to govern both human and AI agents coherently
 - The need to anticipate predictable abuse and governance failure modes
 
-This draft is intended to guide implementation, governance design, and future ML-RFC development.
+This chapter is intended to guide implementation, governance design, and future ML-RFC development.
 
 ---
 
@@ -110,7 +110,7 @@ These pressures are structural rather than incidental. They interact and compoun
 
 ### 3.5 Identity-Layer Failure Modes
 
-The mechanisms defined later in this draft each guard against a named failure mode. Collected here, they form the adversarial checklist against which a DP1 implementation should be evaluated:
+The mechanisms defined later in this chapter each guard against a named failure mode. Collected here, they form the adversarial checklist against which a DP1 implementation should be evaluated:
 
 - **Identity fragmentation**: the same participant appears as unrelated actors across systems, breaking incentives, governance, and trust
 - **Identity replay**: actions or credentials are reused across systems to gain unearned trust, rewards, or access
@@ -121,7 +121,7 @@ The mechanisms defined later in this draft each guard against a named failure mo
 - **Responsibility laundering**: automated outputs circulate without a traceable, contestable responsible entity
 - **Governance drift**: adaptive or automated systems reshape trust conditions without visible human ratification
 
-Each of these is addressed in the sections that follow, and each reappears as a testable condition under Section 19.
+Each of these is addressed in the sections that follow, and most reappear as testable conditions under Section 19.
 
 ---
 
@@ -154,7 +154,7 @@ The mechanism families are:
 
 - **Federated strong authentication** establishes the entry condition. It ensures that access to shared spaces is neither trivially cheap nor monopolized by a single identity authority, while leaving trust decisions to the zone.
 - **Sociotechnical zones** translate governance principles into concrete, composable participation rules that operate at the interface, where interaction and amplification actually occur.
-- **The identity system layer** carries continuity, integrity, non-transferability, sybil resistance, cross-context semantics, and lineage across environments and time, so that identity remains interpretable as it moves.
+- **The identity system layer** carries continuity, integrity, non-transferability, Sybil resistance, cross-context semantics, and lineage across environments and time, so that identity remains interpretable as it moves.
 - **Action-bound accountability** attaches responsibility to actions rather than names, supported by pseudonymity with responsibility, sealed memory with editability windows, and an explicit trust lifecycle covering escalation, revocation, and recovery.
 - **Contestability and due process** make the accountability system itself accountable, through explainability, appeals, and human review at consequential thresholds.
 - **Agent classification and asymmetric constraint** keep human, AI, and hybrid participation legible and bounded, and bind automated outputs to responsible entities.
@@ -272,6 +272,10 @@ Key principles include:
 
 By treating proof of humanity as an enduring and adaptable capability rather than a fixed mechanism, DP1 enables long-term defense against synthetic scale and impersonation while preserving pluralism, pseudonymity, and local governance autonomy.
 
+### 7.5 Privacy-Preserving Community Discovery
+
+Participants should be able to discover communities and consenting members without depending on a central public directory. Discovery mechanisms should minimize unnecessary exposure of membership and origin metadata, particularly where association itself places people at risk. Participants should control whether, where, and to whom they are discoverable.
+
 ---
 
 ## 8. Identity System Layer: Continuity, Integrity, and Adversarial Resilience
@@ -318,7 +322,13 @@ This ensures that actions taken by agents, tools, or collaborators remain tracea
 
 Accountability can be transitive rather than global. When Alice works with Bob and Bob brings in Carol to help with Alice's task, Alice need not authenticate Carol: she authenticates Bob in whatever way she chooses and holds Bob responsible for Carol's use of her resources. Trust, identity, and accountability then flow along chains of delegated authorization, which scales to remote and open collaboration where requiring every party to authenticate every other does not.
 
+When an agent's work crosses independently governed organizations, the authority to delegate is separate from the authority to accept. The person delegating identifies who is responsible for the original mandate. Each receiving organization independently validates the mandate's scope, conditions, and current authority before executing consequential actions, and designates an accountable person or role with authority to act on the obligations it accepts. Ownership is set by agreement, one handoff at a time: before the agent proceeds, both sides record what was accepted and who will resolve it if the work is interrupted. Standing terms can establish that agreement, provided the record shows which terms and owner apply to the specific handoff. If no receiving owner has accepted the obligation, the agent pauses before creating a commitment. No universal authority is required. Accountability may be distributed across organizations, but it must never become ambiguous or disappear at a system boundary.
+
 A failure mode is **identity laundering**, where responsibility is shifted across actors to evade accountability.
+
+The check that a counterparty runs on a delegation has three possible results, not two. When the record is missing, stale, or overtaken by a revocation, the honest result is "unknown" – and an unknown never lets the act through: the act is stopped, and the missing record is named. A check that turns missing evidence into a pass or a denial is worse than one that says it cannot tell, because a case that looks closed is not reviewed.
+
+Delegation to an agent is also checkable by the party who relies on it. Before accepting an agent's action, a counterparty can verify, using open standards and without trusting the agent's own system, who the agent is, what authority it was delegated, whether that authority still stands, and what evidence the action left behind.
 
 ### 8.4 Resistance to Sybil and Coordinated Identity Attacks
 
@@ -330,7 +340,7 @@ Mechanisms may include:
 - Behavioral analysis and rate limits
 - Reputation weighting and trust decay
 
-A failure mode is **sybil saturation**, where large numbers of coordinated identities overwhelm governance, incentives, or visibility systems.
+A failure mode is **Sybil saturation**, where large numbers of coordinated identities overwhelm governance, incentives, or visibility systems.
 
 ### 8.5 Cross-Zone Identity Semantics and Degradation
 
@@ -398,7 +408,9 @@ Anonymity from other participants can coexist with extensive visibility to an op
 
 To balance forgiveness, accuracy, and integrity, DP1 supports time-bound editability followed by sealing.
 
-Participants may edit or retract contributions within community-defined windows. After this period, contributions become sealed: immutable, attributable, and part of the shared civic memory.
+Participants may edit or retract contributions within community-defined windows. After this period, contributions become sealed: protected from silent alteration, attributable, and part of the shared civic memory.
+
+If consent is the entry gate, it has to remain active; at the same time, silently rewriting history destroys trust in the record. A window can therefore also close on reliance, separating individual authorship from collective deliberative continuity through key-gated access rather than simple deletion. Before a contribution has been relied upon, its author can withdraw it: public access is removed and a tombstone remains, proving that something was said at that point in the thread without exposing the author's words or identity, so the thread's causal chain stays intact. Once a signature has been relied upon to pass a proposal or trigger a veto, the record is kept intact, with audit access limited to authorized stewards or verifying peers. The author can still withdraw public attribution and future endorsement, and ratified decisions are protected from silent revision. Sealing sits alongside the retention and deletion requirements in DP4 and the governed attenuation in DP22, each of which leaves a record that the change occurred; how accountability lineage is preserved while honoring them remains an open question (Section 20).
 
 Sealed memory:
 
@@ -420,6 +432,8 @@ Zones define explicit conditions for:
 - **Reinstatement or recovery**
 
 Revocation is zone-scoped by default, avoiding unnecessary global punishment. Memory persists across decisions.
+
+Revocation stops new action; it does not end responsibility for action already taken. When an agent's authority is revoked or expires while work is moving between systems, the agent loses permission to take further action under that mandate. Each participant keeps independently verifiable evidence of what it authorized, accepted, executed, committed, and transferred, which is the foundation for reconstructing the state of the work. Evidence alone does not resolve an obligation: the recorded owner of each outstanding obligation still has to resolve, escalate, or explicitly transfer it. Revocation must not orphan work or eliminate responsibility for its consequences.
 
 ---
 
@@ -576,6 +590,17 @@ Communities must be able to:
 
 Without these surfaces, accountability becomes indistinguishable from arbitrary enforcement. The failure mode is **opaque legitimacy**, where a system's trust decisions may in fact be sound but cannot be verified as such, and therefore accumulate distrust at the same rate as capture would.
 
+### 13.1 Reference Implementation Example: PDP-Connect (PDPP)
+
+This subsection is non-normative. PDP-Connect's Personal Data Portability Protocol (PDPP) is described in DP4, Section 5.13. The points below are the ones that bear on DP1.
+
+**Mechanism mapping:**
+
+- The Source, Accessor, and Operator roles bind each transfer to identifiable parties with declared purpose. This is one realization of action-bound accountability under DP1, Section 9.1.
+- Agreed terms are recorded in a form visible to both parties, so subsequent actions can be checked against the original grant. This addresses persistence of attribution under DP1, Section 9.2 and supports pseudonymity with responsibility.
+- Identity for a Verified mark is anchored in a recognized trust registry, providing one workable form of cross-zone identity signaling under DP1, Section 8.5.
+- Range-limited selection requests (specific fields, specific date windows) correspond to DP1's resistance to Sybil and coordinated overreach by bounding what a single grant can extract.
+
 ---
 
 ## 14. Incentives and Power Analysis
@@ -702,7 +727,7 @@ More specifically:
 - **DP3** governs how trust conditions themselves change. Zone rules, escalation thresholds, and enforcement mandates are governance artifacts subject to DP3's tiering, revocability, and memory requirements.
 - **DP4** bounds what the accountability layer may retain, infer, or transfer. Identity lineage must be reconstructable without becoming a surveillance corpus.
 - **DP5** provides the namespace substrate. Persistent identifiers, personal identifiers, and controller bindings are what make identity continuity addressable rather than notional.
-- **DP6** and **DP9** depend on anti-replay and sybil resistance, because value transfer and contribution rewards are the surfaces on which duplicated identity pays best.
+- **DP6** and **DP9** depend on anti-replay and Sybil resistance, because value transfer and contribution rewards are the surfaces on which duplicated identity pays best.
 - **DP7** determines whether identity guarantees survive movement between systems, or degrade silently at integration boundaries.
 - **DP11**, **DP12**, and **DP13** extend agent classification and asymmetric constraint into disclosure, policy execution, and containment for automated actors.
 - **DP14** and **DP15** carry provenance and transparency for the records on which accountability rests.
@@ -775,7 +800,7 @@ Failure mode: replay attacks that extract duplicate rewards, access, or influenc
 - Mechanisms MAY include proof of humanity, rate limits, staking, or reputation weighting
 - Systems MUST remain functional under coordinated identity attacks
 
-Failure mode: sybil saturation overwhelming incentives, governance, or visibility.
+Failure mode: Sybil saturation overwhelming incentives, governance, or visibility.
 
 ### 19.5 Zone-Scoped Enforcement and Revocation
 
@@ -811,7 +836,7 @@ Failure mode: unchallengeable systems that degrade into opaque or captured gover
 
 These conditions define the **minimum viable enforcement layer for identity** in the Meta-Layer.
 
-Partial implementations that omit continuity, attribution, anti-replay guarantees, or sybil resistance SHOULD NOT be considered aligned with DP1, regardless of authentication strength or interface design.
+Partial implementations that omit continuity, attribution, anti-replay guarantees, or Sybil resistance SHOULD NOT be considered aligned with DP1, regardless of authentication strength or interface design.
 
 ---
 
@@ -823,7 +848,7 @@ DP1 establishes foundational conditions for trust, but it does not resolve all q
 - **Cross-zone reputation portability.** DP1 assumes that accountability and trust signals are zone-scoped by default. Further work is needed to determine when and how reputation, sanctions, or trust signals should move across zones without creating unjust spillover effects or de facto global scoring systems.
 - **Liability and responsibility models for autonomous agents.** As AI agents become more capable and autonomous, clearer models are needed for assigning responsibility across operators, deployers, tool providers, and communities. DP1 establishes binding to responsible entities, but does not yet resolve how liability should be apportioned in complex, multi-actor systems. Records should preserve a path to responsible human and organizational actors rather than treating the machine artifact as a substitute for responsibility; legal allocation remains subject to the applicable framework.
 - **Thresholds for escalation across zones.** Communities will need shared patterns for deciding when local failures warrant broader response. This includes defining proportional thresholds, evidentiary standards, and governance processes for cross-zone escalation without undermining local autonomy.
-- **Meta-Layer coordination mechanisms.** DP1 implies the need for shared coordination mechanisms capable of maintaining coherent context across human participants, AI agents, content objects, and communities. Such mechanisms would support converging profiles, scoped capabilities, and durable accountability without requiring centralized control. Emerging approaches to structured context exchange and agent coordination, such as Model Context Protocols (MCP), may offer useful design patterns for this layer when generalized beyond model runtime to sociotechnical actors. The design of any such Meta-Layer coordination protocol remains an open area of research and standardization. A minimal protocol for personal and corporate agents should specify observable traces, exchange formats, and distributed authentication across websites, interfaces, and independently operated agents (DP7, Section 12.9.1, Agent interaction contracts).
+- **Meta-Layer coordination mechanisms.** DP1 implies the need for shared coordination mechanisms capable of maintaining coherent context across human participants, AI agents, content objects, and communities. Such mechanisms would support converging profiles, scoped capabilities, and durable accountability without requiring centralized control. Emerging approaches to structured context exchange and agent coordination, such as the Model Context Protocol (MCP), may offer useful design patterns for this layer when generalized beyond model runtime to sociotechnical actors. The design of any such Meta-Layer coordination protocol remains an open area of research and standardization. A minimal protocol for personal and corporate agents should specify observable traces, exchange formats, and distributed authentication across websites, interfaces, and independently operated agents (DP7, Section 12.9.1, Agent interaction contracts).
 
 Further questions concern how a trust system is measured and how its guarantees behave under pressure:
 
@@ -851,7 +876,7 @@ Key steps toward ML-RFC status include:
 
 Graduation criteria SHOULD include demonstrable evidence, not description alone:
 
-- conformance tests for each condition under Section 19, including adversarial scenarios for replay, sybil saturation, and lineage loss
+- conformance tests for each condition under Section 19, including adversarial scenarios for replay, Sybil saturation, and lineage loss
 - reference schemas for agent identifiers, attribution records, zone profiles, and enforcement receipts
 - evidence that identity continuity survives migration into at least one independent system, or that degradation is signaled where it does not
 - evidence that appeals resolve within stated timelines and that reversal outcomes are observable
@@ -874,3 +899,37 @@ When DP1 is weak, everything above it becomes performance. Governance votes that
 *DP1 defines the conditions under which trust can emerge. Without it, the Meta-Layer becomes another surface. With it, the Meta-Layer becomes a place.*
 
 ---
+
+## Glossary
+
+**Agent**: Any actor, human, AI, or hybrid, that can take actions affecting shared environments, visibility, reputation, or outcomes within the Meta-Layer.
+
+**Contestability**: The ability of participants to understand, dispute, and appeal decisions that affect their access, visibility, or reputation, with human review at consequential thresholds, so that the accountability system is itself accountable.
+
+**Context collapse**: In DP1, the failure where what a participant does in one space does not follow them into another, so trust and accountability reset at every boundary.
+
+**Explainable automation**: Automated or AI-assisted flagging and enforcement whose reasons the affected participant can understand and challenge when appropriate.
+
+**Governance drift**: A failure where adaptive or automated systems change trust conditions without visible human ratification.
+
+**Lineage loss**: A failure where a participant's identity history cannot be reconstructed, which opens the way to impersonation or to erasing past harmful behavior.
+
+**Minefield thinking**: The practice of anticipating where incentives, power, and scale are likely to produce failure, and building safeguards in advance rather than reacting after harm.
+
+**Model Context Protocol (MCP)**: An open standard for connecting AI models and applications to outside tools and data sources through a common interface.
+
+**Proof of humanity**: Mechanisms that let a participant show they are a unique human, without necessarily revealing their real-world identity.
+
+**Reactive moderation**: Moderation that steps in only after harm has happened, instead of setting conditions that prevent it.
+
+**Semantic drift**: A failure where an identity signal is assumed to mean the same thing in a context where it does not.
+
+**Serial predators and repeat abusers**: Participants who cause harm again and again, often by resetting or switching identities after enforcement, so the harm spreads across communities without a durable record.
+
+**Sociotechnical zones**: Trust contexts that combine technical requirements and social norms to set the conditions for participation, such as required proofs, acceptable risk, accountability expectations, and escalation paths.
+
+**Sybil saturation**: A failure where large numbers of coordinated fake or duplicate identities overwhelm governance, incentives, or visibility systems.
+
+**Synthetic scale**: Activity by bots, sockpuppets, and automated agents at a volume and speed that outruns human oversight and can drown out human participation.
+
+**Trust lifecycle**: The stages a participant's standing can move through in a zone, from escalation and intervention through suspension and revocation to reinstatement, with revocation scoped to the zone by default and memory kept across decisions.
