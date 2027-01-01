@@ -68,6 +68,8 @@ def build(args):
     for s in sections:
         fname, key = s['data-file'], s.get('id') or 'titlepage'
         running = s.find(class_='running')
+        for el in s.find_all(class_='toc-id'):
+            if el.get_text(strip=True): el.insert_after('\u00a0 ')  # a real space: Kindle drops the CSS gap between number and title
         for el in s.find_all(class_=['running', 'tp-rule', 'toc-pg']):
             el.decompose()
         if key == 'edition-notice':
