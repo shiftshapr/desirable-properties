@@ -373,6 +373,16 @@
       "approved_at": "Dec 31, 5:39 PM PT"
     },
     {
+      "part": "Contents and order",
+      "document": "book layout",
+      "before": "Wide gaps left in some longer paragraphs, and one section heading alone at the foot of a page.",
+      "after": "Those paragraphs are set ragged right, and the heading moves over with its text.",
+      "reason": "The words do not change.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 6:43 PM PT"
+    },
+    {
       "part": "Acknowledgements",
       "document": "ML-Draft-032",
       "before": "84. Haihao Liu – co-editor of DP13.",
@@ -581,6 +591,66 @@
       "raised_by": "Leandra Preston (review notes)",
       "approved_by": "Daveed Benjamin",
       "approved_at": "Dec 31, 5:44 PM PT"
+    },
+    {
+      "part": "Introduction",
+      "document": "ML-Draft-026",
+      "before": "the inevitable extension of Engelbart’s work",
+      "after": "a contemporary extension of Engelbart’s work",
+      "reason": "“Inevitable” claims too much.",
+      "raised_by": "ChatGPT review, sent by Daveed Benjamin",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 6:43 PM PT"
+    },
+    {
+      "part": "Introduction",
+      "document": "ML-Draft-026",
+      "before": "quickly encounter limits in adaptability, resilience, and coordination.",
+      "after": "quickly encounter limits in adaptability, resilience, and coordination. The metaphor simplifies: single-celled life is highly adaptable, and often cooperates.",
+      "reason": "Single-celled life adapts and cooperates.",
+      "raised_by": "ChatGPT review, sent by Daveed Benjamin",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 6:43 PM PT"
+    },
+    {
+      "part": "Introduction",
+      "document": "ML-Draft-026",
+      "before": "social systems theory, which describes how complex systems maintain their own distinctive equilibria in response to new constraints imposed by both the environment and new states within the system.",
+      "after": "social systems theory. It describes how living systems continually produce the components they are made of, and so maintain their own organization. By analogy, a community can keep renewing its own roles, norms, and institutions.",
+      "reason": "Corrects the definition of autopoiesis.",
+      "raised_by": "ChatGPT review, sent by Daveed Benjamin",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 6:43 PM PT"
+    },
+    {
+      "part": "Introduction",
+      "document": "ML-Draft-026",
+      "before": "For much of human history, people understood the Earth as flat. Over time, this view expanded to recognize a spherical planet, and later a far richer reality:",
+      "after": "From where we stand, the Earth looks flat. A wider view shows a spherical planet, and a closer look shows a far richer reality:",
+      "reason": "Scholars have known since antiquity that the Earth is round.",
+      "raised_by": "ChatGPT review, sent by Daveed Benjamin",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 6:43 PM PT"
+    },
+    {
+      "part": "Introduction",
+      "document": "ML-Draft-026",
+      "before": "Rather than the normative model of ideal participation proposed by philosopher Jürgen Habermas, the Meta-Layer offers user-curated onramps",
+      "after": "Philosopher Jürgen Habermas described the conditions under which open argument can lead to mutual understanding. In support of such conditions, the Meta-Layer offers participant-curated onramps",
+      "reason": "The contrast with Habermas was misleading.",
+      "raised_by": "ChatGPT review, sent by Daveed Benjamin",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 6:43 PM PT"
+    },
+    {
+      "part": "Introduction",
+      "document": "ML-Draft-026",
+      "before": "human–AI collective intelligence becomes a force multiplier",
+      "after": "human–AI collective intelligence can become a force multiplier",
+      "reason": "Says what is possible, not certain.",
+      "raised_by": "ChatGPT review, sent by Daveed Benjamin",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 6:43 PM PT"
     },
     {
       "part": "Rights",
