@@ -81,7 +81,7 @@
     "generate:astra-pdf": "python3 ../scripts/generate-astra-book-pdf.py",
     "test:ballot-history": "node --experimental-strip-types --test scripts/ballot-history.test.mjs",
     "test:v11-front-matter": "node --experimental-strip-types --import ./scripts/ts-alias-hooks.mjs --test scripts/v11-front-matter.test.mjs",
-    "test:workflow-cycle": "node --experimental-strip-types --import ./scripts/ts-alias-hooks.mjs --test scripts/workflow-cycle.test.mjs",
+    "test:workflow-cycle": "node --experimental-strip-types --import ./scripts/ts-alias-hooks.mjs --test scripts/workflow-cycle.test.mjs scripts/edition-run.test.mjs",
     "test:idea-pads": "node --experimental-strip-types --test scripts/idea-pads.test.mjs",
     "test:pad-canopi": "node --experimental-strip-types --test scripts/pad-canopi.test.mjs",
     "test:learning-pads": "node --experimental-strip-types --test scripts/learning-pads.test.mjs",

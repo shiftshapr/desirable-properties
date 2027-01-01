@@ -18,6 +18,7 @@ import {
   filterTodo,
   fixesMatch,
   isLaterVersion,
+  versionAfter,
   isOneFromDone,
   needsRefit,
   steeringSteps,
@@ -161,10 +162,17 @@ test('steps a steering member is offered: a moved passage is fitted first, a cas
   assert.equal(todo.held.length, 1);
   assert.equal(todo.held[0].version, '1.2');
   assert.equal(todo.held[0].canBringBack, true);
+  assert.deepEqual([todo.version, todo.held[0].due], ['1.1', false]); // a Gov Hub that does not say yet
+  raw.version = '1.2';
+  raw.held[0].due = true;
+  const next = normalizeV11Todo(raw);
+  assert.deepEqual([next.version, next.held[0].due], ['1.2', true]);
 });
 
 test('a later version is a number after 1.1', () => {
-  assert.deepEqual(['1.2', '2.0', '1.1', '1.0', '', 'next'].map(isLaterVersion), [true, true, false, false, false, false]);
+  assert.deepEqual(['1.2', '2.0', '1.1', '1.0', '', 'next'].map((v) => isLaterVersion(v)), [true, true, false, false, false, false]);
+  assert.deepEqual(['1.2', '1.3', '2.0'].map((v) => isLaterVersion(v, '1.2')), [false, true, true]);
+  assert.equal(versionAfter('1.2'), '1.3');
 });
 
 test('an expired sign-in is told apart from a member who is not on the committee', () => {
