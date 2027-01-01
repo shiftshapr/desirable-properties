@@ -1,0 +1,225 @@
+{
+ "archive": {
+  "at": "2027-01-01T06:34:15Z",
+  "detail": "archive workflow dispatched 2027-01-01T06:34:12Z",
+  "state": "pending"
+ },
+ "book": {
+  "bytes": 17640737,
+  "file": "book.pdf",
+  "pages": 901,
+  "sha256": "c55fc262c5b2150b95bb117774e73c7e0f40d8fc3e8fb6800bcf0a9d1e426202",
+  "url": "/downloads/1.1/book.pdf"
+ },
+ "builtAt": "2026-12-31T00:00:00Z",
+ "chapters": {
+  "applications": {
+   "bytes": 1276022,
+   "file": "applications.pdf",
+   "pages": 17,
+   "sha256": "bb6711be26805789c70703955029fd9ea1497d7659511d48c1c54d3b5c9ee2ba",
+   "url": "/downloads/1.1/applications.pdf"
+  },
+  "dp01": {
+   "bytes": 1019795,
+   "file": "dp01.pdf",
+   "pages": 42,
+   "sha256": "0816f1d6712be129d963f95462e7f75c943658a15c2610ad7b2b670271ea2c9f",
+   "url": "/downloads/1.1/dp01.pdf"
+  },
+  "dp02": {
+   "bytes": 898136,
+   "file": "dp02.pdf",
+   "pages": 31,
+   "sha256": "a07c35138ed60d7d0921fcb521c778ff1738d6853c49c145cdf864cf1a25195b",
+   "url": "/downloads/1.1/dp02.pdf"
+  },
+  "dp03": {
+   "bytes": 774944,
+   "file": "dp03.pdf",
+   "pages": 25,
+   "sha256": "51bbb26589ca298464b629c9a97e0fdeff20297f8c45b00ecb47f36c0bd92c7b",
+   "url": "/downloads/1.1/dp03.pdf"
+  },
+  "dp04": {
+   "bytes": 1041926,
+   "file": "dp04.pdf",
+   "pages": 55,
+   "sha256": "6397e636e45caaf27b627a9504c086611cde70f796c5e8793fa9e49821a25caa",
+   "url": "/downloads/1.1/dp04.pdf"
+  },
+  "dp05": {
+   "bytes": 997123,
+   "file": "dp05.pdf",
+   "pages": 33,
+   "sha256": "6d773384d96a20f8058a65879619ba235d59f7e836b0ed295a7e98547a547ac6",
+   "url": "/downloads/1.1/dp05.pdf"
+  },
+  "dp06": {
+   "bytes": 787924,
+   "file": "dp06.pdf",
+   "pages": 29,
+   "sha256": "925ae0eb9211bb410594d9f117ec08a15a5a0a59939655b81334dd2b0d66b312",
+   "url": "/downloads/1.1/dp06.pdf"
+  },
+  "dp07": {
+   "bytes": 744392,
+   "file": "dp07.pdf",
+   "pages": 27,
+   "sha256": "7fa59d6f3d2000f773954ecf08c14b35ff3d723629f0df3a6ad1d1e7ea50c704",
+   "url": "/downloads/1.1/dp07.pdf"
+  },
+  "dp08": {
+   "bytes": 1137508,
+   "file": "dp08.pdf",
+   "pages": 36,
+   "sha256": "26e92a88b770ee2db9ef446dc679cc3c8008baefebae053e49166f85309e9edb",
+   "url": "/downloads/1.1/dp08.pdf"
+  },
+  "dp09": {
+   "bytes": 767865,
+   "file": "dp09.pdf",
+   "pages": 28,
+   "sha256": "2e28255f177cf8c48f8dd050346f1a40fcba2f1fbfa700a5b39e6b296d623f85",
+   "url": "/downloads/1.1/dp09.pdf"
+  },
+  "dp10": {
+   "bytes": 879421,
+   "file": "dp10.pdf",
+   "pages": 34,
+   "sha256": "c0d747107287136ef6d25995f7a148267746b7fd1ac519ef1df3dff97c5b7b1e",
+   "url": "/downloads/1.1/dp10.pdf"
+  },
+  "dp11": {
+   "bytes": 866091,
+   "file": "dp11.pdf",
+   "pages": 36,
+   "sha256": "8cb69c6272d92f5e1034a55e389d8b3b5a4e2d2f5621b4e7bc098d8fa5c8fe39",
+   "url": "/downloads/1.1/dp11.pdf"
+  },
+  "dp12": {
+   "bytes": 855949,
+   "file": "dp12.pdf",
+   "pages": 27,
+   "sha256": "74795aa93946b0390a428c7761ac258e174ddd18405432d97bdd23fb25a72da6",
+   "url": "/downloads/1.1/dp12.pdf"
+  },
+  "dp13": {
+   "bytes": 797434,
+   "file": "dp13.pdf",
+   "pages": 28,
+   "sha256": "ca8f0ee25f87640a9a21ba0f27a6efc219871a165c7874242fd12c3d2aa93dba",
+   "url": "/downloads/1.1/dp13.pdf"
+  },
+  "dp14": {
+   "bytes": 858068,
+   "file": "dp14.pdf",
+   "pages": 21,
+   "sha256": "cba99ed02d308c3307f2d29ded111c437200537276caafe9b043152eb6f1b26e",
+   "url": "/downloads/1.1/dp14.pdf"
+  },
+  "dp15": {
+   "bytes": 737187,
+   "file": "dp15.pdf",
+   "pages": 25,
+   "sha256": "7486b614ac14b67b4f49d43040bcc1bcdd4fbdb232c5c30dd3d1e1dae4b867c0",
+   "url": "/downloads/1.1/dp15.pdf"
+  },
+  "dp16": {
+   "bytes": 841496,
+   "file": "dp16.pdf",
+   "pages": 27,
+   "sha256": "a5826539165a4e147d0a070ba0af96dbfc82f0bd9b6a16238ce608e876d17505",
+   "url": "/downloads/1.1/dp16.pdf"
+  },
+  "dp17": {
+   "bytes": 865307,
+   "file": "dp17.pdf",
+   "pages": 23,
+   "sha256": "d5de77a5f56880a4bda7d1d687ef1595dd4dcdbc9a0743210b1c32f9b21120ce",
+   "url": "/downloads/1.1/dp17.pdf"
+  },
+  "dp18": {
+   "bytes": 863406,
+   "file": "dp18.pdf",
+   "pages": 38,
+   "sha256": "917f393cf51bd09bc37ccf8da0a5a4fada052be55f0aa14a64984939208fc2c3",
+   "url": "/downloads/1.1/dp18.pdf"
+  },
+  "dp19": {
+   "bytes": 867072,
+   "file": "dp19.pdf",
+   "pages": 35,
+   "sha256": "054ab413b50ad73e3d2c11b3e64c4c0706068fdae1baa8dbca2cc10b797ed8f5",
+   "url": "/downloads/1.1/dp19.pdf"
+  },
+  "dp20": {
+   "bytes": 847227,
+   "file": "dp20.pdf",
+   "pages": 25,
+   "sha256": "ec977d547a7a5d63168543b778c4bd32ed99a8128077279423af5007311ff5a9",
+   "url": "/downloads/1.1/dp20.pdf"
+  },
+  "dp21": {
+   "bytes": 863758,
+   "file": "dp21.pdf",
+   "pages": 36,
+   "sha256": "03f758ce2f2324796e197240a470c2927d04dee8b9f3e9469d4ee1e60892d7a3",
+   "url": "/downloads/1.1/dp21.pdf"
+  },
+  "dp22": {
+   "bytes": 1037375,
+   "file": "dp22.pdf",
+   "pages": 45,
+   "sha256": "c83f2d955fb858120a95967b3c6263a5deef7550d10ded52e0abf0bb2a28a908",
+   "url": "/downloads/1.1/dp22.pdf"
+  },
+  "dp23": {
+   "bytes": 1397884,
+   "file": "dp23.pdf",
+   "pages": 62,
+   "sha256": "d558c520b8bf6d27591979acfbc67f4e461b206006991f0a793420396f4733b4",
+   "url": "/downloads/1.1/dp23.pdf"
+  },
+  "dp24": {
+   "bytes": 934933,
+   "file": "dp24.pdf",
+   "pages": 33,
+   "sha256": "c8d34dffa542b0b842c26c08900adc52ad3be11b7c193c1ada2ac3b3769df447",
+   "url": "/downloads/1.1/dp24.pdf"
+  },
+  "rights": {
+   "bytes": 515833,
+   "file": "rights.pdf",
+   "pages": 18,
+   "sha256": "d15621f1ef00fed88d0dc350be61390ea7cd1df32688dad16217749bb68472f8",
+   "url": "/downloads/1.1/rights.pdf"
+  }
+ },
+ "editionId": "1.1",
+ "editionReleasedAt": "2027-01-01T06:27:48Z",
+ "fixture": false,
+ "gate": {
+  "checks": {
+   "chapters": "26 chapter PDFs match their sources word for word",
+   "links": "internal links resolve; 2 external warning(s)",
+   "pdf": "27 PDFs open, fonts embedded, images present",
+   "sanity": "pages x1.12, size x1.11 vs Version 1.0",
+   "sources": "31 sources match the list",
+   "stamps": "book and chapter stamps match the list",
+   "structure": "901 pages: parts in list order, Contents numbers right, no stray blank, orphan or overflow",
+   "text": "31 parts of the book match their sources word for word"
+  },
+  "passed": true,
+  "warnings": [
+   "external link: https://desirableproperties.org/downloads/1.1/book.pdf answered 404",
+   "external link: https://meta.wikimedia.org/wiki/Wikipedia_and_the_planet answered 404"
+  ]
+ },
+ "inputsSha256": "5c3cf878660d596f7392f008c5d24b6c017cdec935de4e4b3b152191c07f4b97",
+ "label": "Version 1.1",
+ "publishedAt": "2027-01-01T06:34:05Z",
+ "reason": null,
+ "state": "published",
+ "updatedAt": "2027-01-01T06:34:15Z"
+}
