@@ -4,6 +4,17 @@
   "site": "desirableproperties.org",
   "entries": [
     {
+      "id": "v11-pdf-typography-2026-12-31",
+      "date": "2026-12-31",
+      "status": "open",
+      "title": "The book PDF has curly quotes and no wide gaps",
+      "summary": "When the book PDF is made, straight quotation marks become curly ones and paragraphs that would show wide gaps between words are set ragged right. The chapters' text does not change. Version 1.1 and later print their release date in Pacific Time.",
+      "changes": [
+        "scripts/v1-book-pdf/build.mjs: curlQuotes, ragged paragraphs after pagination, releaseDay",
+        "scripts/v1-book-pdf/build.test.mjs: tests for both"
+      ]
+    },
+    {
       "id": "v11-gpt-4o-2026-12-31",
       "date": "2026-12-31",
       "status": "open",
