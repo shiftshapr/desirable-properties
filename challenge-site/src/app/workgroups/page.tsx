@@ -191,8 +191,8 @@ export default async function JoinWorkgroupPage({ searchParams }: PageProps) {
             Discovery for gaps the current set may have missed.{' '}
             <V1PhaseText
               before="Help take the Community Review Draft to Version 1.0. V1.0 releases Friday, November 13, 2026, 10–11 AM PT."
-              during="Version 1.1 is in final review. Help shape Version 1.2, the next open revision."
-              after="Version 1.1 is in final review. Help shape Version 1.2, the next open revision."
+              during="Version 1.1 is out. Help shape Version 1.2, the next open revision."
+              after="Version 1.1 is out. Help shape Version 1.2, the next open revision."
             />{' '}
             Each DP needs two co-editors, who decide which proposals go in. If a group has an open seat, join it and
             become a co-editor.

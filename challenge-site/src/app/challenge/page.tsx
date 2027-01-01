@@ -147,7 +147,7 @@ export default async function ChallengePage() {
             <V1PhaseText
               before="V1.0 releases Friday, November 13, 2026, 10–11 AM PT."
               during="Version 1.0 is live. The launch gathering is on now, 10–11 AM PT."
-              after="Version 1.1 is in final review. Proposals toward Version 1.2 are open."
+              after="Version 1.1 is out. Proposals toward Version 1.2 are open."
             />{' '}
             <Link
               href="/challenge#timeline"
@@ -183,7 +183,7 @@ export default async function ChallengePage() {
               }
               during={
                 <>
-                  Version 1.0 is finished, and the project entered a new phase. Version 1.1 is in final review, and proposals now go into Version 1.2.
+                  Version 1.0 is finished, and the project entered a new phase. Version 1.1 is out, and proposals now go into Version 1.2.
                   Read and discuss any page on{' '}
                   <DiscussPatchLink
                     href={bookDiscussHref()}

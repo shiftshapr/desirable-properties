@@ -194,9 +194,8 @@ export default function StartHerePage() {
               }
               during={
                 <>
-                  <strong className="font-semibold text-white">Version 1.0 is finished</strong> and published. The
-                  next milestone is <strong className="font-semibold text-white">Version 1.1</strong>, now in final
-                  review. Proposals made now go into Version 1.2.
+                  <strong className="font-semibold text-white">Version 1.1 is out</strong>, published on December 31,
+                  2026. Proposals made now go into Version 1.2.
                 </>
               }
             />
@@ -707,7 +706,7 @@ export default function StartHerePage() {
             <p>
               <V1PhaseText
                 before="Public review is open. Workgroup synthesis now aims at Version 1.0, then candidate requirements, architecture decisions, and implementation evidence."
-                during="Version 1.0 is finished. Version 1.1 is in final review and Version 1.2 is open. After that come candidate requirements, architecture decisions, and implementation evidence."
+                during="Version 1.0 is finished. Version 1.1 is out and Version 1.2 is open. After that come candidate requirements, architecture decisions, and implementation evidence."
               />
             </p>
             <ol className="space-y-4 border-l-2 border-slate-800 pl-6">
@@ -753,7 +752,7 @@ export default function StartHerePage() {
                   <V1PhaseText
                     before={<>V1.0 releases Friday, November 13, 2026, 10–11 AM PT ({challengeMeta.v1_release_title}).</>}
                     during={<>Version 1.0 is live ({challengeMeta.v1_release_title}). The launch gathering is on now, 10–11 AM PT.</>}
-                    after={<>Version 1.0 is finished ({challengeMeta.v1_release_title}). Version 1.1 is in final review; proposals now go into Version 1.2.</>}
+                    after={<>Version 1.0 is finished ({challengeMeta.v1_release_title}). Version 1.1 is out; proposals now go into Version 1.2.</>}
                   />
                 </p>
               </li>
@@ -777,7 +776,7 @@ export default function StartHerePage() {
                 <V1PhaseText
                   before="V1.0 releases Friday, November 13, 2026, 10–11 AM PT."
                   during="Version 1.0 is live."
-                  after="Version 1.1 is in final review. Proposals toward Version 1.2 are open."
+                  after="Version 1.1 is out. Proposals toward Version 1.2 are open."
                 />
               </p>
             </blockquote>

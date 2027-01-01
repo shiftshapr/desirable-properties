@@ -107,7 +107,7 @@ test('timeLeft words', () => {
   assert.equal(timeLeft('2026-12-20T00:30:00Z', now), '30 minutes');
 });
 
-test('Follow Version 1.1: first in The book menu, freeze done after 14 Dec, final review current until publication', async () => {
+test('Version 1.1: first in The book menu, and published since 31 December 2026', async () => {
   const { v11StepStates, V1_1_STEPS } = await import('../src/lib/v1-1-timeline.ts');
   const book = buildSiteNavLinks().find((l) => l.label === 'The book');
   assert.equal(book.children[0].href, '/v1-1');
@@ -115,6 +115,10 @@ test('Follow Version 1.1: first in The book menu, freeze done after 14 Dec, fina
   assert.deepEqual(v11StepStates(new Date('2026-12-19T00:00:00Z')), ['done', 'current', 'upcoming', 'upcoming']);
   const published = V1_1_STEPS.map((s) => (s.key === 'review' || s.key === 'publish' ? { ...s, doneAt: '2026-12-30T00:00:00Z' } : s));
   assert.deepEqual(v11StepStates(new Date('2026-12-31T00:00:00Z'), published), ['done', 'done', 'done', 'current']);
+  const { v11Published, v11ChangesFor, V1_1_CHANGES } = await import('../src/lib/v1-1-launch.ts');
+  assert.equal(v11Published(new Date('2027-01-01T06:27:00Z')), false);
+  assert.equal(v11Published(new Date('2027-01-01T07:00:00Z')), true);
+  assert.equal(v11ChangesFor(false).length, V1_1_CHANGES.length);
 });
 
 test('Version 1.1 launch pages stay out of production until their switch is on', async () => {

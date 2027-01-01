@@ -19,7 +19,7 @@ const BOOK = 'https://book.desirableproperties.org/';
 export const metadata: Metadata = {
   title: 'Help shape Version 1.2 | Desirable Properties',
   description:
-    'Version 1.0 of The Layered Web is out. Help shape Version 1.1: propose changes to any of the 24 Desirable Properties, take a co-editor seat, or join the steering committee.',
+    'Version 1.1 of The Layered Web is out. Help shape Version 1.2: propose changes to any of the 24 Desirable Properties, take a co-editor seat, or join the steering committee.',
   openGraph: pageOpenGraph({
     title: 'Help shape Version 1.2',
     description: 'Propose, co-edit or steer the next revision of The Layered Web: The Desirable Properties of a Meta-Layer.',
