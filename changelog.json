@@ -11,7 +11,8 @@
       "summary": "Site admins can follow an edition of the book through its ten stages, from collecting proposals to the Kindle and print editions: where it is now, who acts next, and when each step happened. Version 1.1 is the first, and the next edition gets the same stages by itself.",
       "changes": [
         "challenge-site/src/app/admin/edition: the page, read from Gov Hub's edition workflow",
-        "Links to it from the weekly cycle page and the session phases panel"
+        "Links to it from the weekly cycle page and the session phases panel",
+        "/steering: follows the version in progress (1.2 now that 1.1 is out), shows proposals held for it, and says when an approval no longer counts"
       ]
     },
     {
