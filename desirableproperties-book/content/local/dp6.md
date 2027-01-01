@@ -5,13 +5,13 @@
 ![Illustration for Desirable Property DP6: Commerce](/content/local/assets/dp/DP6.webp)
 
 <!-- dp-local-version: 1.0 | standardized: 2026-07-27 -->
-<!-- govhub-sync: ml=ML-Draft-013 revision=04 submission=70099277-1c7e-494b-8f63-98cf947a2877 hash=2fe19c4f5d8aba04 synced=2026-11-13T08:20:02Z -->
+<!-- govhub-sync: ml=ML-Draft-013 revision=05 submission=29b6b483-d7a3-4eba-b66d-98298f93a041 hash=8e9e45d09ed57f54 synced=2027-01-01T06:40:31Z -->
 
 ---
 
-## 1. Purpose of This Draft
+## 1. Purpose of This Chapter
 
-This draft articulates Desirable Property 6 (DP6) as the condition under which value exchange in the Meta-Layer is fair, legible, and aligned with human and community flourishing, not reducible to extraction, dark patterns, or attention rents dressed as markets.
+This chapter articulates Desirable Property 6 (DP6) as the condition under which value exchange in the Meta-Layer is fair, legible, and aligned with human and community flourishing, not reducible to extraction, dark patterns, or attention rents dressed as markets.
 
 Commerce is not an add-on to the Meta-Layer. It is how incentives (DP9), ownership (DP20), and sustainability (DP17) become real.
 
@@ -399,6 +399,8 @@ The bounds DP6 requires are:
 
 Without community economies, the Meta-Layer reproduces the current arrangement in new architecture: communities supply trust, platforms and intermediaries capture its value, and the work of maintaining a habitable space is performed for free until the people performing it stop.
 
+This connects DP6 to New Economics for Sustainable Development (NESD), which asks that valuable work already being done, often unpaid or unseen, be recognized. In commerce that includes community trust, care work, safety, access, learning, creative work, and the helpful use of attention. A sale should not be judged by price alone: DP6 can show when a low price hides costs that other people carry, such as data tracking, pressure to buy, unpaid community work, or weak safety support. DP6 does not need to solve every social or environmental problem; it focuses on clear costs, real choice, and fair community rules.
+
 With them, a community can fund its own moderation, compensate its curators and translators, set terms for commerce that depends on its reputation, and sustain itself without a host extracting the difference. That is the point at which DP6 stops being a set of protections against bad commerce and becomes infrastructure for economic self-determination, and the point at which DP17's sustainability and DP20's ownership become achievable rather than aspirational.
 
 ### 6.6 Optional infrastructure service markets
@@ -564,7 +566,7 @@ DP6 connects commerce to the full Meta-Layer system:
 
 Two additional couplings are load-bearing for the community economy described above.
 
-**DP1** is what makes agent-mediated and community commerce accountable. Anti-replay and sybil resistance matter most where value moves: without them, the same identity collects twice from a treasury, a single actor manufactures the appearance of vendor diversity, and contribution accounting becomes a payout exploit rather than a record.
+**DP1** is what makes agent-mediated and community commerce accountable. Anti-replay and Sybil resistance matter most where value moves: without them, the same identity collects twice from a treasury, a single actor manufactures the appearance of vendor diversity, and contribution accounting becomes a payout exploit rather than a record.
 
 **DP5** is what makes economic objects addressable. Tradeable meta-assets, community identifiers that survive migration, and artifact identifiers that carry provenance across transfer are namespace properties on which settlement integrity depends. A transfer receipt is only as meaningful as the identifier it references.
 
@@ -673,3 +675,29 @@ When it is weak, every other property is undermined at the moment money changes 
 Commerce that fails under interoperability pressure is not fair commerce. DP6 requires that fairness survive movement.
 
 ---
+
+## Glossary
+
+**AI-mediated financial harm**: A failure where AI agents or assistants steer people's purchases or financial decisions toward what pays someone else, such as higher commissions, with no one accountable for the advice.
+
+**Attention rents disguised as markets**: A failure where a service presented as free is paid for by quietly taking participants' attention and data, shifting the cost onto them without their consent.
+
+**Community economic capture**: A failure where a small group of members, or the operator hosting a community, takes control of its economy, so that surcharges, treasury spending, or vendor admission serve them rather than the community.
+
+**Community extraction without reciprocity**: A failure where businesses profit from the trust a community builds through its moderation, curation, and norms without contributing to the work that maintains it.
+
+**Cross-border confusion**: A failure where the fees, taxes, currencies, or exchange spreads on a sale across borders are unclear, for example when the price shown is in a different currency from the one actually charged.
+
+**Cross-system commerce distortion**: A failure where commerce terms, attribution, or buyer protections change, or become open to abuse, when a transaction, identity, or value moves from one system to another.
+
+**Dark patterns at conversion**: Interface design at the point of purchase or sign-up that exploits people's limited attention to push them into paying or agreeing, such as hidden renewals or hard-to-find cancellation.
+
+**Fee fog and stacked take rates**: A failure where fees are taken at several layers of a sale, such as platform, payment processing, and ranking, and participants cannot see the combined share taken from them.
+
+**Lock-in through wallets and closed loops**: A failure where credits, balances, or reputation held in one provider's wallet or payment system cannot be moved out without loss, so participants are tied to that provider.
+
+**Meta-community economy**: The economic layer of a community zone, made up of its treasury, economic policy, contribution records, and reciprocity terms, through which the community funds what it depends on and keeps value that would otherwise flow out.
+
+**Platform self-preferencing in AI commerce**: A failure where a platform's default AI shopping assistant steers purchases toward the platform's own or affiliated products, presented as personalization rather than disclosed.
+
+**Predatory targeting**: A failure in which dynamic pricing, credit, or buy-now-pay-later offers target people in vulnerable situations, such as financial stress, to exploit that vulnerability.

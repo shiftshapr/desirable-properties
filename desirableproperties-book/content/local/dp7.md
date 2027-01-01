@@ -5,13 +5,13 @@
 ![Illustration for Desirable Property DP7: Simplicity and Interoperability](/content/local/assets/dp/DP7.webp)
 
 <!-- dp-local-version: 1.0 | standardized: 2026-07-27 -->
-<!-- govhub-sync: ml=ML-Draft-014 revision=04 submission=b75a751f-dccd-4e2a-8793-51acd96731e5 hash=1be6d4180abc257c synced=2026-11-13T08:20:02Z -->
+<!-- govhub-sync: ml=ML-Draft-014 revision=05 submission=09b9e4f2-4072-4b03-9062-56f258268d0b hash=f8b84b5a17854cbb synced=2027-01-01T06:40:31Z -->
 
 ---
 
-## 1. Purpose of This Draft
+## 1. Purpose of This Chapter
 
-This draft articulates Desirable Property 7 (DP7) as the condition under which participants, communities, and systems can move across tools, environments, and contexts without losing identity, history, value, or agency.
+This chapter articulates Desirable Property 7 (DP7) as the condition under which participants, communities, and systems can move across tools, environments, and contexts without losing identity, history, value, or agency.
 
 Interoperability in the Meta-Layer is not a feature of APIs. It is the condition under which power cannot be quietly re-centralized through infrastructure, interfaces, or economic gravity.
 
@@ -233,7 +233,7 @@ Interoperability must not expose participants to unintended data leakage or corr
 
 DP7 requires privacy-preserving mechanisms such as selective disclosure, anonymization, and context-aware data handling (DP4).
 
-A failure mode is linkage attack, where cross-system data enables reconstruction of sensitive information.
+A failure mode is the linkage attack, where cross-system data enables reconstruction of sensitive information.
 
 ### 5.10 Graceful degradation
 
@@ -282,9 +282,9 @@ Dominant actors tend to support inbound interoperability (ingest users/data) whi
 
 DP7 requires incentive legibility around interop:
 
-- how APIs, SDKs, and terms of service shape inbound vs outbound flows
+- how APIs, SDKs, and terms of service shape inbound vs. outbound flows
 - how ranking, discovery, and monetization favor native over imported content
-- how fees or friction are applied to export vs import paths
+- how fees or friction are applied to export vs. import paths
 
 **Common patterns to surface and constrain:**
 
@@ -430,6 +430,8 @@ Standardize visual and textual signals for reduced guarantees, so participants e
 
 An open tray interface can let assistants, wallets, chat tools, and other overlays coexist without competing for the same page space. Registration should declare a tool's name, role, permissions, and availability; claimed priority should not override the participant's choices about display, pinning, expansion, or ordering. Placement should remain adaptable across browsers, devices, and assistive technologies.
 
+DP24, Section 7, calls this tray a shared launcher and sets the registration and coexistence rules for it. This section describes the pattern; DP24, Section 18, makes registering with a shared launcher a requirement for conforming clients.
+
 Navigator User Interfaces provide a related pattern for shareable, remixable task and learning flows through a regular panel. Shared interface contracts should let plural tools and community-authored workflows coexist without imposing one navigation scheme. DP2 defines the participant's control over those choices.
 
 ### 10.12 Familiar storage and privacy choices
@@ -437,6 +439,14 @@ Navigator User Interfaces provide a related pattern for shareable, remixable tas
 Familiar save and export interfaces should offer participant-selected storage destinations, including decentralized options such as IPFS. The interface should explain the chosen custody, retention, and retrieval arrangements; selecting a content-addressed destination does not by itself establish confidentiality or durable availability.
 
 Privacy transport should be similarly usable across supported protocols. An interoperable interface should let participants retain VPNs or anonymity layers they already trust, with minimal configuration and explicit compatibility limits. A native routing option should not make external alternatives second-class or imply that routing alone keeps all data local and untracked.
+
+### 10.13 Reference implementation example: PDP-Connect (PDPP)
+
+This subsection is non-normative. PDP-Connect's Personal Data Portability Protocol (PDPP), including how it maps to consent, purpose, and minimization, is described in DP4, Section 5.13. The point that belongs to DP7 is how a system connects to a standard like it.
+
+**Layering pattern:**
+
+The interface contract under DP7, Section 12.9, separates the operations a system must expose (read scopes, grant permissions, expire access, produce receipts, revoke) from the connector that adapts those operations to a specific standard. PDPP is one connector target against that interface; another standard can be added as a second connector without changing what the system itself does.
 
 ---
 
@@ -689,3 +699,31 @@ When it is simulated, ecosystems re-centralize behind APIs, bridges, and aggrega
 Interoperability is not a feature. It is the boundary where power either remains distributed or collapses back into platforms.
 
 ---
+
+## Glossary
+
+**Asymmetric interoperability**: A failure where a system makes it easy to bring identity, data, or value in but slow, restricted, or degraded to take it out, for example by throttling export (rate-limited exit). *See also:* Interoperability.
+
+**Bridge and translation attack surfaces**: The openings for attack created by the bridges and translators that connect systems, which can be exploited to commit fraud or to duplicate or corrupt assets and identities in transit.
+
+**Bridge tolls**: Hidden fees or exchange spreads charged on transfers between systems, which make leaving costly and discourage movement.
+
+**Closed or permissioned extension ecosystems**: A failure where a system claims to be open but controls who may build on it, through approval, ranking, or distribution gatekeeping.
+
+**Economic degradation**: A failure where assets or value move to another system but can no longer be used, traded, or redeemed as they could at the source.
+
+**Governance discontinuity**: A failure where a community's rules or charter move with it into another system but can no longer be enforced there.
+
+**Injection risk and extension ecosystem spam**: A failure where open plug-in systems let malicious extensions inject code, take excessive permissions, or imitate trusted interfaces, and let low-quality or duplicate apps flood discovery.
+
+**Interoperability**: The ability of identity, data, value, governance, and participation to move between systems, and of systems to work with one another directly, without losing integrity, meaning, enforceability, or legitimacy. *See also:* Asymmetric interoperability, Interoperability theater.
+
+**Interoperability theater**: A failure where a system appears open, for example by offering data export, but what it lets out is too unstructured or unverifiable to reuse, so control stays with the system. *See also:* Interoperability.
+
+**Privacy leakage through portability**: A failure where moving data to another system exposes information, such as relationships or behavior, that the participant did not mean to share there.
+
+**Protocol and standards capture**: A failure where dominant actors steer interoperability standards so that they favor their own implementations and protect their position.
+
+**Re-centralization through aggregation layers**: A failure where the layers that sit across open systems, such as wallets, indexes, or identity providers, become gatekeepers and take back control over what moves between them. Also called aggregation capture.
+
+**Semantic collapse**: A failure where data, reputation, or credentials move to another system but arrive without the context that gave them meaning, such as a reputation score exported without its trust graph. Also called semantic loss.

@@ -1,4 +1,4 @@
-<!-- govhub-sync: ml=ML-Draft-032 revision=05 submission=e49b9279-3bb8-45fe-bc20-7c332b0a07ca hash=8b318fa1736f2069 synced=2026-12-30T23:58:08Z -->
+<!-- govhub-sync: ml=ML-Draft-032 revision=06 submission=47d0777f-0594-4e1d-a769-76454b4ee476 hash=8e0c6d60f8ef9357 synced=2027-01-01T06:40:31Z -->
 # Acknowledgements
 
 This book exists because many people chose to treat the Meta-Layer not as a finished product but as a shared inquiry – one worth sustaining across meetings, drafts, inscriptions, and open challenge rounds.
@@ -15,7 +15,7 @@ Contributors to *The Layered Web: The Desirable Properties of a Meta-Layer* are 
 
 <!-- ack:generated:start -->
 
-2. Daveed Benjamin – orchestration; co-hosted the Meta-Layer Initiative kickoff meeting; proposals adopted in DP1, DP2, DP3, DP4, DP5, DP11, DP14, DP15, DP17, DP22, DP24; co-editor of DP1, DP5, DP8, DP9, DP13, DP14, DP15.
+2. Daveed Benjamin – orchestration; co-wrote Introduction; co-hosted the Meta-Layer Initiative kickoff meeting; proposals adopted in DP1, DP2, DP3, DP4, DP5, DP11, DP14, DP15, DP17, DP22, DP24; co-editor of DP1, DP5, DP8, DP9, DP13, DP14, DP15.
 3. Liz Sweigart – co-hosted the Meta-Layer Initiative kickoff meeting; Second Call for Input (2025); proposals adopted in DP1, DP4, DP6, DP15.
 4. Brad deGraf – co-hosted the Meta-Layer Initiative kickoff meeting; Second Call for Input (2025).
 5. Phahsa Ras – Second Call for Input (2025); proposals adopted in DP4, DP22; co-editor of DP4, DP6, DP17, DP22.
@@ -38,7 +38,7 @@ Contributors to *The Layered Web: The Desirable Properties of a Meta-Layer* are 
 22. Stephanie Hervey – Second Call for Input (2025); proposals adopted in DP7, DP8, DP15.
 23. Alex Nassarius – Second Call for Input (2025); proposals adopted in DP2, DP15.
 24. Patrick Hoagland – Second Call for Input (2025); proposals adopted in DP18.
-25. Michael Witmore – Second Call for Input (2025); proposals adopted in DP22.
+25. Michael Witmore – co-wrote Introduction; Second Call for Input (2025); proposals adopted in DP22.
 26. Scott Frankum – Second Call for Input (2025); proposals adopted in DP6, DP7.
 27. Aa Ho – Second Call for Input (2025).
 28. Wojak K – Second Call for Input (2025).
@@ -58,7 +58,7 @@ Contributors to *The Layered Web: The Desirable Properties of a Meta-Layer* are 
 42. Ying Zhou – proposals adopted in DP9; co-editor of DP9.
 43. Tianqun Pan – proposals adopted in DP10.
 44. Shambhavi Goyal – proposals adopted in DP10.
-45. Salwa El Mais – proposals adopted in DP10; co-editor of DP10.
+45. Salwa El Mais – suggested linking terms to the glossary; proposals adopted in DP10; co-editor of DP10.
 46. Dee Frewert – proposals adopted in DP10, DP23.
 47. Nell Clasby – proposals adopted in DP11.
 48. Diane Strahan – proposals adopted in DP13.
@@ -68,14 +68,14 @@ Contributors to *The Layered Web: The Desirable Properties of a Meta-Layer* are 
 52. Kyle Shulman – proposals adopted in DP16.
 53. Melanie Bielefeld – proposals adopted in DP17.
 54. Ramina Tankacheyeva – proposals adopted in DP18.
-55. Zanette Johnson – proposals adopted in DP18.
+55. Zanette Johnson – suggested a glossary for the book; proposals adopted in DP18.
 56. Nada El Mais – proposals adopted in DP18.
 57. Mike McGuire – proposals adopted in DP21; co-editor of DP21.
 58. Gael Van Weyenbergh – proposals adopted in DP12.
 59. Micah Nyatindo – proposals adopted in DP7, DP15, the Applications chapter; co-editor of DP7, DP14, DP15.
 60. Maureen Shea – proposals adopted in DP6; co-editor of DP6.
-61. Leandra Preston – proposals adopted in DP2, DP23, the Rights chapter; co-editor of DP2, DP18, DP23.
-62. Renad Baomar – proposals adopted in DP10; co-editor of DP10.
+61. Leandra Preston – suggested a glossary for the book; review comments on Version 1.1; proposals adopted in DP2, DP23, the Rights chapter; co-editor of DP2, DP18, DP23.
+62. Renad Baomar – proposals adopted in DP10; co-editor of DP10; worked on DP23.
 63. Jesse Asiedu-Akrofi – proposals adopted in DP10.
 64. Aldo Velázquez – proposals adopted in the Rights chapter; co-editor of DP16.
 65. Christine Louise – co-editor of DP11.
@@ -98,6 +98,9 @@ Contributors to *The Layered Web: The Desirable Properties of a Meta-Layer* are 
 82. Benn Konsynski – proposals adopted in DP13, DP24.
 83. Danny Solsman – proposals adopted in DP1, DP22.
 84. Haihao Liu – co-editor of DP13.
+85. Alex Payton – workgroup comments in DP19 and DP20; review comments on Version 1.1.
+86. Carlo Monsanto – suggested a glossary for the book and terms for it.
+87. Rajesh Ravisankar – co-editor of DP23.
 
 ## Editors
 
@@ -119,6 +122,7 @@ Contributors to *The Layered Web: The Desirable Properties of a Meta-Layer* are 
 - Michelle Thuo – steering committee.
 - Mike McGuire – co-editor of DP21.
 - Phahsa Ras – co-editor of DP4, DP6, DP17, DP22; steering committee.
+- Rajesh Ravisankar – co-editor of DP23.
 - Reed O'Neal – co-editor of DP5.
 - Renad Baomar – co-editor of DP10; steering committee.
 - Salwa El Mais – co-editor of DP10.
