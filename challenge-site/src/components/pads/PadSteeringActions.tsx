@@ -11,7 +11,7 @@ import { useAuth } from '@/lib/auth-context';
 import { fetchWithFreshSignIn } from '@/lib/fetch-fresh-signin';
 import { needsRefit, waitingOn, whatYouDid, yourCall, type V11Held, type V11Item } from '@/lib/v11-steering-core';
 
-type View = { isSteering: boolean; item: V11Item | null; held: V11Held | null; error?: string };
+type View = { isSteering: boolean; version: string; item: V11Item | null; held: V11Held | null; error?: string };
 
 /**
  * A steering member's decision on a pad (owner, 29 Dec 2026): the front matter, Rights, Applications and the Contents
@@ -58,7 +58,7 @@ export default function PadSteeringActions({ ml, proposalId, withCoEditor = fals
       {held ? (
         <div className="mt-2 flex flex-wrap items-center gap-3 text-sm text-slate-300">
           <span>This proposal is waiting for Version {held.version}.</span>
-          {held.canBringBack ? <BringBackButton ml={ml} proposalId={held.id} onChanged={changed} /> : null}
+          {held.canBringBack ? <BringBackButton ml={ml} proposalId={held.id} version={view.version} onChanged={changed} /> : null}
         </div>
       ) : null}
       {item ? (
@@ -67,7 +67,7 @@ export default function PadSteeringActions({ ml, proposalId, withCoEditor = fals
             {item.viewerHasActed
               ? `${whatYouDid(item.viewerDecision, item.decidedBy === 'steering')}, ${waitingOn(item)}.`
               : withCoEditor
-                ? 'You can also move this proposal out of Version 1.1.'
+                ? `You can also move this proposal out of Version ${view.version}.`
                 : yourCall(item)}
           </p>
           <SteeringItemNotes item={item} />
@@ -78,7 +78,7 @@ export default function PadSteeringActions({ ml, proposalId, withCoEditor = fals
               <V11DeclineButton ml={ml} proposalId={item.id} />
             </div>
           ) : null}
-          <SteeringActions ml={ml} item={item} onChanged={changed} />
+          <SteeringActions ml={ml} item={item} current={view.version} onChanged={changed} />
         </>
       ) : null}
     </section>

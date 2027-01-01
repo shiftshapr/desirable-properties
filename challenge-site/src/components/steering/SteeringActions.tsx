@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 import { readFullText } from '@/components/steering/v11-full-text';
 import { fetchWithFreshSignIn } from '@/lib/fetch-fresh-signin';
 import { addsText, repeatsPassage } from '@/lib/v11-refit-core';
-import { isLaterVersion, steeringSteps, type SteeringStep, type V11Item } from '@/lib/v11-steering-core';
+import { isLaterVersion, steeringSteps, versionAfter, type SteeringStep, type V11Item } from '@/lib/v11-steering-core';
 
 /**
  * What a steering member can do with one proposal, the same on /steering and on its pad (owner, 29 Dec 2026): vote
@@ -56,10 +56,13 @@ async function send(url: string, method: 'POST' | 'DELETE', body: Record<string,
 export default function SteeringActions({
   ml,
   item,
+  current,
   onChanged,
 }: {
   ml: string;
   item: V11Item;
+  /** The version in progress. */
+  current: string;
   /** The pad reloads its own copy of the item; /steering is refreshed by the router. */
   onChanged?: () => void;
 }) {
@@ -69,7 +72,7 @@ export default function SteeringActions({
   const [text, setText] = useState('');
   const [passage, setPassage] = useState('');
   const [was, setWas] = useState<{ original: string; found: boolean } | null>(null);
-  const [version, setVersion] = useState('1.2');
+  const [version, setVersion] = useState(versionAfter(current));
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<Result>(null);
   // The newest wording a member voted for is what everyone votes on now, so accepting accepts it, and changes start from it.
@@ -160,7 +163,7 @@ export default function SteeringActions({
     (needsText && !text.trim()) ||
     (step === 'refit' && (!passage.trim() || repeats)) ||
     (step === 'decline' && !note.trim()) ||
-    (step === 'hold' && !isLaterVersion(version));
+    (step === 'hold' && !isLaterVersion(version, current));
 
   return (
     <div className="mt-2 text-sm">
@@ -227,7 +230,7 @@ export default function SteeringActions({
                 aria-describedby={`hold-help-${item.id}`}
               />
               <span id={`hold-help-${item.id}`} className="mt-1 block text-xs text-slate-400">
-                It leaves the Version 1.1 list, keeps its votes, and can be brought back at any time.
+                It leaves the Version {current} list, keeps its votes, and can be brought back at any time.
               </span>
             </label>
           ) : null}
@@ -276,8 +279,8 @@ export default function SteeringActions({
   );
 }
 
-/** Puts a held proposal back on the Version 1.1 list. */
-export function BringBackButton({ ml, proposalId, onChanged }: { ml: string; proposalId: string; onChanged?: () => void }) {
+/** Puts a held proposal on the list of the version in progress. */
+export function BringBackButton({ ml, proposalId, version, onChanged }: { ml: string; proposalId: string; version: string; onChanged?: () => void }) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -302,7 +305,7 @@ export function BringBackButton({ ml, proposalId, onChanged }: { ml: string; pro
         disabled={busy}
         className={`rounded-md px-2.5 py-1 text-xs font-semibold disabled:opacity-60 ${TONE.hold}`}
       >
-        {busy ? 'Bringing it back…' : 'Bring back to Version 1.1'}
+        {busy ? 'Bringing it back…' : `Bring into Version ${version}`}
       </button>
       {error ? <span className="text-xs text-rose-300">{error}</span> : null}
     </>
