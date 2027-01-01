@@ -942,6 +942,48 @@ CREATE TABLE IF NOT EXISTS dp_builder_project (
 );
 
 CREATE INDEX IF NOT EXISTS dp_builder_project_recent ON dp_builder_project (created_at DESC);
+
+-- Contributor pages (/p/<slug>, src/lib/contributors-core.ts). Names and credits come from src/data/contributors.json.
+-- published is what the page shows; draft is private to the person until they publish it. contact_email (never shown)
+-- lets somebody who signs in with that address take their page without a review.
+CREATE TABLE IF NOT EXISTS dp_contributor_profile (
+  slug TEXT PRIMARY KEY,
+  published JSONB,
+  draft JSONB,
+  draft_source TEXT,
+  hidden BOOLEAN NOT NULL DEFAULT false,
+  contact_email TEXT,
+  owner_id TEXT,
+  owner_canopi_id TEXT,
+  owner_canopi_handle TEXT,
+  owner_via TEXT,
+  owned_at TIMESTAMPTZ,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT clock_timestamp()
+);
+
+-- state: public (on the page) or draft (only the person sees it, until they say yes). JPEG, metadata removed.
+CREATE TABLE IF NOT EXISTS dp_contributor_photo (
+  slug TEXT NOT NULL,
+  state TEXT NOT NULL,
+  image BYTEA NOT NULL,
+  source TEXT NOT NULL,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT clock_timestamp(),
+  PRIMARY KEY (slug, state)
+);
+
+-- "This is me" from an account we cannot match to the credits by ourselves. Reviewed in /admin -> Contributors.
+CREATE TABLE IF NOT EXISTS dp_contributor_claim (
+  id TEXT PRIMARY KEY,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT clock_timestamp(),
+  slug TEXT NOT NULL,
+  account_id TEXT NOT NULL,
+  account JSONB NOT NULL,
+  note TEXT NOT NULL DEFAULT '',
+  status TEXT NOT NULL DEFAULT 'new',
+  reviewed_by TEXT,
+  reviewed_at TIMESTAMPTZ
+);
+CREATE UNIQUE INDEX IF NOT EXISTS dp_contributor_claim_open ON dp_contributor_claim (slug, account_id) WHERE status = 'new';
 `;
 
 let pool: pg.Pool | null = null;

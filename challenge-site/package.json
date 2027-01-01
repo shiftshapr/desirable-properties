@@ -75,6 +75,7 @@
     "test:meeting-pads": "node --experimental-strip-types --import ./scripts/ts-alias-hooks.mjs --test scripts/meeting-pads.test.mjs",
     "test:session-ideas": "node --experimental-strip-types --import ./scripts/ts-alias-hooks.mjs --test scripts/session-ideas.test.mjs",
     "test:introductions": "node --experimental-strip-types --import ./scripts/ts-alias-hooks.mjs --test scripts/introductions.test.mjs",
+    "test:contributors": "node --experimental-strip-types --import ./scripts/ts-alias-hooks.mjs --test scripts/contributors.test.mjs",
     "test:participant-edits": "node --experimental-strip-types --test scripts/participant-edits.test.mjs",
     "verify:astra": "node scripts/verify-astra-release.mjs",
     "import:astra": "node scripts/import-astra-release.mjs",

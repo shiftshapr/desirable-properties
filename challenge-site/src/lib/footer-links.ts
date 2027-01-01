@@ -47,6 +47,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     links: [
       { label: 'About', href: '/about' },
       { label: 'Version 1.0', href: '/v1' },
+      { label: 'Contributors', href: '/p' },
       { label: 'Read the book', href: READ_BOOK_HREF, external: true },
       { label: 'Patch on Gov Hub', href: GOVHUB_DP_PATCHES_URL, external: true },
       { label: 'The Challenge', href: '/challenge' },
