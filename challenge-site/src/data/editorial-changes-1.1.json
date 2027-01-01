@@ -1796,8 +1796,8 @@
       "part": "DP21",
       "document": "ML-Draft-025",
       "before": "DP21 must ensure that ambient signals remain legible, consented, and interruptible.",
-      "after": "DP21 must ensure that ambient signals remain legible, consented, and interruptible. Use of ambient cues (including lighting, sound, haptic, or notification cues) must be acknowledged by an agent or platform provider. Such cues can be used only if they are disclosed to a person and that person opts in to receive them.",
-      "reason": "Moved from the glossary.",
+      "after": "DP21 must ensure that ambient signals, including lighting, sound, haptic, or notification cues, remain legible and interruptible. An agent or platform provider must disclose such cues to a person, and can use them only if that person opts in to receive them.",
+      "reason": "Moved from the glossary and joined with the sentence that was there.",
       "raised_by": "Leandra Preston (review notes)",
       "approved_by": "Daveed Benjamin",
       "approved_at": "Dec 31, 5:54 PM PT"
