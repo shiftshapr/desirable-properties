@@ -41,12 +41,23 @@ export default function BookReviewPanel({ initial, signedIn }: { initial: BookRe
   const making = review.making?.state === 'requested' || review.making?.state === 'building';
   useEffect(() => {
     if (!making) return;
-    const timer = setInterval(async () => {
-      const res = await fetchWithFreshSignIn(API).catch(() => null);
-      const next = res?.ok ? readBookReview(await res.json().catch(() => null)) : null;
-      if (next) setReview(next);
-    }, 20_000);
-    return () => clearInterval(timer);
+    // One question at a time, and none from a hidden tab: answers are slow to make, and they piled up (31 Dec 2026).
+    let stopped = false;
+    let timer: ReturnType<typeof setTimeout>;
+    const ask = async () => {
+      if (!document.hidden) {
+        const res = await fetchWithFreshSignIn(API).catch(() => null);
+        const next = res?.ok ? readBookReview(await res.json().catch(() => null)) : null;
+        if (stopped) return;
+        if (next) setReview(next);
+      }
+      timer = setTimeout(ask, 20_000);
+    };
+    timer = setTimeout(ask, 20_000);
+    return () => {
+      stopped = true;
+      clearTimeout(timer);
+    };
   }, [making]);
 
   /** Send one action; Gov Hub answers with the round as it now stands. True when it worked. */
