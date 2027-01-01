@@ -223,6 +223,16 @@
       "approved_at": "Dec 31, 3:26 PM PT"
     },
     {
+      "part": "Edition page",
+      "document": "edition-next.md",
+      "before": "ChatGPT 4.0 synthesized the Calls for Input…",
+      "after": "GPT-4o synthesized the Calls for Input…",
+      "reason": "The exact name of the AI model.",
+      "raised_by": "Leandra Preston (review notes)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 4:59 PM PT"
+    },
+    {
       "part": "About this Monument",
       "document": "ML-Draft-031",
       "before": "Version 1.0, released on November 13, 2026,",
@@ -278,16 +288,6 @@
       "before": "Inscriptions use the witness field that the SegWit upgrade added to each transaction – space that could carry data beyond simple payment instructions.",
       "after": "Inscriptions build on two upgrades: SegWit, which added a witness field to each transaction, and Taproot, which made it practical to store larger content there.",
       "reason": "Inscriptions also rely on Taproot.",
-      "raised_by": "Leandra Preston (review notes)",
-      "approved_by": "Daveed Benjamin",
-      "approved_at": "Dec 31, 4:08 PM PT"
-    },
-    {
-      "part": "About this Monument",
-      "document": "ML-Draft-031",
-      "before": "An ordinal (also called an inscription) is content embedded in a Bitcoin transaction and tied to a numbered satoshi.",
-      "after": "An ordinal is a numbered satoshi. An inscription is content embedded in a Bitcoin transaction and tied to one of those satoshis.",
-      "reason": "An ordinal and an inscription are two different things.",
       "raised_by": "Leandra Preston (review notes)",
       "approved_by": "Daveed Benjamin",
       "approved_at": "Dec 31, 4:08 PM PT"
@@ -931,6 +931,16 @@
       "raised_by": "Leandra Preston (review notes)",
       "approved_by": "Daveed Benjamin",
       "approved_at": "Dec 31, 4:08 PM PT"
+    },
+    {
+      "part": "DP2",
+      "document": "ML-Draft-009",
+      "before": "…no zone, operator, or sponsor can force content through a participant's mute or hidden setting, ads included (DP6).",
+      "after": "…no zone, operator, or sponsor can force content through a participant's mute or hidden setting, ads included (DP6), apart from the notices and alerts described in Section 19.8.",
+      "reason": "Section 8.6 agrees with the exception in Section 19.8.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 4:33 PM PT"
     },
     {
       "part": "DP2",
