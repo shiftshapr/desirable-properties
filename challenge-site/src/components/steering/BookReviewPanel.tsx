@@ -41,12 +41,23 @@ export default function BookReviewPanel({ initial, signedIn }: { initial: BookRe
   const making = review.making?.state === 'requested' || review.making?.state === 'building';
   useEffect(() => {
     if (!making) return;
-    const timer = setInterval(async () => {
-      const res = await fetchWithFreshSignIn(API).catch(() => null);
-      const next = res?.ok ? readBookReview(await res.json().catch(() => null)) : null;
-      if (next) setReview(next);
-    }, 20_000);
-    return () => clearInterval(timer);
+    // One question at a time, and none from a hidden tab: answers are slow to make, and they piled up (31 Dec 2026).
+    let stopped = false;
+    let timer: ReturnType<typeof setTimeout>;
+    const ask = async () => {
+      if (!document.hidden) {
+        const res = await fetchWithFreshSignIn(API).catch(() => null);
+        const next = res?.ok ? readBookReview(await res.json().catch(() => null)) : null;
+        if (stopped) return;
+        if (next) setReview(next);
+      }
+      timer = setTimeout(ask, 20_000);
+    };
+    timer = setTimeout(ask, 20_000);
+    return () => {
+      stopped = true;
+      clearTimeout(timer);
+    };
   }, [making]);
 
   /** Send one action; Gov Hub answers with the round as it now stands. True when it worked. */
@@ -347,6 +358,9 @@ function Edits() {
   return (
     <details className="mt-6 border-t border-slate-800 pt-5" onToggle={(e) => e.currentTarget.open && load()}>
       <summary className="cursor-pointer font-semibold text-white">Edits made since the first review PDF</summary>
+      <p className="mt-2 text-sm text-slate-300">
+        <a href="/v1-1/changes" className="text-cyan-300 underline hover:text-cyan-200">Why each change was made, and who raised it</a>
+      </p>
       {failed ? <p className="mt-2 text-sm text-rose-300">The edits could not be read. Close this and open it again.</p> : null}
       {!edits && !failed ? <p className="mt-2 text-sm text-slate-400">Reading…</p> : null}
       {edits && !edits.length ? <p className="mt-2 text-sm text-slate-400">None. The text is the same as in the PDF.</p> : null}

@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { test } from 'node:test';
-import { editionFileNames, fetchListedText, fetchWorkingText, planEdition, splitPassages } from './build.mjs';
+import { curlQuotes, groupHeadings, releaseDay, editionFileNames, fetchListedText, fetchWorkingText, planEdition, splitPassages } from './build.mjs';
 
 const FIX = new URL('../fixtures/edition-pdfs/', import.meta.url);
 const manifest = JSON.parse(fs.readFileSync(new URL('manifest.json', FIX)));
@@ -14,8 +14,8 @@ test('the plan follows the list: a new chapter is placed, a removed one is gone,
   assert.equal(plan.chapters[0].dp, null);
   assert.equal(plan.chapters[0].kicker, 'Rights');
   assert.equal(plan.intro.railKey, 'ml-draft-026');
-  assert.deepEqual(plan.front, []);
-  assert.deepEqual(plan.back.map((m) => m.railKey), ['acknowledgements']);
+  assert.deepEqual(plan.front.map((m) => m.railKey), ['acknowledgements']);
+  assert.deepEqual(plan.back, []);
   assert.ok(!plan.rows.some((r) => r.railKey === 'dp24'));
 });
 
@@ -56,4 +56,23 @@ test('the printed cover draws a valid ISBN barcode and refuses a wrong one', asy
   const svg = barcodeSvg('978-3-16-148410-0');
   assert.match(svg, /ISBN 978-3-16-148410-0/);
   assert.throws(() => barcodeSvg('978-3-16-148410-1'), /STOP: .* is not a valid 13-digit ISBN/);
+});
+
+test('quotation marks are curled when the book is built, and code and addresses are left alone', () => {
+  const q = (h) => curlQuotes(h);
+  assert.equal(q('<p>He said &quot;yes&quot;, and it&#39;s the members&#39; choice.</p>'), '<p>He said “yes”, and it’s the members’ choice.</p>');
+  assert.equal(q('<p>&quot;<strong>Trust</strong>&quot; (&quot;why&quot;) – &quot;say &#39;more&#39;&quot;</p>'), '<p>“<strong>Trust</strong>” (“why”) – “say ‘more’”</p>');
+  assert.equal(q('<p>the <em>&quot;consent stack&quot;</em>&#39;s end</p><p>&quot;New</p>'), '<p>the <em>“consent stack”</em>’s end</p><p>“New</p>');
+  assert.equal(q('<p><code>&quot;a&quot;: &#39;b&#39;</code>&quot; <a href="x?a=\'b\'">it&#39;s</a></p>'), '<p><code>&quot;a&quot;: &#39;b&#39;</code>” <a href="x?a=\'b\'">it’s</a></p>');
+  assert.equal(q('<p>“Already” curly, it’s fine. In the &#39;90s.</p>'), '<p>“Already” curly, it’s fine. In the ’90s.</p>');
+});
+
+test('an edition released on the evening of December 31, Pacific Time, prints December 31', () => {
+  assert.equal(releaseDay('2027-01-01T06:30:00Z'), 'December 31, 2026');
+  assert.equal(releaseDay('2026-11-13T07:36:03Z'), 'November 13, 2026'); // Version 1.0 keeps the day it printed
+});
+
+test('two headings in a row stay together on a page', () => {
+  assert.equal(groupHeadings('<h2 id="a">9. Tensions</h2>\n<h3>9.1 One</h3>\n<p>x</p><h2>10. Next</h2><p>y</p>'),
+    '<div class="heads"><h2 id="a">9. Tensions</h2>\n<h3>9.1 One</h3></div>\n<p>x</p><h2>10. Next</h2><p>y</p>');
 });

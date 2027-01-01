@@ -6,7 +6,7 @@
 One file per part, linked contents, and the source's words unchanged: the run stops if any part's words differ.
 Check the result with `epubcheck`.
 """
-import argparse, datetime, html, io, os, re, sys, urllib.parse, uuid, zipfile
+import argparse, datetime, html, io, json, os, pathlib, re, sys, urllib.parse, uuid, zipfile
 from bs4 import BeautifulSoup, Doctype
 from PIL import Image
 
@@ -19,7 +19,7 @@ h3 { font-size: 1.1em; margin: 1.2em 0 0.4em; } h4 { font-size: 1em; margin: 1em
 h1, h2, h3, h4 { page-break-after: avoid; break-after: avoid; }
 p { margin: 0 0 0.7em; } li { margin: 0.2em 0; } a { color: inherit; }
 .dp-num { display: block; font-size: 1.5em; } .dp-label { font-size: 0.8em; text-transform: uppercase; margin-top: 1.5em; }
-.chapter-sub { font-style: italic; } .online, .chapter-end, .caption, .rebuilt { font-size: 0.85em; }
+.chapter-sub { font-style: italic; } .caption, .rebuilt { font-size: 0.85em; }
 figure { margin: 1em 0; text-align: center; } img { max-width: 100%; height: auto; }
 blockquote { margin: 1em 0 1em 1em; padding-left: 0.8em; border-left: 2px solid #999; font-style: italic; }
 table { border-collapse: collapse; width: 100%; font-size: 0.85em; } th, td { border-bottom: 1px solid #999; padding: 0.3em; text-align: left; vertical-align: top; }
@@ -27,6 +27,20 @@ pre { white-space: pre-wrap; font-size: 0.8em; } .signature { text-align: right;
 .titlepage { text-align: center; padding-top: 20%; } .tp-title { font-size: 2em; font-weight: bold; } .tp-sub { font-size: 1.1em; margin: 0.5em 0 2em; }
 .tp-edition { margin-top: 3em; } .toc ol, nav ol { list-style: none; padding: 0; } nav ol ol { padding-left: 1.2em; } .toc-id { display: inline-block; min-width: 3.2em; font-weight: bold; } .front .toc-id, .noid .toc-id { display: none; } .toc-part { font-weight: bold; margin-top: 1em; }
 """
+
+
+ALT = json.loads(pathlib.Path(__file__).with_name('image-alt.json').read_text(encoding='utf-8'))
+
+
+def describe(alt):
+    """What the picture shows. The book's own alt text names only the chapter or the diagram; image-alt.json has the rest."""
+    dp = re.match(r'Illustration for Desirable Property (DP\d+)\b', alt)
+    if dp and dp[1] not in ALT:
+        sys.exit(f'STOP: image-alt.json has no description for the {dp[1]} picture')
+    text = ALT.get(dp[1] if dp else alt, alt)
+    if not text.strip():
+        sys.exit('STOP: a picture has no alternative text')
+    return text
 
 
 def words(text):
@@ -56,6 +70,10 @@ def build(args):
         running = s.find(class_='running')
         for el in s.find_all(class_=['running', 'tp-rule', 'toc-pg']):
             el.decompose()
+        if key == 'edition-notice':
+            for p in s.find_all('p'):
+                if p.get_text().startswith('Paperback ISBN '):
+                    p.decompose()  # the Kindle book names only its own ISBN
         before = words(s.get_text(' '))
         h1 = s.find('h1')
         num = h1.find(class_='dp-num') if h1 else None
@@ -77,7 +95,7 @@ def build(args):
                 buf = io.BytesIO(); flat.save(buf, 'JPEG', quality=85)
                 images[src] = (f'img{len(images) + 1:02d}.jpg', buf.getvalue())
             img['src'] = images[src][0]
-            img['alt'] = img.get('alt', '')
+            img['alt'] = describe(img.get('alt', ''))
         for a in s.find_all('a', href=True):
             if a['href'].startswith('#'):
                 target = a['href'][1:]

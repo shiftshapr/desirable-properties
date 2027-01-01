@@ -101,11 +101,18 @@ function parseArgs(argv) {
   return a;
 }
 
-/** The build date (UTC): --build-date, else SOURCE_DATE_EPOCH (reproducible rebuilds), else today. */
+/** The publisher's calendar day (Pacific Time) for a moment, as midnight UTC of that day. */
+export const pacificDay = (d) => new Date(`${d.toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' })}T00:00:00Z`);
+
+/** The printed release date. Version 1.0 and earlier printed the UTC day; from Version 1.1 it is the Pacific day,
+ *  so an edition released on the evening of December 31 does not print January 1 of the next year. */
+export const releaseDay = (iso) => longDate(iso < '2026-12-01' ? new Date(iso) : pacificDay(new Date(iso)));
+
+/** The build date: --build-date, else SOURCE_DATE_EPOCH (reproducible rebuilds), else today in Pacific Time. */
 function resolveBuildDate(explicit) {
   if (explicit) return new Date(`${explicit}T00:00:00Z`);
   if (process.env.SOURCE_DATE_EPOCH) return new Date(Number(process.env.SOURCE_DATE_EPOCH) * 1000);
-  return new Date();
+  return pacificDay(new Date());
 }
 
 const longDate = (d) => d.toLocaleDateString('en-US', { timeZone: 'UTC', dateStyle: 'long' });
@@ -295,6 +302,11 @@ function resolveImageFile(src) {
   // An image referenced by its Bitcoin inscription (the 14 Nov in-place edits): a verified sharper copy of
   // the same picture when there is one, else the inscribed bytes.
   const ins = String(src).match(/^\/content\/([0-9a-f]{64}i\d+)$/);
+  // The Applications figures are near-black panels; black ink on paper gets light copies (same words and shapes).
+  const light = PRINT && String(src).match(/\/assets\/apps\/(apps-[a-z-]+)\.png$/);
+  if (light && fs.existsSync(path.join(BOOK_ASSETS, '..', 'apps', `${light[1]}-print.png`))) {
+    return pathToFileURL(path.join(BOOK_ASSETS, '..', 'apps', `${light[1]}-print.png`)).href;
+  }
   if (ins && PRINT && ins[1] === ROADMAP_FIGURE) return pathToFileURL(path.join(BOOK_ASSETS, 'roadmap-print.png')).href;
   if (ins && SHARPER_COPIES[ins[1]] && fs.existsSync(SHARPER_COPIES[ins[1]])) return pathToFileURL(SHARPER_COPIES[ins[1]]).href;
   if (ins) {
@@ -362,6 +374,54 @@ function linkDpRefs(html, selfDp, validDps) {
   }
   return parts.join('');
 }
+
+// Curly quotation marks, put in when the book is built, so the approved Gov Hub text stays as it is. Code, addresses and
+// drawings are left alone; a quotation mark sees its neighbours through inline tags.
+const BLOCK_TAG = /^<\/?(?:p|li|h[1-6]|td|th|tr|table|blockquote|div|section|ul|ol|figure|figcaption|br|hr|body)\b/i;
+const VERBATIM_TAG = /^<(\/?)(code|pre|script|style|svg)\b/i;
+const OPENS_AFTER = /[\s([{\u2013\u2014/\u201c\u2018]/u;
+const TAG = '\u0001'; const CODE = '\u0002';
+
+function turnQuotes(text) {
+  const s = text.replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+  let out = '';
+  const after = (i) => { while (s[i] === TAG) i += 1; return s[i] || ''; };
+  const before = () => { let i = out.length - 1; while (out[i] === TAG) i -= 1; return out[i] || ''; };
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (c !== '"' && c !== "'") { out += c; continue; }
+    const prev = before(); const next = after(i + 1);
+    const opens = (!prev || OPENS_AFTER.test(prev)) && next && !/\s/.test(next);
+    if (c === '"') out += opens ? '\u201c' : '\u201d';
+    else out += opens && !/\d/.test(next) ? '\u2018' : '\u2019';
+  }
+  return out;
+}
+
+export function curlQuotes(html) {
+  const parts = html.split(/(<[^>]+>)/);
+  let skip = 0; let run = [];
+  const flush = () => {
+    if (run.some((i) => i >= 0)) {
+      const out = turnQuotes(run.map((i) => (i < 0 ? CODE : parts[i])).join(TAG)).split(TAG);
+      run.forEach((i, k) => { if (i >= 0) parts[i] = out[k]; });
+    }
+    run = [];
+  };
+  for (let i = 0; i < parts.length; i++) {
+    const s = parts[i];
+    if (i % 2) {
+      const m = s.match(VERBATIM_TAG);
+      if (m && !s.endsWith('/>')) { if (!m[1] && !skip) run.push(-1); skip += m[1] ? -1 : 1; }
+      if (!skip && BLOCK_TAG.test(s)) flush();
+    } else if (!skip && s) run.push(i);
+  }
+  flush();
+  return parts.join('');
+}
+
+/** Two headings in a row stay together: Paged.js moves only the second one over, and the first is left alone at the foot of the page. */
+export const groupHeadings = (html) => html.replace(/<h2\b[^>]*>(?:(?!<\/h2>)[\s\S])*<\/h2>\s*<h3\b[^>]*>(?:(?!<\/h3>)[\s\S])*<\/h3>/g, '<div class="heads">$&</div>');
 
 /** Typographic touches marked leaves alone. */
 function polish(html, { signature = false } = {}) {
@@ -506,21 +566,17 @@ function chapterHtml(ch, validDps, first) {
   const anchor = ch.railKey;
   const shortTitle = isDp ? ch.title.replace(/^DP\d+\s*[–\-:]\s*/, '') : ch.title;
   const kicker = isDp ? `Desirable Property ${Number(ch.dp.slice(2))}` : (ch.kicker || 'Chapter');
-  const name = isDp ? ch.dp : shortTitle;
-  const online = `${BOOK_URL}/viewer/${ch.railKey}`;
   const img = ch.image ? ch.image.match(/^!\[([^\]]*)\]\(([^)]+)\)$/) : null;
   const body = polish(linkDpRefs(marked.parse(ch.body), ch.dp, validDps));
   return `<section class="chapter${first ? ' first' : ''}" id="${anchor}" data-dp="${esc(ch.dp || ch.railKey)}">
-  <div class="opener">
+  <div class="opener${img ? '' : ' plain'}">
     <div class="running">${esc(isDp ? `${ch.dp} · ${shortTitle}` : shortTitle)}</div>
     <div class="dp-label">${esc(kicker)}</div>
     <h1 class="chapter-title">${isDp ? `<span class="dp-num">${ch.dp}</span>` : ''}${esc(shortTitle)}</h1>
     ${ch.subtitle ? `<p class="chapter-sub">${marked.parseInline(ch.subtitle)}</p>` : ''}
     ${img ? `<figure class="illustration"><img src="${esc(resolveImage(img[2]))}" alt="${esc(img[1])}"></figure>` : ''}
-    <p class="online">Read, annotate and discuss this chapter online:<br><a href="${online}">${online.replace(/^https:\/\//, '')}</a></p>
   </div>
-  <div class="chapter-body">${body}
-  <p class="chapter-end"><a href="${online}">Continue the conversation on ${esc(name)} online →</a></p></div>
+  <div class="chapter-body">${body}</div>
 </section>`;
 }
 
@@ -542,7 +598,6 @@ function introHtml(rail, validDps) {
   <div class="dp-label">Introduction</div>
   <h1 class="matter-title">${esc(rail.title || SUBTITLE)}</h1>
   ${body}
-  <p class="chapter-end"><a href="${BOOK_URL}/viewer/ml-draft-026">Read the Introduction online →</a></p>
 </section>`;
 }
 
@@ -550,17 +605,21 @@ function tocHtml(plan) {
   const row = (href, label, title, cls = '') => `<li class="${cls}"><a href="#${href}"><span class="toc-id">${esc(label)}</span><span class="toc-title">${esc(title)}</span><span class="toc-pg"></span></a></li>`;
   const front = plan.front.map((m) => row(m.anchor, '', m.tocTitle, 'front'));
   const intro = plan.intro ? [row('introduction', '', 'Introduction', 'front')] : [];
-  const chapters = plan.chapters.map((c) => row(c.railKey, c.dp || '', /^DP\d+$/.test(c.dp || '') ? c.title.replace(/^DP\d+\s*[–\-:]\s*/, '') : c.title));
+  // Chapters that are not a Desirable Property (Rights, Applications) stand outside that heading, not indented.
+  const isDp = (c) => /^DP\d+$/.test(c.dp || '');
+  const line = (c) => (isDp(c) ? row(c.railKey, c.dp, c.title.replace(/^DP\d+\s*[–\-:]\s*/, '')) : row(c.railKey, '', c.title, 'noid'));
+  const start = plan.chapters.findIndex(isDp);
+  const end = plan.chapters.findLastIndex(isDp) + 1;
   const back = plan.back.map((m) => row(m.anchor, '', m.tocTitle, 'noid'));
   return `<section class="toc" id="contents">
   <div class="running">Contents</div>
   <h1 class="matter-title">Contents</h1>
   <ol>
-    ${[...front, ...intro].join('\n    ')}
+    ${[...front, ...intro, ...plan.chapters.slice(0, Math.max(start, 0)).map(line)].join('\n    ')}
     <li class="toc-part">The Desirable Properties</li>
-    ${chapters.join('\n    ')}
+    ${plan.chapters.slice(Math.max(start, 0), end || undefined).map(line).join('\n    ')}
     <li class="toc-part"></li>
-    ${back.join('\n    ')}
+    ${[...plan.chapters.slice(end || plan.chapters.length).map(line), ...back].join('\n    ')}
   </ol>
   <p class="toc-online">Every chapter is also published online at <a href="${BOOK_URL}">${BOOK_URL.replace('https://', '')}</a>, where it can be annotated and discussed.</p>
 </section>`;
@@ -621,12 +680,13 @@ body { margin: 0; font-variant-ligatures: no-common-ligatures; } /* Chrome write
 p { margin: 0 0 0.62em; text-align: justify; hyphens: manual; /* Paged.js loses text when a hyphenated word breaks across pages (the edition gate found lines missing in 1.0) */ orphans: 2; widows: 2; }
 a { color: inherit; text-decoration: none; }
 a.xref { color: #7a5b16; }
-.chapter-body a[href^="http"], .matter a[href^="http"], .edition a, .online a, .toc-online a { color: #7a5b16; }
+.chapter-body a[href^="http"], .matter a[href^="http"], .edition a, .toc-online a { color: #7a5b16; }
 strong { font-weight: 600; }
 .running { string-set: running content(text); height: 0; overflow: hidden; font-size: 0; line-height: 0; margin: 0; }
 
 /* A part never ends with its last block alone on a page (the edition gate stops a page holding only one line). */
 .matter > :last-child, .chapter-body > :last-child, .matter > p:nth-last-child(2) { break-before: avoid; }
+.heads { break-inside: avoid; break-after: avoid; }
 h2, h3, h4 { font-family: Inter, sans-serif; color: var(--ink); break-after: avoid; line-height: 1.25; text-align: left; hyphens: manual; }
 h2 { font-size: 12.6pt; font-weight: 700; margin: 1.6em 0 0.55em; }
 h3 { font-size: 10.6pt; font-weight: 600; margin: 1.3em 0 0.4em; }
@@ -696,6 +756,7 @@ img { max-width: 100%; }
 /* contents */
 .toc, .matter { page: front; break-before: right; }
 .matter.back, .matter.intro { page: auto; }
+.matter.preface > ul:last-child { break-inside: avoid; } /* its closing links stay together, under their heading */
 .matter.intro .dp-label { margin-top: 0.9in; }
 .matter.intro .matter-title { margin-top: 0.12in; }
 .matter-title { font: 700 20pt/1.15 Montserrat, Inter, sans-serif; letter-spacing: 0.02em; margin: 0.9in 0 0.45in; color: var(--ink); }
@@ -714,17 +775,16 @@ img { max-width: 100%; }
 
 /* chapters */
 .chapter { break-before: right; }
-.opener { page: opener; break-after: page; text-align: left; }
+.opener { text-align: left; }
+.opener:not(.plain) { page: opener; break-after: page; }
+.opener.plain { margin-bottom: 0.45in; } /* no illustration: the text starts under the title */
 .dp-label { font: 600 8pt/1 Inter, sans-serif; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-top: 0.2in; }
 .chapter-title { font: 700 21pt/1.12 Montserrat, Inter, sans-serif; margin: 0.12in 0 0.16in; color: var(--ink); }
 .chapter-title .dp-num { display: block; font-size: 40pt; line-height: 1; color: var(--gold-bright); margin-bottom: 0.08in; letter-spacing: -0.01em; }
 .chapter-sub { font: italic 11pt/1.45 'Source Serif 4', serif; color: #3a3d42; text-align: left; margin-bottom: 0.2in; }
 .illustration { margin: 0.1in 0 0.14in; text-align: center; }
 .illustration img { width: 3.55in; height: 3.55in; object-fit: cover; border-radius: 3px; }
-.online { font: 7.8pt/1.45 Inter, sans-serif; color: var(--muted); text-align: left; margin: 0; }
-.chapter-body > h2:first-child { margin-top: 0; }
-.chapter-end { font: 500 8pt/1.4 Inter, sans-serif; text-align: right; margin-top: 1.6em; color: #7a5b16; }
-.chapter-end a { color: #7a5b16; }
+.chapter-body > h2:first-child, .chapter-body > .heads:first-child > h2 { margin-top: 0; }
 `;
 
 /**
@@ -748,7 +808,6 @@ html { font-size: 10pt; line-height: 1.44; }
 body { color: #000; }
 .edition, .chapter-sub, blockquote, h4 { color: #000; }
 code, pre { background: #f0f0f0; }
-.chapter-end { display: none; }
 .pagedjs_margin-top-left, .pagedjs_margin-top-right, .pagedjs_margin-top-center, .pagedjs_margin-bottom-center { font-size: 7.6pt; }
 .edition .rebuilt { font-size: 7.6pt; }`;
 }
@@ -757,7 +816,7 @@ function buildHtml(plan, { builtAt, coverImage }) {
   const validDps = new Set(plan.chapters.map((c) => c.dp).filter(Boolean));
   const matter = (m) => {
     IMAGE_LOG = m.images = [];
-    const rail = m.kind === 'back' ? { ...m.rail, body: linkDpRefs(m.rail.body, null, validDps) } : m.rail;
+    const rail = m.railKey === 'acknowledgements' ? { ...m.rail, body: linkDpRefs(m.rail.body, null, validDps) } : m.rail;
     return matterHtml(m.cls, rail).replace(`id="${m.cls}"`, `id="${m.anchor}"`);
   };
   const parts = [];
@@ -781,7 +840,7 @@ function buildHtml(plan, { builtAt, coverImage }) {
 <style>${PRINT ? printCss() : `${CSS}${previewCss()}`}</style>
 </head>
 <body>
-${parts.join('\n')}
+${groupHeadings(curlQuotes(parts.join('\n')))}
 </body>
 </html>`;
 }
@@ -870,6 +929,36 @@ async function renderPdf(htmlFile, outFile, chromePath, preview) {
     await page.waitForFunction(() => document.querySelector('.pagedjs_pages') && window.__pagedDone === true, { timeout: 0, polling: 1000 });
     const pages = await page.evaluate(() => document.querySelectorAll('.pagedjs_page').length);
     console.log(`Paginated ${pages} pages in ${((Date.now() - t0) / 1000).toFixed(0)}s`);
+    // A justified line with few words and a long next word gets wide gaps. Set such a paragraph ragged right: lines break
+    // at the same words either way, so no line or page moves.
+    const ragged = await page.evaluate(() => {
+      const em = (el) => parseFloat(getComputedStyle(el).fontSize);
+      return Array.from(document.querySelectorAll('.pagedjs_page p')).filter((p) => {
+        if (getComputedStyle(p).textAlign !== 'justify') return false;
+        const range = document.createRange(); range.selectNodeContents(p);
+        const height = p.getBoundingClientRect().height;
+        p.style.textAlign = 'left';
+        const right = p.getBoundingClientRect().right;
+        const lines = new Map(); // baseline -> right edge and spaces
+        const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+        for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+          for (const m of n.data.matchAll(/\S+/g)) {
+            range.setStart(n, m.index); range.setEnd(n, m.index + m[0].length);
+            for (const r of range.getClientRects()) {
+              const key = Math.round(r.bottom / 4);
+              const at = [key, key - 1, key + 1].find((k) => lines.has(k)) ?? key;
+              const line = lines.get(at) || { right: 0, words: 0 };
+              line.right = Math.max(line.right, r.right); line.words += 1; lines.set(at, line);
+            }
+          }
+        }
+        const widest = Math.max(0, ...Array.from(lines.values()).slice(0, -1).map((l) => (right - l.right) / Math.max(1, l.words - 1)));
+        const keep = widest > (lines.size <= 3 ? 0.65 : 0.75) * em(p) && Math.abs(p.getBoundingClientRect().height - height) < 1;
+        if (!keep) p.style.textAlign = '';
+        return keep;
+      }).map((p) => `${p.closest('.pagedjs_page').dataset.pageNumber}: ${p.textContent.trim().slice(0, 60)}`);
+    });
+    if (ragged.length) console.log(`Ragged right, to avoid wide gaps: ${ragged.length} paragraphs\n  ${ragged.join('\n  ')}`);
     if (preview) await savePreviews(page, preview, pages, path.join(path.dirname(outFile), 'png'));
     const info = await page.evaluate(() => {
       const all = Array.from(document.querySelectorAll('.pagedjs_page'));
@@ -946,7 +1035,12 @@ export function planEdition(manifest, sat, editionId) {
     plan.rows.push(entry);
     if (row.railKey === EDITION_RAIL) plan.editionPage = entry;
     else if (row.railKey === INTRO_RAIL) plan.intro = entry;
-    else if (MATTER[row.railKey]) (MATTER[row.railKey].kind === 'front' ? plan.front : plan.back).push({ ...entry, ...MATTER[row.railKey] });
+    else if (MATTER[row.railKey]) {
+      const m = { ...entry, ...MATTER[row.railKey] };
+      // From Version 1.1 the Acknowledgements stand before the Introduction, as in the online book.
+      if (row.railKey === 'acknowledgements' && !['0.77', '1.0'].includes(editionId)) Object.assign(m, { kind: 'front', cls: 'acknowledgements' });
+      (m.kind === 'front' ? plan.front : plan.back).push(m);
+    }
     else plan.chapters.push({ ...entry, dp: src.dp || null, kicker: src.kicker || null });
   }
   return plan;
@@ -985,6 +1079,8 @@ function loadRail(entry, opts) {
   if (row.railKey === EDITION_RAIL) {
     // The online page's navigation link is not part of the printed notice.
     entry.dropped = passages.filter((p) => /^\[Continue to [^\]]*\]\(\/viewer\/[^)]*\)$/.test(p));
+    // The paperback names only its own ISBN; the EPUB drops the paperback's (epub.py).
+    if (PRINT) entry.dropped.push(...passages.filter((p) => /^Ebook ISBN /.test(p)));
     passages = passages.filter((p) => !entry.dropped.includes(p));
   }
   entry.rail = prepareRail(passages);
@@ -1000,16 +1096,15 @@ function loadRail(entry, opts) {
 function furniture(entry, kind) {
   if (kind === 'chapter') {
     const isDp = /^DP\d+$/.test(entry.dp || '');
-    const name = isDp ? entry.dp : entry.title;
     // The opener prints "DPn" before the title; when the title does not start with it, that is template text too.
     const dpPrefix = isDp && !new RegExp(`^${entry.dp}\\b`).test(entry.title || '') ? [entry.dp] : [];
     return {
       before: [isDp ? `Desirable Property ${Number(entry.dp.slice(2))}` : (entry.kicker || 'Chapter'), ...dpPrefix],
-      afterHead: ['Read, annotate and discuss this chapter online:', `${BOOK_URL.replace('https://', '')}/viewer/${entry.railKey}`],
-      after: [`Continue the conversation on ${name} online →`],
+      afterHead: [],
+      after: [],
     };
   }
-  if (kind === 'intro') return { before: ['Introduction'], afterHead: [], after: ['Read the Introduction online →'] };
+  if (kind === 'intro') return { before: ['Introduction'], afterHead: [], after: [] };
   return { before: [], afterHead: [], after: [] };
 }
 
@@ -1027,7 +1122,7 @@ async function main() {
   const built = resolveBuildDate(args.buildDate);
   const builtDay = longDate(built);
   EDITION = args.reviewDraft ? `${edition.label}, review draft` : preview ? `${edition.label}, in progress` : edition.label;
-  EDITION_DATE = edition.releasedAt ? longDate(new Date(edition.releasedAt)) : '';
+  EDITION_DATE = edition.releasedAt ? releaseDay(edition.releasedAt) : '';
   PREVIEW_LINE = args.reviewDraft ? `REVIEW DRAFT of ${edition.label}, built ${builtDay} from unpublished text, not a released edition` : preview ? `${edition.label}, in progress, built ${builtDay}, not a released edition` : '';
   REBUILT_LINE = preview ? '' : `${edition.label} · ${args.rebuilt ? 'rebuilt' : 'built'} ${builtDay} from the ${edition.label} edition list`;
   const names = editionFileNames(edition.editionId, plan.chapters.map((c) => c.railKey));
@@ -1076,7 +1171,7 @@ async function main() {
 <meta name="author" content="Meta-Layer Initiative">
 <style>${CSS}${previewCss()}\n.chapter-colophon { font-size: 7.6pt; color: var(--muted); margin-top: 2em; }</style>
 <script>${FOLIO_SCRIPT}</script></head><body>
-${chapterHtml(ch, validDps, true).replace(/<\/section>\s*$/, `${colophon}\n</section>`)}
+${groupHeadings(curlQuotes(chapterHtml(ch, validDps, true).replace(/<\/section>\s*$/, `${colophon}\n</section>`)))}
 </body></html>`;
       IMAGE_LOG = null;
       const file = path.join(chapterDir, names.chapters[ch.railKey]);
