@@ -4,6 +4,16 @@
   "site": "desirableproperties.org",
   "entries": [
     {
+      "id": "v11-changes-introduction-2026-12-31",
+      "date": "2026-12-31",
+      "status": "open",
+      "title": "The changes page has the last Introduction corrections",
+      "summary": "Seven rows on the Version 1.1 changes page: six corrections in the Introduction and the last layout fix.",
+      "changes": [
+        "challenge-site/src/data/editorial-changes-1.1.json: seven rows"
+      ]
+    },
+    {
       "id": "v11-book-layout-2026-12-31",
       "date": "2026-12-31",
       "status": "open",
