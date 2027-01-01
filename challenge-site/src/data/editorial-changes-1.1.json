@@ -1737,7 +1737,7 @@
       "document": "ML-Draft-025",
       "before": "Context fragmentation: A failure where the same object, claim, participant, or governance action is represented differently across modalities, so each tells a slightly different story. A person must be able to identify where each modality is distorting or changing the meaning of an object, claim, participant, or governance action.",
       "after": "Context fragmentation: A failure where the same object, claim, participant, or governance action is represented differently across modalities, so each tells a slightly different story.",
-      "reason": "The definition only defines; the requirement is now in Section 3.3.",
+      "reason": "The definition only defines; Sections 3.3 and 12 already state the requirement.",
       "raised_by": "Leandra Preston (review notes)",
       "approved_by": "Daveed Benjamin",
       "approved_at": "Dec 31, 5:54 PM PT"
@@ -1796,18 +1796,8 @@
       "part": "DP21",
       "document": "ML-Draft-025",
       "before": "DP21 must ensure that ambient signals remain legible, consented, and interruptible.",
-      "after": "DP21 must ensure that ambient signals remain legible, consented, and interruptible. Use of ambient cues (including lighting, sound, haptic, or notification cues) must be acknowledged by an agent or platform provider. Such cues can be used only if they are disclosed to a person and that person opts in to receive them.",
-      "reason": "Moved from the glossary.",
-      "raised_by": "Leandra Preston (review notes)",
-      "approved_by": "Daveed Benjamin",
-      "approved_at": "Dec 31, 5:54 PM PT"
-    },
-    {
-      "part": "DP21",
-      "document": "ML-Draft-025",
-      "before": "If each modality tells a slightly different story, governance becomes unstable.",
-      "after": "If each modality tells a slightly different story, governance becomes unstable. A person must be able to identify where each modality is distorting or changing the meaning of an object, claim, participant, or governance action.",
-      "reason": "Moved from the glossary.",
+      "after": "DP21 must ensure that ambient signals remain legible, consented, and interruptible. Use of ambient cues (including lighting, sound, haptic, or notification cues) must be acknowledged by an agent or platform provider.",
+      "reason": "Moved from the glossary; the chapter already requires consent.",
       "raised_by": "Leandra Preston (review notes)",
       "approved_by": "Daveed Benjamin",
       "approved_at": "Dec 31, 5:54 PM PT"
