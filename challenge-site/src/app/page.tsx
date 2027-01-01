@@ -21,12 +21,12 @@ import localData from '../data/desirable-properties.json';
 
 export const revalidate = 0;
 
-// Link previews announce the released Version 1.0.
+// Link previews announce the released Version 1.1.
 export const metadata: Metadata = {
   openGraph: pageOpenGraph({
-    title: 'The Layered Web, Version 1.0 | Desirable Properties',
+    title: 'The Layered Web, Version 1.1 | Desirable Properties',
     description:
-      'Version 1.0 of The Layered Web: The Desirable Properties of a Meta-Layer is released (13 November 2026). Twenty-four properties for a trustworthy layer above the web, written in the open. Read it, then help shape Version 1.1.',
+      'Version 1.1 of The Layered Web: The Desirable Properties of a Meta-Layer is out (31 December 2026). Twenty-four properties for a trustworthy layer above the web, written in the open. Read it, then help shape Version 1.2.',
     path: '/',
   }),
 };

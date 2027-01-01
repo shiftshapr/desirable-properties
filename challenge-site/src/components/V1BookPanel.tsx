@@ -4,13 +4,12 @@ import Link from "next/link";
 import {
   V1_COVER_SRC,
   V1_LAUNCH_REGISTER_URL,
-  V1_PDF_HREF,
   V1_READ_ONLINE_HREF,
 } from "@/lib/dp-v1-release";
 import { useV1Phase } from "@/components/v1/V1PhaseText";
 
 /**
- * Version 1.0 of the book. Before 10am PT on Nov 13: the launch and registration. During the launch (10–11am PT):
+ * The book, Version 1.1 since 31 December 2026 (the before/during phases are Version 1.0's launch day). Before 10am PT on Nov 13: the launch and registration. During the launch (10–11am PT):
  * live, with the PDF. From 11am PT: released, no launch call to action. Switches on the clock without a reload.
  */
 export default function V1BookPanel({
@@ -32,7 +31,7 @@ export default function V1BookPanel({
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={V1_COVER_SRC}
-            alt="Cover of The Desirable Properties of a Meta-Layer, Version 1.0"
+            alt="Cover of The Desirable Properties of a Meta-Layer"
             className="w-40 rounded-md shadow-2xl shadow-black/60 sm:w-48"
           />
         </a>
@@ -42,7 +41,7 @@ export default function V1BookPanel({
               ? "Version 1.0 · releases Friday"
               : phase === "during"
                 ? "Version 1.0 is live"
-                : "Version 1.0 · released November 13, 2026"}
+                : "Version 1.1 · released December 31, 2026"}
           </p>
           <H
             id="v1-book-heading"
@@ -68,8 +67,7 @@ export default function V1BookPanel({
             {released ? (
               <>
                 <a
-                  href={V1_PDF_HREF}
-                  download
+                  href="/downloads/latest/book.pdf"
                   className="inline-flex rounded-lg border-2 border-amber-300 bg-amber-500 px-5 py-3 text-sm font-semibold text-slate-950 hover:bg-amber-400"
                 >
                   Download the PDF
@@ -99,10 +97,10 @@ export default function V1BookPanel({
             )}
             {heading === "h2" ? (
               <Link
-                href="/v1"
+                href="/v1-1"
                 className="inline-flex items-center px-2 text-sm text-amber-200 hover:text-amber-100"
               >
-                About Version 1.0 and the videos
+                What’s new in Version 1.1
               </Link>
             ) : null}
           </div>

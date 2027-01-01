@@ -4,6 +4,29 @@
   "site": "desirableproperties.org",
   "entries": [
     {
+      "id": "v11-launch-site-2026-12-31",
+      "date": "2026-12-31",
+      "status": "open",
+      "title": "Version 1.1 is out: the launch page and the wording across the site",
+      "summary": "/v1-1 is now the Version 1.1 page, with what is new, the PDF and the paperback. The home page, the book menu and the contribution pages say that 1.1 is out and 1.2 is open.",
+      "changes": [
+        "challenge-site/src/lib/v1-1-timeline.ts: V1_1_PUBLISHED_AT set to the release time",
+        "challenge-site/src/lib/v1-1-launch.ts: every what's-new item confirmed, with the Lulu link",
+        "Home hero, book panel, menus, FAQ, Start here and contribution pages: 'in final review' replaced",
+        "New share card for Version 1.1, also on the online book, whose front page now says 1.1 is out"
+      ]
+    },
+    {
+      "id": "v11-epub-contents-space-2026-12-31",
+      "date": "2026-12-31",
+      "status": "open",
+      "title": "Kindle contents page: a space after the chapter number",
+      "summary": "Kindle joined the number and the title, as in DP1Federated. The EPUB builder now puts a real space between them.",
+      "changes": [
+        "scripts/v1-book-pdf/epub.py"
+      ]
+    },
+    {
       "id": "cadence-book-edition-2026-12-30",
       "date": "2026-12-30",
       "status": "open",

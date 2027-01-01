@@ -203,8 +203,8 @@ export const SITE_FAQ_SECTIONS: FaqSection[] = [
               before={null}
               during={
                 <p>
-                  <strong className="font-semibold text-white">Version 1.1</strong> froze on December 14 and is in
-                  final review. Proposals made now go into Version 1.2. <Link href="/participate">How to contribute →</Link>
+                  <strong className="font-semibold text-white">Version 1.1</strong> was published on December 31, 2026.
+                  Proposals made now go into Version 1.2. <Link href="/participate">How to contribute →</Link>
                 </p>
               }
             />

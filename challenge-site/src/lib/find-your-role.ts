@@ -82,10 +82,10 @@ export const ROLES: Role[] = [
     ink: '#0f160e',
     side: 'bottom-right',
     steps: [
-      { title: 'Read Version 1.0', text: 'Twenty-four properties, online with a discussion on every page, or as a PDF.', href: READ_BOOK_HREF, cta: 'Read the book', external: true },
+      { title: 'Read Version 1.1', text: 'Twenty-four properties, online with a discussion on every page, or as a PDF.', href: READ_BOOK_HREF, cta: 'Read the book', external: true },
       { title: 'Download the book', text: 'The latest edition as a PDF, to keep or share.', href: '/downloads/latest/book.pdf', cta: 'Get the PDF', external: true },
       { title: 'Ask Deepi', text: 'Our AI guide. Compare your notes or papers with the 24 properties in about ten minutes.', href: '/agent', cta: 'Open Deepi' },
-      { title: 'Follow Version 1.1', text: 'In final review and published by 31 December. See where it stands.', href: '/v1-1', cta: 'Follow Version 1.1' },
+      { title: 'About Version 1.1', text: 'Out since 31 December 2026. See what is new.', href: '/v1-1', cta: 'See Version 1.1' },
     ],
   },
   {

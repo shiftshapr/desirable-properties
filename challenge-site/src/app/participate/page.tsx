@@ -57,7 +57,7 @@ function PageLink({
 export const metadata: Metadata = {
   title: 'More contribution paths – Desirable Properties Challenge',
   description:
-    'Version 1.0 is finished. Read and discuss the book, propose changes toward Version 1.1, join a workgroup or take a co-editor seat, or join the V1.1 steering committee.',
+    'Version 1.1 is finished. Read and discuss the book, propose changes toward Version 1.2, join a workgroup or take a co-editor seat, or join the steering committee.',
 };
 
 const FOUNDATION_USES = [
@@ -72,18 +72,18 @@ const CONTRIBUTE_CARDS = [
   {
     id: 'read',
     emoji: '📖',
-    title: 'Read and discuss Version 1.0',
+    title: 'Read and discuss Version 1.1',
     time: '≈30 minutes and up',
     body: (
       <>
         <p>
-          Version 1.0 of <em>The Layered Web: The Desirable Properties of a Meta-Layer</em> is
+          Version 1.1 of <em>The Layered Web: The Desirable Properties of a Meta-Layer</em> is
           published. Read it online at{' '}
           <a href="https://book.desirableproperties.org/" className="text-cyan-300 hover:text-cyan-200">
             book.desirableproperties.org
           </a>{' '}
           or{' '}
-          <a href="/downloads/1.0/book.pdf" className="text-cyan-300 hover:text-cyan-200">
+          <a href="/downloads/latest/book.pdf" className="text-cyan-300 hover:text-cyan-200">
             download the PDF
           </a>
           .
@@ -93,11 +93,11 @@ const CONTRIBUTE_CARDS = [
           reply to others. Good discussion is often where the next proposal starts.
         </p>
         <p className="mt-4">
-          Curious how Version 1.0 was decided? The{' '}
+          Curious how Version 1.1 was decided? The{' '}
           <Link href="/steering" className="text-cyan-300 hover:text-cyan-200">
             decision record
           </Link>{' '}
-          shows all 1,635 proposals and how each was resolved.
+          shows every proposal and how each was resolved.
         </p>
       </>
     ),
@@ -108,20 +108,19 @@ const CONTRIBUTE_CARDS = [
       discussPatch: true,
     },
     secondaryCta: {
-      href: '/v1',
-      label: 'About Version 1.0',
+      href: '/v1-1',
+      label: 'About Version 1.1',
     },
   },
   {
     id: 'propose',
     emoji: '✏️',
-    title: 'Propose changes toward Version 1.1',
+    title: 'Propose changes toward Version 1.2',
     time: '≈10 minutes to 3 hours',
     body: (
       <>
         <p>
-          Version 1.1 is an open revision. It picks up everything deferred from 1.0, including the
-          MTPs and glossaries. Propose a change two ways:
+          Version 1.2 is an open revision. It picks up everything that was put off from Version 1.1. Propose a change two ways:
         </p>
         <ul className="mt-3 list-disc space-y-2 pl-5">
           <li>
@@ -172,7 +171,7 @@ const CONTRIBUTE_CARDS = [
       <>
         <p>
           Each Desirable Property has a workgroup. Members discuss proposals for that property and
-          help shape Version 1.1.
+          help shape Version 1.2.
         </p>
         <p className="mt-4">
           Each DP now has up to three co-editor seats. Co-editors review proposals for their
@@ -194,13 +193,13 @@ const CONTRIBUTE_CARDS = [
   {
     id: 'steering',
     emoji: '🧭',
-    title: 'Join the V1.1 steering committee',
+    title: 'Join the steering committee',
     time: 'Ongoing',
     body: (
       <>
         <p>
-          The steering committee for Version 1.0 has closed its work. A new committee will guide
-          Version 1.1: it keeps the process moving, settles questions co-editors can&apos;t, and
+          The council acted as the steering committee for Version 1.1, and that work is done. A steering
+          committee keeps the process moving, settles questions co-editors can&apos;t, and
           signs off the finished documents.
         </p>
         <p className="mt-4">
@@ -212,7 +211,7 @@ const CONTRIBUTE_CARDS = [
     cta: { href: '/support', label: 'Volunteer via support →', primary: true },
     secondaryCta: {
       href: '/steering',
-      label: 'See the V1.0 decision record',
+      label: 'See the decision record',
     },
   },
 ] as const;
@@ -240,7 +239,7 @@ const FINAL_CTAS = [
   {
     emoji: '📖',
     title: 'Read and discuss',
-    description: 'Read Version 1.0 online and join the discussion on any page.',
+    description: 'Read Version 1.1 online and join the discussion on any page.',
     href: bookDiscussHref(),
     primary: true,
     discussPatch: true,
@@ -248,7 +247,7 @@ const FINAL_CTAS = [
   {
     emoji: '✏️',
     title: 'Propose a change',
-    description: 'Propose changes toward Version 1.1 on Gov Hub.',
+    description: 'Propose changes toward Version 1.2 on Gov Hub.',
     href: GOVHUB_DP_PATCHES_URL,
     primary: false,
   },
@@ -262,7 +261,7 @@ const FINAL_CTAS = [
   {
     emoji: '🧭',
     title: 'Join the steering committee',
-    description: 'Volunteer for the V1.1 steering committee through the support page.',
+    description: 'Volunteer for the steering committee through the support page.',
     href: '/support',
     primary: false,
   },
@@ -309,9 +308,9 @@ export default function ParticipatePage() {
           </h1>
           <p className="mt-6 max-w-3xl text-lg leading-relaxed text-slate-300">
             The Desirable Properties define what the Meta-Layer should make possible for humanity.{' '}
-            <strong className="font-semibold text-white">Version 1.0 is finished.</strong> All 24
-            properties are published as a book, shaped by 1,635 decided proposals. The next step is{' '}
-            <strong className="font-semibold text-white">Version 1.1</strong>, an open revision, and
+            <strong className="font-semibold text-white">Version 1.1 is finished.</strong> All 24
+            properties are published as a book, shaped by more than 2,600 decided proposals. The next step is{' '}
+            <strong className="font-semibold text-white">Version 1.2</strong>, an open revision, and
             you can help shape it now.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -331,7 +330,7 @@ export default function ParticipatePage() {
               href="https://book.desirableproperties.org/"
               className="rounded-lg border border-slate-700 px-5 py-3 text-sm font-medium text-slate-200 hover:border-slate-500"
             >
-              Read Version 1.0
+              Read Version 1.1
             </a>
           </div>
         </div>
@@ -346,7 +345,7 @@ export default function ParticipatePage() {
               capabilities, protections, freedoms, governance mechanisms, and social outcomes we want
               the Meta-Layer to support.
             </p>
-            <p>Version 1.0 is now the foundation for:</p>
+            <p>Version 1.1 is now the foundation for:</p>
             <ul className="list-disc space-y-2 pl-5">
               {FOUNDATION_USES.map((item) => (
                 <li key={item}>{item}</li>
@@ -374,7 +373,7 @@ export default function ParticipatePage() {
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
           <h2 className="text-3xl font-bold text-white">Four ways to contribute</h2>
           <p className="mt-3 max-w-3xl text-lg text-slate-400">
-            Whether you have ten minutes or want to help shape Version 1.1 over several months,
+            Whether you have ten minutes or want to help shape Version 1.2 over several months,
             there&apos;s a place to contribute.
           </p>
 
@@ -461,9 +460,9 @@ export default function ParticipatePage() {
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
           <Section title="Workgroups, in brief">
             <p>
-              Workgroups helped take the Desirable Properties to Version 1.0. Now they{' '}
+              Workgroups helped take the Desirable Properties to Version 1.1. Now they{' '}
               <strong className="font-semibold text-white">
-                review and shape proposals toward Version 1.1.
+                review and shape proposals toward Version 1.2.
               </strong>{' '}
               It&apos;s a bounded commitment, not a permanent committee. Join for one property or
               several, and step back when you need to.
@@ -541,8 +540,8 @@ export default function ParticipatePage() {
           <Section title="Why contribute?">
             <p>
               The Meta-Layer will shape how people collaborate, govern, coordinate, learn, create,
-              and build trust online. Version 1.0 set out what that infrastructure should support.
-              Version 1.1 is the chance to sharpen it before those capabilities become code.
+              and build trust online. Version 1.1 set out what that infrastructure should support.
+              Version 1.2 is the chance to sharpen it before those capabilities become code.
             </p>
             <p>
               Your experience matters. Whether you are a technologist, researcher, designer,

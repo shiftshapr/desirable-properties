@@ -5,7 +5,7 @@
  * When 1.1 is out, set V1_1_PUBLISHED_AT to the publication time: /v1-1 then becomes the landing page for the edition
  * (see v1-1-launch.ts, where each "what's new" item is confirmed first).
  */
-export const V1_1_PUBLISHED_AT: string | null = null;
+export const V1_1_PUBLISHED_AT: string | null = '2027-01-01T06:27:48Z';
 
 export type V11Step = { key: string; title: string; when: string; text: string; doneAt: string | null };
 
@@ -27,7 +27,7 @@ export const V1_1_STEPS: readonly V11Step[] = [
   {
     key: 'publish',
     title: 'Published',
-    when: 'By 31 December 2026',
+    when: '31 December 2026',
     text: 'Free online and as a PDF, with a print-on-demand paperback for sale and an ISBN.',
     doneAt: V1_1_PUBLISHED_AT,
   },

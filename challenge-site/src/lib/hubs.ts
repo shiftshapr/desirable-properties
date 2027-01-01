@@ -67,12 +67,12 @@ export const HUBS: Record<HubKey, Hub> = {
   book: {
     key: 'book',
     label: 'The book',
-    href: '/v1',
-    blurb: 'Version 1.0 of The Layered Web is out and Version 1.1 is in final review. Proposals made now go into Version 1.2.',
-    short: 'Follow 1.1, help shape 1.2',
+    href: FOLLOW_V1_1_HREF,
+    blurb: 'Version 1.1 of The Layered Web is out. Proposals made now go into Version 1.2.',
+    short: 'Read 1.1, help shape 1.2',
     options: [
-      { title: 'Follow Version 1.1', text: 'Frozen on 14 December, in final review, published by 31 December. See where it stands.', href: FOLLOW_V1_1_HREF, cta: 'Follow Version 1.1', inMenu: true, onHome: true },
-      { title: 'Read Version 1.0', text: 'Twenty-four properties, online with a discussion on every page, or as a PDF.', href: READ_BOOK_HREF, cta: 'Read the book', external: true, inMenu: true },
+      { title: 'About Version 1.1', text: 'Out since 31 December 2026. What is new, the PDF and the paperback.', href: FOLLOW_V1_1_HREF, cta: 'See Version 1.1', inMenu: true, onHome: true },
+      { title: 'Read Version 1.1', text: 'Twenty-four properties, online with a discussion on every page, or as a PDF.', href: READ_BOOK_HREF, cta: 'Read the book', external: true, inMenu: true },
       { title: 'Help shape Version 1.2', text: 'Proposals made now go into Version 1.2. What is open, and how a proposal becomes part of the book.', href: '/improve', cta: 'See what’s open', inMenu: true, onHome: true },
       // Joins the hub when the page goes live (src/lib/v1-1-launch.ts).
       ...(BUILDERS_PAGE_LIVE

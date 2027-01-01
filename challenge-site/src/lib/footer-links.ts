@@ -14,7 +14,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
       { label: 'Find your role', href: '/find-your-role' },
       { label: 'This week', href: THIS_WEEK_HREF },
       { label: 'Help shape Version 1.2', href: '/improve' },
-      { label: 'Follow Version 1.1', href: FOLLOW_V1_1_HREF },
+      { label: 'Version 1.1', href: FOLLOW_V1_1_HREF },
       { label: 'Send a note to the meeting', href: '/send-a-note' },
       { label: 'Lead a segment', href: '/lead' },
       { label: 'Workgroups', href: WORKGROUPS_LIST_HREF },
