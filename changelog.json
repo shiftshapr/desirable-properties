@@ -4,6 +4,16 @@
   "site": "desirableproperties.org",
   "entries": [
     {
+      "id": "v11-ai-makers-2026-12-31",
+      "date": "2026-12-31",
+      "status": "open",
+      "title": "The Version 1.1 AI disclosure names each system's maker and version",
+      "summary": "The edition page prepared for Version 1.1 gives the maker and version of every AI system that contributed to the book.",
+      "changes": [
+        "desirableproperties-book/content/local/edition-next.md: makers and versions"
+      ]
+    },
+    {
       "id": "v11-pdf-typography-2026-12-31",
       "date": "2026-12-31",
       "status": "open",
