@@ -1,0 +1,34 @@
+{
+  "article": "Example: why a community keeps a log",
+  "images": [
+    {
+      "id": "example-header",
+      "kind": "scene",
+      "header": true,
+      "place": "Top of the article",
+      "scene": "Two neighbors at a lit workshop door at night, one handing the other a pencil beside an open notebook on the bench",
+      "layer": "One thin pane of cyan light floats just above the notebook, with a few fine threads reaching the two people",
+      "camera": "Eye level, 35mm, the notebook in sharp focus and the night street soft behind",
+      "avoid": "readable writing on the page",
+      "caption": "A log is written for the people who weren't there.",
+      "alt": "Two people at a lit workshop door at night beside an open notebook with a thin glowing layer above it."
+    },
+    {
+      "id": "example-path",
+      "kind": "diagram",
+      "place": "After the paragraph on how a change is made",
+      "scene": "Three panels in a row from left to right, joined by arrows",
+      "labels": ["Propose", "Discuss", "Decide"],
+      "caption": "Every change takes the same three steps.",
+      "alt": "Three steps from left to right: propose, discuss, decide."
+    },
+    {
+      "id": "example-photo",
+      "kind": "existing",
+      "place": "Beside the story of the day",
+      "source": "The author's own photo",
+      "caption": "The table where it started.",
+      "alt": "A wooden table with an open notebook."
+    }
+  ]
+}

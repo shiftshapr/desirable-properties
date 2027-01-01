@@ -1,9 +1,12 @@
 ---
 name: meta-layer-visuals
-description: Turn a talk, meeting, chapter or proposal into clear concept figures in a named house style (style 1 is food-1, from the RegenWorld Catalysis 1 page), for session pads, decks, the DP book, web pages and posts. Use when asked for visuals, diagrams or figures for meta-layer, DP, Canopi or RegenWorld material.
+description: Every picture for meta-layer, DP, Canopi or RegenWorld material. Article images (Substack posts and essays) are made by ChatGPT through Baton in the luminous-civic style. Concept figures for session pads, decks, the DP book and web pages are drawn in the food-1 style from a talk, meeting, chapter or proposal. Use when an article needs images, or when asked for visuals, diagrams or figures.
 ---
 
 # Meta-layer visuals
+
+**Writing or illustrating an article? Go to section 7.** ChatGPT makes article images through Baton. Sections 1 to 6 are
+for concept figures, which our own code draws.
 
 One skill for every concept figure we make: session pad visuals, Monday deck slides, DP book diagrams, artifact
 pages and social cards. It holds the **method** (how to find the idea and pick a form), the **rules** that never
@@ -96,7 +99,8 @@ picture): first to `scripts/figure_svg.py`, then to the pad and deck renderers w
 | **Session pad** (`/events/<slug>`) | Add the spec to the record notes' `## Visuals` JSON, with `afterSummary`. The pad's `ConceptVisual.tsx` draws it. | Full how-to: `docs/SESSION-PAD-VISUALS.md`. Generator refuses bad specs. |
 | **Gov Hub pad sections** (feature, idea, learning, proposer pads) | Add the spec to a text section's `content.visuals` with `afterParagraph` (0 = before the text, missing = after it). Gov Hub draws it with `services/pad_figures.py` (a copy of `scripts/figure_svg.py`'s forms, food-1 dark) and the pad shows it after that paragraph. | Draft the figures from the section's own text, one or two per section where it helps. For a pad kept as a file (`scripts/feature_pads/<name>.json`), add them there and run `seed_feature_pad.py <name> --update-visuals`; other pads take them through the pad builder's definition. Changing a form here means copying it to `pad_figures.py`. |
 | **Monday deck / any Slides** | A `visual` slide in the deck spec; `ops/session-deck/render_deck.py` draws native shapes. | Always native, editable shapes, text boxes and connectors, never images (Daveed, 7 Dec). Every slide gets speaker notes. Upload converted to Google Slides. |
-| **DP book, artifacts, posts, email** | `python3 scripts/figure_svg.py specs.json OUT [--theme light]` (`body_svg()` gives the figure alone, for hosts that set heading and caption as HTML), then `node scripts/render_png.js OUT` (PNG at 2x + overlap check). | Book figures enter as Gov Hub patches (see project memory dp-book-diagrams.md). |
+| **Articles** (Substack posts, essays) | `scripts/article_images.py`: ChatGPT through Baton, style 2. | Section 7. Never another image maker. |
+| **DP book, artifacts, email** | `python3 scripts/figure_svg.py specs.json OUT [--theme light]` (`body_svg()` gives the figure alone, for hosts that set heading and caption as HTML), then `node scripts/render_png.js OUT` (PNG at 2x + overlap check). | Book figures enter as Gov Hub patches (see project memory dp-book-diagrams.md). |
 | **A whole web page** (like food-1 itself) | Write the page with the style's CSS tokens and components (`styles/<style>.md`), and publish it as an artifact. | Lay figures in full-width bands between reading sections. |
 
 Run the card generator's tests with `python3 -m unittest discover -s .claude/skills/meta-layer-visuals/tests`.
@@ -106,8 +110,10 @@ Run the card generator's tests with `python3 -m unittest discover -s .claude/ski
 | # | Style | Feel | File |
 |---|---|---|---|
 | 1 | **food-1** | Earthy, hand-of-the-gardener: field green ground, leaf / seed / soil / tomato / sky, heavy rounded display type | `styles/food-1.md` |
+| 2 | **luminous-civic** | Article images: photoreal people and places in warm light, with a thin layer of light above them | `styles/luminous-civic.md` |
 
-The style is the default unless the owner names another. To add a style: write `styles/<name>.md` in the same
+food-1 is the default for concept figures and luminous-civic for article images, unless the owner names another. To add
+a figure style: write `styles/<name>.md` in the same
 shape as food-1 (origin, tokens for light and dark, type, shapes, signature moves, don'ts), add its tokens to
 `STYLES` in `scripts/figure_svg.py`, render `examples/food-1-talk.json` in it to compare, and add a row above.
 Forms and rules do not change per style; only the look does.
@@ -118,3 +124,34 @@ Forms and rules do not change per style; only the look does.
 - Look at each PNG or slide yourself, at the size the reader will see it.
 - Reread each label against the source. Remove anything you can't point to.
 - Give the alt text and caption with the figure wherever it goes.
+
+## 7. Article images (ChatGPT through Baton)
+
+For every article, always (Daveed, 1 Jan 2027). ChatGPT makes the pictures, and Baton carries the request on Daveed's
+ChatGPT plan. Don't use ElevenLabs, Canva, an API key or a picture drawn in code in its place.
+
+1. **Read the finished text and choose the pictures.** As many as the piece needs, with no quota and no cap. Each one
+   helps the reader understand something or makes the piece more of a pleasure to read. Always one header, since it is
+   also the preview people see when the post is shared. Real photos and screenshots the author has chosen stay.
+2. **Write a brief for each** in a JSON file shaped like `assets/article-images.json`: what the picture shows, where it
+   goes, its caption and its alt text. `kind` is `scene` (the meta-layer, AI, communities), `personal` (an essay about a
+   life), `diagram` (one to four words per label, taken from the text) or `existing` (placed, not made). The rules in
+   section 2 hold here too: a picture never claims something the article doesn't.
+3. **Check the briefs** anywhere, a cloud session included:
+   `python3 scripts/article_images.py briefs.json OUT --check`. It writes the full prompts to OUT and makes nothing.
+4. **Make them** on a computer that has Baton with ChatGPT signed in:
+   `python3 scripts/article_images.py briefs.json OUT`. Without the script, it is one call per picture:
+   `baton ask chatgpt - --out OUT/ID --channel article-images < ID.prompt.txt`. First run `baton doctor`: its chatgpt
+   line must say "ready: signed in with a ChatGPT plan". An API key there is billed separately, so stop. Each prompt asks
+   ChatGPT to use its built-in image generation tool for one landscape 16:9 picture saved as `ID.png`, never code. Then
+   it gives the picture, the light and camera, what to leave out (words, logos, real people), and the style lock for its
+   kind, word for word. A diagram's prompt lists its labels as the only words allowed.
+5. **Look at every picture** at full size and at thumbnail size. Reject it for letters in a scene, a misspelled or extra
+   label, wrong hands or faces, a likeness of a real person, clutter, or a meaning the text doesn't have. Try again once
+   with `--only ID --retry "what was wrong"`. If the second try fails too, leave it out and say so.
+6. **Place it** with its caption and alt text, and read the alt text back after saving.
+
+**When Baton or ChatGPT can't be reached**, as from a cloud session or with the computer asleep, the pictures wait. The
+script stops with code 3 and prints a line for the draft, `[IMAGE WAITING FOR CHATGPT THROUGH BATON, date: id. Caption:
+...]`. Put it where the picture belongs, keep the briefs with the draft, and say in the report which pictures are waiting.
+Never switch to another image maker, and never report the article as finished while one of those lines is in it.
