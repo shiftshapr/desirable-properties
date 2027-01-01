@@ -373,6 +373,16 @@
       "approved_at": "Dec 31, 5:39 PM PT"
     },
     {
+      "part": "Contents and order",
+      "document": "book layout",
+      "before": "Wide gaps left in some longer paragraphs, and one section heading alone at the foot of a page.",
+      "after": "Those paragraphs are set ragged right, and the heading moves over with its text.",
+      "reason": "The words do not change.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 6:24 PM PT"
+    },
+    {
       "part": "Acknowledgements",
       "document": "ML-Draft-032",
       "before": "84. Haihao Liu – co-editor of DP13.",
@@ -2201,6 +2211,16 @@
       "raised_by": "Leandra Preston (review notes)",
       "approved_by": "Daveed Benjamin",
       "approved_at": "Dec 31, 5:39 PM PT"
+    },
+    {
+      "part": "Applications",
+      "document": "ML-Draft-060",
+      "before": "The sentences on who proposed and who makes Canopi, in the middle of the paragraph in Section 3.2.",
+      "after": "The same sentences at the end of the paragraph.",
+      "reason": "They interrupted the description.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 6:24 PM PT"
     }
   ]
 }
