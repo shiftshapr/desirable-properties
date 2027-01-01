@@ -101,11 +101,18 @@ function parseArgs(argv) {
   return a;
 }
 
-/** The build date (UTC): --build-date, else SOURCE_DATE_EPOCH (reproducible rebuilds), else today. */
+/** The publisher's calendar day (Pacific Time) for a moment, as midnight UTC of that day. */
+export const pacificDay = (d) => new Date(`${d.toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' })}T00:00:00Z`);
+
+/** The printed release date. Version 1.0 and earlier printed the UTC day; from Version 1.1 it is the Pacific day,
+ *  so an edition released on the evening of December 31 does not print January 1 of the next year. */
+export const releaseDay = (iso) => longDate(iso < '2026-12-01' ? new Date(iso) : pacificDay(new Date(iso)));
+
+/** The build date: --build-date, else SOURCE_DATE_EPOCH (reproducible rebuilds), else today in Pacific Time. */
 function resolveBuildDate(explicit) {
   if (explicit) return new Date(`${explicit}T00:00:00Z`);
   if (process.env.SOURCE_DATE_EPOCH) return new Date(Number(process.env.SOURCE_DATE_EPOCH) * 1000);
-  return new Date();
+  return pacificDay(new Date());
 }
 
 const longDate = (d) => d.toLocaleDateString('en-US', { timeZone: 'UTC', dateStyle: 'long' });
@@ -365,6 +372,51 @@ function linkDpRefs(html, selfDp, validDps) {
       return id !== selfDp && validDps.has(id) ? `<a class="xref" href="#dp${String(Number(n)).padStart(2, '0')}">${all}</a>` : all;
     });
   }
+  return parts.join('');
+}
+
+// Curly quotation marks, put in when the book is built, so the approved Gov Hub text stays as it is. Code, addresses and
+// drawings are left alone; a quotation mark sees its neighbours through inline tags.
+const BLOCK_TAG = /^<\/?(?:p|li|h[1-6]|td|th|tr|table|blockquote|div|section|ul|ol|figure|figcaption|br|hr|body)\b/i;
+const VERBATIM_TAG = /^<(\/?)(code|pre|script|style|svg)\b/i;
+const OPENS_AFTER = /[\s([{\u2013\u2014/\u201c\u2018]/u;
+const TAG = '\u0001'; const CODE = '\u0002';
+
+function turnQuotes(text) {
+  const s = text.replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+  let out = '';
+  const after = (i) => { while (s[i] === TAG) i += 1; return s[i] || ''; };
+  const before = () => { let i = out.length - 1; while (out[i] === TAG) i -= 1; return out[i] || ''; };
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (c !== '"' && c !== "'") { out += c; continue; }
+    const prev = before(); const next = after(i + 1);
+    const opens = (!prev || OPENS_AFTER.test(prev)) && next && !/\s/.test(next);
+    if (c === '"') out += opens ? '\u201c' : '\u201d';
+    else out += opens && !/\d/.test(next) ? '\u2018' : '\u2019';
+  }
+  return out;
+}
+
+export function curlQuotes(html) {
+  const parts = html.split(/(<[^>]+>)/);
+  let skip = 0; let run = [];
+  const flush = () => {
+    if (run.some((i) => i >= 0)) {
+      const out = turnQuotes(run.map((i) => (i < 0 ? CODE : parts[i])).join(TAG)).split(TAG);
+      run.forEach((i, k) => { if (i >= 0) parts[i] = out[k]; });
+    }
+    run = [];
+  };
+  for (let i = 0; i < parts.length; i++) {
+    const s = parts[i];
+    if (i % 2) {
+      const m = s.match(VERBATIM_TAG);
+      if (m && !s.endsWith('/>')) { if (!m[1] && !skip) run.push(-1); skip += m[1] ? -1 : 1; }
+      if (!skip && BLOCK_TAG.test(s)) flush();
+    } else if (!skip && s) run.push(i);
+  }
+  flush();
   return parts.join('');
 }
 
@@ -784,7 +836,7 @@ function buildHtml(plan, { builtAt, coverImage }) {
 <style>${PRINT ? printCss() : `${CSS}${previewCss()}`}</style>
 </head>
 <body>
-${parts.join('\n')}
+${curlQuotes(parts.join('\n'))}
 </body>
 </html>`;
 }
@@ -873,6 +925,36 @@ async function renderPdf(htmlFile, outFile, chromePath, preview) {
     await page.waitForFunction(() => document.querySelector('.pagedjs_pages') && window.__pagedDone === true, { timeout: 0, polling: 1000 });
     const pages = await page.evaluate(() => document.querySelectorAll('.pagedjs_page').length);
     console.log(`Paginated ${pages} pages in ${((Date.now() - t0) / 1000).toFixed(0)}s`);
+    // A justified line with few words and a long next word gets wide gaps. Set such a paragraph ragged right: lines break
+    // at the same words either way, so no line or page moves.
+    const ragged = await page.evaluate(() => {
+      const em = (el) => parseFloat(getComputedStyle(el).fontSize);
+      return Array.from(document.querySelectorAll('.pagedjs_page p')).filter((p) => {
+        if (getComputedStyle(p).textAlign !== 'justify') return false;
+        const range = document.createRange(); range.selectNodeContents(p);
+        const height = p.getBoundingClientRect().height;
+        p.style.textAlign = 'left';
+        const right = p.getBoundingClientRect().right;
+        const lines = new Map(); // baseline -> right edge and spaces
+        const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+        for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+          for (const m of n.data.matchAll(/\S+/g)) {
+            range.setStart(n, m.index); range.setEnd(n, m.index + m[0].length);
+            for (const r of range.getClientRects()) {
+              const key = Math.round(r.bottom / 4);
+              const at = [key, key - 1, key + 1].find((k) => lines.has(k)) ?? key;
+              const line = lines.get(at) || { right: 0, words: 0 };
+              line.right = Math.max(line.right, r.right); line.words += 1; lines.set(at, line);
+            }
+          }
+        }
+        const widest = Math.max(0, ...Array.from(lines.values()).slice(0, -1).map((l) => (right - l.right) / Math.max(1, l.words - 1)));
+        const keep = widest > (lines.size <= 3 ? 0.65 : 0.95) * em(p) && Math.abs(p.getBoundingClientRect().height - height) < 1;
+        if (!keep) p.style.textAlign = '';
+        return keep;
+      }).map((p) => `${p.closest('.pagedjs_page').dataset.pageNumber}: ${p.textContent.trim().slice(0, 60)}`);
+    });
+    if (ragged.length) console.log(`Ragged right, to avoid wide gaps: ${ragged.length} paragraphs\n  ${ragged.join('\n  ')}`);
     if (preview) await savePreviews(page, preview, pages, path.join(path.dirname(outFile), 'png'));
     const info = await page.evaluate(() => {
       const all = Array.from(document.querySelectorAll('.pagedjs_page'));
@@ -1036,7 +1118,7 @@ async function main() {
   const built = resolveBuildDate(args.buildDate);
   const builtDay = longDate(built);
   EDITION = args.reviewDraft ? `${edition.label}, review draft` : preview ? `${edition.label}, in progress` : edition.label;
-  EDITION_DATE = edition.releasedAt ? longDate(new Date(edition.releasedAt)) : '';
+  EDITION_DATE = edition.releasedAt ? releaseDay(edition.releasedAt) : '';
   PREVIEW_LINE = args.reviewDraft ? `REVIEW DRAFT of ${edition.label}, built ${builtDay} from unpublished text, not a released edition` : preview ? `${edition.label}, in progress, built ${builtDay}, not a released edition` : '';
   REBUILT_LINE = preview ? '' : `${edition.label} · ${args.rebuilt ? 'rebuilt' : 'built'} ${builtDay} from the ${edition.label} edition list`;
   const names = editionFileNames(edition.editionId, plan.chapters.map((c) => c.railKey));
@@ -1085,7 +1167,7 @@ async function main() {
 <meta name="author" content="Meta-Layer Initiative">
 <style>${CSS}${previewCss()}\n.chapter-colophon { font-size: 7.6pt; color: var(--muted); margin-top: 2em; }</style>
 <script>${FOLIO_SCRIPT}</script></head><body>
-${chapterHtml(ch, validDps, true).replace(/<\/section>\s*$/, `${colophon}\n</section>`)}
+${curlQuotes(chapterHtml(ch, validDps, true).replace(/<\/section>\s*$/, `${colophon}\n</section>`))}
 </body></html>`;
       IMAGE_LOG = null;
       const file = path.join(chapterDir, names.chapters[ch.railKey]);
