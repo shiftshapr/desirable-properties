@@ -4,6 +4,18 @@
   "site": "desirableproperties.org",
   "entries": [
     {
+      "id": "v11-lela-notes-2026-12-31",
+      "date": "2026-12-31",
+      "status": "open",
+      "title": "The Version 1.1 changes page lists Leandra Preston's corrections",
+      "summary": "Leandra Preston sent review notes on the whole book. The changes page lists the corrections made from them. The steering page now asks for news of the review PDF one request at a time, so it no longer overloads Gov Hub, and the style guide says that a chapter calls itself a chapter.",
+      "changes": [
+        "challenge-site/src/data/editorial-changes-1.1.json: corrections from the review notes",
+        "challenge-site/src/components/steering/BookReviewPanel.tsx: one request at a time, none from a hidden tab",
+        "challenge-site/src/data/dp-style-guide.ts: this chapter, not this draft"
+      ]
+    },
+    {
       "id": "v11-co-editor-wording-2026-12-31",
       "date": "2026-12-31",
       "status": "open",

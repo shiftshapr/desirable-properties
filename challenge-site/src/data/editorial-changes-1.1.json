@@ -273,6 +273,26 @@
       "approved_at": "Dec 31, 9:56 AM PT"
     },
     {
+      "part": "About this Monument",
+      "document": "ML-Draft-031",
+      "before": "Inscriptions use the witness field that the SegWit upgrade added to each transaction – space that could carry data beyond simple payment instructions.",
+      "after": "Inscriptions build on two upgrades: SegWit, which added a witness field to each transaction, and Taproot, which made it practical to store larger content there.",
+      "reason": "Inscriptions also rely on Taproot.",
+      "raised_by": "Leandra Preston (review notes)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 4:08 PM PT"
+    },
+    {
+      "part": "About this Monument",
+      "document": "ML-Draft-031",
+      "before": "An ordinal (also called an inscription) is content embedded in a Bitcoin transaction and tied to a numbered satoshi.",
+      "after": "An ordinal is a numbered satoshi. An inscription is content embedded in a Bitcoin transaction and tied to one of those satoshis.",
+      "reason": "An ordinal and an inscription are two different things.",
+      "raised_by": "Leandra Preston (review notes)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 4:08 PM PT"
+    },
+    {
       "part": "Contents and order",
       "document": "book layout",
       "before": "Acknowledgements after the last chapter, on the last line of the Contents.",
@@ -393,6 +413,16 @@
       "approved_at": "Dec 31, 11:17 AM PT"
     },
     {
+      "part": "Acknowledgements",
+      "document": "ML-Draft-032",
+      "before": "61. Leandra Preston – suggested a glossary for the book",
+      "after": "61. Leandra Preston – suggested a glossary for the book; review comments on Version 1.1",
+      "reason": "Leandra Preston reviewed Version 1.1.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 4:08 PM PT"
+    },
+    {
       "part": "Introduction",
       "document": "ML-Draft-026",
       "before": "He was a systems thinker whose work anticipated the web, collaborative computing, and what we",
@@ -421,6 +451,86 @@
       "raised_by": "Claude (own check)",
       "approved_by": "Daveed Benjamin",
       "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "Introduction",
+      "document": "ML-Draft-026",
+      "before": "Unlike cybernetics, which seeks to automate the creation of knowledge, an Engelbart",
+      "after": "Unlike approaches that seek to automate the creation of knowledge, an Engelbart",
+      "reason": "Cybernetics does not, as a field, seek to automate knowledge.",
+      "raised_by": "Leandra Preston (review notes)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 4:08 PM PT"
+    },
+    {
+      "part": "Introduction",
+      "document": "ML-Draft-026",
+      "before": "to a Multilevel One",
+      "after": "to a Multicellular One",
+      "reason": "\"Multicellular\" is the usual term for what follows single-cell life.",
+      "raised_by": "Leandra Preston (review notes)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 4:08 PM PT"
+    },
+    {
+      "part": "Introduction",
+      "document": "ML-Draft-026",
+      "before": "to a multilevel organism offers",
+      "after": "to a multicellular organism offers",
+      "reason": "As in the heading.",
+      "raised_by": "Leandra Preston (review notes)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 4:08 PM PT"
+    },
+    {
+      "part": "Introduction",
+      "document": "ML-Draft-026",
+      "before": "Multilevel organisms emerge",
+      "after": "Multicellular organisms emerge",
+      "reason": "As in the heading.",
+      "raised_by": "Leandra Preston (review notes)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 4:08 PM PT"
+    },
+    {
+      "part": "Introduction",
+      "document": "ML-Draft-026",
+      "before": "toward a multilevel digital organism",
+      "after": "toward a multicellular digital organism",
+      "reason": "As in the heading.",
+      "raised_by": "Leandra Preston (review notes)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 4:08 PM PT"
+    },
+    {
+      "part": "Introduction",
+      "document": "ML-Draft-026",
+      "before": "Multilevel organisms introduce",
+      "after": "Multicellular organisms introduce",
+      "reason": "As in the heading.",
+      "raised_by": "Leandra Preston (review notes)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 4:08 PM PT"
+    },
+    {
+      "part": "Introduction",
+      "document": "ML-Draft-026",
+      "before": "an autopoietic system, a concept from evolutionary biology and social systems theory that describes",
+      "after": "an autopoietic system, a concept introduced by the biologists Humberto Maturana and Francisco Varela and later taken up in social systems theory, which describes",
+      "reason": "The concept comes from Maturana and Varela, not evolutionary biology.",
+      "raised_by": "Leandra Preston (review notes)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 4:08 PM PT"
+    },
+    {
+      "part": "Introduction",
+      "document": "ML-Draft-026",
+      "before": "collective wellbeing",
+      "after": "collective well-being",
+      "reason": "American spelling.",
+      "raised_by": "Leandra Preston (review notes)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 4:08 PM PT"
     },
     {
       "part": "Rights",
@@ -793,6 +903,86 @@
       "approved_at": "Dec 31, 2:51 PM PT"
     },
     {
+      "part": "DP2",
+      "document": "ML-Draft-009",
+      "before": "stays collapsed until called (hypothetical).",
+      "after": "stays collapsed until called.",
+      "reason": "\"For example\" already says it.",
+      "raised_by": "Leandra Preston (review notes)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 4:08 PM PT"
+    },
+    {
+      "part": "DP2",
+      "document": "ML-Draft-009",
+      "before": "for their own research (hypothetical).",
+      "after": "for their own research.",
+      "reason": "\"For example\" already says it.",
+      "raised_by": "Leandra Preston (review notes)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 4:08 PM PT"
+    },
+    {
+      "part": "DP2",
+      "document": "ML-Draft-009",
+      "before": "hidden on a page and why (hypothetical).",
+      "after": "hidden on a page and why.",
+      "reason": "\"For example\" already says it.",
+      "raised_by": "Leandra Preston (review notes)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 4:08 PM PT"
+    },
+    {
+      "part": "DP2",
+      "document": "ML-Draft-009",
+      "before": "override a participant's mute or hidden setting",
+      "after": "override a participant's mute or hidden setting. This does not prevent a zone from delivering notices about a participant's own account, or emergency alerts the participant has not turned off",
+      "reason": "Says what a mute does not cover.",
+      "raised_by": "Leandra Preston (review notes)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 4:08 PM PT"
+    },
+    {
+      "part": "DP2",
+      "document": "ML-Draft-009",
+      "before": "",
+      "after": "Agent inventory: A single view, held by the participant, of every agent that has their delegated authority, consent, data, or standing permissions.",
+      "reason": "New glossary term: Agent inventory.",
+      "raised_by": "Leandra Preston (review notes)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 4:08 PM PT"
+    },
+    {
+      "part": "DP2",
+      "document": "ML-Draft-009",
+      "before": "",
+      "after": "Delegation sprawl: A failure where a participant has granted authority to more agents, in more places, than they can recall or meaningfully revoke.",
+      "reason": "New glossary term: Delegation sprawl.",
+      "raised_by": "Leandra Preston (review notes)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 4:08 PM PT"
+    },
+    {
+      "part": "DP2",
+      "document": "ML-Draft-009",
+      "before": "",
+      "after": "Lens: A saved configuration of personal filters that a participant can keep, adjust, stack, or adopt from a publisher.",
+      "reason": "New glossary term: Lens.",
+      "raised_by": "Leandra Preston (review notes)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 4:08 PM PT"
+    },
+    {
+      "part": "DP2",
+      "document": "ML-Draft-009",
+      "before": "",
+      "after": "Personal filters: Participant-held controls over what reaches them, which change only their own view.",
+      "reason": "New glossary term: Personal filters.",
+      "raised_by": "Leandra Preston (review notes)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 4:08 PM PT"
+    },
+    {
       "part": "DP3",
       "document": "ML-Draft-010",
       "before": "### 5.1 Governance Layer: Execution, Memory, and Control",
@@ -1083,6 +1273,16 @@
       "approved_at": "Dec 31, 2:51 PM PT"
     },
     {
+      "part": "DP13",
+      "document": "ML-Draft-004",
+      "before": "DP14–DP15 (Transparency, Security and Provenance):",
+      "after": "DP14–DP15 (Trust and Transparency; Security and Provenance):",
+      "reason": "The full names of the two properties.",
+      "raised_by": "Leandra Preston (review notes)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 4:08 PM PT"
+    },
+    {
       "part": "DP14",
       "document": "ML-Draft-018",
       "before": "provenance requirements this metadata supports are defined in DP15 (Sections 5.4 and 14.7).",
@@ -1231,6 +1431,16 @@
       "raised_by": "Claude (own check)",
       "approved_by": "Daveed Benjamin",
       "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP18",
+      "document": "ML-Draft-022",
+      "before": "13.8 DP12 and DP13 – AI Governance and Containment",
+      "after": "13.8 DP12 and DP13 – Community-based AI Governance and AI Containment",
+      "reason": "The full names of the two properties.",
+      "raised_by": "Leandra Preston (review notes)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 4:08 PM PT"
     },
     {
       "part": "DP19",
@@ -1423,6 +1633,16 @@
       "approved_at": "Dec 31, 2:51 PM PT"
     },
     {
+      "part": "DP21",
+      "document": "ML-Draft-025",
+      "before": "11.6 DP12 and DP13 – AI Governance and Containment",
+      "after": "11.6 DP12 and DP13 – Community-based AI Governance and AI Containment",
+      "reason": "The full names of the two properties.",
+      "raised_by": "Leandra Preston (review notes)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 4:08 PM PT"
+    },
+    {
       "part": "DP23",
       "document": "ML-Draft-030",
       "before": "- Separate interface, contribution, and reading language",
@@ -1431,6 +1651,16 @@
       "raised_by": "Claude (own check)",
       "approved_by": "Daveed Benjamin",
       "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "DP23",
+      "document": "ML-Draft-030",
+      "before": "The following patterns recur across systems that implement DP23 successfully. They are offered as reusable approaches rather than as requirements, and they are distinct",
+      "after": "The following patterns are offered as reusable approaches for implementing DP23 rather than as requirements, and they are distinct",
+      "reason": "No conformance testing exists yet, so no system can be said to implement DP23 successfully.",
+      "raised_by": "Leandra Preston (review notes)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 4:08 PM PT"
     },
     {
       "part": "DP24",
@@ -1781,6 +2011,26 @@
       "raised_by": "Claude (own check)",
       "approved_by": "Daveed Benjamin",
       "approved_at": "Dec 31, 2:51 PM PT"
+    },
+    {
+      "part": "Applications",
+      "document": "ML-Draft-060",
+      "before": "because the three applications sit on it, and because",
+      "after": "because the three applications are meant to run on it, and because",
+      "reason": "Section 3.2 says Canopi runs as a standalone application today.",
+      "raised_by": "Leandra Preston (review notes)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 4:08 PM PT"
+    },
+    {
+      "part": "Applications",
+      "document": "ML-Draft-060",
+      "before": "lets people leave notes on the page itself or anchored to a passage within it.",
+      "after": "lets people leave notes on the page itself or anchored to a passage within it. Bridgit DAO, which publishes this book, makes Canopi.",
+      "reason": "Discloses the publisher's interest.",
+      "raised_by": "Leandra Preston (review notes)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 4:08 PM PT"
     }
   ]
 }
