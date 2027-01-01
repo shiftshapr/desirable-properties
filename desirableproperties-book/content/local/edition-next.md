@@ -34,7 +34,7 @@ Every change keeps its contributors' names and its source, and the full history 
 AI assists; people decide. These AI systems contributed to this book:
 
 - **GPT-4o** (OpenAI) synthesized the Calls for Input: it read every submission, mapped alignments, and drafted the initial text of the Desirable Properties.
-- **GPT-6 Astra** and **GPT-6.2 Astra** (OpenAI) ran the editorial passes that reconcile batches of community proposals into one change per idea, crediting every source.
+- **GPT-6 Astra** (OpenAI) ran the editorial passes that reconcile batches of community proposals into one change per idea, crediting every source.
 - **Claude Fable 5.2** (Anthropic) made a full pass over every open proposal in the first and second editorial freezes.
 - **Claude Opus 5.5** (Anthropic) reviewed contributors' inputs: it assessed fit, edited for style, and narrowed scope where needed, and found the best place for each in the book.
 - **Claude Opus 5.6** (Anthropic) did the final screening, implemented editorial changes, and constructed the final book cover and manuscript files.
