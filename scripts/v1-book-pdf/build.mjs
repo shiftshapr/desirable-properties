@@ -420,6 +420,9 @@ export function curlQuotes(html) {
   return parts.join('');
 }
 
+/** Two headings in a row stay together: Paged.js moves only the second one over, and the first is left alone at the foot of the page. */
+export const groupHeadings = (html) => html.replace(/<h2\b[^>]*>(?:(?!<\/h2>)[\s\S])*<\/h2>\s*<h3\b[^>]*>(?:(?!<\/h3>)[\s\S])*<\/h3>/g, '<div class="heads">$&</div>');
+
 /** Typographic touches marked leaves alone. */
 function polish(html, { signature = false } = {}) {
   if (signature) html = html.replace(/<p><em>([^<]{2,40})<\/em><\/p>\s*$/, '<p class="signature">$1</p>');
@@ -683,6 +686,7 @@ strong { font-weight: 600; }
 
 /* A part never ends with its last block alone on a page (the edition gate stops a page holding only one line). */
 .matter > :last-child, .chapter-body > :last-child, .matter > p:nth-last-child(2) { break-before: avoid; }
+.heads { break-inside: avoid; break-after: avoid; }
 h2, h3, h4 { font-family: Inter, sans-serif; color: var(--ink); break-after: avoid; line-height: 1.25; text-align: left; hyphens: manual; }
 h2 { font-size: 12.6pt; font-weight: 700; margin: 1.6em 0 0.55em; }
 h3 { font-size: 10.6pt; font-weight: 600; margin: 1.3em 0 0.4em; }
@@ -780,7 +784,7 @@ img { max-width: 100%; }
 .chapter-sub { font: italic 11pt/1.45 'Source Serif 4', serif; color: #3a3d42; text-align: left; margin-bottom: 0.2in; }
 .illustration { margin: 0.1in 0 0.14in; text-align: center; }
 .illustration img { width: 3.55in; height: 3.55in; object-fit: cover; border-radius: 3px; }
-.chapter-body > h2:first-child { margin-top: 0; }
+.chapter-body > h2:first-child, .chapter-body > .heads:first-child > h2 { margin-top: 0; }
 `;
 
 /**
@@ -836,7 +840,7 @@ function buildHtml(plan, { builtAt, coverImage }) {
 <style>${PRINT ? printCss() : `${CSS}${previewCss()}`}</style>
 </head>
 <body>
-${curlQuotes(parts.join('\n'))}
+${groupHeadings(curlQuotes(parts.join('\n')))}
 </body>
 </html>`;
 }
@@ -949,7 +953,7 @@ async function renderPdf(htmlFile, outFile, chromePath, preview) {
           }
         }
         const widest = Math.max(0, ...Array.from(lines.values()).slice(0, -1).map((l) => (right - l.right) / Math.max(1, l.words - 1)));
-        const keep = widest > (lines.size <= 3 ? 0.65 : 0.95) * em(p) && Math.abs(p.getBoundingClientRect().height - height) < 1;
+        const keep = widest > (lines.size <= 3 ? 0.65 : 0.75) * em(p) && Math.abs(p.getBoundingClientRect().height - height) < 1;
         if (!keep) p.style.textAlign = '';
         return keep;
       }).map((p) => `${p.closest('.pagedjs_page').dataset.pageNumber}: ${p.textContent.trim().slice(0, 60)}`);
@@ -1167,7 +1171,7 @@ async function main() {
 <meta name="author" content="Meta-Layer Initiative">
 <style>${CSS}${previewCss()}\n.chapter-colophon { font-size: 7.6pt; color: var(--muted); margin-top: 2em; }</style>
 <script>${FOLIO_SCRIPT}</script></head><body>
-${curlQuotes(chapterHtml(ch, validDps, true).replace(/<\/section>\s*$/, `${colophon}\n</section>`))}
+${groupHeadings(curlQuotes(chapterHtml(ch, validDps, true).replace(/<\/section>\s*$/, `${colophon}\n</section>`)))}
 </body></html>`;
       IMAGE_LOG = null;
       const file = path.join(chapterDir, names.chapters[ch.railKey]);

@@ -1713,6 +1713,96 @@
       "approved_at": "Dec 31, 4:08 PM PT"
     },
     {
+      "part": "DP21",
+      "document": "ML-Draft-025",
+      "before": "AI modality drift: A failure where an AI agent behaves differently, and often less carefully, depending on whether it is speaking, writing, acting in AR, or mediating a tactile or ambient interface. The system must be able to detect network connectivity issues and provide the AI agent with a way to reroute to a more robust method that allows a person to receive the intended information.",
+      "after": "AI modality drift: A failure where an AI agent behaves differently, and often less carefully, depending on whether it is speaking, writing, acting in AR, or mediating a tactile or ambient interface.",
+      "reason": "The definition only defines; the requirement is now in Section 3.7.",
+      "raised_by": "Leandra Preston (review notes)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 5:54 PM PT"
+    },
+    {
+      "part": "DP21",
+      "document": "ML-Draft-025",
+      "before": "Ambient manipulation: Intentional influence on participants through ambient cues, such as lighting, sound, or notification patterns, that they do not consciously notice. Use of ambient cues (including lighting, sound, haptic, or notification cues) must be acknowledged by an agent or platform provider. Such cues can be used only if they are disclosed to a person and that person opts in to receive them.",
+      "after": "Ambient manipulation: Intentional influence on participants through ambient cues, such as lighting, sound, or notification patterns, that they do not consciously notice.",
+      "reason": "The definition only defines; the requirement is now in Section 3.12.",
+      "raised_by": "Leandra Preston (review notes)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 5:54 PM PT"
+    },
+    {
+      "part": "DP21",
+      "document": "ML-Draft-025",
+      "before": "Context fragmentation: A failure where the same object, claim, participant, or governance action is represented differently across modalities, so each tells a slightly different story. A person must be able to identify where each modality is distorting or changing the meaning of an object, claim, participant, or governance action.",
+      "after": "Context fragmentation: A failure where the same object, claim, participant, or governance action is represented differently across modalities, so each tells a slightly different story.",
+      "reason": "The definition only defines; Section 12 already requires differences to be detectable and disclosed.",
+      "raised_by": "Leandra Preston (review notes)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 5:54 PM PT"
+    },
+    {
+      "part": "DP21",
+      "document": "ML-Draft-025",
+      "before": "Interaction inequity: Unequal participation that arises when people with richer devices gain more visibility, faster response, or more coordination power than people with basic devices. People with basic devices should be notified of the inequity and provided methods – mobile texts or email – that allow them to get the full accounting of information.",
+      "after": "Interaction inequity: Unequal participation that arises when people with richer devices gain more visibility, faster response, or more coordination power than people with basic devices.",
+      "reason": "The definition only defines; the requirement is now in Section 3.8.",
+      "raised_by": "Leandra Preston (review notes)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 5:54 PM PT"
+    },
+    {
+      "part": "DP21",
+      "document": "ML-Draft-025",
+      "before": "Modality silos: Interface modes, such as voice, AR, or text, that have grown into separate ecosystems, each with its own data model, permissions, affordances, and governance assumptions. While these modes will exist in some form or fashion, DP21 requires that they specifically call out the proprietary nature of their systems.",
+      "after": "Modality silos: Interface modes, such as voice, AR, or text, that have grown into separate ecosystems, each with its own data model, permissions, affordances, and governance assumptions.",
+      "reason": "The definition only defines; the requirement is now in Section 3.1.",
+      "raised_by": "Leandra Preston (review notes)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 5:54 PM PT"
+    },
+    {
+      "part": "DP21",
+      "document": "ML-Draft-025",
+      "before": "Trust becomes dependent on the device or vendor rather than the underlying civic substrate.",
+      "after": "Trust becomes dependent on the device or vendor rather than the underlying civic substrate. While these modes will exist in some form or fashion, DP21 requires that they specifically call out the proprietary nature of their systems.",
+      "reason": "Moved from the glossary.",
+      "raised_by": "Leandra Preston (review notes)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 5:54 PM PT"
+    },
+    {
+      "part": "DP21",
+      "document": "ML-Draft-025",
+      "before": "Agent behavior must remain policy-bound across modalities.",
+      "after": "Agent behavior must remain policy-bound across modalities. The system must also be able to detect network connectivity issues and provide the AI agent with a way to reroute to a more robust method that allows a person to receive the intended information.",
+      "reason": "Moved from the glossary.",
+      "raised_by": "Leandra Preston (review notes)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 5:54 PM PT"
+    },
+    {
+      "part": "DP21",
+      "document": "ML-Draft-025",
+      "before": "richer modalities may add expressive range, but not decision power.",
+      "after": "richer modalities may add expressive range, but not decision power. People with basic devices should be notified of the inequity and provided with methods, such as mobile texts or email, that allow them to get the full accounting of information.",
+      "reason": "Moved from the glossary.",
+      "raised_by": "Leandra Preston (review notes)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 5:54 PM PT"
+    },
+    {
+      "part": "DP21",
+      "document": "ML-Draft-025",
+      "before": "DP21 must ensure that ambient signals remain legible, consented, and interruptible.",
+      "after": "DP21 must ensure that ambient signals, including lighting, sound, haptic, or notification cues, remain legible and interruptible. An agent or platform provider must disclose such cues to a person, and can use them only if that person opts in to receive them.",
+      "reason": "Moved from the glossary and joined with the sentence that was there.",
+      "raised_by": "Leandra Preston (review notes)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 5:54 PM PT"
+    },
+    {
       "part": "DP23",
       "document": "ML-Draft-030",
       "before": "- Separate interface, contribution, and reading language",
@@ -2111,6 +2201,16 @@
       "raised_by": "Leandra Preston (review notes)",
       "approved_by": "Daveed Benjamin",
       "approved_at": "Dec 31, 5:39 PM PT"
+    },
+    {
+      "part": "Applications",
+      "document": "ML-Draft-060",
+      "before": "The sentences on who proposed and who makes Canopi, in the middle of the paragraph in Section 3.2.",
+      "after": "The same sentences at the end of the paragraph.",
+      "reason": "They interrupted the description.",
+      "raised_by": "Claude (own check)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 6:24 PM PT"
     }
   ]
 }
