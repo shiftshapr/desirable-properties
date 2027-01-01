@@ -11,7 +11,7 @@
       "summary": "More paragraphs with wide gaps between words are set ragged right, and a section heading followed by a sub-heading stays with its text. The words and the page count do not change.",
       "changes": [
         "scripts/v1-book-pdf/build.mjs: lower gap limit for longer paragraphs; groupHeadings keeps an h2 and the h3 after it together",
-        "challenge-site/src/data/editorial-changes-1.1.json: two rows"
+        "challenge-site/src/data/editorial-changes-1.1.json: one row"
       ]
     },
     {
