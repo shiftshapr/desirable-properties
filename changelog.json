@@ -4,6 +4,17 @@
   "site": "desirableproperties.org",
   "entries": [
     {
+      "id": "v11-gpt-6-astra-2026-12-31",
+      "date": "2026-12-31",
+      "status": "open",
+      "title": "The Version 1.1 AI disclosure names GPT-6 Astra only",
+      "summary": "The editorial pass was made with GPT-6 Astra, so GPT-6.2 Astra is taken out of the edition page prepared for Version 1.1. The changes page also has the last corrections of December 31.",
+      "changes": [
+        "desirableproperties-book/content/local/edition-next.md: GPT-6 Astra",
+        "challenge-site/src/data/editorial-changes-1.1.json: the last corrections"
+      ]
+    },
+    {
       "id": "v11-ai-makers-2026-12-31",
       "date": "2026-12-31",
       "status": "open",
