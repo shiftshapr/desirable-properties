@@ -4,6 +4,17 @@
   "site": "desirableproperties.org",
   "entries": [
     {
+      "id": "v11-gpt-4o-2026-12-31",
+      "date": "2026-12-31",
+      "status": "open",
+      "title": "The Version 1.1 AI disclosure names GPT-4o",
+      "summary": "The edition page prepared for Version 1.1 called the model that read the Calls for Input ChatGPT 4.0. It now says GPT-4o. The changes page also has the last corrections.",
+      "changes": [
+        "desirableproperties-book/content/local/edition-next.md: GPT-4o",
+        "challenge-site/src/data/editorial-changes-1.1.json: the last corrections"
+      ]
+    },
+    {
       "id": "v11-lela-notes-2026-12-31",
       "date": "2026-12-31",
       "status": "open",

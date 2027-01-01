@@ -223,6 +223,16 @@
       "approved_at": "Dec 31, 3:26 PM PT"
     },
     {
+      "part": "Edition page",
+      "document": "edition-next.md",
+      "before": "ChatGPT 4.0 synthesized the Calls for Input…",
+      "after": "GPT-4o synthesized the Calls for Input…",
+      "reason": "The exact name of the AI model.",
+      "raised_by": "Leandra Preston (review notes)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 4:59 PM PT"
+    },
+    {
       "part": "About this Monument",
       "document": "ML-Draft-031",
       "before": "Version 1.0, released on November 13, 2026,",

@@ -33,7 +33,7 @@ Every change keeps its contributors' names and its source, and the full history 
 
 AI assists; people decide. These AI systems contributed to this book:
 
-- **ChatGPT 4.0** synthesized the Calls for Input: it read every submission, mapped alignments, and drafted the initial text of the Desirable Properties.
+- **GPT-4o** synthesized the Calls for Input: it read every submission, mapped alignments, and drafted the initial text of the Desirable Properties.
 - **Astra** ran the editorial passes that reconcile batches of community proposals into one change per idea, crediting every source.
 - **Fable 5.2** made a full pass over every open proposal in the first and second editorial freezes.
 - **Opus 5.5** reviewed contributors' inputs: it assessed fit, edited for style, and narrowed scope where needed, and found the best place for each in the book.
