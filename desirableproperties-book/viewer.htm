@@ -1811,7 +1811,8 @@
       if (r.synthetic) return { html: buildContentsHtml(), source: 'contents' };
 
       if (currentModeIsLive() && r.localOverride) {
-        const md = await fetchLocalOverride(r.localOverride);
+        const raw = await fetchLocalOverride(r.localOverride);
+        const md = rail === 'book_cover' ? coverTextForLiveEdition(raw) : raw;
         const html = renderChapterMarkdown(md);
         const wrapClass = rail === 'book_cover' ? ' cover-rail' : '';
         return { html: html, source: 'local', wrapClass: wrapClass };
@@ -2057,6 +2058,16 @@
         return { id: r.inscriptionEdition, label: (e ? e.label : 'Version ' + r.inscriptionEdition) + ' draft', status: 'draft' };
       }
       return null;
+    }
+
+    /** The Cover page's "Version X edition … released on <date>" names the live released edition (owner, 1 Jan 2027).
+        The signed Cover revision is shared by several editions, so its own text can only name the first one. */
+    function coverTextForLiveEdition(md) {
+      const live = EDITIONS && EDITIONS.liveEdition;
+      const e = live && live.status === 'released' ? editionChain().find(function (x) { return x.editionId === live.editionId; }) : null;
+      if (!e || !e.releasedAt) return md;
+      const date = new Date(e.releasedAt).toLocaleDateString('en-US', { timeZone: 'America/Los_Angeles', year: 'numeric', month: 'long', day: 'numeric' });
+      return md.replace(/Version \d+\.\d+( edition of [^\n]*?, released on )[A-Z][a-z]+ \d{1,2}, \d{4}/, function (_, mid) { return e.label + mid + date; });
     }
 
     function editionLabelById(id) {
