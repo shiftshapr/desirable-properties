@@ -1,0 +1,662 @@
+{
+ "about": "Everyone credited in The Layered Web, Version 1.1, as printed in its Acknowledgements and Editors lists (names and credits only; the repo is public). Vint Cerf, who wrote the foreword, has no page: anything with Vint's name beyond the foreword goes to the owner first. `slug` is the address, /p/<slug>, and never changes.",
+ "version": "1.1",
+ "people": [
+  {
+   "slug": "daveed-benjamin",
+   "name": "Daveed Benjamin",
+   "credits": [
+    "Orchestration",
+    "Co-wrote Introduction",
+    "Co-hosted the Meta-Layer Initiative kickoff meeting",
+    "Proposals adopted in DP1, DP2, DP3, DP4, DP5, DP11, DP14, DP15, DP17, DP22, DP24",
+    "Co-editor of DP1, DP5, DP8, DP9, DP13, DP14, DP15",
+    "Steering committee"
+   ]
+  },
+  {
+   "slug": "liz-sweigart",
+   "name": "Liz Sweigart",
+   "credits": [
+    "Co-hosted the Meta-Layer Initiative kickoff meeting",
+    "Second Call for Input (2025)",
+    "Proposals adopted in DP1, DP4, DP6, DP15"
+   ]
+  },
+  {
+   "slug": "brad-degraf",
+   "name": "Brad deGraf",
+   "credits": [
+    "Co-hosted the Meta-Layer Initiative kickoff meeting",
+    "Second Call for Input (2025)"
+   ]
+  },
+  {
+   "slug": "phahsa-ras",
+   "name": "Phahsa Ras",
+   "credits": [
+    "Second Call for Input (2025)",
+    "Proposals adopted in DP4, DP22",
+    "Co-editor of DP4, DP6, DP17, DP22",
+    "Steering committee"
+   ]
+  },
+  {
+   "slug": "saramiris-pascual",
+   "name": "Saramiris Pascual",
+   "credits": [
+    "Proposals adopted in DP22",
+    "Co-editor of DP4, DP22"
+   ]
+  },
+  {
+   "slug": "melinda-woods",
+   "name": "Melinda Woods",
+   "credits": [
+    "Proposals adopted in DP17",
+    "Co-editor of DP4, DP17"
+   ]
+  },
+  {
+   "slug": "joshua-colbert",
+   "name": "Joshua Colbert",
+   "credits": [
+    "Proposals adopted in DP6"
+   ]
+  },
+  {
+   "slug": "cindy-mason",
+   "name": "Cindy Mason",
+   "credits": [
+    "First Call for Input (2024)",
+    "Proposals adopted in DP1, DP11, DP13, DP14, DP15"
+   ]
+  },
+  {
+   "slug": "paul-werbos",
+   "name": "Paul Werbos",
+   "credits": [
+    "First Call for Input (2024)",
+    "Proposals adopted in DP3, DP6, DP13, DP15, DP16"
+   ]
+  },
+  {
+   "slug": "david-bray",
+   "name": "David Bray",
+   "credits": [
+    "First Call for Input (2024)",
+    "Proposals adopted in DP2, DP7, DP11"
+   ]
+  },
+  {
+   "slug": "david-michaelis",
+   "name": "David Michaelis",
+   "credits": [
+    "First Call for Input (2024)"
+   ]
+  },
+  {
+   "slug": "brian-donohue",
+   "name": "Brian Donohue",
+   "credits": [
+    "First Call for Input (2024)",
+    "Proposals adopted in DP1"
+   ]
+  },
+  {
+   "slug": "dave-troy",
+   "name": "Dave Troy",
+   "credits": [
+    "First Call for Input (2024)",
+    "Proposals adopted in DP3"
+   ]
+  },
+  {
+   "slug": "vandana-upadhyay",
+   "name": "Vandana Upadhyay",
+   "credits": [
+    "First Call for Input (2024)",
+    "Proposals adopted in DP1, DP15"
+   ]
+  },
+  {
+   "slug": "quincey-el",
+   "name": "Quincey El",
+   "credits": [
+    "First Call for Input (2024)"
+   ]
+  },
+  {
+   "slug": "javier-gaxiola",
+   "name": "Javier Gaxiola",
+   "credits": [
+    "Second Call for Input (2025)",
+    "Proposals adopted in DP2, DP10"
+   ]
+  },
+  {
+   "slug": "chris-santos-lang",
+   "name": "Chris Santos-Lang",
+   "credits": [
+    "Second Call for Input (2025)",
+    "Proposals adopted in DP2, DP3, DP7, DP10, DP11"
+   ]
+  },
+  {
+   "slug": "paul-carpenter",
+   "name": "Paul Carpenter",
+   "credits": [
+    "Second Call for Input (2025)",
+    "Proposals adopted in DP11"
+   ]
+  },
+  {
+   "slug": "ruben-diaz",
+   "name": "Ruben Diaz",
+   "credits": [
+    "Second Call for Input (2025)",
+    "Proposals adopted in DP1, DP7, DP13, DP14"
+   ]
+  },
+  {
+   "slug": "tristan-harris",
+   "name": "Tristan Harris",
+   "credits": [
+    "Second Call for Input (2025)"
+   ]
+  },
+  {
+   "slug": "stephanie-hervey",
+   "name": "Stephanie Hervey",
+   "credits": [
+    "Second Call for Input (2025)",
+    "Proposals adopted in DP7, DP8, DP15"
+   ]
+  },
+  {
+   "slug": "alex-nassarius",
+   "name": "Alex Nassarius",
+   "credits": [
+    "Second Call for Input (2025)",
+    "Proposals adopted in DP2, DP15"
+   ]
+  },
+  {
+   "slug": "patrick-hoagland",
+   "name": "Patrick Hoagland",
+   "credits": [
+    "Second Call for Input (2025)",
+    "Proposals adopted in DP18"
+   ]
+  },
+  {
+   "slug": "michael-witmore",
+   "name": "Michael Witmore",
+   "credits": [
+    "Co-wrote Introduction",
+    "Second Call for Input (2025)",
+    "Proposals adopted in DP22"
+   ]
+  },
+  {
+   "slug": "scott-frankum",
+   "name": "Scott Frankum",
+   "credits": [
+    "Second Call for Input (2025)",
+    "Proposals adopted in DP6, DP7"
+   ]
+  },
+  {
+   "slug": "aa-ho",
+   "name": "Aa Ho",
+   "credits": [
+    "Second Call for Input (2025)"
+   ]
+  },
+  {
+   "slug": "wojak-k",
+   "name": "Wojak K",
+   "credits": [
+    "Second Call for Input (2025)"
+   ]
+  },
+  {
+   "slug": "sandeep-chakravartty",
+   "name": "Sandeep Chakravartty",
+   "credits": [
+    "Second Call for Input (2025)",
+    "Proposals adopted in DP10"
+   ]
+  },
+  {
+   "slug": "lindsay-jane",
+   "name": "Lindsay Jane",
+   "credits": [
+    "Second Call for Input (2025)"
+   ]
+  },
+  {
+   "slug": "rick-byers",
+   "name": "Rick Byers",
+   "credits": [
+    "Second Call for Input (2025)"
+   ]
+  },
+  {
+   "slug": "eric-schneider",
+   "name": "Eric Schneider",
+   "credits": [
+    "Second Call for Input (2025)",
+    "Proposals adopted in DP10, DP16, DP19"
+   ]
+  },
+  {
+   "slug": "michelle-thuo",
+   "name": "Michelle Thuo",
+   "credits": [
+    "Second Call for Input (2025)",
+    "Proposals adopted in DP8, DP14",
+    "Steering committee"
+   ]
+  },
+  {
+   "slug": "scott-yates",
+   "name": "Scott Yates",
+   "credits": [
+    "Second Call for Input (2025)",
+    "Proposals adopted in DP5"
+   ]
+  },
+  {
+   "slug": "kevin-clark",
+   "name": "Kevin Clark",
+   "credits": [
+    "Suggested the title of the book"
+   ]
+  },
+  {
+   "slug": "parham-pourdavood",
+   "name": "Parham Pourdavood",
+   "credits": [
+    "Proposals adopted in DP21"
+   ]
+  },
+  {
+   "slug": "alan-karp",
+   "name": "Alan Karp",
+   "credits": [
+    "Proposals adopted in DP1, the Rights chapter"
+   ]
+  },
+  {
+   "slug": "gaowei-chang",
+   "name": "Gaowei Chang",
+   "credits": [
+    "Proposals adopted in DP7"
+   ]
+  },
+  {
+   "slug": "sam-tsang",
+   "name": "Sam Tsang",
+   "credits": [
+    "Proposals adopted in DP8"
+   ]
+  },
+  {
+   "slug": "jingyi-shirley",
+   "name": "Jingyi Shirley",
+   "credits": [
+    "Proposals adopted in DP8",
+    "Co-editor of DP8"
+   ]
+  },
+  {
+   "slug": "hilda-campbell",
+   "name": "Hilda Campbell",
+   "credits": [
+    "Proposals adopted in DP8",
+    "Co-editor of DP1, DP2"
+   ]
+  },
+  {
+   "slug": "ying-zhou",
+   "name": "Ying Zhou",
+   "credits": [
+    "Proposals adopted in DP9",
+    "Co-editor of DP9"
+   ]
+  },
+  {
+   "slug": "tianqun-pan",
+   "name": "Tianqun Pan",
+   "credits": [
+    "Proposals adopted in DP10"
+   ]
+  },
+  {
+   "slug": "shambhavi-goyal",
+   "name": "Shambhavi Goyal",
+   "credits": [
+    "Proposals adopted in DP10"
+   ]
+  },
+  {
+   "slug": "salwa-el-mais",
+   "name": "Salwa El Mais",
+   "credits": [
+    "Suggested linking terms to the glossary",
+    "Proposals adopted in DP10",
+    "Co-editor of DP10"
+   ]
+  },
+  {
+   "slug": "dee-frewert",
+   "name": "Dee Frewert",
+   "credits": [
+    "Proposals adopted in DP10, DP23"
+   ]
+  },
+  {
+   "slug": "nell-clasby",
+   "name": "Nell Clasby",
+   "credits": [
+    "Proposals adopted in DP11"
+   ]
+  },
+  {
+   "slug": "diane-strahan",
+   "name": "Diane Strahan",
+   "credits": [
+    "Proposals adopted in DP13"
+   ]
+  },
+  {
+   "slug": "ron-petty",
+   "name": "Ron Petty",
+   "credits": [
+    "Proposals adopted in DP13"
+   ]
+  },
+  {
+   "slug": "guido-van-nispen",
+   "name": "Guido van Nispen",
+   "credits": [
+    "Proposals adopted in DP14"
+   ]
+  },
+  {
+   "slug": "ida-na-tei",
+   "name": "Ida Na-Tei",
+   "credits": [
+    "Proposals adopted in DP16"
+   ]
+  },
+  {
+   "slug": "kyle-shulman",
+   "name": "Kyle Shulman",
+   "credits": [
+    "Proposals adopted in DP16"
+   ]
+  },
+  {
+   "slug": "melanie-bielefeld",
+   "name": "Melanie Bielefeld",
+   "credits": [
+    "Proposals adopted in DP17"
+   ]
+  },
+  {
+   "slug": "ramina-tankacheyeva",
+   "name": "Ramina Tankacheyeva",
+   "credits": [
+    "Proposals adopted in DP18"
+   ]
+  },
+  {
+   "slug": "zanette-johnson",
+   "name": "Zanette Johnson",
+   "credits": [
+    "Suggested a glossary for the book",
+    "Proposals adopted in DP18"
+   ]
+  },
+  {
+   "slug": "nada-el-mais",
+   "name": "Nada El Mais",
+   "credits": [
+    "Proposals adopted in DP18"
+   ]
+  },
+  {
+   "slug": "mike-mcguire",
+   "name": "Mike McGuire",
+   "credits": [
+    "Proposals adopted in DP21",
+    "Co-editor of DP21"
+   ]
+  },
+  {
+   "slug": "gael-van-weyenbergh",
+   "name": "Gael Van Weyenbergh",
+   "credits": [
+    "Proposals adopted in DP12"
+   ]
+  },
+  {
+   "slug": "micah-nyatindo",
+   "name": "Micah Nyatindo",
+   "credits": [
+    "Proposals adopted in DP7, DP15, the Applications chapter",
+    "Co-editor of DP7, DP14, DP15"
+   ]
+  },
+  {
+   "slug": "maureen-shea",
+   "name": "Maureen Shea",
+   "credits": [
+    "Proposals adopted in DP6",
+    "Co-editor of DP6"
+   ]
+  },
+  {
+   "slug": "leandra-preston",
+   "name": "Leandra Preston",
+   "credits": [
+    "Suggested a glossary for the book",
+    "Review comments on Version 1.1",
+    "Proposals adopted in DP2, DP23, the Rights chapter",
+    "Co-editor of DP2, DP18, DP23",
+    "Steering committee"
+   ]
+  },
+  {
+   "slug": "renad-baomar",
+   "name": "Renad Baomar",
+   "credits": [
+    "Proposals adopted in DP10",
+    "Co-editor of DP10",
+    "Worked on DP23",
+    "Steering committee"
+   ]
+  },
+  {
+   "slug": "jesse-asiedu-akrofi",
+   "name": "Jesse Asiedu-Akrofi",
+   "credits": [
+    "Proposals adopted in DP10"
+   ]
+  },
+  {
+   "slug": "aldo-velazquez",
+   "name": "Aldo Velázquez",
+   "credits": [
+    "Proposals adopted in the Rights chapter",
+    "Co-editor of DP16"
+   ]
+  },
+  {
+   "slug": "christine-louise",
+   "name": "Christine Louise",
+   "credits": [
+    "Co-editor of DP11"
+   ]
+  },
+  {
+   "slug": "gintama",
+   "name": "Gintama",
+   "credits": [
+    "Co-editor of DP3"
+   ]
+  },
+  {
+   "slug": "laura-del-campo",
+   "name": "Laura Del Campo",
+   "credits": [
+    "Proposals adopted in DP12, the Applications chapter",
+    "Co-editor of DP12, DP19, DP20"
+   ]
+  },
+  {
+   "slug": "keisha-williams",
+   "name": "Keisha Williams",
+   "credits": [
+    "Co-editor of DP3"
+   ]
+  },
+  {
+   "slug": "justin-james-jones",
+   "name": "Justin James Jones",
+   "credits": [
+    "Proposals adopted in DP4, DP13, DP22",
+    "Co-editor of DP12"
+   ]
+  },
+  {
+   "slug": "markabadi",
+   "name": "Markabadi",
+   "credits": [
+    "Co-editor of DP19"
+   ]
+  },
+  {
+   "slug": "reed-oneal",
+   "name": "Reed O’Neal",
+   "credits": [
+    "Co-editor of DP5"
+   ]
+  },
+  {
+   "slug": "stella-alvo",
+   "name": "Stella Alvo",
+   "credits": [
+    "Co-editor of DP11"
+   ]
+  },
+  {
+   "slug": "jiahui-miao",
+   "name": "Jiahui Miao",
+   "credits": [
+    "Proposals adopted in DP1"
+   ]
+  },
+  {
+   "slug": "marc-slabbert",
+   "name": "Marc Slabbert",
+   "credits": [
+    "Proposals adopted in DP22"
+   ]
+  },
+  {
+   "slug": "marco-fioretti",
+   "name": "Marco Fioretti",
+   "credits": [
+    "Proposals adopted in DP2"
+   ]
+  },
+  {
+   "slug": "brittany-leigh",
+   "name": "Brittany Leigh",
+   "credits": [
+    "Proposals adopted in DP8, DP20"
+   ]
+  },
+  {
+   "slug": "arne-hurty",
+   "name": "Arne Hurty",
+   "credits": [
+    "Proposals adopted in DP3, DP20"
+   ]
+  },
+  {
+   "slug": "suzanne-dumouchel",
+   "name": "Suzanne Dumouchel",
+   "credits": [
+    "Co-editor of DP22"
+   ]
+  },
+  {
+   "slug": "joyce-brand",
+   "name": "Joyce Brand",
+   "credits": [
+    "Proposals adopted in DP3"
+   ]
+  },
+  {
+   "slug": "dr-timothy-j-giardino",
+   "name": "Dr. Timothy J. Giardino",
+   "credits": [
+    "Proposals adopted in DP1, DP24"
+   ]
+  },
+  {
+   "slug": "raja-althaibani",
+   "name": "Raja Althaibani",
+   "credits": [
+    "Proposals adopted in DP15"
+   ]
+  },
+  {
+   "slug": "benn-konsynski",
+   "name": "Benn Konsynski",
+   "credits": [
+    "Proposals adopted in DP13, DP24"
+   ]
+  },
+  {
+   "slug": "danny-solsman",
+   "name": "Danny Solsman",
+   "credits": [
+    "Proposals adopted in DP1, DP22"
+   ]
+  },
+  {
+   "slug": "haihao-liu",
+   "name": "Haihao Liu",
+   "credits": [
+    "Co-editor of DP13"
+   ]
+  },
+  {
+   "slug": "alex-payton",
+   "name": "Alex Payton",
+   "credits": [
+    "Workgroup comments in DP19 and DP20",
+    "Review comments on Version 1.1"
+   ]
+  },
+  {
+   "slug": "carlo-monsanto",
+   "name": "Carlo Monsanto",
+   "credits": [
+    "Suggested a glossary for the book and terms for it"
+   ]
+  },
+  {
+   "slug": "rajesh-ravisankar",
+   "name": "Rajesh Ravisankar",
+   "credits": [
+    "Co-editor of DP23"
+   ]
+  }
+ ]
+}

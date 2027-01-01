@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import AccountParticipation from '@/components/account/AccountParticipation';
+import ContributorPageLink from '@/components/contributors/ContributorPageLink';
 import InvitePeople from '@/components/account/InvitePeople';
 import AccountPhoneSettings from '@/components/account/AccountPhoneSettings';
 import { phoneOptinEnabled } from '@/lib/phone-optin/flag';
@@ -32,6 +33,7 @@ export default function AccountPage() {
         ) : null}
       </p>
       <div className="mt-8 space-y-8">
+        <ContributorPageLink />
         <InvitePeople />
         <AccountParticipation />
         {phone ? <AccountPhoneSettings /> : null}
