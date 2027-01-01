@@ -233,6 +233,16 @@
       "approved_at": "Dec 31, 4:59 PM PT"
     },
     {
+      "part": "Edition page",
+      "document": "edition-next.md",
+      "before": "GPT-4o …; Astra …; Fable 5.2 …; Opus 5.5 …; Opus 5.6 …; … generated with ChatGPT.",
+      "after": "GPT-4o (OpenAI) …; GPT-6 Astra and GPT-6.2 Astra (OpenAI) …; Claude Fable 5.2 (Anthropic) …; Claude Opus 5.5 (Anthropic) …; Claude Opus 5.6 (Anthropic) …; … generated with ChatGPT (OpenAI).",
+      "reason": "The maker and version of each AI system.",
+      "raised_by": "Leandra Preston (review notes)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 5:44 PM PT"
+    },
+    {
       "part": "About this Monument",
       "document": "ML-Draft-031",
       "before": "Version 1.0, released on November 13, 2026,",
@@ -353,6 +363,16 @@
       "approved_at": "Dec 31, 1:48 PM PT"
     },
     {
+      "part": "Contents and order",
+      "document": "book layout",
+      "before": "Straight quotation marks, and wide gaps between words in some paragraphs.",
+      "after": "Curly quotation marks, and those paragraphs are set ragged right.",
+      "reason": "Set when the book PDF is made; the words do not change.",
+      "raised_by": "Leandra Preston (review notes)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 5:39 PM PT"
+    },
+    {
       "part": "Acknowledgements",
       "document": "ML-Draft-032",
       "before": "84. Haihao Liu – co-editor of DP13.",
@@ -421,6 +441,26 @@
       "raised_by": "Claude (own check)",
       "approved_by": "Daveed Benjamin",
       "approved_at": "Dec 31, 4:08 PM PT"
+    },
+    {
+      "part": "Acknowledgements",
+      "document": "ML-Draft-032",
+      "before": "62. Renad Baomar – proposals adopted in DP10; co-editor of DP10.",
+      "after": "62. Renad Baomar – proposals adopted in DP10; co-editor of DP10; worked on DP23.",
+      "reason": "Renad Baomar worked on DP23.",
+      "raised_by": "Leandra Preston (review notes)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 5:16 PM PT"
+    },
+    {
+      "part": "Acknowledgements",
+      "document": "ML-Draft-032",
+      "before": "",
+      "after": "87. Rajesh Ravisankar – co-editor of DP23. (Also in the list of Editors.)",
+      "reason": "Rajesh Ravisankar co-edited DP23 with Leandra Preston.",
+      "raised_by": "Leandra Preston (review notes)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 5:31 PM PT"
     },
     {
       "part": "Introduction",
@@ -531,6 +571,16 @@
       "raised_by": "Leandra Preston (review notes)",
       "approved_by": "Daveed Benjamin",
       "approved_at": "Dec 31, 4:08 PM PT"
+    },
+    {
+      "part": "Introduction",
+      "document": "ML-Draft-026",
+      "before": "",
+      "after": "A list of nine references at the end of the chapter.",
+      "reason": "The Introduction discussed these works without citing them.",
+      "raised_by": "Leandra Preston (review notes)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 5:44 PM PT"
     },
     {
       "part": "Rights",
@@ -991,6 +1041,16 @@
       "raised_by": "Leandra Preston (review notes)",
       "approved_by": "Daveed Benjamin",
       "approved_at": "Dec 31, 4:08 PM PT"
+    },
+    {
+      "part": "DP2",
+      "document": "ML-Draft-009",
+      "before": "Protective friction can also apply to the pace and volume of posting. A shared baseline, set by law or by common agreement, can establish the bare minimum of friction needed to end the excesses of flamewars, doomscrolling, and bot or bot-like posting: for example, a minimum delay between uploading a post or comment and the moment it becomes visible, and a maximum number of comments per participant per day. Each participant or community can set stricter limits for itself, but not weaker ones.",
+      "after": "Protective friction can also apply to the pace and volume of posting, to end the excesses of flamewars, doomscrolling, and bot or bot-like posting: for example, a minimum delay between uploading a post or comment and the moment it becomes visible, and a maximum number of comments per participant per day. These limits are each community's choice until its ecosystem specifies a baseline. Once there is a baseline, a community can set stricter limits, but not weaker ones. Participants can always set stricter limits for themselves.",
+      "reason": "Posting limits are each community's choice until an ecosystem specifies a baseline.",
+      "raised_by": "Leandra Preston (review notes)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 5:39 PM PT"
     },
     {
       "part": "DP3",
@@ -2041,6 +2101,16 @@
       "raised_by": "Leandra Preston (review notes)",
       "approved_by": "Daveed Benjamin",
       "approved_at": "Dec 31, 4:08 PM PT"
+    },
+    {
+      "part": "Applications",
+      "document": "ML-Draft-060",
+      "before": "Bridgit DAO, which publishes this book, makes Canopi.",
+      "after": "Daveed Benjamin, who is building Canopi, proposed it for this chapter and also suggested the chapter itself. Bridgit DAO, which publishes this book, makes Canopi.",
+      "reason": "Names who proposed Canopi and discloses the interest.",
+      "raised_by": "Leandra Preston (review notes)",
+      "approved_by": "Daveed Benjamin",
+      "approved_at": "Dec 31, 5:39 PM PT"
     }
   ]
 }
