@@ -4,6 +4,16 @@
   "site": "desirableproperties.org",
   "entries": [
     {
+      "id": "cover-names-live-edition-2027-01-01",
+      "date": "2027-01-01",
+      "status": "open",
+      "title": "Online book: the Cover page names the current edition",
+      "summary": "The text under the cover said Version 1.0, released on November 13, 2026. The reader now takes the version and date from the release record, so it says Version 1.1, released on December 31, 2026, and follows later releases by itself.",
+      "changes": [
+        "desirableproperties-book/viewer.htm"
+      ]
+    },
+    {
       "id": "v11-launch-site-2026-12-31",
       "date": "2026-12-31",
       "status": "open",
