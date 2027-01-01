@@ -13,10 +13,10 @@ export const SITE_NAME = 'Desirable Properties';
 
 /** 1200×630 landscape share card: the 3D book with title (public/images/v1). */
 export const SHARE_IMAGE = {
-  url: '/images/v1/share-1200x630.jpg',
+  url: '/images/v1/share-v1-1-1200x630.jpg',
   width: 1200,
   height: 630,
-  alt: 'The Layered Web: The Desirable Properties of a Meta-Layer, Version 1.0',
+  alt: 'The Layered Web: The Desirable Properties of a Meta-Layer, Version 1.1',
 } as const;
 
 /**

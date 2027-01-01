@@ -54,7 +54,7 @@ export const V1_1_CHANGES: readonly V11Change[] = [
     text: 'A new opening chapter. It says what people should be able to count on, which properties carry each right, and how far each one is secured today. The community voted for it, 21 to 0.',
     href: 'https://book.desirableproperties.org/viewer/rights',
     cta: 'Read the chapter',
-    confirmed: false,
+    confirmed: true,
   },
   {
     key: 'applications',
@@ -62,13 +62,13 @@ export const V1_1_CHANGES: readonly V11Change[] = [
     text: 'A new closing chapter. It follows real applications across many properties at once, from flood alerts that carry their proof to a prototype for city decisions. The community voted for it, 24 to 0.',
     href: 'https://book.desirableproperties.org/viewer/applications',
     cta: 'Read the chapter',
-    confirmed: false,
+    confirmed: true,
   },
   {
     key: 'glossaries',
     title: 'A glossary in every chapter',
     text: 'The words each chapter leans on, defined in plain language where you meet them.',
-    confirmed: false,
+    confirmed: true,
   },
   {
     key: 'chapters',
@@ -76,13 +76,15 @@ export const V1_1_CHANGES: readonly V11Change[] = [
     text: 'Changes that readers and co-editors proposed since Version 1.0, each one on the record with its reason.',
     href: '/steering?show=front',
     cta: 'See the record',
-    confirmed: false,
+    confirmed: true,
   },
   {
     key: 'paperback',
     title: 'A paperback',
     text: 'Printed on demand, with its own ISBN.',
-    confirmed: false,
+    href: 'https://www.lulu.com/shop/meta-layer-initiative-and-vint-cerf/the-layered-web/paperback/product-w4n9y2k.html',
+    cta: 'Order it from Lulu',
+    confirmed: true,
   },
 ];
 

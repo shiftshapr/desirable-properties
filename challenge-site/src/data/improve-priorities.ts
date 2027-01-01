@@ -19,10 +19,10 @@ export type ImprovePriority = {
 };
 
 export const IMPROVE_HERO = {
-  eyebrow: 'Version 1.1 is in final review · Version 1.2 is open',
+  eyebrow: 'Version 1.1 is out · Version 1.2 is open',
   title: 'Help shape Version 1.2',
   lead:
-    'The Layered Web: The Desirable Properties of a Meta-Layer is a living book. Version 1.0 sets out 24 properties a trustworthy layer above the web must have, decided in the open across 1,635 proposals. Version 1.1 froze on 14 December and is in final review. Proposals made now go into Version 1.2, written the same way: by the people who read it.',
+    'The Layered Web: The Desirable Properties of a Meta-Layer is a living book. It sets out 24 properties a trustworthy layer above the web must have, decided in the open. Version 1.1 came out on 31 December 2026. Proposals made now go into Version 1.2, written the same way: by the people who read it.',
   ways: [
     {
       key: 'contribute',
@@ -51,11 +51,11 @@ export const IMPROVE_STATS: Array<[string, string]> = [
 
 export const PRIORITIES_V1_1: { intro: string; items: ImprovePriority[] } = {
   intro:
-    'Version 1.1 froze on 14 December; proposals now go into Version 1.2. These are the places where help goes furthest. None of them is closed: if you see something more important, propose it.',
+    'Version 1.1 is out; proposals now go into Version 1.2. These are the places where help goes furthest. None of them is closed: if you see something more important, propose it.',
   items: [
     {
       title: 'Pick up what 1.0 held back',
-      body: 'The MTPs were held out of Version 1.0 for 1.1, and chapter glossaries and steering-decided purpose statements are planned for this revision. Draft, challenge or improve them.',
+      body: 'The MTPs were held out of Version 1.0. Draft, challenge or improve them.',
     },
     {
       title: 'Work through the open questions',
