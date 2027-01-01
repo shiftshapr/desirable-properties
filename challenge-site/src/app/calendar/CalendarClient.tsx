@@ -16,6 +16,7 @@ import {
   type CalendarItem,
   type CalendarKind,
 } from '@/lib/calendar/calendar-core';
+import { usePersonalLink } from '@/lib/attribution/use-personal-link';
 import { shareIntents, sharesOnDay, type Share } from '@/lib/calendar/shares-core';
 import type { SearchHit } from '@/lib/calendar/transcript-search-core';
 import { chipLabel, type DayView } from '@/lib/segments/segments-core';
@@ -70,7 +71,8 @@ function Highlight({ text, q }: { text: string; q: string }) {
 }
 
 /** Share one link: the device's own share sheet where there is one, else copy plus "post your own" links. */
-function ShareButton({ share }: { share: Share }) {
+function ShareButton({ share: plain }: { share: Share }) {
+  const share = { ...plain, url: usePersonalLink().url(plain.url) };
   const [openMenu, setOpenMenu] = useState(false);
   const [copied, setCopied] = useState(false);
   const onShare = async () => {

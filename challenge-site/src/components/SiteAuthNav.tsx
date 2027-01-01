@@ -248,6 +248,18 @@ export default function SiteAuthNav({ accountSettings = false }: { accountSettin
             <li role="none">
               <a
                 role="menuitem"
+                href="/account#invite"
+                className="block px-4 py-2 text-sm text-slate-200 hover:bg-slate-800 hover:text-white"
+                onClick={() => setMenuOpen(false)}
+              >
+                Invite people
+              </a>
+            </li>
+          ) : null}
+          {accountSettings ? (
+            <li role="none">
+              <a
+                role="menuitem"
                 href="/account"
                 className="block px-4 py-2 text-sm text-slate-200 hover:bg-slate-800 hover:text-white"
                 onClick={() => setMenuOpen(false)}

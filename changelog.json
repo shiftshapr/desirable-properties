@@ -4,6 +4,19 @@
   "site": "desirableproperties.org",
   "entries": [
     {
+      "id": "referrals-onboarding-2027-01-01",
+      "date": "2027-01-01",
+      "status": "open",
+      "title": "Your own invite link, credited as on Canopi",
+      "summary": "While you are signed in, the share buttons and invite panels use your own link, and Account has one to copy. When someone new joins by it, Canopi credits you. A person is referred once across the ecosystem, so someone who already has an account does not count.",
+      "changes": [
+        "Account: Invite people, with your own link",
+        "Share kit, pad and session invites, calendar and Version 1.0 share buttons carry the sender",
+        "The last link that names a person gets the credit, as on Canopi",
+        "Sign-ups in the Canopi sidebar keep the referral too"
+      ]
+    },
+    {
       "id": "v11-launch-site-2026-12-31",
       "date": "2026-12-31",
       "status": "open",

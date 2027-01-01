@@ -1,3 +1,5 @@
+import type { CanopiSignupFields } from '@/lib/attribution/attribution-core';
+
 /** Server-to-server Canopi API base (PM2 may use loopback). */
 export function getCanopiApiBase() {
   return String(process.env.CANOPI_API_BASE || 'https://api.canopi.live').replace(/\/$/, '');
@@ -54,8 +56,8 @@ export async function fetchCanopiUserProfile(userId: string): Promise<CanopiAuth
 /** Exchange Web3Auth idToken for Canopi AppUser (avatar, handle). Best-effort. */
 export async function fetchCanopiWeb3AuthUser(
   idToken: string,
-  /** Sign-in from the DP site: { canopiId, referralCode?, refToken?, ref? } (attribution-core.ts canopiSignupFields). */
-  extra: Record<string, string> = {},
+  /** Sign-in from the DP site: how the visitor arrived (attribution-core.ts canopiSignupFields). */
+  extra: Partial<CanopiSignupFields> = {},
 ): Promise<CanopiAuthUser | null> {
   const token = String(idToken || '').trim();
   if (!token) return null;

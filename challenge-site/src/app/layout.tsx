@@ -63,6 +63,7 @@ export default async function RootLayout({
       initialUser = {
         ...sessionToAuthUser(session)!,
         profileImage: refreshed.profileImage,
+        canopiUserId: refreshed.canopiUserId,
       };
       if (refreshed.changed) {
         const store = await cookies();

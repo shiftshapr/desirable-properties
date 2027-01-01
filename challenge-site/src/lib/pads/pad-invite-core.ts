@@ -7,8 +7,9 @@
  * Proposal pads build it from the proposal and its plain-language summary, session pages from the meeting's title,
  * date and phase. Meeting pads (later) only need their own builder.
  *
- * Links carry ?ref=inv-<channel> so arrivals can be counted per channel. The ref names the channel only, never a
- * person or an address.
+ * Links carry ?ref=inv-<channel> so arrivals can be counted per channel. The ref names the channel only. When the sender
+ * is signed in, the link also carries canopi_ref=<their Canopi account id>, so that they are credited when someone joins
+ * by it (attribution/personal-link.ts; Daveed, 2027-01-01). It never names the person invited, nor an address.
  *
  * "Send from the site" (signed-in accounts only):
  *   at most INVITE_LIMITS.perSend recipients per send and INVITE_LIMITS.perAccountPerDay per account per 24 hours;
@@ -18,6 +19,8 @@
  *   list. Every email names the sender, says why it came and carries an opt-out link.
  */
 import { publicName } from '@/lib/public-name';
+
+const SENDER_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export type PadInviteKind = 'proposal' | 'session' | 'meeting' | 'bookclub';
 
@@ -75,13 +78,14 @@ export function parseRef(raw: unknown): InviteChannel | null {
   return (INVITE_CHANNELS as readonly string[]).includes(ch) ? (ch as InviteChannel) : null;
 }
 
-/** The pad's public URL with the channel's ref. */
-export function inviteUrl(base: string, path: string, channel: InviteChannel): string {
+/** The pad's public URL with the channel's ref, and the sender's Canopi account id when they are signed in. */
+export function inviteUrl(base: string, path: string, channel: InviteChannel, sender?: string | null): string {
   const b = String(base || '').replace(/\/$/, '');
   const p = path.startsWith('/') ? path : `/${path}`;
   const [beforeHash, hash] = p.split('#');
   const sep = beforeHash.includes('?') ? '&' : '?';
-  return `${b}${beforeHash}${sep}ref=${REF_PREFIX}${channel}${hash ? `#${hash}` : ''}`;
+  const from = sender && SENDER_RE.test(sender) ? `&canopi_ref=${sender.toLowerCase()}` : '';
+  return `${b}${beforeHash}${sep}ref=${REF_PREFIX}${channel}${from}${hash ? `#${hash}` : ''}`;
 }
 
 /** Collapse whitespace and cut at a sentence (or word) boundary, at most `max` characters. */
@@ -212,8 +216,8 @@ export function inviteMessage(c: InviteContent, url: string, opts: { short?: boo
   return `${c.title}\n\n${c.summary}\n\n${c.action}: ${url}`;
 }
 
-export function mailtoHref(c: InviteContent, base: string): string {
-  const url = inviteUrl(base, c.path, 'email');
+export function mailtoHref(c: InviteContent, base: string, sender?: string | null): string {
+  const url = inviteUrl(base, c.path, 'email', sender);
   const body = `Hi,\n\nI thought you would want to see this on Desirable Properties, where a community is writing The Layered Web together.\n\n${inviteMessage(c, url)}\n`;
   return `mailto:?subject=${encodeURIComponent(c.subject)}&body=${encodeURIComponent(body)}`;
 }
@@ -221,8 +225,8 @@ export function mailtoHref(c: InviteContent, base: string): string {
 export type ShareLink = { key: InviteChannel; label: string; href: string };
 
 /** Prefilled share links. Plain URLs, no third-party scripts. Signal has no web share URL: the panel copies a message. */
-export function shareLinks(c: InviteContent, base: string): ShareLink[] {
-  const u = (ch: InviteChannel) => inviteUrl(base, c.path, ch);
+export function shareLinks(c: InviteContent, base: string, sender?: string | null): ShareLink[] {
+  const u = (ch: InviteChannel) => inviteUrl(base, c.path, ch, sender);
   const enc = encodeURIComponent;
   const lead = `${c.title}. ${c.action}.`;
   return [
@@ -238,8 +242,8 @@ export function shareLinks(c: InviteContent, base: string): ShareLink[] {
   ];
 }
 
-export function signalMessage(c: InviteContent, base: string): string {
-  return inviteMessage(c, inviteUrl(base, c.path, 'signal'));
+export function signalMessage(c: InviteContent, base: string, sender?: string | null): string {
+  return inviteMessage(c, inviteUrl(base, c.path, 'signal', sender));
 }
 
 /* ---------- send from the site ---------- */
@@ -320,7 +324,7 @@ export function siteInviteEmail(input: {
 
 /* ---------- handlers ---------- */
 
-export type InviteSession = { userId: string; displayName: string | null; username: string | null; email: string | null };
+export type InviteSession = { userId: string; displayName: string | null; username: string | null; email: string | null; canopiUserId?: string | null };
 
 export type InviteDeps = {
   readSession: () => Promise<InviteSession | null>;
@@ -407,7 +411,7 @@ export async function handleInviteSend(deps: InviteDeps, raw: unknown): Promise<
   const content = await deps.resolveContent(ref.kind, ref.key);
   if (!content) return { status: 404, body: { error: 'No such pad' } };
 
-  const url = inviteUrl(deps.base, content.path, 'site');
+  const url = inviteUrl(deps.base, content.path, 'site', session.canopiUserId);
   let sent = 0;
   let skipped = 0;
   let failed = 0;

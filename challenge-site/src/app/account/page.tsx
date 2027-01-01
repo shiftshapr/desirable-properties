@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import AccountParticipation from '@/components/account/AccountParticipation';
+import InvitePeople from '@/components/account/InvitePeople';
 import AccountPhoneSettings from '@/components/account/AccountPhoneSettings';
 import { phoneOptinEnabled } from '@/lib/phone-optin/flag';
 import { govhubUrl } from '@/lib/govhub';
 
-/** Account settings: ballot participation (always), and the phone setting while PHONE_OPTIN is on. */
+/** Account settings: the person's own invite link, ballot participation (always), and the phone setting while PHONE_OPTIN is on. */
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
@@ -31,6 +32,7 @@ export default function AccountPage() {
         ) : null}
       </p>
       <div className="mt-8 space-y-8">
+        <InvitePeople />
         <AccountParticipation />
         {phone ? <AccountPhoneSettings /> : null}
       </div>
