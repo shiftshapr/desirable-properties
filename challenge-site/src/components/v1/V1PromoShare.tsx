@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useSyncExternalStore } from 'react';
+import { usePersonalLink } from '@/lib/attribution/use-personal-link';
 import { shareIntents, V1_PROMO_EMAIL_SUBJECT, V1_PROMO_SHARE_TEXT, V1_PROMO_SHARE_URL } from '@/data/v1-promo';
 
 const chip =
@@ -17,11 +18,12 @@ function nativeShareAvailable(): boolean {
 /** "Or post your own": prefilled share links, the native share sheet on phones, and Copy link. */
 export default function V1PromoShare({
   text = V1_PROMO_SHARE_TEXT,
-  url = V1_PROMO_SHARE_URL,
+  url: pageUrl = V1_PROMO_SHARE_URL,
 }: {
   text?: string;
   url?: string;
 }) {
+  const url = usePersonalLink().url(pageUrl);
   // False on the server and during hydration, so both render the same markup.
   const canNativeShare = useSyncExternalStore(noSubscribe, nativeShareAvailable, () => false);
   const [status, setStatus] = useState('');

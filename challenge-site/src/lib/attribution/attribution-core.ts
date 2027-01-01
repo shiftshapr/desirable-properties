@@ -9,8 +9,9 @@
  *                                    referrer; a slug in ?ref= is our message tag. They never mix.
  *   ch, utm_source / utm_medium / utm_campaign   (utm_content is the referrer's account id on profile links: not kept)
  * and embed links carry an embed instance code, referralCode=ref_<hex>: it names an embed, not a person.
- * Canopi's sign-in (POST /api/auth/web3auth) takes { canopiId, referralCode, refToken, ref }: a valid refToken wins
- * over ref, and only a brand-new account records either.
+ * Canopi's sign-in (POST /api/auth/web3auth) takes { canopiId, referralCode, refToken, ref, referral }: a valid refToken
+ * wins over ref, and only a brand-new account records either. That is the one record of who referred someone, for every
+ * site (withoutReferrer below). Our own share links: personal-link.ts.
  *
  * The cookie (dp_arrival, first-party, 30 days, SameSite=Lax, HttpOnly) holds only these values and two timestamps:
  * nothing about the visitor. A tag names a message, never a person.
@@ -28,11 +29,12 @@ export type Arrival = {
   /** Latest message tag seen, and when. */
   lt: string | null;
   la: string | null;
-  /** Canopi referral, each first seen wins: embed instance code (ref_...), signed share token, referrer user UUID. */
+  /** Canopi referral: embed instance code (ref_..., first seen wins); the sender as a signed share token and/or a
+   *  Canopi account UUID (the last link that names a person wins, as on Canopi). */
   rc: string | null;
   rt: string | null;
   rr: string | null;
-  /** Canopi share channel and utm fields that came with the referral. */
+  /** Canopi share channel and utm fields that came with that referral. */
   ch: string | null;
   us: string | null;
   um: string | null;
@@ -122,7 +124,10 @@ export function touchFromParams(params: Params): Touch | null {
   };
 }
 
-/** The cookie after a touch: first tag kept, last tag replaced, the first referral kept. */
+/**
+ * The cookie after a touch: first tag kept, last tag replaced. The last link that names a person wins, and a link that
+ * names nobody never drops the person (Canopi's rule, app/lib/referralLink.ts). The first embed code is kept.
+ */
 export function mergeArrival(prev: Arrival | null, touch: Touch, now: Date): Arrival {
   const at = now.toISOString();
   const base: Arrival = prev ?? { v: 1, ft: null, fa: null, lt: null, la: null, rc: null, rt: null, rr: null, ch: null, us: null, um: null, uc: null, at };
@@ -135,12 +140,15 @@ export function mergeArrival(prev: Arrival | null, touch: Touch, now: Date): Arr
     next.lt = touch.tag;
     next.la = at;
   }
-  // Field by field, first seen wins; channel and utm come with the first referral.
   const hadReferral = Boolean(next.rc || next.rt || next.rr);
+  const namesPerson = Boolean(touch.refToken || touch.referrer);
   if (touch.referralCode && !next.rc) next.rc = touch.referralCode;
-  if (touch.refToken && !next.rt) next.rt = touch.refToken;
-  if (touch.referrer && !next.rr) next.rr = touch.referrer;
-  if (!hadReferral && (touch.referralCode || touch.refToken || touch.referrer)) {
+  if (namesPerson) {
+    // Together: an older sender's token would otherwise win over the new sender's id.
+    next.rt = touch.refToken;
+    next.rr = touch.referrer;
+  }
+  if (namesPerson || (!hadReferral && touch.referralCode)) {
     next.ch = touch.channel;
     next.us = touch.utmSource;
     next.um = touch.utmMedium;
@@ -224,11 +232,30 @@ export function voteAttribution(a: Arrival | null): VoteAttribution {
 /**
  * Extra fields for Canopi's POST /api/auth/web3auth (SIGNUP_PARAMS.md): the embed instance and its code, the signed
  * token verbatim and the referrer UUID. Canopi prefers a valid token over ref, and records them for new accounts only.
+ * When a person sent them, our community on Canopi is credited beside that person (canopi services/referralLinkService.js).
  */
-export function canopiSignupFields(a: Arrival | null, canopiId: string): Record<string, string> {
-  const out: Record<string, string> = { canopiId };
+export type CanopiSignupFields = {
+  canopiId: string;
+  referralCode?: string;
+  refToken?: string;
+  ref?: string;
+  referral?: { place: 'community'; community: string };
+};
+
+export function canopiSignupFields(a: Arrival | null, canopiId: string, communityId?: string): CanopiSignupFields {
+  const out: CanopiSignupFields = { canopiId };
   if (a?.rc) out.referralCode = a.rc;
   if (a?.rt) out.refToken = a.rt;
   if (a?.rr) out.ref = a.rr;
+  if (communityId && (a?.rt || a?.rr)) out.referral = { place: 'community', community: communityId };
   return out;
+}
+
+/**
+ * The same arrival without whoever sent it. One person is referred once across the ecosystem (Daveed, 2027-01-01): someone
+ * already in Canopi cannot be referred to us (Canopi credits new accounts only), nor can someone who already had a Gov Hub
+ * account and only now gets a Canopi one by signing in here.
+ */
+export function withoutReferrer(a: Arrival | null): Arrival | null {
+  return a && { ...a, rt: null, rr: null };
 }

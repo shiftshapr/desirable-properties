@@ -4,4 +4,6 @@ export interface AuthUser {
   displayName: string | null;
   verifierId: string;
   profileImage?: string | null;
+  /** Their Canopi account id: what their own share links carry (attribution/personal-link.ts). */
+  canopiUserId?: string | null;
 }

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useId, useState, useSyncExternalStore } from 'react';
+import { useAuth } from '@/lib/auth-context';
 import {
   INVITE_LIMITS,
   inviteMessage,
@@ -239,7 +240,8 @@ export default function PadInvite({ content, base }: { content: InviteContent; b
   const [qrOpen, setQrOpen] = useState(false);
   const qrId = useId();
 
-  const linkUrl = inviteUrl(base, content.path, 'link');
+  const sender = useAuth().user?.canopiUserId;
+  const linkUrl = inviteUrl(base, content.path, 'link', sender);
 
   function flash(text: string) {
     setStatus(text);
@@ -257,7 +259,7 @@ export default function PadInvite({ content, base }: { content: InviteContent; b
 
   async function share() {
     try {
-      await navigator.share({ title: content.title, text: `${content.title}. ${content.action}.`, url: inviteUrl(base, content.path, 'share') });
+      await navigator.share({ title: content.title, text: `${content.title}. ${content.action}.`, url: inviteUrl(base, content.path, 'share', sender) });
     } catch {
       // Cancelled.
     }
@@ -265,7 +267,9 @@ export default function PadInvite({ content, base }: { content: InviteContent; b
 
   return (
     <div className="rounded-xl border border-slate-800 bg-slate-900/40 p-4 sm:p-5">
-      <p className="text-sm text-slate-300">Know someone who should see this? Send them the link, or invite them by email.</p>
+      <p className="text-sm text-slate-300">Know someone who should see this? Send them the link, or invite them by email.
+        {sender ? ' If they are new here and join, you get the credit.' : null}
+      </p>
       <blockquote className="mt-3 whitespace-pre-line break-words rounded-lg border-l-2 border-cyan-700 bg-slate-950/50 px-3 py-2 text-sm text-slate-300">
         {inviteMessage(content, `${base.replace(/\/$/, '')}${content.path}`)}
       </blockquote>
@@ -279,10 +283,10 @@ export default function PadInvite({ content, base }: { content: InviteContent; b
         <button type="button" onClick={() => void copy(linkUrl, 'Link copied.')} className={chip}>
           Copy link
         </button>
-        <a href={mailtoHref(content, base)} className={chip}>
+        <a href={mailtoHref(content, base, sender)} className={chip}>
           Email
         </a>
-        <button type="button" onClick={() => void copy(signalMessage(content, base), 'Message copied. Paste it into Signal.')} className={chip}>
+        <button type="button" onClick={() => void copy(signalMessage(content, base, sender), 'Message copied. Paste it into Signal.')} className={chip}>
           Copy message for Signal
         </button>
         <button type="button" onClick={() => setQrOpen((v) => !v)} aria-expanded={qrOpen} aria-controls={qrId} className={chip}>
@@ -292,7 +296,7 @@ export default function PadInvite({ content, base }: { content: InviteContent; b
 
       <p className="mt-4 text-xs font-semibold uppercase tracking-[0.12em] text-slate-400">Post or send on</p>
       <ul className="mt-2 flex flex-wrap gap-2">
-        {shareLinks(content, base).map((s) => (
+        {shareLinks(content, base, sender).map((s) => (
           <li key={s.key}>
             <a href={s.href} target="_blank" rel="noopener noreferrer" className={chip}>
               {s.label}
@@ -308,7 +312,7 @@ export default function PadInvite({ content, base }: { content: InviteContent; b
 
       {qrOpen ? (
         <div id={qrId} className="mt-2">
-          <QrCode text={inviteUrl(base, content.path, 'qr')} label={`QR code for ${content.title}`} />
+          <QrCode text={inviteUrl(base, content.path, 'qr', sender)} label={`QR code for ${content.title}`} />
         </div>
       ) : null}
 

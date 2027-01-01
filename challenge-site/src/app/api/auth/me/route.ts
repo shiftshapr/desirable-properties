@@ -37,6 +37,7 @@ export async function GET() {
       displayName: session.displayName,
       profileImage,
       verifierId: session.verifierId,
+      canopiUserId,
     },
   });
 

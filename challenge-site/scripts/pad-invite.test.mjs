@@ -54,6 +54,9 @@ const EVENT = {
 test('ref links name the channel only and round-trip', () => {
   assert.equal(inviteUrl(BASE, '/pads/proposals/3275bc04', 'whatsapp'), `${BASE}/pads/proposals/3275bc04?ref=inv-whatsapp`);
   assert.equal(inviteUrl(`${BASE}/`, '/x?a=1#vote', 'qr'), `${BASE}/x?a=1&ref=inv-qr#vote`);
+  const SENDER = '3275bc04-4415-467d-9b6a-f9ef7dfffcb8';
+  assert.equal(inviteUrl(BASE, '/x#vote', 'qr', SENDER), `${BASE}/x?ref=inv-qr&canopi_ref=${SENDER}#vote`);
+  assert.equal(inviteUrl(BASE, '/x', 'qr', 'someone@example.org'), `${BASE}/x?ref=inv-qr`, 'only a Canopi account id');
   assert.equal(parseRef('inv-signal'), 'signal');
   assert.equal(parseRef('INV-X'), 'x');
   assert.equal(parseRef('inv-daveed@bridgit.io'), null);
