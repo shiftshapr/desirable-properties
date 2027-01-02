@@ -4,6 +4,19 @@
   "site": "desirableproperties.org",
   "entries": [
     {
+      "id": "north-star-interest-2027-01-02",
+      "date": "2027-01-02",
+      "status": "open",
+      "title": "North Star: a page for groups that want to use our workflows",
+      "summary": "/north-star explains the four workflows behind The Layered Web, what another community could use them for, and what is ready today. Groups can say they are interested with a short form. Responses are private to site admins.",
+      "changes": [
+        "challenge-site/src/app/north-star: the page and its form",
+        "Admin: Community, North Star interest lists the responses",
+        "About: the collective north star panel now leads to the page, and no longer says hundreds of people agreed",
+        "Linked from the About menu and the footer"
+      ]
+    },
+    {
       "id": "referrals-onboarding-2027-01-01",
       "date": "2027-01-01",
       "status": "open",

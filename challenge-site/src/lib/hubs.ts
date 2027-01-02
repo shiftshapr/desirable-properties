@@ -1,4 +1,5 @@
 import { bookDiscussHref, GOVHUB_DP_PATCHES_URL, govhubUrl } from '@/lib/govhub';
+import { NORTH_STAR_HREF } from '@/lib/north-star';
 import { WORKGROUPS_LIST_HREF, WORKGROUPS_SIGNUPS_HREF } from '@/lib/routes';
 import { BUILDERS_HREF, BUILDERS_PAGE_LIVE } from '@/lib/v1-1-launch';
 
@@ -113,6 +114,7 @@ export const HUBS: Record<HubKey, Hub> = {
       { title: 'FAQ', text: 'Short answers to the questions newcomers ask most.', href: '/faq', cta: 'Read the FAQ', inMenu: true, onHome: true },
       { title: 'Rules of the series', text: 'How we decide, as voted by the community, and what is still to be decided.', href: '/rules', cta: 'Read the rules', inMenu: true },
       { title: 'How Version 1.0 was made', text: 'From the kickoff to the release: the process and the people.', href: '/process', cta: 'See the process', inMenu: true },
+      { title: 'North Star: for your group', text: 'Use the workflows behind the book to write down what your own community stands for.', href: NORTH_STAR_HREF, cta: 'See how it works', inMenu: true },
       { title: 'The Challenge', text: 'The original call that started the work, and its timeline.', href: '/challenge', cta: 'Read the Challenge' },
       { title: 'Press', text: 'The Version 1.0 press release and media contacts.', href: '/press', cta: 'Read the release', inMenu: true },
       { title: 'Support', text: 'Trouble signing in or using the site? Ask here.', href: '/support', cta: 'Get help' },
