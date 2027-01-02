@@ -1,0 +1,9 @@
+[Unit]
+Description=Daily, before 9 AM Pacific: North Star responses
+
+[Timer]
+OnCalendar=*-*-* 08:45:00 America/Los_Angeles
+Persistent=true
+
+[Install]
+WantedBy=timers.target

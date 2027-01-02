@@ -1,5 +1,6 @@
 import { GOVHUB_DP_PATCHES_URL } from '@/lib/govhub';
 import { COMMUNITY_HREF, FOLLOW_V1_1_HREF, READ_BOOK_HREF, THIS_WEEK_HREF } from '@/lib/hubs';
+import { NORTH_STAR_HREF } from '@/lib/north-star';
 import { WORKGROUPS_LIST_HREF, WORKGROUPS_SIGNUPS_HREF } from '@/lib/routes';
 
 export type FooterLink = { label: string; href: string; external?: boolean; namedTab?: boolean };
@@ -52,6 +53,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
       { label: 'The Challenge', href: '/challenge' },
       { label: 'How V1 was made', href: '/process' },
       { label: 'Kickoff meeting', href: '/kickoff' },
+      { label: 'North Star for your group', href: NORTH_STAR_HREF },
       { label: 'Style guide', href: '/style-guide' },
       { label: 'Format guide', href: '/format-guide' },
       { label: 'Press', href: '/press' },

@@ -942,6 +942,25 @@ CREATE TABLE IF NOT EXISTS dp_builder_project (
 );
 
 CREATE INDEX IF NOT EXISTS dp_builder_project_recent ON dp_builder_project (created_at DESC);
+
+-- Groups that want to use the North Star workflows (/north-star). Private: only site admins read it.
+CREATE TABLE IF NOT EXISTS dp_north_star_interest (
+  id TEXT PRIMARY KEY,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT clock_timestamp(),
+  name TEXT NOT NULL,
+  email TEXT NOT NULL,
+  group_name TEXT NOT NULL,
+  link TEXT NOT NULL DEFAULT '',
+  purpose TEXT NOT NULL,
+  workflows JSONB NOT NULL DEFAULT '[]'::jsonb,
+  size TEXT NOT NULL DEFAULT '',
+  timing TEXT NOT NULL DEFAULT '',
+  address_key TEXT,
+  status TEXT NOT NULL DEFAULT 'new',
+  handled_by TEXT
+);
+
+CREATE INDEX IF NOT EXISTS dp_north_star_interest_recent ON dp_north_star_interest (created_at DESC);
 `;
 
 let pool: pg.Pool | null = null;

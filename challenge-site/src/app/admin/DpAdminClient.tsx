@@ -6,6 +6,7 @@ import SupportAdminClient from '@/app/support/admin/SupportAdminClient';
 import BlueberriesAdminPanel from '@/app/admin/BlueberriesAdminPanel';
 import ParticipantEditsPanel from '@/app/admin/ParticipantEditsPanel';
 import BuilderProjectsPanel from '@/app/admin/BuilderProjectsPanel';
+import NorthStarInterestPanel from '@/app/admin/NorthStarInterestPanel';
 import IntroductionsPanel from '@/app/admin/IntroductionsPanel';
 import BroadcastAdminPanel from '@/app/admin/BroadcastAdminPanel';
 import SiteMessagesAdminPanel from '@/app/admin/SiteMessagesAdminPanel';
@@ -161,6 +162,7 @@ export default function DpAdminClient({ landingPads = false }: { landingPads?: b
           {tab === 'participant-edits' ? <ParticipantEditsPanel /> : null}
           {tab === 'introductions' ? <IntroductionsPanel /> : null}
           {tab === 'builder-projects' ? <BuilderProjectsPanel /> : null}
+          {tab === 'north-star' ? <NorthStarInterestPanel /> : null}
           {tab === 'support' ? (
             <div className="-mx-4 sm:mx-0">
               <SupportAdminClient />
