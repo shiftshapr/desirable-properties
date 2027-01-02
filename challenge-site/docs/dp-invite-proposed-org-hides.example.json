@@ -1,0 +1,8 @@
+{
+  "generated_at": "2026-12-17T00:00:00.000Z",
+  "count": 2,
+  "entries": [
+    { "email": "info@example.org", "reason": "generic org inbox" },
+    { "email": "team@example.com", "reason": "shared team alias" }
+  ]
+}

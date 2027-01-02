@@ -22,7 +22,7 @@ desirable-properties/
 │   │   └── structured/           # JSON-formatted submissions
 │   ├── compiled/                  # Processed and compiled datasets
 │   │   ├── allstructured.json    # Complete dataset with all submissions
-│   │   ├── dp1.json - dp21.json  # Individual DP analysis files
+│   │   ├── dp1.json - dp24.json  # Individual DP analysis files
 │   │   └── categories.json       # Categorized submissions
 │   └── README.md                 # Data documentation
 ├── web-app/                       # Next.js app → app.themetalayer.org (historical archive)
@@ -48,7 +48,7 @@ desirable-properties/
 
 ## 🎯 Desirable Properties
 
-The project currently tracks 21 core Desirable Properties for the Meta-Layer:
+The project currently tracks 24 canonical Desirable Properties for the Meta-Layer:
 
 1. **DP1** - Federated Authentication & Accountability
 2. **DP2** - Participant Agency and Empowerment
@@ -71,6 +71,9 @@ The project currently tracks 21 core Desirable Properties for the Meta-Layer:
 19. **DP19** - Amplifying Presence and Community Engagement
 20. **DP20** - Community Ownership
 21. **DP21** - Multi-modal
+22. **DP22** - Civic Memory and Epistemic Continuity
+23. **DP23** - Universal Participation and Linguistic Interoperability
+24. **DP24** - Cross-Layer Resilience and Compromise Containment
 
 ## 🌐 Web Application
 
@@ -193,7 +196,7 @@ All submissions follow this structure:
 ## 📊 Current Statistics
 
 * **47 total submissions** processed
-* **21 Desirable Properties** defined
+* **24 Desirable Properties** defined
 * **100% data integrity** across all submissions
 * **184KB compiled dataset** ready for analysis
 

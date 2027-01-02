@@ -5,9 +5,9 @@ import 'server-only';
  * for a site admin, never from a component. scripts/admin-panel-data.test.mjs keeps it out of the browser bundles.
  */
 import { BROADCAST_COHORTS, cohortMembersForKey } from '@/data/dp-broadcast-cohorts';
-import proposedOrgHides from '@/data/dp-invite-proposed-org-hides.json';
 import type { BroadcastCohort } from '@/lib/broadcast-cohort-keys';
 import type { OrgHideList } from '@/lib/dp-invite-contact-filters';
+import { readProposedOrgHideBundle } from '@/lib/dp-invite-proposed-org-hides.server';
 
 export function broadcastCohorts(): BroadcastCohort[] {
   return BROADCAST_COHORTS.map(({ key, label, description }) => ({
@@ -19,8 +19,12 @@ export function broadcastCohorts(): BroadcastCohort[] {
 }
 
 export function orgHideList(): OrgHideList {
+  const bundle = readProposedOrgHideBundle();
   return {
-    generatedAt: proposedOrgHides.generated_at,
-    entries: proposedOrgHides.entries.map(({ email, reason }) => ({ email, reason })),
+    generatedAt: bundle.generated_at || '',
+    entries: bundle.entries.map((row) => ({
+      email: row.email,
+      reason: row.reason ?? '',
+    })),
   };
 }
