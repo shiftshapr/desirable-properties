@@ -1,0 +1,12 @@
+[Unit]
+Description=Cloudflare Tunnel dp-ops-box2 (private; Workers VPC to dp-ops-agent on 127.0.0.1:8787)
+After=network-online.target dp-ops-agent.service
+
+[Service]
+EnvironmentFile=%h/.config/dp-ops-tunnel/env
+ExecStart=%h/.local/bin/cloudflared tunnel --no-autoupdate run
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target
