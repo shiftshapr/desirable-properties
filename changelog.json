@@ -12,6 +12,7 @@
       "changes": [
         "challenge-site/src/app/north-star: the page and its form",
         "Admin: Community, North Star interest lists the responses",
+        "ops/north-star-check: a daily count of responses waiting for an answer (no names or emails)",
         "About: the collective north star panel now leads to the page, and no longer says hundreds of people agreed",
         "Linked from the About menu and the footer"
       ]

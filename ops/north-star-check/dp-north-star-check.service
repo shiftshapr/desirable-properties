@@ -1,0 +1,7 @@
+[Unit]
+Description=DP: count North Star responses waiting for an answer
+
+[Service]
+Type=oneshot
+EnvironmentFile=%h/.config/dp-session-jobs.env
+ExecStart=/usr/bin/env node %h/handoff/north-star-check/check.mjs
