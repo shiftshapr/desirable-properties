@@ -196,7 +196,7 @@ export async function countArrival(kind: PadInviteKind, key: string, channel: In
 export const padInviteDeps = (): InviteDeps => ({
   readSession: async () => {
     const s = await readSession();
-    return s ? { userId: s.userId, displayName: s.displayName, username: s.username, email: s.email ?? null } : null;
+    return s ? { userId: s.userId, displayName: s.displayName, username: s.username, email: s.email ?? null, canopiUserId: s.canopiUserId ?? null } : null;
   },
   resolveContent,
   hashEmail: (email) => hashInviteEmail(email, inviteSecret()),

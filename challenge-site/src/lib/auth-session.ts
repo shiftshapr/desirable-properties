@@ -124,6 +124,7 @@ export function sessionToAuthUser(session: HermesSession | null): AuthUser | nul
     displayName: session.displayName,
     profileImage: session.profileImage ?? null,
     verifierId: session.verifierId,
+    canopiUserId: session.canopiUserId ?? null,
   };
 }
 

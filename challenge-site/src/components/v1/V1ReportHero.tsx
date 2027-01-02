@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { V1_LAUNCH_REGISTER_URL, V1_PDF_HREF } from '@/lib/dp-v1-release';
+import { usePersonalLink } from '@/lib/attribution/use-personal-link';
 import { useV1Phase } from '@/components/v1/V1PhaseText';
 
 const READ_ONLINE = 'https://book.desirableproperties.org/';
@@ -12,6 +13,7 @@ const SHARE_TEXT =
 function ShareButton() {
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
+  const shareUrl = usePersonalLink().url(SHARE_URL);
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!open) return;
@@ -30,7 +32,7 @@ function ShareButton() {
   const onClick = async () => {
     if (typeof navigator !== 'undefined' && 'share' in navigator && window.matchMedia('(pointer: coarse)').matches) {
       try {
-        await navigator.share({ title: 'The Layered Web, Version 1.0', text: SHARE_TEXT, url: SHARE_URL });
+        await navigator.share({ title: 'The Layered Web, Version 1.0', text: SHARE_TEXT, url: shareUrl });
         return;
       } catch {
         /* fall through to the menu */
@@ -40,14 +42,14 @@ function ShareButton() {
   };
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(SHARE_URL);
+      await navigator.clipboard.writeText(shareUrl);
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
     } catch {
       /* clipboard blocked */
     }
   };
-  const u = encodeURIComponent(SHARE_URL);
+  const u = encodeURIComponent(shareUrl);
   const t = encodeURIComponent(SHARE_TEXT);
   const links: Array<[string, string]> = [
     // LinkedIn's share-offsite opens an empty composer; shareActive pre-fills the text with the link,

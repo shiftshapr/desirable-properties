@@ -92,11 +92,11 @@ test('?ref= is split: a slug is a message tag, a UUID is a Canopi referrer, ref_
 
   // The cookie keeps them apart, and Canopi gets ref (UUID) and refToken (verbatim) next to the embed fields.
   let a = mergeArrival(null, asTag, T0);
-  a = mergeArrival(a, asReferrer, T1);
   a = mergeArrival(a, touchFromParams(p('ref=3275bc04-0000-4000-8000-000000000000')), T1);
+  a = mergeArrival(a, asReferrer, T1);
   assert.equal(a.ft, 'em-1122-closes');
   assert.equal(a.lt, 'em-1122-closes', 'a referrer visit does not move the latest tag');
-  assert.equal(a.rr, UUID, 'first referrer wins');
+  assert.equal(a.rr, UUID, 'the last referrer wins, as on Canopi');
   assert.deepEqual(decodeArrival(encodeArrival(a)), a);
   assert.deepEqual(canopiSignupFields(a, EMBED), { canopiId: EMBED, ref: UUID });
   assert.equal(voteAttribution(a).referralCode, `referrer:${UUID}`);
@@ -105,7 +105,7 @@ test('?ref= is split: a slug is a message tag, a UUID is a Canopi referrer, ref_
   assert.equal(forged.rr, null);
 });
 
-test('first touch is kept, last touch replaced, the first referral kept; the cookie round-trips', () => {
+test('first touch is kept, last touch replaced, the first embed code kept; the cookie round-trips', () => {
   let a = mergeArrival(null, touchFromParams(p('ref=wa-1122-lastcall')), T0);
   assert.equal(a.ft, 'wa-1122-lastcall');
   assert.equal(a.fa, T0.toISOString());
@@ -115,7 +115,7 @@ test('first touch is kept, last touch replaced, the first referral kept; the coo
   assert.equal(a.la, T1.toISOString());
   assert.equal(a.rc, 'ref_aaaaaaaaaaaa');
   a = mergeArrival(a, touchFromParams(p('referralCode=ref_bbbbbbbbbbbb')), T1);
-  assert.equal(a.rc, 'ref_aaaaaaaaaaaa', 'first referral wins');
+  assert.equal(a.rc, 'ref_aaaaaaaaaaaa', 'first embed code wins');
   assert.equal(a.at, T0.toISOString());
 
   const back = decodeArrival(encodeArrival(a));
@@ -155,7 +155,7 @@ test("Canopi sign-up gets the DP embed instance and the referral in web3auth.js'
   assert.deepEqual(canopiSignupFields(null, EMBED), { canopiId: EMBED });
   const a = mergeArrival(null, touchFromParams(p(`referralCode=ref_aaaaaaaaaaaa&ref_token=${TOKEN}`)), T0);
   assert.deepEqual(canopiSignupFields(a, EMBED), { canopiId: EMBED, referralCode: 'ref_aaaaaaaaaaaa', refToken: TOKEN });
-  const withRef = mergeArrival(a, touchFromParams(p('canopi_ref=3275bc04-4415-467d-9b6a-f9ef7dfffcb8')), T1);
+  const withRef = mergeArrival(a, touchFromParams(p(`ref_token=${TOKEN}&canopi_ref=3275bc04-4415-467d-9b6a-f9ef7dfffcb8`)), T1);
   assert.deepEqual(canopiSignupFields(withRef, EMBED), {
     canopiId: EMBED,
     referralCode: 'ref_aaaaaaaaaaaa',
