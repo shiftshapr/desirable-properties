@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { usePersonalLink } from '@/lib/attribution/use-personal-link';
 import { downloadName, type ShareShape, type ShareTheme } from '@/lib/share-kit';
 
 type Network = 'LinkedIn' | 'X';
@@ -92,7 +93,9 @@ const btnPrimary =
 const btnSecondary =
   'inline-flex items-center justify-center gap-2 rounded-lg border border-slate-600 px-4 py-2.5 text-sm font-semibold text-white hover:border-slate-400 hover:bg-white/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-300';
 
-function ShareCard({ theme, env }: { theme: ShareTheme; env: Env }) {
+function ShareCard({ theme: plain, env }: { theme: ShareTheme; env: Env }) {
+  const link = usePersonalLink();
+  const theme = { ...plain, text: link.text(plain.text), pageUrl: link.url(plain.pageUrl) };
   const [shape, setShape] = useState<ShareShape>('square');
   const [panel, setPanel] = useState<Panel | null>(null);
   const [copied, setCopied] = useState(false);

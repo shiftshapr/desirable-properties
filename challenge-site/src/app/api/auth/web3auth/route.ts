@@ -1,9 +1,9 @@
 import { cookies } from 'next/headers';
 import { NextResponse } from 'next/server';
 import { decodeJwt } from 'jose';
-import { ARRIVAL_COOKIE, canopiSignupFields, decodeArrival } from '@/lib/attribution/attribution-core';
+import { ARRIVAL_COOKIE, canopiSignupFields, decodeArrival, withoutReferrer } from '@/lib/attribution/attribution-core';
 import { recordAccountArrival } from '@/lib/attribution/attribution-store.server';
-import { DP_CANOPI_EMBED_ID } from '@/lib/canopi-embed';
+import { DP_CANOPI_COMMUNITY_ID, DP_CANOPI_EMBED_ID } from '@/lib/canopi-embed';
 import { setSessionCookies } from '@/lib/auth-session';
 import { pickProfileImage } from '@/lib/auth-profile';
 import { fetchCanopiWeb3AuthUser } from '@/lib/canopi-api';
@@ -37,10 +37,7 @@ export async function POST(request: Request) {
       }),
       signal: AbortSignal.timeout(30000),
     });
-    const [ghData, canopiUser] = await Promise.all([
-      ghRes.json(),
-      fetchCanopiWeb3AuthUser(idToken, canopiSignupFields(arrival, DP_CANOPI_EMBED_ID)),
-    ]);
+    const ghData = await ghRes.json();
     if (!ghRes.ok) {
       return NextResponse.json(
         { error: ghData.error || 'Gov Hub sign-in failed' },
@@ -56,6 +53,13 @@ export async function POST(request: Request) {
         { status: 403 },
       );
     }
+
+    // Someone who already had a Gov Hub account was not referred here, even when this makes their Canopi account.
+    const credited = ghData.isNewAccount === false ? withoutReferrer(arrival) : arrival;
+    const canopiUser = await fetchCanopiWeb3AuthUser(
+      idToken,
+      canopiSignupFields(credited, DP_CANOPI_EMBED_ID, DP_CANOPI_COMMUNITY_ID),
+    );
 
     // Gov Hub verified the token; decode claims for verifierId (no second JWKS verify).
     const claims = decodeJwt(idToken) as Record<string, unknown>;
@@ -85,6 +89,7 @@ export async function POST(request: Request) {
         displayName: user.displayName || user.oauthName || identity.name,
         profileImage,
         verifierId: identity.verifierId,
+        canopiUserId: sessionPayload.canopiUserId,
       },
     });
     await setSessionCookies(response.cookies, sessionPayload, cookieStore);
